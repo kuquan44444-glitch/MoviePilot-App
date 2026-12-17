@@ -1,5 +1,7 @@
 package com.moviepilot.feature.discover
 
+import com.moviepilot.designsystem.moviePilotText
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -518,7 +520,7 @@ fun MediaServerLibraryScreen(
                             }
                             if (searchText.isNotEmpty()) {
                                 IconButton(onClick = { searchText = "" }, modifier = Modifier.size(22.dp).remoteFocusHighlight(CircleShape)) {
-                                    Icon(Icons.Rounded.Close, contentDescription = "清除", tint = colors.textMuted, modifier = Modifier.size(16.dp))
+                                    Icon(Icons.Rounded.Close, contentDescription = moviePilotText("清除"), tint = colors.textMuted, modifier = Modifier.size(16.dp))
                                 }
                             }
                         }
@@ -640,7 +642,7 @@ fun MediaServerLibraryScreen(
                 } else if (items.isEmpty()) {
                     item(span = { GridItemSpan(maxLineSpan) }) {
                         CinematicPanel(padding = 24.dp) {
-                            Text("当前筛选条件下暂无媒体内容", color = colors.textSecondary, fontSize = 14.sp)
+                            Text(moviePilotText("当前筛选条件下暂无媒体内容"), color = colors.textSecondary, fontSize = 14.sp)
                         }
                     }
                 } else {
@@ -777,7 +779,7 @@ fun MediaServerLibraryScreen(
                                             .background(Color(0xFF2CC856)),
                                         contentAlignment = Alignment.Center,
                                     ) {
-                                        Icon(Icons.Rounded.Check, contentDescription = "已观看", tint = Color.White, modifier = Modifier.size(12.dp))
+                                        Icon(Icons.Rounded.Check, contentDescription = moviePilotText("已观看"), tint = Color.White, modifier = Modifier.size(12.dp))
                                     }
                                 }
                                 Box(
@@ -789,7 +791,7 @@ fun MediaServerLibraryScreen(
                                         .background(Color.Black.copy(alpha = 0.56f)),
                                     contentAlignment = Alignment.Center,
                                 ) {
-                                    Icon(Icons.Rounded.PlayArrow, contentDescription = "播放", tint = Color.White, modifier = Modifier.size(16.dp))
+                                    Icon(Icons.Rounded.PlayArrow, contentDescription = moviePilotText("播放"), tint = Color.White, modifier = Modifier.size(16.dp))
                                 }
                             }
                             Spacer(Modifier.height(6.dp))

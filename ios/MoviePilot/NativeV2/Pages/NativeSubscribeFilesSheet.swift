@@ -238,7 +238,7 @@ struct NativeSubscribeFilesSheet: View {
           }
           .tint(.primary)
           .disabled(isLoading)
-          .accessibilityLabel("刷新文件详情")
+          .accessibilityLabel(L10n.text("刷新文件详情"))
           .accessibilityIdentifier("native-subscribe-files-refresh")
         }
       }
@@ -487,7 +487,7 @@ struct NativeSubscribeFilesSheet: View {
       HStack(spacing: 5) {
         Image(systemName: "doc.text.magnifyingglass")
           .font(.caption2.weight(.semibold))
-        Text("订阅文件详情")
+        Text(L10n.text("订阅文件详情"))
           .font(.caption2.weight(.semibold))
       }
       .foregroundStyle(heroSecondaryTextColor)
@@ -563,7 +563,7 @@ struct NativeSubscribeFilesSheet: View {
       HStack(spacing: 5) {
         Image(systemName: "doc.text.magnifyingglass")
           .font(.caption2.weight(.semibold))
-        Text("订阅文件详情")
+        Text(L10n.text("订阅文件详情"))
           .font(.caption2.weight(.semibold))
       }
       .foregroundStyle(heroSecondaryTextColor)
@@ -585,7 +585,7 @@ struct NativeSubscribeFilesSheet: View {
         if let onOpenMediaDetail {
           Button(action: onOpenMediaDetail) {
             HStack(spacing: 3) {
-              Text("详情")
+              Text(L10n.text("详情"))
                 .font(.caption.weight(.semibold))
               Image(systemName: "chevron.right")
                 .font(.caption2.weight(.bold))
@@ -614,7 +614,7 @@ struct NativeSubscribeFilesSheet: View {
           .buttonStyle(.plain)
           .frame(minHeight: 44)
           .contentShape(Rectangle())
-          .accessibilityLabel("查看媒体详情")
+          .accessibilityLabel(L10n.text("查看媒体详情"))
           .accessibilityIdentifier("native-subscribe-files-open-detail")
         }
       }
@@ -916,10 +916,10 @@ struct NativeSubscribeFilesSheet: View {
           Image(systemName: "doc.text.magnifyingglass")
             .font(.title2)
             .foregroundStyle(heroSecondaryTextColor)
-          Text("暂无文件覆盖记录")
+          Text(L10n.text("暂无文件覆盖记录"))
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(heroPrimaryTextColor)
-          Text("订阅触发下载或入库整理后，将在此处按集展示关联文件。")
+          Text(L10n.text("订阅触发下载或入库整理后，将在此处按集展示关联文件。"))
             .font(.caption)
             .foregroundStyle(heroSecondaryTextColor)
             .multilineTextAlignment(.center)
@@ -932,7 +932,7 @@ struct NativeSubscribeFilesSheet: View {
           Image(systemName: "line.3.horizontal.decrease.circle")
             .font(.title3)
             .foregroundStyle(heroSecondaryTextColor)
-          Text("当前筛选条件下暂无匹配集数")
+          Text(L10n.text("当前筛选条件下暂无匹配集数"))
             .font(.subheadline.weight(.medium))
             .foregroundStyle(heroSecondaryTextColor)
         }
@@ -1022,7 +1022,7 @@ struct NativeSubscribeFilesSheet: View {
             HStack(spacing: 5) {
               Image(systemName: "tray")
                 .font(.caption2)
-              Text("暂无下载种子文件记录")
+              Text(L10n.text("暂无下载种子文件记录"))
                 .font(.caption)
             }
             .foregroundStyle(heroSecondaryTextColor.opacity(0.85))
@@ -1044,7 +1044,7 @@ struct NativeSubscribeFilesSheet: View {
             HStack(spacing: 5) {
               Image(systemName: "film.stack")
                 .font(.caption2)
-              Text("暂无已入库媒体文件")
+              Text(L10n.text("暂无已入库媒体文件"))
                 .font(.caption)
             }
             .foregroundStyle(heroSecondaryTextColor.opacity(0.85))
@@ -1199,7 +1199,7 @@ struct NativeSubscribeFilesSheet: View {
           Button {
             UIApplication.shared.open(webLink)
           } label: {
-            Label("打开链接", systemImage: "arrow.up.right.square")
+            Label(L10n.text("打开链接"), systemImage: "arrow.up.right.square")
               .font(.caption.weight(.semibold))
               .foregroundStyle(heroPrimaryTextColor)
               .padding(.horizontal, 10)
@@ -1291,7 +1291,7 @@ struct NativeSubscribeFilesSheet: View {
       UIPasteboard.general.string = path
       bannerFeedback = ("已复制文件路径。", false)
     } label: {
-      Label("复制路径", systemImage: "doc.on.doc")
+      Label(L10n.text("复制路径"), systemImage: "doc.on.doc")
         .font(.caption.weight(.semibold))
         .foregroundStyle(heroPrimaryTextColor)
         .padding(.horizontal, 10)
@@ -1337,7 +1337,7 @@ struct NativeSubscribeFilesSheet: View {
   private var failureCard: some View {
     immersiveGlassContainer(cornerRadius: 18, padding: 16, prominence: .elevated) {
       VStack(alignment: .leading, spacing: 10) {
-        Label("暂时无法读取订阅文件详情", systemImage: "exclamationmark.triangle")
+        Label(L10n.text("暂时无法读取订阅文件详情"), systemImage: "exclamationmark.triangle")
           .font(.headline)
           .foregroundStyle(heroPrimaryTextColor)
         Button(L10n.text("重试")) {

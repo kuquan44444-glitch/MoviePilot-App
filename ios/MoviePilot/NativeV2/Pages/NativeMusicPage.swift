@@ -214,8 +214,8 @@ struct NativeMusicExploreSection: View {
         Image(systemName: "music.note.list")
           .font(.largeTitle)
           .foregroundStyle(.primary.opacity(0.55))
-        Text("暂无音乐条目").font(.headline)
-        Text("可切换其他音乐榜单或下拉刷新。").font(.footnote).foregroundStyle(.primary.opacity(0.65))
+        Text(L10n.text("暂无音乐条目")).font(.headline)
+        Text(L10n.text("可切换其他音乐榜单或下拉刷新。")).font(.footnote).foregroundStyle(.primary.opacity(0.65))
       }
       .frame(maxWidth: .infinity, minHeight: 150)
     }
@@ -225,7 +225,7 @@ struct NativeMusicExploreSection: View {
   private var failureCard: some View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
-        Label("暂时无法载入音乐榜单", systemImage: "exclamationmark.triangle").font(.headline)
+        Label(L10n.text("暂时无法载入音乐榜单"), systemImage: "exclamationmark.triangle").font(.headline)
         Button(L10n.text("重试")) { localReloadToken += 1 }
           .frame(minHeight: 44)
           .accessibilityIdentifier("native-music-retry")
@@ -358,13 +358,13 @@ struct NativeMusicAlbumDetailPage: View {
       .modifier(NativeSoftTopScrollEdge())
       .accessibilityIdentifier("native-music-album-scroll")
     }
-    .navigationTitle("专辑详情")
+    .navigationTitle(L10n.text("专辑详情"))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
     .task { await load() }
-    .alert("取消音乐订阅", isPresented: $showsCancelConfirm) {
+    .alert(L10n.text("取消音乐订阅"), isPresented: $showsCancelConfirm) {
       Button(L10n.text("取消订阅"), role: .destructive) { Task { await cancelSubscribe() } }
-      Button("保留", role: .cancel) {}
+      Button(L10n.text("保留"), role: .cancel) {}
     } message: {
       Text("确认取消订阅专辑「\(resolvedTitle)」吗？")
     }
@@ -592,7 +592,7 @@ struct NativeMusicAlbumDetailPage: View {
                   }
                 }
               } label: {
-                Label("播放此曲目", systemImage: "play.fill")
+                Label(L10n.text("播放此曲目"), systemImage: "play.fill")
               }
             }
             if index < tracks.count - 1 {
@@ -786,7 +786,7 @@ struct NativeMusicArtistDetailPage: View {
               .nativeSkeletonShimmer()
 
               VStack(alignment: .leading, spacing: 10) {
-                Text("专辑作品").font(.headline).accessibilityAddTraits(.isHeader)
+                Text(L10n.text("专辑作品")).font(.headline).accessibilityAddTraits(.isHeader)
                 NativePosterGridSkeletonView(
                   columns: columns.count,
                   count: columns.count * 2,

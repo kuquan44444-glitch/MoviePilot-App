@@ -21,12 +21,20 @@
       "value": "Các tập mùa này"
     },
     {
+      "name": "mp_00d6e625",
+      "value": "Làm mới chi tiết"
+    },
+    {
       "name": "mp_00e69bd1",
       "value": "Đã đăng nhập"
     },
     {
       "name": "mp_011c7e01",
       "value": "Bài hát đơn"
+    },
+    {
+      "name": "mp_01488992",
+      "value": "Chưa hỗ trợ mở định dạng tệp này; chỉ hỗ trợ phát âm thanh/video."
     },
     {
       "name": "mp_014b4d16",
@@ -39,6 +47,10 @@
     {
       "name": "mp_015d168b",
       "value": "Thông báo đẩy trên thiết bị này"
+    },
+    {
+      "name": "mp_0173d3cd",
+      "value": "Xóa kênh thông báo này"
     },
     {
       "name": "mp_01826e41",
@@ -89,8 +101,16 @@
       "value": "Ánh sáng cao cấp"
     },
     {
+      "name": "mp_02f8a958",
+      "value": "Danh sách phát"
+    },
+    {
       "name": "mp_03c62efa",
       "value": "Nhúng · %s"
+    },
+    {
+      "name": "mp_03e210a6",
+      "value": "Từ chối"
     },
     {
       "name": "mp_0437116b",
@@ -111,6 +131,10 @@
     {
       "name": "mp_056421f9",
       "value": "Lưu tên"
+    },
+    {
+      "name": "mp_0592e4cd",
+      "value": "Làm mới thông tin mùa này"
     },
     {
       "name": "mp_05c46fa3",
@@ -145,12 +169,44 @@
       "value": "Trang web"
     },
     {
+      "name": "mp_06d4df3e",
+      "value": "Giao diện bảng"
+    },
+    {
+      "name": "mp_0700cca9",
+      "value": "Ứng viên khớp tự động"
+    },
+    {
       "name": "mp_0705816c",
       "value": "Xóa tác vụ"
     },
     {
+      "name": "mp_072af34e",
+      "value": "Thời gian làm nổi bật"
+    },
+    {
+      "name": "mp_072efaae",
+      "value": "Hai mật khẩu không khớp"
+    },
+    {
+      "name": "mp_076065f6",
+      "value": "Xem chi tiết media"
+    },
+    {
+      "name": "mp_07b1e70a",
+      "value": "Nhập số nguyên không âm"
+    },
+    {
       "name": "mp_07c1bdfb",
       "value": "Làm mới trạng thái tài khoản"
+    },
+    {
+      "name": "mp_07e1ea38",
+      "value": "+ Thêm lưu trữ"
+    },
+    {
+      "name": "mp_07fc6802",
+      "value": "Đang tải cấu hình dịch vụ danmaku…"
     },
     {
       "name": "mp_08128200",
@@ -177,6 +233,22 @@
       "value": "Đang đệm file lưu trữ: %s…"
     },
     {
+      "name": "mp_08822d39",
+      "value": "Thử lại tải danh sách trình tải"
+    },
+    {
+      "name": "mp_088836f4",
+      "value": "Ngang"
+    },
+    {
+      "name": "mp_0889c349",
+      "value": "Lớn"
+    },
+    {
+      "name": "mp_08947b00",
+      "value": "Huy hiệu đang phát"
+    },
+    {
       "name": "mp_08dce40f",
       "value": "Hãy nhập số phút nguyên"
     },
@@ -187,6 +259,14 @@
     {
       "name": "mp_0916caca",
       "value": "Đã xóa “%s” khỏi hàng đợi sắp xếp."
+    },
+    {
+      "name": "mp_091ca521",
+      "value": "Lưu trữ"
+    },
+    {
+      "name": "mp_092214ce",
+      "value": "Regex tùy chỉnh…"
     },
     {
       "name": "mp_0933cd7f",
@@ -213,6 +293,10 @@
       "value": "Không kết nối được máy chủ này. Hãy kiểm tra địa chỉ, mạng và trạng thái dịch vụ."
     },
     {
+      "name": "mp_0_100_7de82136",
+      "value": "Nhập số mùa thủ công (0–100)…"
+    },
+    {
       "name": "mp_0_19b148c9",
       "value": "0 nghĩa là không giới hạn"
     },
@@ -229,6 +313,14 @@
       "value": "0 nghĩa là không giới hạn tốc độ"
     },
     {
+      "name": "mp_0_5_7069d8f9",
+      "value": "0,5 giây"
+    },
+    {
+      "name": "mp_0_specials_ab441476",
+      "value": "Mùa 0 (Tập đặc biệt / Specials)"
+    },
+    {
       "name": "mp_0a12f2eb",
       "value": "Tải lại"
     },
@@ -243,6 +335,10 @@
     {
       "name": "mp_0a7c0047",
       "value": "Sao chép đường dẫn đích"
+    },
+    {
+      "name": "mp_0abc1e56",
+      "value": "Menu plugin"
     },
     {
       "name": "mp_0abe26f8",
@@ -285,12 +381,32 @@
       "value": "Không xác nhận được danh tính tài khoản máy chủ hiện tại. Hãy đăng nhập lại."
     },
     {
+      "name": "mp_0db13b58",
+      "value": "Tìm kiếm / đổi tập"
+    },
+    {
       "name": "mp_0dcd0942",
       "value": "Ánh sáng mượt nhẹ"
     },
     {
       "name": "mp_0df05ba1",
       "value": "Không khôi phục được phiên âm thanh hệ thống. Hãy tự tiếp tục phát."
+    },
+    {
+      "name": "mp_0e1842f5",
+      "value": "Chi tiết album"
+    },
+    {
+      "name": "mp_0e8b96b7",
+      "value": "Danh mục hiện tại chưa có đăng ký"
+    },
+    {
+      "name": "mp_0ea262ca",
+      "value": "Độ bo góc thẻ"
+    },
+    {
+      "name": "mp_0eaa71c7",
+      "value": "Đã tải bìa album"
     },
     {
       "name": "mp_0eb7a887",
@@ -317,6 +433,10 @@
       "value": "Không đọc được cài đặt tác vụ thực tế. Hãy thử lại"
     },
     {
+      "name": "mp_0fe6b540",
+      "value": "Nguồn dữ liệu tìm kiếm media"
+    },
+    {
       "name": "mp_0fecb1ba",
       "value": "Tiếp tục nghe"
     },
@@ -333,6 +453,18 @@
       "value": "Nhấn vào mục để chuyển chọn/bỏ chọn"
     },
     {
+      "name": "mp_102d692a",
+      "value": "Nội dung hiển thị"
+    },
+    {
+      "name": "mp_1084e319",
+      "value": "Xác nhận ủy quyền"
+    },
+    {
+      "name": "mp_10_a36b014f",
+      "value": "10 giây"
+    },
+    {
       "name": "mp_10_e4d73412",
       "value": "Tua lại 10 giây"
     },
@@ -347,6 +479,10 @@
     {
       "name": "mp_10e20c82",
       "value": "Dịch vụ đã được khởi tạo. Hãy đăng nhập."
+    },
+    {
+      "name": "mp_10f81f20",
+      "value": "Tìm tập này"
     },
     {
       "name": "mp_112c8584",
@@ -377,6 +513,10 @@
       "value": "Quay lại"
     },
     {
+      "name": "mp_11f5d8c2",
+      "value": "Tìm media, thư viện, nhân vật hoặc bộ sưu tập..."
+    },
+    {
       "name": "mp_1204486f",
       "value": "Trung tâm nhạc"
     },
@@ -393,8 +533,16 @@
       "value": "Lưu độ lệch lên máy chủ"
     },
     {
+      "name": "mp_1275f6fe",
+      "value": "Tên tệp"
+    },
+    {
       "name": "mp_12de74a2",
       "value": "Chưa kết nối"
+    },
+    {
+      "name": "mp_12e178e6",
+      "value": "Lọc theo tên album hoặc nghệ sĩ"
     },
     {
       "name": "mp_12e3972d",
@@ -403,6 +551,10 @@
     {
       "name": "mp_130448bc",
       "value": "Tạm dừng"
+    },
+    {
+      "name": "mp_13143e50",
+      "value": "Khóa màn hình"
     },
     {
       "name": "mp_1350781c",
@@ -425,6 +577,10 @@
       "value": "Đã gửi thông báo thử tới thanh thông báo điện thoại"
     },
     {
+      "name": "mp_14067ad7",
+      "value": "Nội dung bộ sưu tập"
+    },
+    {
       "name": "mp_1434c1dc",
       "value": "Chỉ định khớp khi tìm phim trực tuyến"
     },
@@ -437,6 +593,10 @@
       "value": "Dung lượng từ lớn đến nhỏ"
     },
     {
+      "name": "mp_14ecb8c9",
+      "value": "Thử tải lại"
+    },
+    {
       "name": "mp_14f4d5c3",
       "value": "Album"
     },
@@ -445,8 +605,20 @@
       "value": "Chuyển địa chỉ dịch vụ"
     },
     {
+      "name": "mp_151a243f",
+      "value": "Thống kê bộ nhớ đệm đĩa"
+    },
+    {
       "name": "mp_152d07be",
       "value": "Mã cấp quyền thiết bị đã hết hạn"
+    },
+    {
+      "name": "mp_155fd94c",
+      "value": "Kiểu huy hiệu"
+    },
+    {
+      "name": "mp_157c855c",
+      "value": "Hiện chưa tải được danh sách đăng ký"
     },
     {
       "name": "mp_15_3e0c2a0a",
@@ -455,6 +627,10 @@
     {
       "name": "mp_15af8908",
       "value": "Lấy thông tin phim thất bại"
+    },
+    {
+      "name": "mp_15b59a9c",
+      "value": "Làm nổi bật khi giá trị thay đổi"
     },
     {
       "name": "mp_15cdd697",
@@ -467,6 +643,10 @@
     {
       "name": "mp_163aec91",
       "value": "Nội dung"
+    },
+    {
+      "name": "mp_16439e5d",
+      "value": "Chiến lược tìm bổ sung"
     },
     {
       "name": "mp_1646a8aa",
@@ -497,6 +677,10 @@
       "value": "Điều kiện khớp"
     },
     {
+      "name": "mp_176228fd",
+      "value": "Màu sắc"
+    },
+    {
       "name": "mp_178375d9",
       "value": "Tài khoản hiện tại không có nội dung widget khả dụng."
     },
@@ -513,6 +697,10 @@
       "value": "Tại đây chỉ sửa một trường; giá trị tùy chỉnh đầy đủ có thể nhập ở trang trước."
     },
     {
+      "name": "mp_18181737",
+      "value": "Đồng bộ thư viện"
+    },
+    {
       "name": "mp_1831c346",
       "value": "Đang cài bản cập nhật…"
     },
@@ -525,8 +713,16 @@
       "value": "Thư mục gốc"
     },
     {
+      "name": "mp_187f0d63",
+      "value": "Chưa có lựa chọn"
+    },
+    {
       "name": "mp_1883b092",
       "value": "%s, danh mục trong trang"
+    },
+    {
+      "name": "mp_188d0207",
+      "value": "Media trực tuyến"
     },
     {
       "name": "mp_18b1353a",
@@ -539,6 +735,10 @@
     {
       "name": "mp_1911c530",
       "value": "Nguồn dữ liệu media"
+    },
+    {
+      "name": "mp_191d68f0",
+      "value": "Chọn một tập để vào phát liên tục kiểu rạp phim"
     },
     {
       "name": "mp_19255173",
@@ -581,6 +781,14 @@
       "value": "Cài đặt phông chữ tạm thời không khả dụng. Hãy thử lại."
     },
     {
+      "name": "mp_1_0x_201d5d00",
+      "value": "Tốc độ phát mặc định (chỉ video; âm thanh luôn bắt đầu 1.0x)"
+    },
+    {
+      "name": "mp_1_0x_c6090bad",
+      "value": "Tốc độ thường (1.0x)"
+    },
+    {
       "name": "mp_1_12_9f3386d4",
       "value": "Ví dụ: 1-12"
     },
@@ -591,6 +799,14 @@
     {
       "name": "mp_1_1_d1d3a4ce",
       "value": "Ngày 1 tháng 1 hằng năm"
+    },
+    {
+      "name": "mp_1_5a101618",
+      "value": "1 giây"
+    },
+    {
+      "name": "mp_1_8760_1f6f3da4",
+      "value": "Nhập số giờ nguyên từ 1–8760"
     },
     {
       "name": "mp_1_996309ac",
@@ -613,8 +829,20 @@
       "value": "Mật khẩu đăng nhập"
     },
     {
+      "name": "mp_1a362c1a",
+      "value": "Chế độ hình ảnh mặc định"
+    },
+    {
       "name": "mp_1a5c2087",
       "value": "Đang sắp xếp…"
+    },
+    {
+      "name": "mp_1a8a2d9e",
+      "value": "Chi tiết đầy đủ"
+    },
+    {
+      "name": "mp_1aa61da4",
+      "value": "Đang tải danh sách tập…"
     },
     {
       "name": "mp_1ac7a893",
@@ -629,8 +857,20 @@
       "value": "Nhận diện tên và kiểm tra quy tắc"
     },
     {
+      "name": "mp_1af322e2",
+      "value": "Album tiêu biểu"
+    },
+    {
       "name": "mp_1b036ebe",
       "value": "Hiện không có tác vụ đang tải xuống"
+    },
+    {
+      "name": "mp_1b215fb9",
+      "value": "Để tránh dữ liệu trống ghi đè cấu hình thật trên máy chủ, hệ thống không tạo biểu mẫu giả. Hãy làm mới để thử lại hoặc chuyển sang chế độ xem web."
+    },
+    {
+      "name": "mp_1b268bf6",
+      "value": "Các mùa"
     },
     {
       "name": "mp_1b7b00f5",
@@ -665,6 +905,10 @@
       "value": "Bỏ thay đổi"
     },
     {
+      "name": "mp_1ceeaf25",
+      "value": "Tăng độ rõ giọng nói và đối thoại, xem ban đêm cân bằng hơn"
+    },
+    {
       "name": "mp_1cf36235",
       "value": "Poster và ảnh chụp trang đã lưu đệm trên thiết bị này sẽ bị xóa; dữ liệu máy chủ không bị ảnh hưởng."
     },
@@ -687,6 +931,14 @@
     {
       "name": "mp_1e1c4ea8",
       "value": "Mô-đun đã ẩn sẽ không hiển thị trong trang “Khám phá”, có thể bật lại bất cứ lúc nào."
+    },
+    {
+      "name": "mp_1e1dc6c6",
+      "value": "Tiến độ tập"
+    },
+    {
+      "name": "mp_1e3dd778",
+      "value": "Đang tra cứu thư viện danmaku…"
     },
     {
       "name": "mp_1e6fa7f9",
@@ -725,6 +977,10 @@
       "value": "Chạy bất đồng bộ ở nền"
     },
     {
+      "name": "mp_1fa1a43f",
+      "value": "Đã đăng ký"
+    },
+    {
       "name": "mp_1fc1afc5",
       "value": "Tiếp tục"
     },
@@ -739,6 +995,10 @@
     {
       "name": "mp_2061df73",
       "value": "Danh sách trình tải hiện không khả dụng"
+    },
+    {
+      "name": "mp_20a06985",
+      "value": "Không có nội dung thư viện nào khớp với bộ lọc hiện tại"
     },
     {
       "name": "mp_20a396d9",
@@ -785,8 +1045,20 @@
       "value": "Hãy kiểm tra mục cấu hình đã đánh dấu."
     },
     {
+      "name": "mp_21c91cad",
+      "value": "Chọn trước phụ đề"
+    },
+    {
+      "name": "mp_21d8eddf",
+      "value": "Chưa có ghi nhận tác phẩm đã tham gia"
+    },
+    {
       "name": "mp_21f1e882",
       "value": "Đăng nhập"
+    },
+    {
+      "name": "mp_220e687c",
+      "value": "Cuộn"
     },
     {
       "name": "mp_2229547e",
@@ -849,8 +1121,16 @@
       "value": "Nhóm phát hành / nhóm phụ đề"
     },
     {
+      "name": "mp_24aea4b8",
+      "value": "Bật danmaku"
+    },
+    {
       "name": "mp_24c380e3",
       "value": "Không tải được tùy chọn lưu trữ. Hãy làm mới rồi thử lại"
+    },
+    {
+      "name": "mp_24c5fdf5",
+      "value": "Tốc độ danmaku"
     },
     {
       "name": "mp_24e1b9a7",
@@ -865,12 +1145,20 @@
       "value": "Thời gian sửa đổi (cũ nhất trước)"
     },
     {
+      "name": "mp_2523db3d",
+      "value": "Xem torrent đã tải, đường dẫn media trong thư viện và lối phát trực tiếp"
+    },
+    {
       "name": "mp_252720cc",
       "value": "Xóa phông phụ đề?"
     },
     {
       "name": "mp_256783b7",
       "value": "Bật"
+    },
+    {
+      "name": "mp_25cd4fa8",
+      "value": "Thu gọn điều khiển từ xa"
     },
     {
       "name": "mp_25e74dce",
@@ -889,12 +1177,24 @@
       "value": "Gợi ý plugin · %s"
     },
     {
+      "name": "mp_26497881",
+      "value": "Track mặc định"
+    },
+    {
       "name": "mp_264e364b",
       "value": "Lấy thông tin phim"
     },
     {
+      "name": "mp_26cf9afd",
+      "value": "Tập trước"
+    },
+    {
       "name": "mp_26d6bbe5",
       "value": "Thử lại đọc cài đặt"
+    },
+    {
+      "name": "mp_26f50a23",
+      "value": "Xóa người dùng này"
     },
     {
       "name": "mp_26ffe55b",
@@ -905,16 +1205,32 @@
       "value": "Không nhận diện được phần giới thiệu."
     },
     {
+      "name": "mp_270f8595",
+      "value": "Liên kết kênh nhắn tin cá nhân"
+    },
+    {
       "name": "mp_2734d825",
       "value": "Chụp ảnh hoặc quay video"
+    },
+    {
+      "name": "mp_2738aee6",
+      "value": "Xóa cấu hình máy chủ media này?"
     },
     {
       "name": "mp_273926ce",
       "value": "Hiển thị tên media"
     },
     {
+      "name": "mp_2747969e",
+      "value": "Đồng bộ sang cài đặt toàn cục của trình tải"
+    },
+    {
       "name": "mp_2765af1b",
       "value": "Tải trang trước"
+    },
+    {
+      "name": "mp_279dd70f",
+      "value": "Đang tải tuyển tập của ca sĩ…"
     },
     {
       "name": "mp_27a14feb",
@@ -949,8 +1265,16 @@
       "value": "Gợi ý phổ biến"
     },
     {
+      "name": "mp_286f6c1c",
+      "value": "Ánh xạ đường dẫn"
+    },
+    {
       "name": "mp_287bcbe0",
       "value": "Nhập token thủ công"
+    },
+    {
+      "name": "mp_2882281b",
+      "value": "Bộ lọc loại thư viện media"
     },
     {
       "name": "mp_28846eb2",
@@ -973,8 +1297,16 @@
       "value": "Ngắt kết nối"
     },
     {
+      "name": "mp_28febba2",
+      "value": "Thực thi"
+    },
+    {
       "name": "mp_2918633a",
       "value": "Khám phá"
+    },
+    {
+      "name": "mp_291c8993",
+      "value": "Xóa cấu hình này"
     },
     {
       "name": "mp_295d363d",
@@ -985,12 +1317,28 @@
       "value": "Độ phổ biến"
     },
     {
+      "name": "mp_298e152f",
+      "value": "Đặt lại bộ lọc"
+    },
+    {
       "name": "mp_29b71a2f",
       "value": "Tên thư mục không được chứa ký tự phân tách đường dẫn"
     },
     {
       "name": "mp_29bbce3e",
       "value": "Cực quang biển sâu"
+    },
+    {
+      "name": "mp_2_0x_6972dc54",
+      "value": "Đang phát tốc độ 2.0x"
+    },
+    {
+      "name": "mp_2_51989504",
+      "value": "2 giây"
+    },
+    {
+      "name": "mp_2a545de6",
+      "value": "Đăng ký và làm mới"
     },
     {
       "name": "mp_2a73ffdf",
@@ -1001,12 +1349,20 @@
       "value": "Kiểm tra cập nhật thất bại. Hãy kiểm tra proxy cập nhật hoặc mạng rồi thử lại"
     },
     {
+      "name": "mp_2ac0affd",
+      "value": "Xóa từ khóa lọc"
+    },
+    {
       "name": "mp_2ac5edea",
       "value": "Không tải được tùy chọn lưu trữ"
     },
     {
       "name": "mp_2af06d6a",
       "value": "Xác nhận thực thi phân loại theo nguồn"
+    },
+    {
+      "name": "mp_2af6febd",
+      "value": "Không truy cập được đường dẫn đĩa gốc, đang phát như video thông thường"
     },
     {
       "name": "mp_2b0dc614",
@@ -1065,6 +1421,10 @@
       "value": "Kết nối thất bại"
     },
     {
+      "name": "mp_2c4aa20e",
+      "value": "Chưa cấu hình lưu trữ, nhấn + Thêm lưu trữ ở góc phải trên để thêm lưu trữ cục bộ hoặc đám mây"
+    },
+    {
       "name": "mp_2c788eb0",
       "value": "Hãy nhập số hữu hạn"
     },
@@ -1077,6 +1437,14 @@
       "value": "Có poster"
     },
     {
+      "name": "mp_2cc528bf",
+      "value": "Chưa có đăng ký phù hợp"
+    },
+    {
+      "name": "mp_2ce15510",
+      "value": "Đã phát"
+    },
+    {
       "name": "mp_2d526151",
       "value": "Tải xuống chưa hoàn tất"
     },
@@ -1087,6 +1455,18 @@
     {
       "name": "mp_2e151582",
       "value": "Đang tải poster"
+    },
+    {
+      "name": "mp_2e2ea180",
+      "value": "Có thể bạn cũng thích"
+    },
+    {
+      "name": "mp_2e4c91ac",
+      "value": "Quy tắc đăng ký phim bộ mặc định"
+    },
+    {
+      "name": "mp_2e58a0e9",
+      "value": "Sửa quy tắc đăng ký theo dõi"
     },
     {
       "name": "mp_2e728a38",
@@ -1113,6 +1493,10 @@
       "value": "Chuyển"
     },
     {
+      "name": "mp_2f17ec14",
+      "value": "Kết quả tìm kiếm"
+    },
+    {
       "name": "mp_2f319001",
       "value": "Nhạc phổ biến"
     },
@@ -1129,12 +1513,20 @@
       "value": "Loại bỏ"
     },
     {
+      "name": "mp_2f7be3eb",
+      "value": "Thứ tự plugin"
+    },
+    {
       "name": "mp_2fb28563",
       "value": "Yêu cầu sắp xếp thất bại: %s"
     },
     {
       "name": "mp_2ff7d8aa",
       "value": "Duyệt và cài tiện ích mở rộng cộng đồng"
+    },
+    {
+      "name": "mp_30018710",
+      "value": "Quy tắc đăng ký nhạc mặc định"
     },
     {
       "name": "mp_30196140",
@@ -1181,6 +1573,10 @@
       "value": "Tối"
     },
     {
+      "name": "mp_314e9fbf",
+      "value": "Xóa bản ghi ủy quyền này"
+    },
+    {
       "name": "mp_31666400",
       "value": "Không đưa tài khoản hoặc mật khẩu vào địa chỉ. Hãy đăng nhập an toàn sau khi kết nối."
     },
@@ -1189,8 +1585,20 @@
       "value": "Tác vụ"
     },
     {
+      "name": "mp_317cce70",
+      "value": "Khử trùng lặp"
+    },
+    {
+      "name": "mp_318ea18e",
+      "value": "Xóa tìm kiếm"
+    },
+    {
       "name": "mp_31961ac9",
       "value": "Bản cài đặt hiện tại đã hủy ghép nối."
+    },
+    {
+      "name": "mp_3196ff2f",
+      "value": "Thu gọn thành thanh phát mini nổi khi quay lại"
     },
     {
       "name": "mp_31aa8066",
@@ -1205,12 +1613,20 @@
       "value": "Đĩa Blu-ray"
     },
     {
+      "name": "mp_325fbb84",
+      "value": "Bản sao"
+    },
+    {
       "name": "mp_327d59b5",
       "value": "Đang tải xuống"
     },
     {
       "name": "mp_32_bae478a7",
       "value": "Hãy nhập số phút nguyên (trong phạm vi số nguyên 32-bit)"
+    },
+    {
+      "name": "mp_32ac1307",
+      "value": "Bật huy hiệu đang phát"
     },
     {
       "name": "mp_32b754b9",
@@ -1221,12 +1637,28 @@
       "value": "Kết nối trực tiếp mạng nội bộ"
     },
     {
+      "name": "mp_32d17e92",
+      "value": "Tìm mùa này"
+    },
+    {
+      "name": "mp_32e38637",
+      "value": "Tự ưu tiên rãnh phụ đề tiếng Trung giản thể/phồn thể khi bắt đầu phát"
+    },
+    {
+      "name": "mp_32eeb186",
+      "value": "Cập nhật lên phiên bản mới nhất"
+    },
+    {
       "name": "mp_33236a45",
       "value": "Để trống nếu không sửa"
     },
     {
       "name": "mp_33246f6a",
       "value": "Hoàn tất"
+    },
+    {
+      "name": "mp_33292ab3",
+      "value": "Khởi động lại và cài đặt"
     },
     {
       "name": "mp_332d4e54",
@@ -1237,12 +1669,20 @@
       "value": "Máy chủ hiện tại chưa bật passkey gốc."
     },
     {
+      "name": "mp_33989b89",
+      "value": "Điều kiện mở khóa và bản ghi đóng góp"
+    },
+    {
       "name": "mp_33a51c57",
       "value": "Sau khi xác nhận chỉ xóa bản ghi trong máy chủ hiện tại; khóa trong trình quản lý mật khẩu hệ thống có thể xóa riêng."
     },
     {
       "name": "mp_33b6a458",
       "value": "Dịch vụ tạm thời không khả dụng, đang tự thử lại…"
+    },
+    {
+      "name": "mp_34085051",
+      "value": "Chi tiết thư viện media"
     },
     {
       "name": "mp_342c27e7",
@@ -1265,6 +1705,14 @@
       "value": "Còn trống %s"
     },
     {
+      "name": "mp_34ae376b",
+      "value": "Chọn phiên bản để phát"
+    },
+    {
+      "name": "mp_34f14b0c",
+      "value": "Trên phải"
+    },
+    {
       "name": "mp_34f7dc93",
       "value": "Nhận diện tự động"
     },
@@ -1277,6 +1725,10 @@
       "value": "Yêu cầu quá thường xuyên. Hãy thử lại sau."
     },
     {
+      "name": "mp_35879f65",
+      "value": "Nguồn dữ liệu chưa cung cấp danh sách tập của mùa này."
+    },
+    {
       "name": "mp_35888510",
       "value": "Không mở được widget này. Hãy kiểm tra quyền tài khoản hiện tại hoặc bật lại hồ sơ."
     },
@@ -1285,12 +1737,28 @@
       "value": "Xem toàn bộ khám phá theo danh mục"
     },
     {
+      "name": "mp_3618a5d6",
+      "value": "Xóa máy chủ media này"
+    },
+    {
+      "name": "mp_363f06f8",
+      "value": "Tìm ngay"
+    },
+    {
       "name": "mp_363fa37e",
       "value": "Thêm widget"
     },
     {
+      "name": "mp_36487031",
+      "value": "Hủy liên kết và khôi phục khớp tự động"
+    },
+    {
       "name": "mp_365b0a07",
       "value": "Bộ lọc hiện tại: %s"
+    },
+    {
+      "name": "mp_3679e201",
+      "value": "Làm mới trạng thái tệp"
     },
     {
       "name": "mp_368edb50",
@@ -1305,8 +1773,16 @@
       "value": "Đã tạo mã ghép nối; sau khi hoàn tất ghép nối trang web màn hình chính có thể gửi thông báo thử."
     },
     {
+      "name": "mp_36e6b468",
+      "value": "Nhãn chữ"
+    },
+    {
       "name": "mp_36ec2fad",
       "value": "Lối vào thường dùng"
+    },
+    {
+      "name": "mp_3735ab61",
+      "value": "Cài đặt nguồn khám phá"
     },
     {
       "name": "mp_374db7d1",
@@ -1315,6 +1791,14 @@
     {
       "name": "mp_3755f56f",
       "value": "Xóa"
+    },
+    {
+      "name": "mp_375f1cad",
+      "value": "Quyền phê duyệt và chỉnh sửa"
+    },
+    {
+      "name": "mp_377d5e6e",
+      "value": "Tự động nâng cấp bản"
     },
     {
       "name": "mp_37dea08b",
@@ -1369,6 +1853,10 @@
       "value": "Hãy nhập mã xác thực của ứng dụng xác thực."
     },
     {
+      "name": "mp_395b985a",
+      "value": "Kích thước bảng"
+    },
+    {
       "name": "mp_398aa996",
       "value": "Chưa xác nhận được phân loại. Hãy xem trước lại"
     },
@@ -1377,8 +1865,24 @@
       "value": "Đã tái sử dụng"
     },
     {
+      "name": "mp_39d83998",
+      "value": "Mở trang phát trong trình duyệt"
+    },
+    {
+      "name": "mp_39dfd33c",
+      "value": "Xem bản tải và tệp thư viện liên quan"
+    },
+    {
+      "name": "mp_39fd1c21",
+      "value": "Chưa xác nhận dọn bản chuyển mã cũ"
+    },
+    {
       "name": "mp_3_3eb12c9a",
       "value": "Torrent mới thêm hoặc nội dung tải theo đăng ký theo dõi sẽ hiển thị tại đây theo thời gian thực (tự làm mới mỗi 3 giây)."
+    },
+    {
+      "name": "mp_3_453c0c2a",
+      "value": "3 giây"
     },
     {
       "name": "mp_3a0fab49",
@@ -1389,8 +1893,28 @@
       "value": "Đã cấp quyền"
     },
     {
+      "name": "mp_3a2f84ec",
+      "value": "Lời bài hát đồng bộ"
+    },
+    {
+      "name": "mp_3a481bc7",
+      "value": "Tiếp tục chỉnh sửa"
+    },
+    {
+      "name": "mp_3a60e12f",
+      "value": "Đặt lại dữ liệu plugin?"
+    },
+    {
+      "name": "mp_3a6e607f",
+      "value": "Ủy quyền"
+    },
+    {
       "name": "mp_3a81536e",
       "value": "Thử lại thực thi phân loại"
+    },
+    {
+      "name": "mp_3a8ea504",
+      "value": "Thêm từ chặn"
     },
     {
       "name": "mp_3a9710f2",
@@ -1405,8 +1929,24 @@
       "value": "Bộ lưu trữ hoặc phiên bản máy chủ hiện tại không hỗ trợ phát trực tuyến “%s”. Hãy nâng cấp máy chủ hoặc kiểm tra cấu hình lưu trữ"
     },
     {
+      "name": "mp_3aad7541",
+      "value": "Kiểm tra kết nối mạng hoặc nhấn Thử lại"
+    },
+    {
+      "name": "mp_3ab93ccd",
+      "value": "Xóa trình tải"
+    },
+    {
       "name": "mp_3ac4649d",
       "value": "Xác nhận xóa “%s”? Hãy chọn phạm vi file cần dọn đồng bộ:"
+    },
+    {
+      "name": "mp_3b811588",
+      "value": "Token"
+    },
+    {
+      "name": "mp_3bae626d",
+      "value": "Hãy đăng nhập dịch vụ trước."
     },
     {
       "name": "mp_3be4ccb2",
@@ -1433,6 +1973,18 @@
       "value": "Phim truyền hình điện ảnh"
     },
     {
+      "name": "mp_3c96fd9d",
+      "value": "Không có media nào khớp với bộ lọc hiện tại"
+    },
+    {
+      "name": "mp_3cc7a5af",
+      "value": "Đã khóa"
+    },
+    {
+      "name": "mp_3ce422a5",
+      "value": "Nhấn Tìm kiếm ở thanh dưới để thêm phim, hoặc Quảng trường đăng ký ở góc trái để xem chia sẻ nổi bật."
+    },
+    {
       "name": "mp_3d014f36",
       "value": "Hàng đợi sắp xếp hiện đang rảnh; nội dung tải xong mới sẽ tự vào hàng đợi để nhận diện và lấy thông tin."
     },
@@ -1451,6 +2003,14 @@
     {
       "name": "mp_3d813453",
       "value": "Đặt lại"
+    },
+    {
+      "name": "mp_3d8d2b5f",
+      "value": "Không tự động"
+    },
+    {
+      "name": "mp_3dd5429e",
+      "value": "Hình ảnh đã vừa khung"
     },
     {
       "name": "mp_3dec7f67",
@@ -1477,6 +2037,10 @@
       "value": "Dọn đích cũ và sắp xếp lại"
     },
     {
+      "name": "mp_3e8b76c8",
+      "value": "Xóa đăng ký này"
+    },
+    {
       "name": "mp_3ed4150b",
       "value": "Đã ngắt kết nối"
     },
@@ -1497,8 +2061,20 @@
       "value": "Thời lượng bỏ qua"
     },
     {
+      "name": "mp_3f404689",
+      "value": "Dưới trái"
+    },
+    {
+      "name": "mp_3f6f812d",
+      "value": "Đã xem"
+    },
+    {
       "name": "mp_3f8d8bf6",
       "value": "Thành viên thường"
+    },
+    {
+      "name": "mp_3f9c50b9",
+      "value": "Mới và đã sửa"
     },
     {
       "name": "mp_3fa69858",
@@ -1513,6 +2089,22 @@
       "value": "Bật thông báo hệ thống"
     },
     {
+      "name": "mp_3fdf3c85",
+      "value": "Làm dịu lớp sáng phía trên theo bảng màu HarmonyOS hiện tại"
+    },
+    {
+      "name": "mp_3fe9a74f",
+      "value": "Khởi động lại và cài ngay"
+    },
+    {
+      "name": "mp_40197eba",
+      "value": "Chế độ quét"
+    },
+    {
+      "name": "mp_404dd96e",
+      "value": "Trạng thái từ kết quả kiểm tra phía máy chủ. Tải và cài đặt đều do máy chủ thực hiện; cài đặt sẽ khởi động lại dịch vụ và ngắt kết nối ngắn."
+    },
+    {
       "name": "mp_40750b8f",
       "value": "Chỉ file"
     },
@@ -1523,6 +2115,10 @@
     {
       "name": "mp_40bbd75c",
       "value": "Độ lệch số tập"
+    },
+    {
+      "name": "mp_40efaca9",
+      "value": "Đang tải phụ đề…"
     },
     {
       "name": "mp_40fc30c6",
@@ -1537,8 +2133,16 @@
       "value": "Xóa sạch bộ nhớ đệm bình luận chạy"
     },
     {
+      "name": "mp_41bbd532",
+      "value": "Quy tắc đăng ký phim mặc định"
+    },
+    {
       "name": "mp_41e5243e",
       "value": "Thư mục"
+    },
+    {
+      "name": "mp_41ffd73f",
+      "value": "Nhấn quay lại ở màn hình âm thanh sẽ thu về thanh mini dưới cùng, không ngắt phát"
     },
     {
       "name": "mp_4204338b",
@@ -1565,8 +2169,16 @@
       "value": "Bật dịch vụ proxy bình luận chạy"
     },
     {
+      "name": "mp_42c3d7fd",
+      "value": "← Quay lại danh sách tác phẩm"
+    },
+    {
       "name": "mp_4304c8d4",
       "value": "Thời gian thực thi theo múi giờ của máy chủ và plugin."
+    },
+    {
+      "name": "mp_435b2d89",
+      "value": "Phía dưới"
     },
     {
       "name": "mp_435c5259",
@@ -1605,6 +2217,14 @@
       "value": "Máy chủ hiện tại tạm thời chưa bật hỗ trợ passkey gốc cho nền tảng này."
     },
     {
+      "name": "mp_450e3f18",
+      "value": "Chọn nguồn tìm kiếm"
+    },
+    {
+      "name": "mp_45289c96",
+      "value": "Hãy chuyển sang bảng xếp hạng nhạc khác hoặc kéo xuống để làm mới."
+    },
+    {
       "name": "mp_45561b8a",
       "value": "Vị trí lưu"
     },
@@ -1619,6 +2239,10 @@
     {
       "name": "mp_4584cd2c",
       "value": "Tên file mới"
+    },
+    {
+      "name": "mp_459cd823",
+      "value": "Thông báo hệ thống đang tắt. Hãy cho phép thông báo trong cài đặt hệ thống."
     },
     {
       "name": "mp_45b9874b",
@@ -1649,8 +2273,16 @@
       "value": "Chưa được cấp quyền máy ảnh hoặc micrô"
     },
     {
+      "name": "mp_465efd12",
+      "value": "Chỉ định mùa"
+    },
+    {
       "name": "mp_46602a26",
       "value": "Xác định xóa tác vụ “%s” cùng file nguồn của nó khỏi trình tải “%s”? Thao tác này không thể hoàn tác."
+    },
+    {
+      "name": "mp_46b2749c",
+      "value": "Làm mới lịch sử đăng ký"
     },
     {
       "name": "mp_46e63764",
@@ -1659,6 +2291,10 @@
     {
       "name": "mp_46e66f63",
       "value": "Phiên bản hiện tại"
+    },
+    {
+      "name": "mp_46e672a8",
+      "value": "Nhãn tải xuống"
     },
     {
       "name": "mp_46ecac29",
@@ -1679,6 +2315,14 @@
     {
       "name": "mp_4771a689",
       "value": "Xóa bản ghi, file nguồn và file thư viện media"
+    },
+    {
+      "name": "mp_47b1abc6",
+      "value": "Nền ánh sáng chuyển động"
+    },
+    {
+      "name": "mp_47ba684c",
+      "value": "Vừa màn hình"
     },
     {
       "name": "mp_48316b8e",
@@ -1717,12 +2361,36 @@
       "value": "Huy chương cộng đồng"
     },
     {
+      "name": "mp_498ddf2b",
+      "value": "Thứ tự ưu tiên tìm kiếm"
+    },
+    {
       "name": "mp_49c9780b",
       "value": "Không xác nhận được cài đặt tác vụ. Hãy làm mới rồi thử lại"
     },
     {
+      "name": "mp_49deaf7d",
+      "value": "File"
+    },
+    {
+      "name": "mp_4_4cb51794",
+      "value": "4 giây"
+    },
+    {
+      "name": "mp_4a1ae3cd",
+      "value": "Trắng"
+    },
+    {
+      "name": "mp_4a8bb8ab",
+      "value": "Chế độ hiển thị"
+    },
+    {
       "name": "mp_4a9676ba",
       "value": "Nhập phông chữ"
+    },
+    {
+      "name": "mp_4ac2c968",
+      "value": "Khoảng cách tìm kiếm (giờ)"
     },
     {
       "name": "mp_4ad838e2",
@@ -1777,8 +2445,16 @@
       "value": "Tạm thời không đọc được"
     },
     {
+      "name": "mp_4c367967",
+      "value": "Quy tắc lọc và nhận diện nâng cao"
+    },
+    {
       "name": "mp_4c3e1c16",
       "value": "Tên thư mục mới"
+    },
+    {
+      "name": "mp_4c4fa6da",
+      "value": "Chất lượng nhạc và nâng cấp bản"
     },
     {
       "name": "mp_4c83e11c",
@@ -1829,6 +2505,10 @@
       "value": "Cũ nhất trước"
     },
     {
+      "name": "mp_4e3dcc2b",
+      "value": "Hiện lối vào trợ lý AI nổi kéo thả tự do trên màn hình chính"
+    },
+    {
       "name": "mp_4e9e7c57",
       "value": "Vị trí lưu và danh mục"
     },
@@ -1853,8 +2533,16 @@
       "value": "%s, %s"
     },
     {
+      "name": "mp_4f40bbb3",
+      "value": "Tập phim"
+    },
+    {
       "name": "mp_4f4e3344",
       "value": "Quay lại menu cấp trên"
+    },
+    {
+      "name": "mp_4f55ee1e",
+      "value": "Chi tiết"
     },
     {
       "name": "mp_4f59fb2f",
@@ -1893,8 +2581,20 @@
       "value": "Xóa bản ghi và file nguồn"
     },
     {
+      "name": "mp_5009cb2e",
+      "value": "Theo thư mục tải xuống của hệ thống"
+    },
+    {
+      "name": "mp_500caa74",
+      "value": "Chiếu màn hình và AirPlay"
+    },
+    {
       "name": "mp_5020d33a",
       "value": "Nhận diện lại"
+    },
+    {
+      "name": "mp_504ebc36",
+      "value": "Làm mới chi tiết tệp"
     },
     {
       "name": "mp_5053e7a8",
@@ -1921,12 +2621,24 @@
       "value": "Đã sao chép mã ghép nối. Hãy dán vào trang thông báo trên màn hình chính."
     },
     {
+      "name": "mp_50e2cf5b",
+      "value": "Gỡ plugin này"
+    },
+    {
+      "name": "mp_51036ad4",
+      "value": "Không có mục media nào phù hợp"
+    },
+    {
       "name": "mp_513189d7",
       "value": "Lịch phát sóng phim đang theo dõi"
     },
     {
       "name": "mp_513c1c63",
       "value": "Biểu thức"
+    },
+    {
+      "name": "mp_513ce494",
+      "value": "Chiếu màn hình và thiết bị đầu ra"
     },
     {
       "name": "mp_5156d0c2",
@@ -1965,6 +2677,14 @@
       "value": "Nhận diện thông minh thất bại"
     },
     {
+      "name": "mp_52bc5284",
+      "value": "Bài hát trong album"
+    },
+    {
+      "name": "mp_52c212db",
+      "value": "Thời gian hiển thị"
+    },
+    {
       "name": "mp_52c9bac7",
       "value": "Đồng thời xóa bản ghi, file nguồn và file đích"
     },
@@ -1989,12 +2709,20 @@
       "value": "Xóa passkey"
     },
     {
+      "name": "mp_53e0027b",
+      "value": "Xem trang metadata phim"
+    },
+    {
       "name": "mp_53e32830",
       "value": "Không bắt buộc"
     },
     {
       "name": "mp_54a45c1f",
       "value": "Trình tải “%s” hiện không có torrent đang hoạt động; có thể chuyển sang tất cả trình tải ở góc trên bên phải."
+    },
+    {
+      "name": "mp_55a04b58",
+      "value": "Chưa đặt"
     },
     {
       "name": "mp_55a8b99f",
@@ -2009,8 +2737,28 @@
       "value": "Phát nội dung chính"
     },
     {
+      "name": "mp_560c03c3",
+      "value": "Tải thất bại, chạm để thử lại"
+    },
+    {
       "name": "mp_564901bc",
       "value": "Đã tạo thư mục “%s”."
+    },
+    {
+      "name": "mp_564e6ec6",
+      "value": "Mở trong máy chủ media bên ngoài"
+    },
+    {
+      "name": "mp_5666f391",
+      "value": "Phát hoặc tạm dừng"
+    },
+    {
+      "name": "mp_567a4c84",
+      "value": "Trạng thái thiết bị"
+    },
+    {
+      "name": "mp_567c1e44",
+      "value": "Thao tác thông báo không được hỗ trợ."
     },
     {
       "name": "mp_567cb450",
@@ -2033,8 +2781,20 @@
       "value": "Đã tái sử dụng đăng ký theo dõi “%s”"
     },
     {
+      "name": "mp_57523737",
+      "value": "Trình phát toàn màn hình và thanh mini tự đổi màu theo bìa"
+    },
+    {
       "name": "mp_5799d90a",
       "value": "Tự động (theo cấu hình thư mục)"
+    },
+    {
+      "name": "mp_57c3a66a",
+      "value": "Sắp phát tập tiếp theo"
+    },
+    {
+      "name": "mp_57ec8dec",
+      "value": "Bài trước"
     },
     {
       "name": "mp_57fce0c4",
@@ -2045,8 +2805,20 @@
       "value": "Phim điện ảnh Douban"
     },
     {
+      "name": "mp_581821c9",
+      "value": "Màu chữ tùy chỉnh"
+    },
+    {
       "name": "mp_58421bd3",
       "value": "Tạm thời không bật được hình trong hình. Hãy chờ video bắt đầu phát rồi thử lại."
+    },
+    {
+      "name": "mp_5849000b",
+      "value": "Đặt lại dữ liệu plugin"
+    },
+    {
+      "name": "mp_588d1704",
+      "value": "Menu thư viện media"
     },
     {
       "name": "mp_58ce18ea",
@@ -2055,6 +2827,10 @@
     {
       "name": "mp_58d5873b",
       "value": "Nhân phát"
+    },
+    {
+      "name": "mp_58f79346",
+      "value": "Hiện chưa đọc được quy tắc đăng ký"
     },
     {
       "name": "mp_591f3aa5",
@@ -2085,6 +2861,14 @@
       "value": "Đang khớp bình luận chạy…"
     },
     {
+      "name": "mp_59d67892",
+      "value": "Kiểm tra cập nhật"
+    },
+    {
+      "name": "mp_59f6f57b",
+      "value": "Kiểu thanh điều hướng dưới"
+    },
+    {
       "name": "mp_5_31dad6cc",
       "value": "Tạo mã ghép nối liên kết kênh 5 phút"
     },
@@ -2097,12 +2881,32 @@
       "value": "Mã ghép nối 5 phút"
     },
     {
+      "name": "mp_5_e84b5425",
+      "value": "5 giây"
+    },
+    {
+      "name": "mp_5a3855ca",
+      "value": "Cột mốc thăng hạng"
+    },
+    {
+      "name": "mp_5a428ff7",
+      "value": "Chọn kênh thông báo"
+    },
+    {
       "name": "mp_5a60ab93",
       "value": "Tạm thời chưa có gợi ý phổ biến"
     },
     {
       "name": "mp_5a781bec",
       "value": "Tiếp tục nghe?"
+    },
+    {
+      "name": "mp_5a7e9da4",
+      "value": "Chế độ xem lời toàn màn hình"
+    },
+    {
+      "name": "mp_5aadf3ad",
+      "value": "Sao chép lệnh"
     },
     {
       "name": "mp_5aeba377",
@@ -2141,6 +2945,14 @@
       "value": "Thêm passkey"
     },
     {
+      "name": "mp_5c4db22d",
+      "value": "Chiếu màn hình và chuyển âm thanh"
+    },
+    {
+      "name": "mp_5c69e0f3",
+      "value": "Chi tiết media"
+    },
+    {
       "name": "mp_5c8a9476",
       "value": "Bản cài đặt hiện tại"
     },
@@ -2149,20 +2961,40 @@
       "value": "Giới hạn tốc độ và seed"
     },
     {
+      "name": "mp_5cbb7475",
+      "value": "Hình ảnh đã phủ đầy"
+    },
+    {
       "name": "mp_5ccb4684",
       "value": "Nhấn để tìm tên phim"
+    },
+    {
+      "name": "mp_5d135cf6",
+      "value": "Thiết lập sẵn chất lượng, nâng cấp trọn mùa và hộp sửa khi đăng ký"
     },
     {
       "name": "mp_5d581564",
       "value": "Thu gọn"
     },
     {
+      "name": "mp_5d7886a4",
+      "value": "Media hiện tại có rãnh âm thanh chính mặc định, chưa có rãnh khác để chuyển"
+    },
+    {
       "name": "mp_5d9fd0a8",
       "value": "Cài đặt tác vụ tải xuống"
     },
     {
+      "name": "mp_5dc366ea",
+      "value": "Thử lại tải danh sách máy chủ media"
+    },
+    {
       "name": "mp_5e308f6f",
       "value": "Media trên thiết bị này"
+    },
+    {
+      "name": "mp_5e47977c",
+      "value": "Giới thiệu album"
     },
     {
       "name": "mp_5e5103e0",
@@ -2175,6 +3007,10 @@
     {
       "name": "mp_5e8c6fba",
       "value": "%s\nThông tin đăng nhập, trạng thái đăng nhập và dữ liệu web đã lưu của máy chủ này sẽ bị xóa."
+    },
+    {
+      "name": "mp_5e927fb5",
+      "value": "Chưa có tập phù hợp với bộ lọc hiện tại"
     },
     {
       "name": "mp_5ea2e0cd",
@@ -2205,8 +3041,16 @@
       "value": "Đăng ký theo dõi đã hoàn tất sẽ hiển thị tại đây"
     },
     {
+      "name": "mp_5fda817f",
+      "value": "Mở khóa màn hình"
+    },
+    {
       "name": "mp_600c360b",
       "value": "Đang nhận diện “%s”…"
+    },
+    {
+      "name": "mp_60_81ede71d",
+      "value": "Gọn 60%"
     },
     {
       "name": "mp_60e1e91d",
@@ -2237,6 +3081,10 @@
       "value": "Cỡ chữ"
     },
     {
+      "name": "mp_615609e1",
+      "value": "Xóa bộ đệm"
+    },
+    {
       "name": "mp_6158ff4d",
       "value": "Tìm và chọn media"
     },
@@ -2251,6 +3099,10 @@
     {
       "name": "mp_62490685",
       "value": "Thư mục hiện tại đang trống"
+    },
+    {
+      "name": "mp_62813f5a",
+      "value": "Bỏ hiệu ứng chữ và định vị, hiển thị bằng một phông gọn gàng thống nhất"
     },
     {
       "name": "mp_62bb65b1",
@@ -2333,6 +3185,14 @@
       "value": "Xanh sông Nhã Xuyên"
     },
     {
+      "name": "mp_65514b6d",
+      "value": "Đóng phát nhạc"
+    },
+    {
+      "name": "mp_65847e51",
+      "value": "Quay lại danh sách tác phẩm"
+    },
+    {
       "name": "mp_65a876f5",
       "value": "Phản hồi dịch vụ thông báo không hợp lệ."
     },
@@ -2357,6 +3217,14 @@
       "value": "Đặt tên gợi ý theo nhận diện thông minh"
     },
     {
+      "name": "mp_665ea633",
+      "value": "Chế độ lặp"
+    },
+    {
+      "name": "mp_668d8bff",
+      "value": "Video hiện tại chỉ có một rãnh âm thanh"
+    },
+    {
       "name": "mp_66b4e346",
       "value": "Giật gân"
     },
@@ -2373,12 +3241,20 @@
       "value": "Tạm thời chưa có dữ liệu biểu đồ"
     },
     {
+      "name": "mp_66e5e89c",
+      "value": "Bộ sưu tập này chưa có tác phẩm liên quan"
+    },
+    {
       "name": "mp_66efa37e",
       "value": "Hãy chờ trang đăng nhập và tải xong."
     },
     {
       "name": "mp_6702d4c9",
       "value": "Không tạo được thư mục"
+    },
+    {
+      "name": "mp_6735f9d3",
+      "value": "Tải lại plugin"
     },
     {
       "name": "mp_67842d71",
@@ -2401,12 +3277,28 @@
       "value": "Chọn ngôn ngữ giao diện"
     },
     {
+      "name": "mp_687fcaf4",
+      "value": "Quản lý danh mục tự động"
+    },
+    {
+      "name": "mp_6896fc71",
+      "value": "Đưa phông xuống"
+    },
+    {
       "name": "mp_68a38ff4",
       "value": "Thông báo này thuộc máy chủ hoặc tài khoản khác. Hãy chuyển sang rồi xem trung tâm thông báo."
     },
     {
       "name": "mp_68e23f90",
       "value": "Chọn giá trị"
+    },
+    {
+      "name": "mp_68ff8b85",
+      "value": "Thu gọn thành thanh nhạc mini"
+    },
+    {
+      "name": "mp_690c65ec",
+      "value": "Phê duyệt và quyền"
     },
     {
       "name": "mp_690dc083",
@@ -2425,8 +3317,16 @@
       "value": "Xóa địa chỉ"
     },
     {
+      "name": "mp_69fe4310",
+      "value": "Tỷ lệ hình ảnh mặc định"
+    },
+    {
       "name": "mp_6_50_api_key_f3631cf2",
       "value": "Mật khẩu dài 6–50 ký tự, gồm ít nhất hai loại trong chữ, số và ký hiệu. API Key chỉ được gửi tới dịch vụ này."
+    },
+    {
+      "name": "mp_6_806e6326",
+      "value": "6 giây"
     },
     {
       "name": "mp_6_acc819f9",
@@ -2445,6 +3345,10 @@
       "value": "Chưa xác nhận được kết quả lưu. Hãy kiểm tra dữ liệu nhập hoặc đọc lại tác vụ"
     },
     {
+      "name": "mp_6a266e09",
+      "value": "Chất lượng hình ảnh và nâng cấp bản"
+    },
+    {
       "name": "mp_6a283e04",
       "value": "Ghi đè file đích tương ứng với lịch sử"
     },
@@ -2461,8 +3365,20 @@
       "value": "Mục thành công sẽ không nhận diện lại; mục thất bại có thể nhấn dấu chéo bên trái để thử lại riêng."
     },
     {
+      "name": "mp_6ae20950",
+      "value": "Phát video"
+    },
+    {
       "name": "mp_6ae52c1c",
       "value": "Đã tắt giữ chạy nền khi khóa màn hình"
+    },
+    {
+      "name": "mp_6ae7cc66",
+      "value": "Phụ đề ngoài tải thất bại, nhấn Thử lại trong menu"
+    },
+    {
+      "name": "mp_6aed7c48",
+      "value": "Liên kết"
     },
     {
       "name": "mp_6af274b8",
@@ -2477,6 +3393,14 @@
       "value": "Đã gửi lệnh tạm dừng tải xuống."
     },
     {
+      "name": "mp_6b26695e",
+      "value": "Vai trò"
+    },
+    {
+      "name": "mp_6b320379",
+      "value": "Chuyển thiết bị đầu ra âm thanh"
+    },
+    {
       "name": "mp_6b576e0f",
       "value": "Hãy nhập tên đăng nhập và mật khẩu."
     },
@@ -2487,6 +3411,10 @@
     {
       "name": "mp_6ba4b7be",
       "value": "Tiếp tục xem?"
+    },
+    {
+      "name": "mp_6bb1d499",
+      "value": "Mặc định (không ghi đè)"
     },
     {
       "name": "mp_6bba0929",
@@ -2501,6 +3429,10 @@
       "value": "%s · %s"
     },
     {
+      "name": "mp_6c41e2b0",
+      "value": "Đang tải phụ đề ngoài…"
+    },
+    {
       "name": "mp_6c85e1de",
       "value": "Chế độ giải mã"
     },
@@ -2513,6 +3445,10 @@
       "value": "Cổng"
     },
     {
+      "name": "mp_6d02ca8c",
+      "value": "Mở liên kết"
+    },
+    {
       "name": "mp_6d09dc34",
       "value": "Trung tâm plugin"
     },
@@ -2521,12 +3457,32 @@
       "value": "Chế độ sắp xếp nhạc"
     },
     {
+      "name": "mp_6d2ea42a",
+      "value": "Hủy đăng ký theo dõi nhạc"
+    },
+    {
+      "name": "mp_6d331ae9",
+      "value": "Tỷ lệ cỡ chữ"
+    },
+    {
+      "name": "mp_6d7a63b7",
+      "value": "Chưa có lời đồng bộ"
+    },
+    {
       "name": "mp_6d941b90",
       "value": "Để trống để dùng %s"
     },
     {
+      "name": "mp_6d9e8964",
+      "value": "Phát bài này"
+    },
+    {
       "name": "mp_6da021f2",
       "value": "Liên kết cứng"
+    },
+    {
+      "name": "mp_6daf316e",
+      "value": "Giao diện và bố cục"
     },
     {
       "name": "mp_6db9e6f1",
@@ -2561,6 +3517,18 @@
       "value": "Siêu quản trị viên"
     },
     {
+      "name": "mp_6f59bea2",
+      "value": "Thử đổi danh mục, bộ lọc trạng thái ở trên hoặc xóa từ khóa tìm kiếm."
+    },
+    {
+      "name": "mp_6f61fe23",
+      "value": "Chế độ đăng ký"
+    },
+    {
+      "name": "mp_6fe4ca85",
+      "value": "Đang tải cấu hình danmaku phía máy chủ…"
+    },
+    {
       "name": "mp_6fec0191",
       "value": "Bảng phổ biến và chia sẻ cộng đồng"
     },
@@ -2573,6 +3541,10 @@
       "value": "Đã tải biểu tượng plugin"
     },
     {
+      "name": "mp_703c7fdd",
+      "value": "Đang kết nối…"
+    },
+    {
       "name": "mp_70459b0d",
       "value": "Nguồn: %s"
     },
@@ -2583,6 +3555,10 @@
     {
       "name": "mp_70cac825",
       "value": "Thông tin phát"
+    },
+    {
+      "name": "mp_710f7ed6",
+      "value": "Hiện chưa tải được thông tin tập của mùa này"
     },
     {
       "name": "mp_71502205",
@@ -2601,6 +3577,14 @@
       "value": "Thêm thẻ"
     },
     {
+      "name": "mp_72044d4f",
+      "value": "Vào quảng trường đăng ký để xem bảng xếp hạng và quy tắc cộng đồng, hoặc tìm trực tiếp phim muốn xem."
+    },
+    {
+      "name": "mp_72116d76",
+      "value": "Giới hạn bộ nhớ đệm"
+    },
+    {
       "name": "mp_72250c59",
       "value": "Xóa thất bại"
     },
@@ -2609,8 +3593,16 @@
       "value": "Sau khi trang chuẩn bị xong sẽ tự vào; cũng có thể thử lại ngay hoặc chuyển địa chỉ dịch vụ."
     },
     {
+      "name": "mp_7277f5c3",
+      "value": "Đưa mã QR hoặc mã vạch vào khung để quét"
+    },
+    {
       "name": "mp_72ab398f",
       "value": "Phụ đề rời"
+    },
+    {
+      "name": "mp_72d2ec56",
+      "value": "Tự giữ tiến trình hiện tại khi chuyển lõi, không làm gián đoạn trạng thái đang phát trên máy chủ media"
     },
     {
       "name": "mp_72ebb59c",
@@ -2621,6 +3613,10 @@
       "value": "Kết nối"
     },
     {
+      "name": "mp_73337f06",
+      "value": "Hình ảnh phát mô phỏng"
+    },
+    {
       "name": "mp_73394ea6",
       "value": "Sửa mô-đun Khám phá"
     },
@@ -2629,12 +3625,20 @@
       "value": "Đóng cài đặt"
     },
     {
+      "name": "mp_734cc2ec",
+      "value": "Trên trái"
+    },
+    {
       "name": "mp_73660940",
       "value": "Tiểu sử nhân vật"
     },
     {
       "name": "mp_73660eda",
       "value": "Thu gọn tìm kiếm"
+    },
+    {
+      "name": "mp_73a911c5",
+      "value": "Khôi phục giao diện mặc định"
     },
     {
       "name": "mp_73f8f537",
@@ -2653,6 +3657,10 @@
       "value": "Đã chọn"
     },
     {
+      "name": "mp_74b0d1f6",
+      "value": "Chưa khóa"
+    },
+    {
       "name": "mp_74b154be",
       "value": "Đường dẫn tùy chỉnh"
     },
@@ -2665,6 +3673,10 @@
       "value": "Tiếp tục tải xuống"
     },
     {
+      "name": "mp_75606307",
+      "value": "Dùng lại proxy toàn cục"
+    },
+    {
       "name": "mp_75930b7d",
       "value": "Chủ đề và giao diện"
     },
@@ -2675,6 +3687,10 @@
     {
       "name": "mp_75ae6a8a",
       "value": "Tên hiển thị"
+    },
+    {
+      "name": "mp_75bea88b",
+      "value": "Chưa cấu hình máy chủ media, nhấn Thêm ở góc phải trên"
     },
     {
       "name": "mp_762ec4b3",
@@ -2701,8 +3717,20 @@
       "value": "Thông báo thử"
     },
     {
+      "name": "mp_76f5e773",
+      "value": "Ưu tiên mảnh đầu và cuối"
+    },
+    {
       "name": "mp_76fcd732",
       "value": "Plugin"
+    },
+    {
+      "name": "mp_772f4de8",
+      "value": "Hiện chưa tải được chi tiết bộ sưu tập"
+    },
+    {
+      "name": "mp_775f8cca",
+      "value": "Không tìm thấy tập có thể phát của phim này, hãy vào trang chi tiết để xem."
     },
     {
       "name": "mp_7782eed1",
@@ -2739,6 +3767,10 @@
     {
       "name": "mp_7877a7d4",
       "value": "Phân loại theo nguồn"
+    },
+    {
+      "name": "mp_78d58991",
+      "value": "Thu gọn thành thanh phát mini"
     },
     {
       "name": "mp_78fe5b03",
@@ -2781,6 +3813,10 @@
       "value": "Tiến độ phát"
     },
     {
+      "name": "mp_7a5dcd6d",
+      "value": "Khoảng cách tìm kiếm"
+    },
+    {
       "name": "mp_7a66c0d0",
       "value": "Thông báo"
     },
@@ -2801,8 +3837,20 @@
       "value": "Đã điền tên theo nhận diện thông minh."
     },
     {
+      "name": "mp_7b15e5e8",
+      "value": "Xóa"
+    },
+    {
       "name": "mp_7b189487",
       "value": "Tạm dừng tác vụ tải xuống"
+    },
+    {
+      "name": "mp_7b1a92f8",
+      "value": "Chưa hỗ trợ mở thư mục. Hãy chọn tệp âm thanh/video cụ thể."
+    },
+    {
+      "name": "mp_7b1f146d",
+      "value": "Mật khẩu máy chủ media"
     },
     {
       "name": "mp_7b36766b",
@@ -2833,6 +3881,14 @@
       "value": "Nhập tên mới"
     },
     {
+      "name": "mp_7c86997e",
+      "value": "Trang nguồn, chu kỳ và lưu trữ tải xuống"
+    },
+    {
+      "name": "mp_7cabf2e2",
+      "value": "Tiêu đề yêu cầu"
+    },
+    {
       "name": "mp_7cc6bcdf",
       "value": "Đã xóa bản ghi sắp xếp và file thư viện media."
     },
@@ -2841,8 +3897,16 @@
       "value": "Gia đình"
     },
     {
+      "name": "mp_7cc9c16b",
+      "value": "Đang tải bài hát trong album…"
+    },
+    {
       "name": "mp_7cce5660",
       "value": "Nguồn tự động"
+    },
+    {
+      "name": "mp_7ce00817",
+      "value": "Bật trình tải"
     },
     {
       "name": "mp_7d126146",
@@ -2851,6 +3915,10 @@
     {
       "name": "mp_7d1f7897",
       "value": "Từ nhận diện, từ bị chặn và quy tắc"
+    },
+    {
+      "name": "mp_7d215dbe",
+      "value": "Nâng cấp trọn mùa (chỉ gói trọn mùa)"
     },
     {
       "name": "mp_7d34369f",
@@ -2889,6 +3957,10 @@
       "value": "Tùy chọn xác thực máy chủ không hợp lệ. Hãy kiểm tra cấu hình địa chỉ máy chủ."
     },
     {
+      "name": "mp_7f5812a4",
+      "value": "Ngày này chưa có tập đăng ký cập nhật"
+    },
+    {
       "name": "mp_7f7ff784",
       "value": "Để trống để tự khớp theo quy tắc thư mục"
     },
@@ -2899,6 +3971,10 @@
     {
       "name": "mp_7fefa4a7",
       "value": "Thư mục, lưu trữ và lấy thông tin phim"
+    },
+    {
+      "name": "mp_803fb4fe",
+      "value": "Bộ máy màu động"
     },
     {
       "name": "mp_80ccbe80",
@@ -2913,12 +3989,32 @@
       "value": "Sáng"
     },
     {
+      "name": "mp_81366d15",
+      "value": "Xem torrent đã tải của từng tập, đường dẫn thư viện và phát một chạm"
+    },
+    {
       "name": "mp_814bafdb",
       "value": "Loại (theo phần mở rộng)"
     },
     {
       "name": "mp_8150b51b",
       "value": "Định dạng hiện tại không tương thích; đã tự chuyển sang nhân toàn năng"
+    },
+    {
+      "name": "mp_8177497c",
+      "value": "Chưa có mục nhạc"
+    },
+    {
+      "name": "mp_817af187",
+      "value": "Lưu cấu hình"
+    },
+    {
+      "name": "mp_819df15f",
+      "value": "Phát nhạc"
+    },
+    {
+      "name": "mp_81b98fd3",
+      "value": "Xóa phông"
     },
     {
       "name": "mp_81c80048",
@@ -2937,8 +4033,24 @@
       "value": "Lịch theo dõi phim"
     },
     {
+      "name": "mp_8246b4b7",
+      "value": "Không truy cập được đường dẫn đĩa gốc, sẽ phát trực tiếp nội dung chính."
+    },
+    {
+      "name": "mp_8270f634",
+      "value": "Xem chi tiết metadata đã lấy"
+    },
+    {
+      "name": "mp_82c50c3c",
+      "value": "Bộ máy ánh sáng động"
+    },
+    {
       "name": "mp_8319661c",
       "value": "Tái sử dụng thông tin nhận diện trong lịch sử"
+    },
+    {
+      "name": "mp_831e2de6",
+      "value": "Tương thích mọi lõi phát, phụ đề ngoài và danmaku trực tiếp"
     },
     {
       "name": "mp_834a629f",
@@ -2961,12 +4073,24 @@
       "value": "Mặc định dùng môi trường chạy cục bộ đã làm ấm trước, hòa trộn nền gốc, mở ngay và không cần cổng giao diện web; nếu một số plugin không tương thích có thể bật mục này để quay về giao diện web đầy đủ."
     },
     {
+      "name": "mp_8395c8da",
+      "value": "Chuyển động chậm trong bảng màu hiện tại; tự dừng ở chế độ đen tuyền, pin yếu hoặc giảm chuyển động"
+    },
+    {
+      "name": "mp_83aa2b00",
+      "value": "Đã xem"
+    },
+    {
       "name": "mp_83c68005",
       "value": "Chọn nhiều"
     },
     {
       "name": "mp_83dc943e",
       "value": "Tổng quan hệ thống"
+    },
+    {
+      "name": "mp_83de998e",
+      "value": "Đang đọc nhật ký plugin…"
     },
     {
       "name": "mp_83e48d7c",
@@ -2977,12 +4101,36 @@
       "value": "Đĩa này được bảo vệ, không phát được."
     },
     {
+      "name": "mp_8408bdd3",
+      "value": "Chi tiết kỹ thuật video"
+    },
+    {
+      "name": "mp_8427ea05",
+      "value": "Tải xuống và lưu trữ"
+    },
+    {
+      "name": "mp_84427845",
+      "value": "Lưu thất bại. Kiểm tra tên hoặc làm mới rồi thử lại."
+    },
+    {
+      "name": "mp_845d1da8",
+      "value": "Xanh lam nhạt"
+    },
+    {
+      "name": "mp_84813019",
+      "value": "Tìm tên plugin, tác giả hoặc nhãn"
+    },
+    {
       "name": "mp_8483cd2b",
       "value": "Bàn làm việc"
     },
     {
       "name": "mp_848aaab0",
       "value": "Hãy kiểm tra giá trị của mục này"
+    },
+    {
+      "name": "mp_84_d859694b",
+      "value": "Chuẩn 84%"
     },
     {
       "name": "mp_84c5f125",
@@ -2993,8 +4141,16 @@
       "value": "Xóa sạch"
     },
     {
+      "name": "mp_8505bd41",
+      "value": "Để trống để tự nhận diện"
+    },
+    {
       "name": "mp_850ce2d8",
       "value": "Độ lệch thời gian"
+    },
+    {
+      "name": "mp_853acd92",
+      "value": "Chương trước"
     },
     {
       "name": "mp_854a9a88",
@@ -3005,8 +4161,20 @@
       "value": "Chờ cài đặt"
     },
     {
+      "name": "mp_85dc1bc4",
+      "value": "Xóa sẽ dừng tự động theo dõi phim này; tệp đã tải vào thư viện không bị ảnh hưởng."
+    },
+    {
+      "name": "mp_85e8ce20",
+      "value": "Xóa mọi bộ lọc"
+    },
+    {
       "name": "mp_85f5a413",
       "value": "Douban"
+    },
+    {
+      "name": "mp_85ff6675",
+      "value": "Xóa cấu hình trình tải này?"
     },
     {
       "name": "mp_8616e254",
@@ -3049,12 +4217,28 @@
       "value": "Nhận diện và định vị media (không bắt buộc)"
     },
     {
+      "name": "mp_8770418b",
+      "value": "Lịch sử phiên bản"
+    },
+    {
       "name": "mp_878af01d",
       "value": "Bình luận chạy cố định ở dưới"
     },
     {
+      "name": "mp_879ead5a",
+      "value": "Không có phim nào khớp với bộ lọc hiện tại"
+    },
+    {
       "name": "mp_886237e7",
       "value": "Miền Tây"
+    },
+    {
+      "name": "mp_88c20e65",
+      "value": "Chưa có đăng ký nào đang theo dõi"
+    },
+    {
+      "name": "mp_88c34452",
+      "value": "Vị trí"
     },
     {
       "name": "mp_88f1fef7",
@@ -3075,6 +4259,10 @@
     {
       "name": "mp_89266e3e",
       "value": "Không gian lưu trữ"
+    },
+    {
+      "name": "mp_892e0a51",
+      "value": "Đăng ký nâng cấp bản luôn tìm kiếm toàn bộ"
     },
     {
       "name": "mp_892fa44d",
@@ -3101,6 +4289,10 @@
       "value": "Đã sao chép đường dẫn nguồn."
     },
     {
+      "name": "mp_89e13784",
+      "value": "Hiện chưa tải được chi tiết tác phẩm"
+    },
+    {
       "name": "mp_89e77dae",
       "value": "Đang phát"
     },
@@ -3109,8 +4301,20 @@
       "value": "Di chuyển lên"
     },
     {
+      "name": "mp_8a1b5b81",
+      "value": "Cài bản cập nhật này?"
+    },
+    {
+      "name": "mp_8a201e94",
+      "value": "Bài hát hiện tại chưa có lời"
+    },
+    {
       "name": "mp_8a391350",
       "value": "Phân lớp tiêu chuẩn"
+    },
+    {
+      "name": "mp_8a878371",
+      "value": "Trang nguồn đăng ký"
     },
     {
       "name": "mp_8a895958",
@@ -3125,6 +4329,10 @@
       "value": "Kéo giãn"
     },
     {
+      "name": "mp_8acbe429",
+      "value": "Tốc độ phát mặc định"
+    },
+    {
       "name": "mp_8b826b8b",
       "value": "Cài đặt lần đầu"
     },
@@ -3135,6 +4343,14 @@
     {
       "name": "mp_8b86ab2c",
       "value": "Thao tác thất bại. Hãy kiểm tra mạng rồi thử lại"
+    },
+    {
+      "name": "mp_8b97f8e2",
+      "value": "Tự giữ tiến trình hiện tại khi chuyển, không làm gián đoạn trạng thái đang phát trên máy chủ media"
+    },
+    {
+      "name": "mp_8bcb82de",
+      "value": "Nguồn dữ liệu chưa cung cấp thông tin tập của mùa này."
     },
     {
       "name": "mp_8bdb724c",
@@ -3173,8 +4389,20 @@
       "value": "Thông báo và AI"
     },
     {
+      "name": "mp_8e48c9ea",
+      "value": "Tập tiếp theo"
+    },
+    {
+      "name": "mp_8ef48860",
+      "value": "Màu sắc"
+    },
+    {
       "name": "mp_8f085bab",
       "value": "Dịch vụ đã lưu"
+    },
+    {
+      "name": "mp_8f22c990",
+      "value": "Xóa bản ghi"
     },
     {
       "name": "mp_8f468b9f",
@@ -3189,8 +4417,16 @@
       "value": "Quy trình làm việc hiện tại chưa có nút nào"
     },
     {
+      "name": "mp_8fe7d8ab",
+      "value": "Chỉ hiện mô-đun nguồn dữ liệu media đã bật ở máy chủ; bật/tắt mô-đun tích hợp trong Cài đặt nâng cao."
+    },
+    {
       "name": "mp_8feb9308",
       "value": "Khoa học viễn tưởng & kỳ ảo"
+    },
+    {
+      "name": "mp_8febad82",
+      "value": "Thử tải lại nguồn"
     },
     {
       "name": "mp_8ff09352",
@@ -3209,6 +4445,10 @@
       "value": "Dọn dẹp"
     },
     {
+      "name": "mp_90_679fc407",
+      "value": "Rộng 90%"
+    },
+    {
       "name": "mp_90c6b995",
       "value": "Khám phá bảng xếp hạng và phát bản nhạc"
     },
@@ -3217,12 +4457,28 @@
       "value": "Chuyển tiếp nền"
     },
     {
+      "name": "mp_9185ec40",
+      "value": "Chưa có người dùng phù hợp"
+    },
+    {
+      "name": "mp_91d3df93",
+      "value": "Hiện chưa đọc được chi tiết tệp đăng ký"
+    },
+    {
       "name": "mp_91da0396",
       "value": "Tiền tố nhanh"
     },
     {
       "name": "mp_9203b76d",
       "value": "Đăng ký theo dõi phim điện ảnh"
+    },
+    {
+      "name": "mp_922214a1",
+      "value": "Không đọc được nội dung thư viện media"
+    },
+    {
+      "name": "mp_922517cc",
+      "value": "Nhỏ"
     },
     {
       "name": "mp_922c1189",
@@ -3237,6 +4493,14 @@
       "value": "Không bắt buộc"
     },
     {
+      "name": "mp_924c2ee4",
+      "value": "Mở trang dữ liệu"
+    },
+    {
+      "name": "mp_926b0525",
+      "value": "Đang đọc nguồn dữ liệu media…"
+    },
+    {
       "name": "mp_926bbca1",
       "value": "Không truy cập được đường dẫn đĩa gốc; đã tiếp tục phát trực tiếp"
     },
@@ -3245,8 +4509,20 @@
       "value": "Kết nối trực tiếp từ mạng ngoài"
     },
     {
+      "name": "mp_932bc895",
+      "value": "Chưa có mục khám phá"
+    },
+    {
+      "name": "mp_9331bfde",
+      "value": "Chưa có dữ liệu tiện ích để hiển thị"
+    },
+    {
       "name": "mp_935cd54e",
       "value": "Xóa file"
+    },
+    {
+      "name": "mp_93623725",
+      "value": "Trạng thái phê duyệt"
     },
     {
       "name": "mp_936694b4",
@@ -3269,20 +4545,44 @@
       "value": "Khoảng cách"
     },
     {
+      "name": "mp_94191ce2",
+      "value": "Thêm"
+    },
+    {
       "name": "mp_942134a3",
       "value": "Phát trực tiếp nội dung chính"
+    },
+    {
+      "name": "mp_942fb54a",
+      "value": "Đóng thông tin phát"
     },
     {
       "name": "mp_945d4823",
       "value": "Không có thay đổi cần lưu"
     },
     {
+      "name": "mp_94802b18",
+      "value": "Vai trò được ủy quyền"
+    },
+    {
+      "name": "mp_949c237d",
+      "value": "Tự động ẩn"
+    },
+    {
       "name": "mp_94d1041d",
       "value": "Chọn trang nguồn"
     },
     {
+      "name": "mp_9524a5ab",
+      "value": "Không có phụ đề khả dụng"
+    },
+    {
       "name": "mp_952e3d7c",
       "value": "Đường dẫn trình tải"
+    },
+    {
+      "name": "mp_95966d53",
+      "value": "Rãnh âm thanh mặc định"
     },
     {
       "name": "mp_95cf3cd4",
@@ -3293,6 +4593,18 @@
       "value": "Thứ tự sắp xếp file %s"
     },
     {
+      "name": "mp_95ece9a2",
+      "value": "Lấy màu động từ bìa đang phát"
+    },
+    {
+      "name": "mp_96412d59",
+      "value": "Hiện tại: phủ đầy và cắt"
+    },
+    {
+      "name": "mp_96b1bbf0",
+      "value": "Làm mới trạng thái liên kết máy chủ media"
+    },
+    {
       "name": "mp_96e646e3",
       "value": "Cấu hình dịch vụ bình luận chạy"
     },
@@ -3301,8 +4613,20 @@
       "value": "Thêm thông số nâng cao"
     },
     {
+      "name": "mp_97cca7e2",
+      "value": "Thiết lập sẵn chất lượng, nâng cấp bản và hộp sửa khi đăng ký"
+    },
+    {
+      "name": "mp_9800f313",
+      "value": "Cập nhật phiên bản plugin"
+    },
+    {
       "name": "mp_9803e76e",
       "value": "Đã đổi tên thành “%s”."
+    },
+    {
+      "name": "mp_9812aa5e",
+      "value": "Hiện chưa đọc được tiện ích plugin"
     },
     {
       "name": "mp_9823a28c",
@@ -3321,8 +4645,32 @@
       "value": "Chưa chọn"
     },
     {
+      "name": "mp_99175640",
+      "value": "Giải mã và bộ đệm"
+    },
+    {
       "name": "mp_992e823e",
       "value": "Bộ mã hóa/giải mã video/âm thanh"
+    },
+    {
+      "name": "mp_99340c4a",
+      "value": "Không đọc được tệp âm thanh/video cục bộ này. Xác nhận tệp đã tải về máy."
+    },
+    {
+      "name": "mp_99854c7c",
+      "value": "Đang phát"
+    },
+    {
+      "name": "mp_9990574b",
+      "value": "phim đang theo dõi"
+    },
+    {
+      "name": "mp_999365fe",
+      "value": "Cách kết nối"
+    },
+    {
+      "name": "mp_999798c6",
+      "value": "Dịch vụ danmaku"
     },
     {
       "name": "mp_999d7122",
@@ -3337,6 +4685,10 @@
       "value": "Đang kiểm tra kết nối dịch vụ…"
     },
     {
+      "name": "mp_9a098744",
+      "value": "Hiện chưa tải được lịch sử đăng ký"
+    },
+    {
       "name": "mp_9a236964",
       "value": "Thư mục chia sẻ"
     },
@@ -3347,6 +4699,10 @@
     {
       "name": "mp_9aba7b5e",
       "value": "File không rõ"
+    },
+    {
+      "name": "mp_9afc90fa",
+      "value": "Giới hạn danmaku trên màn hình"
     },
     {
       "name": "mp_9b0519a1",
@@ -3373,8 +4729,16 @@
       "value": "Đến: %s"
     },
     {
+      "name": "mp_9bd44b79",
+      "value": "Lớp phụ đề Blu-ray"
+    },
+    {
       "name": "mp_9c15ac62",
       "value": "Có thể nhấn menu sắp xếp bên phải thanh đường dẫn để đổi điều kiện lọc."
+    },
+    {
+      "name": "mp_9c3601aa",
+      "value": "Màu tiền cảnh nhấn"
     },
     {
       "name": "mp_9c619be3",
@@ -3383,6 +4747,10 @@
     {
       "name": "mp_9c679efb",
       "value": "Dịch vụ định kỳ"
+    },
+    {
+      "name": "mp_9c6d39ea",
+      "value": "Thiết lập sẵn chất lượng âm thanh và hộp sửa khi đăng ký"
     },
     {
       "name": "mp_9c703e90",
@@ -3405,12 +4773,20 @@
       "value": "Cách nhau bằng dấu phẩy hoặc xuống dòng; chỉ thêm bổ sung, không ghi đè thẻ hiện có"
     },
     {
+      "name": "mp_9cf78f31",
+      "value": "Số giờ tùy chỉnh…"
+    },
+    {
       "name": "mp_9d02d121",
       "value": "Đang kết nối…"
     },
     {
       "name": "mp_9d141a18",
       "value": "Tự động thông minh"
+    },
+    {
+      "name": "mp_9d4a0e54",
+      "value": "Nâng cấp bản sẽ tìm lại tài nguyên ưu tiên cao hơn; nâng cấp trọn mùa chỉ nhận gói trọn mùa hoàn chỉnh."
     },
     {
       "name": "mp_9d6444b2",
@@ -3423,6 +4799,10 @@
     {
       "name": "mp_9ddee32f",
       "value": "Bật hoặc kéo để sắp xếp thứ tự mô-đun"
+    },
+    {
+      "name": "mp_9de3ce6e",
+      "value": "Mật độ cỡ chữ"
     },
     {
       "name": "mp_9e04f2f9",
@@ -3439,6 +4819,10 @@
     {
       "name": "mp_9ea1ca66",
       "value": "Tiếp tục tác vụ tải xuống"
+    },
+    {
+      "name": "mp_9eed0cb6",
+      "value": "Phụ đề ngoài tải thất bại, nhấn lại để thử lại"
     },
     {
       "name": "mp_9f206633",
@@ -3461,8 +4845,16 @@
       "value": "Đã tạm dừng tác vụ"
     },
     {
+      "name": "mp_a0314056",
+      "value": "Buộc bắt đầu"
+    },
+    {
       "name": "mp_a05cd5bf",
       "value": "Ảnh đại diện mặc định"
+    },
+    {
+      "name": "mp_a082646b",
+      "value": "Bỏ qua menu và bắt đầu ngay"
     },
     {
       "name": "mp_a0e50002",
@@ -3481,8 +4873,20 @@
       "value": "Tên đăng nhập"
     },
     {
+      "name": "mp_a20f6c3a",
+      "value": "Chưa có mục đăng ký phù hợp"
+    },
+    {
       "name": "mp_a210a9b6",
       "value": "Không lưu được %s. Hãy thử lại."
+    },
+    {
+      "name": "mp_a21e109e",
+      "value": "Chưa nhập phông chữ tùy chỉnh"
+    },
+    {
+      "name": "mp_a2381f8d",
+      "value": "Đặt lại về mặc định"
     },
     {
       "name": "mp_a24de631",
@@ -3493,16 +4897,36 @@
       "value": "Xem và kích hoạt tác vụ nền"
     },
     {
+      "name": "mp_a29abd96",
+      "value": "Hiện chưa đọc được cài đặt hệ thống"
+    },
+    {
+      "name": "mp_a2df4274",
+      "value": "Hãy chắc chắn máy chủ media đang trực tuyến và kiểm tra cài đặt kết nối."
+    },
+    {
       "name": "mp_a2f3a2f0",
       "value": "Trong danh sách phát Blu-ray không có đoạn phát được"
+    },
+    {
+      "name": "mp_a2f5a8a0",
+      "value": "Tên đăng nhập máy chủ media"
     },
     {
       "name": "mp_a3148a4e",
       "value": "Đăng nhập dịch vụ của bạn để tiếp tục quản lý đăng ký theo dõi và media."
     },
     {
+      "name": "mp_a324c783",
+      "value": "Xem trang chủ dự án"
+    },
+    {
       "name": "mp_a336277e",
       "value": "Liên kết tài khoản máy chủ media"
+    },
+    {
+      "name": "mp_a33738a8",
+      "value": "Lựa chọn lấy từ ảnh chụp toàn bộ chợ plugin và tự đồng bộ sau khi làm mới."
     },
     {
       "name": "mp_a352332e",
@@ -3519,6 +4943,10 @@
     {
       "name": "mp_a3b34076",
       "value": "Khả dụng %s"
+    },
+    {
+      "name": "mp_a3b8fce6",
+      "value": "Dưới phải"
     },
     {
       "name": "mp_a3ccf702",
@@ -3541,6 +4969,10 @@
       "value": "Đã xem hết"
     },
     {
+      "name": "mp_a430e2b7",
+      "value": "Album"
+    },
+    {
       "name": "mp_a43f23c3",
       "value": "Thứ tự mặc định"
     },
@@ -3557,8 +4989,16 @@
       "value": "Không đọc được đĩa Blu-ray. Hãy kiểm tra file hoặc thư mục."
     },
     {
+      "name": "mp_a46528e3",
+      "value": "Đọc trình tải thất bại, nhấn để thử lại"
+    },
+    {
       "name": "mp_a46f5f42",
       "value": "Tìm chia sẻ cộng đồng"
+    },
+    {
+      "name": "mp_a4beee9b",
+      "value": "Tiền tố token"
     },
     {
       "name": "mp_a4d7e920",
@@ -3571,6 +5011,10 @@
     {
       "name": "mp_a4f86772",
       "value": "Ngoại tuyến, nhấn để thử lại"
+    },
+    {
+      "name": "mp_a4fe5926",
+      "value": "Vừa khung"
     },
     {
       "name": "mp_a5205f23",
@@ -3587,6 +5031,10 @@
     {
       "name": "mp_a5d9fdec",
       "value": "Chào mừng bạn trở lại"
+    },
+    {
+      "name": "mp_a5e04d04",
+      "value": "Xóa bộ lọc nguồn"
     },
     {
       "name": "mp_a5ed50dd",
@@ -3609,6 +5057,10 @@
       "value": "Đã gửi thông báo thử. Hãy xem thanh thông báo hệ thống"
     },
     {
+      "name": "mp_a661761b",
+      "value": "Phát tất cả"
+    },
+    {
       "name": "mp_a690898d",
       "value": "Chữ ký hiện tại dùng thông báo màn hình chính"
     },
@@ -3619,6 +5071,10 @@
     {
       "name": "mp_a6e4cf57",
       "value": "Bật/tắt hiển thị và sắp xếp thứ tự các mô-đun gợi ý tích hợp sẵn cùng mô-đun plugin trên trang Khám phá"
+    },
+    {
+      "name": "mp_a6e50a8b",
+      "value": "Từ nhận diện tùy chỉnh"
     },
     {
       "name": "mp_a708baea",
@@ -3645,12 +5101,20 @@
       "value": "Giá trị chỉ định"
     },
     {
+      "name": "mp_a7d28b80",
+      "value": "Vui lòng xác nhận"
+    },
+    {
       "name": "mp_a7db207f",
       "value": "Phim truyền hình"
     },
     {
       "name": "mp_a7f814c0",
       "value": "Sửa"
+    },
+    {
+      "name": "mp_a8003e86",
+      "value": "Chuyển sang ngày có chấm ở trên để xem tập sắp phát"
     },
     {
       "name": "mp_a827abed",
@@ -3673,16 +5137,40 @@
       "value": "Bỏ các thay đổi chưa lưu?"
     },
     {
+      "name": "mp_a85bc4cb",
+      "value": "Nhập đường dẫn thủ công…"
+    },
+    {
+      "name": "mp_a8816e47",
+      "value": "Chưa có trong thư viện"
+    },
+    {
+      "name": "mp_a898151d",
+      "value": "Đồng bộ tiến trình máy chủ media"
+    },
+    {
       "name": "mp_a8a0e7bb",
       "value": "Liên kết lại"
+    },
+    {
+      "name": "mp_a9483110",
+      "value": "Đọc máy chủ media thất bại, hãy thử lại"
     },
     {
       "name": "mp_a95436c3",
       "value": "Lần trước đã phát đến %s."
     },
     {
+      "name": "mp_a9d35ab0",
+      "value": "Phía trên"
+    },
+    {
       "name": "mp_a_z_8f255721",
       "value": "Tên (A → Z)"
+    },
+    {
+      "name": "mp_aa9a3281",
+      "value": "Theo cài đặt hệ thống"
     },
     {
       "name": "mp_aa9d83ef",
@@ -3697,12 +5185,28 @@
       "value": "Tạm thời chưa có nội dung gợi ý"
     },
     {
+      "name": "mp_aacb021e",
+      "value": "Plugin này chưa trả nội dung trang dữ liệu"
+    },
+    {
+      "name": "mp_aad19f73",
+      "value": "Hiện chưa tải được kết quả khám phá"
+    },
+    {
+      "name": "mp_aadcba4e",
+      "value": "Chọn trước track âm thanh"
+    },
+    {
       "name": "mp_ab107fd4",
       "value": "Thao tác này không thể hoàn tác."
     },
     {
       "name": "mp_ab324996",
       "value": "Không bật được thông báo hệ thống. Hãy kiểm tra dịch vụ thông báo và cài đặt hệ thống."
+    },
+    {
+      "name": "mp_ab55dc7f",
+      "value": "Chương tiếp theo"
     },
     {
       "name": "mp_ab5b27de",
@@ -3749,6 +5253,10 @@
       "value": "Rừng thông tĩnh lặng"
     },
     {
+      "name": "mp_acc16a53",
+      "value": "Làm mới nội dung"
+    },
+    {
       "name": "mp_acc35bb4",
       "value": "Tài nguyên trang không tải xong. Hãy kiểm tra kết nối rồi thử lại."
     },
@@ -3785,12 +5293,20 @@
       "value": "Poster %s"
     },
     {
+      "name": "mp_ae424f22",
+      "value": "Chưa lấy được biểu mẫu cấu hình plugin"
+    },
+    {
       "name": "mp_ae55450b",
       "value": "Thêm thông số nâng cao (lấy thông tin phim / thư mục con theo danh mục / chính sách lịch sử)"
     },
     {
       "name": "mp_ae740598",
       "value": "Phông chữ tích hợp"
+    },
+    {
+      "name": "mp_ae97fb97",
+      "value": "Chuyển các mục phân loại phía trên để tìm chính xác từng loại nội dung"
     },
     {
       "name": "mp_aeab9521",
@@ -3809,6 +5325,10 @@
       "value": "Cách thức"
     },
     {
+      "name": "mp_af9c34c6",
+      "value": "Đặt làm trình tải mặc định"
+    },
+    {
       "name": "mp_afb3c40c",
       "value": "Nhạc"
     },
@@ -3819,6 +5339,10 @@
     {
       "name": "mp_album_30062d00",
       "value": "Album (album)"
+    },
+    {
+      "name": "mp_amoled_1afdf173",
+      "value": "Chế độ đen tuyền AMOLED"
     },
     {
       "name": "mp_api_key_10faa9d8",
@@ -3845,8 +5369,28 @@
       "value": "Thông báo APNs"
     },
     {
+      "name": "mp_apns_637c0c8f",
+      "value": "Bản cài hiện tại chưa ký với khả năng đẩy APNs. Hãy ký bằng chứng chỉ hỗ trợ đẩy rồi bật."
+    },
+    {
       "name": "mp_apns_6a627c59",
       "value": "Hệ thống không đăng ký được APNs. Hãy kiểm tra quyền ký, hoặc dùng thông báo màn hình chính."
+    },
+    {
+      "name": "mp_apns_8e038be2",
+      "value": "Đã bật đẩy APNs, thiết bị này đã đăng ký với máy chủ."
+    },
+    {
+      "name": "mp_apns_apppush_d193ef9b",
+      "value": "Đăng ký thiết bị APNs thất bại. Kiểm tra cấu hình kênh AppPush phía máy chủ rồi thử lại."
+    },
+    {
+      "name": "mp_apns_cde567dd",
+      "value": "Hệ thống không đăng ký được đẩy APNs. Kiểm tra khả năng đẩy của bản ký hoặc mạng, rồi thử lại."
+    },
+    {
+      "name": "mp_apns_d68333ad",
+      "value": "Không chuẩn bị được tham số đăng ký APNs. Hãy bật lại thông báo đẩy."
     },
     {
       "name": "mp_app_08c8a84f",
@@ -3917,8 +5461,20 @@
       "value": "Hãy cập nhật tài nguyên giao diện web của máy chủ rồi dùng passkey ứng dụng để đăng nhập."
     },
     {
+      "name": "mp_appid_9c12f8fd",
+      "value": "Nhập AppId"
+    },
+    {
+      "name": "mp_apple_apns_88301159",
+      "value": "Không lấy được token APNs của máy từ Apple. Xác nhận bản ký có khả năng đẩy và mạng thông, rồi thử lại."
+    },
+    {
       "name": "mp_apple_apns_server_c371983a",
       "value": "Ký cá nhân Apple miễn phí không có quyền APNs. Thông báo màn hình chính dùng cùng Server riêng và không cần tài khoản nhà phát triển."
+    },
+    {
+      "name": "mp_apppush_4915a4ba",
+      "value": "Không bật được thông báo hệ thống. Kiểm tra kênh AppPush phía máy chủ và cài đặt hệ thống."
     },
     {
       "name": "mp_apppush_52bb00c6",
@@ -3937,8 +5493,16 @@
       "value": "AppPush của máy chủ hiện dùng %s. Hãy cấu hình cùng địa chỉ ở máy chủ, hoặc chọn “Dùng cấu hình máy chủ” rồi ghép nối."
     },
     {
+      "name": "mp_apppush_f316753e",
+      "value": "Dịch vụ thông báo phía máy chủ trả lỗi. Kiểm tra cấu hình kênh AppPush."
+    },
+    {
       "name": "mp_ass_43d9c16b",
       "value": "Bỏ qua kiểu hiệu ứng phụ đề ASS"
+    },
+    {
+      "name": "mp_avplayer_4191578b",
+      "value": "Lõi gốc AVPlayer"
     },
     {
       "name": "mp_avplayer_acd36c1d",
@@ -3949,8 +5513,24 @@
       "value": "Hàng đợi sắp xếp"
     },
     {
+      "name": "mp_b0596a3c",
+      "value": "Bảng xếp hạng này chưa có album nhạc"
+    },
+    {
+      "name": "mp_b0624019",
+      "value": "Bỏ cấu hình chưa lưu?"
+    },
+    {
       "name": "mp_b068f026",
       "value": "Tên gợi ý theo nhận diện thông minh"
+    },
+    {
+      "name": "mp_b0b83298",
+      "value": "Lối vào trợ lý AI nổi chưa được bật trên máy chủ."
+    },
+    {
+      "name": "mp_b0bad52c",
+      "value": "Mở cấu hình plugin"
     },
     {
       "name": "mp_b0e24833",
@@ -3977,12 +5557,24 @@
       "value": "Quay lại trang trước"
     },
     {
+      "name": "mp_b1a2f8cc",
+      "value": "Nguồn dữ liệu tìm kiếm media đã bật; nguồn xếp trước trả kết quả trước:"
+    },
+    {
       "name": "mp_b1bbf815",
       "value": "Không khởi động được phát media từ bộ lưu trữ"
     },
     {
       "name": "mp_b1c8b488",
       "value": "Tái sử dụng đăng ký theo dõi thất bại. Hãy thử lại sau."
+    },
+    {
+      "name": "mp_b22d200d",
+      "value": "Gỡ cài đặt plugin này?"
+    },
+    {
+      "name": "mp_b273cf21",
+      "value": "Ưu tiên phụ đề tiếng Trung"
     },
     {
       "name": "mp_b2d4bcee",
@@ -3997,6 +5589,10 @@
       "value": "Thêm dịch vụ"
     },
     {
+      "name": "mp_b3131a75",
+      "value": "Độ lệch hiện tại"
+    },
+    {
       "name": "mp_b3542290",
       "value": "Nhóm phát hành"
     },
@@ -4005,12 +5601,20 @@
       "value": "Tạm thời không tải được chia sẻ đăng ký theo dõi"
     },
     {
+      "name": "mp_b395b96b",
+      "value": "Thêm tập trong mùa này"
+    },
+    {
       "name": "mp_b3a9a877",
       "value": "Đổi tên thất bại: %s"
     },
     {
       "name": "mp_b3bd0804",
       "value": "Không có mục nào khớp điều kiện lọc"
+    },
+    {
+      "name": "mp_b3f87b78",
+      "value": "Dịch vụ tạm dừng ngắn khi khởi động lại, xong sẽ tự trở lại với phiên bản mới."
     },
     {
       "name": "mp_b4573f61",
@@ -4023,6 +5627,10 @@
     {
       "name": "mp_b4a74a0e",
       "value": "Chuyển nhân phát"
+    },
+    {
+      "name": "mp_b4d1da54",
+      "value": "Tuần trước"
     },
     {
       "name": "mp_b4d9b610",
@@ -4065,6 +5673,14 @@
       "value": "Thêm đăng ký theo dõi nhanh"
     },
     {
+      "name": "mp_b59df8c4",
+      "value": "Vàng kim"
+    },
+    {
+      "name": "mp_b5a02395",
+      "value": "Đầu ra âm thanh Bluetooth và không dây"
+    },
+    {
       "name": "mp_b60a5de0",
       "value": "Tiếp tục xem, %s, %s"
     },
@@ -4077,12 +5693,20 @@
       "value": "Bảng gợi ý plugin"
     },
     {
+      "name": "mp_b6642f50",
+      "value": "Bật máy chủ"
+    },
+    {
       "name": "mp_b68b59e8",
       "value": "Chợ plugin"
     },
     {
       "name": "mp_b6dd4c32",
       "value": "Đã hiển thị toàn bộ nội dung"
+    },
+    {
+      "name": "mp_b6f4afaf",
+      "value": "Tìm kiếm gần đây"
     },
     {
       "name": "mp_b6fed9af",
@@ -4109,12 +5733,28 @@
       "value": "Thông báo hệ thống"
     },
     {
+      "name": "mp_b75bb3df",
+      "value": "Chọn tốc độ phát"
+    },
+    {
+      "name": "mp_b76afb94",
+      "value": "Dịch vụ danmaku (quản trị viên)"
+    },
+    {
       "name": "mp_b7cf9908",
       "value": "Tính vị trí đích theo lịch sử tải xuống và quy tắc thư mục hiện tại; xem trước sẽ không thực hiện di chuyển."
     },
     {
       "name": "mp_b7d4128d",
       "value": "Trạng thái tác vụ"
+    },
+    {
+      "name": "mp_b7d9ea3d",
+      "value": "Từ chặn"
+    },
+    {
+      "name": "mp_b8115f50",
+      "value": "Trạng thái đăng ký"
     },
     {
       "name": "mp_b819becc",
@@ -4129,12 +5769,20 @@
       "value": "Chọn cách sắp xếp"
     },
     {
+      "name": "mp_b8525c80",
+      "value": "Đóng điều khiển từ xa"
+    },
+    {
       "name": "mp_b8659855",
       "value": "Tên mới"
     },
     {
       "name": "mp_b887c18d",
       "value": "Đã sao chép đường dẫn đích."
+    },
+    {
+      "name": "mp_b8a3cb93",
+      "value": "Cấu hình tham số"
     },
     {
       "name": "mp_b8d0b7f3",
@@ -4161,6 +5809,14 @@
       "value": "Thư viện ảnh"
     },
     {
+      "name": "mp_b9aa8590",
+      "value": "Giữ đăng ký theo dõi"
+    },
+    {
+      "name": "mp_b9b75688",
+      "value": "Chi tiết tệp"
+    },
+    {
       "name": "mp_b9d1a421",
       "value": "Tái sử dụng đăng ký theo dõi"
     },
@@ -4177,6 +5833,10 @@
       "value": "Tạm thời không đọc được. Hãy mở khóa thiết bị, kiểm tra kết nối rồi thử lại."
     },
     {
+      "name": "mp_ba53d79c",
+      "value": "Từ khóa tìm kiếm"
+    },
+    {
       "name": "mp_ba723f5f",
       "value": "Phim điện ảnh"
     },
@@ -4187,6 +5847,10 @@
     {
       "name": "mp_bac95e1e",
       "value": "Kết nối lại"
+    },
+    {
+      "name": "mp_bacea782",
+      "value": "Bài tiếp theo"
     },
     {
       "name": "mp_baf84751",
@@ -4221,6 +5885,10 @@
       "value": "Xem trước phân loại theo nguồn"
     },
     {
+      "name": "mp_bbfbba8b",
+      "value": "Huy hiệu đồ họa"
+    },
+    {
       "name": "mp_bc1decaa",
       "value": "Đang xem trước…"
     },
@@ -4233,6 +5901,10 @@
       "value": "Hệ thống không cung cấp file cục bộ hợp lệ"
     },
     {
+      "name": "mp_bc5fde4f",
+      "value": "Không đọc được bìa album."
+    },
+    {
       "name": "mp_bc728216",
       "value": "Đã vào thư viện"
     },
@@ -4243,6 +5915,10 @@
     {
       "name": "mp_bc7fec36",
       "value": "Tạm thời không tải được thêm tác phẩm"
+    },
+    {
+      "name": "mp_bc82cd3c",
+      "value": "Hiện không có âm thanh plugin đang phát"
     },
     {
       "name": "mp_bca94a63",
@@ -4285,6 +5961,10 @@
       "value": "%s · Ngoại tuyến"
     },
     {
+      "name": "mp_bdcc90b7",
+      "value": "Thêm tùy chọn nhạc"
+    },
+    {
       "name": "mp_bde0b46a",
       "value": "Mật khẩu chỉ được lưu an toàn trên thiết bị này; mã xác thực không được lưu."
     },
@@ -4309,12 +5989,20 @@
       "value": "Xóa lịch sử đăng ký theo dõi"
     },
     {
+      "name": "mp_bed172ef",
+      "value": "Giới thiệu"
+    },
+    {
       "name": "mp_bf03cc95",
       "value": "Đồng thời dọn file nguồn trong thư mục tải xuống"
     },
     {
       "name": "mp_bf5faf0b",
       "value": "Định dạng nhận diện tập phim tùy chỉnh"
+    },
+    {
+      "name": "mp_bf9da781",
+      "value": "Thông tin tác phẩm"
     },
     {
       "name": "mp_bfc04721",
@@ -4337,8 +6025,16 @@
       "value": "Chuyển sang phồn thể"
     },
     {
+      "name": "mp_c0939594",
+      "value": "Hành vi"
+    },
+    {
       "name": "mp_c0f1bd7a",
       "value": "Torrent mới thêm hoặc nội dung tải theo đăng ký theo dõi sẽ hiển thị tại đây theo thời gian thực."
+    },
+    {
+      "name": "mp_c14920a0",
+      "value": "Tìm kiếm và tải xuống"
     },
     {
       "name": "mp_c15ac3ec",
@@ -4361,8 +6057,16 @@
       "value": "Lịch đăng ký theo dõi"
     },
     {
+      "name": "mp_c2660d77",
+      "value": "Hủy liên kết tài khoản?"
+    },
+    {
       "name": "mp_c2868a12",
       "value": "Lọc trình tải"
+    },
+    {
+      "name": "mp_c2b36696",
+      "value": "Thêm ủy quyền kênh"
     },
     {
       "name": "mp_c2e7e96e",
@@ -4377,6 +6081,10 @@
       "value": "Xóa dịch vụ %s"
     },
     {
+      "name": "mp_c3148f7e",
+      "value": "Không còn ghi nhận album nào khác"
+    },
+    {
       "name": "mp_c3206229",
       "value": "Nhập thư mục đích thủ công"
     },
@@ -4387,6 +6095,18 @@
     {
       "name": "mp_c366be11",
       "value": "Kiểm tra phiên bản và cập nhật máy chủ"
+    },
+    {
+      "name": "mp_c4110f40",
+      "value": "Phông phụ đề được tìm theo thứ tự: phông tùy chỉnh rồi phông hệ thống. Nếu hệ thống cũng thiếu ký tự, sẽ hiện trống."
+    },
+    {
+      "name": "mp_c41c2116",
+      "value": "Xác nhận hủy đăng ký"
+    },
+    {
+      "name": "mp_c455c06c",
+      "value": "Xem quảng trường đăng ký"
     },
     {
       "name": "mp_c4575785",
@@ -4409,12 +6129,24 @@
       "value": "Quay lại toàn màn hình"
     },
     {
+      "name": "mp_c4c0fbce",
+      "value": "Dịch vụ thư viện"
+    },
+    {
       "name": "mp_c4d56d43",
       "value": "Hiệu ứng ánh sáng động"
     },
     {
+      "name": "mp_c4dcd680",
+      "value": "Ưu tiên mở ứng dụng ngoài qua hệ thống khi phát liên kết trực tiếp không có thông tin xác thực chính hoặc tệp cục bộ"
+    },
+    {
       "name": "mp_c4e4c1a7",
       "value": "Đã lưu cấu hình"
+    },
+    {
+      "name": "mp_c504d13e",
+      "value": "Chưa có tệp media trong thư viện"
     },
     {
       "name": "mp_c51c69cc",
@@ -4427,6 +6159,14 @@
     {
       "name": "mp_c5ca3950",
       "value": "Tài nguyên"
+    },
+    {
+      "name": "mp_c5fcc73a",
+      "value": "Xác nhận cấp quyền quản trị viên"
+    },
+    {
+      "name": "mp_c620893e",
+      "value": "Đóng gợi ý"
     },
     {
       "name": "mp_c6215495",
@@ -4461,6 +6201,14 @@
       "value": "Tiếp tục tác vụ"
     },
     {
+      "name": "mp_c72907b3",
+      "value": "Tuần sau"
+    },
+    {
+      "name": "mp_c7370e03",
+      "value": "Xóa ánh xạ"
+    },
+    {
       "name": "mp_c753c38b",
       "value": "Mở lại"
     },
@@ -4477,6 +6225,14 @@
       "value": "Dịch vụ thông báo HarmonyOS tạm thời không khả dụng"
     },
     {
+      "name": "mp_c7c3e48e",
+      "value": "Nguồn dữ liệu ưu tiên phân tích tên phim và mùa/tập khi tải và sắp xếp:"
+    },
+    {
+      "name": "mp_c7d0b8ae",
+      "value": "Hiện mục trong menu Thêm của trình phát"
+    },
+    {
       "name": "mp_c7e611a3",
       "value": "Đã tắt nhắc thông báo trên thanh trạng thái thiết bị này"
     },
@@ -4489,6 +6245,14 @@
       "value": "Mật khẩu"
     },
     {
+      "name": "mp_c85f3c2b",
+      "value": "Bảng thông tin phát"
+    },
+    {
+      "name": "mp_c8719c2b",
+      "value": "Phát tập này"
+    },
+    {
       "name": "mp_c871a5c6",
       "value": "Cập nhật trạng thái tác vụ thất bại. Hãy thử lại sau."
     },
@@ -4499,6 +6263,10 @@
     {
       "name": "mp_c8bea479",
       "value": "Đang kiểm tra cập nhật…"
+    },
+    {
+      "name": "mp_c8d09cf9",
+      "value": "Mặc định"
     },
     {
       "name": "mp_c8f0f69d",
@@ -4529,8 +6297,16 @@
       "value": "Thư viện media"
     },
     {
+      "name": "mp_c9d8a110",
+      "value": "Bài tiếp theo"
+    },
+    {
       "name": "mp_c9eebe84",
       "value": "Token thông báo chưa được ghép nối. Hãy kiểm tra kênh phía máy chủ rồi bật lại."
+    },
+    {
+      "name": "mp_c9efbca7",
+      "value": "Hỏi xác nhận trước khi phát luồng âm thanh/video từ xa bằng dữ liệu di động"
     },
     {
       "name": "mp_ca00c78d",
@@ -4541,6 +6317,10 @@
       "value": "Đang nhận diện thông minh để đặt tên…"
     },
     {
+      "name": "mp_ca3cbd92",
+      "value": "Đang tải bìa album"
+    },
+    {
       "name": "mp_ca7a714a",
       "value": "Danh mục trình tải"
     },
@@ -4549,12 +6329,28 @@
       "value": "Chọn media nhận diện"
     },
     {
+      "name": "mp_ca8fd426",
+      "value": "Thêm ánh xạ đường dẫn"
+    },
+    {
+      "name": "mp_cast_74273266",
+      "value": "Chiếu không dây (Cast+ / phản chiếu màn hình thông minh)"
+    },
+    {
+      "name": "mp_cast_a69e7718",
+      "value": "Qua chiếu không dây HarmonyOS (Cast+) hoặc trung tâm điều khiển phát, có thể đưa âm thanh/hình ảnh ra màn hình thông minh, TV hoặc loa không dây."
+    },
+    {
       "name": "mp_cb042c78",
       "value": "Khớp mọi giá trị của trường này"
     },
     {
       "name": "mp_cb20077e",
       "value": "Thử lại ngay"
+    },
+    {
+      "name": "mp_cb431cef",
+      "value": "Xóa từ chặn"
     },
     {
       "name": "mp_cb63c62e",
@@ -4569,6 +6365,14 @@
       "value": "Tìm phim"
     },
     {
+      "name": "mp_cb7f4c58",
+      "value": "Theo giao diện"
+    },
+    {
+      "name": "mp_cb9412b2",
+      "value": "Làm mới dữ liệu plugin"
+    },
+    {
       "name": "mp_cbaa3cdf",
       "value": "Ngắt cấp quyền"
     },
@@ -4579,6 +6383,10 @@
     {
       "name": "mp_cbd05864",
       "value": "Đóng trình phát"
+    },
+    {
+      "name": "mp_cbe58211",
+      "value": "Đọc người dùng thất bại, tải lại"
     },
     {
       "name": "mp_cbeffbe8",
@@ -4605,6 +6413,10 @@
       "value": "Vui lòng chờ"
     },
     {
+      "name": "mp_cc4e4223",
+      "value": "Tác phẩm đã tham gia"
+    },
+    {
       "name": "mp_cc857632",
       "value": "Xem trước thất bại: %s"
     },
@@ -4621,12 +6433,28 @@
       "value": "Hiển thị bình luận chạy"
     },
     {
+      "name": "mp_ccaf17ef",
+      "value": "Bộ đệm danmaku phía máy chủ"
+    },
+    {
       "name": "mp_ccc3a7ae",
       "value": "Đang tìm file chính Blu-ray…"
     },
     {
+      "name": "mp_cd78251e",
+      "value": "Không tìm thấy tập có thể phát"
+    },
+    {
       "name": "mp_cd99b225",
       "value": "Ngôn ngữ"
+    },
+    {
+      "name": "mp_cd9cf570",
+      "value": "Trạng thái trực tiếp"
+    },
+    {
+      "name": "mp_cdb14463",
+      "value": "Hiện tại: tự vừa"
     },
     {
       "name": "mp_cdc02134",
@@ -4669,6 +6497,14 @@
       "value": "Đang đọc trạng thái cập nhật phía máy chủ…"
     },
     {
+      "name": "mp_cfc44a3b",
+      "value": "Chất lượng · Gốc"
+    },
+    {
+      "name": "mp_cfeeb5d6",
+      "value": "Lớp menu Blu-ray"
+    },
+    {
       "name": "mp_cloudflare_a5b966cd",
       "value": "Cloudflare"
     },
@@ -4681,12 +6517,20 @@
       "value": "Cloudflare Access đã được cấp quyền"
     },
     {
+      "name": "mp_cloudflare_access_24b5a09c",
+      "value": "Đã lấy thông tin xác thực cổng Cloudflare Access"
+    },
+    {
       "name": "mp_cloudflare_access_968d4266",
       "value": "Đang xác thực Cloudflare Access…"
     },
     {
       "name": "mp_cloudflare_access_a264c4e5",
       "value": "Xác thực Cloudflare Access lại"
+    },
+    {
+      "name": "mp_cloudflare_access_a2a6ecf1",
+      "value": "Dịch vụ hiện tại nằm sau Cloudflare Access. Hoàn tất ủy quyền cổng trước khi kết nối."
     },
     {
       "name": "mp_cloudflare_access_e90242be",
@@ -4697,6 +6541,10 @@
       "value": "Xóa quyền Cloudflare Access"
     },
     {
+      "name": "mp_cloudflare_access_oauth__decb5bc8",
+      "value": "Nếu dịch vụ nằm sau cổng Cloudflare Access, hãy hoàn tất ủy quyền OAuth trước; không ảnh hưởng token tài khoản MoviePilot."
+    },
+    {
       "name": "mp_cloudflare_access_oauth_e04d0fbf",
       "value": "Nếu dịch vụ triển khai sau Cloudflare Access, có thể hoàn tất cấp quyền OAuth trước"
     },
@@ -4705,24 +6553,56 @@
       "value": "Hệ thống hiện tại không hoàn tất được đăng ký. Hãy kiểm tra phiên bản hệ thống, chữ ký và liên kết miền."
     },
     {
+      "name": "mp_d046ac70",
+      "value": "Giữ lại"
+    },
+    {
       "name": "mp_d04f51a0",
       "value": "Không có mục khớp; có thể thêm trực tiếp giá trị đã nhập."
+    },
+    {
+      "name": "mp_d07e30d7",
+      "value": "Tìm kiếm phổ biến"
     },
     {
       "name": "mp_d0a726da",
       "value": "Thông báo và cá nhân hóa"
     },
     {
+      "name": "mp_d0ca85c3",
+      "value": "Phủ đầy màn hình"
+    },
+    {
       "name": "mp_d0d89915",
       "value": "Ép giải mã bằng phần mềm"
+    },
+    {
+      "name": "mp_d0db716f",
+      "value": "Hiện trợ lý AI nổi"
+    },
+    {
+      "name": "mp_d0e18621",
+      "value": "Chưa có thông tin để hiển thị"
+    },
+    {
+      "name": "mp_d0f18830",
+      "value": "Nhập đường dẫn tuyệt đối ở cả hai phía"
     },
     {
       "name": "mp_d0ff6b41",
       "value": "Đang tải biểu tượng"
     },
     {
+      "name": "mp_d1043f72",
+      "value": "Âm thanh và kênh"
+    },
+    {
       "name": "mp_d121eaef",
       "value": "Chạm để chuyển · vuốt trái để xóa"
+    },
+    {
+      "name": "mp_d15e9e8d",
+      "value": "Hủy liên kết, khôi phục tự động"
     },
     {
       "name": "mp_d171944c",
@@ -4735,6 +6615,10 @@
     {
       "name": "mp_d19e8611",
       "value": "Rãnh âm thanh"
+    },
+    {
+      "name": "mp_d1e72d99",
+      "value": "Tải bản chuyển mã thất bại, đã quay về bản gốc"
     },
     {
       "name": "mp_d1edda3e",
@@ -4765,6 +6649,10 @@
       "value": "Nhấn giữ để xem thao tác"
     },
     {
+      "name": "mp_d319af5a",
+      "value": "Hàng đợi phát"
+    },
+    {
       "name": "mp_d32927cc",
       "value": "Thông số lối vào file không hợp lệ"
     },
@@ -4773,12 +6661,24 @@
       "value": "Một số cấu hình tạm thời không hỗ trợ sửa gốc; lưu đã bị tắt."
     },
     {
+      "name": "mp_d3715245",
+      "value": "Tương thích mọi lõi phát, phụ đề hiệu ứng ngoài và danmaku trực tiếp"
+    },
+    {
       "name": "mp_d39a51b8",
       "value": "Tội phạm"
     },
     {
+      "name": "mp_d3a3095c",
+      "value": "Hình dạng và bố cục điều hướng"
+    },
+    {
       "name": "mp_d3ab568b",
       "value": "Ghi đè lịch sử và sắp xếp lại"
+    },
+    {
+      "name": "mp_d3b5cac1",
+      "value": "Danh sách tập"
     },
     {
       "name": "mp_d3d59c09",
@@ -4787,6 +6687,10 @@
     {
       "name": "mp_d3ee3a2b",
       "value": "Chỉ định số tập"
+    },
+    {
+      "name": "mp_d3ef11fc",
+      "value": "Tên đăng nhập và mật khẩu"
     },
     {
       "name": "mp_d3fe9d44",
@@ -4809,6 +6713,10 @@
       "value": "Trạng thái đăng nhập đã thay đổi. Hãy mở lại cài đặt thông báo."
     },
     {
+      "name": "mp_d4b6c162",
+      "value": "Chưa có bản ghi tệp torrent đã tải"
+    },
+    {
       "name": "mp_d4ca35d0",
       "value": "AI, plugin và tự động hóa"
     },
@@ -4825,12 +6733,20 @@
       "value": "Hồng hắc diện thạch"
     },
     {
+      "name": "mp_d5394585",
+      "value": "Tất cả các năm"
+    },
+    {
       "name": "mp_d53f301f",
       "value": "Biểu thức đầy đủ"
     },
     {
       "name": "mp_d552fc46",
       "value": "Không xác nhận được kết quả lưu. Hãy kiểm tra tác vụ rồi thử lại."
+    },
+    {
+      "name": "mp_d572cc89",
+      "value": "Thêm trình tải"
     },
     {
       "name": "mp_d59f45e8",
@@ -4841,8 +6757,20 @@
       "value": "Trang vẫn đang tải, đang chờ kết nối và tài nguyên trang sẵn sàng."
     },
     {
+      "name": "mp_d5cf29ae",
+      "value": "Dọc"
+    },
+    {
       "name": "mp_d5d8edd1",
       "value": "Ngôn ngữ giao diện"
+    },
+    {
+      "name": "mp_d60537c0",
+      "value": "Đã đăng ký theo dõi"
+    },
+    {
+      "name": "mp_d626470d",
+      "value": "Độ mờ nền"
     },
     {
       "name": "mp_d62baf64",
@@ -4853,12 +6781,20 @@
       "value": "Thư mục mới sẽ được tạo trong %s."
     },
     {
+      "name": "mp_d6639620",
+      "value": "Đang tải nhóm quy tắc…"
+    },
+    {
       "name": "mp_d67ab5bc",
       "value": "Đồng thời xóa file tải gốc, giữ file thư viện media"
     },
     {
       "name": "mp_d6887f43",
       "value": "Đã dùng %s"
+    },
+    {
+      "name": "mp_d6cc30dc",
+      "value": "Làm mới bắt buộc"
     },
     {
       "name": "mp_d7094a5a",
@@ -4879,6 +6815,10 @@
     {
       "name": "mp_d7c266f9",
       "value": "Nhận diện thành công"
+    },
+    {
+      "name": "mp_d7d7ce79",
+      "value": "Cấu hình"
     },
     {
       "name": "mp_d806ebc1",
@@ -4909,8 +6849,16 @@
       "value": "Không tải được tùy chọn lưu trữ. Hãy đóng rồi thử lại."
     },
     {
+      "name": "mp_d91aaa3c",
+      "value": "Hiện chưa tải được thông tin nhân vật"
+    },
+    {
       "name": "mp_d91f9f56",
       "value": "Đã chọn quá nhiều mục"
+    },
+    {
+      "name": "mp_d93802e9",
+      "value": "Thêm thao tác plugin"
     },
     {
       "name": "mp_d949ea44",
@@ -4923,6 +6871,14 @@
     {
       "name": "mp_d96ad3a8",
       "value": "Thư mục con theo danh mục cấp hai"
+    },
+    {
+      "name": "mp_d9851ada",
+      "value": "Quay lại chế độ xem bìa"
+    },
+    {
+      "name": "mp_d989e551",
+      "value": "Tắt"
     },
     {
       "name": "mp_d996d7ab",
@@ -5153,6 +7109,14 @@
       "value": "Hãy bật quyền thông báo trong cài đặt hệ thống trước"
     },
     {
+      "name": "mp_daff0cf9",
+      "value": "Bảng màu giao diện Expressive"
+    },
+    {
+      "name": "mp_db099c15",
+      "value": "Thêm máy chủ media"
+    },
+    {
       "name": "mp_db1dab7b",
       "value": "Để trống để dùng mặc định"
     },
@@ -5173,6 +7137,10 @@
       "value": "Giới hạn tải xuống"
     },
     {
+      "name": "mp_dbb525d7",
+      "value": "Xác nhận xóa đăng ký"
+    },
+    {
       "name": "mp_dbb69929",
       "value": "Đang nhận diện thông minh…"
     },
@@ -5181,8 +7149,16 @@
       "value": "Không tải được tùy chọn lưu trữ. Hãy kéo xuống làm mới để thử lại"
     },
     {
+      "name": "mp_dc09ab8b",
+      "value": "Tải thất bại · Nhấn để thử lại"
+    },
+    {
       "name": "mp_dc366956",
       "value": "Không thành công"
+    },
+    {
+      "name": "mp_dcb7b5e8",
+      "value": "Nhấn giữ để sửa tiện ích, chọn thẻ plugin đã bật để ghim"
     },
     {
       "name": "mp_dcc20da0",
@@ -5201,12 +7177,20 @@
       "value": "Không cập nhật được dịch vụ đã lưu. Hãy thử lại."
     },
     {
+      "name": "mp_dd6daeb6",
+      "value": "Thông tin Blu-ray và chương"
+    },
+    {
       "name": "mp_dd8303f2",
       "value": "Menu thao tác"
     },
     {
       "name": "mp_dd9f6606",
       "value": "Đã điền tên gợi ý: %s"
+    },
+    {
+      "name": "mp_ddc10059",
+      "value": "Giải mã phần cứng hệ thống: tiết kiệm điện, mở nhanh, hỗ trợ đầy đủ cửa sổ nổi"
     },
     {
       "name": "mp_ddc722f7",
@@ -5221,8 +7205,16 @@
       "value": "Đăng nhập hoặc máy chủ đã chuyển. Để tránh sửa máy chủ khác, hãy đóng rồi mở lại cài đặt."
     },
     {
+      "name": "mp_ddfad028",
+      "value": "Lời nhúng (văn bản thuần, không có mốc thời gian)"
+    },
+    {
       "name": "mp_de0ce7ec",
       "value": "Loại trình tải hiện tại chưa hỗ trợ sửa an toàn; mọi trường đều chỉ đọc. Hãy cập nhật ứng dụng hoặc máy chủ rồi thử lại."
+    },
+    {
+      "name": "mp_de61aa8e",
+      "value": "Xem trước"
     },
     {
       "name": "mp_de82a284",
@@ -5237,12 +7229,28 @@
       "value": "Đồng bộ nhận diện và đổi tên file âm thanh, hình ảnh cùng phụ đề trong thư mục theo quy tắc đặt tên hiện tại"
     },
     {
+      "name": "mp_df7fa645",
+      "value": "Tìm tài nguyên trên các trang nguồn"
+    },
+    {
+      "name": "mp_dfa3fb2f",
+      "value": "Quay lại danh sách phụ đề"
+    },
+    {
+      "name": "mp_dfd99945",
+      "value": "Thêm tùy chọn"
+    },
+    {
       "name": "mp_dns_daec2d0d",
       "value": "Không phân giải được địa chỉ dịch vụ. Hãy kiểm tra tên máy chủ và cài đặt DNS của mạng hiện tại."
     },
     {
       "name": "mp_e0498999",
       "value": "Sao chép đường dẫn nguồn"
+    },
+    {
+      "name": "mp_e04bb564",
+      "value": "Đang tải thêm…"
     },
     {
       "name": "mp_e0508b9a",
@@ -5261,6 +7269,14 @@
       "value": "Hủy cấp quyền"
     },
     {
+      "name": "mp_e0c29eae",
+      "value": "Sao chép đường dẫn"
+    },
+    {
+      "name": "mp_e0ce99ef",
+      "value": "Đang cài đặt…"
+    },
+    {
       "name": "mp_e10994d9",
       "value": "Không hoàn tất được xác thực passkey. Hãy thử lại."
     },
@@ -5273,8 +7289,16 @@
       "value": "Tất cả tác vụ"
     },
     {
+      "name": "mp_e1311a72",
+      "value": "Phát bằng trình phát bên ngoài"
+    },
+    {
       "name": "mp_e16e03cb",
       "value": "Tên passkey"
+    },
+    {
+      "name": "mp_e16ea065",
+      "value": "Ghi đè tất cả"
     },
     {
       "name": "mp_e188ebca",
@@ -5289,6 +7313,10 @@
       "value": "Trình thu thập tự động"
     },
     {
+      "name": "mp_e1c9902d",
+      "value": "Xem chi tiết nghệ sĩ"
+    },
+    {
       "name": "mp_e1dd68f5",
       "value": "Nhận diện thông minh thất bại: %s"
     },
@@ -5297,8 +7325,20 @@
       "value": "Đã tắt trợ lý nổi"
     },
     {
+      "name": "mp_e225ac18",
+      "value": "Chỉ định nhóm tập"
+    },
+    {
+      "name": "mp_e2504bd0",
+      "value": "Khi video xuống nền, tự chuyển sang cửa sổ nhỏ hệ thống phát tiếp"
+    },
+    {
       "name": "mp_e27c25f0",
       "value": "Xem tất cả %s"
+    },
+    {
+      "name": "mp_e29d895f",
+      "value": "Xem toàn bộ menu đĩa"
     },
     {
       "name": "mp_e2a97512",
@@ -5309,8 +7349,16 @@
       "value": "Thử lại"
     },
     {
+      "name": "mp_e31ef097",
+      "value": "Chọn tập"
+    },
+    {
       "name": "mp_e3526937",
       "value": "Thứ trong tuần"
+    },
+    {
+      "name": "mp_e37c64ba",
+      "value": "Hiện chưa tải được bảng xếp hạng nhạc"
     },
     {
       "name": "mp_e396d3e8",
@@ -5329,12 +7377,28 @@
       "value": "Đọc thất bại, nhấn để thử lại"
     },
     {
+      "name": "mp_e40e9f5e",
+      "value": "Plugin hiện tại chưa có nhật ký đầu ra."
+    },
+    {
+      "name": "mp_e41ce24c",
+      "value": "Thời gian chờ yêu cầu"
+    },
+    {
       "name": "mp_e41d3674",
       "value": "Phủ đầy"
     },
     {
+      "name": "mp_e434cfd9",
+      "value": "Dừng và đóng"
+    },
+    {
       "name": "mp_e46c3100",
       "value": "Tìm media"
+    },
+    {
+      "name": "mp_e470684b",
+      "value": "Hiện đang liên kết thủ công"
     },
     {
       "name": "mp_e487d5ce",
@@ -5357,6 +7421,10 @@
       "value": "Xóa vĩnh viễn bản ghi, file nguồn và file thư viện media"
     },
     {
+      "name": "mp_e54d3bce",
+      "value": "Chương"
+    },
+    {
       "name": "mp_e56477bb",
       "value": "Chợ ứng dụng có bản cập nhật"
     },
@@ -5369,8 +7437,20 @@
       "value": "Giao diện xác thực trả về dữ liệu không được hỗ trợ. Hãy cập nhật máy chủ hoặc kiểm tra dịch vụ rồi thử lại."
     },
     {
+      "name": "mp_e60a0762",
+      "value": "Đang tìm trong thư viện danmaku…"
+    },
+    {
       "name": "mp_e63a92c5",
       "value": "Poster"
+    },
+    {
+      "name": "mp_e6920d35",
+      "value": "Đề xuất phù hợp"
+    },
+    {
+      "name": "mp_e6a518a6",
+      "value": "Nhấn để mở plugin"
     },
     {
       "name": "mp_e6c08b10",
@@ -5387,6 +7467,10 @@
     {
       "name": "mp_e712045a",
       "value": "Phim truyền hình dài tập"
+    },
+    {
+      "name": "mp_e71dadae",
+      "value": "Đưa phông lên"
     },
     {
       "name": "mp_e749788b",
@@ -5417,8 +7501,20 @@
       "value": "Cục bộ"
     },
     {
+      "name": "mp_e86c7cc3",
+      "value": "Nội dung cập nhật"
+    },
+    {
+      "name": "mp_e8c7918e",
+      "value": "Bổ sung phần thiếu"
+    },
+    {
       "name": "mp_e8e8a869",
       "value": "Kinh dị"
+    },
+    {
+      "name": "mp_e8fa515a",
+      "value": "Bài trước"
     },
     {
       "name": "mp_e9111376",
@@ -5427,6 +7523,10 @@
     {
       "name": "mp_e91365cf",
       "value": "Khả dụng"
+    },
+    {
+      "name": "mp_e915080b",
+      "value": "Chi tiết file đăng ký theo dõi"
     },
     {
       "name": "mp_e921821c",
@@ -5441,8 +7541,16 @@
       "value": "Không xóa được tài khoản và mật khẩu đã lưu. Hãy thử lại."
     },
     {
+      "name": "mp_e9492d44",
+      "value": "Phương thức xác thực"
+    },
+    {
       "name": "mp_e9663b94",
       "value": "Vai trò quyền hạn"
+    },
+    {
+      "name": "mp_e97d637a",
+      "value": "Cảnh báo trước khi phát bằng mạng di động"
     },
     {
       "name": "mp_e97e9cef",
@@ -5481,6 +7589,14 @@
       "value": "Trang chưa khôi phục hiển thị xong. Hãy mở lại. Thao tác chưa xác nhận sẽ không tự thử lại."
     },
     {
+      "name": "mp_ea792a46",
+      "value": "Cửa sổ nổi tự phát tiếp"
+    },
+    {
+      "name": "mp_ea7d2b48",
+      "value": "Tắt danmaku"
+    },
+    {
       "name": "mp_ea8443d8",
       "value": "Hủy ghép nối thiết bị này và trang web đã ghép"
     },
@@ -5501,12 +7617,20 @@
       "value": "Đã cài đặt"
     },
     {
+      "name": "mp_eb910601",
+      "value": "Tự tạo màu giao diện Expressive theo hình nền hệ thống"
+    },
+    {
       "name": "mp_ebae0ec4",
       "value": "Các tin nhắn bên dưới chưa được xác nhận đã lưu"
     },
     {
       "name": "mp_ebf0f69d",
       "value": "Bề mặt hiển thị video"
+    },
+    {
+      "name": "mp_ec2ca283",
+      "value": "Nhập danh mục thủ công…"
     },
     {
       "name": "mp_ec37c5dd",
@@ -5519,6 +7643,22 @@
     {
       "name": "mp_ec86bf74",
       "value": "Mới vào thư viện nhất"
+    },
+    {
+      "name": "mp_ec99551e",
+      "value": "Không đọc được chi tiết media"
+    },
+    {
+      "name": "mp_ec9e1681",
+      "value": "Thư mục tải xuống và sắp xếp thư viện"
+    },
+    {
+      "name": "mp_eca2a518",
+      "value": "Phát ngẫu nhiên"
+    },
+    {
+      "name": "mp_ecaada72",
+      "value": "Hiện chưa tải được tệp liên quan đến đăng ký"
     },
     {
       "name": "mp_ecc9c7bb",
@@ -5537,6 +7677,10 @@
       "value": "Kiểm tra nghiêm ngặt"
     },
     {
+      "name": "mp_ed16460f",
+      "value": "Chưa có bản ghi bao phủ tệp"
+    },
+    {
       "name": "mp_ed340e9b",
       "value": "Tài khoản chưa được bật. Hãy liên hệ quản trị viên."
     },
@@ -5547,6 +7691,10 @@
     {
       "name": "mp_ed5e4c3e",
       "value": "Tìm “%s”"
+    },
+    {
+      "name": "mp_ed82d62b",
+      "value": "Xóa máy chủ media"
     },
     {
       "name": "mp_ed8d91c1",
@@ -5593,6 +7741,10 @@
       "value": "Kênh thông báo phía máy chủ"
     },
     {
+      "name": "mp_eeb85f4f",
+      "value": "Tất cả thể loại"
+    },
+    {
       "name": "mp_eecd16ee",
       "value": "Danh sách phát %s"
     },
@@ -5609,6 +7761,10 @@
       "value": "Quản trị viên"
     },
     {
+      "name": "mp_efa570f8",
+      "value": "Xem nhật ký plugin"
+    },
+    {
       "name": "mp_efd4d978",
       "value": "Tái sử dụng đăng ký theo dõi thất bại; có thể đã tồn tại đăng ký giống vậy hoặc mạng bất thường."
     },
@@ -5617,8 +7773,28 @@
       "value": "Trạng thái tải xuống"
     },
     {
+      "name": "mp_emby_ff389972",
+      "value": "Chưa lấy được phiên phát Emby mới, giữ chất lượng hiện tại"
+    },
+    {
+      "name": "mp_emby_hls_d6cf2d9b",
+      "value": "Chuyển mã Emby · HLS"
+    },
+    {
       "name": "mp_emby_jellyfin_plex_377a4835",
       "value": "Sau khi liên kết tài khoản máy chủ media cá nhân, khi phát có thể đồng bộ theo thời gian thực trạng thái đang phát và tiến độ chính xác lên bảng điều khiển Emby / Jellyfin / Plex."
+    },
+    {
+      "name": "mp_emby_jellyfin_plex_4dbb4a29",
+      "value": "Sau khi liên kết tài khoản Emby, Jellyfin hoặc Plex, tiến trình phát hiện trực tiếp trên bảng Đang phát của máy chủ media. Mật khẩu chỉ dùng một lần để lấy token mã hóa và không bao giờ lưu trên máy."
+    },
+    {
+      "name": "mp_emby_jellyfin_plex_9340aead",
+      "value": "Chưa có máy chủ media. Nhấn + ở góc phải trên để thêm Emby, Jellyfin, Plex, fnOS hoặc dịch vụ tương tự."
+    },
+    {
+      "name": "mp_emby_jellyfin_plex_c541dec6",
+      "value": "Sau khi liên kết tài khoản Emby, Jellyfin hoặc Plex, tiến trình phát hiện trực tiếp trên bảng Đang phát của máy chủ media. Mật khẩu chỉ dùng một lần để lấy token và không bao giờ lưu trên máy."
     },
     {
       "name": "mp_emby_jellyfin_plex_e2951fb0",
@@ -5641,6 +7817,10 @@
       "value": "Ví dụ: {ep} (không bắt buộc)"
     },
     {
+      "name": "mp_f011ec04",
+      "value": "Bảng màu giao diện HarmonyOS"
+    },
+    {
       "name": "mp_f036bced",
       "value": "Đường dẫn đích"
     },
@@ -5653,8 +7833,20 @@
       "value": "Kết nối thành công nhưng tài khoản này không trả về danh sách thư mục chia sẻ. Hãy tự điền tên thư mục chia sẻ"
     },
     {
+      "name": "mp_f054ad7a",
+      "value": "Chọn tai nghe Bluetooth, loa không dây hoặc đầu ra media hệ thống"
+    },
+    {
+      "name": "mp_f06629f4",
+      "value": "Mặc định chữ luôn tương phản cao, dễ đọc theo giao diện tối/sáng (xám đậm trên nền sáng, trắng dịu trên nền tối)."
+    },
+    {
       "name": "mp_f0739f4f",
       "value": "Máy chủ này yêu cầu chứng chỉ máy khách. Hãy đăng nhập bằng trang web."
+    },
+    {
+      "name": "mp_f07948e5",
+      "value": "Tìm phim, thư viện media, nhân vật hoặc nhạc"
     },
     {
       "name": "mp_f082afa3",
@@ -5663,6 +7855,14 @@
     {
       "name": "mp_f1145038",
       "value": "Gửi vào hàng đợi máy chủ để chạy, không cần chờ hoàn tất"
+    },
+    {
+      "name": "mp_f1147858",
+      "value": "Chưa cấu hình trình tải, nhấn Thêm ở góc phải trên"
+    },
+    {
+      "name": "mp_f1163bae",
+      "value": "Phạm vi trang nguồn"
     },
     {
       "name": "mp_f12849f1",
@@ -5675,6 +7875,10 @@
     {
       "name": "mp_f1aff11d",
       "value": "Quảng trường đăng ký theo dõi"
+    },
+    {
+      "name": "mp_f1ece4e3",
+      "value": "Bật nguồn hoặc kéo để sắp xếp lại thứ tự nguồn khám phá"
     },
     {
       "name": "mp_f1f14f8c",
@@ -5713,8 +7917,20 @@
       "value": "Danh mục không còn hợp lệ hoặc không duy nhất, vui lòng chọn lại"
     },
     {
+      "name": "mp_f33be3f7",
+      "value": "Loại trình tải"
+    },
+    {
       "name": "mp_f3543ee2",
       "value": "Theo thứ tự đường dẫn"
+    },
+    {
+      "name": "mp_f368b4f2",
+      "value": "Đang chờ hình ảnh"
+    },
+    {
+      "name": "mp_f382ee7c",
+      "value": "Chưa có chi tiết từng bài, bạn có thể chạm Phát hoặc Đăng ký theo dõi ở trên"
     },
     {
       "name": "mp_f3931487",
@@ -5753,6 +7969,10 @@
       "value": "Quản lý trang nguồn"
     },
     {
+      "name": "mp_f435166a",
+      "value": "Cửa sổ hiện tại không thể đổi hướng"
+    },
+    {
       "name": "mp_f4513001",
       "value": "%s · Đã là bản mới nhất"
     },
@@ -5769,6 +7989,14 @@
       "value": "Bộ đệm tiêu chuẩn"
     },
     {
+      "name": "mp_f4dbf6d7",
+      "value": "Ánh sáng dịu phía trên"
+    },
+    {
+      "name": "mp_f4ec6ca0",
+      "value": "Phê duyệt / Bật"
+    },
+    {
       "name": "mp_f526c899",
       "value": "Xác định"
     },
@@ -5781,12 +8009,28 @@
       "value": "Nghệ sĩ không rõ"
     },
     {
+      "name": "mp_f5970b35",
+      "value": "Đăng ký theo dõi mùa này"
+    },
+    {
+      "name": "mp_f598157f",
+      "value": "Chuyển ngang/dọc"
+    },
+    {
+      "name": "mp_f5e307db",
+      "value": "Điều chỉnh bộ lọc tác giả, nhãn hoặc kho; từ khóa tìm kiếm vẫn áp dụng chồng lên."
+    },
+    {
       "name": "mp_f5f4160a",
       "value": "Widget màn hình chính"
     },
     {
       "name": "mp_f60cb7b6",
       "value": "Hiển thị mật khẩu"
+    },
+    {
+      "name": "mp_f61c84d9",
+      "value": "Thời hạn bộ nhớ đệm"
     },
     {
       "name": "mp_f625997d",
@@ -5797,12 +8041,20 @@
       "value": "Giữ chạy nền khi khóa màn hình"
     },
     {
+      "name": "mp_f65d2f85",
+      "value": "Xóa trình tải này"
+    },
+    {
       "name": "mp_f67c9a79",
       "value": "%s, đã chọn"
     },
     {
       "name": "mp_f6d211c8",
       "value": "Đã gửi lệnh tiếp tục tải xuống."
+    },
+    {
+      "name": "mp_f6f6d113",
+      "value": "Không chỉ định (mùa/tập mặc định)"
     },
     {
       "name": "mp_f7465fdc",
@@ -5813,12 +8065,20 @@
       "value": "Widget"
     },
     {
+      "name": "mp_f7578004",
+      "value": "Chuyển lời toàn màn hình"
+    },
+    {
       "name": "mp_f79b3cea",
       "value": "Phạm vi trang nguồn · nhóm quy tắc"
     },
     {
       "name": "mp_f7b2a6ee",
       "value": "mục đã cấu hình"
+    },
+    {
+      "name": "mp_f7cef9cf",
+      "value": "Plugin hiện tại chưa có nhật ký đầu ra"
     },
     {
       "name": "mp_f7e92045",
@@ -5833,6 +8093,10 @@
       "value": "Loại media"
     },
     {
+      "name": "mp_f836388a",
+      "value": "Lọc tên phim đã đăng ký…"
+    },
+    {
       "name": "mp_f84589c8",
       "value": "Thiết bị này không lưu an toàn được một phần thông tin đăng nhập; lần sau có thể cần nhập lại."
     },
@@ -5845,12 +8109,24 @@
       "value": "Số lần tái sử dụng"
     },
     {
+      "name": "mp_f86a551e",
+      "value": "Sau khi đăng ký kích hoạt tải xuống hoặc sắp xếp vào thư viện, tệp liên quan sẽ hiện tại đây theo tập."
+    },
+    {
+      "name": "mp_f872cec5",
+      "value": "Danh mục tùy chỉnh"
+    },
+    {
       "name": "mp_f87d24fe",
       "value": "Chưa có nội dung để hiển thị"
     },
     {
       "name": "mp_f898a624",
       "value": "Cài đặt tác vụ"
+    },
+    {
+      "name": "mp_f8a910d6",
+      "value": "Tải tuần tự"
     },
     {
       "name": "mp_f8d2d907",
@@ -5873,8 +8149,16 @@
       "value": "Bình luận chạy cố định ở trên"
     },
     {
+      "name": "mp_f95aacf3",
+      "value": "Xem trước trực tiếp"
+    },
+    {
       "name": "mp_f99b01ef",
       "value": "Tùy chọn thực thi"
+    },
+    {
+      "name": "mp_f9b8dfc6",
+      "value": "Độ lệch thời gian phụ đề"
     },
     {
       "name": "mp_f9e28a4f",
@@ -5929,8 +8213,16 @@
       "value": "Điều hướng chính"
     },
     {
+      "name": "mp_fb283ada",
+      "value": "Phát từ đầu"
+    },
+    {
       "name": "mp_fb725db7",
       "value": "Có bản cập nhật"
+    },
+    {
+      "name": "mp_fb7d3283",
+      "value": "Loại máy chủ media"
     },
     {
       "name": "mp_fb970295",
@@ -5943,6 +8235,10 @@
     {
       "name": "mp_fbc9e2d0",
       "value": "Tác vụ không rõ"
+    },
+    {
+      "name": "mp_fbe5c9f7",
+      "value": "Chưa có bản ghi tệp liên quan phù hợp bộ lọc"
     },
     {
       "name": "mp_fc2d686b",
@@ -6049,8 +8345,16 @@
       "value": "Hình ảnh video"
     },
     {
+      "name": "mp_fe895487",
+      "value": "Danh mục hiện tại chưa có thành viên được ủy quyền kênh"
+    },
+    {
       "name": "mp_fea82dd2",
       "value": "Xóa biểu thức"
+    },
+    {
+      "name": "mp_febd151a",
+      "value": "Chuyển sang tai nghe Bluetooth, loa Huawei hoặc thiết bị âm thanh trong trung tâm điều khiển"
     },
     {
       "name": "mp_fecb8b70",
@@ -6065,6 +8369,10 @@
       "value": "Tránh sắp xếp lại file đã vào thư viện thành công"
     },
     {
+      "name": "mp_ff310944",
+      "value": "Hiện thêm tùy chọn quy tắc khi đăng ký"
+    },
+    {
       "name": "mp_ff5acbda",
       "value": "Thao tác thất bại. Hãy thử lại."
     },
@@ -6075,6 +8383,10 @@
     {
       "name": "mp_ff8cad73",
       "value": "Tên đăng nhập, mật khẩu hoặc mã xác thực không đúng."
+    },
+    {
+      "name": "mp_ff9435a1",
+      "value": "Giữ ít nhất một nguồn khám phá đang bật. Thay đổi sẽ đồng bộ ngay vào mục Khám phá sau khi lưu."
     },
     {
       "name": "mp_ffbc3e9f",
@@ -6129,8 +8441,24 @@
       "value": "IPA từ GitHub chưa được ký; cần ký bằng chứng chỉ và hồ sơ cấp phép hợp lệ trước khi cài đặt."
     },
     {
+      "name": "mp_global_9679a0c3",
+      "value": "Mỗi dòng một mục: từ chặn, từ bị thay => từ thay thế, hoặc một dòng @global để dùng từ toàn cục"
+    },
+    {
       "name": "mp_harmonyos_6_0_d857c546",
       "value": "Hệ thống thiết bị hiện tại tạm thời không hỗ trợ passkey gốc (cần HarmonyOS 6.0 trở lên)."
+    },
+    {
+      "name": "mp_harmonyos_7_06243579",
+      "value": "Chất liệu ánh sáng động HarmonyOS 7"
+    },
+    {
+      "name": "mp_harmonyos_api_18_f3c63f33",
+      "value": "Chuyển chất lượng hình ảnh cần HarmonyOS API 18 trở lên"
+    },
+    {
+      "name": "mp_hdr_bf4a905b",
+      "value": "Độ sâu HDR"
     },
     {
       "name": "mp_http_https_5ce090ea",
@@ -6177,6 +8505,10 @@
       "value": "Tin cậy chứng chỉ HTTPS tự ký"
     },
     {
+      "name": "mp_https_edd3372b",
+      "value": "Xác minh chứng chỉ HTTPS"
+    },
+    {
       "name": "mp_https_f56d307b",
       "value": "Hỗ trợ HTTPS, địa chỉ mạng nội bộ và đường dẫn con khi triển khai."
     },
@@ -6221,12 +8553,28 @@
       "value": "Nhập ID media thủ công"
     },
     {
+      "name": "mp_id_bedbbfe7",
+      "value": "Nhập ID nhóm tập thủ công…"
+    },
+    {
       "name": "mp_ignore_duration_ebb4c43b",
       "value": "Thời lượng bỏ qua (ignore_duration)"
     },
     {
+      "name": "mp_ijk_avplayer_ijk_283fcdd0",
+      "value": "Chỉ lõi tăng cường IJK hỗ trợ giải mã video phần mềm. Hiện đang cố định AVPlayer; nên chuyển sang Tự động hoặc lõi IJK."
+    },
+    {
       "name": "mp_ijk_dda147c6",
       "value": "IJK tăng cường"
+    },
+    {
+      "name": "mp_ijk_ffmpeg_37349b17",
+      "value": "Lõi tăng cường IJK (FFmpeg)"
+    },
+    {
+      "name": "mp_imdb_id_9ff3ebee",
+      "value": "Tìm chính xác bằng IMDb ID"
     },
     {
       "name": "mp_ipv6_local_ec409aad",
@@ -6281,8 +8629,16 @@
       "value": "Ngưỡng dung lượng file tối thiểu (MiB)"
     },
     {
+      "name": "mp_miracast_739f0b92",
+      "value": "Chiếu không dây hệ thống (Miracast)"
+    },
+    {
       "name": "mp_mkv_d2679df8",
       "value": "Phim và nhạc thông thường dùng nhân gốc của hệ thống để tiết kiệm pin và mở ngay; MKV, đĩa gốc đa kênh hoặc phụ đề hiệu ứng sẽ tự chuyển sang nhân toàn năng"
+    },
+    {
+      "name": "mp_mkv_ts_flv_dts_truehd_ac_0c90beb9",
+      "value": "Bổ sung MKV / TS / FLV, DTS / TrueHD / AC3 / EAC3 và giải mã phần mềm"
     },
     {
       "name": "mp_moviepilot_00c24418",
@@ -6293,8 +8649,16 @@
       "value": "Tác vụ đã được gửi tới máy chủ; MoviePilot sẽ thông báo khi hoàn tất."
     },
     {
+      "name": "mp_moviepilot_0b617a30",
+      "value": "Đang chuẩn bị MoviePilot…"
+    },
+    {
       "name": "mp_moviepilot_0d734971",
       "value": "Dịch vụ thông báo không trả về danh tính tài khoản. Hãy cập nhật máy chủ MoviePilot rồi thử lại."
+    },
+    {
+      "name": "mp_moviepilot_129649ab",
+      "value": "Đường dẫn tệp MoviePilot"
     },
     {
       "name": "mp_moviepilot_1313e380",
@@ -6307,6 +8671,10 @@
     {
       "name": "mp_moviepilot_19ecc094",
       "value": "Phiên bản máy chủ hiện tại tạm thời không hỗ trợ passkey gốc. Hãy nâng cấp MoviePilot lên phiên bản mới nhất trước."
+    },
+    {
+      "name": "mp_moviepilot_25c7c51e",
+      "value": "Nhấn để mở MoviePilot"
     },
     {
       "name": "mp_moviepilot_44bc8971",
@@ -6335,6 +8703,10 @@
     {
       "name": "mp_moviepilot_6b736b19",
       "value": "Cấu hình máy chủ MoviePilot"
+    },
+    {
+      "name": "mp_moviepilot_7bfb64f1",
+      "value": "Hãy kết nối và đăng nhập dịch vụ MoviePilot trước; sau khi đăng nhập sẽ tự tới trang đích."
     },
     {
       "name": "mp_moviepilot_87d8dff1",
@@ -6369,6 +8741,10 @@
       "value": "Hãy cập nhật dịch vụ MoviePilot và bật kênh AppPush"
     },
     {
+      "name": "mp_moviepilot_b841a4be",
+      "value": "Lưu trữ hoặc phiên bản máy chủ hiện tại chưa hỗ trợ phát trực tuyến. Hãy nâng cấp máy chủ MoviePilot hoặc kiểm tra cấu hình lưu trữ."
+    },
+    {
       "name": "mp_moviepilot_c99aa416",
       "value": "Cho phép widget chính của MoviePilot làm mới dữ liệu tài khoản hiện tại khi ứng dụng đã đóng."
     },
@@ -6383,6 +8759,14 @@
     {
       "name": "mp_moviepilot_d84ce510",
       "value": "Máy chủ MoviePilot"
+    },
+    {
+      "name": "mp_moviepilot_dandanplay_91da6467",
+      "value": "Chỉ quản trị viên cấu hình. MoviePilot không tích hợp API danmaku mặc định; nhập địa chỉ dịch vụ danmaku tương thích DandanPlay do bạn tự dựng hoặc được cấp quyền."
+    },
+    {
+      "name": "mp_moviepilot_df28cc90",
+      "value": "Không nhận diện được đường dẫn liên kết MoviePilot này. Kiểm tra định dạng liên kết."
     },
     {
       "name": "mp_moviepilot_e7f15286",
@@ -6429,6 +8813,10 @@
       "value": "Đã xóa NAS “%s”"
     },
     {
+      "name": "mp_nas_98303bf9",
+      "value": "API nội bộ NAS"
+    },
+    {
       "name": "mp_nas_a32198c1",
       "value": "Cấu hình NAS đã bị xóa. Hãy thêm lại."
     },
@@ -6465,6 +8853,14 @@
       "value": "Hãy điền địa chỉ NAS (IP mạng nội bộ hoặc tên thiết bị)"
     },
     {
+      "name": "mp_nfo_065eaa72",
+      "value": "Nguồn dữ liệu ưu tiên khi tạo NFO cục bộ và ảnh bìa/nền:"
+    },
+    {
+      "name": "mp_oled_39f7cba9",
+      "value": "Chế độ đen tuyền OLED"
+    },
+    {
       "name": "mp_oled_b5cccaba",
       "value": "Đen OLED thuần"
     },
@@ -6487,6 +8883,10 @@
     {
       "name": "mp_part_9e3bfe69",
       "value": "Chỉ định đoạn PART"
+    },
+    {
+      "name": "mp_play_api_32323a11",
+      "value": "Quản trị viên cấu hình API tương thích dandanplay tùy chỉnh, xác thực và bộ đệm danmaku phía máy chủ"
     },
     {
       "name": "mp_play_api_972d0fcb",
@@ -6515,6 +8915,10 @@
     {
       "name": "mp_qbittorrent_84ec263f",
       "value": "Chỉ qBittorrent hỗ trợ"
+    },
+    {
+      "name": "mp_qbittorrent_transmission_81c757e8",
+      "value": "Chưa có trình tải. Nhấn + ở góc phải trên để thêm qBittorrent hoặc Transmission."
     },
     {
       "name": "mp_rclone_9d688bf0",
@@ -6573,6 +8977,10 @@
       "value": "Không đọc được một số phụ đề. Hãy chọn file SRT, ASS, SSA hoặc VTT."
     },
     {
+      "name": "mp_ssl_a0ddb0d2",
+      "value": "Xác minh chứng chỉ SSL"
+    },
+    {
       "name": "mp_strict_b8e2c049",
       "value": "Kiểm tra nghiêm ngặt (strict)"
     },
@@ -6587,6 +8995,22 @@
     {
       "name": "mp_strm_895f2616",
       "value": "Liên kết trực tiếp STRM"
+    },
+    {
+      "name": "mp_strm_cfda32c4",
+      "value": "Phát liên kết trực tiếp STRM"
+    },
+    {
+      "name": "mp_strm_http_https_8b05db36",
+      "value": "Không phân tích được liên kết phát HTTP/HTTPS hợp lệ trong tệp STRM."
+    },
+    {
+      "name": "mp_strm_http_s_973531c1",
+      "value": "Khi bật, mục .strm kết nối thẳng liên kết HTTP(S) của nguồn, không tới được sẽ tự quay về proxy"
+    },
+    {
+      "name": "mp_telegram_moviepilot_5_cb7dc9a8",
+      "value": "Gửi lệnh liên kết đầy đủ trong cuộc trò chuyện riêng với bot (Telegram, WeCom…) để liên kết an toàn danh tính kênh với tài khoản MoviePilot hiện tại. Đừng gửi vào nhóm; có hiệu lực 5 phút."
     },
     {
       "name": "mp_themoviedb_57342832",
@@ -6779,6 +9203,10 @@
     {
       "name": "mp_workmanager_c578a828",
       "value": "Sau khi chuyển xuống nền sẽ không còn thông báo thường trực; đồng bộ tin nhắn do WorkManager dự phòng tần suất thấp"
+    },
+    {
+      "name": "mp_x_plex_token_70c2bbd2",
+      "value": "Dán X-Plex-Token"
     },
     {
       "name": "mp_z_a_8c610007",

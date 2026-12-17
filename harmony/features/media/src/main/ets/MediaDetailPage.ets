@@ -31,7 +31,8 @@ import {
   HarmonyPosterGridSkeleton,
   HarmonyPosterRowCardGridSkeleton,
   mpPrimaryText,
-  mpSecondaryText
+  mpSecondaryText,
+  harmonyText,
 } from '@moviepilot/design_system';
 import {
   HarmonyPlaybackRequest,
@@ -48,6 +49,7 @@ import {
 @Component
 export struct HarmonyMediaDetailPage {
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_PALETTE_ID) paletteId: string = 'harmony_blue';
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @StorageLink(HarmonyAppearanceStore.KEY_DYNAMIC_LIGHT) dynamicLight: boolean = true;
@@ -634,7 +636,7 @@ export struct HarmonyMediaDetailPage {
                     SymbolGlyph($r('sys.symbol.checkmark'))
                       .fontSize(12)
                       .fontColor([Color.White])
-                    Text('已订')
+                    Text(harmonyText(this.locale, this.getUIContext(), '已订'))
                       .fontSize(10)
                       .fontWeight(FontWeight.Bold)
                       .fontColor(Color.White)
@@ -702,7 +704,7 @@ export struct HarmonyMediaDetailPage {
                   SymbolGlyph($r('sys.symbol.checkmark_circle_fill'))
                     .fontSize(12)
                     .fontColor([Color.White])
-                  Text('已订阅')
+                  Text(harmonyText(this.locale, this.getUIContext(), '已订阅'))
                     .fontSize(11.5)
                     .fontWeight(FontWeight.Bold)
                     .fontColor(Color.White)
@@ -718,7 +720,7 @@ export struct HarmonyMediaDetailPage {
                   SymbolGlyph($r('sys.symbol.bookmark_fill'))
                     .fontSize(12)
                     .fontColor([this.accentHex])
-                  Text('订阅本季')
+                  Text(harmonyText(this.locale, this.getUIContext(), '订阅本季'))
                     .fontSize(11.5)
                     .fontWeight(FontWeight.Medium)
                     .fontColor(this.accentHex)
@@ -789,7 +791,7 @@ export struct HarmonyMediaDetailPage {
                         .backgroundColor('#B810141E')
                       Blank()
                       if (this.isEpisodeInLibrary(this.activeSeasonNumber, ep.episodeNumber)) {
-                        Text('已入库')
+                        Text(harmonyText(this.locale, this.getUIContext(), '已入库'))
                           .fontSize(10)
                           .fontWeight(FontWeight.Bold)
                           .fontColor(Color.White)
@@ -798,7 +800,7 @@ export struct HarmonyMediaDetailPage {
                           .backgroundColor('#E034C759')
                           .margin({ right: ep.runtimeMinutes > 0 ? 5 : 0 })
                       } else if (this.availabilityLoaded) {
-                        Text('未入库')
+                        Text(harmonyText(this.locale, this.getUIContext(), '未入库'))
                           .fontSize(10)
                           .fontColor('#D9FFFFFF')
                           .padding({ left: 6, right: 6, top: 2, bottom: 2 })
@@ -962,7 +964,7 @@ export struct HarmonyMediaDetailPage {
                       SymbolGlyph($r('sys.symbol.checkmark_circle_fill'))
                         .fontSize(12)
                         .fontColor(['#5CE08A'])
-                      Text('已入库')
+                      Text(harmonyText(this.locale, this.getUIContext(), '已入库'))
                         .fontSize(11)
                         .fontWeight(FontWeight.Medium)
                         .fontColor('#5CE08A')
@@ -988,7 +990,7 @@ export struct HarmonyMediaDetailPage {
               Button() {
                 Row({ space: 6 }) {
                   SymbolGlyph($r('sys.symbol.play_fill')).fontSize(16).fontColor([Color.White])
-                  Text('立即播放').fontSize(15).fontWeight(FontWeight.Bold).fontColor(Color.White)
+                  Text(harmonyText(this.locale, this.getUIContext(), '立即播放')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(Color.White)
                 }
               }
               .width('100%')
@@ -1066,7 +1068,7 @@ export struct HarmonyMediaDetailPage {
                     SymbolGlyph($r('sys.symbol.magnifyingglass'))
                       .fontSize(16)
                       .fontColor([mpPrimaryText(this.isDark)])
-                    Text('搜索资源')
+                    Text(harmonyText(this.locale, this.getUIContext(), '搜索资源'))
                       .fontSize(14.5)
                       .fontWeight(FontWeight.Medium)
                       .fontColor(mpPrimaryText(this.isDark))
@@ -1100,7 +1102,7 @@ export struct HarmonyMediaDetailPage {
             // 剧情简介去玻璃外框裸排，提升正文呼吸感（默认 4 行 + 主题色展开/收起）
             Column({ space: 8 }) {
               Row() {
-                Text('剧情简介')
+                Text(harmonyText(this.locale, this.getUIContext(), '剧情简介'))
                   .fontSize(16)
                   .fontWeight(FontWeight.Bold)
                   .fontColor(mpPrimaryText(this.isDark))
@@ -1140,7 +1142,7 @@ export struct HarmonyMediaDetailPage {
             // 演职员表（点击演职员可下钻查看个人主页与作品集）
             if (this.cast.length > 0) {
               Column({ space: 10 }) {
-                Text('演职员')
+                Text(harmonyText(this.locale, this.getUIContext(), '演职员'))
                   .fontSize(18)
                   .fontWeight(FontWeight.Bold)
                   .fontColor(mpPrimaryText(this.isDark))
@@ -1229,7 +1231,7 @@ export struct HarmonyMediaDetailPage {
         true,
         this.dynamicLight
       ))
-      .accessibilityText('返回上一级')
+      .accessibilityText(harmonyText(this.locale, this.getUIContext(), '返回上一级'))
       .position({ left: 16, top: Math.max(10, this.safeTopVp + 4) })
       .onClick(() => this.onBack())
 
@@ -1292,6 +1294,7 @@ export struct HarmonyMediaDetailPage {
 @Component
 export struct HarmonyPersonDetailPage {
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @StorageLink(HarmonyAppearanceStore.KEY_WINDOW_WIDTH_VP) windowWidthVp: number = 412;
   @Prop @Watch('onPersonChanged') person: MpCastMember = { id: '', name: '', character: '', profileUrl: '' };
@@ -1395,7 +1398,7 @@ export struct HarmonyPersonDetailPage {
           } else if (this.detail && this.detail.biography.length > 0) {
             CinematicPanel({ panelPadding: 16, cornerRadius: 18 }) {
               Column({ space: 6 }) {
-                Text('人物简介').fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
+                Text(harmonyText(this.locale, this.getUIContext(), '人物简介')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
                 Text(this.detail.biography)
                   .fontSize(13)
                   .fontColor(mpSecondaryText(this.isDark))
@@ -1416,7 +1419,7 @@ export struct HarmonyPersonDetailPage {
               bottomPadding: 12
             })
           } else if (this.credits.length === 0) {
-            Text('暂无参演作品记录')
+            Text(harmonyText(this.locale, this.getUIContext(), '暂无参演作品记录'))
               .fontSize(13)
               .fontColor(mpSecondaryText(this.isDark))
               .padding({ top: 12, bottom: 12 })
@@ -1478,6 +1481,7 @@ export struct HarmonyPersonDetailPage {
 @Component
 export struct HarmonyMediaSeasonDetailPage {
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @StorageLink(HarmonyAppearanceStore.KEY_DYNAMIC_LIGHT) dynamicLight: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_WINDOW_WIDTH_VP) windowWidthVp: number = 412;
@@ -1916,7 +1920,7 @@ export struct HarmonyMediaSeasonDetailPage {
                     SymbolGlyph($r('sys.symbol.magnifyingglass'))
                       .fontSize(15)
                       .fontColor([mpPrimaryText(this.isDark)])
-                    Text('搜索本季')
+                    Text(harmonyText(this.locale, this.getUIContext(), '搜索本季'))
                       .fontSize(14)
                       .fontWeight(FontWeight.Medium)
                       .fontColor(mpPrimaryText(this.isDark))
@@ -1948,7 +1952,7 @@ export struct HarmonyMediaSeasonDetailPage {
             CinematicPanel({ panelPadding: 15, cornerRadius: 18 }) {
               Column({ space: 8 }) {
                 Row() {
-                  Text('本季简介')
+                  Text(harmonyText(this.locale, this.getUIContext(), '本季简介'))
                     .fontSize(15.5)
                     .fontWeight(FontWeight.Bold)
                     .fontColor(mpPrimaryText(this.isDark))
@@ -1977,7 +1981,7 @@ export struct HarmonyMediaSeasonDetailPage {
 
           // 4. 本季分集列表
           Row() {
-            Text('本季剧集')
+            Text(harmonyText(this.locale, this.getUIContext(), '本季剧集'))
               .fontSize(17.5)
               .fontWeight(FontWeight.Bold)
               .fontColor(mpPrimaryText(this.isDark))
@@ -2003,11 +2007,11 @@ export struct HarmonyMediaSeasonDetailPage {
           } else if (this.episodes.length === 0) {
             CinematicPanel({ panelPadding: 22, cornerRadius: 18 }) {
               Column({ space: 6 }) {
-                Text('暂无本季分集明细')
+                Text(harmonyText(this.locale, this.getUIContext(), '暂无本季分集明细'))
                   .fontSize(14.5)
                   .fontWeight(FontWeight.Bold)
                   .fontColor(mpPrimaryText(this.isDark))
-                Text('数据源尚未提供该季的分集列表。')
+                Text(harmonyText(this.locale, this.getUIContext(), '数据源尚未提供该季的分集列表。'))
                   .fontSize(12.5)
                   .fontColor(mpSecondaryText(this.isDark))
               }
@@ -2141,7 +2145,7 @@ export struct HarmonyMediaSeasonDetailPage {
                                 SymbolGlyph($r('sys.symbol.magnifyingglass'))
                                   .fontSize(12)
                                   .fontColor([mpPrimaryText(this.isDark)])
-                                Text('搜本集')
+                                Text(harmonyText(this.locale, this.getUIContext(), '搜本集'))
                                   .fontSize(12)
                                   .fontWeight(FontWeight.Medium)
                                   .fontColor(mpPrimaryText(this.isDark))

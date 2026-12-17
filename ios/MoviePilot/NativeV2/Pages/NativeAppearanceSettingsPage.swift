@@ -171,7 +171,7 @@ struct NativeAppearanceSettingsPage: View {
         CinematicPanel(padding: 14, cornerRadius: 20, style: .subtle) {
           Toggle(isOn: $appearance.pureBlackDark) {
             VStack(alignment: .leading, spacing: 2) {
-              Text("OLED 纯黑模式")
+              Text(L10n.text("OLED 纯黑模式"))
                 .font(.subheadline.weight(.medium))
               Text(L10n.text("深色画布切换纯黑 #000000，极致对比与省电"))
                 .font(.caption2)
@@ -269,9 +269,9 @@ struct NativeAppearanceSettingsPage: View {
           }
           Toggle(isOn: $appearance.animateBackground) {
             VStack(alignment: .leading, spacing: 2) {
-              Text("动态流光背景")
+              Text(L10n.text("动态流光背景"))
                 .font(.subheadline)
-              Text("在当前配色范围内缓慢流动，纯黑模式、低电量或减弱动态时自动静止")
+              Text(L10n.text("在当前配色范围内缓慢流动，纯黑模式、低电量或减弱动态时自动静止"))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
             }
@@ -289,7 +289,7 @@ struct NativeAppearanceSettingsPage: View {
       sectionHeader("前景色")
       CinematicPanel(padding: 14) {
         VStack(alignment: .leading, spacing: 14) {
-          Text("强调前景色")
+          Text(L10n.text("强调前景色"))
             .font(.subheadline.weight(.medium))
             .foregroundStyle(.primary.opacity(0.82))
 
@@ -339,7 +339,7 @@ struct NativeAppearanceSettingsPage: View {
 
           Divider().overlay(.primary.opacity(0.10))
 
-          Toggle("自定义文字前景色", isOn: $appearance.useCustomTextColor)
+          Toggle(L10n.text("自定义文字前景色"), isOn: $appearance.useCustomTextColor)
             .font(.subheadline)
             .tint(appearance.accentColor)
             .accessibilityIdentifier("native-appearance-custom-text-toggle")
@@ -357,7 +357,7 @@ struct NativeAppearanceSettingsPage: View {
             )
             .font(.subheadline)
           } else {
-            Text("默认随深色/浅色主题自动保持高对比可读文字（浅色深灰 / 深色柔白）。")
+            Text(L10n.text("默认随深色/浅色主题自动保持高对比可读文字（浅色深灰 / 深色柔白）。"))
               .font(.caption)
               .foregroundStyle(.secondary)
           }
@@ -376,7 +376,7 @@ struct NativeAppearanceSettingsPage: View {
       CinematicPanel(padding: 14) {
         HStack {
           Spacer()
-          Label("恢复默认外观", systemImage: "arrow.counterclockwise")
+          Label(L10n.text("恢复默认外观"), systemImage: "arrow.counterclockwise")
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(appearance.accentColor)
           Spacer()

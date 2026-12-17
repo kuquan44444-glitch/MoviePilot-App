@@ -2114,7 +2114,7 @@ export struct HarmonyMediaServerLibraryPage {
             GridItem() {
               Column({ space: 8 }) {
                 SymbolGlyph($r('sys.symbol.film')).fontSize(36).fontColor([mpSecondaryText(this.isDark)])
-                Text('暂无符合条件的媒体条目').fontSize(13.5).fontColor(mpSecondaryText(this.isDark))
+                Text(harmonyText(this.locale, this.getUIContext(), '暂无符合条件的媒体条目')).fontSize(13.5).fontColor(mpSecondaryText(this.isDark))
               }
               .width('100%')
               .padding({ top: 36, bottom: 36 })
@@ -2171,7 +2171,7 @@ export struct HarmonyMediaServerLibraryPage {
               if (this.loadingMore) {
                 LoadingProgress().width(24).height(24).color(this.accentHex)
               } else {
-                Text('加载失败，点击重试')
+                Text(harmonyText(this.locale, this.getUIContext(), '加载失败，点击重试'))
                   .fontSize(13)
                   .fontColor(this.accentHex)
                   .onClick(() => { this.loadNextPage(true); })
@@ -2227,6 +2227,7 @@ export struct HarmonyMediaServerLibraryPage {
 export struct HarmonyExplorePage {
   @StorageProp(MoviePilotRepository.KEY_MUSIC_ENABLE) @Watch('onMusicPolicyChanged') musicEnabled: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @StorageLink(HarmonyAppearanceStore.KEY_WINDOW_WIDTH_VP) windowWidthVp: number = 412;
   @Prop @Watch('onInitialSourceChanged') initialSource: string = 'tmdb_movies';
@@ -2544,7 +2545,7 @@ export struct HarmonyExplorePage {
         if (this.albums.length === 0) {
           Column({ space: 8 }) {
             SymbolGlyph($r('sys.symbol.music')).fontSize(36).fontColor([mpSecondaryText(this.isDark)])
-            Text('当前榜单暂无音乐专辑').fontSize(13.5).fontColor(mpSecondaryText(this.isDark))
+            Text(harmonyText(this.locale, this.getUIContext(), '当前榜单暂无音乐专辑')).fontSize(13.5).fontColor(mpSecondaryText(this.isDark))
           }
           .width('100%')
           .layoutWeight(1)
@@ -2600,7 +2601,7 @@ export struct HarmonyExplorePage {
       } else if (this.items.length === 0) {
         Column({ space: 8 }) {
           SymbolGlyph($r('sys.symbol.compass')).fontSize(36).fontColor([mpSecondaryText(this.isDark)])
-          Text('暂无探索条目').fontSize(13.5).fontColor(mpSecondaryText(this.isDark))
+          Text(harmonyText(this.locale, this.getUIContext(), '暂无探索条目')).fontSize(13.5).fontColor(mpSecondaryText(this.isDark))
         }
         .width('100%')
         .layoutWeight(1)
@@ -2649,6 +2650,7 @@ export struct HarmonyExplorePage {
 export struct HarmonyGlobalSearchPage {
   @StorageProp(MoviePilotRepository.KEY_MUSIC_ENABLE) @Watch('onMusicPolicyChanged') musicEnabled: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @StorageLink(HarmonyAppearanceStore.KEY_WINDOW_WIDTH_VP) windowWidthVp: number = 412;
   @State private query: string = '';
@@ -2801,7 +2803,7 @@ export struct HarmonyGlobalSearchPage {
     Column({ space: 2 }) {
       // 互斥默认项：点击重置系统默认并收起菜单
       Row({ space: 8 }) {
-        Text('默认（系统设置）')
+        Text(harmonyText(this.locale, this.getUIContext(), '默认（系统设置）'))
           .fontSize(13.5)
           .fontWeight(this.selectedSourcesForCurrentKind().length === 0 ? FontWeight.Bold : FontWeight.Normal)
           .fontColor(mpPrimaryText(this.isDark))
@@ -2865,7 +2867,7 @@ export struct HarmonyGlobalSearchPage {
         if (this.selectedSourcesForCurrentKind().length > 0) {
           Divider().color(HarmonyThemeColors.chipFill(this.isDark)).margin({ top: 2, bottom: 2 })
           Row() {
-            Text('清除来源筛选')
+            Text(harmonyText(this.locale, this.getUIContext(), '清除来源筛选'))
               .fontSize(13)
               .fontColor('#E84855')
               .fontWeight(FontWeight.Medium)
@@ -3097,7 +3099,7 @@ export struct HarmonyGlobalSearchPage {
         }
         .layoutWeight(1)
 
-        Button('搜索')
+        Button(harmonyText(this.locale, this.getUIContext(), '搜索'))
           .height(44)
           .borderRadius(22)
           .backgroundColor(this.accentHex)
@@ -3171,7 +3173,7 @@ export struct HarmonyGlobalSearchPage {
         Column({ space: 12 }) {
           Row({ space: 6 }) {
             SymbolGlyph($r('sys.symbol.flame')).fontSize(16).fontColor([this.accentHex])
-            Text('热门搜索')
+            Text(harmonyText(this.locale, this.getUIContext(), '热门搜索'))
               .fontSize(15)
               .fontWeight(FontWeight.Bold)
               .fontColor(mpPrimaryText(this.isDark))
@@ -3189,7 +3191,7 @@ export struct HarmonyGlobalSearchPage {
           }
           .width('100%')
 
-          Text('切换上方分类胶囊可精准检索各类内容')
+          Text(harmonyText(this.locale, this.getUIContext(), '切换上方分类胶囊可精准检索各类内容'))
             .fontSize(12)
             .fontColor(mpSecondaryText(this.isDark))
             .width('100%')

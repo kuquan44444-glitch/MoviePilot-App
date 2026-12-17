@@ -988,7 +988,7 @@ struct NativeChannelAuthorizationPage: View {
             }
             .tint(.primary)
             .disabled(channels.isEmpty)
-            .accessibilityLabel("新增渠道授权")
+            .accessibilityLabel(L10n.text("新增渠道授权"))
             .accessibilityIdentifier("native-auth-add")
           }
         }
@@ -1097,13 +1097,13 @@ struct NativeChannelAuthorizationPage: View {
 
   private var bindingCodeSection: some View {
     VStack(alignment: .leading, spacing: 7) {
-      Text("绑定个人消息渠道")
+      Text(L10n.text("绑定个人消息渠道"))
         .font(.footnote.weight(.medium))
         .foregroundStyle(.secondary)
         .padding(.horizontal, 6)
       CinematicPanel(padding: 15) {
         VStack(alignment: .leading, spacing: 10) {
-          Text("在 Telegram、企业微信等机器人私聊中发送完整绑定指令，将渠道身份与当前 MoviePilot 账号安全关联（请勿发至群聊，5 分钟内有效）。")
+          Text(L10n.text("在 Telegram、企业微信等机器人私聊中发送完整绑定指令，将渠道身份与当前 MoviePilot 账号安全关联（请勿发至群聊，5 分钟内有效）。"))
             .font(.caption)
             .foregroundStyle(.secondary)
           if let code = bindingCode {
@@ -1126,7 +1126,7 @@ struct NativeChannelAuthorizationPage: View {
                 UIPasteboard.general.string = command
                 feedback = (false, "已复制绑定指令「\(command)」，5 分钟内有效。")
               } label: {
-                Label("复制指令", systemImage: "doc.on.doc")
+                Label(L10n.text("复制指令"), systemImage: "doc.on.doc")
                   .font(.caption.weight(.semibold))
                   .foregroundStyle(.white)
                   .padding(.horizontal, 12)
@@ -1232,7 +1232,7 @@ struct NativeChannelAuthorizationPage: View {
           .transition(.opacity)
       } else if filteredMembers.isEmpty {
         CinematicPanel(padding: 16) {
-          Text("当前分类下暂无渠道授权成员")
+          Text(L10n.text("当前分类下暂无渠道授权成员"))
             .font(.subheadline)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, minHeight: 68)
@@ -1301,13 +1301,13 @@ struct NativeChannelAuthorizationPage: View {
                 Button {
                   editingMember = member
                 } label: {
-                  Label("审批与编辑权限", systemImage: "pencil")
+                  Label(L10n.text("审批与编辑权限"), systemImage: "pencil")
                 }
                 Divider()
                 Button(role: .destructive) {
                   pendingDeleteMember = member
                 } label: {
-                  Label("删除记录", systemImage: "trash")
+                  Label(L10n.text("删除记录"), systemImage: "trash")
                 }
               }
             }
@@ -1461,7 +1461,7 @@ private struct NativeChannelAuthCreateSheet: View {
             }
             if !channels.isEmpty {
               VStack(alignment: .leading, spacing: 10) {
-                Text("选择通知渠道")
+                Text(L10n.text("选择通知渠道"))
                   .font(.subheadline.weight(.medium))
                   .foregroundStyle(.secondary)
                   .padding(.horizontal, 6)
@@ -1483,9 +1483,9 @@ private struct NativeChannelAuthCreateSheet: View {
                 inlineInputRow("显示昵称", placeholder: "便于核对的昵称", text: $displayName)
                 CinematicFormDivider()
                 HStack {
-                  Text("授权角色").font(.body)
+                  Text(L10n.text("授权角色")).font(.body)
                   Spacer()
-                  Picker("角色", selection: $role) {
+                  Picker(L10n.text("角色"), selection: $role) {
                     Text(L10n.text("普通成员")).tag("member")
                     Text(L10n.text("管理员")).tag("admin")
                   }
@@ -1524,7 +1524,7 @@ private struct NativeChannelAuthCreateSheet: View {
           .padding(.vertical, 14)
         }
       }
-      .navigationTitle("新增渠道授权")
+      .navigationTitle(L10n.text("新增渠道授权"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -1533,7 +1533,7 @@ private struct NativeChannelAuthCreateSheet: View {
             .tint(.primary)
         }
         ToolbarItem(placement: .topBarTrailing) {
-          Button("授权") { Task { await submit() } }
+          Button(L10n.text("授权")) { Task { await submit() } }
             .fontWeight(.semibold)
             .tint(.primary)
             .disabled(
@@ -1656,32 +1656,32 @@ private struct NativeChannelAuthEditSheet: View {
                     status = "approved"
                   } label: {
                     if status == "approved" {
-                      Label("批准/启用", systemImage: "checkmark")
+                      Label(L10n.text("批准/启用"), systemImage: "checkmark")
                     } else {
-                      Text("批准/启用")
+                      Text(L10n.text("批准/启用"))
                     }
                   }
                   Button {
                     status = "disabled"
                   } label: {
                     if status == "disabled" {
-                      Label("停用", systemImage: "checkmark")
+                      Label(L10n.text("停用"), systemImage: "checkmark")
                     } else {
-                      Text("停用")
+                      Text(L10n.text("停用"))
                     }
                   }
                   Button {
                     status = "rejected"
                   } label: {
                     if status == "rejected" {
-                      Label("拒绝", systemImage: "checkmark")
+                      Label(L10n.text("拒绝"), systemImage: "checkmark")
                     } else {
-                      Text("拒绝")
+                      Text(L10n.text("拒绝"))
                     }
                   }
                 } label: {
                   HStack(spacing: 10) {
-                    Text("审批状态").font(.body).foregroundStyle(.primary)
+                    Text(L10n.text("审批状态")).font(.body).foregroundStyle(.primary)
                     Spacer()
                     Text(
                       status == "approved"
@@ -1700,9 +1700,9 @@ private struct NativeChannelAuthEditSheet: View {
                 .buttonStyle(.plain)
                 CinematicFormDivider()
                 HStack {
-                  Text("角色").font(.subheadline)
+                  Text(L10n.text("角色")).font(.subheadline)
                   Spacer()
-                  Picker("角色", selection: $role) {
+                  Picker(L10n.text("角色"), selection: $role) {
                     Text(L10n.text("普通成员")).tag("member")
                     Text(L10n.text("管理员")).tag("admin")
                   }
@@ -1739,7 +1739,7 @@ private struct NativeChannelAuthEditSheet: View {
             Button(role: .destructive) {
               showsDeleteConfirm = true
             } label: {
-              Label("删除该授权记录", systemImage: "trash")
+              Label(L10n.text("删除该授权记录"), systemImage: "trash")
                 .font(.body.weight(.semibold))
                 .foregroundStyle(NativeTheme.danger)
                 .frame(maxWidth: .infinity, minHeight: 48)
@@ -1754,7 +1754,7 @@ private struct NativeChannelAuthEditSheet: View {
           .padding(.vertical, 14)
         }
       }
-      .navigationTitle("审批与权限")
+      .navigationTitle(L10n.text("审批与权限"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -1775,8 +1775,8 @@ private struct NativeChannelAuthEditSheet: View {
           .disabled(isSubmitting)
         }
       }
-      .alert("确认授予管理员权限", isPresented: $showsAdminConfirm) {
-        Button("确认授权", role: .destructive) { Task { await submit() } }
+      .alert(L10n.text("确认授予管理员权限"), isPresented: $showsAdminConfirm) {
+        Button(L10n.text("确认授权"), role: .destructive) { Task { await submit() } }
         Button(L10n.text("取消"), role: .cancel) {}
       } message: {
         Text(
@@ -1954,7 +1954,7 @@ struct NativeSubscribeSearchSettingsPage: View {
           } else if writeState.isLoaded {
             // 站点范围
             VStack(alignment: .leading, spacing: 10) {
-              Text("站点范围").font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+              Text(L10n.text("站点范围")).font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
                 .padding(.horizontal, 8)
               CinematicPanel(padding: 0) {
                 VStack(spacing: 0) {
@@ -2145,7 +2145,7 @@ struct NativeSubscribeSearchSettingsPage: View {
   /// 定时搜索关闭时隐藏周期，用户仍可直接修改普通订阅的补全策略。
   private var subscriptionPolicyPanel: some View {
     VStack(alignment: .leading, spacing: 10) {
-      Text("订阅与刷新").font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+      Text(L10n.text("订阅与刷新")).font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
         .padding(.horizontal, 8)
       CinematicPanel(padding: 0) {
         VStack(spacing: 0) {
@@ -2177,19 +2177,19 @@ struct NativeSubscribeSearchSettingsPage: View {
           policyToggle("检查本地媒体库", selection: $policy.checkLibrary, id: "library")
         }
       }
-      Text("洗版订阅始终使用全量搜索").font(.caption).foregroundStyle(.secondary).padding(.horizontal, 8)
+      Text(L10n.text("洗版订阅始终使用全量搜索")).font(.caption).foregroundStyle(.secondary).padding(.horizontal, 8)
     }
   }
 
   /// 搜索和下载项与订阅页其它分组采用相同的外边距和行高。
   private var searchPolicyPanel: some View {
     VStack(alignment: .leading, spacing: 10) {
-      Text("搜索与下载").font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+      Text(L10n.text("搜索与下载")).font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
         .padding(.horizontal, 8)
       CinematicPanel(padding: 0) {
         VStack(spacing: 0) {
           HStack {
-            Text("下载标签").fixedSize()
+            Text(L10n.text("下载标签")).fixedSize()
             TextField("MOVIEPILOT", text: $policy.torrentTag)
               .textInputAutocapitalization(.never).autocorrectionDisabled()
               .multilineTextAlignment(.trailing)
@@ -2494,7 +2494,7 @@ struct NativeMediaSourceSettingsPage: View {
 
           VStack(alignment: .leading, spacing: 10) {
             HStack {
-              Text("媒体搜索数据源")
+              Text(L10n.text("媒体搜索数据源"))
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
               Spacer()
@@ -2521,7 +2521,7 @@ struct NativeMediaSourceSettingsPage: View {
               )
             }
 
-            Text("仅展示后端已启用的媒体数据源模块；关闭或启用内置模块请在高级设置中调整。")
+            Text(L10n.text("仅展示后端已启用的媒体数据源模块；关闭或启用内置模块请在高级设置中调整。"))
               .font(.caption)
               .foregroundStyle(.secondary)
               .padding(.horizontal, 8)
@@ -2529,7 +2529,7 @@ struct NativeMediaSourceSettingsPage: View {
 
           if !isLoading && visibleSelection.count > 1 {
             VStack(alignment: .leading, spacing: 10) {
-              Text("搜索优先级顺序")
+              Text(L10n.text("搜索优先级顺序"))
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 8)
@@ -2786,7 +2786,7 @@ private struct NativeStringMultiPickerView: View {
         VStack(alignment: .leading, spacing: 12) {
           if options.isEmpty {
             CinematicPanel(padding: 16) {
-              Text("暂无可选项").font(.subheadline).foregroundStyle(.secondary)
+              Text(L10n.text("暂无可选项")).font(.subheadline).foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, minHeight: 70)
             }
           } else {
@@ -2868,12 +2868,12 @@ struct NativeDownloadersManagePage: View {
               .transition(.opacity)
           } else if !hasLoaded {
             CinematicPanel {
-              Button("重试读取下载器列表") { Task { await load() } }
+              Button(L10n.text("重试读取下载器列表")) { Task { await load() } }
                 .frame(maxWidth: .infinity, minHeight: 60)
             }
           } else if items.isEmpty {
             CinematicPanel(padding: 16) {
-              Text("暂无下载器，点击右上角「+」新增 qBittorrent 或 Transmission。")
+              Text(L10n.text("暂无下载器，点击右上角「+」新增 qBittorrent 或 Transmission。"))
                 .font(.subheadline).foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, minHeight: 80)
             }
@@ -2923,7 +2923,7 @@ struct NativeDownloadersManagePage: View {
                     Button(role: .destructive) {
                       pendingDeleteIndex = idx
                     } label: {
-                      Label("删除下载器", systemImage: "trash")
+                      Label(L10n.text("删除下载器"), systemImage: "trash")
                     }
                   }
                 }
@@ -2951,7 +2951,7 @@ struct NativeDownloadersManagePage: View {
           Image(systemName: "plus")
         }
         .tint(.primary)
-        .accessibilityLabel("新增下载器")
+        .accessibilityLabel(L10n.text("新增下载器"))
         .disabled(isLoading || isSaving || !hasLoaded)
       }
     }
@@ -2977,8 +2977,7 @@ struct NativeDownloadersManagePage: View {
         }
       }
     }
-    .alert(
-      "删除下载器",
+    .alert(L10n.text("删除下载器"),
       isPresented: Binding(
         get: { pendingDeleteIndex != nil },
         set: { if !$0 { pendingDeleteIndex = nil } })
@@ -2991,7 +2990,7 @@ struct NativeDownloadersManagePage: View {
       }
       Button(L10n.text("取消"), role: .cancel) {}
     } message: {
-      Text("确认删除该下载器配置吗？")
+      Text(L10n.text("确认删除该下载器配置吗？"))
     }
     .task { await load() }
   }
@@ -3119,7 +3118,7 @@ private struct NativeDownloaderEditorSheet: View {
         ScrollView {
           VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 10) {
-              Text("下载器类型")
+              Text(L10n.text("下载器类型"))
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 6)
@@ -3135,11 +3134,11 @@ private struct NativeDownloaderEditorSheet: View {
               VStack(spacing: 0) {
                 rowField("名称", placeholder: "例如：qBittorrent", text: $name)
                 CinematicFormDivider()
-                Toggle("启用下载器", isOn: $enabled)
+                Toggle(L10n.text("启用下载器"), isOn: $enabled)
                   .font(.body).tint(appearance.accentColor)
                   .padding(.horizontal, 16).padding(.vertical, 12)
                 CinematicFormDivider()
-                Toggle("设为默认下载器", isOn: $isDefault)
+                Toggle(L10n.text("设为默认下载器"), isOn: $isDefault)
                   .disabled(!enabled)
                   .onChange(of: enabled) { if !$0 { isDefault = false } }
                   .font(.body).tint(appearance.accentColor)
@@ -3175,20 +3174,20 @@ private struct NativeDownloaderEditorSheet: View {
             if type == "qbittorrent" {
               CinematicPanel(padding: 0) {
                 VStack(spacing: 0) {
-                  Toggle("自动分类管理", isOn: $category)
+                  Toggle(L10n.text("自动分类管理"), isOn: $category)
                     .font(.subheadline).tint(appearance.accentColor)
                     .padding(.horizontal, 15).padding(.vertical, 10)
                   CinematicFormDivider()
-                  Toggle("顺序下载", isOn: $sequentail)
+                  Toggle(L10n.text("顺序下载"), isOn: $sequentail)
                     .accessibilityIdentifier("native-downloader-sequentail")
                     .font(.subheadline).tint(appearance.accentColor)
                     .padding(.horizontal, 15).padding(.vertical, 10)
                   CinematicFormDivider()
-                  Toggle("强制启动", isOn: $forceResume)
+                  Toggle(L10n.text("强制启动"), isOn: $forceResume)
                     .font(.subheadline).tint(appearance.accentColor)
                     .padding(.horizontal, 15).padding(.vertical, 10)
                   CinematicFormDivider()
-                  Toggle("优先首尾分块", isOn: $firstLastPiece)
+                  Toggle(L10n.text("优先首尾分块"), isOn: $firstLastPiece)
                     .font(.subheadline).tint(appearance.accentColor)
                     .padding(.horizontal, 15).padding(.vertical, 10)
                 }
@@ -3201,7 +3200,7 @@ private struct NativeDownloaderEditorSheet: View {
                   VStack(alignment: .leading, spacing: 4) {
                     Text(type == "qbittorrent" ? "未完成文件添加 .!qB" : "未完成文件添加 .part").font(
                       .subheadline)
-                    Text("同步到下载器全局设置").font(.caption).foregroundStyle(.secondary)
+                    Text(L10n.text("同步到下载器全局设置")).font(.caption).foregroundStyle(.secondary)
                   }
                 }.tint(appearance.accentColor).accessibilityIdentifier("native-downloader-suffix")
               }
@@ -3212,7 +3211,7 @@ private struct NativeDownloaderEditorSheet: View {
                 Button(role: .destructive) {
                   onDelete()
                 } label: {
-                  Text("删除此下载器")
+                  Text(L10n.text("删除此下载器"))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(NativeTheme.danger)
                     .frame(maxWidth: .infinity, minHeight: 46)
@@ -3229,7 +3228,7 @@ private struct NativeDownloaderEditorSheet: View {
       }
       .interactiveDismissDisabled(saving)
       .task { await loadStorageOptions() }
-      .alert("保存失败，请检查名称或刷新后重试", isPresented: $failed) {
+      .alert(L10n.text("保存失败，请检查名称或刷新后重试"), isPresented: $failed) {
         Button(L10n.text("好"), role: .cancel) {}
       }
       .navigationTitle(initial == nil ? "新增下载器" : "编辑下载器")
@@ -3257,11 +3256,11 @@ private struct NativeDownloaderEditorSheet: View {
   /// 保留旧类型和未知实例的前缀，只有显式选择时切换实例。
   private var mappingSection: some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text("路径映射").font(.subheadline).foregroundStyle(.secondary).padding(.horizontal, 6)
+      Text(L10n.text("路径映射")).font(.subheadline).foregroundStyle(.secondary).padding(.horizontal, 6)
       ForEach(mappings.indices, id: \.self) { index in
         mappingPanel(index)
       }
-      Button("添加路径映射") { mappings.append(DownloaderMapping()) }.padding(.horizontal, 8)
+      Button(L10n.text("添加路径映射")) { mappings.append(DownloaderMapping()) }.padding(.horizontal, 8)
     }
   }
 
@@ -3279,7 +3278,7 @@ private struct NativeDownloaderEditorSheet: View {
           }
         } label: {
           HStack {
-            Text("存储")
+            Text(L10n.text("存储"))
             Spacer()
             Text(storages.first(where: { $0.value == selected })?.title ?? selected)
             Image(systemName: "chevron.up.chevron.down")
@@ -3289,8 +3288,8 @@ private struct NativeDownloaderEditorSheet: View {
         rowField("存储路径", placeholder: "绝对路径", text: $mappings[index].path)
         CinematicFormDivider()
         rowField("下载器路径", placeholder: "绝对路径", text: $mappings[index].destination)
-        if !row.valid { Text("请填写两侧绝对路径").font(.caption).foregroundStyle(.secondary) }
-        Button("移除映射", role: .destructive) { mappings.remove(at: index) }.padding(10)
+        if !row.valid { Text(L10n.text("请填写两侧绝对路径")).font(.caption).foregroundStyle(.secondary) }
+        Button(L10n.text("移除映射"), role: .destructive) { mappings.remove(at: index) }.padding(10)
       }
     }
   }
@@ -3391,13 +3390,13 @@ struct NativeMediaServersManagePage: View {
               .transition(.opacity)
           } else if !hasLoaded {
             CinematicPanel {
-              Button("重试读取媒体服务器列表") { Task { await load() } }
+              Button(L10n.text("重试读取媒体服务器列表")) { Task { await load() } }
                 .frame(maxWidth: .infinity, minHeight: 60)
             }
           } else if !items.contains(where: { policyStore.isMusicEnabled || $0.type != "navidrome" })
           {
             CinematicPanel(padding: 16) {
-              Text("暂无媒体服务器，点击右上角「+」新增 Emby、Jellyfin、Plex 或飞牛等服务。")
+              Text(L10n.text("暂无媒体服务器，点击右上角「+」新增 Emby、Jellyfin、Plex 或飞牛等服务。"))
                 .font(.subheadline).foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, minHeight: 80)
             }
@@ -3446,7 +3445,7 @@ struct NativeMediaServersManagePage: View {
                     Button(role: .destructive) {
                       pendingDeleteIndex = idx
                     } label: {
-                      Label("删除媒体服务器", systemImage: "trash")
+                      Label(L10n.text("删除媒体服务器"), systemImage: "trash")
                     }
                   }
                 }
@@ -3474,7 +3473,7 @@ struct NativeMediaServersManagePage: View {
           Image(systemName: "plus")
         }
         .tint(.primary)
-        .accessibilityLabel("新增媒体服务器")
+        .accessibilityLabel(L10n.text("新增媒体服务器"))
         .disabled(isLoading || isSaving || !hasLoaded)
       }
     }
@@ -3500,8 +3499,7 @@ struct NativeMediaServersManagePage: View {
         }
       }
     }
-    .alert(
-      "删除媒体服务器",
+    .alert(L10n.text("删除媒体服务器"),
       isPresented: Binding(
         get: { pendingDeleteIndex != nil },
         set: { if !$0 { pendingDeleteIndex = nil } })
@@ -3514,7 +3512,7 @@ struct NativeMediaServersManagePage: View {
       }
       Button(L10n.text("取消"), role: .cancel) {}
     } message: {
-      Text("确认删除该媒体服务器配置吗？")
+      Text(L10n.text("确认删除该媒体服务器配置吗？"))
     }
     .task { await load() }
   }
@@ -3654,7 +3652,7 @@ private struct NativeMediaServerEditorSheet: View {
         ScrollView {
           VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 10) {
-              Text("媒体服务器类型")
+              Text(L10n.text("媒体服务器类型"))
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 6)
@@ -3672,7 +3670,7 @@ private struct NativeMediaServerEditorSheet: View {
               VStack(spacing: 0) {
                 rowField("名称", placeholder: "例如：客厅 Emby", text: $name)
                 CinematicFormDivider()
-                Toggle("启用服务器", isOn: $enabled)
+                Toggle(L10n.text("启用服务器"), isOn: $enabled)
                   .font(.body).tint(appearance.accentColor)
                   .padding(.horizontal, 16).padding(.vertical, 12)
               }
@@ -3687,7 +3685,7 @@ private struct NativeMediaServerEditorSheet: View {
                 connectionFields
               }
             }
-            Text("媒体库同步").font(.subheadline).foregroundStyle(.secondary)
+            Text(L10n.text("媒体库同步")).font(.subheadline).foregroundStyle(.secondary)
             syncFields
 
             if let onDelete {
@@ -3695,7 +3693,7 @@ private struct NativeMediaServerEditorSheet: View {
                 Button(role: .destructive) {
                   onDelete()
                 } label: {
-                  Text("删除此媒体服务器")
+                  Text(L10n.text("删除此媒体服务器"))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(NativeTheme.danger)
                     .frame(maxWidth: .infinity, minHeight: 46)
@@ -3857,19 +3855,19 @@ private struct NativeMediaServerEditorSheet: View {
     }
     if type == "ugreen" {
       CinematicFormDivider()
-      Picker("连接方式", selection: $mode) {
-        Text("NAS 内部接口").tag("internal")
-        Text("媒体库服务").tag("media_service")
+      Picker(L10n.text("连接方式"), selection: $mode) {
+        Text(L10n.text("NAS 内部接口")).tag("internal")
+        Text(L10n.text("媒体库服务")).tag("media_service")
         Text(L10n.text("自动识别")).tag("auto")
       }.pickerStyle(.menu).padding(.horizontal, 16)
       if mode != "media_service" {
-        Picker("扫描模式", selection: $scan) {
-          Text("新增与修改").tag("new_and_modified")
-          Text("补充缺失").tag("supplement_missing")
-          Text("全部覆盖").tag("full_override")
+        Picker(L10n.text("扫描模式"), selection: $scan) {
+          Text(L10n.text("新增与修改")).tag("new_and_modified")
+          Text(L10n.text("补充缺失")).tag("supplement_missing")
+          Text(L10n.text("全部覆盖")).tag("full_override")
         }.pickerStyle(.menu).padding(.horizontal, 16)
       }
-      Toggle("验证 SSL 证书", isOn: $verifySSL).padding(.horizontal, 16).padding(.vertical, 10)
+      Toggle(L10n.text("验证 SSL 证书"), isOn: $verifySSL).padding(.horizontal, 16).padding(.vertical, 10)
     }
   }
 
@@ -3989,7 +3987,7 @@ struct NativePlaybackPreferencesPage: View {
       ScrollView {
         VStack(alignment: .leading, spacing: 22) {
           VStack(alignment: .leading, spacing: 10) {
-            Text("解码与缓冲").font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+            Text(L10n.text("解码与缓冲")).font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
               .padding(.horizontal, 8)
             CinematicPanel(padding: 0) {
               VStack(spacing: 0) {
@@ -4121,12 +4119,12 @@ struct NativePlaybackPreferencesPage: View {
           }
 
           VStack(alignment: .leading, spacing: 10) {
-            Text("视频播放").font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+            Text(L10n.text("视频播放")).font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
               .padding(.horizontal, 8)
             CinematicPanel(padding: 0) {
               VStack(spacing: 0) {
                 HStack(spacing: 12) {
-                  Text("默认画面模式").font(.body).foregroundStyle(.primary)
+                  Text(L10n.text("默认画面模式")).font(.body).foregroundStyle(.primary)
                   Spacer(minLength: 8)
                   Menu {
                     Button {
@@ -4138,9 +4136,9 @@ struct NativePlaybackPreferencesPage: View {
                       aspectFill = true
                     } label: {
                       if aspectFill {
-                        Label("铺满屏幕", systemImage: "checkmark")
+                        Label(L10n.text("铺满屏幕"), systemImage: "checkmark")
                       } else {
-                        Text("铺满屏幕")
+                        Text(L10n.text("铺满屏幕"))
                       }
                     }
                   } label: {
@@ -4152,7 +4150,7 @@ struct NativePlaybackPreferencesPage: View {
                 .frame(minHeight: 54)
                 CinematicFormDivider()
                 HStack(spacing: 12) {
-                  Text("默认播放倍速").font(.body).foregroundStyle(.primary)
+                  Text(L10n.text("默认播放倍速")).font(.body).foregroundStyle(.primary)
                   Spacer(minLength: 8)
                   Menu {
                     ForEach(
@@ -4177,7 +4175,7 @@ struct NativePlaybackPreferencesPage: View {
                 .padding(.horizontal, 16).padding(.vertical, 12)
                 .frame(minHeight: 54)
                 CinematicFormDivider()
-                Toggle("STRM 直链播放", isOn: $strmDirectPlay)
+                Toggle(L10n.text("STRM 直链播放"), isOn: $strmDirectPlay)
                   .font(.body).foregroundStyle(.primary).tint(appearance.accentColor)
                   .padding(.horizontal, 16).padding(.vertical, 12)
                   .frame(minHeight: 54)
@@ -4195,12 +4193,12 @@ struct NativePlaybackPreferencesPage: View {
                 .padding(.horizontal, 16).padding(.vertical, 12)
                 .frame(minHeight: 54)
                 CinematicFormDivider()
-                Toggle("优先选择中文字幕", isOn: $preferChineseSub)
+                Toggle(L10n.text("优先选择中文字幕"), isOn: $preferChineseSub)
                   .font(.body).foregroundStyle(.primary).tint(appearance.accentColor)
                   .padding(.horizontal, 16).padding(.vertical, 12)
                   .frame(minHeight: 54)
                 CinematicFormDivider()
-                Toggle("移动网络播放前提醒", isOn: $cellularWarn)
+                Toggle(L10n.text("移动网络播放前提醒"), isOn: $cellularWarn)
                   .font(.body).foregroundStyle(.primary).tint(appearance.accentColor)
                   .padding(.horizontal, 16).padding(.vertical, 12)
                   .frame(minHeight: 54)
@@ -4213,7 +4211,7 @@ struct NativePlaybackPreferencesPage: View {
               PlaybackInfoPreferencesPage()
             } label: {
               HStack {
-                Label("播放信息面板", systemImage: "info.circle")
+                Label(L10n.text("播放信息面板"), systemImage: "info.circle")
                 Spacer()
                 Image(systemName: "chevron.right").font(.footnote.weight(.semibold))
                   .foregroundStyle(.secondary)
@@ -4223,10 +4221,10 @@ struct NativePlaybackPreferencesPage: View {
 
           if policyStore.isMusicEnabled {
             VStack(alignment: .leading, spacing: 10) {
-              Text("音乐播放").font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+              Text(L10n.text("音乐播放")).font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
                 .padding(.horizontal, 8)
               CinematicPanel(padding: 0) {
-                Toggle("返回时收起为悬浮迷你播放条", isOn: $keepMusicMiniBar)
+                Toggle(L10n.text("返回时收起为悬浮迷你播放条"), isOn: $keepMusicMiniBar)
                   .font(.body).foregroundStyle(.primary).tint(appearance.accentColor)
                   .padding(.horizontal, 16).padding(.vertical, 12)
                   .frame(minHeight: 54)
@@ -4236,7 +4234,7 @@ struct NativePlaybackPreferencesPage: View {
 
           if session.user.isSuperuser {
             VStack(alignment: .leading, spacing: 10) {
-              Text("弹幕服务").font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+              Text(L10n.text("弹幕服务")).font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
                 .padding(.horizontal, 8)
               CinematicPanel(padding: 0) {
                 NavigationLink {
@@ -4252,7 +4250,7 @@ struct NativePlaybackPreferencesPage: View {
                         .font(.body)
                         .foregroundStyle(.primary)
                         .multilineTextAlignment(.leading)
-                      Text("管理员配置自定义弹弹play 兼容 API、鉴权与服务端弹幕缓存")
+                      Text(L10n.text("管理员配置自定义弹弹play 兼容 API、鉴权与服务端弹幕缓存"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.leading)
@@ -4517,7 +4515,7 @@ struct NativeMediaServerAccountBindingsPage: View {
           Image(systemName: "arrow.clockwise")
         }
         .tint(.primary)
-        .accessibilityLabel("刷新媒体服务器绑定状态")
+        .accessibilityLabel(L10n.text("刷新媒体服务器绑定状态"))
         .accessibilityIdentifier("native-mediaserver-bindings-refresh")
       }
     }
@@ -4546,7 +4544,7 @@ private struct NativeMediaServerAccountBindingsSection: View {
     VStack(alignment: .leading, spacing: 10) {
       if showSectionHeader {
         HStack {
-          Text("媒体服务器进度同步")
+          Text(L10n.text("媒体服务器进度同步"))
             .font(.subheadline.weight(.medium))
             .foregroundStyle(.secondary)
           Spacer()
@@ -4559,7 +4557,7 @@ private struct NativeMediaServerAccountBindingsSection: View {
                 .foregroundStyle(.secondary)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("刷新媒体服务器绑定状态")
+            .accessibilityLabel(L10n.text("刷新媒体服务器绑定状态"))
           }
         }
         .padding(.horizontal, 8)
@@ -4625,7 +4623,7 @@ private struct NativeMediaServerAccountBindingsSection: View {
         }
       }
 
-      Text("绑定 Emby、Jellyfin 或 Plex 个人账号后，播放进度将实时显示在媒体服务器「正在播放」仪表盘中；密码仅用于一次性换取令牌，绝不保存在本地。")
+      Text(L10n.text("绑定 Emby、Jellyfin 或 Plex 个人账号后，播放进度将实时显示在媒体服务器「正在播放」仪表盘中；密码仅用于一次性换取令牌，绝不保存在本地。"))
         .font(.caption)
         .foregroundStyle(.secondary)
         .padding(.horizontal, 8)
@@ -4643,8 +4641,7 @@ private struct NativeMediaServerAccountBindingsSection: View {
         feedbackText = "已绑定 \(updated.server)，实时会话同步已启用。"
       }
     }
-    .confirmationDialog(
-      "解除账号绑定？",
+    .confirmationDialog(L10n.text("解除账号绑定？"),
       isPresented: Binding(
         get: { unbindConfirmTarget != nil },
         set: { if !$0 { unbindConfirmTarget = nil } }
@@ -4829,8 +4826,8 @@ private struct NativeMediaServerAccountBindSheet: View {
         ScrollView {
           VStack(alignment: .leading, spacing: 18) {
             if isPlex {
-              Picker("认证方式", selection: $usePlexToken) {
-                Text("账号密码").tag(false)
+              Picker(L10n.text("认证方式"), selection: $usePlexToken) {
+                Text(L10n.text("账号密码")).tag(false)
                 Text("Plex Token").tag(true)
               }
               .pickerStyle(.segmented)
@@ -4841,7 +4838,7 @@ private struct NativeMediaServerAccountBindSheet: View {
                 if isPlex && usePlexToken {
                   HStack(spacing: 12) {
                     Text("Token").font(.subheadline).frame(width: 72, alignment: .leading)
-                    SecureField("粘贴 X-Plex-Token", text: $plexToken)
+                    SecureField(L10n.text("粘贴 X-Plex-Token"), text: $plexToken)
                       .font(.subheadline)
                       .multilineTextAlignment(.trailing)
                       .textInputAutocapitalization(.never)
@@ -4852,7 +4849,7 @@ private struct NativeMediaServerAccountBindSheet: View {
                 } else {
                   HStack(spacing: 12) {
                     Text(L10n.text("用户名")).font(.subheadline).frame(width: 72, alignment: .leading)
-                    TextField("媒体服务器登录用户名", text: $username)
+                    TextField(L10n.text("媒体服务器登录用户名"), text: $username)
                       .font(.subheadline)
                       .multilineTextAlignment(.trailing)
                       .textInputAutocapitalization(.never)
@@ -4863,7 +4860,7 @@ private struct NativeMediaServerAccountBindSheet: View {
                   CinematicFormDivider()
                   HStack(spacing: 12) {
                     Text(L10n.text("密码")).font(.subheadline).frame(width: 72, alignment: .leading)
-                    SecureField("媒体服务器登录密码", text: $password)
+                    SecureField(L10n.text("媒体服务器登录密码"), text: $password)
                       .font(.subheadline)
                       .multilineTextAlignment(.trailing)
                       .accessibilityIdentifier("native-mediaserver-bind-password")
@@ -4909,7 +4906,7 @@ private struct NativeMediaServerAccountBindSheet: View {
             if isSubmitting {
               ProgressView().controlSize(.small)
             } else {
-              Text("绑定").fontWeight(.semibold)
+              Text(L10n.text("绑定")).fontWeight(.semibold)
             }
           }
           .tint(appearance.accentColor)

@@ -325,8 +325,7 @@ fun ServerUpdateScreen(
                 )
             }
             item {
-                Text(
-                    "状态来自服务端检查结果；下载与安装均由服务端执行，安装会重启服务并短暂断连。",
+                Text(moviePilotText("状态来自服务端检查结果；下载与安装均由服务端执行，安装会重启服务并短暂断连。"),
                     color = colors.textMuted,
                     fontSize = 12.sp,
                     modifier = Modifier.padding(horizontal = 6.dp),
@@ -338,7 +337,7 @@ fun ServerUpdateScreen(
     pendingTarget?.let { target ->
         AlertDialog(
             onDismissRequest = { pendingTarget = null },
-            title = { Text("确认安装更新？") },
+            title = { Text(moviePilotText("确认安装更新？")) },
             text = {
                 Text(
                     when {
@@ -369,7 +368,7 @@ fun ServerUpdateScreen(
                         }
                     },
                 ) {
-                    Text("重启并安装", color = colors.accent)
+                    Text(moviePilotText("重启并安装"), color = colors.accent)
                 }
             },
         )
@@ -427,7 +426,7 @@ private fun UnifiedServerUpdateCard(
                     modifier = Modifier.fillMaxWidth(),
                     enabled = busyAction == null,
                 ) {
-                    Text("检测更新")
+                    Text(moviePilotText("检测更新"))
                 }
             } else if (status != null && plan != null) {
                 val app = status.applicationUpdate
@@ -495,8 +494,7 @@ private fun UnifiedServerUpdateCard(
                             .padding(vertical = 2.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(
-                            "更新内容",
+                        Text(moviePilotText("更新内容"),
                             color = colors.textSecondary,
                             fontSize = 12.sp,
                             modifier = Modifier.weight(1f),
@@ -617,10 +615,9 @@ private fun UnifiedActionSection(
                     modifier = Modifier.fillMaxWidth(),
                     enabled = busyAction == null,
                 ) {
-                    Text("立即重启安装")
+                    Text(moviePilotText("立即重启安装"))
                 }
-                Text(
-                    "重启期间服务会短暂中断，完成后自动恢复新版本。",
+                Text(moviePilotText("重启期间服务会短暂中断，完成后自动恢复新版本。"),
                     color = colors.warning,
                     fontSize = 12.sp,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp),
@@ -635,7 +632,7 @@ private fun UnifiedActionSection(
                     modifier = Modifier.fillMaxWidth(),
                     enabled = false,
                 ) {
-                    Text("正在安装…")
+                    Text(moviePilotText("正在安装…"))
                 }
             }
             plan.state == "failed" && plan.downloadTarget != null -> {
@@ -644,7 +641,7 @@ private fun UnifiedActionSection(
                     modifier = Modifier.fillMaxWidth(),
                     enabled = busyAction == null,
                 ) {
-                    Text("重试下载")
+                    Text(moviePilotText("重试下载"))
                 }
                 TextButton(onClick = onCheck, enabled = busyAction == null) {
                     Text(if (busyAction == "检测更新") "正在检测…" else "重新检测", color = colors.textSecondary, fontSize = 13.sp)
