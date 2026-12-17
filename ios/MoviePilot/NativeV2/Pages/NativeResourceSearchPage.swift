@@ -1902,17 +1902,19 @@ private struct NativeResourceContext: Decodable, Sendable, Identifiable {
     let raw = (mediaInfo?.type ?? meta?.type)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     if raw.isEmpty { return nil }
     switch raw.lowercased() {
-    case "movie", L10n.text("电影"): return L10n.text("电影")
-    case "tv", L10n.text("电视剧"): return L10n.text("电视剧")
-    case "music", L10n.text("音乐"): return L10n.text("音乐")
+    case "movie", "电影": return L10n.text("电影")
+    case "tv", "电视剧", "剧集": return L10n.text("电视剧")
+    case "music", "音乐": return L10n.text("音乐")
     default: return raw
     }
   }
 
   var recognizedMediaSymbol: String {
-    switch recognizedMediaType {
-    case "电视剧": "tv.fill"
-    case "音乐": "music.note"
+    switch (mediaInfo?.type ?? meta?.type ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+      .lowercased()
+    {
+    case "电视剧", "剧集", "tv": "tv.fill"
+    case "音乐", "music": "music.note"
     default: "film.fill"
     }
   }

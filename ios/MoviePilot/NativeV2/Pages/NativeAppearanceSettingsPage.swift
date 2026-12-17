@@ -57,7 +57,7 @@ struct NativeAppearanceSettingsPage: View {
                 .foregroundStyle(.primary.opacity(0.68))
             }
             Spacer(minLength: 0)
-            Text(appearance.accentPreset.title)
+            Text(L10n.text(appearance.accentPreset.title))
               .font(.caption2.weight(.semibold))
               .foregroundStyle(.white)
               .padding(.horizontal, 9)
@@ -149,7 +149,7 @@ struct NativeAppearanceSettingsPage: View {
                 Image(systemName: option.symbol)
                   .font(.title3.weight(.semibold))
                   .foregroundStyle(selected ? appearance.accentColor : .primary.opacity(0.74))
-                Text(option.title)
+                Text(L10n.text(option.title))
                   .font(.subheadline.weight(selected ? .semibold : .medium))
                   .foregroundStyle(.primary)
               }
@@ -222,7 +222,7 @@ struct NativeAppearanceSettingsPage: View {
                     .padding(5)
                 }
               }
-              Text(preset.title)
+              Text(L10n.text(preset.title))
                 .font(.caption.weight(selected ? .semibold : .medium))
                 .foregroundStyle(.primary.opacity(selected ? 0.98 : 0.74))
                 .lineLimit(1)
@@ -316,7 +316,7 @@ struct NativeAppearanceSettingsPage: View {
                 }
               }
               .buttonStyle(.plain)
-              .accessibilityLabel(preset.title)
+              .accessibilityLabel(L10n.text(preset.title))
               .accessibilityIdentifier("native-appearance-accent-\(preset.rawValue)")
             }
             Spacer(minLength: 0)
@@ -346,7 +346,7 @@ struct NativeAppearanceSettingsPage: View {
 
           if appearance.useCustomTextColor {
             ColorPicker(
-              colorScheme == .light ? "浅色主题文字颜色" : "深色主题文字颜色",
+              L10n.text(colorScheme == .light ? "浅色主题文字颜色" : "深色主题文字颜色"),
               selection: Binding(
                 get: { appearance.customTextColor(for: colorScheme) },
                 set: { color in
@@ -388,7 +388,7 @@ struct NativeAppearanceSettingsPage: View {
   }
 
   private func sectionHeader(_ title: String) -> some View {
-    Text(title)
+    Text(L10n.text(title))
       .font(.subheadline.weight(.semibold))
       .foregroundStyle(.primary.opacity(0.72))
       .padding(.horizontal, 2)

@@ -32976,6 +32976,1182 @@
       "zh-Hant": "我在 MoviePilot 獲得了「%@」社群勳章！",
       "en": "I earned the “%@” community medal in MoviePilot!",
       "vi": "Tôi đã nhận huy chương cộng đồng “%@” trong MoviePilot!"
+    },
+    "插件源": {
+      "zh-Hans": "插件源",
+      "zh-Hant": "插件來源",
+      "en": "Plugin source",
+      "vi": "Nguồn plugin"
+    },
+    "番剧": {
+      "zh-Hans": "番剧",
+      "zh-Hant": "番劇",
+      "en": "Anime",
+      "vi": "Anime"
+    },
+    "榜单与专辑": {
+      "zh-Hans": "榜单与专辑",
+      "zh-Hant": "榜單與專輯",
+      "en": "Charts & albums",
+      "vi": "Bảng xếp hạng & album"
+    },
+    "未命名作品": {
+      "zh-Hans": "未命名作品",
+      "zh-Hant": "未命名作品",
+      "en": "Untitled",
+      "vi": "Chưa có tên"
+    },
+    "等待高优先级资源命中": {
+      "zh-Hans": "等待高优先级资源命中",
+      "zh-Hant": "等待高優先級資源命中",
+      "en": "Waiting for a high-priority release",
+      "vi": "Đang chờ bản phát hành ưu tiên cao"
+    },
+    "持续匹配更优洗版资源": {
+      "zh-Hans": "持续匹配更优洗版资源",
+      "zh-Hant": "持續匹配更優洗版資源",
+      "en": "Continuously matching better quality upgrades",
+      "vi": "Liên tục tìm bản nâng cấp chất lượng tốt hơn"
+    },
+    "全部状态": {
+      "zh-Hans": "全部状态",
+      "zh-Hant": "全部狀態",
+      "en": "All statuses",
+      "vi": "Tất cả trạng thái"
+    },
+    "仅启用": {
+      "zh-Hans": "仅启用",
+      "zh-Hant": "僅啟用",
+      "en": "Enabled only",
+      "vi": "Chỉ mục đang bật"
+    },
+    "仅暂停": {
+      "zh-Hans": "仅暂停",
+      "zh-Hant": "僅暫停",
+      "en": "Paused only",
+      "vi": "Chỉ mục tạm dừng"
+    },
+    "完成进度": {
+      "zh-Hans": "完成进度",
+      "zh-Hant": "完成進度",
+      "en": "Completion",
+      "vi": "Mức hoàn thành"
+    },
+    "最近更新": {
+      "zh-Hans": "最近更新",
+      "zh-Hant": "最近更新",
+      "en": "Recently updated",
+      "vi": "Mới cập nhật"
+    },
+    "自动追踪站点更新并匹配最佳资源": {
+      "zh-Hans": "自动追踪站点更新并匹配最佳资源",
+      "zh-Hant": "自動追蹤站點更新並匹配最佳資源",
+      "en": "Automatically tracks site updates and matches the best releases",
+      "vi": "Tự động theo dõi cập nhật từ trang nguồn và khớp bản phát hành tốt nhất"
+    },
+    "自动追踪追剧与媒体订阅状态": {
+      "zh-Hans": "自动追踪追剧与媒体订阅状态",
+      "zh-Hant": "自動追蹤追劇與媒體訂閱狀態",
+      "en": "Automatically tracks series and media subscriptions",
+      "vi": "Tự động theo dõi trạng thái đăng ký phim bộ và media"
+    },
+    "已暂停 %@": {
+      "zh-Hans": "已暂停 %@",
+      "zh-Hant": "已暫停 %@",
+      "en": "Paused: %@",
+      "vi": "Đã tạm dừng: %@"
+    },
+    "洗版 %@ 部": {
+      "zh-Hans": "洗版 %@ 部",
+      "zh-Hant": "洗版 %@ 部",
+      "en": "Quality upgrade: %@",
+      "vi": "Nâng cấp chất lượng: %@"
+    },
+    "已更新 %@/%@ 集": {
+      "zh-Hans": "已更新 %@/%@ 集",
+      "zh-Hant": "已更新 %@/%@ 集",
+      "en": "Updated %@/%@ episodes",
+      "vi": "Đã cập nhật %@/%@ tập"
+    },
+    "洗版完成 %@ / %@ 集": {
+      "zh-Hans": "洗版完成 %@ / %@ 集",
+      "zh-Hant": "洗版完成 %@ / %@ 集",
+      "en": "Quality upgrade complete %@ / %@ episodes",
+      "vi": "Đã nâng cấp xong %@ / %@ tập"
+    },
+    "待洗版 · 共 %@ 集": {
+      "zh-Hans": "待洗版 · 共 %@ 集",
+      "zh-Hant": "待洗版 · 共 %@ 集",
+      "en": "Awaiting quality upgrade · %@ episodes",
+      "vi": "Chờ nâng cấp chất lượng · %@ tập"
+    },
+    "洗版 %@ / %@ 集": {
+      "zh-Hans": "洗版 %@ / %@ 集",
+      "zh-Hant": "洗版 %@ / %@ 集",
+      "en": "Quality upgrade %@ / %@ episodes",
+      "vi": "Nâng cấp chất lượng %@ / %@ tập"
+    },
+    "待更新 · 共 %@ 集": {
+      "zh-Hans": "待更新 · 共 %@ 集",
+      "zh-Hant": "待更新 · 共 %@ 集",
+      "en": "Awaiting updates · %@ episodes",
+      "vi": "Chờ cập nhật · %@ tập"
+    },
+    "已收齐 %@ / %@ 集": {
+      "zh-Hans": "已收齐 %@ / %@ 集",
+      "zh-Hant": "已收齊 %@ / %@ 集",
+      "en": "Complete %@ / %@ episodes",
+      "vi": "Đã đủ %@ / %@ tập"
+    },
+    "已收 %@ / %@ 集": {
+      "zh-Hans": "已收 %@ / %@ 集",
+      "zh-Hant": "已收 %@ / %@ 集",
+      "en": "Collected %@ / %@ episodes",
+      "vi": "Đã có %@ / %@ tập"
+    },
+    "待更新 · 共 %@ 首": {
+      "zh-Hans": "待更新 · 共 %@ 首",
+      "zh-Hant": "待更新 · 共 %@ 首",
+      "en": "Awaiting updates · %@ tracks",
+      "vi": "Chờ cập nhật · %@ bài"
+    },
+    "已收齐 %@ / %@ 首": {
+      "zh-Hans": "已收齐 %@ / %@ 首",
+      "zh-Hant": "已收齊 %@ / %@ 首",
+      "en": "Complete %@ / %@ tracks",
+      "vi": "Đã đủ %@ / %@ bài"
+    },
+    "已收 %@ / %@ 首": {
+      "zh-Hans": "已收 %@ / %@ 首",
+      "zh-Hant": "已收 %@ / %@ 首",
+      "en": "Collected %@ / %@ tracks",
+      "vi": "Đã có %@ / %@ bài"
+    },
+    "上映时间待定": {
+      "zh-Hans": "上映时间待定",
+      "zh-Hant": "上映時間待定",
+      "en": "Release date TBA",
+      "vi": "Chưa rõ ngày ra mắt"
+    },
+    "播出时间待定": {
+      "zh-Hans": "播出时间待定",
+      "zh-Hant": "播出時間待定",
+      "en": "Air date TBA",
+      "vi": "Chưa rõ ngày phát sóng"
+    },
+    "今天上映": {
+      "zh-Hans": "今天上映",
+      "zh-Hant": "今天上映",
+      "en": "Releases today",
+      "vi": "Ra mắt hôm nay"
+    },
+    "今天播出": {
+      "zh-Hans": "今天播出",
+      "zh-Hant": "今天播出",
+      "en": "Airs today",
+      "vi": "Phát sóng hôm nay"
+    },
+    "明天": {
+      "zh-Hans": "明天",
+      "zh-Hant": "明天",
+      "en": "Tomorrow",
+      "vi": "Ngày mai"
+    },
+    "昨天": {
+      "zh-Hans": "昨天",
+      "zh-Hant": "昨天",
+      "en": "Yesterday",
+      "vi": "Hôm qua"
+    },
+    "%@天后": {
+      "zh-Hans": "%@天后",
+      "zh-Hant": "%@天後",
+      "en": "In %@ days",
+      "vi": "%@ ngày nữa"
+    },
+    "%@上映": {
+      "zh-Hans": "%@上映",
+      "zh-Hant": "%@上映",
+      "en": "Releases %@",
+      "vi": "Ra mắt %@"
+    },
+    "%@播出": {
+      "zh-Hans": "%@播出",
+      "zh-Hant": "%@播出",
+      "en": "Airs %@",
+      "vi": "Phát sóng %@"
+    },
+    "已上映 · %@": {
+      "zh-Hans": "已上映 · %@",
+      "zh-Hant": "已上映 · %@",
+      "en": "Released · %@",
+      "vi": "Đã ra mắt · %@"
+    },
+    "%@ 已播出": {
+      "zh-Hans": "%@ 已播出",
+      "zh-Hant": "%@ 已播出",
+      "en": "Aired %@",
+      "vi": "Đã phát sóng %@"
+    },
+    "已上映，%@": {
+      "zh-Hans": "已上映，%@",
+      "zh-Hant": "已上映，%@",
+      "en": "Released, %@",
+      "vi": "Đã ra mắt, %@"
+    },
+    "第%@集，": {
+      "zh-Hans": "第%@集，",
+      "zh-Hant": "第%@集，",
+      "en": "Episode %@, ",
+      "vi": "Tập %@, "
+    },
+    "周日": {
+      "zh-Hans": "周日",
+      "zh-Hant": "週日",
+      "en": "Sunday",
+      "vi": "Chủ nhật"
+    },
+    "周一": {
+      "zh-Hans": "周一",
+      "zh-Hant": "週一",
+      "en": "Monday",
+      "vi": "Thứ Hai"
+    },
+    "周二": {
+      "zh-Hans": "周二",
+      "zh-Hant": "週二",
+      "en": "Tuesday",
+      "vi": "Thứ Ba"
+    },
+    "周三": {
+      "zh-Hans": "周三",
+      "zh-Hant": "週三",
+      "en": "Wednesday",
+      "vi": "Thứ Tư"
+    },
+    "周四": {
+      "zh-Hans": "周四",
+      "zh-Hant": "週四",
+      "en": "Thursday",
+      "vi": "Thứ Năm"
+    },
+    "周五": {
+      "zh-Hans": "周五",
+      "zh-Hant": "週五",
+      "en": "Friday",
+      "vi": "Thứ Sáu"
+    },
+    "周六": {
+      "zh-Hans": "周六",
+      "zh-Hant": "週六",
+      "en": "Saturday",
+      "vi": "Thứ Bảy"
+    },
+    "日": {
+      "zh-Hans": "日",
+      "zh-Hant": "日",
+      "en": "Su",
+      "vi": "CN"
+    },
+    "一": {
+      "zh-Hans": "一",
+      "zh-Hant": "一",
+      "en": "Mo",
+      "vi": "T2"
+    },
+    "二": {
+      "zh-Hans": "二",
+      "zh-Hant": "二",
+      "en": "Tu",
+      "vi": "T3"
+    },
+    "三": {
+      "zh-Hans": "三",
+      "zh-Hant": "三",
+      "en": "We",
+      "vi": "T4"
+    },
+    "四": {
+      "zh-Hans": "四",
+      "zh-Hant": "四",
+      "en": "Th",
+      "vi": "T5"
+    },
+    "五": {
+      "zh-Hans": "五",
+      "zh-Hant": "五",
+      "en": "Fr",
+      "vi": "T6"
+    },
+    "六": {
+      "zh-Hans": "六",
+      "zh-Hant": "六",
+      "en": "Sa",
+      "vi": "T7"
+    },
+    "外观主题": {
+      "zh-Hans": "外观主题",
+      "zh-Hant": "外觀主題",
+      "en": "Appearance theme",
+      "vi": "Chủ đề giao diện"
+    },
+    "背景过渡颜色": {
+      "zh-Hans": "背景过渡颜色",
+      "zh-Hant": "背景過渡顏色",
+      "en": "Background gradient colors",
+      "vi": "Màu chuyển nền"
+    },
+    "前景色": {
+      "zh-Hans": "前景色",
+      "zh-Hant": "前景色",
+      "en": "Foreground color",
+      "vi": "Màu tiền cảnh"
+    },
+    "浅色主题文字颜色": {
+      "zh-Hans": "浅色主题文字颜色",
+      "zh-Hant": "淺色主題文字顏色",
+      "en": "Light theme text color",
+      "vi": "Màu chữ giao diện sáng"
+    },
+    "深色主题文字颜色": {
+      "zh-Hans": "深色主题文字颜色",
+      "zh-Hant": "深色主題文字顏色",
+      "en": "Dark theme text color",
+      "vi": "Màu chữ giao diện tối"
+    },
+    "星耀紫": {
+      "zh-Hans": "星耀紫",
+      "zh-Hant": "星耀紫",
+      "en": "Starlight violet",
+      "vi": "Tím sao"
+    },
+    "极光蓝": {
+      "zh-Hans": "极光蓝",
+      "zh-Hant": "極光藍",
+      "en": "Aurora blue",
+      "vi": "Xanh cực quang"
+    },
+    "翡翠绿": {
+      "zh-Hans": "翡翠绿",
+      "zh-Hant": "翡翠綠",
+      "en": "Emerald green",
+      "vi": "Xanh ngọc lục bảo"
+    },
+    "珊瑚粉": {
+      "zh-Hans": "珊瑚粉",
+      "zh-Hant": "珊瑚粉",
+      "en": "Coral pink",
+      "vi": "Hồng san hô"
+    },
+    "琥珀金": {
+      "zh-Hans": "琥珀金",
+      "zh-Hant": "琥珀金",
+      "en": "Amber gold",
+      "vi": "Vàng hổ phách"
+    },
+    "读取订阅与搜索设置失败，当前修改已保留，请重试。": {
+      "zh-Hans": "读取订阅与搜索设置失败，当前修改已保留，请重试。",
+      "zh-Hant": "讀取訂閱與搜尋設定失敗，當前修改已保留，請重試。",
+      "en": "Failed to load subscription and search settings. Your changes are kept; please retry.",
+      "vi": "Không tải được cài đặt đăng ký theo dõi và tìm kiếm. Thay đổi của bạn vẫn được giữ; hãy thử lại."
+    },
+    "请先保存当前修改，再刷新设置。": {
+      "zh-Hans": "请先保存当前修改，再刷新设置。",
+      "zh-Hant": "請先儲存當前修改，再重新整理設定。",
+      "en": "Save your current changes before refreshing settings.",
+      "vi": "Hãy lưu thay đổi hiện tại trước khi tải lại cài đặt."
+    },
+    "已保存订阅与搜索设置。": {
+      "zh-Hans": "已保存订阅与搜索设置。",
+      "zh-Hant": "已儲存訂閱與搜尋設定。",
+      "en": "Subscription and search settings saved.",
+      "vi": "Đã lưu cài đặt đăng ký theo dõi và tìm kiếm."
+    },
+    "已保存 %@ 项，其余设置保存失败，修改已保留，请再次保存。": {
+      "zh-Hans": "已保存 %@ 项，其余设置保存失败，修改已保留，请再次保存。",
+      "zh-Hant": "已儲存 %@ 項，其餘設定儲存失敗，修改已保留，請再次儲存。",
+      "en": "Saved %@ items; the rest failed to save. Changes are kept; please save again.",
+      "vi": "Đã lưu %@ mục; các mục còn lại lưu thất bại. Thay đổi vẫn được giữ; hãy lưu lại."
+    },
+    "保存失败，修改已保留，请再次保存。": {
+      "zh-Hans": "保存失败，修改已保留，请再次保存。",
+      "zh-Hant": "儲存失敗，修改已保留，請再次儲存。",
+      "en": "Save failed. Changes are kept; please save again.",
+      "vi": "Lưu thất bại. Thay đổi vẫn được giữ; hãy lưu lại."
+    },
+    "读取媒体数据源失败，当前修改已保留，请重试。": {
+      "zh-Hans": "读取媒体数据源失败，当前修改已保留，请重试。",
+      "zh-Hant": "讀取媒體資料來源失敗，當前修改已保留，請重試。",
+      "en": "Failed to load media sources. Your changes are kept; please retry.",
+      "vi": "Không tải được nguồn dữ liệu media. Thay đổi của bạn vẫn được giữ; hãy thử lại."
+    },
+    "已保存媒体数据源设置。": {
+      "zh-Hans": "已保存媒体数据源设置。",
+      "zh-Hant": "已儲存媒體資料來源設定。",
+      "en": "Media source settings saved.",
+      "vi": "Đã lưu cài đặt nguồn dữ liệu media."
+    },
+    "保存媒体数据源失败，修改已保留，请再次保存。": {
+      "zh-Hans": "保存媒体数据源失败，修改已保留，请再次保存。",
+      "zh-Hant": "儲存媒體資料來源失敗，修改已保留，請再次儲存。",
+      "en": "Failed to save media source settings. Changes are kept; please save again.",
+      "vi": "Lưu cài đặt nguồn dữ liệu media thất bại. Thay đổi vẫn được giữ; hãy lưu lại."
+    },
+    "暂无记录": {
+      "zh-Hans": "暂无记录",
+      "zh-Hant": "暫無記錄",
+      "en": "No records yet",
+      "vi": "Chưa có bản ghi"
+    },
+    "未获取": {
+      "zh-Hans": "未获取",
+      "zh-Hant": "未取得",
+      "en": "Unavailable",
+      "vi": "Chưa có dữ liệu"
+    },
+    "共 %@，本月新增 %@": {
+      "zh-Hans": "共 %@，本月新增 %@",
+      "zh-Hant": "共 %@，本月新增 %@",
+      "en": "%@ total, %@ added this month",
+      "vi": "Tổng %@, tháng này thêm %@"
+    },
+    "总量暂未获取，本月新增 %@": {
+      "zh-Hans": "总量暂未获取，本月新增 %@",
+      "zh-Hant": "總量暫未取得，本月新增 %@",
+      "en": "Total unavailable, %@ added this month",
+      "vi": "Chưa có tổng số, tháng này thêm %@"
+    },
+    "%@ 个任务": {
+      "zh-Hans": "%@ 个任务",
+      "zh-Hant": "%@ 個任務",
+      "en": "%@ tasks",
+      "vi": "%@ tác vụ"
+    },
+    "主机名称": {
+      "zh-Hans": "主机名称",
+      "zh-Hant": "主機名稱",
+      "en": "Hostname",
+      "vi": "Tên máy chủ"
+    },
+    "操作系统": {
+      "zh-Hans": "操作系统",
+      "zh-Hant": "作業系統",
+      "en": "Operating system",
+      "vi": "Hệ điều hành"
+    },
+    "运行时间": {
+      "zh-Hans": "运行时间",
+      "zh-Hant": "運行時間",
+      "en": "Uptime",
+      "vi": "Thời gian hoạt động"
+    },
+    "后端版本": {
+      "zh-Hans": "后端版本",
+      "zh-Hant": "後端版本",
+      "en": "Backend version",
+      "vi": "Phiên bản máy chủ"
+    },
+    "插件组件": {
+      "zh-Hans": "插件组件",
+      "zh-Hant": "插件組件",
+      "en": "Plugin widget",
+      "vi": "Thành phần plugin"
+    },
+    "系统任务": {
+      "zh-Hans": "系统任务",
+      "zh-Hant": "系統任務",
+      "en": "System tasks",
+      "vi": "Tác vụ hệ thống"
+    },
+    "插件任务": {
+      "zh-Hans": "插件任务",
+      "zh-Hant": "插件任務",
+      "en": "Plugin tasks",
+      "vi": "Tác vụ plugin"
+    },
+    "日历": {
+      "zh-Hans": "日历",
+      "zh-Hant": "日曆",
+      "en": "Calendar",
+      "vi": "Lịch"
+    },
+    "订阅搜索": {
+      "zh-Hans": "订阅搜索",
+      "zh-Hant": "訂閱搜尋",
+      "en": "Subscription search",
+      "vi": "Tìm kiếm đăng ký theo dõi"
+    },
+    "壁纸": {
+      "zh-Hans": "壁纸",
+      "zh-Hant": "壁紙",
+      "en": "Wallpaper",
+      "vi": "Hình nền"
+    },
+    "认证": {
+      "zh-Hans": "认证",
+      "zh-Hant": "認證",
+      "en": "Authentication",
+      "vi": "Xác thực"
+    },
+    "正在运行": {
+      "zh-Hans": "正在运行",
+      "zh-Hant": "正在運行",
+      "en": "Running",
+      "vi": "Đang chạy"
+    },
+    "等待下次运行": {
+      "zh-Hans": "等待下次运行",
+      "zh-Hant": "等待下次運行",
+      "en": "Waiting for next run",
+      "vi": "Chờ lần chạy tiếp theo"
+    },
+    "缓存 %@": {
+      "zh-Hans": "缓存 %@",
+      "zh-Hant": "快取 %@",
+      "en": "Cached %@",
+      "vi": "Bộ nhớ đệm %@"
+    },
+    "%@ 项 · 更新失败，显示缓存": {
+      "zh-Hans": "%@ 项 · 更新失败，显示缓存",
+      "zh-Hant": "%@ 項 · 更新失敗，顯示快取",
+      "en": "%@ items · update failed, showing cache",
+      "vi": "%@ mục · cập nhật thất bại, đang hiện bản lưu đệm"
+    },
+    "更新失败，显示缓存": {
+      "zh-Hans": "更新失败，显示缓存",
+      "zh-Hant": "更新失敗，顯示快取",
+      "en": "Update failed, showing cache",
+      "vi": "Cập nhật thất bại, đang hiện bản lưu đệm"
+    },
+    "展开全部 %@ 项": {
+      "zh-Hans": "展开全部 %@ 项",
+      "zh-Hant": "展開全部 %@ 項",
+      "en": "Show all %@ items",
+      "vi": "Hiện tất cả %@ mục"
+    },
+    "展开全部": {
+      "zh-Hans": "展开全部",
+      "zh-Hant": "展開全部",
+      "en": "Show all",
+      "vi": "Hiện tất cả"
+    },
+    "收起简介": {
+      "zh-Hans": "收起简介",
+      "zh-Hant": "收起簡介",
+      "en": "Collapse synopsis",
+      "vi": "Thu gọn giới thiệu"
+    },
+    "导演": {
+      "zh-Hans": "导演",
+      "zh-Hant": "導演",
+      "en": "Director",
+      "vi": "Đạo diễn"
+    },
+    "上映/首播": {
+      "zh-Hans": "上映/首播",
+      "zh-Hant": "上映/首播",
+      "en": "Release / first air",
+      "vi": "Ra mắt / phát sóng đầu"
+    },
+    "状态": {
+      "zh-Hans": "状态",
+      "zh-Hant": "狀態",
+      "en": "Status",
+      "vi": "Trạng thái"
+    },
+    "地区": {
+      "zh-Hans": "地区",
+      "zh-Hant": "地區",
+      "en": "Region",
+      "vi": "Khu vực"
+    },
+    "豆瓣 ID": {
+      "zh-Hans": "豆瓣 ID",
+      "zh-Hant": "豆瓣 ID",
+      "en": "Douban ID",
+      "vi": "ID Douban"
+    },
+    "准备播放…": {
+      "zh-Hans": "准备播放…",
+      "zh-Hant": "準備播放…",
+      "en": "Preparing playback…",
+      "vi": "Đang chuẩn bị phát…"
+    },
+    "已订阅全部季": {
+      "zh-Hans": "已订阅全部季",
+      "zh-Hant": "已訂閱全部季",
+      "en": "All seasons subscribed",
+      "vi": "Đã đăng ký theo dõi tất cả các mùa"
+    },
+    "本季已订阅": {
+      "zh-Hans": "本季已订阅",
+      "zh-Hant": "本季已訂閱",
+      "en": "Season subscribed",
+      "vi": "Đã đăng ký theo dõi mùa này"
+    },
+    "订阅文件": {
+      "zh-Hans": "订阅文件",
+      "zh-Hant": "訂閱文件",
+      "en": "Subscription files",
+      "vi": "File đăng ký theo dõi"
+    },
+    "作品资源": {
+      "zh-Hans": "作品资源",
+      "zh-Hant": "作品資源",
+      "en": "Title resources",
+      "vi": "Tài nguyên của phim"
+    },
+    "立即播放%@": {
+      "zh-Hans": "立即播放%@",
+      "zh-Hant": "立即播放%@",
+      "en": "Play now%@",
+      "vi": "Phát ngay%@"
+    },
+    "播放第 %@ 集%@": {
+      "zh-Hans": "播放第 %@ 集%@",
+      "zh-Hant": "播放第 %@ 集%@",
+      "en": "Play episode %@%@",
+      "vi": "Phát tập %@%@"
+    },
+    "已取消第 %@ 季订阅。": {
+      "zh-Hans": "已取消第 %@ 季订阅。",
+      "zh-Hant": "已取消第 %@ 季訂閱。",
+      "en": "Season %@ subscription cancelled.",
+      "vi": "Đã hủy đăng ký theo dõi mùa %@."
+    },
+    "已添加第 %@ 季订阅。": {
+      "zh-Hans": "已添加第 %@ 季订阅。",
+      "zh-Hant": "已新增第 %@ 季訂閱。",
+      "en": "Season %@ subscription added.",
+      "vi": "Đã thêm đăng ký theo dõi mùa %@."
+    },
+    "已添加订阅。": {
+      "zh-Hans": "已添加订阅。",
+      "zh-Hant": "已新增訂閱。",
+      "en": "Subscription added.",
+      "vi": "Đã thêm đăng ký theo dõi."
+    },
+    "确认取消《%@》第 %@ 季的订阅吗？": {
+      "zh-Hans": "确认取消《%@》第 %@ 季的订阅吗？",
+      "zh-Hant": "確認取消《%@》第 %@ 季的訂閱嗎？",
+      "en": "Cancel the subscription for “%@” season %@?",
+      "vi": "Xác nhận hủy đăng ký theo dõi “%@” mùa %@?"
+    },
+    "%@ 季": {
+      "zh-Hans": "%@ 季",
+      "zh-Hant": "%@ 季",
+      "en": "%@ seasons",
+      "vi": "%@ mùa"
+    },
+    "已入库 %@ / 共 %@ 集": {
+      "zh-Hans": "已入库 %@ / 共 %@ 集",
+      "zh-Hant": "已入庫 %@ / 共 %@ 集",
+      "en": "%@ of %@ episodes in library",
+      "vi": "Đã vào thư viện %@ / tổng %@ tập"
+    },
+    "已上映": {
+      "zh-Hans": "已上映",
+      "zh-Hant": "已上映",
+      "en": "Released",
+      "vi": "Đã ra mắt"
+    },
+    "连载中": {
+      "zh-Hans": "连载中",
+      "zh-Hant": "連載中",
+      "en": "Returning series",
+      "vi": "Đang phát sóng"
+    },
+    "已完结": {
+      "zh-Hans": "已完结",
+      "zh-Hant": "已完結",
+      "en": "Ended",
+      "vi": "Đã kết thúc"
+    },
+    "制作中": {
+      "zh-Hans": "制作中",
+      "zh-Hant": "製作中",
+      "en": "In production",
+      "vi": "Đang sản xuất"
+    },
+    "计划中": {
+      "zh-Hans": "计划中",
+      "zh-Hant": "計劃中",
+      "en": "Planned",
+      "vi": "Đang lên kế hoạch"
+    },
+    "未上映": {
+      "zh-Hans": "未上映",
+      "zh-Hant": "未上映",
+      "en": "Not yet released",
+      "vi": "Chưa ra mắt"
+    },
+    "Released": {
+      "zh-Hans": "Released",
+      "zh-Hant": "已上映",
+      "en": "Released",
+      "vi": "Đã ra mắt"
+    },
+    "Returning Series": {
+      "zh-Hans": "Returning Series",
+      "zh-Hant": "連載中",
+      "en": "Returning Series",
+      "vi": "Đang phát sóng"
+    },
+    "Ended": {
+      "zh-Hans": "Ended",
+      "zh-Hant": "已完結",
+      "en": "Ended",
+      "vi": "Đã kết thúc"
+    },
+    "Canceled": {
+      "zh-Hans": "Canceled",
+      "zh-Hant": "已取消",
+      "en": "Canceled",
+      "vi": "Đã hủy"
+    },
+    "Cancelled": {
+      "zh-Hans": "Cancelled",
+      "zh-Hant": "已取消",
+      "en": "Cancelled",
+      "vi": "Đã hủy"
+    },
+    "In Production": {
+      "zh-Hans": "In Production",
+      "zh-Hant": "製作中",
+      "en": "In Production",
+      "vi": "Đang sản xuất"
+    },
+    "Planned": {
+      "zh-Hans": "Planned",
+      "zh-Hant": "計劃中",
+      "en": "Planned",
+      "vi": "Đang lên kế hoạch"
+    },
+    "Pilot": {
+      "zh-Hans": "Pilot",
+      "zh-Hant": "試播集",
+      "en": "Pilot",
+      "vi": "Tập thí điểm"
+    },
+    "Rumored": {
+      "zh-Hans": "Rumored",
+      "zh-Hant": "傳聞中",
+      "en": "Rumored",
+      "vi": "Đang đồn đoán"
+    },
+    "Post Production": {
+      "zh-Hans": "Post Production",
+      "zh-Hant": "後期製作",
+      "en": "Post Production",
+      "vi": "Đang hậu kỳ"
+    },
+    "Action": {
+      "zh-Hans": "Action",
+      "zh-Hant": "動作",
+      "en": "Action",
+      "vi": "Hành động"
+    },
+    "Adventure": {
+      "zh-Hans": "Adventure",
+      "zh-Hant": "冒險",
+      "en": "Adventure",
+      "vi": "Phiêu lưu"
+    },
+    "Animation": {
+      "zh-Hans": "Animation",
+      "zh-Hant": "動畫",
+      "en": "Animation",
+      "vi": "Hoạt hình"
+    },
+    "Comedy": {
+      "zh-Hans": "Comedy",
+      "zh-Hant": "喜劇",
+      "en": "Comedy",
+      "vi": "Hài"
+    },
+    "Crime": {
+      "zh-Hans": "Crime",
+      "zh-Hant": "犯罪",
+      "en": "Crime",
+      "vi": "Tội phạm"
+    },
+    "Documentary": {
+      "zh-Hans": "Documentary",
+      "zh-Hant": "紀錄片",
+      "en": "Documentary",
+      "vi": "Phim tài liệu"
+    },
+    "Drama": {
+      "zh-Hans": "Drama",
+      "zh-Hant": "劇情",
+      "en": "Drama",
+      "vi": "Chính kịch"
+    },
+    "Family": {
+      "zh-Hans": "Family",
+      "zh-Hant": "家庭",
+      "en": "Family",
+      "vi": "Gia đình"
+    },
+    "Fantasy": {
+      "zh-Hans": "Fantasy",
+      "zh-Hant": "奇幻",
+      "en": "Fantasy",
+      "vi": "Kỳ ảo"
+    },
+    "History": {
+      "zh-Hans": "History",
+      "zh-Hant": "歷史",
+      "en": "History",
+      "vi": "Lịch sử"
+    },
+    "Horror": {
+      "zh-Hans": "Horror",
+      "zh-Hant": "恐怖",
+      "en": "Horror",
+      "vi": "Kinh dị"
+    },
+    "Music": {
+      "zh-Hans": "Music",
+      "zh-Hant": "音樂",
+      "en": "Music",
+      "vi": "Âm nhạc"
+    },
+    "Mystery": {
+      "zh-Hans": "Mystery",
+      "zh-Hant": "懸疑",
+      "en": "Mystery",
+      "vi": "Bí ẩn"
+    },
+    "Romance": {
+      "zh-Hans": "Romance",
+      "zh-Hant": "愛情",
+      "en": "Romance",
+      "vi": "Tình cảm"
+    },
+    "Science Fiction": {
+      "zh-Hans": "Science Fiction",
+      "zh-Hant": "科幻",
+      "en": "Science Fiction",
+      "vi": "Khoa học viễn tưởng"
+    },
+    "Thriller": {
+      "zh-Hans": "Thriller",
+      "zh-Hant": "驚悚",
+      "en": "Thriller",
+      "vi": "Giật gân"
+    },
+    "War": {
+      "zh-Hans": "War",
+      "zh-Hant": "戰爭",
+      "en": "War",
+      "vi": "Chiến tranh"
+    },
+    "Western": {
+      "zh-Hans": "Western",
+      "zh-Hant": "西部",
+      "en": "Western",
+      "vi": "Miền Tây"
+    },
+    "Action & Adventure": {
+      "zh-Hans": "Action & Adventure",
+      "zh-Hant": "動作冒險",
+      "en": "Action & Adventure",
+      "vi": "Hành động & phiêu lưu"
+    },
+    "Sci-Fi & Fantasy": {
+      "zh-Hans": "Sci-Fi & Fantasy",
+      "zh-Hant": "科幻奇幻",
+      "en": "Sci-Fi & Fantasy",
+      "vi": "Khoa học viễn tưởng & kỳ ảo"
+    },
+    "Kids": {
+      "zh-Hans": "Kids",
+      "zh-Hant": "兒童",
+      "en": "Kids",
+      "vi": "Trẻ em"
+    },
+    "News": {
+      "zh-Hans": "News",
+      "zh-Hant": "新聞",
+      "en": "News",
+      "vi": "Tin tức"
+    },
+    "Reality": {
+      "zh-Hans": "Reality",
+      "zh-Hant": "真人秀",
+      "en": "Reality",
+      "vi": "Chương trình thực tế"
+    },
+    "Soap": {
+      "zh-Hans": "Soap",
+      "zh-Hant": "肥皂劇",
+      "en": "Soap",
+      "vi": "Phim truyền hình dài tập"
+    },
+    "Talk": {
+      "zh-Hans": "Talk",
+      "zh-Hant": "脫口秀",
+      "en": "Talk",
+      "vi": "Chương trình trò chuyện"
+    },
+    "War & Politics": {
+      "zh-Hans": "War & Politics",
+      "zh-Hant": "戰爭與政治",
+      "en": "War & Politics",
+      "vi": "Chiến tranh & chính trị"
+    },
+    "TV Movie": {
+      "zh-Hans": "TV Movie",
+      "zh-Hant": "電視電影",
+      "en": "TV Movie",
+      "vi": "Phim truyền hình điện ảnh"
+    },
+    "美国": {
+      "zh-Hans": "美国",
+      "zh-Hant": "美國",
+      "en": "United States",
+      "vi": "Hoa Kỳ"
+    },
+    "中国": {
+      "zh-Hans": "中国",
+      "zh-Hant": "中國",
+      "en": "China",
+      "vi": "Trung Quốc"
+    },
+    "中国大陆": {
+      "zh-Hans": "中国大陆",
+      "zh-Hant": "中國大陸",
+      "en": "Mainland China",
+      "vi": "Trung Quốc đại lục"
+    },
+    "中国香港": {
+      "zh-Hans": "中国香港",
+      "zh-Hant": "中國香港",
+      "en": "Hong Kong, China",
+      "vi": "Hồng Kông, Trung Quốc"
+    },
+    "中国台湾": {
+      "zh-Hans": "中国台湾",
+      "zh-Hant": "中國台灣",
+      "en": "Taiwan, China",
+      "vi": "Đài Loan, Trung Quốc"
+    },
+    "英国": {
+      "zh-Hans": "英国",
+      "zh-Hant": "英國",
+      "en": "United Kingdom",
+      "vi": "Vương quốc Anh"
+    },
+    "法国": {
+      "zh-Hans": "法国",
+      "zh-Hant": "法國",
+      "en": "France",
+      "vi": "Pháp"
+    },
+    "德国": {
+      "zh-Hans": "德国",
+      "zh-Hant": "德國",
+      "en": "Germany",
+      "vi": "Đức"
+    },
+    "意大利": {
+      "zh-Hans": "意大利",
+      "zh-Hant": "義大利",
+      "en": "Italy",
+      "vi": "Ý"
+    },
+    "西班牙": {
+      "zh-Hans": "西班牙",
+      "zh-Hant": "西班牙",
+      "en": "Spain",
+      "vi": "Tây Ban Nha"
+    },
+    "加拿大": {
+      "zh-Hans": "加拿大",
+      "zh-Hant": "加拿大",
+      "en": "Canada",
+      "vi": "Canada"
+    },
+    "澳大利亚": {
+      "zh-Hans": "澳大利亚",
+      "zh-Hant": "澳大利亞",
+      "en": "Australia",
+      "vi": "Úc"
+    },
+    "印度": {
+      "zh-Hans": "印度",
+      "zh-Hant": "印度",
+      "en": "India",
+      "vi": "Ấn Độ"
+    },
+    "泰国": {
+      "zh-Hans": "泰国",
+      "zh-Hant": "泰國",
+      "en": "Thailand",
+      "vi": "Thái Lan"
+    },
+    "越南": {
+      "zh-Hans": "越南",
+      "zh-Hant": "越南",
+      "en": "Vietnam",
+      "vi": "Việt Nam"
+    },
+    "俄罗斯": {
+      "zh-Hans": "俄罗斯",
+      "zh-Hant": "俄羅斯",
+      "en": "Russia",
+      "vi": "Nga"
+    },
+    "United States of America": {
+      "zh-Hans": "United States of America",
+      "zh-Hant": "美國",
+      "en": "United States of America",
+      "vi": "Hoa Kỳ"
+    },
+    "United States": {
+      "zh-Hans": "United States",
+      "zh-Hant": "美國",
+      "en": "United States",
+      "vi": "Hoa Kỳ"
+    },
+    "China": {
+      "zh-Hans": "China",
+      "zh-Hant": "中國",
+      "en": "China",
+      "vi": "Trung Quốc"
+    },
+    "Hong Kong": {
+      "zh-Hans": "Hong Kong",
+      "zh-Hant": "香港",
+      "en": "Hong Kong",
+      "vi": "Hồng Kông"
+    },
+    "Taiwan": {
+      "zh-Hans": "Taiwan",
+      "zh-Hant": "台灣",
+      "en": "Taiwan",
+      "vi": "Đài Loan"
+    },
+    "United Kingdom": {
+      "zh-Hans": "United Kingdom",
+      "zh-Hant": "英國",
+      "en": "United Kingdom",
+      "vi": "Vương quốc Anh"
+    },
+    "France": {
+      "zh-Hans": "France",
+      "zh-Hant": "法國",
+      "en": "France",
+      "vi": "Pháp"
+    },
+    "Germany": {
+      "zh-Hans": "Germany",
+      "zh-Hant": "德國",
+      "en": "Germany",
+      "vi": "Đức"
+    },
+    "Italy": {
+      "zh-Hans": "Italy",
+      "zh-Hant": "義大利",
+      "en": "Italy",
+      "vi": "Ý"
+    },
+    "Spain": {
+      "zh-Hans": "Spain",
+      "zh-Hant": "西班牙",
+      "en": "Spain",
+      "vi": "Tây Ban Nha"
+    },
+    "Canada": {
+      "zh-Hans": "Canada",
+      "zh-Hant": "加拿大",
+      "en": "Canada",
+      "vi": "Canada"
+    },
+    "Australia": {
+      "zh-Hans": "Australia",
+      "zh-Hant": "澳大利亞",
+      "en": "Australia",
+      "vi": "Úc"
+    },
+    "India": {
+      "zh-Hans": "India",
+      "zh-Hant": "印度",
+      "en": "India",
+      "vi": "Ấn Độ"
+    },
+    "Thailand": {
+      "zh-Hans": "Thailand",
+      "zh-Hant": "泰國",
+      "en": "Thailand",
+      "vi": "Thái Lan"
+    },
+    "Vietnam": {
+      "zh-Hans": "Vietnam",
+      "zh-Hant": "越南",
+      "en": "Vietnam",
+      "vi": "Việt Nam"
+    },
+    "Russia": {
+      "zh-Hans": "Russia",
+      "zh-Hant": "俄羅斯",
+      "en": "Russia",
+      "vi": "Nga"
+    },
+    "Japan": {
+      "zh-Hans": "Japan",
+      "zh-Hant": "日本",
+      "en": "Japan",
+      "vi": "Nhật Bản"
+    },
+    "South Korea": {
+      "zh-Hans": "South Korea",
+      "zh-Hant": "韓國",
+      "en": "South Korea",
+      "vi": "Hàn Quốc"
+    },
+    "Korea": {
+      "zh-Hans": "Korea",
+      "zh-Hant": "韓國",
+      "en": "Korea",
+      "vi": "Hàn Quốc"
+    },
+    "上映": {
+      "zh-Hans": "上映",
+      "zh-Hant": "上映",
+      "en": "releases",
+      "vi": "ra mắt"
+    },
+    "播出": {
+      "zh-Hans": "播出",
+      "zh-Hant": "播出",
+      "en": "airs",
+      "vi": "phát sóng"
+    },
+    "%@ 已经在搜索中，请稍候": {
+      "zh-Hans": "%@ 已经在搜索中，请稍候",
+      "zh-Hant": "%@ 已經在搜尋中，請稍候",
+      "en": "%@ is already being searched; please wait",
+      "vi": "%@ đang được tìm kiếm; vui lòng chờ"
+    },
+    "%@ 已安排搜索，很快开始": {
+      "zh-Hans": "%@ 已安排搜索，很快开始",
+      "zh-Hant": "%@ 已安排搜尋，很快開始",
+      "en": "Search scheduled for %@; starting soon",
+      "vi": "Đã lên lịch tìm kiếm cho %@; sắp bắt đầu"
+    },
+    "已暂停订阅。": {
+      "zh-Hans": "已暂停订阅。",
+      "zh-Hant": "已暫停訂閱。",
+      "en": "Subscription paused.",
+      "vi": "Đã tạm dừng đăng ký theo dõi."
+    },
+    "已恢复订阅。": {
+      "zh-Hans": "已恢复订阅。",
+      "zh-Hant": "已恢復訂閱。",
+      "en": "Subscription resumed.",
+      "vi": "Đã khôi phục đăng ký theo dõi."
     }
   }
 }

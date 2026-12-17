@@ -213,7 +213,7 @@ struct NativeSubscriptionsPage: View {
     }
     .sheet(item: $defaultRuleType) { type in
       NativeSubscribeEditorSheet(session: session, defaultMediaType: type.rawValue) {
-        feedback = NativeSubscribeFeedback(isError: false, message: L10n.format("%@默认订阅规则已更新。", "\(type.rawValue)"))
+        feedback = NativeSubscribeFeedback(isError: false, message: L10n.format("%@默认订阅规则已更新。", L10n.text(type.rawValue)))
       }
       .nativeAdaptiveSheetSizing()
     }
@@ -246,7 +246,7 @@ struct NativeSubscriptionsPage: View {
     Menu {
       ForEach(Filter.allCases.filter { $0 != .all && ($0 != .music || policyStore.isMusicEnabled) })
       { type in
-        Button(L10n.format("%@默认订阅规则", "\(type.rawValue)")) {
+        Button(L10n.format("%@默认订阅规则", L10n.text(type.rawValue))) {
           guard type != .music || policyStore.isMusicEnabled else { return }
           defaultRuleType = type
         }
@@ -453,14 +453,16 @@ struct NativeSubscriptionsPage: View {
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.secondary)
               if stats.pausedCount > 0 {
-                NativeAdaptiveBadge("已暂停 \(stats.pausedCount)", tint: NativeTheme.badgeMutedText)
+                NativeAdaptiveBadge(
+                  L10n.format("已暂停 %@", "\(stats.pausedCount)"), tint: NativeTheme.badgeMutedText)
               }
               if stats.washingCount > 0 {
-                NativeAdaptiveBadge("洗版 \(stats.washingCount) 部", tint: NativeTheme.warning)
+                NativeAdaptiveBadge(
+                  L10n.format("洗版 %@ 部", "\(stats.washingCount)"), tint: NativeTheme.warning)
               }
               if stateFilter != .all || sortMode != .defaultOrder {
                 NativeAdaptiveBadge(
-                  stateFilter != .all ? stateFilter.rawValue : sortMode.rawValue,
+                  L10n.text(stateFilter != .all ? stateFilter.rawValue : sortMode.rawValue),
                   tint: NativeTheme.info
                 )
               }
@@ -474,8 +476,9 @@ struct NativeSubscriptionsPage: View {
               .foregroundStyle(.secondary)
             } else {
               Text(
-                policyStore.isResourceSearchEnabled
-                  ? "自动追踪站点更新并匹配最佳资源" : "自动追踪追剧与媒体订阅状态"
+                L10n.text(
+                  policyStore.isResourceSearchEnabled
+                    ? "自动追踪站点更新并匹配最佳资源" : "自动追踪追剧与媒体订阅状态")
               )
               .font(.caption)
               .foregroundStyle(.secondary)
@@ -540,9 +543,9 @@ struct NativeSubscriptionsPage: View {
               stateFilter = option
             } label: {
               if stateFilter == option {
-                Label(option.rawValue, systemImage: "checkmark")
+                Label(L10n.text(option.rawValue), systemImage: "checkmark")
               } else {
-                Text(option.rawValue)
+                Text(L10n.text(option.rawValue))
               }
             }
           }
@@ -553,9 +556,9 @@ struct NativeSubscriptionsPage: View {
               sortMode = option
             } label: {
               if sortMode == option {
-                Label(option.rawValue, systemImage: "checkmark")
+                Label(L10n.text(option.rawValue), systemImage: "checkmark")
               } else {
-                Text(option.rawValue)
+                Text(L10n.text(option.rawValue))
               }
             }
           }
@@ -717,7 +720,7 @@ struct NativeSubscriptionsPage: View {
               filter = option
             }
           } label: {
-            Text(count > 0 ? "\(option.rawValue) \(count)" : option.rawValue)
+            Text(count > 0 ? "\(L10n.text(option.rawValue)) \(count)" : L10n.text(option.rawValue))
               .font(.subheadline.weight(selected ? .semibold : .regular))
               .foregroundStyle(.primary.opacity(selected ? 0.98 : 0.78))
               .padding(.horizontal, 13)
@@ -810,13 +813,16 @@ struct NativeSubscriptionsPage: View {
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(Color.white.opacity(0.80))
             }
-            if let type = item.type, !type.isEmpty {
-              Text(type)
+            if let typeLabel = item.displayTypeLabel, !typeLabel.isEmpty {
+              Text(typeLabel)
                 .font(.caption)
                 .foregroundStyle(Color.white.opacity(0.80))
             }
             if item.type == "电影" {
-              Text(item.bestVersion == 1 ? "持续匹配更优洗版资源" : "等待高优先级资源命中")
+              Text(
+                item.statusNoteLabel
+                  ?? L10n.text(
+                    item.bestVersion == 1 ? "持续匹配更优洗版资源" : "等待高优先级资源命中"))
                 .font(.caption)
                 .foregroundStyle(Color.white.opacity(0.74))
                 .lineLimit(1)
@@ -836,6 +842,7 @@ struct NativeSubscriptionsPage: View {
             NativeSubscribeAirTimeLine(
               session: session,
               request: request,
+              serverLabel: item.releaseDateLabel,
               refreshToken: airRefreshToken,
               tint: item.isPaused
                 ? Color.white.opacity(0.68)
@@ -908,7 +915,7 @@ struct NativeSubscriptionsPage: View {
       Task { await toggleStatus(item) }
     } label: {
       Label(
-        item.isPaused ? "恢复订阅" : "暂停订阅",
+        L10n.text(item.isPaused ? "恢复订阅" : "暂停订阅"),
         systemImage: item.isPaused ? "play.fill" : "pause.fill"
       )
     }
@@ -938,7 +945,7 @@ struct NativeSubscriptionsPage: View {
 
     return VStack(alignment: .leading, spacing: 5) {
       HStack(alignment: .firstTextBaseline, spacing: 6) {
-        Text(projection.summaryText)
+        Text(item.progressLabel ?? projection.summaryText)
           .font(.caption.weight(.medium).monospacedDigit())
           .foregroundStyle(
             Color.white.opacity(projection.completed > 0 || projection.acquired > 0 ? 0.92 : 0.78)
@@ -1056,7 +1063,9 @@ struct NativeSubscriptionsPage: View {
 
   /// 压图高对比订阅运行状态徽标：深色高遮蔽胶囊底 + 高亮语义色字与细描边，在明亮特效剧照上同样锐利。
   private func stateBadge(_ item: NativeSubscribeItem) -> some View {
-    let text = item.isPaused ? "已暂停" : (item.bestVersion == 1 ? "洗版" : "订阅中")
+    let text =
+      item.stateLabel
+      ?? L10n.text(item.isPaused ? "已暂停" : (item.bestVersion == 1 ? "洗版" : "订阅中"))
     let tint: Color =
       item.isPaused
       ? Color(red: 0.886, green: 0.910, blue: 0.941).opacity(0.84)
@@ -1271,7 +1280,7 @@ struct NativeSubscriptionsPage: View {
         let errMsg = envelope?.message?.trimmingCharacters(in: .whitespacesAndNewlines)
         feedback = NativeSubscribeFeedback(
           isError: true,
-          message: (errMsg?.isEmpty == false ? errMsg! : "触发订阅搜索失败，请稍后重试。")
+          message: (errMsg?.isEmpty == false ? errMsg! : L10n.text("触发订阅搜索失败，请稍后重试。"))
         )
         return
       }
@@ -1280,8 +1289,8 @@ struct NativeSubscriptionsPage: View {
       feedback = NativeSubscribeFeedback(
         isError: false,
         message: alreadyRunning
-          ? "\(item.name) 已经在搜索中，请稍候"
-          : "\(item.name) 已安排搜索，很快开始"
+          ? L10n.format("%@ 已经在搜索中，请稍候", item.name)
+          : L10n.format("%@ 已安排搜索，很快开始", item.name)
       )
       await load(forceRefresh: true)
     } catch is CancellationError {
@@ -1308,7 +1317,7 @@ struct NativeSubscriptionsPage: View {
         NativePageDataCache.shared.set(items, for: "subscriptions|list", session: session)
       }
       feedback = NativeSubscribeFeedback(
-        isError: false, message: nextState == "S" ? "已暂停订阅。" : "已恢复订阅。")
+        isError: false, message: L10n.text(nextState == "S" ? "已暂停订阅。" : "已恢复订阅。"))
     } catch is CancellationError {
       return
     } catch {
@@ -1366,6 +1375,12 @@ private struct NativeSubscribeItem: Decodable, Sendable, Identifiable {
   let name: String
   let year: String?
   let type: String?
+  /// 后端本地化标签（`*_label`/`*_i18n`，按 `X-MoviePilot-Locale` 返回），仅供展示。
+  let typeLabel: String?
+  let stateLabel: String?
+  let statusNoteLabel: String?
+  let progressLabel: String?
+  let releaseDateLabel: String?
   let musicType: String?
   let season: Int?
   let poster: String?
@@ -1403,6 +1418,14 @@ private struct NativeSubscribeItem: Decodable, Sendable, Identifiable {
 
   /// `S` 表示暂停。
   var isPaused: Bool { (state ?? "R").uppercased() == "S" }
+
+  /// 类型展示名：优先后端 `type_label`/`media_type_label`，缺失时映射协议枚举。
+  var displayTypeLabel: String? {
+    if let typeLabel, !typeLabel.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+      return typeLabel
+    }
+    return type.map { L10n.text($0) }
+  }
 
   /// 剧集与音乐专辑的离散胶片刻度投影。
   var progressProjection: SubscribeProgressProjection? {
@@ -1476,6 +1499,12 @@ private struct NativeSubscribeItem: Decodable, Sendable, Identifiable {
     name = try container.decode(String.self, forKey: .name)
     year = try? container.decodeIfPresent(String.self, forKey: .year)
     type = try? container.decodeIfPresent(String.self, forKey: .type)
+    typeLabel = Self.firstLabel(
+      container, [.typeLabel, .mediaTypeLabel, .typeI18n, .mediaTypeI18n])
+    stateLabel = Self.firstLabel(container, [.stateLabel, .stateI18n])
+    statusNoteLabel = Self.firstLabel(container, [.statusNoteLabel, .statusNoteI18n])
+    progressLabel = Self.firstLabel(container, [.progressLabel, .progressI18n])
+    releaseDateLabel = Self.firstLabel(container, [.releaseDateLabel, .releaseDateI18n])
     musicType = try? container.decodeIfPresent(String.self, forKey: .musicType)
     season = try? container.decodeIfPresent(Int.self, forKey: .season)
     poster = try? container.decodeIfPresent(String.self, forKey: .poster)
@@ -1506,12 +1535,38 @@ private struct NativeSubscribeItem: Decodable, Sendable, Identifiable {
     episodeGroup = try? container.decodeIfPresent(String.self, forKey: .episodeGroup)
   }
 
+  /// 按顺序读取后端本地化标签字段，返回首个非空值。
+  private static func firstLabel(
+    _ container: KeyedDecodingContainer<CodingKeys>, _ keys: [CodingKeys]
+  ) -> String? {
+    for key in keys {
+      if let value = try? container.decodeIfPresent(String.self, forKey: key),
+        let value, !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+      {
+        return value
+      }
+    }
+    return nil
+  }
+
   /// 对应 `_SchemaSubscribe` 字段。
   private enum CodingKeys: String, CodingKey {
     case id
     case name
     case year
     case type
+    case typeLabel = "type_label"
+    case mediaTypeLabel = "media_type_label"
+    case typeI18n = "type_i18n"
+    case mediaTypeI18n = "media_type_i18n"
+    case stateLabel = "state_label"
+    case stateI18n = "state_i18n"
+    case statusNoteLabel = "status_note_label"
+    case statusNoteI18n = "status_note_i18n"
+    case progressLabel = "progress_label"
+    case progressI18n = "progress_i18n"
+    case releaseDateLabel = "release_date_label"
+    case releaseDateI18n = "release_date_i18n"
     case musicType = "music_type"
     case season
     case poster
@@ -1716,6 +1771,8 @@ private struct NativeSubscribeAirEpisodeDTO: Decodable, Sendable {
 struct NativeSubscribeAirTimeLine: View {
   let session: NativeSession
   let request: NativeSubscribeAirScheduleRequest
+  /// 后端本地化上映/播出标签（`release_date_label`），有值时优先于本地排期文案。
+  var serverLabel: String? = nil
   let refreshToken: Int
   /// 强调色；暂停订阅时由调用方传入中性弱化色。
   let tint: Color
@@ -1731,6 +1788,13 @@ struct NativeSubscribeAirTimeLine: View {
     Group {
       if let snapshot, loadedKey == request.scheduleKey {
         content(projection(from: snapshot))
+      } else if let serverLabel,
+        !serverLabel.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+      {
+        content(
+          SubscribeAirProjection(
+            phase: .upcoming, episode: request.targetEpisode, title: serverLabel,
+            relativeText: nil, accessibilityText: serverLabel))
       } else if !failed {
         Capsule()
           .fill(
@@ -1778,7 +1842,7 @@ struct NativeSubscribeAirTimeLine: View {
       Image(systemName: symbol(for: phase))
         .font(.caption2.weight(.semibold))
         .foregroundStyle(iconColor(for: phase))
-      Text(projection.title)
+      Text(serverLabel ?? projection.title)
         .font(.caption.weight(titleWeight(for: phase)).monospacedDigit())
         .foregroundStyle(titleColor(for: phase))
         .lineLimit(1)
@@ -1794,7 +1858,7 @@ struct NativeSubscribeAirTimeLine: View {
     .background { background(for: phase) }
     .fixedSize(horizontal: false, vertical: true)
     .accessibilityElement(children: .ignore)
-    .accessibilityLabel(projection.accessibilityText)
+    .accessibilityLabel(serverLabel ?? projection.accessibilityText)
   }
 
   /// 阶段对应的原生符号：已过采用时间回溯图标，避免与「已入库」勾选语义混淆。
@@ -2774,6 +2838,12 @@ private struct NativeSubscribeHistoryItem: Decodable, Sendable, Identifiable {
   let name: String
   let year: String?
   let type: String?
+  /// 后端本地化标签（`*_label`/`*_i18n`，按 `X-MoviePilot-Locale` 返回），仅供展示。
+  let typeLabel: String?
+  let stateLabel: String?
+  let statusNoteLabel: String?
+  let progressLabel: String?
+  let releaseDateLabel: String?
   let musicType: String?
   let totalTracks: Int?
   let season: Int?
@@ -2940,6 +3010,18 @@ private struct NativeSubscribeHistoryItem: Decodable, Sendable, Identifiable {
 
   private enum CodingKeys: String, CodingKey {
     case id, name, year, type, season, poster, vote, description, date, sites, downloader
+    case typeLabel = "type_label"
+    case mediaTypeLabel = "media_type_label"
+    case typeI18n = "type_i18n"
+    case mediaTypeI18n = "media_type_i18n"
+    case stateLabel = "state_label"
+    case stateI18n = "state_i18n"
+    case statusNoteLabel = "status_note_label"
+    case statusNoteI18n = "status_note_i18n"
+    case progressLabel = "progress_label"
+    case progressI18n = "progress_i18n"
+    case releaseDateLabel = "release_date_label"
+    case releaseDateI18n = "release_date_i18n"
     case quality, resolution, effect, keyword, filter, include, exclude
     case musicType = "music_type"
     case totalTracks = "total_tracks"
@@ -2973,6 +3055,23 @@ private struct NativeSubscribeHistoryItem: Decodable, Sendable, Identifiable {
     name = (try? c.decode(String.self, forKey: .name)) ?? ""
     year = try? c.decodeIfPresent(String.self, forKey: .year)
     type = try? c.decodeIfPresent(String.self, forKey: .type)
+    typeLabel =
+      ((try? c.decodeIfPresent(String.self, forKey: .typeLabel)) ?? nil)
+      ?? ((try? c.decodeIfPresent(String.self, forKey: .mediaTypeLabel)) ?? nil)
+      ?? ((try? c.decodeIfPresent(String.self, forKey: .typeI18n)) ?? nil)
+      ?? ((try? c.decodeIfPresent(String.self, forKey: .mediaTypeI18n)) ?? nil)
+    stateLabel =
+      ((try? c.decodeIfPresent(String.self, forKey: .stateLabel)) ?? nil)
+      ?? ((try? c.decodeIfPresent(String.self, forKey: .stateI18n)) ?? nil)
+    statusNoteLabel =
+      ((try? c.decodeIfPresent(String.self, forKey: .statusNoteLabel)) ?? nil)
+      ?? ((try? c.decodeIfPresent(String.self, forKey: .statusNoteI18n)) ?? nil)
+    progressLabel =
+      ((try? c.decodeIfPresent(String.self, forKey: .progressLabel)) ?? nil)
+      ?? ((try? c.decodeIfPresent(String.self, forKey: .progressI18n)) ?? nil)
+    releaseDateLabel =
+      ((try? c.decodeIfPresent(String.self, forKey: .releaseDateLabel)) ?? nil)
+      ?? ((try? c.decodeIfPresent(String.self, forKey: .releaseDateI18n)) ?? nil)
     musicType = try? c.decodeIfPresent(String.self, forKey: .musicType)
     totalTracks = try? c.decodeIfPresent(Int.self, forKey: .totalTracks)
     season = try? c.decodeIfPresent(Int.self, forKey: .season)
