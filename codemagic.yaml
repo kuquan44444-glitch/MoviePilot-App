@@ -1,0 +1,62 @@
+# Codemagic workflow: build an unsigned MoviePilot iOS IPA for ESign.
+#
+# Manual builds only (no automatic trigger): in Codemagic choose this
+# repository, branch "MoviePilot-App-muse", workflow
+# "MoviePilot - iOS IPA unsigned (ESign)", then download the .ipa
+# artifact and sign it with ESign before installing. An unsigned IPA
+# cannot install as-is, and no Apple Developer account is needed here.
+#
+# Mirrors the standard iOS job in .github/workflows/release.yml:
+# latest Xcode, SwiftPM packages pinned by Package.resolved, then the
+# project's own tools/ios/build-ipa.sh (archive, ad-hoc sign app +
+# Widget/Notification extensions + AetherEngine frameworks, package
+# Payload into artifacts/MoviePilot-<version>-ios-unsigned.ipa and
+# verify it with tools/ios/verify-ipa.py). Android/HarmonyOS not built.
+
+workflows:
+  moviepilot-ios-ipa-unsigned:
+    name: MoviePilot - iOS IPA unsigned (ESign)
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      xcode: latest
+      vars:
+        MOVIEPILOT_IOS_VARIANT: standard
+        MOVIEPILOT_IOS_NATIVE_PASSKEYS: "1"
+        CLONED_SOURCE_PACKAGES_DIR: $CM_BUILD_DIR/.cache/SourcePackages
+        MP_DEVICE_SMB_TARGET_DIR: $CM_BUILD_DIR/.cache/device-smb-rust
+    cache:
+      cache_paths:
+        - $CM_BUILD_DIR/.cache/SourcePackages
+        - $CM_BUILD_DIR/.cache/device-smb-rust
+        - $HOME/.cargo/registry
+        - $HOME/.rustup
+    scripts:
+      - name: Show toolchain
+        script: |
+          set -e
+          xcodebuild -version
+          swift --version
+          python3 --version
+          test -d ios/MoviePilot.xcodeproj
+          xcodebuild -list -project ios/MoviePilot.xcodeproj | grep -A2 "Schemes:"
+      - name: Install Rust toolchain (device SMB core)
+        script: |
+          set -e
+          export PATH="$HOME/.cargo/bin:$PATH"
+          if ! command -v cargo >/dev/null; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          fi
+          rustup target add aarch64-apple-ios
+          cargo --version
+      - name: Build and verify unsigned iOS IPA
+        script: |
+          set -e
+          export PATH="$HOME/.cargo/bin:$PATH"
+          VERSION="$(tr -d '[:space:]' < VERSION)"
+          echo "Building MoviePilot $VERSION (standard, unsigned)"
+          bash tools/ios/build-ipa.sh "$VERSION" artifacts
+          ls -lh artifacts/
+    artifacts:
+      - artifacts/*.ipa
+      - /tmp/xcodebuild_logs/*.log
