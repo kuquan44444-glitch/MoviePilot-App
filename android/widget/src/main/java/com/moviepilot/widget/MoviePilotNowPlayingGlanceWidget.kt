@@ -1,6 +1,7 @@
 package com.moviepilot.widget
 
 
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.rustbridge.moviePilotCoreText
 import android.content.ComponentName
 import android.content.Context
@@ -279,11 +280,11 @@ private fun NowPlayingWidgetContent(
             Spacer(GlanceModifier.height(6.dp))
             Text(
                 text = when (state.freshness) {
-                    "logged_out" -> "已退出登录 · 登录后查看播放信息"
-                    "unavailable" -> "当前账号暂无播放快照 · 打开 App 刷新"
-                    "expired" -> "播放信息已过期 · 打开 App 重新连接"
-                    "stale" -> if (state.hasScopedSnapshot) "刷新失败 · 显示同账号播放缓存" else "刷新失败 · 暂无播放缓存"
-                    else -> "当前暂无播放中的插件音频 · 点击打开 MoviePilot"
+                    "logged_out" -> moviePilotText("已退出登录 · 登录后查看播放信息")
+                    "unavailable" -> moviePilotText("当前账号暂无播放快照 · 打开 App 刷新")
+                    "expired" -> moviePilotText("播放信息已过期 · 打开 App 重新连接")
+                    "stale" -> if (state.hasScopedSnapshot) moviePilotText("刷新失败 · 显示同账号播放缓存") else moviePilotText("刷新失败 · 暂无播放缓存")
+                    else -> moviePilotText("当前暂无播放中的插件音频 · 点击打开 MoviePilot")
                 },
                 maxLines = 2,
                 style = TextStyle(
@@ -307,7 +308,7 @@ private fun NowPlayingWidgetContent(
     val subtitleLine = remember(state.artist, state.album, state.pluginName, state.freshness) {
         listOf(state.artist, state.album).filter { it.isNotBlank() }.joinToString(" · ")
             .ifBlank { state.pluginName.ifBlank { "MoviePilot" } }
-            .let { line -> if (state.freshness == "stale") "缓存较旧 · $line" else line }
+            .let { line -> if (state.freshness == "stale") moviePilotCoreText("缓存较旧 · %@", line) else line }
     }
     val progress = if (state.durationMs > 0L) {
         (state.positionMs.toFloat() / state.durationMs.toFloat()).coerceIn(0f, 1f)
