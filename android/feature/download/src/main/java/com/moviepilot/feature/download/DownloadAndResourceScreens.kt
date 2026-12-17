@@ -556,7 +556,7 @@ fun ResourceSearchScreen(
                                 }
                                 HorizontalDivider()
                                 DropdownMenuItem(
-                                    text = { Text("打开站点网格面板…", color = colors.textSecondary, fontSize = 13.sp) },
+                                    text = { Text(moviePilotText("打开站点网格面板…"), color = colors.textSecondary, fontSize = 13.sp) },
                                     onClick = {
                                         showSiteMenu = false
                                         showSitePickerSheet = true
@@ -654,7 +654,7 @@ fun ResourceSearchScreen(
                 item {
                     FacetMultiSelectMenuPill(
                         menuKey = "label",
-                        title = "字幕/标签",
+                        title = moviePilotText("字幕/标签"),
                         options = filterResult.options.labels,
                         selection = selectedLabels,
                         onSelectionChange = { selectedLabels = it },
@@ -747,7 +747,7 @@ fun ResourceSearchScreen(
                             if (error != null) {
                                 TextButton(onClick = { triggerSearch() }) { Text(moviePilotText("重试")) }
                             } else {
-                                Text("可输入关键词搜索，或选择具体站点后点击「浏览」查看最新种子。", color = colors.textSecondary, fontSize = 13.sp, textAlign = TextAlign.Center)
+                                Text(moviePilotText("可输入关键词搜索，或选择具体站点后点击「浏览」查看最新种子。"), color = colors.textSecondary, fontSize = 13.sp, textAlign = TextAlign.Center)
                             }
                         }
                     }
@@ -902,7 +902,7 @@ fun ResourceSearchScreen(
                     .padding(horizontal = 20.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text("确认添加下载", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Text(moviePilotText("确认添加下载"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 Text(leadVariant.title, color = colors.textSecondary, fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
 
                 if (variants.size > 1) {
@@ -1092,7 +1092,7 @@ fun ResourceSearchScreen(
                     if (isSubmitting) {
                         CircularProgressIndicator(color = colors.primaryButtonFg, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text("正在提交下载…", fontWeight = FontWeight.SemiBold)
+                        Text(moviePilotText("正在提交下载…"), fontWeight = FontWeight.SemiBold)
                     } else {
                         Icon(Icons.Rounded.Download, contentDescription = null)
                         Spacer(Modifier.width(6.dp))
@@ -1120,7 +1120,7 @@ fun ResourceSearchScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column {
-                        Text("选择搜索站点（支持多选）", color = colors.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                        Text(moviePilotText("选择搜索站点（支持多选）"), color = colors.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
                         Text(
                             when (siteScopeMode) {
                                 "all" -> "当前：全部站点（覆盖系统默认搜索范围）"
@@ -1280,7 +1280,7 @@ fun ResourceSearchScreen(
                 ) {
                     item {
                         MultiSelectSheetSection(
-                            title = "结果站点",
+                            title = moviePilotText("结果站点"),
                             options = filterResult.options.sites,
                             selection = selectedSitesFilter,
                             onSelectionChange = { selectedSitesFilter = it },
@@ -1289,7 +1289,7 @@ fun ResourceSearchScreen(
                     }
                     item {
                         MultiSelectSheetSection(
-                            title = "促销优惠",
+                            title = moviePilotText("促销优惠"),
                             options = filterResult.options.promotions,
                             selection = selectedPromotions,
                             onSelectionChange = { selectedPromotions = it },
@@ -1305,7 +1305,7 @@ fun ResourceSearchScreen(
                     }
                     item {
                         MultiSelectSheetSection(
-                            title = "字幕与标签",
+                            title = moviePilotText("字幕与标签"),
                             options = filterResult.options.labels,
                             selection = selectedLabels,
                             onSelectionChange = { selectedLabels = it },
@@ -1337,7 +1337,7 @@ fun ResourceSearchScreen(
                     }
                     item {
                         MultiSelectSheetSection(
-                            title = "资源来源",
+                            title = moviePilotText("资源来源"),
                             options = filterResult.options.resourceTypes,
                             selection = selectedResourceTypes,
                             onSelectionChange = { selectedResourceTypes = it },

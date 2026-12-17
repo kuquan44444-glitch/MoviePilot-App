@@ -427,41 +427,41 @@ public struct ChannelNotificationRule: Codable, Sendable, Equatable, Identifiabl
     if !allowedKinds.isEmpty && !allowedKinds.contains(normalized.kind)
       && normalized.kind != "review"
     {
-      return "当前渠道不支持所选接收对象类型"
+      return L10n.text("当前渠道不支持所选接收对象类型")
     }
     if normalized.kind == "review" && normalized.enabled {
-      return "待确认规则须选定明确的接收对象后才能启用"
+      return L10n.text("待确认规则须选定明确的接收对象后才能启用")
     }
     if normalized.enabled && normalized.messageTypes.isEmpty {
-      return "启用规则前请至少选择一个消息类型"
+      return L10n.text("启用规则前请至少选择一个消息类型")
     }
     let needsTarget = ["account", "user", "conversation"].contains(normalized.kind)
     if needsTarget && normalized.target == nil {
-      return "指定账号、用户或会话必须填写接收对象"
+      return L10n.text("指定账号、用户或会话必须填写接收对象")
     }
     if let thread = normalized.threadId, !thread.isEmpty {
       if normalized.kind != "conversation" || !capabilities.threadId {
-        return "只有支持话题的会话目标才可填写话题 ID"
+        return L10n.text("只有支持话题的会话目标才可填写话题 ID")
       }
       if thread.count > 160 {
-        return "话题 ID 不能超过 160 个字符"
+        return L10n.text("话题 ID 不能超过 160 个字符")
       }
     }
     let validScopes = ChannelSettingsHelper.allowedAudiences(for: normalized.kind)
     let rawAudiences = matchedAudiences
     if normalized.kind == "all" && rawAudiences != ["all"] {
-      return "平台全体成员投递必须限定为「全体用户通知」"
+      return L10n.text("平台全体成员投递必须限定为「全体用户通知」")
     }
     if rawAudiences.contains("user")
       && !["bound", "account", "review"].contains(normalized.kind)
     {
-      return "操作用户通知只可投递至绑定地址或指定账号"
+      return L10n.text("操作用户通知只可投递至绑定地址或指定账号")
     }
     if !rawAudiences.allSatisfy({ validScopes.contains($0) }) {
-      return "所选通知范围与当前接收对象类型不兼容"
+      return L10n.text("所选通知范围与当前接收对象类型不兼容")
     }
     if let window = normalized.sendTime, !window.isValid {
-      return "发送时间必须为有效的 HH:MM 格式（00:00 - 23:59）"
+      return L10n.text("发送时间必须为有效的 HH:MM 格式（00:00 - 23:59）")
     }
     return nil
   }
@@ -658,7 +658,7 @@ public struct ChannelAdmissionRule: Codable, Sendable, Equatable, Identifiable {
       return L10n.text("用户或群组匹配规则必须填写目标 ID")
     }
     if scopes.isEmpty {
-      return "请至少勾选一项允许的操作权限"
+      return L10n.text("请至少勾选一项允许的操作权限")
     }
     return nil
   }
@@ -1279,7 +1279,7 @@ public enum ChannelSettingsHelper {
     let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !trimmed.isEmpty else { return nil }
     if trimmed.count < 32 || trimmed.count > 256 {
-      return "回调验证令牌长度须在 32 至 256 个字符之间"
+      return L10n.text("回调验证令牌长度须在 32 至 256 个字符之间")
     }
     return nil
   }
@@ -1321,15 +1321,15 @@ public enum ChannelSettingsHelper {
   /// 将后端 `channelSettings.*` 翻译键转换为中文可读文案。
   public static func localizedCapabilityLabel(key: String, fallback: String) -> String {
     switch key {
-    case "channelSettings.ruleKind.channel": return "频道"
+    case "channelSettings.ruleKind.channel": return L10n.text("频道")
     case "channelSettings.ruleKind.group": return L10n.text("群组")
     case "channelSettings.ruleKind.user": return L10n.text("用户")
     case "channelSettings.ruleKind.private": return L10n.text("私聊")
-    case "channelSettings.deliveryRules.channel": return "指定频道"
-    case "channelSettings.newCredential": return "新的机器人令牌"
-    case "channelSettings.rotateCredential": return "核验并轮换令牌"
-    case "channelSettings.newAppSecret": return "新的应用密钥"
-    case "channelSettings.rotateAppSecret": return "核验并轮换密钥"
+    case "channelSettings.deliveryRules.channel": return L10n.text("指定频道")
+    case "channelSettings.newCredential": return L10n.text("新的机器人令牌")
+    case "channelSettings.rotateCredential": return L10n.text("核验并轮换令牌")
+    case "channelSettings.newAppSecret": return L10n.text("新的应用密钥")
+    case "channelSettings.rotateAppSecret": return L10n.text("核验并轮换密钥")
     default:
       if key.contains(".") {
         return fallback
@@ -1341,20 +1341,20 @@ public enum ChannelSettingsHelper {
   /// 通知范围中文标签。
   public static func audienceLabel(_ audience: String) -> String {
     switch audience {
-    case "admin": return "管理员通知"
-    case "user": return "操作用户通知"
-    case "all": return "全体用户通知"
-    default: return "沿用全局通知范围"
+    case "admin": return L10n.text("管理员通知")
+    case "user": return L10n.text("操作用户通知")
+    case "all": return L10n.text("全体用户通知")
+    default: return L10n.text("沿用全局通知范围")
     }
   }
 
   /// 首次使用准入模式中文标签。
   public static func admissionModeLabel(_ mode: String) -> String {
     switch mode {
-    case "manual": return "人工审批"
-    case "manual_rules": return "审批 + 免审规则"
-    case "rules": return "仅规则放行"
-    case "open": return "开放接入"
+    case "manual": return L10n.text("人工审批")
+    case "manual_rules": return L10n.text("审批 + 免审规则")
+    case "rules": return L10n.text("仅规则放行")
+    case "open": return L10n.text("开放接入")
     default: return mode
     }
   }
@@ -1363,8 +1363,8 @@ public enum ChannelSettingsHelper {
   public static func autoDownloadModeLabel(_ mode: String) -> String {
     switch mode {
     case "off": return L10n.text("关闭")
-    case "specified": return "指定规则"
-    case "all": return "全部允许"
+    case "specified": return L10n.text("指定规则")
+    case "all": return L10n.text("全部允许")
     default: return mode
     }
   }
@@ -1378,13 +1378,13 @@ public enum ChannelSettingsHelper {
 
   private static func defaultTargetKindLabel(_ kind: String) -> String {
     switch kind {
-    case "bound": return "按消息绑定地址"
-    case "account": return "指定接收账号"
-    case "user": return "指定用户"
-    case "conversation": return "指定群组或会话"
-    case "webhook": return "此连接的 Webhook"
-    case "all": return "平台全体成员"
-    case "review": return "待确认接收对象"
+    case "bound": return L10n.text("按消息绑定地址")
+    case "account": return L10n.text("指定接收账号")
+    case "user": return L10n.text("指定用户")
+    case "conversation": return L10n.text("指定群组或会话")
+    case "webhook": return L10n.text("此连接的 Webhook")
+    case "all": return L10n.text("平台全体成员")
+    case "review": return L10n.text("待确认接收对象")
     default: return kind
     }
   }

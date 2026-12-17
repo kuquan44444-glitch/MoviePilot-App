@@ -49,7 +49,7 @@ public enum AgentAttachmentContract {
     guard !name.isEmpty, !name.hasPrefix("."), name.utf8.count <= 220,
       !name.contains("/"), !name.contains("\\"),
       name.rangeOfCharacter(from: .controlCharacters) == nil
-    else { return "附件" }
+    else { return L10n.text("附件") }
     return name
   }
 }

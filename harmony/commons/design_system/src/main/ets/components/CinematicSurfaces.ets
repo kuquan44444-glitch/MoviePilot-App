@@ -1088,6 +1088,7 @@ function mixHexColor(baseHex: string, targetR: number, targetG: number, targetB:
  */
 @Component
 export struct FloatingAiMascotButton {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_WINDOW_WIDTH_VP) @Watch('onViewportChanged') windowWidthVp: number = 412;
   @StorageLink(HarmonyAppearanceStore.KEY_WINDOW_HEIGHT_VP) @Watch('onViewportChanged') windowHeightVp: number = 892;
   @StorageLink(HarmonyAppearanceStore.KEY_BREAKPOINT) breakpoint: string = 'sm';
@@ -1721,7 +1722,7 @@ export struct FloatingAiMascotButton {
     .opacity(1.0)
     .animation({ duration: HarmonyMotionTokens.DURATION_LOCAL, curve: HarmonyMotionTokens.CURVE_STANDARD })
     .hoverEffect(HoverEffect.Scale)
-    .accessibilityText('打开 MoviePilot 智能助手（支持按住自由拖拽）')
+    .accessibilityText(harmonyText(this.locale, this.getUIContext(), '打开 MoviePilot 智能助手（支持按住自由拖拽）'))
     .onClick(() => {
       if (this.effectiveDocked()) {
         this.isIdleDocked = false;

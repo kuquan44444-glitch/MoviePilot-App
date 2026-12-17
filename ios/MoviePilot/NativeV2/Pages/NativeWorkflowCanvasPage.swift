@@ -58,7 +58,7 @@ struct NativeWorkflowCanvasPage: View {
           Image(systemName: "plus")
         }
         .tint(.primary)
-        .accessibilityLabel("添加节点")
+        .accessibilityLabel(L10n.text("添加节点"))
         .accessibilityIdentifier("native-workflow-add-node")
         .disabled(detail == nil || isSaving)
 
@@ -102,13 +102,13 @@ struct NativeWorkflowCanvasPage: View {
         )
       }
     }
-    .alert("重新读取工作流？", isPresented: $showsConflictReloadConfirmation) {
+    .alert(L10n.text("重新读取工作流？"), isPresented: $showsConflictReloadConfirmation) {
       Button(L10n.text("重新加载"), role: .destructive) {
         reloadWorkflowDiscardingDraft()
       }
-      Button("继续保留草稿", role: .cancel) {}
+      Button(L10n.text("继续保留草稿"), role: .cancel) {}
     } message: {
-      Text("重新读取会丢弃当前未保存的节点和连线修改。")
+      Text(L10n.text("重新读取会丢弃当前未保存的节点和连线修改。"))
     }
     .task(id: reloadToken) { await load() }
   }
@@ -153,7 +153,7 @@ struct NativeWorkflowCanvasPage: View {
       VStack {
         CinematicPanel {
           VStack(alignment: .leading, spacing: 10) {
-            Label("暂时无法载入工作流详情", systemImage: "exclamationmark.triangle").font(.headline)
+            Label(L10n.text("暂时无法载入工作流详情"), systemImage: "exclamationmark.triangle").font(.headline)
             Button(L10n.text("重试")) { reloadToken += 1 }
               .frame(minHeight: 44)
               .accessibilityIdentifier("native-workflow-canvas-retry")
@@ -212,7 +212,7 @@ struct NativeWorkflowCanvasPage: View {
           .background(NativeTheme.chipFill, in: Circle())
       }
       .buttonStyle(.plain)
-      .accessibilityLabel("缩小画布")
+      .accessibilityLabel(L10n.text("缩小画布"))
 
       Button {
         withAnimation(.easeInOut(duration: 0.2)) {
@@ -228,7 +228,7 @@ struct NativeWorkflowCanvasPage: View {
           .background(NativeTheme.chipFill, in: Capsule())
       }
       .buttonStyle(.plain)
-      .accessibilityLabel("重置画布视角")
+      .accessibilityLabel(L10n.text("重置画布视角"))
       .accessibilityIdentifier("native-workflow-canvas-reset-view")
 
       Button {
@@ -241,7 +241,7 @@ struct NativeWorkflowCanvasPage: View {
           .background(NativeTheme.chipFill, in: Circle())
       }
       .buttonStyle(.plain)
-      .accessibilityLabel("放大画布")
+      .accessibilityLabel(L10n.text("放大画布"))
     }
   }
 
@@ -284,7 +284,7 @@ struct NativeWorkflowCanvasPage: View {
             Text(L10n.text("当前工作流还没有节点"))
               .font(.headline)
               .foregroundStyle(.primary)
-            Text("点击右上角「+」添加动作节点并自动编排连线")
+            Text(L10n.text("点击右上角「+」添加动作节点并自动编排连线"))
               .font(.caption)
               .foregroundStyle(.primary.opacity(0.68))
           }
@@ -832,7 +832,7 @@ struct NativeWorkflowCanvasPage: View {
     guard !isSaving else { return }
     guard let detail, let revision = detail.definitionRevision, revision >= 0 else {
       feedback = NativeWorkflowCanvasFeedback(
-        isError: true, message: "当前后端未提供工作流版本保护，请升级后端后重试。")
+        isError: true, message: L10n.text("当前后端未提供工作流版本保护，请升级后端后重试。"))
       return
     }
     isSaving = true
@@ -858,14 +858,14 @@ struct NativeWorkflowCanvasPage: View {
       var savedDetail = detail
       savedDetail.definitionRevision = revision + 1
       self.detail = savedDetail
-      feedback = NativeWorkflowCanvasFeedback(isError: false, message: "工作流节点与连线已保存。")
+      feedback = NativeWorkflowCanvasFeedback(isError: false, message: L10n.text("工作流节点与连线已保存。"))
     } catch is CancellationError {
       return
     } catch let error as APIError {
       if case .httpStatus(409) = error {
         feedback = NativeWorkflowCanvasFeedback(
           isError: true,
-          message: "工作流已被其他操作修改，草稿已保留；重新加载会放弃草稿。",
+          message: L10n.text("工作流已被其他操作修改，草稿已保留；重新加载会放弃草稿。"),
           canReload: true)
       } else {
         feedback = NativeWorkflowCanvasFeedback(
@@ -914,7 +914,7 @@ private struct NativeWorkflowAddNodeSheet: View {
           VStack(spacing: 10) {
             if filtered.isEmpty {
               CinematicPanel {
-                Text("暂无可选动作节点")
+                Text(L10n.text("暂无可选动作节点"))
                   .font(.subheadline)
                   .foregroundStyle(.primary.opacity(0.75))
                   .frame(maxWidth: .infinity, minHeight: 100)
@@ -958,10 +958,10 @@ private struct NativeWorkflowAddNodeSheet: View {
         }
         .scrollIndicators(.hidden)
       }
-      .navigationTitle("添加工作流节点")
+      .navigationTitle(L10n.text("添加工作流节点"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
-      .searchable(text: $query, prompt: "搜索动作名称或类名")
+      .searchable(text: $query, prompt: L10n.text("搜索动作名称或类名"))
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
           Button {
@@ -1007,7 +1007,7 @@ private struct NativeWorkflowNodeEditorSheet: View {
                 VStack(spacing: 0) {
                   settingInputRow(
                     "节点名称",
-                    placeholder: "输入节点名称",
+                    placeholder: L10n.text("输入节点名称"),
                     text: $nameText,
                     accessibilityID: "native-workflow-node-name-field"
                   )
@@ -1020,7 +1020,7 @@ private struct NativeWorkflowNodeEditorSheet: View {
                   CinematicFormDivider()
                   settingInputRow(
                     "超时时间",
-                    placeholder: "默认不限制（秒）",
+                    placeholder: L10n.text("默认不限制（秒）"),
                     text: $timeoutText,
                     keyboardType: .numberPad
                   )
@@ -1057,7 +1057,7 @@ private struct NativeWorkflowNodeEditorSheet: View {
                       }
                       settingInputRow(
                         item.key,
-                        placeholder: "输入参数值",
+                        placeholder: L10n.text("输入参数值"),
                         text: Binding(
                           get: { stringParams[idx].value },
                           set: { stringParams[idx].value = $0 }
@@ -1077,14 +1077,14 @@ private struct NativeWorkflowNodeEditorSheet: View {
                 VStack(spacing: 0) {
                   settingInputRow(
                     "参数键",
-                    placeholder: "如 max_count",
+                    placeholder: L10n.text("如 max_count"),
                     text: $newKey,
                     monospacedValue: true
                   )
                   CinematicFormDivider()
                   settingInputRow(
                     "参数值",
-                    placeholder: "输入默认值",
+                    placeholder: L10n.text("输入默认值"),
                     text: $newValue
                   )
                   CinematicFormDivider()
@@ -1099,7 +1099,7 @@ private struct NativeWorkflowNodeEditorSheet: View {
                     newKey = ""
                     newValue = ""
                   } label: {
-                    Label("添加参数", systemImage: "plus.circle.fill")
+                    Label(L10n.text("添加参数"), systemImage: "plus.circle.fill")
                       .font(.subheadline.weight(.semibold))
                       .foregroundStyle(
                         newKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -1121,7 +1121,7 @@ private struct NativeWorkflowNodeEditorSheet: View {
         }
         .scrollIndicators(.hidden)
       }
-      .navigationTitle("节点参数")
+      .navigationTitle(L10n.text("节点参数"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {

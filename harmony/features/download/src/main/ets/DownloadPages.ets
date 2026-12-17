@@ -251,7 +251,7 @@ export struct HarmonyResourceSearchPage {
     if (dl === 0) { return harmonyText(this.locale, this.getUIContext(), '免费'); }
     if (Math.abs(dl - 0.5) < 0.01) { return '50%'; }
     if (dl > 0 && dl < 1) { return `${Math.round(dl * 100)}%`; }
-    return '普通';
+    return harmonyText(this.locale, this.getUIContext(), '普通');
   }
 
   private resolvedVolumeFactors(r: MpResourceItem): number[] {
@@ -515,7 +515,7 @@ export struct HarmonyResourceSearchPage {
   }
 
   private siteScopeLabel(): string {
-    if (this.siteScopeMode === 'all') { return '全站 ▾'; }
+    if (this.siteScopeMode === 'all') { return harmonyText(this.locale, this.getUIContext(), '全站 ▾'); }
     if (this.siteScopeMode === 'custom') {
       if (this.selectedSiteIds.length === 0) { return harmonyText(this.locale, this.getUIContext(), '默认 ▾'); }
       if (this.selectedSiteIds.length === 1) {
@@ -627,7 +627,7 @@ export struct HarmonyResourceSearchPage {
 
         Divider().color(HarmonyThemeColors.chipFill(this.isDark)).margin({ top: 2, bottom: 2 })
         Row() {
-          Text('展开站点网格面板…')
+          Text(harmonyText(this.locale, this.getUIContext(), '展开站点网格面板…'))
             .fontSize(12.5)
             .fontColor(mpSecondaryText(this.isDark))
         }
@@ -732,7 +732,7 @@ export struct HarmonyResourceSearchPage {
   sitePickerSheetBuilder() {
     Column({ space: 12 }) {
       HarmonySheetHeader({
-        title: '选择搜索站点',
+        title: harmonyText(this.locale, this.getUIContext(), '选择搜索站点'),
         cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
         actionText: this.siteScopeMode === 'all' ? '默认' : '全站',
         onCancel: () => { this.showSiteSheet = false; },
@@ -943,7 +943,7 @@ export struct HarmonyResourceSearchPage {
   downloadConfirmBuilder() {
     Column({ space: 12 }) {
       HarmonySheetHeader({
-        title: '添加下载任务',
+        title: harmonyText(this.locale, this.getUIContext(), '添加下载任务'),
         cancelText: harmonyText(this.locale, this.getUIContext(), '取消'),
         onCancel: () => { this.showDownloadSheet = false; }
       })
@@ -1050,7 +1050,7 @@ export struct HarmonyResourceSearchPage {
             }, (dl: MpServiceConfig) => dl.name)
           }.width('100%')
 
-          Text('选择目标目录').fontSize(12.5).fontWeight(FontWeight.Medium).fontColor(mpSecondaryText(this.isDark)).width('100%')
+          Text(harmonyText(this.locale, this.getUIContext(), '选择目标目录')).fontSize(12.5).fontWeight(FontWeight.Medium).fontColor(mpSecondaryText(this.isDark)).width('100%')
           Flex({ wrap: FlexWrap.Wrap, space: { main: { value: 8, unit: 1 }, cross: { value: 8, unit: 1 } } }) {
             NativeAdaptivePill({
               title: harmonyText(this.locale, this.getUIContext(), '自动匹配目录'),
@@ -1268,7 +1268,7 @@ export struct HarmonyResourceSearchPage {
         Column({ space: 8 }) {
           SymbolGlyph($r('sys.symbol.magnifyingglass')).fontSize(36).fontColor([mpSecondaryText(this.isDark)])
           if (this.searchError.length === 0) {
-            Text('暂无符合筛选条件的站点资源').fontSize(13.5).fontColor(mpSecondaryText(this.isDark))
+            Text(harmonyText(this.locale, this.getUIContext(), '暂无符合筛选条件的站点资源')).fontSize(13.5).fontColor(mpSecondaryText(this.isDark))
           }
         }.width('100%').layoutWeight(1).justifyContent(FlexAlign.Center)
       } else {
@@ -1332,7 +1332,7 @@ export struct HarmonyResourceSearchPage {
                         Text(`  ↓ ${row.peers}`).fontSize(12).fontColor(mpSecondaryText(this.isDark))
                       }
                       Blank()
-                      Text('推送下载 ›').fontSize(12).fontWeight(FontWeight.Medium).fontColor(this.accentHex)
+                      Text(harmonyText(this.locale, this.getUIContext(), '推送下载 ›')).fontSize(12).fontWeight(FontWeight.Medium).fontColor(this.accentHex)
                     }.width('100%')
                   }
                 }
@@ -1446,7 +1446,7 @@ export struct HarmonyDownloadsPage {
     const id = ++this.generation;
     this.loading = true;
     try {
-      if (this.owner !== repo.settingsSessionGeneration()) { throw new Error('登录已变化'); }
+      if (this.owner !== repo.settingsSessionGeneration()) { throw new Error(harmonyText(this.locale, this.getUIContext(), '登录已变化')); }
       const result = await Promise.all([repo.fetchDownloads(true), repo.downloadClients().catch((): DownloadClient[] => [])]);
       if (id !== this.generation || this.owner !== repo.settingsSessionGeneration()) { return; }
       this.tasks = result[0];

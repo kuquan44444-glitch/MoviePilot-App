@@ -703,7 +703,7 @@ public struct AgentConversationAdapter: Sendable {
           let id = Self.string(object["message_id"]), let userID = state.userUIID
         {
           mergeQueuedUser(id: id, userID: userID, messages: &messages)
-          return .feedback("已将追问补充传达给正在执行的智能助手。", isError: false)
+          return .feedback(L10n.text("已将追问补充传达给正在执行的智能助手。"), isError: false)
         }
         return .ignored
       case "done":
@@ -782,7 +782,7 @@ public struct AgentConversationAdapter: Sendable {
     context: AgentConversationRunContext, messages: inout [AgentConversationMessage]
   ) -> AgentConversationApplyResult {
     guard isRequestOpen(context) else { return .ignored }
-    return failRequest(message: "智能助手连接中断，请重新打开会话记录。", context: context, messages: &messages)
+    return failRequest(message: L10n.text("智能助手连接中断，请重新打开会话记录。"), context: context, messages: &messages)
   }
 
   /// 网络和解码失败只收口本次请求拥有的消息，保留其他并行请求。
@@ -1114,7 +1114,7 @@ public struct AgentConversationAdapter: Sendable {
     unconfirmed.insert(continuation)
     state.currentAssistantID = continuation
     state.ownedAssistantIDs.insert(continuation)
-    return .feedback("智能助手已接收你的实时补充指令。", isError: false)
+    return .feedback(L10n.text("智能助手已接收你的实时补充指令。"), isError: false)
   }
 
   /// ACK 与 applied 可以任意先后到达，稳定 ID 只关联同一份用户回显。

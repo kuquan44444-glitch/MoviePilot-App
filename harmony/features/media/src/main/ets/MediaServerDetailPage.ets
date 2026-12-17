@@ -1120,10 +1120,10 @@ export struct HarmonyMediaServerDetailPage {
                   .width('100%')
               }
               Row({ space: 8 }) {
-                NativeAdaptivePill({ title: '普通订阅', selected: this.subscribeMode === 0, onTap: () => { this.subscribeMode = 0; } })
+                NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '普通订阅'), selected: this.subscribeMode === 0, onTap: () => { this.subscribeMode = 0; } })
                 NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '自动洗版'), selected: this.subscribeMode === 1, onTap: () => { this.subscribeMode = 1; } })
                 if (this.subscribeSeason !== undefined) {
-                  NativeAdaptivePill({ title: '全集洗版', selected: this.subscribeMode === 2, onTap: () => { this.subscribeMode = 2; } })
+                  NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '全集洗版'), selected: this.subscribeMode === 2, onTap: () => { this.subscribeMode = 2; } })
                 }
               }.width('100%')
               Text(harmonyText(this.locale, this.getUIContext(), '洗版会重新寻找更高优先级资源；全集洗版只接受完整季合集。'))
@@ -1133,36 +1133,36 @@ export struct HarmonyMediaServerDetailPage {
             }.width('100%').alignItems(HorizontalAlign.Start)
           }
 
-          HarmonyFormSectionHeader({ title: '过滤规则（可选）' })
+          HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '过滤规则（可选）') })
           CinematicPanel({ panelPadding: 0, cornerRadius: 16 }) {
             Column() {
               if (this.resourceSearchEnable) {
                 HarmonyFormInputRow({
                   label: harmonyText(this.locale, this.getUIContext(), '搜索关键词'),
                   value: this.subscribeKeyword,
-                  placeholder: '留空跟随默认规则',
+                  placeholder: harmonyText(this.locale, this.getUIContext(), '留空跟随默认规则'),
                   onChange: (value: string) => { this.subscribeKeyword = value; }
                 })
                 HarmonyFormDivider()
               }
               HarmonyFormInputRow({
-                label: '质量',
+                label: harmonyText(this.locale, this.getUIContext(), '质量'),
                 value: this.subscribeQuality,
-                placeholder: '如 WEB-DL、Remux 或正则',
+                placeholder: harmonyText(this.locale, this.getUIContext(), '如 WEB-DL、Remux 或正则'),
                 onChange: (value: string) => { this.subscribeQuality = value; }
               })
               HarmonyFormDivider()
               HarmonyFormInputRow({
                 label: harmonyText(this.locale, this.getUIContext(), '分辨率'),
                 value: this.subscribeResolution,
-                placeholder: '如 4K、1080p 或正则',
+                placeholder: harmonyText(this.locale, this.getUIContext(), '如 4K、1080p 或正则'),
                 onChange: (value: string) => { this.subscribeResolution = value; }
               })
               HarmonyFormDivider()
               HarmonyFormInputRow({
-                label: '特效',
+                label: harmonyText(this.locale, this.getUIContext(), '特效'),
                 value: this.subscribeEffect,
-                placeholder: '如 HDR、杜比视界或正则',
+                placeholder: harmonyText(this.locale, this.getUIContext(), '如 HDR、杜比视界或正则'),
                 onChange: (value: string) => { this.subscribeEffect = value; }
               })
             }.width('100%')

@@ -143,7 +143,7 @@ struct NativeQRCodeDisplayView: View {
           Image(systemName: "qrcode")
             .font(.system(size: 40))
             .foregroundStyle(.gray.opacity(0.6))
-          Text("暂无二维码")
+          Text(L10n.text("暂无二维码"))
             .font(.caption)
             .foregroundStyle(.gray)
         }
@@ -372,7 +372,7 @@ struct NativeStorageAddSheet: View {
         .accessibilityIdentifier("native-storage-add-custom")
       }
 
-      Text("添加远程存储后将立即保存实例并打开配置或授权界面。")
+      Text(L10n.text("添加远程存储后将立即保存实例并打开配置或授权界面。"))
         .font(.caption)
         .foregroundStyle(.secondary)
         .padding(.horizontal, 4)
@@ -389,10 +389,10 @@ struct NativeStorageAddSheet: View {
       CinematicPanel(padding: 0) {
         VStack(spacing: 0) {
           VStack(alignment: .leading, spacing: 6) {
-            Text("存储类型标识（创建后不可修改）")
+            Text(L10n.text("存储类型标识（创建后不可修改）"))
               .font(.footnote.weight(.medium))
               .foregroundStyle(.secondary)
-            TextField("例如：custom1", text: $customType)
+            TextField(L10n.text("例如：custom1"), text: $customType)
               .textInputAutocapitalization(.never)
               .autocorrectionDisabled()
               .font(.body.monospaced())
@@ -406,7 +406,7 @@ struct NativeStorageAddSheet: View {
             Text(L10n.text("显示名称"))
               .font(.footnote.weight(.medium))
               .foregroundStyle(.secondary)
-            TextField("例如：我的自定义存储", text: $customName)
+            TextField(L10n.text("例如：我的自定义存储"), text: $customName)
               .font(.body)
           }
           .padding(.horizontal, 16)
@@ -510,7 +510,7 @@ struct NativeStorageRenameSheet: View {
                   Text(L10n.text("显示名称"))
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(.secondary)
-                  TextField("输入存储显示名称", text: $draftName)
+                  TextField(L10n.text("输入存储显示名称"), text: $draftName)
                     .font(.body)
                 }
                 .padding(.horizontal, 16)
@@ -630,7 +630,7 @@ private struct NativeLocalStorageInfoSheet: View {
                 VStack(alignment: .leading, spacing: 4) {
                   Text(L10n.text("本地存储无需额外连接配置"))
                     .font(.subheadline.weight(.semibold))
-                  Text("直接使用 MoviePilot 宿主容器挂载的本地文件系统，可按需修改显示名称。")
+                  Text(L10n.text("直接使用 MoviePilot 宿主容器挂载的本地文件系统，可按需修改显示名称。"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 }
@@ -898,7 +898,7 @@ private struct NativeAlipanAuthSheet: View {
             .tint(.primary)
         }
       }
-      .alert("重置阿里云盘授权", isPresented: $showsResetConfirm) {
+      .alert(L10n.text("重置阿里云盘授权"), isPresented: $showsResetConfirm) {
         Button(L10n.text("重置"), role: .destructive) { Task { await resetConfig() } }
         Button(L10n.text("取消"), role: .cancel) {}
       } message: {
@@ -1062,7 +1062,7 @@ private struct NativeU115AuthSheet: View {
                 NativeBrandIcon(kind: .storage, type: "u115", size: 54, cornerRadius: 14)
                 Text(L10n.text("115 网盘 OAuth 授权"))
                   .font(.headline)
-                Text("点击下方按钮跳转浏览器完成 115 账号授权，返回 App 后将自动同步授权结果。")
+                Text(L10n.text("点击下方按钮跳转浏览器完成 115 账号授权，返回 App 后将自动同步授权结果。"))
                   .font(.caption)
                   .foregroundStyle(.secondary)
                   .multilineTextAlignment(.center)
@@ -1092,7 +1092,7 @@ private struct NativeU115AuthSheet: View {
               Button {
                 startOAuthAuthorization()
               } label: {
-                Label("前往 115 授权登录", systemImage: "safari")
+                Label(L10n.text("前往 115 授权登录"), systemImage: "safari")
                   .font(.body.weight(.semibold))
                   .foregroundStyle(.white)
                   .frame(maxWidth: .infinity, minHeight: 50)
@@ -1105,7 +1105,7 @@ private struct NativeU115AuthSheet: View {
                 Button {
                   Task { await fetchAuthURL() }
                 } label: {
-                  Label("重新获取链接", systemImage: "arrow.clockwise")
+                  Label(L10n.text("重新获取链接"), systemImage: "arrow.clockwise")
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(.primary)
                     .frame(maxWidth: .infinity, minHeight: 44)
@@ -1144,7 +1144,7 @@ private struct NativeU115AuthSheet: View {
             .tint(.primary)
         }
       }
-      .alert("重置 115 网盘授权", isPresented: $showsResetConfirm) {
+      .alert(L10n.text("重置 115 网盘授权"), isPresented: $showsResetConfirm) {
         Button(L10n.text("重置"), role: .destructive) { Task { await resetConfig() } }
         Button(L10n.text("取消"), role: .cancel) {}
       } message: {
@@ -1319,7 +1319,7 @@ private struct NativeRcloneConfigSheet: View {
             }
 
             VStack(alignment: .leading, spacing: 8) {
-              Text("RClone INI 配置内容")
+              Text(L10n.text("RClone INI 配置内容"))
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 4)
@@ -1410,7 +1410,7 @@ private struct NativeRcloneConfigSheet: View {
         errorMessage = res.message.isEmpty ? "保存 RClone 配置失败。" : res.message
       }
     } catch {
-      errorMessage = "保存 RClone 配置失败，请稍后重试。"
+      errorMessage = L10n.text("保存 RClone 配置失败，请稍后重试。")
     }
   }
 
@@ -1544,7 +1544,7 @@ private struct NativeAlistConfigSheet: View {
                 } else if loginMode == .token {
                   CinematicFormDivider()
                   VStack(alignment: .leading, spacing: 6) {
-                    Text("访问令牌 Token")
+                    Text(L10n.text("访问令牌 Token"))
                       .font(.footnote.weight(.medium))
                       .foregroundStyle(.secondary)
                     SecureField(L10n.text("输入令牌"), text: $token)
@@ -1637,7 +1637,7 @@ private struct NativeAlistConfigSheet: View {
         errorMessage = res.message.isEmpty ? "保存配置失败。" : res.message
       }
     } catch {
-      errorMessage = "保存配置失败，请稍后重试。"
+      errorMessage = L10n.text("保存配置失败，请稍后重试。")
     }
   }
 
@@ -1737,7 +1737,7 @@ private struct NativeSMBConfigSheet: View {
                 CinematicFormDivider()
                 labeledField("端口（可选）", placeholder: L10n.text("默认 445"), text: $port, keyboard: .numberPad)
                 CinematicFormDivider()
-                Toggle("多共享模式", isOn: $multiShare)
+                Toggle(L10n.text("多共享模式"), isOn: $multiShare)
                   .font(.body)
                   .tint(appearance.accentColor)
                   .padding(.horizontal, 16)
@@ -1746,7 +1746,7 @@ private struct NativeSMBConfigSheet: View {
                 if multiShare {
                   CinematicFormDivider()
                   VStack(alignment: .leading, spacing: 6) {
-                    Text("共享列表（每行一个共享名称）")
+                    Text(L10n.text("共享列表（每行一个共享名称）"))
                       .font(.footnote.weight(.medium))
                       .foregroundStyle(.secondary)
                     TextEditor(text: $sharesText)
@@ -1765,7 +1765,7 @@ private struct NativeSMBConfigSheet: View {
                         .font(.caption)
                         .foregroundStyle(NativeTheme.danger)
                     } else {
-                      Text("多共享模式下根目录将按 /<共享名>/... 访问。")
+                      Text(L10n.text("多共享模式下根目录将按 /<共享名>/... 访问。"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     }
@@ -1902,7 +1902,7 @@ private struct NativeSMBConfigSheet: View {
         errorMessage = res.message.isEmpty ? "保存 SMB 配置失败。" : res.message
       }
     } catch {
-      errorMessage = "保存 SMB 配置失败，请稍后重试。"
+      errorMessage = L10n.text("保存 SMB 配置失败，请稍后重试。")
     }
   }
 

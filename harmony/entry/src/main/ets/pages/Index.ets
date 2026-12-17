@@ -203,8 +203,8 @@ struct Index {
     if (hostCtx) {
       HarmonyWidgetSyncService.shared().clearWidgetPrivateSnapshots(hostCtx as common.Context).catch(() => {
         this.getUIContext().showAlertDialog({
-          title: '卡片隐私状态清理失败',
-          message: '卡片隐私状态清理未全部确认。请重试退出；持续失败时请移除桌面卡片并清除应用数据。',
+          title: harmonyText(this.locale, this.getUIContext(), '卡片隐私状态清理失败'),
+          message: harmonyText(this.locale, this.getUIContext(), '卡片隐私状态清理未全部确认。请重试退出；持续失败时请移除桌面卡片并清除应用数据。'),
           primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '知道了'), action: () => {} }
         });
       });
@@ -604,7 +604,7 @@ struct Index {
           this.playMedia({
             url: directUrl,
             title: rawTitle.length > 0 ? rawTitle : '外部直链媒体',
-            subtitle: '外部直链媒体',
+            subtitle: harmonyText(this.locale, this.getUIContext(), '外部直链媒体'),
             isAudio: mediaKind === 'audio',
             isSessionBound: false
           });
@@ -667,7 +667,7 @@ struct Index {
   /** 将深链动作映射到同一套路由权限门禁，拒绝时不修改导航栈。 */
   private deepLinkDeniedReason(kind: string, source: string = ''): string {
     if (kind === 'explore' && source.trim().toLowerCase() === 'music' && !this.musicEnabled) {
-      return '当前服务器已关闭音乐功能';
+      return harmonyText(this.locale, this.getUIContext(), '当前服务器已关闭音乐功能');
     }
     const routeByKind: Map<string, string> = new Map<string, string>();
     routeByKind.set('explore', 'explore');
@@ -773,7 +773,7 @@ struct Index {
       Text(message)
         .fontSize(16)
         .fontColor(HarmonyThemeColors.primaryText(this.isDark))
-      Text('请联系实例管理员调整账号权限。')
+      Text(harmonyText(this.locale, this.getUIContext(), '请联系实例管理员调整账号权限。'))
         .fontSize(13)
         .fontColor(HarmonyThemeColors.secondaryText(this.isDark))
     }
@@ -873,7 +873,7 @@ struct Index {
   /** 返回被停用的 Tab 时重新验证其每个页面的权限和当前功能开关。 */
   private deniedSavedRoute(state: HarmonyTabRouteState): string {
     for (const route of state.routes) {
-      if (route === 'agent' && !this.agentEnabled) { return '智能助手已停用'; }
+      if (route === 'agent' && !this.agentEnabled) { return harmonyText(this.locale, this.getUIContext(), '智能助手已停用'); }
       const denied = harmonyRouteDeniedReason(this.permissionRouteName(route, state.exploreSource),
         this.permissionState, this.resourceSearchEnable, this.musicEnabled);
       if (denied.length > 0) { return denied; }
@@ -968,8 +968,8 @@ struct Index {
     if (isRemoteHttp && PlaybackPreferencesStore.getCellularWarn() && this.isOnCellularNetwork()) {
       try {
         this.getUIContext().showAlertDialog({
-          title: '移动网络播放提醒',
-          message: '当前正使用移动数据网络，在线播放音视频可能消耗较多流量，是否继续播放？',
+          title: harmonyText(this.locale, this.getUIContext(), '移动网络播放提醒'),
+          message: harmonyText(this.locale, this.getUIContext(), '当前正使用移动数据网络，在线播放音视频可能消耗较多流量，是否继续播放？'),
           autoCancel: true,
           primaryButton: {
             value: harmonyText(this.locale, this.getUIContext(), '取消'),
@@ -1200,11 +1200,11 @@ struct Index {
     const repo = MoviePilotRepository.shared();
     if (repo.token.length > 0 || this.authStage === 'main') { return; }
     this.getUIContext().showAlertDialog({
-      title: '登录信息清理失败',
-      message: '当前界面已退出登录，但设备上的登录信息尚未确认清除。请重试清理；如果持续失败，请先清除应用数据，避免重新打开时恢复旧登录。',
+      title: harmonyText(this.locale, this.getUIContext(), '登录信息清理失败'),
+      message: harmonyText(this.locale, this.getUIContext(), '当前界面已退出登录，但设备上的登录信息尚未确认清除。请重试清理；如果持续失败，请先清除应用数据，避免重新打开时恢复旧登录。'),
       autoCancel: false,
-      primaryButton: { value: '稍后处理', action: () => {} },
-      secondaryButton: { value: '重试清理', action: () => { this.clearPersistedLogin(true); } }
+      primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '稍后处理'), action: () => {} },
+      secondaryButton: { value: harmonyText(this.locale, this.getUIContext(), '重试清理'), action: () => { this.clearPersistedLogin(true); } }
     });
   }
 

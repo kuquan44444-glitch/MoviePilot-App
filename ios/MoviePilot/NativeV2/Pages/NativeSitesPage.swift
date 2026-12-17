@@ -276,17 +276,17 @@ struct NativeSitesPage: View {
       Button {
         inspectingSite = site
       } label: {
-        Label("查看站点数据", systemImage: "chart.bar.doc.horizontal")
+        Label(L10n.text("查看站点数据"), systemImage: "chart.bar.doc.horizontal")
       }
       Button {
         editingSite = site
       } label: {
-        Label("编辑站点", systemImage: "pencil")
+        Label(L10n.text("编辑站点"), systemImage: "pencil")
       }
       Button {
         Task { await testSite(site) }
       } label: {
-        Label("测试连通性", systemImage: "antenna.radiowaves.left.and.right")
+        Label(L10n.text("测试连通性"), systemImage: "antenna.radiowaves.left.and.right")
       }
       Divider()
       Button(role: .destructive) {
@@ -372,9 +372,9 @@ struct NativeSitesPage: View {
   private func testResultBadge(_ state: TestState) -> some View {
     switch state {
     case .testing:
-      Text("正在测试站点连通性…").font(.caption2).foregroundStyle(.secondary)
+      Text(L10n.text("正在测试站点连通性…")).font(.caption2).foregroundStyle(.secondary)
     case .passed:
-      Label("连接正常", systemImage: "checkmark.circle.fill")
+      Label(L10n.text("连接正常"), systemImage: "checkmark.circle.fill")
         .font(.caption2.weight(.semibold))
         .foregroundStyle(NativeTheme.success)
         .accessibilityIdentifier("native-site-test-passed")
@@ -401,7 +401,7 @@ struct NativeSitesPage: View {
   private var failureCard: some View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
-        Label("暂时无法载入站点清单", systemImage: "exclamationmark.triangle").font(.headline)
+        Label(L10n.text("暂时无法载入站点清单"), systemImage: "exclamationmark.triangle").font(.headline)
         Button(L10n.text("重试")) { attempt += 1 }
           .frame(minHeight: 44)
           .accessibilityIdentifier("native-sites-retry")
@@ -610,7 +610,7 @@ private struct NativeSiteDataSheet: View {
                     } else {
                       Image(systemName: "arrow.clockwise").font(.caption2.weight(.semibold))
                     }
-                    Text("刷新数据").font(.caption.weight(.semibold))
+                    Text(L10n.text("刷新数据")).font(.caption.weight(.semibold))
                   }
                   .foregroundStyle(.white)
                   .padding(.horizontal, 12).padding(.vertical, 7)
@@ -706,7 +706,7 @@ private struct NativeSiteDataSheet: View {
               }
             } else {
               CinematicPanel(padding: 16) {
-                Text("暂无该站点的流量统计记录，可点击上方「刷新数据」实时抓取。")
+                Text(L10n.text("暂无该站点的流量统计记录，可点击上方「刷新数据」实时抓取。"))
                   .font(.subheadline).foregroundStyle(.secondary)
                   .frame(maxWidth: .infinity, minHeight: 80)
               }
@@ -748,7 +748,7 @@ private struct NativeSiteDataSheet: View {
         .scrollIndicators(.hidden)
         .accessibilityIdentifier("native-site-data-scroll")
       }
-      .navigationTitle("站点数据")
+      .navigationTitle(L10n.text("站点数据"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -845,7 +845,7 @@ private struct NativeSiteDataSheet: View {
           Image(systemName: "chart.xyaxis.line")
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(.primary)
-          Text("历史流量趋势")
+          Text(L10n.text("历史流量趋势"))
             .font(.subheadline.weight(.semibold))
           Spacer()
           Text("最近 \(points.count) 天 · GB")
@@ -1000,15 +1000,15 @@ private struct NativeSiteDataSheet: View {
         HStack(spacing: 16) {
           HStack(spacing: 6) {
             Circle().fill(NativeTheme.success).frame(width: 8, height: 8)
-            Text("上传量").font(.caption2).foregroundStyle(.secondary)
+            Text(L10n.text("上传量")).font(.caption2).foregroundStyle(.secondary)
           }
           HStack(spacing: 6) {
             Circle().fill(NativeTheme.warning).frame(width: 8, height: 8)
-            Text("下载量").font(.caption2).foregroundStyle(.secondary)
+            Text(L10n.text("下载量")).font(.caption2).foregroundStyle(.secondary)
           }
           Spacer()
           if points.count > 1 {
-            Text("按住图表滑动查看每日数值")
+            Text(L10n.text("按住图表滑动查看每日数值"))
               .font(.caption2)
               .foregroundStyle(.secondary.opacity(0.75))
           }
@@ -1030,7 +1030,7 @@ private struct NativeSiteDataSheet: View {
           Image(systemName: "chart.dots.scatter")
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(.primary)
-          Text("做种分布")
+          Text(L10n.text("做种分布"))
             .font(.subheadline.weight(.semibold))
           Spacer()
           Text("GB")
@@ -1123,7 +1123,7 @@ private struct NativeSiteDataSheet: View {
         HStack(spacing: 12) {
           HStack(spacing: 6) {
             Circle().fill(appearance.accentColor).frame(width: 8, height: 8)
-            Text("做种体积（横轴：做种数）").font(.caption2).foregroundStyle(.secondary)
+            Text(L10n.text("做种体积（横轴：做种数）")).font(.caption2).foregroundStyle(.secondary)
           }
           Spacer()
           if totalCount > Self.seedingPointLimit {
@@ -1243,9 +1243,9 @@ private struct NativeSiteDataSheet: View {
       history = Array(sorted.suffix(90))
       selectedHistoryIndex = nil
       selectedSeedingIndex = nil
-      if refreshed { message = "已刷新最新站点流量与做种统计。" }
+      if refreshed { message = L10n.text("已刷新最新站点流量与做种统计。") }
     } catch {
-      if !Task.isCancelled { message = "读取站点历史失败，请重试。" }
+      if !Task.isCancelled { message = L10n.text("读取站点历史失败，请重试。") }
     }
   }
 
@@ -1262,7 +1262,7 @@ private struct NativeSiteDataSheet: View {
       onRefresh()
       await loadUserData(refreshed: true)
     } catch {
-      message = "实时刷新失败，请检查站点 Cookie 或代理状态。"
+      message = L10n.text("实时刷新失败，请检查站点 Cookie 或代理状态。")
     }
   }
 }
@@ -1347,7 +1347,7 @@ private struct NativeSiteEditorSheet: View {
       }
       .interactiveDismissDisabled(isSubmitting)
       .alert(
-        "保存失败", isPresented: Binding(get: { errorMsg != nil }, set: { if !$0 { errorMsg = nil } })
+        L10n.text("保存失败"), isPresented: Binding(get: { errorMsg != nil }, set: { if !$0 { errorMsg = nil } })
       ) {
         Button(L10n.text("好"), role: .cancel) {}
       } message: {
@@ -1422,7 +1422,7 @@ private struct NativeSiteEditorSheet: View {
         }
       } label: {
         HStack(spacing: 10) {
-          Text("指定下载器").font(.body).foregroundStyle(.primary)
+          Text(L10n.text("指定下载器")).font(.body).foregroundStyle(.primary)
           Spacer(minLength: 8)
           Text(draft.downloader.isEmpty ? "默认" : draft.downloader).font(.subheadline)
             .foregroundStyle(.secondary)
@@ -1433,7 +1433,7 @@ private struct NativeSiteEditorSheet: View {
       }.buttonStyle(.plain).accessibilityIdentifier("native-site-downloader")
       if optionsFailed { Text(L10n.text("下载器列表暂不可用")).font(.caption).foregroundStyle(.secondary) }
       CinematicFormDivider()
-      rowField("过滤规则", text: $draft.filter, key: "filter", placeholder: "可选正则")
+      rowField("过滤规则", text: $draft.filter, key: "filter", placeholder: L10n.text("可选正则"))
     }
   }
 

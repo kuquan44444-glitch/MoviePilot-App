@@ -99,7 +99,7 @@ private struct NativeMediaSearchItem: Decodable, Sendable, Identifiable {
     for value in [name, title, originalTitle] {
       if let value, !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return value }
     }
-    return "未命名结果"
+    return L10n.text("未命名结果")
   }
 
   /// 从后端图像字段选择第一个可代理的 HTTPS 地址，跳过空值或无效首选图。
@@ -498,7 +498,7 @@ struct NativeMediaSearchPage: View {
           if let failure {
             statusCard(failure, symbol: "exclamationmark.triangle")
             if let committedQuery {
-              CinematicPrimaryAction(title: "重试搜索", symbol: "arrow.clockwise") {
+              CinematicPrimaryAction(title: L10n.text("重试搜索"), symbol: "arrow.clockwise") {
                 startRequest(for: committedQuery, page: loadedPage == 0 ? 1 : loadedPage + 1)
               }
               .accessibilityIdentifier("native-media-search-retry")

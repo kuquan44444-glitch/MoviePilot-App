@@ -163,7 +163,7 @@ struct NativeResourceSearchPage: View {
       ToolbarItemGroup(placement: .topBarTrailing) {
         if !results.isEmpty {
           Menu {
-            Section("排序依据") {
+            Section(L10n.text("排序依据")) {
               ForEach(SortField.allCases) { field in
                 Button {
                   sortField = field
@@ -176,7 +176,7 @@ struct NativeResourceSearchPage: View {
                 }
               }
             }
-            Section("排序方向") {
+            Section(L10n.text("排序方向")) {
               Button {
                 sortDescending = true
               } label: {
@@ -493,7 +493,7 @@ struct NativeResourceSearchPage: View {
         Button {
           loadLastResults()
         } label: {
-          Text("上次结果")
+          Text(L10n.text("上次结果"))
             .font(.caption.weight(.medium))
             .foregroundStyle(.primary.opacity(0.82))
             .frame(minWidth: 44, minHeight: 44, alignment: .trailing)
@@ -512,7 +512,7 @@ struct NativeResourceSearchPage: View {
     case .systemDefault:
       return L10n.text("默认")
     case .allSites:
-      return "全站"
+      return L10n.text("全站")
     case .custom(let ids):
       if ids.isEmpty { return L10n.text("默认") }
       if ids.count == 1, let id = ids.first,
@@ -541,7 +541,7 @@ struct NativeResourceSearchPage: View {
   private var queryContextTitle: String {
     switch queryMode {
     case .lastResults:
-      return "上次搜索结果"
+      return L10n.text("上次搜索结果")
     case .siteResource(_, let siteName, let term):
       if let term, !term.isEmpty {
         return "单站搜索「\(term)」· \(siteName)"
@@ -560,10 +560,10 @@ struct NativeResourceSearchPage: View {
       HStack(spacing: 8) {
         if isLoadingMore {
           ProgressView().controlSize(.small).tint(.primary)
-          Text("正在加载下一页…")
+          Text(L10n.text("正在加载下一页…"))
         } else {
           Image(systemName: "arrow.down.circle")
-          Text("加载下一页")
+          Text(L10n.text("加载下一页"))
         }
       }
       .font(.subheadline.weight(.medium))
@@ -795,9 +795,9 @@ struct NativeResourceSearchPage: View {
         Image(systemName: "tray").font(.largeTitle).foregroundStyle(.secondary)
         Text(results.isEmpty ? "未找到匹配的站点资源" : "当前筛选条件下没有资源").font(.headline)
         if !results.isEmpty && filter.activeCount > 0 {
-          Button("清空筛选条件") { filter.clearAll() }.frame(minHeight: 40)
+          Button(L10n.text("清空筛选条件")) { filter.clearAll() }.frame(minHeight: 40)
         } else if results.isEmpty, case .lastResults = target, queryMode == .lastResults {
-          Button("浏览站点资源") {
+          Button(L10n.text("浏览站点资源")) {
             keyword = ""
             submitSearch()
           }
@@ -812,7 +812,7 @@ struct NativeResourceSearchPage: View {
           .disabled(!canBrowseSingleSite)
           .opacity(canBrowseSingleSite ? 1.0 : 0.65)
           if !canBrowseSingleSite {
-            Text("请选择单个站点后即可浏览站点资源")
+            Text(L10n.text("请选择单个站点后即可浏览站点资源"))
               .font(.caption)
               .foregroundStyle(.secondary)
           }
@@ -825,7 +825,7 @@ struct NativeResourceSearchPage: View {
   private var failureCard: some View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
-        Label("暂时无法检索站点资源", systemImage: "exclamationmark.triangle").font(.headline)
+        Label(L10n.text("暂时无法检索站点资源"), systemImage: "exclamationmark.triangle").font(.headline)
         Button(L10n.text("重试")) { attempt += 1 }.frame(minHeight: 44)
           .accessibilityIdentifier("native-resource-retry")
       }
@@ -1013,7 +1013,7 @@ struct NativeResourceSearchPage: View {
     } catch {
       loadFailed = true
       if !results.isEmpty {
-        feedback = NativeResourceFeedback(isError: true, message: "检索站点资源失败，请稍后重试。")
+        feedback = NativeResourceFeedback(isError: true, message: L10n.text("检索站点资源失败，请稍后重试。"))
       }
     }
   }
@@ -1043,7 +1043,7 @@ struct NativeResourceSearchPage: View {
     } catch is CancellationError {
       return
     } catch {
-      feedback = NativeResourceFeedback(isError: true, message: "加载下一页资源失败，请稍后重试。")
+      feedback = NativeResourceFeedback(isError: true, message: L10n.text("加载下一页资源失败，请稍后重试。"))
     }
   }
 }
@@ -1333,7 +1333,7 @@ private struct NativeDownloadConfirmSheet: View {
 
             // iOS 原生分组选择下载器与保存目录（单行不换行）
             VStack(alignment: .leading, spacing: 7) {
-              Text("下载配置")
+              Text(L10n.text("下载配置"))
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 6)
@@ -1473,7 +1473,7 @@ private struct NativeDownloadConfirmSheet: View {
         }
         .scrollIndicators(.hidden)
       }
-      .navigationTitle("确认下载")
+      .navigationTitle(L10n.text("确认下载"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -1543,7 +1543,7 @@ private struct NativeDownloadConfirmSheet: View {
       dismiss()
     } else {
       _ = lastError
-      errorMessage = "添加下载失败，请检查下载器状态后重试。"
+      errorMessage = L10n.text("添加下载失败，请检查下载器状态后重试。")
     }
   }
 }
@@ -1979,7 +1979,7 @@ private struct NativeResourceContext: Decodable, Sendable, Identifiable {
   }
 
   var sizeText: String {
-    guard let bytes = torrent.size, bytes > 0 else { return "未知大小" }
+    guard let bytes = torrent.size, bytes > 0 else { return L10n.text("未知大小") }
     let units = ["B", "KB", "MB", "GB", "TB"]
     var value = bytes
     var index = 0

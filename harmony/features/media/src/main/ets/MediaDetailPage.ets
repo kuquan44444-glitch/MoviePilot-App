@@ -144,7 +144,7 @@ export struct HarmonyMediaDetailPage {
     if (this.isTvMedia() && this.seasons.length > 0) {
       return `订阅第 ${this.activeSeasonNumber} 季`;
     }
-    return '添加订阅';
+    return harmonyText(this.locale, this.getUIContext(), '添加订阅');
   }
 
   private primarySubscribedLabel(): string {
@@ -2082,7 +2082,7 @@ export struct HarmonyMediaSeasonDetailPage {
                               if (this.isEpisodeInLib(ep.episodeNumber)) {
                                 NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '已入库'), tintHex: '#34C759' })
                               } else if (this.isUpcomingAirDate(ep.airDate)) {
-                                NativeAdaptiveBadge({ text: '未开播', tintHex: '#64A2FF' })
+                                NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '未开播'), tintHex: '#64A2FF' })
                               } else {
                                 NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '未入库'), tintHex: '#8E8E93' })
                               }

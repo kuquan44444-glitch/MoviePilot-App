@@ -1,5 +1,6 @@
 package com.moviepilot.pluginhost.runtime
 
+import com.moviepilot.designsystem.moviePilotText
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
@@ -1525,7 +1526,7 @@ fun PluginFloatingCapsuleOverlay(
                     ) {
                         Icon(
                             Icons.Rounded.Close,
-                            contentDescription = "关闭最小化插件",
+                            contentDescription = moviePilotText("关闭最小化插件"),
                             tint = colors.textMuted,
                             modifier = Modifier.size(14.dp),
                         )

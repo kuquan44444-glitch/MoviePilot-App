@@ -536,7 +536,7 @@ fun NativeCommunityMedalShowcaseOverlay(
                                 },
                             )
                             DropdownMenuItem(
-                                text = { Text("保存荣誉海报 (1080×1350)") },
+                                text = { Text(moviePilotText("保存荣誉海报 (1080×1350)")) },
                                 leadingIcon = { Icon(Icons.Rounded.Share, contentDescription = null) },
                                 onClick = {
                                     showMenu = false

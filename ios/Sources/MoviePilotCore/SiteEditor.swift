@@ -26,9 +26,9 @@ public struct SiteDraft: Sendable, Equatable {
 
   /// 每个数字字段接受非负整数，不把非法输入静默改为零。
   public func validationError(creating: Bool) -> String? {
-    if url.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return "请填写站点地址" }
+    if url.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return L10n.text("请填写站点地址") }
     if !creating && name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-      return "请填写站点名称"
+      return L10n.text("请填写站点名称")
     }
     for (label, value) in [("优先级", priority), ("超时时间", timeout)]
       + (limited ? [("单位周期", interval), ("周期内访问次数", count), ("访问间隔", seconds)] : [])

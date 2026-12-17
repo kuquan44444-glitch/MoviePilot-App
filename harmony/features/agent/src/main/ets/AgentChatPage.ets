@@ -384,7 +384,7 @@ struct AgentMessageItemView {
         }.width('100%')
       }
       if (this.isChoicePending(card.id)) {
-        Text('正在提交选择…').fontSize(11).fontColor(mpSecondaryText(this.isDark))
+        Text(harmonyText(this.locale, this.getUIContext(), '正在提交选择…')).fontSize(11).fontColor(mpSecondaryText(this.isDark))
       } else if (this.choiceRecovery(this.msg.uiId, card.id)) {
         NativeAdaptivePill({
           title: this.choiceRecovery(this.msg.uiId, card.id) === 'readOnly' ? '查看最新记录' : '核对并继续',
@@ -436,7 +436,7 @@ struct AgentMessageItemView {
         Column({ space: 10 }) {
           this.recoveryMarker()
           if (this.currentMessage(this.revision).thinking === true) {
-            Text('正在思考…').fontSize(12).fontColor(mpSecondaryText(this.isDark))
+            Text(harmonyText(this.locale, this.getUIContext(), '正在思考…')).fontSize(12).fontColor(mpSecondaryText(this.isDark))
               .id(`native-agent-thinking-${this.msg.uiId}`)
           }
           ForEach(this.currentMessage(this.revision).segments, (segment: AgentConversationSegment, index: number) => {
@@ -768,7 +768,7 @@ export struct HarmonyAgentChatPage {
   /** 切回尚未出现在服务端列表的本地会话，复用正式切换流程。 */
   private async reopenPending(sessionID: string): Promise<void> {
     if (!this.pendingSessionIDs.includes(sessionID)) { return; }
-    const session: MpAgentSessionSummary = { sessionId: sessionID, title: '未确认对话', messageCount: 0, updatedAt: '' };
+    const session: MpAgentSessionSummary = { sessionId: sessionID, title: harmonyText(this.locale, this.getUIContext(), '未确认对话'), messageCount: 0, updatedAt: '' };
     await this.switchSession(session);
   }
 
@@ -1109,10 +1109,10 @@ export struct HarmonyAgentChatPage {
     try {
       const bytes = await MoviePilotRepository.shared().fetchAgentAttachmentBytes(temporary, attachment.size ?? null);
       if (!current() || !this.appForeground) { return; }
-      if (!bytes) { throw new Error('附件不可用'); }
+      if (!bytes) { throw new Error(harmonyText(this.locale, this.getUIContext(), '附件不可用')); }
       if (attachment.kind === 'audio') {
         const host = this.getUIContext().getHostContext();
-        if (!host) { throw new Error('音频缓存目录不可用'); }
+        if (!host) { throw new Error(harmonyText(this.locale, this.getUIContext(), '音频缓存目录不可用')); }
         const path = host.cacheDir + '/agent_reply_' + util.generateRandomUUID() + '.audio';
         await this.replyAudio.play(bytes, path, () => current() && this.appForeground,
           () => this.stopReplyAction(), () => {
@@ -1146,7 +1146,7 @@ export struct HarmonyAgentChatPage {
       if (!current() || selected.length === 0) { return; }
       const fd = fileIo.openSync(selected[0], fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.TRUNC).fd;
       try {
-        if (await fileIo.write(fd, bytes) !== bytes.byteLength) { throw new Error('写入不完整'); }
+        if (await fileIo.write(fd, bytes) !== bytes.byteLength) { throw new Error(harmonyText(this.locale, this.getUIContext(), '写入不完整')); }
       } finally { fileIo.closeSync(fd); }
       if (current()) { this.notice = '附件已保存'; }
     } catch {
@@ -1173,7 +1173,7 @@ export struct HarmonyAgentChatPage {
     if (!ticket || this.deletePending) { return; }
     this.getUIContext().showAlertDialog({
       title: harmonyText(this.locale, this.getUIContext(), '删除会话'),
-      message: '确定删除「' + session.title + '」？',
+      message: harmonyText(this.locale, this.getUIContext(), '确定删除「%@」？', session.title),
       autoCancel: true,
       primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '取消'), action: () => {} },
       secondaryButton: {
@@ -1222,7 +1222,7 @@ export struct HarmonyAgentChatPage {
       HarmonySheetHeader({
         title: harmonyText(this.locale, this.getUIContext(), '历史会话'),
         cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
-        actionText: '+ 新对话',
+        actionText: harmonyText(this.locale, this.getUIContext(), '+ 新对话'),
         onCancel: () => { this.showHistorySheet = false; },
         onAction: () => this.createNewSession()
       })
@@ -1252,7 +1252,7 @@ export struct HarmonyAgentChatPage {
               bottomPadding: 12
             })
           } else if (this.sessions.length === 0 && this.sessionsError.length === 0 && this.pendingSessionIDs.length === 0) {
-            Text('暂无历史会话记录').fontSize(13).fontColor(mpSecondaryText(this.isDark)).margin({ top: 24 })
+            Text(harmonyText(this.locale, this.getUIContext(), '暂无历史会话记录')).fontSize(13).fontColor(mpSecondaryText(this.isDark)).margin({ top: 24 })
           } else if (this.sessions.length > 0) {
             ForEach(this.sessions, (s: MpAgentSessionSummary) => {
               Column() {
@@ -1318,7 +1318,7 @@ export struct HarmonyAgentChatPage {
   attachSheetBuilder() {
     Column({ space: 12 }) {
       HarmonySheetHeader({
-        title: '添加附件与命令',
+        title: harmonyText(this.locale, this.getUIContext(), '添加附件与命令'),
         cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
         onCancel: () => { this.showAttachSheet = false; }
       })
@@ -1330,7 +1330,7 @@ export struct HarmonyAgentChatPage {
                 SymbolGlyph($r('sys.symbol.picture')).fontSize(24).fontColor([this.accentHex])
               }.width(52).height(52).borderRadius(16)
                 .backgroundColor(HarmonyAppearanceStore.withAlpha(this.accentHex, this.isDark ? '28' : '18'))
-              Text('选择图片').fontSize(13).fontColor(mpPrimaryText(this.isDark))
+              Text(harmonyText(this.locale, this.getUIContext(), '选择图片')).fontSize(13).fontColor(mpPrimaryText(this.isDark))
             }
             .layoutWeight(1).padding(12).borderRadius(16).backgroundColor(HarmonyThemeColors.chipFill(this.isDark))
             .onClick(() => this.pickImageAttachment())
@@ -1340,7 +1340,7 @@ export struct HarmonyAgentChatPage {
                 SymbolGlyph($r('sys.symbol.doc_text')).fontSize(24).fontColor(['#26B8A8'])
               }.width(52).height(52).borderRadius(16)
                 .backgroundColor(HarmonyAppearanceStore.withAlpha('#26B8A8', this.isDark ? '28' : '18'))
-              Text('选择文件').fontSize(13).fontColor(mpPrimaryText(this.isDark))
+              Text(harmonyText(this.locale, this.getUIContext(), '选择文件')).fontSize(13).fontColor(mpPrimaryText(this.isDark))
             }
             .layoutWeight(1).padding(12).borderRadius(16).backgroundColor(HarmonyThemeColors.chipFill(this.isDark))
             .onClick(() => this.pickFileAttachment())
@@ -1356,13 +1356,13 @@ export struct HarmonyAgentChatPage {
               }
             }.width('100%')
           } else if (this.loadingCommands && this.commands.length === 0) {
-            Text('正在读取快捷命令…').fontSize(13).fontColor(mpSecondaryText(this.isDark)).width('100%')
+            Text(harmonyText(this.locale, this.getUIContext(), '正在读取快捷命令…')).fontSize(13).fontColor(mpSecondaryText(this.isDark)).width('100%')
           } else if (this.commands.length === 0) {
-            Text('暂无快捷命令').fontSize(13).fontColor(mpSecondaryText(this.isDark)).width('100%')
+            Text(harmonyText(this.locale, this.getUIContext(), '暂无快捷命令')).fontSize(13).fontColor(mpSecondaryText(this.isDark)).width('100%')
           }
 
           if (this.commands.length > 0) {
-            Text('斜杠快捷命令').fontSize(13).fontColor(mpSecondaryText(this.isDark)).width('100%')
+            Text(harmonyText(this.locale, this.getUIContext(), '斜杠快捷命令')).fontSize(13).fontColor(mpSecondaryText(this.isDark)).width('100%')
             Column({ space: 8 }) {
               ForEach(this.commands, (cmd: MpAgentCommand) => {
                 Row({ space: 10 }) {
@@ -1543,7 +1543,7 @@ export struct HarmonyAgentChatPage {
             NativeAdaptiveBadge({ text: `🎙 正在录音 ${this.recordSeconds}s（点击麦克风停止上传）`, tintHex: '#E84855', filled: true })
           }
           if (this.uploading) {
-            NativeAdaptiveBadge({ text: '正在上传附件…', tintHex: this.accentHex })
+            NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '正在上传附件…'), tintHex: this.accentHex })
           }
           ForEach(this.pendingAttachments, (att: MpAgentAttachment) => {
             Row({ space: 4 }) {
@@ -1570,13 +1570,13 @@ export struct HarmonyAgentChatPage {
         }
         .width(36).height(36)
         .backgroundColor(HarmonyThemeColors.chipFill(this.isDark))
-        .accessibilityText('添加附件或命令')
+        .accessibilityText(harmonyText(this.locale, this.getUIContext(), '添加附件或命令'))
         .onClick(() => {
           this.refreshCommands();
           this.showAttachSheet = true;
         })
 
-        TextInput({ placeholder: '输入消息、/ 命令或添加附件…', text: this.prompt })
+        TextInput({ placeholder: harmonyText(this.locale, this.getUIContext(), '输入消息、/ 命令或添加附件…'), text: this.prompt })
           .layoutWeight(1)
           .fontSize(14)
           .fontColor(mpPrimaryText(this.isDark))
