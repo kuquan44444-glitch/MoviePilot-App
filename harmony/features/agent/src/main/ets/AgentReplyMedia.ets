@@ -2,7 +2,7 @@ import { textToSpeech } from '@kit.CoreSpeechKit';
 import { fileIo } from '@kit.CoreFileKit';
 import { image } from '@kit.ImageKit';
 import { media } from '@kit.MediaKit';
-import { AgentConversationAttachment, AgentConversationMessage } from '@moviepilot/core_rust_bridge';
+import { AgentConversationAttachment, AgentConversationMessage, moviePilotCoreText } from '@moviepilot/core_rust_bridge';
 
 /** 点击时的消息行和公开内容。更新同一行时核对附件或正文后才能交付。 */
 export class AgentReplySource {
@@ -39,7 +39,7 @@ export function spokenAgentReply(row: AgentConversationMessage): string {
 export function agentExportName(value: string): string {
   const name = value.trim();
   return name.length > 0 && name.length <= 120 && !name.startsWith('.') && !/[\/\\\x00-\x1F\x7F]/.test(name)
-    ? name : '附件';
+    ? name : moviePilotCoreText('附件');
 }
 
 /** 在打开原生预览前降采样，避免较小的压缩文件解码成过大的位图。 */
@@ -82,7 +82,7 @@ export class AgentReplyAudio {
         fileIo.OpenMode.TRUNC);
       file = { path: filePath, fd: descriptor.fd };
       const written = await fileIo.write(file.fd, bytes);
-      if (written !== bytes.byteLength) { throw new Error('音频文件写入不完整'); }
+      if (written !== bytes.byteLength) { throw new Error(moviePilotCoreText('音频文件写入不完整')); }
       if (!current()) { return; }
       const next = await media.createAVPlayer();
       player = next;

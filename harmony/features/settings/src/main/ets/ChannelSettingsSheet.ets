@@ -1153,7 +1153,7 @@ export struct ChannelSettingsSheet {
     if (this.viewMode === 'global') { return harmonyText(this.locale, this.getUIContext(), '全局通知设置'); }
     if (this.viewMode === 'editor') {
       const conn = this.currentConnection();
-      return conn ? conn.name : '编辑渠道';
+      return conn ? conn.name : harmonyText(this.locale, this.getUIContext(), '编辑渠道');
     }
     const count = this.settings ? this.settings.connections.length : 0;
     return count > 0 ? `通知渠道 (${count})` : '通知渠道';
@@ -1517,7 +1517,7 @@ export struct ChannelSettingsSheet {
                 if (fIdx > 0) { HarmonyFormDivider() }
                 if (!this.connEditableFields.includes(spec.key) || (this.settings !== null && !this.settings.canEditProviderConfig)) {
                   Row({ space: 8 }) {
-                    Text(spec.label).fontSize(14).fontColor(mpSecondaryText(this.isDark)).layoutWeight(1)
+                    Text(harmonyText(this.locale, this.getUIContext(), spec.label)).fontSize(14).fontColor(mpSecondaryText(this.isDark)).layoutWeight(1)
                     Text(spec.secret
                       ? '已锁定（通过凭据轮换修改）'
                       : (this.readMapString(this.connValues, spec.key) || '已锁定'))
@@ -1679,7 +1679,7 @@ export struct ChannelSettingsSheet {
                     tintHex: rule.enabled ? '#34C759' : '#8E8E93'
                   })
                 }
-                Text(`${rule.target ? rule.target + ' · ' : ''}${rule.messageTypes.join('、') || '未选类型'}`)
+                Text(rule.target ? harmonyText(this.locale, this.getUIContext(), '%@ · %@', rule.target, rule.messageTypes.join('、') || harmonyText(this.locale, this.getUIContext(), '未选类型')) : (rule.messageTypes.join('、') || harmonyText(this.locale, this.getUIContext(), '未选类型')))
                   .fontSize(12).fontColor(mpSecondaryText(this.isDark)).maxLines(2)
               }
               .alignItems(HorizontalAlign.Start)

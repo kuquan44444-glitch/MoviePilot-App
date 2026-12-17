@@ -1,3 +1,4 @@
+import { moviePilotCoreText } from '@moviepilot/core_rust_bridge';
 const nowPlayingStorage = new LocalStorage();
 
 /** 去除歌词时间标签并过滤空行，供卡片展示静态歌词预览。 */
@@ -169,20 +170,20 @@ struct NowPlayingWidgetCard {
   build() {
     if (!this.active || this.title.trim().length === 0) {
       Column({ space: 6 }) {
-        Text('MoviePilot 正在播放')
+        Text(moviePilotCoreText('MoviePilot 正在播放'))
           .fontSize(12)
           .fontWeight(FontWeight.Bold)
           .fontColor('#3B82F6')
           .maxLines(1)
           .width('100%')
         Blank()
-        Text(this.statusText.length > 0 ? this.statusText : '当前暂无播放中的插件音频')
+        Text(this.statusText.length > 0 ? this.statusText : moviePilotCoreText('当前暂无播放中的插件音频'))
           .fontSize(13)
           .fontWeight(FontWeight.Medium)
           .fontColor($r('sys.color.font_primary'))
           .maxLines(2)
           .width('100%')
-        Text('点击打开 MoviePilot')
+        Text(moviePilotCoreText('点击打开 MoviePilot'))
           .fontSize(11)
           .fontColor($r('sys.color.font_secondary'))
           .maxLines(1)
@@ -321,7 +322,7 @@ struct NowPlayingWidgetCard {
 
         Column({ space: 4 }) {
           if (extractCleanLyrics(this.lyrics).length === 0) {
-            Text('暂无同步歌词')
+            Text(moviePilotCoreText('暂无同步歌词'))
               .fontSize(11.5)
               .fontColor($r('sys.color.font_secondary'))
           } else {

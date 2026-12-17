@@ -8,6 +8,7 @@ import { NativeHttpResponse } from '../network/NativeRcpTransport';
 import { NativeHuksStore } from '../security/NativeHuksStore';
 import { NATIVE_WIDGET_SNAPSHOT_TTL_MS } from './NativeWidgetSession';
 
+import { moviePilotCoreText } from './CoreText';
 /** 独立于主应用会话的小组件授权，完整内容经过 HUKS 封装。 */
 interface WidgetBackgroundGrant {
   base: string;
@@ -81,7 +82,7 @@ function writeText(context: common.Context, name: string, value: string): void {
     const file = fileIo.openSync(pending, fileIo.OpenMode.WRITE_ONLY | fileIo.OpenMode.CREATE | fileIo.OpenMode.TRUNC);
     try {
       const bytes = new util.TextEncoder().encodeInto(value);
-      if (fileIo.writeSync(file.fd, bytes.buffer) !== bytes.length) { throw new Error('小组件文件写入不完整'); }
+      if (fileIo.writeSync(file.fd, bytes.buffer) !== bytes.length) { throw new Error(moviePilotCoreText('小组件文件写入不完整')); }
       fileIo.fsyncSync(file.fd);
     } finally {
       fileIo.closeSync(file);
@@ -282,7 +283,7 @@ export class NativeWidgetBackground {
   /** 先让本设备失去后台读权限，再异步撤销当前专用凭据。 */
   static async disable(context: common.Context): Promise<void> {
     NativeWidgetBackground.generation++;
-    if (!context.filesDir) { throw new Error('小组件安全存储不可用'); }
+    if (!context.filesDir) { throw new Error(moviePilotCoreText('小组件安全存储不可用')); }
     const path = context.filesDir + '/' + NativeWidgetBackground.ACTIVE;
     let revoked = '';
     try {
@@ -309,7 +310,7 @@ export class NativeWidgetBackground {
   /** 使用当前已验证账号查询所有者，再登记本机并原子提交专用授权。 */
   private static async register(context: common.Context, repo: WidgetBackgroundRegistration,
     base: string, account: string, current: () => boolean): Promise<void> {
-    if (!context.filesDir || !account || !base || !current()) { throw new Error('请在 App 中重新启用'); }
+    if (!context.filesDir || !account || !base || !current()) { throw new Error(moviePilotCoreText('请在 App 中重新启用')); }
     const file = context.filesDir + '/' + NativeWidgetBackground.INSTALLATION;
     let installation = readText(file);
     if (!UUID.test(installation)) {
@@ -321,7 +322,7 @@ export class NativeWidgetBackground {
     const owner = identity['owner'];
     if (!current() || typeof owner !== 'string' || !OWNER.test(owner) ||
       !Array.isArray(identity['availableContents']) || !identity['availableContents'].length) {
-      throw new Error('请在 App 中重新启用');
+      throw new Error(moviePilotCoreText('请在 App 中重新启用'));
     }
     const input: Record<string, string> = { 'installationId': installation };
     const payload = JSON.stringify(input);
@@ -332,18 +333,18 @@ export class NativeWidgetBackground {
       registrationId: String(info['registrationId'] ?? ''), secret: String(info['secret'] ?? ''),
       expiresAt: typeof info['expiresAt'] === 'number' ? Number(info['expiresAt']) : 0
     };
-    if (!validGrant(grant)) { throw new Error('小组件后台刷新暂不可用'); }
+    if (!validGrant(grant)) { throw new Error(moviePilotCoreText('小组件后台刷新暂不可用')); }
     let sealed = '';
     try {
       if (grant.owner !== owner || info['installationId'] !== installation || !Array.isArray(info['availableContents']) ||
         !info['availableContents'].length ||
-        grant.expiresAt <= Date.now() / 1000 || !current()) { throw new Error('请在 App 中重新启用'); }
+        grant.expiresAt <= Date.now() / 1000 || !current()) { throw new Error(moviePilotCoreText('请在 App 中重新启用')); }
       sealed = await NativeHuksStore.shared().sealWidgetGrant(JSON.stringify(grant));
-      if (!current()) { throw new Error('请在 App 中重新启用'); }
+      if (!current()) { throw new Error(moviePilotCoreText('请在 App 中重新启用')); }
       // 启用前验证小组件自己的网络路径能使用专用凭据。
       const snapshot = await request(grant, 'GET', ['widget', 'snapshot']);
       if (!current() || !snapshot.data || !validSnapshot(snapshot.data, grant)) {
-        throw new Error('小组件后台刷新暂不可用');
+        throw new Error(moviePilotCoreText('小组件后台刷新暂不可用'));
       }
       NativeWidgetBackground.cacheSnapshot(context, grant.registrationId, snapshot.data);
       removeText(context.filesDir + '/' + NativeWidgetBackground.REJECTED);
@@ -364,7 +365,7 @@ export class NativeWidgetBackground {
       const data = objectValue(envelope?.['data']);
       if (envelope?.['success'] === true && data?.['version'] === 1) { return data; }
     }
-    throw new Error('小组件后台刷新暂不可用');
+    throw new Error(moviePilotCoreText('小组件后台刷新暂不可用'));
   }
 
   /** 服务器撤销或拒权后，当前登记不再读或显示私有内容。 */

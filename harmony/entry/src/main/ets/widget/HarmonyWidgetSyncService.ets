@@ -11,7 +11,8 @@ import {
   formatSpeed,
   nativeWidgetSampleTime,
   nativeWidgetScopeForIdentity,
-  nativeWidgetSessionEnvelope
+  nativeWidgetSessionEnvelope,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 
 /** 已放置卡片的用户布局偏好与系统表单绑定。 */
@@ -190,7 +191,7 @@ export class HarmonyWidgetSyncService {
     await this.cleanupFlush;
     await this.refreshAllActiveForms(context);
     await background;
-    if (revokeFailed) { throw new Error('卡片隐私状态未能持久化，请重试退出或清除应用数据'); }
+    if (revokeFailed) { throw new Error(moviePilotCoreText('卡片隐私状态未能持久化，请重试退出或清除应用数据')); }
   }
 
   /** 在主应用已登录态下执行节流静默全量同步并刷新全部桌面卡片。 */
@@ -426,12 +427,12 @@ export class HarmonyWidgetSyncService {
     ]);
 
     const stats = pair[0];
-    if (pair[1].status < 200 || pair[1].status >= 300) { throw new Error(`CPU 统计读取失败（HTTP ${pair[1].status}）`); }
+    if (pair[1].status < 200 || pair[1].status >= 300) { throw new Error(moviePilotCoreText('CPU 统计读取失败（HTTP %@）', pair[1].status)); }
     const cpuRoot = parseJson(pair[1].body);
     const cpuRec = asRec(cpuRoot);
     const cpuValue = typeof cpuRoot === 'number' ? cpuRoot : Number(cpuRec?.['data']);
     if (!Number.isFinite(cpuValue)) {
-      throw new Error('CPU 统计响应格式无效');
+      throw new Error(moviePilotCoreText('CPU 统计响应格式无效'));
     }
     const cpuPercent = cpuValue;
     const downloads = pair[2];
@@ -565,7 +566,7 @@ export class HarmonyWidgetSyncService {
     fullSnap['imports'] = importsSec;
     fullSnap['subscriptions'] = subscriptionsSec;
 
-    if (!this.isCurrentWidgetSession(repo, generation, token, server, user)) { throw new Error('小组件会话已切换'); }
+    if (!this.isCurrentWidgetSession(repo, generation, token, server, user)) { throw new Error(moviePilotCoreText('小组件会话已切换')); }
     return fullSnap;
   }
 
@@ -607,11 +608,11 @@ export class HarmonyWidgetSyncService {
       metaResp = await repo.get(['plugin', 'dashboard', 'meta']);
     }
     if (metaResp.status < 200 || metaResp.status >= 300) {
-      throw new Error(`插件卡片目录读取失败（HTTP ${metaResp.status}）`);
+      throw new Error(moviePilotCoreText('插件卡片目录读取失败（HTTP %@）', metaResp.status));
     }
     const parsedMeta = parseJson(metaResp.body);
     if (!hasArrayPayload(parsedMeta)) {
-      throw new Error('插件卡片目录响应格式无效');
+      throw new Error(moviePilotCoreText('插件卡片目录响应格式无效'));
     }
     metaList = unwrapArray(parsedMeta);
 
@@ -651,16 +652,16 @@ export class HarmonyWidgetSyncService {
       const widgetResp = await repo.get(['plugin', 'widgets', pid], q);
       if (widgetResp.status >= 200 && widgetResp.status < 300) {
         snapObj = unwrapObject(parseJson(widgetResp.body));
-        if (!snapObj) { throw new Error('插件卡片响应格式无效'); }
+        if (!snapObj) { throw new Error(moviePilotCoreText('插件卡片响应格式无效')); }
       } else if (widgetResp.status !== 404) {
-        throw new Error(`插件卡片读取失败（HTTP ${widgetResp.status}）`);
+        throw new Error(moviePilotCoreText('插件卡片读取失败（HTTP %@）', widgetResp.status));
       }
       if (!snapObj) {
         const dashSegs = wkey.length > 0 ? ['plugin', 'dashboard', pid, wkey] : ['plugin', 'dashboard', pid];
         const dashResp = await repo.get(dashSegs);
         if (dashResp && dashResp.status >= 200 && dashResp.status < 300) {
           const dashObj = unwrapObject(parseJson(dashResp.body));
-          if (!dashObj) { throw new Error('旧版插件仪表盘响应格式无效'); }
+          if (!dashObj) { throw new Error(moviePilotCoreText('旧版插件仪表盘响应格式无效')); }
           if (dashObj) {
             const dashMetrics: Record<string, Object>[] = [
               makePluginMetric('status', '插件状态', '运行中', 'success')
@@ -676,7 +677,7 @@ export class HarmonyWidgetSyncService {
             snapObj = fallbackSnap;
           }
         } else if (dashResp.status !== 404) {
-          throw new Error(`旧版插件仪表盘读取失败（HTTP ${dashResp.status}）`);
+          throw new Error(moviePilotCoreText('旧版插件仪表盘读取失败（HTTP %@）', dashResp.status));
         }
       }
       if (snapObj) {
@@ -694,7 +695,7 @@ export class HarmonyWidgetSyncService {
       }
     }
 
-    if (!this.isCurrentWidgetSession(repo, generation, token, server, user)) { throw new Error('小组件会话已切换'); }
+    if (!this.isCurrentWidgetSession(repo, generation, token, server, user)) { throw new Error(moviePilotCoreText('小组件会话已切换')); }
     const envelope: Record<string, Object> = {};
     envelope['scope'] = scope;
     envelope['state'] = 'ready';
@@ -918,10 +919,10 @@ export class HarmonyWidgetSyncService {
 
   /** 把卡片私有数据状态转换为清晰且一致的用户提示。 */
   private widgetStatusText(state: string): string {
-    if (state === 'stale') { return '刷新失败，显示上次有效数据'; }
-    if (state === 'expired') { return '数据已过期，请打开应用刷新'; }
-    if (state === 'logged_out') { return '登录后显示私有数据'; }
-    if (state === 'unavailable') { return '暂时无法读取当前账号的小组件数据，请打开应用刷新'; }
+    if (state === 'stale') { return moviePilotCoreText('刷新失败，显示上次有效数据'); }
+    if (state === 'expired') { return moviePilotCoreText('数据已过期，请打开应用刷新'); }
+    if (state === 'logged_out') { return moviePilotCoreText('登录后显示私有数据'); }
+    if (state === 'unavailable') { return moviePilotCoreText('暂时无法读取当前账号的小组件数据，请打开应用刷新'); }
     return '';
   }
 }

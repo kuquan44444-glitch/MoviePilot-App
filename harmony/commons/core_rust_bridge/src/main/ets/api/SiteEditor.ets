@@ -1,5 +1,6 @@
 import { JSON as StorageJSON } from '@kit.ArkTS';
 
+import { moviePilotCoreText } from './CoreText';
 const limits: string[] = ['limit_interval', 'limit_count', 'limit_seconds'];
 const texts: string[] = ['name', 'url', 'rss', 'cookie', 'ua', 'apikey', 'token', 'filter', 'downloader'];
 const flags: string[] = ['is_active', 'proxy', 'render'];
@@ -29,13 +30,13 @@ export class SiteDraft {
 
   /** 拒绝负数、小数及越界输入，新增由地址识别名称和主域。 */
   error(creating: boolean): string {
-    if (!this.values['url'].trim()) { return '请填写站点地址'; }
-    if (!creating && !this.values['name'].trim()) { return '请填写站点名称'; }
+    if (!this.values['url'].trim()) { return moviePilotCoreText('请填写站点地址'); }
+    if (!creating && !this.values['name'].trim()) { return moviePilotCoreText('请填写站点名称'); }
     const numbers: string[] = ['pri', 'timeout'];
     for (const key of numbers.concat(this.limited ? limits : [])) {
       const trimmed = this.values[key].trim();
       if (!trimmed && key !== 'pri') { continue; }
-      if (!/^[0-9]+$/.test(trimmed) || Number(trimmed) > 2147483647) { return '优先级、超时和限流应为非负整数'; }
+      if (!/^[0-9]+$/.test(trimmed) || Number(trimmed) > 2147483647) { return moviePilotCoreText('优先级、超时和限流应为非负整数'); }
     }
     return '';
   }
@@ -55,17 +56,17 @@ export class SiteEditor {
     this.source = row;
     if (id === 0 && Object.keys(row).length === 0) { return; }
     if (!Number.isSafeInteger(id) || id <= 0 || row['id'] !== id || row['domain'] === undefined ||
-      row['note'] === undefined || row['public'] === undefined) { throw new Error('站点详情不完整'); }
+      row['note'] === undefined || row['public'] === undefined) { throw new Error(moviePilotCoreText('站点详情不完整')); }
     for (const key of texts) {
       const value = row[key];
-      if (value !== null && typeof value !== 'string') { throw new Error('站点字段异常'); }
+      if (value !== null && typeof value !== 'string') { throw new Error(moviePilotCoreText('站点字段异常')); }
       this.initial.values[key] = value === null ? '' : value as string;
     }
     for (const key of ['pri', 'timeout'].concat(limits)) {
       const value = row[key];
       if (value === null) { this.initial.values[key] = key === 'pri' ? '0' : ''; continue; }
       if (typeof value !== 'number' || !Number.isInteger(value) || value < 0 || value > 2147483647) {
-        throw new Error('站点数字异常');
+        throw new Error(moviePilotCoreText('站点数字异常'));
       }
       this.initial.values[key] = String(value);
       if (limits.includes(key) && value > 0) { this.initial.limited = true; }
@@ -73,10 +74,10 @@ export class SiteEditor {
     for (const key of flags) {
       const flag = row[key];
       if (flag === null) { continue; }
-      if (typeof flag !== 'boolean' && flag !== 1 && flag !== 0) { throw new Error('站点开关异常'); }
+      if (typeof flag !== 'boolean' && flag !== 1 && flag !== 0) { throw new Error(moviePilotCoreText('站点开关异常')); }
       this.initial.switches[key] = flag === true || flag === 1;
     }
-    if (this.initial.error(false)) { throw new Error('站点信息不完整'); }
+    if (this.initial.error(false)) { throw new Error(moviePilotCoreText('站点信息不完整')); }
   }
 
   /** 逐字段确认原始详情仍然有效，避免覆盖其他端的编辑。 */
@@ -93,7 +94,7 @@ export class SiteEditor {
   /** 保留未知扩展、大整数和空值，仅写入明确变更的凭据及选项。 */
   payload(draft: SiteDraft): string {
     const creating = this.id === 0;
-    if (draft.error(creating)) { throw new Error('站点输入无效'); }
+    if (draft.error(creating)) { throw new Error(moviePilotCoreText('站点输入无效')); }
     const result: Record<string, Object | null> = {};
     for (const key of Object.keys(this.source)) { result[key] = this.source[key]; }
     for (const key of texts) {

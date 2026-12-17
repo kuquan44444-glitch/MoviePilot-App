@@ -15,7 +15,8 @@ import {
   MpMediaItem,
   MpManualTransferPreviewItem,
   MpRemoteImage,
-  formatByteSize
+  formatByteSize,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import {
   CinematicPanel,
@@ -128,12 +129,12 @@ function recognizeMediaTypeKey(raw: string): string {
   const value = raw.trim();
   if (value.length === 0) { return ''; }
   const lower = value.toLowerCase();
-  if (lower === 'movie' || lower === 'film' || value === '电影') { return '电影'; }
-  if (lower === 'tv' || lower === 'series' || value === '电视剧' || value === '剧集') { return '电视剧'; }
-  if (lower === 'anime' || lower === 'animation' || value === '动漫' || value === '动画') { return '动漫'; }
-  if (lower === 'music' || value === '音乐') { return '音乐'; }
-  if (lower === 'variety' || value === '综艺') { return '综艺'; }
-  if (lower === 'documentary' || value === '纪录片') { return '纪录片'; }
+  if (lower === 'movie' || lower === 'film' || value === '电影') { return moviePilotCoreText('电影'); }
+  if (lower === 'tv' || lower === 'series' || value === '电视剧' || value === '剧集') { return moviePilotCoreText('电视剧'); }
+  if (lower === 'anime' || lower === 'animation' || value === '动漫' || value === '动画') { return moviePilotCoreText('动漫'); }
+  if (lower === 'music' || value === '音乐') { return moviePilotCoreText('音乐'); }
+  if (lower === 'variety' || value === '综艺') { return moviePilotCoreText('综艺'); }
+  if (lower === 'documentary' || value === '纪录片') { return moviePilotCoreText('纪录片'); }
   return '';
 }
 
@@ -156,7 +157,7 @@ export struct HarmonyLibraryPage {
   @Prop @Watch('onInitialFileRequestChanged') initialFileRequest: string = '';
   @State private activeTabIdx: number = 0; // 0: 文件管理, 1: 整理历史
   @State private historyFilterIdx: number = 0; // 0: 全部, 1: 成功, 2: 失败
-  @State private storages: MpStorageConfig[] = [{ name: '本地存储', type: 'local' }];
+  @State private storages: MpStorageConfig[] = [{ name: harmonyText(this.locale, this.getUIContext(), '本地存储'), type: 'local' }];
   @State private activeStorage: string = 'local';
   @State private storageOptionsReady: boolean = false;
   @State private currentPath: string = '/';
@@ -1310,7 +1311,7 @@ export struct HarmonyLibraryPage {
 
   private primaryStorageOption(): MpStorageConfig {
     const local = this.localStorageOption();
-    return local ? local : { name: '本地', type: 'local' };
+    return local ? local : { name: harmonyText(this.locale, this.getUIContext(), '本地'), type: 'local' };
   }
 
   private otherStorages(): MpStorageConfig[] {

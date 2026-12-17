@@ -6,6 +6,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { util } from '@kit.ArkTS';
 import { fileIo } from '@kit.CoreFileKit';
 
+import { moviePilotCoreText } from '../api/CoreText';
 /** 已保存服务条目。 */
 export interface SavedServerEntry {
   id: string;
@@ -80,7 +81,7 @@ function randomIv12(allowFallback: boolean): Uint8Array {
   } catch {
     // fallback if crypto random unavailable
   }
-  if (!allowFallback) { throw new Error('系统加密随机源不可用'); }
+  if (!allowFallback) { throw new Error(moviePilotCoreText('系统加密随机源不可用')); }
   const fallback = new Uint8Array(12);
   let seed = Date.now() & 0x7fffffff;
   for (let i = 0; i < 12; i++) {
@@ -311,10 +312,10 @@ export class NativeHuksStore {
   /** 串行化全部认证读取与变更，读者不会看到旧事务的临时写入。 */
   private runAuthTask<T>(task: () => Promise<T>): Promise<T> {
     const result = this.authSaveChain.catch((): void => {}).then(async (): Promise<T> => {
-      if (this.authStorageFailed) { throw new Error('认证存储恢复失败，已停止自动恢复；请重试清理，持续失败请清除应用数据'); }
+      if (this.authStorageFailed) { throw new Error(moviePilotCoreText('认证存储恢复失败，已停止自动恢复；请重试清理，持续失败请清除应用数据')); }
       try { await this.recoverInterruptedAuth(); } catch {
         this.authStorageFailed = true;
-        throw new Error('认证存储恢复失败，已停止自动恢复；请重试清理，持续失败请清除应用数据');
+        throw new Error(moviePilotCoreText('认证存储恢复失败，已停止自动恢复；请重试清理，持续失败请清除应用数据'));
       }
       return task();
     });
@@ -335,12 +336,12 @@ export class NativeHuksStore {
       this.memoryFallback.set(NativeHuksStore.KEY_AUTH_PENDING, raw);
       return;
     }
-    if (!this.authJournalPath) { throw new Error('认证存储未初始化'); }
+    if (!this.authJournalPath) { throw new Error(moviePilotCoreText('认证存储未初始化')); }
     const pendingPath = `${this.authJournalPath}.next`;
     const file = fileIo.openSync(pendingPath, fileIo.OpenMode.CREATE | fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.TRUNC);
     try {
       const bytes = utf8Encode(raw);
-      if (fileIo.writeSync(file.fd, bytes.buffer) !== bytes.length) { throw new Error('认证事务标记写入不完整'); }
+      if (fileIo.writeSync(file.fd, bytes.buffer) !== bytes.length) { throw new Error(moviePilotCoreText('认证事务标记写入不完整')); }
       fileIo.fsyncSync(file.fd);
     } finally { fileIo.closeSync(file); }
     fileIo.renameSync(pendingPath, this.authJournalPath);
@@ -350,22 +351,22 @@ export class NativeHuksStore {
   /** 读取非敏感文件标记；找不到是无待恢复事务，其他 I/O 错误必须阻止自动恢复。 */
   private readAuthJournal(): string {
     if (!this.pref) { return this.memoryFallback.get(NativeHuksStore.KEY_AUTH_PENDING) ?? ''; }
-    if (!this.authJournalPath) { throw new Error('认证存储未初始化'); }
+    if (!this.authJournalPath) { throw new Error(moviePilotCoreText('认证存储未初始化')); }
     try {
       if (!fileIo.accessSync(this.authJournalPath)) { return ''; }
     } catch (error) {
       if ((error as BusinessError).code === 13900002) { return ''; }
-      throw new Error('无法读取认证事务标记，请重试清理');
+      throw new Error(moviePilotCoreText('无法读取认证事务标记，请重试清理'));
     }
     const raw = fileIo.readTextSync(this.authJournalPath);
-    if (!raw) { throw new Error('认证存储标记无效'); }
+    if (!raw) { throw new Error(moviePilotCoreText('认证存储标记无效')); }
     return raw;
   }
 
   /** 最后同步删除及同步目录后立即激活，避免依赖 API 14 的 Preferences.flushSync。 */
   private finishAuthJournal(): void {
     if (this.pref) {
-      if (!this.authJournalPath) { throw new Error('认证存储未初始化'); }
+      if (!this.authJournalPath) { throw new Error(moviePilotCoreText('认证存储未初始化')); }
       if (fileIo.accessSync(this.authJournalPath)) { fileIo.unlinkSync(this.authJournalPath); }
       this.syncAuthJournalDirectory();
     }
@@ -380,7 +381,7 @@ export class NativeHuksStore {
     const raw = fileRaw || legacyRaw;
     if (!raw) { return; }
     const keys = JSON.parse(raw) as string[];
-    if (!Array.isArray(keys)) { throw new Error('认证存储标记无效，请清除应用数据'); }
+    if (!Array.isArray(keys)) { throw new Error(moviePilotCoreText('认证存储标记无效，请清除应用数据')); }
     for (let i = 0; i < keys.length; i++) {
       const key = keys[i];
       if (key === NativeHuksStore.KEY_ACTIVE_SESSION || key.startsWith('tok_') || key.startsWith('cred_')) {
@@ -434,7 +435,7 @@ export class NativeHuksStore {
     for (let i = 0; i < keys.length; i++) { before.set(keys[i], await this.readAuthRaw(keys[i])); }
     if (!isCurrent()) { return false; }
     try { this.beginAuthJournal(keys); }
-    catch { throw new Error('无法保存登录状态，请重试'); }
+    catch { throw new Error(moviePilotCoreText('无法保存登录状态，请重试')); }
     let committed = false;
     try {
       for (let i = 0; i < keys.length; i++) {
@@ -452,11 +453,11 @@ export class NativeHuksStore {
         for (let i = 0; i < keys.length; i++) { await this.writeAuthRaw(keys[i], before.get(keys[i]) ?? ''); }
         this.finishAuthJournal();
       } catch { this.authStorageFailed = true; }
-      throw new Error(this.authStorageFailed ? '认证存储恢复失败，已停止自动恢复；请重试清理，持续失败请清除应用数据' : '无法保存登录状态，请重试');
+      throw new Error(this.authStorageFailed ? moviePilotCoreText('认证存储恢复失败，已停止自动恢复；请重试清理，持续失败请清除应用数据') : moviePilotCoreText('无法保存登录状态，请重试'));
     }
     if (committed) {
       // 身份已持久化，界面回调失败必须显式反馈，但不能再回滚已激活身份。
-      try { onCommitted(); } catch { throw new Error('登录已保存，但无法切换界面，请重试'); }
+      try { onCommitted(); } catch { throw new Error(moviePilotCoreText('登录已保存，但无法切换界面，请重试')); }
       return true;
     }
     try {
@@ -464,7 +465,7 @@ export class NativeHuksStore {
       this.finishAuthJournal();
     } catch {
       this.authStorageFailed = true;
-      throw new Error('认证存储恢复失败，已停止自动恢复；请重试清理，持续失败请清除应用数据');
+      throw new Error(moviePilotCoreText('认证存储恢复失败，已停止自动恢复；请重试清理，持续失败请清除应用数据'));
     }
     return false;
   }
@@ -574,7 +575,7 @@ export class NativeHuksStore {
         this.finishAuthJournal();
       } catch {
         this.authStorageFailed = true;
-        throw new Error('登录信息清理失败，已停止自动恢复；请重试清理，持续失败请清除应用数据');
+        throw new Error(moviePilotCoreText('登录信息清理失败，已停止自动恢复；请重试清理，持续失败请清除应用数据'));
       }
     });
   }
@@ -640,7 +641,7 @@ export class NativeHuksStore {
   async sealWidgetGrant(value: string): Promise<string> {
     await this.ensureHuksKey();
     const sealed = await this.encryptSecret(value, false);
-    if (!sealed) { throw new Error('小组件安全存储不可用'); }
+    if (!sealed) { throw new Error(moviePilotCoreText('小组件安全存储不可用')); }
     return sealed;
   }
 
@@ -654,20 +655,20 @@ export class NativeHuksStore {
   updateDeviceSmbSources(update?: (current: string) => string): Promise<string> {
     const result = this.deviceSmbSaveChain.then(async (): Promise<string> => {
       const pref = this.pref;
-      if (!pref) { throw new Error('设备共享安全存储不可用'); }
+      if (!pref) { throw new Error(moviePilotCoreText('设备共享安全存储不可用')); }
       const key = NativeHuksStore.KEY_DEVICE_SMB;
       const saved = await pref.get(key, '');
       if (typeof saved !== 'string' || (saved.length > 0 && !saved.startsWith('huks1:'))) {
-        throw new Error('设备共享记录无效');
+        throw new Error(moviePilotCoreText('设备共享记录无效'));
       }
       const current = saved ? await this.decryptSecret(saved) : '[]';
-      if (!current) { throw new Error('无法读取设备共享'); }
+      if (!current) { throw new Error(moviePilotCoreText('无法读取设备共享')); }
       if (!update) { return current; }
       const next = update(current);
       if (next === current) { return current; }
       await this.ensureHuksKey();
       const sealed = await this.encryptSecret(next, false);
-      if (!sealed) { throw new Error('设备共享安全存储不可用'); }
+      if (!sealed) { throw new Error(moviePilotCoreText('设备共享安全存储不可用')); }
       try {
         await pref.put(key, sealed);
         await pref.flush();
@@ -676,7 +677,7 @@ export class NativeHuksStore {
           await pref.put(key, saved);
           await pref.flush();
         } catch { /* 下一次读取仍需通过 HUKS 解密。 */ }
-        throw new Error('无法保存设备共享');
+        throw new Error(moviePilotCoreText('无法保存设备共享'));
       }
       return next;
     });

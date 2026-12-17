@@ -16,7 +16,8 @@ import {
   PlaybackPreferencesStore,
   mpPrimaryText,
   clearEntityLogoCache,
-  harmonyText
+  harmonyText,
+  registerHarmonyHostContext
 } from '@moviepilot/design_system';
 import {
   AudioStateListener,
@@ -45,7 +46,9 @@ import {
   harmonyRouteDeniedReason,
   resolveStorage,
   findStorage,
-  HarmonyUsageReporter
+  HarmonyUsageReporter,
+  registerMoviePilotCoreText,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import { HarmonyServerConnectionPage, HarmonyLoginPage } from '@moviepilot/auth';
 import {
@@ -161,7 +164,7 @@ struct Index {
   @State private selectedMedia: MpMediaItem | null = null;
   @State private selectedSeasonSeries: MpMediaItem | null = null;
   @State private selectedSeasonInfo: MpSeasonInfo = {
-    seasonNumber: 1, name: '第 1 季', episodeCount: 0, airDate: '', posterUrl: '', overview: ''
+    seasonNumber: 1, name: moviePilotCoreText('第 1 季'), episodeCount: 0, airDate: '', posterUrl: '', overview: ''
   };
   @State private selectedSeasonSeriesItemId: string = '';
   @State private selectedSeasonServer: string = '';
@@ -231,6 +234,12 @@ struct Index {
   }
 
   aboutToAppear(): void {
+    // 非 struct 层固定文案解析器：语言随 AppStorage 活动实例设置实时读取。
+    registerHarmonyHostContext(this.getUIContext());
+    registerMoviePilotCoreText((key: string, args: (string | number)[]): string => {
+      const locale = AppStorage.get<string>(HarmonyAppearanceStore.KEY_LOCALE) ?? 'zh-CN';
+      return harmonyText(locale, this.getUIContext(), key, ...args);
+    });
     if (AppStorage.get<boolean>(MoviePilotRepository.KEY_APP_RESOURCE_SEARCH_ENABLE) === undefined) {
       AppStorage.setOrCreate<boolean>(MoviePilotRepository.KEY_APP_RESOURCE_SEARCH_ENABLE, true);
     }
@@ -863,7 +872,7 @@ struct Index {
     this.selectedMedia = state?.media ?? null;
     this.selectedSeasonSeries = state?.seasonSeries ?? null;
     this.selectedSeasonInfo = state?.season ?? {
-      seasonNumber: 1, name: '第 1 季', episodeCount: 0, airDate: '', posterUrl: '', overview: ''
+      seasonNumber: 1, name: moviePilotCoreText('第 1 季'), episodeCount: 0, airDate: '', posterUrl: '', overview: ''
     };
     this.selectedSeasonSeriesItemId = state?.seasonSeriesItemId ?? '';
     this.selectedSeasonServer = state?.seasonServer ?? '';

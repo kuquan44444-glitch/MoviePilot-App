@@ -1,5 +1,6 @@
 import { AgentHistoryProtocol, AgentHistoryMetadata, AgentHistoryTurn } from './AgentHistoryProtocol';
 
+import { moviePilotCoreText } from './CoreText';
 /** 会话工具条目；structured 只用于本地渲染，不属于服务端展示合同。 */
 export interface AgentConversationTool {
   id: string;
@@ -116,7 +117,7 @@ export class AgentConversationCodec {
   /** 验证普通对象，数组、null 与基本类型不能冒充对象。 */
   static object(value: Object): Record<string, Object> {
     if (value === null || typeof value !== 'object' || Array.isArray(value)) {
-      throw new Error('Agent 会话合同：需要对象');
+      throw new Error(moviePilotCoreText('Agent 会话合同：需要对象'));
     }
     return value as Record<string, Object>;
   }
@@ -147,7 +148,7 @@ export class AgentConversationCodec {
     };
     if (requested !== undefined) {
       if (new Set<string>(messages.map((m: AgentConversationMessage): string => m.id)).size !== messages.length) {
-        throw new Error('历史消息身份无效');
+        throw new Error(moviePilotCoreText('历史消息身份无效'));
       }
       result.historyMeta = AgentHistoryProtocol.metadata(source['history_meta'], requested);
     }
@@ -290,7 +291,7 @@ export class AgentConversationCodec {
       'message_update', 'steering', 'done', 'error', 'interaction-protected'];
     if (!known.includes(type)) return result;
     AgentConversationCodec.string(object, 'type');
-    if (object['type'] !== undefined && object['type'] !== type) throw new Error('Agent 会话合同：事件类型不一致');
+    if (object['type'] !== undefined && object['type'] !== type) throw new Error(moviePilotCoreText('Agent 会话合同：事件类型不一致'));
     AgentConversationCodec.identity(object, 'assistant_message_id');
     switch (type) {
       case 'start':
@@ -340,10 +341,10 @@ export class AgentConversationCodec {
         AgentConversationCodec.number(object, 'createdAt');
         if (object['display_message'] !== undefined) result.steeringMessage = AgentConversationCodec.message(object['display_message']);
         if (result.turn?.inputID && result.steeringMessage && result.turn.inputID !== result.steeringMessage.id) {
-          throw new Error('补充指令身份不匹配');
+          throw new Error(moviePilotCoreText('补充指令身份不匹配'));
         }
         if (object['status'] === 'applied' && (result.steeringMessage?.role !== 'user' || object['continuation_message_id'] === undefined)) {
-          throw new Error('Agent 会话合同：缺少已应用补充消息或续答身份');
+          throw new Error(moviePilotCoreText('Agent 会话合同：缺少已应用补充消息或续答身份'));
         }
         break;
       case 'done':
@@ -433,7 +434,7 @@ export class AgentConversationCodec {
     AgentConversationCodec.oneOf(row, 'type', ['text', 'tool'], true);
     AgentConversationCodec.string(row, 'content', row['type'] === 'text');
     if (row['type'] === 'tool') AgentConversationCodec.number(row, 'toolIndex', true, true, true);
-    else if (row['toolIndex'] !== undefined && row['toolIndex'] !== null) throw new Error('Agent 会话合同：文本段工具下标必须为 null');
+    else if (row['toolIndex'] !== undefined && row['toolIndex'] !== null) throw new Error(moviePilotCoreText('Agent 会话合同：文本段工具下标必须为 null'));
     const result: AgentConversationSegment = { type: row['type'] as string };
     if (row['content'] !== undefined) result.content = row['content'] as string;
     if (row['toolIndex'] !== undefined) result.toolIndex = row['toolIndex'] as number | null;
@@ -448,7 +449,7 @@ export class AgentConversationCodec {
     ['download_url', 'mime_type', 'ref'].forEach((key: string): void => AgentConversationCodec.string(row, key, false, true, true));
     ['name', 'local_path', 'status', 'sha256'].forEach((key: string): void => AgentConversationCodec.string(row, key, false, false, true));
     AgentConversationCodec.number(row, 'size', false, true, true, true);
-    if (typeof row['sha256'] === 'string' && !/^[a-fA-F0-9]{64}$/.test(row['sha256'] as string)) throw new Error('Agent 会话合同：附件摘要格式错误');
+    if (typeof row['sha256'] === 'string' && !/^[a-fA-F0-9]{64}$/.test(row['sha256'] as string)) throw new Error(moviePilotCoreText('Agent 会话合同：附件摘要格式错误'));
     const result: AgentConversationAttachment = { kind: row['kind'] as string, url: row['url'] as string };
     if (row['download_url'] !== undefined) result.download_url = row['download_url'] as string | null;
     if (row['name'] !== undefined) result.name = row['name'] as string | null;
@@ -476,7 +477,7 @@ export class AgentConversationCodec {
   /** 保留二维按钮行及空行，拒绝非数组的伪按钮行。 */
   private static buttonRows(row: Record<string, Object>): AgentConversationChoiceButton[][] {
     return AgentConversationCodec.array(row, 'button_rows').map((item: Object): AgentConversationChoiceButton[] => {
-      if (!Array.isArray(item)) throw new Error('Agent 会话合同：按钮行需要数组');
+      if (!Array.isArray(item)) throw new Error(moviePilotCoreText('Agent 会话合同：按钮行需要数组'));
       return (item as Object[]).map((button: Object): AgentConversationChoiceButton => AgentConversationCodec.button(button));
     });
   }
@@ -571,7 +572,7 @@ export class AgentConversationCodec {
   /** 不允许已知对象的额外字段被静默丢弃。 */
   private static onlyKeys(row: Record<string, Object>, allowed: string[]): void {
     Object.keys(row).forEach((key: string): void => {
-      if (!allowed.includes(key)) throw new Error('Agent 会话合同：未知字段 ' + key);
+      if (!allowed.includes(key)) throw new Error(moviePilotCoreText('Agent 会话合同：未知字段 ') + key);
     });
   }
 
@@ -581,7 +582,7 @@ export class AgentConversationCodec {
     const value = row[key];
     if (value === undefined && !required) return;
     if (value === null && nullable) return;
-    if (typeof value !== 'string' || (nonempty && (value as string).length === 0)) throw new Error('Agent 会话合同：字符串字段错误 ' + key);
+    if (typeof value !== 'string' || (nonempty && (value as string).length === 0)) throw new Error(moviePilotCoreText('Agent 会话合同：字符串字段错误 ') + key);
   }
 
   /** 身份必须含非空白字符，但保持可用原串，避免擅自归一化关联键。 */
@@ -590,7 +591,7 @@ export class AgentConversationCodec {
     AgentConversationCodec.string(row, key, required, true, nullable);
     const value = row[key];
     if (typeof value === 'string' && (value as string).trim().length === 0) {
-      throw new Error('Agent 会话合同：身份字段错误 ' + key);
+      throw new Error(moviePilotCoreText('Agent 会话合同：身份字段错误 ') + key);
     }
   }
 
@@ -602,32 +603,32 @@ export class AgentConversationCodec {
     if (value === null && nullable) return;
     if (typeof value !== 'number' || !Number.isFinite(value as number) ||
       (nonnegative && (value as number) < 0) || (integer && !Number.isInteger(value as number))) {
-      throw new Error('Agent 会话合同：数字字段错误 ' + key);
+      throw new Error(moviePilotCoreText('Agent 会话合同：数字字段错误 ') + key);
     }
   }
 
   /** 状态值必须属于合同声明的有限集合。 */
   private static oneOf(row: Record<string, Object>, key: string, values: string[], required: boolean = false): void {
     AgentConversationCodec.string(row, key, required);
-    if (row[key] !== undefined && !values.includes(row[key] as string)) throw new Error('Agent 会话合同：状态字段错误 ' + key);
+    if (row[key] !== undefined && !values.includes(row[key] as string)) throw new Error(moviePilotCoreText('Agent 会话合同：状态字段错误 ') + key);
   }
 
   /** 严格读取布尔字段，不做字符串或数字转换。 */
   private static boolean(row: Record<string, Object>, key: string, required: boolean = false): void {
     if (row[key] === undefined && !required) return;
-    if (typeof row[key] !== 'boolean') throw new Error('Agent 会话合同：布尔字段错误 ' + key);
+    if (typeof row[key] !== 'boolean') throw new Error(moviePilotCoreText('Agent 会话合同：布尔字段错误 ') + key);
   }
 
   /** 非数组不能冒充空集合，segments 的旧版例外由消息解码显式处理。 */
   private static array(row: Record<string, Object>, key: string, required: boolean = false): Object[] {
     const value = row[key];
     if (value === undefined && !required) return [];
-    if (!Array.isArray(value)) throw new Error('Agent 会话合同：数组字段错误 ' + key);
+    if (!Array.isArray(value)) throw new Error(moviePilotCoreText('Agent 会话合同：数组字段错误 ') + key);
     return value as Object[];
   }
 
   /** 至少需要一个明确提供的旧版或规范字段，坏类型仍由各字段校验拒绝。 */
   private static requireOne(row: Record<string, Object>, keys: string[]): void {
-    if (!keys.some((key: string): boolean => row[key] !== undefined)) throw new Error('Agent 会话合同：缺少必需字段');
+    if (!keys.some((key: string): boolean => row[key] !== undefined)) throw new Error(moviePilotCoreText('Agent 会话合同：缺少必需字段'));
   }
 }

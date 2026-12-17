@@ -1,4 +1,10 @@
 export {
+  MoviePilotCoreTextResolver,
+  registerMoviePilotCoreText,
+  moviePilotCoreText
+} from './src/main/ets/api/CoreText';
+
+export {
   RustCoreBridge,
   NativeCoreModule,
   MedalPalette,
@@ -175,6 +181,9 @@ export {
   MpTransferHistoryPage,
   MpWorkflowItem,
   MpPluginItem,
+  mpPluginDisplayName,
+  mpPluginDisplayDesc,
+  mpPluginDisplayLabel,
   MpRecommendSource,
   MpOperationOutcome,
   MpUserItem,

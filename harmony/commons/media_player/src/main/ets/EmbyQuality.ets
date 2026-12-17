@@ -1,7 +1,7 @@
 import { deviceInfo } from '@kit.BasicServicesKit';
 import { rcp } from '@kit.RemoteCommunicationKit';
 import { media } from '@kit.MediaKit';
-import { RustCoreBridge } from '@moviepilot/core_rust_bridge';
+import { RustCoreBridge, moviePilotCoreText } from '@moviepilot/core_rust_bridge';
 import { HarmonyPlaybackRequest } from './MediaPlayerModels';
 
 /** 直连转码的尺寸和视频码率上限，原画不改写请求。 */
@@ -184,7 +184,7 @@ export class EmbyStreamLoader {
         }
       }
       if (result.statusCode === 206 && !(response['content-range'] ?? '').startsWith('bytes ' + offset.toString() + '-')) {
-        throw new Error('媒体分片范围不匹配');
+        throw new Error(moviePilotCoreText('媒体分片范围不匹配'));
       }
       const start = result.statusCode === 206 ? 0 : offset;
       const end = length > 0 ? Math.min(start + length, bytes.byteLength) : bytes.byteLength;
@@ -193,7 +193,7 @@ export class EmbyStreamLoader {
       while (cursor < end && this.active.get(id) === client) {
         const written = request.respondData(id, offset + cursor - start, bytes.slice(cursor, Math.min(end, cursor + 256 * 1024)));
         if (written === -2 || written === -3) { return; }
-        if (written <= 0) { throw new Error('播放器未接收分片'); }
+        if (written <= 0) { throw new Error(moviePilotCoreText('播放器未接收分片')); }
         cursor += written;
       }
       if (this.active.get(id) === client) { request.finishLoading(id, media.LoadingRequestError.LOADING_ERROR_SUCCESS); }

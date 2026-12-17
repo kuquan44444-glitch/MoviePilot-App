@@ -2,6 +2,7 @@ import { bundleManager, common } from '@kit.AbilityKit';
 import { updateManager } from '@kit.AppGalleryKit';
 import { http } from '@kit.NetworkKit';
 
+import { moviePilotCoreText } from '@moviepilot/core_rust_bridge';
 const STORE_BUNDLE = 'com.moviepilot.client';
 const RELEASES = 'https://github.com/jxxghp/MoviePilot-App/releases';
 const RELEASE_API = 'https://api.github.com/repos/jxxghp/MoviePilot-App/releases/latest';
@@ -69,7 +70,7 @@ export function parseHarmonyClientRelease(json: string, installedVersion: string
   if (!release || release.draft !== false || release.prerelease !== false ||
     typeof release.tag_name !== 'string' || !release.tag_name.startsWith('v') ||
     versionParts(release.tag_name.slice(1)).length === 0 || !Array.isArray(release.assets) || installed.length === 0) {
-    throw new Error('版本信息无效');
+    throw new Error(moviePilotCoreText('版本信息无效'));
   }
   let version = '';
   let latest: number[] = [];
@@ -84,16 +85,16 @@ export function parseHarmonyClientRelease(json: string, installedVersion: string
       latest = candidate;
     }
   }
-  if (latest.length === 0) { throw new Error('发布未包含鸿蒙 HAP'); }
+  if (latest.length === 0) { throw new Error(moviePilotCoreText('发布未包含鸿蒙 HAP')); }
   return { available: isNewer(latest, installed), version: version, url: RELEASES + '/tag/' + release.tag_name };
 }
 
 /** 从所选分发渠道检查更新，公开 GitHub 请求不使用实例凭据或 Cookie。 */
 export async function checkHarmonyClientRelease(context: common.UIAbilityContext,
   installed: HarmonyClientInstallation): Promise<HarmonyClientRelease> {
-  if (installed.version.length === 0) { throw new Error('当前版本不可用'); }
+  if (installed.version.length === 0) { throw new Error(moviePilotCoreText('当前版本不可用')); }
   if (installed.appGallery) {
-    if (!canIUse('SystemCapability.AppGalleryService.Distribution.Update')) { throw new Error('系统更新接口不可用'); }
+    if (!canIUse('SystemCapability.AppGalleryService.Distribution.Update')) { throw new Error(moviePilotCoreText('系统更新接口不可用')); }
     const result = await updateManager.checkAppUpdate(context);
     if (result.updateAvailable === updateManager.UpdateAvailableCode.LATER_VERSION_EXIST) {
       return { available: true };
@@ -101,7 +102,7 @@ export async function checkHarmonyClientRelease(context: common.UIAbilityContext
     if (result.updateAvailable === updateManager.UpdateAvailableCode.LATER_VERSION_NOT_EXIST) {
       return { available: false };
     }
-    throw new Error('应用市场返回未知结果');
+    throw new Error(moviePilotCoreText('应用市场返回未知结果'));
   }
 
   const client = http.createHttp();
@@ -115,7 +116,7 @@ export async function checkHarmonyClientRelease(context: common.UIAbilityContext
       maxLimit: 2 * 1024 * 1024,
       expectDataType: http.HttpDataType.STRING
     });
-    if (response.responseCode !== 200 || typeof response.result !== 'string') { throw new Error('无法读取发布信息'); }
+    if (response.responseCode !== 200 || typeof response.result !== 'string') { throw new Error(moviePilotCoreText('无法读取发布信息')); }
     return parseHarmonyClientRelease(response.result, installed.version);
   } finally {
     client.destroy();

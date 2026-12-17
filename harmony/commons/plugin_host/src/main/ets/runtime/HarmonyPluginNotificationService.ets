@@ -4,6 +4,7 @@ import { reminderAgentManager } from '@kit.BackgroundTasksKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { notificationManager } from '@kit.NotificationKit';
 
+import { moviePilotCoreText } from '@moviepilot/core_rust_bridge';
 /** 插件公开标识与系统数值通知标识的持久映射，不保存标题、正文或认证信息。 */
 interface PluginNotificationIdentity {
   key: string;
@@ -60,7 +61,7 @@ export class HarmonyPluginNotificationService {
         const nextId = identities.reduce((maximum: number, entry: PluginNotificationIdentity): number =>
           Math.max(maximum, entry.notificationId), HarmonyPluginNotificationService.MIN_NOTIFICATION_ID - 1) + 1;
         if (nextId > HarmonyPluginNotificationService.MAX_NOTIFICATION_ID) {
-          throw new Error('插件通知标识空间已满');
+          throw new Error(moviePilotCoreText('插件通知标识空间已满'));
         }
         identity = { key, notificationId: nextId };
         identities.push(identity);
@@ -118,7 +119,7 @@ export class HarmonyPluginNotificationService {
   private static readIdentities(raw: string): PluginNotificationIdentity[] {
     const identities = JSON.parse(raw) as PluginNotificationIdentity[];
     if (!Array.isArray(identities)) {
-      throw new Error('插件通知标识存储格式错误');
+      throw new Error(moviePilotCoreText('插件通知标识存储格式错误'));
     }
     const keys: Set<string> = new Set<string>();
     const ids: Set<number> = new Set<number>();
@@ -127,7 +128,7 @@ export class HarmonyPluginNotificationService {
         !Number.isInteger(identity.notificationId) || identity.notificationId < HarmonyPluginNotificationService.MIN_NOTIFICATION_ID ||
         identity.notificationId > HarmonyPluginNotificationService.MAX_NOTIFICATION_ID ||
         keys.has(identity.key) || ids.has(identity.notificationId)) {
-        throw new Error('插件通知标识存储损坏');
+        throw new Error(moviePilotCoreText('插件通知标识存储损坏'));
       }
       keys.add(identity.key);
       ids.add(identity.notificationId);

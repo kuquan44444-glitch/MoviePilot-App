@@ -3,6 +3,7 @@ import { util } from '@kit.ArkTS';
 import { common } from '@kit.AbilityKit';
 import { fileIo } from '@kit.CoreFileKit';
 
+import { moviePilotCoreText } from './CoreText';
 /** 过期的读标记和已撤销标记都拒绝显示私有数据，卡片提示需区分两者。 */
 export type NativeWidgetReadStatus = 'allowed' | 'expired' | 'logged_out';
 
@@ -19,7 +20,7 @@ export class NativeWidgetReadGuard {
         if (fileIo.accessSync(target)) { fileIo.unlinkSync(target); }
       } catch {
         // 已有授权标记无法先撤销时拒绝继续；调用方会提示持久化失败。
-        throw new Error('卡片旧授权标记无法撤销');
+        throw new Error(moviePilotCoreText('卡片旧授权标记无法撤销'));
       }
     }
     NativeWidgetReadGuard.write(context, 'logged_out');
@@ -28,7 +29,7 @@ export class NativeWidgetReadGuard {
   /** 当前会话快照提交成功后开放该作用域与认证代次，旧标记不得授权其他账号。 */
   static activate(context: common.Context, scope: string, generation: number,
     expiresAt: number = Date.now() + NATIVE_WIDGET_SNAPSHOT_TTL_MS): void {
-    if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) { throw new Error('卡片认证状态已过期'); }
+    if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) { throw new Error(moviePilotCoreText('卡片认证状态已过期')); }
     NativeWidgetReadGuard.write(context, JSON.stringify({ scope: scope, generation: generation, expiresAt: expiresAt }));
     NativeWidgetReadGuard.blocked = false;
   }
@@ -62,13 +63,13 @@ export class NativeWidgetReadGuard {
 
   /** 通过原子替换提交不含秘密的读标记，短写和持久化失败保持闭锁。 */
   private static write(context: common.Context, value: string): void {
-    if (!context.filesDir) { throw new Error('卡片安全状态存储不可用'); }
+    if (!context.filesDir) { throw new Error(moviePilotCoreText('卡片安全状态存储不可用')); }
     const target = `${context.filesDir}/moviepilot_widget_session_v1.json`;
     const pending = `${target}.pending`;
     const file = fileIo.openSync(pending, fileIo.OpenMode.CREATE | fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.TRUNC);
     try {
       const bytes = new util.TextEncoder().encodeInto(value);
-      if (fileIo.writeSync(file.fd, bytes.buffer) !== bytes.length) { throw new Error('卡片安全状态写入不完整'); }
+      if (fileIo.writeSync(file.fd, bytes.buffer) !== bytes.length) { throw new Error(moviePilotCoreText('卡片安全状态写入不完整')); }
       fileIo.fsyncSync(file.fd);
     } finally { fileIo.closeSync(file); }
     fileIo.renameSync(pending, target);

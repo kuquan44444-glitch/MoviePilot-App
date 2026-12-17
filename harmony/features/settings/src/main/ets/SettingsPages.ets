@@ -54,6 +54,9 @@ import {
   MpSiteItem,
   MpMediaSearchSource,
   MpPluginItem,
+  mpPluginDisplayName,
+  mpPluginDisplayDesc,
+  mpPluginDisplayLabel,
   MpCommunityState,
   MpCommunityMedal,
   MpSimpleSettingItem,
@@ -80,7 +83,8 @@ import {
   MpDanmakuCacheClearResult,
   MpRemoteImage,
   MpSubscribeItem,
-  formatByteSize
+  formatByteSize,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import { HarmonySubscribeEditorSheet } from '@moviepilot/subscribe';
 import {
@@ -208,87 +212,87 @@ function notificationFieldsForType(channelType: string): NotifFieldSpec[] {
   const t = channelType.toLowerCase();
   if (t === 'wechat') {
     return [
-      { key: 'WECHAT_MODE', label: '接入模式', placeholder: 'app 或 bot', secret: false },
-      { key: 'WECHAT_CORPID', label: '企业 ID', placeholder: 'CorpID', secret: false },
-      { key: 'WECHAT_APP_ID', label: '应用 AgentId', placeholder: 'AgentId', secret: false },
-      { key: 'WECHAT_APP_SECRET', label: '应用 Secret', placeholder: 'Secret', secret: true },
-      { key: 'WECHAT_PROXY', label: '代理地址', placeholder: 'https://qyapi.weixin.qq.com', secret: false },
-      { key: 'WECHAT_TOKEN', label: '回调 Token', placeholder: '可选', secret: true },
-      { key: 'WECHAT_ENCODING_AESKEY', label: 'EncodingAESKey', placeholder: '可选', secret: true }
+      { key: 'WECHAT_MODE', label: moviePilotCoreText('接入模式'), placeholder: moviePilotCoreText('app 或 bot'), secret: false },
+      { key: 'WECHAT_CORPID', label: moviePilotCoreText('企业 ID'), placeholder: 'CorpID', secret: false },
+      { key: 'WECHAT_APP_ID', label: moviePilotCoreText('应用 AgentId'), placeholder: 'AgentId', secret: false },
+      { key: 'WECHAT_APP_SECRET', label: moviePilotCoreText('应用 Secret'), placeholder: 'Secret', secret: true },
+      { key: 'WECHAT_PROXY', label: moviePilotCoreText('代理地址'), placeholder: 'https://qyapi.weixin.qq.com', secret: false },
+      { key: 'WECHAT_TOKEN', label: moviePilotCoreText('回调 Token'), placeholder: moviePilotCoreText('可选'), secret: true },
+      { key: 'WECHAT_ENCODING_AESKEY', label: 'EncodingAESKey', placeholder: moviePilotCoreText('可选'), secret: true }
     ];
   }
   if (t === 'telegram') {
     return [
       { key: 'TELEGRAM_TOKEN', label: 'Bot Token', placeholder: '123456:ABC...', secret: true },
-      { key: 'TELEGRAM_CHAT_ID', label: 'Chat ID', placeholder: '用户或群组 ID', secret: false },
-      { key: 'TELEGRAM_TOPIC_ID', label: 'Topic ID', placeholder: '话题 ID（可选）', secret: false },
-      { key: 'API_URL', label: 'API 地址', placeholder: '默认官方接口（可选）', secret: false }
+      { key: 'TELEGRAM_CHAT_ID', label: 'Chat ID', placeholder: moviePilotCoreText('用户或群组 ID'), secret: false },
+      { key: 'TELEGRAM_TOPIC_ID', label: 'Topic ID', placeholder: moviePilotCoreText('话题 ID（可选）'), secret: false },
+      { key: 'API_URL', label: moviePilotCoreText('API 地址'), placeholder: moviePilotCoreText('默认官方接口（可选）'), secret: false }
     ];
   }
   if (t === 'feishu') {
     return [
       { key: 'FEISHU_APP_ID', label: 'App ID', placeholder: 'cli_xxx', secret: false },
       { key: 'FEISHU_APP_SECRET', label: 'App Secret', placeholder: 'Secret', secret: true },
-      { key: 'FEISHU_OPEN_ID', label: '接收用户 Open ID', placeholder: '可选', secret: false },
-      { key: 'FEISHU_CHAT_ID', label: '接收群组 Chat ID', placeholder: '可选', secret: false }
+      { key: 'FEISHU_OPEN_ID', label: moviePilotCoreText('接收用户 Open ID'), placeholder: moviePilotCoreText('可选'), secret: false },
+      { key: 'FEISHU_CHAT_ID', label: moviePilotCoreText('接收群组 Chat ID'), placeholder: moviePilotCoreText('可选'), secret: false }
     ];
   }
   if (t === 'dingtalk') {
     return [
-      { key: 'DINGTALK_WEBHOOK', label: 'Webhook 地址', placeholder: 'https://oapi.dingtalk.com/...', secret: false },
-      { key: 'DINGTALK_SECRET', label: '加签密钥', placeholder: 'SEC...（可选）', secret: true }
+      { key: 'DINGTALK_WEBHOOK', label: moviePilotCoreText('Webhook 地址'), placeholder: 'https://oapi.dingtalk.com/...', secret: false },
+      { key: 'DINGTALK_SECRET', label: moviePilotCoreText('加签密钥'), placeholder: moviePilotCoreText('SEC...（可选）'), secret: true }
     ];
   }
   if (t === 'slack') {
     return [
       { key: 'SLACK_OAUTH_TOKEN', label: 'OAuth Token', placeholder: 'xoxb-...', secret: true },
       { key: 'SLACK_APP_TOKEN', label: 'App Token', placeholder: 'xapp-...', secret: true },
-      { key: 'SLACK_CHANNEL', label: '频道名称', placeholder: '全体', secret: false }
+      { key: 'SLACK_CHANNEL', label: moviePilotCoreText('频道名称'), placeholder: moviePilotCoreText('全体'), secret: false }
     ];
   }
   if (t === 'discord') {
     return [
       { key: 'DISCORD_BOT_TOKEN', label: 'Bot Token', placeholder: 'Bot Token', secret: true },
-      { key: 'DISCORD_GUILD_ID', label: '服务器 Guild ID', placeholder: '可选', secret: false },
-      { key: 'DISCORD_CHANNEL_ID', label: '频道 Channel ID', placeholder: '可选', secret: false }
+      { key: 'DISCORD_GUILD_ID', label: moviePilotCoreText('服务器 Guild ID'), placeholder: moviePilotCoreText('可选'), secret: false },
+      { key: 'DISCORD_CHANNEL_ID', label: moviePilotCoreText('频道 Channel ID'), placeholder: moviePilotCoreText('可选'), secret: false }
     ];
   }
   if (t === 'qqbot' || t === 'qq') {
     return [
-      { key: 'QQ_APP_ID', label: 'App ID', placeholder: 'QQ 机器人 AppID', secret: false },
+      { key: 'QQ_APP_ID', label: 'App ID', placeholder: moviePilotCoreText('QQ 机器人 AppID'), secret: false },
       { key: 'QQ_APP_SECRET', label: 'App Secret', placeholder: 'Secret', secret: true },
-      { key: 'QQ_OPENID', label: '用户 OpenID', placeholder: '可选', secret: false },
-      { key: 'QQ_GROUP_OPENID', label: '群组 OpenID', placeholder: '可选', secret: false }
+      { key: 'QQ_OPENID', label: moviePilotCoreText('用户 OpenID'), placeholder: moviePilotCoreText('可选'), secret: false },
+      { key: 'QQ_GROUP_OPENID', label: moviePilotCoreText('群组 OpenID'), placeholder: moviePilotCoreText('可选'), secret: false }
     ];
   }
   if (t === 'synologychat') {
     return [
-      { key: 'SYNOLOGYCHAT_WEBHOOK', label: 'Webhook 地址', placeholder: 'https://nas/webapi/...', secret: false },
+      { key: 'SYNOLOGYCHAT_WEBHOOK', label: moviePilotCoreText('Webhook 地址'), placeholder: 'https://nas/webapi/...', secret: false },
       { key: 'SYNOLOGYCHAT_TOKEN', label: 'Token', placeholder: 'Token', secret: true }
     ];
   }
   if (t === 'vocechat') {
     return [
-      { key: 'VOCECHAT_HOST', label: '服务地址', placeholder: 'https://vocechat.example.com', secret: false },
+      { key: 'VOCECHAT_HOST', label: moviePilotCoreText('服务地址'), placeholder: 'https://vocechat.example.com', secret: false },
       { key: 'VOCECHAT_API_KEY', label: 'API Key', placeholder: 'API Key', secret: true },
-      { key: 'VOCECHAT_CHANNEL_ID', label: '频道 ID', placeholder: 'Channel ID', secret: false }
+      { key: 'VOCECHAT_CHANNEL_ID', label: moviePilotCoreText('频道 ID'), placeholder: 'Channel ID', secret: false }
     ];
   }
   if (t === 'wechatclawbot' || t === 'clawbot') {
     return [
-      { key: 'WECHATCLAWBOT_BASE_URL', label: '服务地址', placeholder: 'https://...', secret: false },
-      { key: 'WECHATCLAWBOT_DEFAULT_TARGET', label: '默认目标', placeholder: '群或好友 ID', secret: false },
-      { key: 'WECHATCLAWBOT_POLL_TIMEOUT', label: '轮询超时(秒)', placeholder: '30', secret: false }
+      { key: 'WECHATCLAWBOT_BASE_URL', label: moviePilotCoreText('服务地址'), placeholder: 'https://...', secret: false },
+      { key: 'WECHATCLAWBOT_DEFAULT_TARGET', label: moviePilotCoreText('默认目标'), placeholder: moviePilotCoreText('群或好友 ID'), secret: false },
+      { key: 'WECHATCLAWBOT_POLL_TIMEOUT', label: moviePilotCoreText('轮询超时(秒)'), placeholder: '30', secret: false }
     ];
   }
   if (t === 'apppush') {
     return [
-      { key: 'PUSH_SERVER_URL', label: '推送中继地址', placeholder: 'https://...', secret: false },
-      { key: 'PUSH_RELAY_KEY', label: '中继密钥', placeholder: 'Relay Key', secret: true }
+      { key: 'PUSH_SERVER_URL', label: moviePilotCoreText('推送中继地址'), placeholder: 'https://...', secret: false },
+      { key: 'PUSH_RELAY_KEY', label: moviePilotCoreText('中继密钥'), placeholder: 'Relay Key', secret: true }
     ];
   }
   return [
-    { key: 'WEBPUSH_USERNAME', label: '接收用户名', placeholder: '留空默认全部用户', secret: false }
+    { key: 'WEBPUSH_USERNAME', label: moviePilotCoreText('接收用户名'), placeholder: moviePilotCoreText('留空默认全部用户'), secret: false }
   ];
 }
 
@@ -555,7 +559,7 @@ struct HarmonyPluginCard {
             .borderRadius(3.5)
             .backgroundColor(inactive ? (this.isDark ? '#66FFFFFF' : '#55000000') : '#34C759')
         }
-        Text(this.plugin.pluginName)
+        Text(mpPluginDisplayName(this.plugin))
           .fontSize(15.5)
           .fontWeight(FontWeight.Bold)
           .fontColor(inactive ? mpSecondaryText(this.isDark) : mpPrimaryText(this.isDark))
@@ -586,7 +590,7 @@ struct HarmonyPluginCard {
       // 正文行：左侧简介与主题色标签，右侧插件图标
       Row({ space: 12 }) {
         Column({ space: 6 }) {
-          Text(this.plugin.pluginDesc || this.plugin.id)
+          Text(mpPluginDisplayDesc(this.plugin) || this.plugin.id)
             .fontSize(12.5)
             .lineHeight(18)
             .fontColor(mpSecondaryText(this.isDark))
@@ -594,9 +598,9 @@ struct HarmonyPluginCard {
             .textOverflow({ overflow: TextOverflow.Ellipsis })
             .width('100%')
 
-          if (parseHarmonyPluginLabels(this.plugin.pluginLabel).length > 0) {
+          if (parseHarmonyPluginLabels(mpPluginDisplayLabel(this.plugin)).length > 0) {
             Row({ space: 5 }) {
-              ForEach(parseHarmonyPluginLabels(this.plugin.pluginLabel), (lbl: string) => {
+              ForEach(parseHarmonyPluginLabels(mpPluginDisplayLabel(this.plugin)), (lbl: string) => {
                 Text(lbl)
                   .fontSize(10.5)
                   .fontWeight(FontWeight.Medium)
@@ -738,7 +742,7 @@ struct HarmonyPluginCard {
             .width(30)
             .height(30)
             .backgroundColor(HarmonyThemeColors.chipFill(this.isDark))
-            .accessibilityText(harmonyText(this.locale, this.getUIContext(), '更多操作 %@', `${this.plugin.pluginName}`))
+            .accessibilityText(harmonyText(this.locale, this.getUIContext(), '更多操作 %@', `${mpPluginDisplayName(this.plugin)}`))
             .onClick(() => { this.onMoreTap(); })
           } else if (this.plugin.hasUpdate) {
             Button(this.isInstalling ? harmonyText(this.locale, this.getUIContext(), '更新中…') : harmonyText(this.locale, this.getUIContext(), '更新'))
@@ -1046,7 +1050,10 @@ export struct HarmonyPluginsPage {
     return {
       id: cur.id,
       pluginName: cur.pluginName,
+      pluginNameI18n: cur.pluginNameI18n,
       pluginDesc: cur.pluginDesc,
+      pluginDescI18n: cur.pluginDescI18n,
+      pluginLabelI18n: cur.pluginLabelI18n,
       pluginVersion: cur.pluginVersion,
       pluginAuthor: cur.pluginAuthor,
       installed: installed !== undefined ? installed : cur.installed,
@@ -1310,7 +1317,7 @@ export struct HarmonyPluginsPage {
     }
     if (aTime > 0 && bTime <= 0) { return -1; }
     if (aTime <= 0 && bTime > 0) { return 1; }
-    return a.pluginName.localeCompare(b.pluginName);
+    return mpPluginDisplayName(a).localeCompare(mpPluginDisplayName(b));
   }
 
   /** 搜索只投影可见插件，默认列表使用本机保存顺序。 */
@@ -1320,7 +1327,7 @@ export struct HarmonyPluginsPage {
     const searched: MpPluginItem[] = !q
       ? src.slice()
       : src.filter((p: MpPluginItem) =>
-        `${p.pluginName} ${p.pluginDesc} ${p.pluginAuthor} ${p.pluginLabel ?? ''} ${p.id}`.toLowerCase().includes(q)
+        `${p.pluginName} ${mpPluginDisplayName(p)} ${p.pluginDesc} ${mpPluginDisplayDesc(p)} ${p.pluginAuthor} ${p.pluginLabel ?? ''} ${mpPluginDisplayLabel(p)} ${p.id}`.toLowerCase().includes(q)
       );
     if (this.activeTabIdx === 0) {
       const matching = new Map<string, MpPluginItem>();
@@ -1344,7 +1351,7 @@ export struct HarmonyPluginsPage {
       return matched.sort((a: MpPluginItem, b: MpPluginItem) => (b.averageRating ?? 0) - (a.averageRating ?? 0));
     }
     if (this.marketSortMode === 'name') {
-      return matched.sort((a: MpPluginItem, b: MpPluginItem) => a.pluginName.localeCompare(b.pluginName));
+      return matched.sort((a: MpPluginItem, b: MpPluginItem) => mpPluginDisplayName(a).localeCompare(mpPluginDisplayName(b)));
     }
     return matched;
   }
@@ -1409,7 +1416,7 @@ export struct HarmonyPluginsPage {
         ForEach(this.orderDraft, (item: MpPluginItem) => {
           ListItem() {
             Row({ space: 8 }) {
-              Text(item.pluginName || item.id).fontSize(16).layoutWeight(1).maxLines(2)
+              Text(mpPluginDisplayName(item)).fontSize(16).layoutWeight(1).maxLines(2)
                 .fontColor(mpPrimaryText(this.isDark))
               SymbolGlyph($r('sys.symbol.line_3_horizontal')).fontSize(18)
                 .fontColor([mpSecondaryText(this.isDark)])
@@ -1430,7 +1437,7 @@ export struct HarmonyPluginsPage {
     const ok = await MoviePilotRepository.shared().installPlugin(pl.id, pl.repoUrl ?? '', force);
     this.installingId = '';
     const verb = isUpdate ? harmonyText(this.locale, this.getUIContext(), '更新') : (force ? harmonyText(this.locale, this.getUIContext(), '重新安装') : harmonyText(this.locale, this.getUIContext(), '安装'));
-    this.listNotice = ok ? `已${verb}插件「${pl.pluginName}」` : `${verb}插件「${pl.pluginName}」失败`;
+    this.listNotice = ok ? `已${verb}插件「${mpPluginDisplayName(pl)}」` : `${verb}插件「${mpPluginDisplayName(pl)}」失败`;
     if (ok) {
       this.showMarketDetailSheet = false;
       this.marketDetailTarget = null;
@@ -1444,7 +1451,7 @@ export struct HarmonyPluginsPage {
     this.actionBusy = true;
     const ok = await MoviePilotRepository.shared().resetPlugin(pl.id);
     this.actionBusy = false;
-    this.saveNotice = ok ? `已重置插件「${pl.pluginName}」数据与配置` : harmonyText(this.locale, this.getUIContext(), '重置插件失败');
+    this.saveNotice = ok ? `已重置插件「${mpPluginDisplayName(pl)}」数据与配置` : harmonyText(this.locale, this.getUIContext(), '重置插件失败');
     if (ok) {
       await this.openPluginDetail(pl);
     }
@@ -1453,7 +1460,7 @@ export struct HarmonyPluginsPage {
   private confirmResetPluginItem(pl: MpPluginItem): void {
     this.getUIContext().showAlertDialog({
       title: harmonyText(this.locale, this.getUIContext(), '重置插件'),
-      message: harmonyText(this.locale, this.getUIContext(), '确定要重置插件「%@」的配置与缓存数据吗？此操作不可撤销。', `${pl.pluginName}`),
+      message: harmonyText(this.locale, this.getUIContext(), '确定要重置插件「%@」的配置与缓存数据吗？此操作不可撤销。', `${mpPluginDisplayName(pl)}`),
       autoCancel: true,
       primaryButton: {
         value: harmonyText(this.locale, this.getUIContext(), '取消'),
@@ -1464,7 +1471,7 @@ export struct HarmonyPluginsPage {
         fontColor: '#F29B38',
         action: () => {
           MoviePilotRepository.shared().resetPlugin(pl.id).then((ok: boolean) => {
-            this.listNotice = ok ? `已重置插件「${pl.pluginName}」` : `重置插件「${pl.pluginName}」失败`;
+            this.listNotice = ok ? `已重置插件「${mpPluginDisplayName(pl)}」` : `重置插件「${mpPluginDisplayName(pl)}」失败`;
           });
         }
       }
@@ -1474,7 +1481,7 @@ export struct HarmonyPluginsPage {
   private confirmUninstallPluginItem(pl: MpPluginItem): void {
     this.getUIContext().showAlertDialog({
       title: harmonyText(this.locale, this.getUIContext(), '卸载插件'),
-      message: harmonyText(this.locale, this.getUIContext(), '确定要卸载插件「%@」吗？卸载后插件配置与运行任务将被移除。', `${pl.pluginName}`),
+      message: harmonyText(this.locale, this.getUIContext(), '确定要卸载插件「%@」吗？卸载后插件配置与运行任务将被移除。', `${mpPluginDisplayName(pl)}`),
       autoCancel: true,
       primaryButton: {
         value: harmonyText(this.locale, this.getUIContext(), '取消'),
@@ -1503,7 +1510,7 @@ export struct HarmonyPluginsPage {
     if (ok) {
       this.activePlugin = null;
       this.syncDetailBackFlag(false);
-      this.listNotice = `已卸载插件「${pl.pluginName}」`;
+      this.listNotice = `已卸载插件「${mpPluginDisplayName(pl)}」`;
       await Promise.all([this.loadInstalled(), this.marketPlugins.length > 0 ? this.loadMarketIfNeeded(true) : Promise.resolve()]);
     } else {
       this.saveNotice = '卸载插件失败，请检查后端状态';
@@ -1524,7 +1531,7 @@ export struct HarmonyPluginsPage {
     }
     this.activePlugin = pl;
     this.syncDetailBackFlag(true);
-    this.chromeTitle = pl.pluginName;
+    this.chromeTitle = mpPluginDisplayName(pl);
     this.chromeActions = [];
     this.saveNotice = '';
     this.forceWebView = false;
@@ -1594,7 +1601,7 @@ export struct HarmonyPluginsPage {
     this.actionBusy = true;
     const res = await MoviePilotRepository.shared().reloadPlugin(pl.id);
     this.actionBusy = false;
-    this.listNotice = res.ok ? `已重新加载插件「${pl.pluginName}」` : res.message;
+    this.listNotice = res.ok ? `已重新加载插件「${mpPluginDisplayName(pl)}」` : res.message;
     if (res.ok) {
       await this.loadInstalled();
     }
@@ -4668,7 +4675,7 @@ export struct HarmonySettingsHubPage {
           if (this.subRulesLoaded) {
             this.subscriptionPolicyOptions()
             if (this.allSitesList.length > 0) {
-              HarmonyFormSectionHeader({ title: `订阅站点范围（${this.rssSiteIds.length === 0 ? '全部站点' : `已选 ${this.rssSiteIds.length} 站`}）` })
+              HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '订阅站点范围（%@）', this.rssSiteIds.length === 0 ? harmonyText(this.locale, this.getUIContext(), '全部站点') : harmonyText(this.locale, this.getUIContext(), '已选 %@ 站', this.rssSiteIds.length)) })
               CinematicPanel({ panelPadding: 14, cornerRadius: 16 }) {
                 Flex({ wrap: FlexWrap.Wrap, space: { main: { value: 6, unit: 1 }, cross: { value: 6, unit: 1 } } }) {
                   NativeAdaptivePill({
@@ -4692,7 +4699,7 @@ export struct HarmonySettingsHubPage {
                 }.width('100%')
               }
 
-              HarmonyFormSectionHeader({ title: `搜索站点范围（${this.indexerSiteIds.length === 0 ? '全部站点' : `已选 ${this.indexerSiteIds.length} 站`}）` })
+              HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '搜索站点范围（%@）', this.indexerSiteIds.length === 0 ? harmonyText(this.locale, this.getUIContext(), '全部站点') : harmonyText(this.locale, this.getUIContext(), '已选 %@ 站', this.indexerSiteIds.length)) })
               CinematicPanel({ panelPadding: 14, cornerRadius: 16 }) {
                 Flex({ wrap: FlexWrap.Wrap, space: { main: { value: 6, unit: 1 }, cross: { value: 6, unit: 1 } } }) {
                   NativeAdaptivePill({
@@ -5065,7 +5072,7 @@ export struct HarmonySettingsHubPage {
                       Text(dl.name).fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
                       if (dl.isDefault) { NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '默认'), tintHex: this.accentHex }) }
                     }
-                    Text(`${dl.type} · ${dl.host || '已配置'}`).fontSize(12).fontColor(mpSecondaryText(this.isDark))
+                    Text(harmonyText(this.locale, this.getUIContext(), '%@ · %@', dl.type, dl.host || harmonyText(this.locale, this.getUIContext(), '已配置'))).fontSize(12).fontColor(mpSecondaryText(this.isDark))
                       .maxLines(1).wordBreak(WordBreak.BREAK_ALL).textOverflow({ overflow: TextOverflow.Ellipsis })
                   }
                   .alignItems(HorizontalAlign.Start)
@@ -5135,7 +5142,7 @@ export struct HarmonySettingsHubPage {
                   })
                   Column({ space: 3 }) {
                     Text(ms.name).fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
-                    Text(`${ms.type} · ${ms.host || '已配置'}`).fontSize(12).fontColor(mpSecondaryText(this.isDark))
+                    Text(harmonyText(this.locale, this.getUIContext(), '%@ · %@', ms.type, ms.host || harmonyText(this.locale, this.getUIContext(), '已配置'))).fontSize(12).fontColor(mpSecondaryText(this.isDark))
                       .maxLines(1).wordBreak(WordBreak.BREAK_ALL).textOverflow({ overflow: TextOverflow.Ellipsis })
                   }
                   .alignItems(HorizontalAlign.Start)
@@ -5460,7 +5467,7 @@ export struct HarmonySettingsHubPage {
   crudEditorSheetBuilder() {
     Column({ space: 12 }) {
       HarmonySheetHeader({
-        title: `${this.crudCreate ? '新增' : '编辑'}${this.crudKind === 'downloader' ? '下载器' : (this.crudKind === 'mediaserver' ? '媒体服务器' : '整理目录')}`,
+        title: harmonyText(this.locale, this.getUIContext(), this.crudCreate ? '新增%@' : '编辑%@', harmonyText(this.locale, this.getUIContext(), this.crudKind === 'downloader' ? '下载器' : (this.crudKind === 'mediaserver' ? '媒体服务器' : '整理目录'))),
         cancelText: harmonyText(this.locale, this.getUIContext(), '取消'),
         actionText: this.crudSaving ? harmonyText(this.locale, this.getUIContext(), '保存中') : harmonyText(this.locale, this.getUIContext(), '保存'),
         actionEnabled: !this.crudSaving && this.crudName.trim().length > 0 &&
@@ -8295,7 +8302,7 @@ export struct HarmonySettingsHubPage {
             Row() {
               Text(harmonyText(this.locale, this.getUIContext(), '晋升里程碑')).fontSize(13.5).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
               Blank()
-              Text(medal.earned ? `已达 Tier ${medal.tier}` : harmonyText(this.locale, this.getUIContext(), '待解锁')).fontSize(12).fontColor('#F5C451').fontWeight(FontWeight.Medium)
+              Text(medal.earned ? harmonyText(this.locale, this.getUIContext(), '已达 Tier %@', medal.tier) : harmonyText(this.locale, this.getUIContext(), '待解锁')).fontSize(12).fontColor('#F5C451').fontWeight(FontWeight.Medium)
             }.width('100%')
             Row({ space: 6 }) {
               ForEach([1, 2, 3, 4], (step: number) => {
@@ -8339,7 +8346,7 @@ export struct HarmonySettingsHubPage {
           const ok = await MoviePilotRepository.shared().wearCommunityMedal(isWorn ? '' : medal.id);
           if (ok) {
             this.community = await MoviePilotRepository.shared().fetchCommunityMedals();
-            this.medalNotice = isWorn ? `已取消佩戴「${medal.title}」` : `已佩戴「${medal.title}」`;
+            this.medalNotice = harmonyText(this.locale, this.getUIContext(), isWorn ? '已取消佩戴「%@」' : '已佩戴「%@」', medal.title);
           } else {
             this.medalNotice = '更新佩戴状态失败，请确认已绑定 GitHub 社区账号';
           }

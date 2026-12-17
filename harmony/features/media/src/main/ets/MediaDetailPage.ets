@@ -1494,13 +1494,13 @@ export struct HarmonyMediaSeasonDetailPage {
     inLibrary: false, subtitle: '', percent: 0, serverName: '', playUrl: ''
   };
   @Prop initialSeason: MpSeasonInfo = {
-    seasonNumber: 1, name: '第 1 季', episodeCount: 0, airDate: '', posterUrl: '', overview: ''
+    seasonNumber: 1, name: harmonyText(this.locale, this.getUIContext(), '第 1 季'), episodeCount: 0, airDate: '', posterUrl: '', overview: ''
   };
   @Prop initialSeriesItemId: string = '';
   @Prop initialServer: string = '';
 
   @State private seasonInfo: MpSeasonInfo = {
-    seasonNumber: 1, name: '第 1 季', episodeCount: 0, airDate: '', posterUrl: '', overview: ''
+    seasonNumber: 1, name: harmonyText(this.locale, this.getUIContext(), '第 1 季'), episodeCount: 0, airDate: '', posterUrl: '', overview: ''
   };
   @State private episodes: MpTmdbEpisodeItem[] = [];
   @State private playableMap: Record<string, string> = {};

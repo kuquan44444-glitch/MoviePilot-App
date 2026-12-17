@@ -2729,7 +2729,7 @@ struct HarmonySubscribeRowCard {
 
         Column({ space: 6 }) {
           Row({ space: 8 }) {
-            Text(`${this.sub.name}${this.sub.type === '电视剧' && this.sub.hasSeason !== false && this.sub.season >= 0 ? ' S' + String(this.sub.season).padStart(2, '0') : ''}`)
+            Text(this.sub.type === '电视剧' && this.sub.hasSeason !== false && this.sub.season >= 0 ? harmonyText(this.locale, this.getUIContext(), '%@ S%@', this.sub.name, String(this.sub.season).padStart(2, '0')) : this.sub.name)
               .fontSize(15.5)
               .fontWeight(FontWeight.Bold)
               .fontColor('#F8FAFC')

@@ -44,6 +44,7 @@ import {
   mpSecondaryText,
   mpMutedText,
   harmonyText,
+  harmonyCoreText
 } from '@moviepilot/design_system';
 import {
   HarmonyPlaybackRequest,
@@ -72,7 +73,7 @@ function formatRuntimeMinutes(durationMs: number): string {
     const m = mins % 60;
     return m > 0 ? `${h} 小时 ${m} 分钟` : `${h} 小时`;
   }
-  return `${mins} 分钟`;
+  return harmonyCoreText('%@ 分钟', mins);
 }
 
 /**
@@ -1056,7 +1057,7 @@ export struct HarmonyMediaServerDetailPage {
         Column({ space: 10 }) {
           ForEach(this.pendingVersionSources, (src: MpMediaServerSource, idx: number) => {
             Row({ space: 10 }) {
-              Text(`${src.name || ('版本 ' + (idx + 1))}${src.sizeBytes > 0 ? ' · ' + formatByteSize(src.sizeBytes) : ''}`)
+              Text(src.sizeBytes > 0 ? harmonyText(this.locale, this.getUIContext(), '%@ · %@', src.name || harmonyText(this.locale, this.getUIContext(), '版本 %@', idx + 1), formatByteSize(src.sizeBytes)) : (src.name || harmonyText(this.locale, this.getUIContext(), '版本 %@', idx + 1)))
                 .fontSize(14.5)
                 .fontWeight(FontWeight.Medium)
                 .fontColor(mpPrimaryText(this.isDark))
@@ -1848,7 +1849,7 @@ export struct HarmonyMediaServerDetailPage {
                 Row({ space: 8 }) {
                   ForEach(this.activeMediaSources(), (src: MpMediaServerSource, idx: number) => {
                     NativeAdaptivePill({
-                      title: `${src.name || ('版本 ' + (idx + 1))}${src.sizeBytes > 0 ? ' · ' + formatByteSize(src.sizeBytes) : ''}`,
+                      title: src.sizeBytes > 0 ? harmonyText(this.locale, this.getUIContext(), '%@ · %@', src.name || harmonyText(this.locale, this.getUIContext(), '版本 %@', idx + 1), formatByteSize(src.sizeBytes)) : (src.name || harmonyText(this.locale, this.getUIContext(), '版本 %@', idx + 1)),
                       selected: this.selectedSourceIdx === idx,
                       onTap: () => {
                         this.prePlayState.selectSource(src.id, PlaybackPreferencesStore.getPreferZhSub());

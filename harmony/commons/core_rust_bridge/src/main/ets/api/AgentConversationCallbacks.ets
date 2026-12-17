@@ -4,6 +4,7 @@ import {
   AgentConversationCodec, AgentConversationChoice, AgentConversationSelection
 } from './AgentConversationModel';
 
+import { moviePilotCoreText } from './CoreText';
 /** 传统消息来源可为字符串或整数，不将数字身份改写为字符串。 */
 export type AgentConversationOriginID = string | number | null;
 
@@ -173,7 +174,7 @@ export class AgentConversationCallbacks {
   applyEnvelope(raw: Object, transaction: AgentConversationCallbackTransaction, clientID: string = ''): AgentConversationCallbackOutcome {
     if (!this.isCurrent(transaction)) { return { kind: 'rejected' }; }
     const state = this.adapter.history;
-    if (clientID && !state) throw new Error('选择会话实例缺失');
+    if (clientID && !state) throw new Error(moviePilotCoreText('选择会话实例缺失'));
     const receipt = clientID && state ? AgentConversationCallbacks.decodeVersioned(raw, clientID, state.epoch, state.revision) :
       AgentConversationCallbacks.decodeEnvelope(raw);
     if (!receipt.success) {
@@ -212,7 +213,7 @@ export class AgentConversationCallbacks {
     if (prior && (data.traditional || prior.messageID !== message.id || prior.epoch !== state?.epoch ||
       prior.selectionID !== receipt.confirmedSelectionID || prior.value !== selection?.selected_value ||
       prior.label !== selection?.selected_label || (!data.already_selected && prior.text !== data.message))) {
-      throw new Error('复查回执与首次选择不符');
+      throw new Error(moviePilotCoreText('复查回执与首次选择不符'));
     }
     const old = message.choices[cardIndex];
     const updated = AgentConversationCallbacks.object(JSON.parse(JSON.stringify(old)) as Object);
@@ -249,10 +250,10 @@ export class AgentConversationCallbacks {
       if (selection) { followUp['choice_selection'] = selection; }
       if (prior?.turnID) {
         // 复查使用新回调轮次。只有原续流尚未准入且完整执行参数不变时，才能沿用原请求。
-        if (!state?.isUnbound(prior.turnID)) throw new Error('原续流已接收，请重新读取会话记录');
+        if (!state?.isUnbound(prior.turnID)) throw new Error(moviePilotCoreText('原续流已接收，请重新读取会话记录'));
         followUp['client_turn_id'] = prior.turnID;
         followUp['expected_display_epoch'] = state.epoch;
-        if (JSON.stringify(followUp) !== prior.streamBody) throw new Error('原续流参数已变化');
+        if (JSON.stringify(followUp) !== prior.streamBody) throw new Error(moviePilotCoreText('原续流参数已变化'));
       }
       payload = followUp;
     }
@@ -275,7 +276,7 @@ export class AgentConversationCallbacks {
   static decodeVersioned(raw: Object, clientID: string, epoch: string, revision: string): AgentConversationCallbackReceipt {
     const envelope = AgentConversationCallbacks.object(raw);
     if (envelope['success'] === false) {
-      if (envelope['data'] !== null || !envelope['message']) throw new Error('选择失败回执无效');
+      if (envelope['data'] !== null || !envelope['message']) throw new Error(moviePilotCoreText('选择失败回执无效'));
       return AgentConversationCallbacks.decodeEnvelope(raw);
     }
     const data = AgentConversationCallbacks.object(envelope['data']);
@@ -294,7 +295,7 @@ export class AgentConversationCallbacks {
     if (meta.epoch !== epoch || AgentHistoryProtocol.older(meta.revision, revision) || !receipt.commitRevision ||
       !receipt.messageIDs.includes(id) || !fields['choice_selection'] || !fields['feedback'] ||
       typeof fields['session_id'] !== 'string' || !(fields['session_id'] as string).trim()) {
-      throw new Error('选择回执归属不符');
+      throw new Error(moviePilotCoreText('选择回执归属不符'));
     }
     const result = AgentConversationCallbacks.decodeEnvelope(normalized);
     result.revision = meta.revision;

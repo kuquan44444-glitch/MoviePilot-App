@@ -1,5 +1,6 @@
 import nativeCore from 'libmoviepilot_core_ohos.so';
 
+import { moviePilotCoreText } from '../api/CoreText';
 /**
  * 鸿蒙端 Rust 共享内核桥接门面（直接消费 ohos-rs 编译的 `libmoviepilot_core_ohos.so`）：
  * 提供 DeepLink 解析、9 维站点资源筛选分组、Agent Markdown AST、JWT/权限计算、
@@ -368,14 +369,14 @@ export class RustCoreBridge {
     }
     const trimmed = raw.trim().replace(/\/+$/, '');
     if (!trimmed) {
-      throw new Error('服务地址不能为空');
+      throw new Error(moviePilotCoreText('服务地址不能为空'));
     }
     const normalized = trimmed.includes('://') ? trimmed : `http://${trimmed}`;
     if (!normalized.startsWith('http://') && !normalized.startsWith('https://')) {
-      throw new Error('仅支持 http 或 https 协议');
+      throw new Error(moviePilotCoreText('仅支持 http 或 https 协议'));
     }
     if (normalized.includes('@')) {
-      throw new Error('服务地址不允许内嵌用户名或密码');
+      throw new Error(moviePilotCoreText('服务地址不允许内嵌用户名或密码'));
     }
     return normalized;
   }

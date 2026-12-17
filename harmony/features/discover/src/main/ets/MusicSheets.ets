@@ -364,7 +364,7 @@ export struct MusicAlbumArtistSheetHost {
             })
 
             Text(
-              `${this.albumDetail.releaseDate || this.albumDetail.year || '音乐专辑'}` +
+              (this.albumDetail.releaseDate || this.albumDetail.year || harmonyText(this.locale, this.getUIContext(), '音乐专辑')) +
               `${this.albumDetail.tracks.length > 0 ? ' · 共 ' + this.albumDetail.tracks.length + ' 首' : ''}`
             )
               .fontSize(11.5)

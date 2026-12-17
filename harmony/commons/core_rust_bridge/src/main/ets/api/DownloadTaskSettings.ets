@@ -1,3 +1,4 @@
+import { moviePilotCoreText } from './CoreText';
 /** 下载管理使用的公开实例信息，不依赖系统配置权限。 */
 export interface DownloadClient {
   name: string;
@@ -53,14 +54,14 @@ export interface DownloadSourcePlan {
 
 /** 只接受非数组对象，错误回执不推进任何字段。 */
 function checkedObject(raw: Object): Record<string, Object> {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) { throw new Error('任务响应格式无效'); }
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) { throw new Error(moviePilotCoreText('任务响应格式无效')); }
   return raw as Record<string, Object>;
 }
 
 /** 允许服务端省略未识别的内容路径和根目录。 */
 function optionalText(value: Object): string | null {
   if (value === undefined || value === null) { return null; }
-  if (typeof value !== 'string') { throw new Error('归类路径无效'); }
+  if (typeof value !== 'string') { throw new Error(moviePilotCoreText('归类路径无效')); }
   return value;
 }
 
@@ -87,19 +88,19 @@ export class DownloadTaskSettings {
       item['downloader'] === target.downloader && item['hash'] === target.hash);
     if (!editableDownload(target) || matches.length !== 1 || rows.length !== 1 ||
       !fields.some((key: string): boolean => rows[0][key] !== undefined)) {
-      throw new Error('任务或下载器信息不完整');
+      throw new Error(moviePilotCoreText('任务或下载器信息不完整'));
     }
     this.target = { owner: target.owner, hash: target.hash, downloader: target.downloader };
     this.client = matches[0].type.trim().toLowerCase();
-    if (!['qbittorrent', 'transmission', 'rtorrent'].includes(this.client)) { throw new Error('下载器不支持编辑'); }
+    if (!['qbittorrent', 'transmission', 'rtorrent'].includes(this.client)) { throw new Error(moviePilotCoreText('下载器不支持编辑')); }
     for (const key of fields) {
       const value = rows[0][key];
       if (!this.supports(key) || key === 'tags' || key === 'trackers' || value === null || value === undefined) { continue; }
       if (limits.includes(key)) {
-        if (typeof value !== 'number' || !validNumber(key, value)) { throw new Error('任务限额格式错误'); }
+        if (typeof value !== 'number' || !validNumber(key, value)) { throw new Error(moviePilotCoreText('任务限额格式错误')); }
         this.baseline[key] = value;
       } else {
-        if (typeof value !== 'string') { throw new Error('任务设置格式错误'); }
+        if (typeof value !== 'string') { throw new Error(moviePilotCoreText('任务设置格式错误')); }
         this.baseline[key] = value.trim();
       }
       this.draft[key] = String(value);
@@ -125,11 +126,11 @@ export class DownloadTaskSettings {
     const text = (this.draft[key] ?? '').trim();
     if (!text || !this.supports(key)) { return ''; }
     if (limits.includes(key)) {
-      if (text.length > 128 || !/^[0-9eE.+-]+$/.test(text) || !Number.isFinite(Number(text))) { return '请输入有效数字'; }
+      if (text.length > 128 || !/^[0-9eE.+-]+$/.test(text) || !Number.isFinite(Number(text))) { return moviePilotCoreText('请输入有效数字'); }
       if (!validNumber(key, Number(text))) { return key === 'seeding_time_limit' ? '请输入整数分钟' : '限速不能为负数'; }
     }
     if (key === 'trackers' && additions(key, text).some((address: string): boolean =>
-      !/^(https?|udp):[/][/][^/?:#\s]+(:[0-9]+)?([/?#]\S*)?$/i.test(address))) { return '每行填写一个 HTTP、HTTPS 或 UDP 地址'; }
+      !/^(https?|udp):[/][/][^/?:#\s]+(:[0-9]+)?([/?#]\S*)?$/i.test(address))) { return moviePilotCoreText('每行填写一个 HTTP、HTTPS 或 UDP 地址'); }
     return '';
   }
 
@@ -161,7 +162,7 @@ export class DownloadTaskSettings {
   private result(envelope: Record<string, Object>): Record<string, Object> {
     const row = checkedObject(envelope['data']);
     if (typeof envelope['success'] !== 'boolean' || row['downloader'] !== this.target.downloader ||
-      row['hash'] !== this.target.hash) { throw new Error('任务回执不匹配'); }
+      row['hash'] !== this.target.hash) { throw new Error(moviePilotCoreText('任务回执不匹配')); }
     return row;
   }
 
@@ -169,7 +170,7 @@ export class DownloadTaskSettings {
   accept(submission: DownloadSubmission, envelope: Record<string, Object>): string[] {
     const data = this.result(envelope);
     if (this.pending !== submission || submission.revision !== this.revision || !Array.isArray(data['results'])) {
-      throw new Error('任务回执已过期或无效');
+      throw new Error(moviePilotCoreText('任务回执已过期或无效'));
     }
     const changes = JSON.parse(submission.body) as Record<string, Object>;
     const keys = Object.keys(changes).filter((key: string): boolean => key !== 'downloader');
@@ -180,12 +181,12 @@ export class DownloadTaskSettings {
       const result = checkedObject(raw);
       const op = result['operation'];
       if (typeof op !== 'string' || !expected.has(op) || returned.has(op) || typeof result['success'] !== 'boolean') {
-        throw new Error('任务操作回执无效');
+        throw new Error(moviePilotCoreText('任务操作回执无效'));
       }
       returned.add(op);
       if (result['success'] === true) { confirmed.add(op); }
     }
-    if (!envelope['success'] && confirmed.size === expected.size) { throw new Error('任务回执冲突'); }
+    if (!envelope['success'] && confirmed.size === expected.size) { throw new Error(moviePilotCoreText('任务回执冲突')); }
     for (const key of keys) {
       if (!confirmed.has(limits.includes(key) ? 'limits' : key)) { continue; }
       const value = changes[key];
@@ -216,7 +217,7 @@ export class DownloadTaskSettings {
     const text = category.trim();
     if (this.pathEdited() || (plan && (this.preview !== plan || plan.revision !== this.revision ||
       !plan.changed || plan.category !== text || plan.rename !== rename))) {
-      throw new Error('请先保存路径或重新预览');
+      throw new Error(moviePilotCoreText('请先保存路径或重新预览'));
     }
     const payload: Record<string, Object | null> = {};
     payload['downloader'] = this.target.downloader;
@@ -248,7 +249,7 @@ export class DownloadTaskSettings {
       typeof current !== 'string' || !current.trim() || typeof target !== 'string' || !target.trim() ||
       typeof changed !== 'boolean' || typeof executed !== 'boolean' || (!changed && current !== target) ||
       payload['execute'] !== (plan !== undefined) || (!plan && executed)) {
-      throw new Error('归类结果不完整或已失效');
+      throw new Error(moviePilotCoreText('归类结果不完整或已失效'));
     }
     const result: DownloadSourcePlan = {
       resolved: optionalText(row['category']),
@@ -259,7 +260,7 @@ export class DownloadTaskSettings {
     if (plan) {
       if (target !== plan.target || changed !== executed || (executed &&
         (current !== plan.current || content !== plan.content || root !== plan.root))) {
-        throw new Error('归类结果与预览不一致');
+        throw new Error(moviePilotCoreText('归类结果与预览不一致'));
       }
       this.baseline['save_path'] = target;
       this.draft['save_path'] = target;

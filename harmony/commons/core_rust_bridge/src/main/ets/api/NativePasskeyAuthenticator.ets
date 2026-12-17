@@ -3,6 +3,7 @@ import { util } from '@kit.ArkTS';
 import { fido2 } from '@kit.OnlineAuthenticationKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
+import { moviePilotCoreText } from './CoreText';
 /** 后端发送的无填充 Base64URL 凭据描述。 */
 interface NativeCredentialDescriptorJson {
   type: string;
@@ -42,10 +43,10 @@ export class NativePasskeyAuthenticator {
 
   /** 将系统适配层稳定错误码映射为操作指引，不透出原始系统响应或凭据。 */
   static errorMessage(code: string): string {
-    if (code === 'unsupported') { return '当前设备不支持原生通行密钥，请使用 HarmonyOS 6.0 及以上系统。'; }
-    if (code === 'expired') { return '通行密钥验证已过期，请重新尝试。'; }
-    if (code === 'invalid') { return '实例认证选项无效，请检查实例入口配置。'; }
-    return '系统通行密钥验证失败，请检查 App 域名关联和系统密码管理器后重试。';
+    if (code === 'unsupported') { return moviePilotCoreText('当前设备不支持原生通行密钥，请使用 HarmonyOS 6.0 及以上系统。'); }
+    if (code === 'expired') { return moviePilotCoreText('通行密钥验证已过期，请重新尝试。'); }
+    if (code === 'invalid') { return moviePilotCoreText('实例认证选项无效，请检查实例入口配置。'); }
+    return moviePilotCoreText('系统通行密钥验证失败，请检查 App 域名关联和系统密码管理器后重试。');
   }
 
   /** 把当前实例的一次性选项交给系统认证器，并返回标准 WebAuthn JSON。 */

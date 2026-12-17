@@ -4,6 +4,7 @@
 export interface PluginMarketFacetItem {
   pluginAuthor: string;
   pluginLabel?: string;
+  pluginLabelI18n?: string;
   repoUrl?: string;
 }
 
@@ -114,7 +115,7 @@ export function pluginMarketAuthorOptions(items: PluginMarketFacetItem[]): Plugi
 export function pluginMarketLabelOptions(items: PluginMarketFacetItem[]): PluginMarketFacetOption[] {
   const values: string[] = [];
   for (let i = 0; i < items.length; i += 1) {
-    const labels = parseHarmonyPluginLabels(items[i].pluginLabel);
+    const labels = parseHarmonyPluginLabels(items[i].pluginLabelI18n || items[i].pluginLabel);
     for (let j = 0; j < labels.length; j += 1) {
       values.push(labels[j]);
     }
@@ -169,7 +170,7 @@ export function filterPluginMarketItems<T extends PluginMarketFacetItem>(
   return items.filter((item: T): boolean => {
     const authorMatch = authors.size === 0 || parseHarmonyPluginAuthors(item.pluginAuthor)
       .some((value: string) => authors.has(value));
-    const labelMatch = labels.size === 0 || parseHarmonyPluginLabels(item.pluginLabel)
+    const labelMatch = labels.size === 0 || parseHarmonyPluginLabels(item.pluginLabelI18n || item.pluginLabel)
       .some((value: string) => labels.has(value));
     const repositoryMatch = repositories.size === 0 || repositories.has(pluginMarketRepositoryKey(item.repoUrl));
     return authorMatch && labelMatch && repositoryMatch;

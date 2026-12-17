@@ -4,7 +4,8 @@ import {
   MpChannelSettings,
   MpInteractionMatch,
   MpNotificationRule,
-  MpNotificationSwitchItem
+  MpNotificationSwitchItem,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 
 /** 共享渠道连接平台配置字段描述。 */
@@ -214,36 +215,36 @@ export function providerConnectionFields(provider: string, wechatMode: string = 
   if (provider === 'wechat') {
     if (wechatMode === 'bot') {
       return [
-        { key: 'WECHAT_BOT_ID', label: '机器人 ID', placeholder: '企业微信智能机器人 ID', secret: false, isBoolean: false, isNumber: false },
-        { key: 'WECHAT_BOT_SECRET', label: '机器人 Secret', placeholder: '企业微信智能机器人密钥', secret: true, isBoolean: false, isNumber: false },
-        { key: 'WECHAT_BOT_WS_URL', label: 'WebSocket 地址', placeholder: 'wss://openws.work.weixin.qq.com', secret: false, isBoolean: false, isNumber: false }
+        { key: 'WECHAT_BOT_ID', label: moviePilotCoreText('机器人 ID'), placeholder: moviePilotCoreText('企业微信智能机器人 ID'), secret: false, isBoolean: false, isNumber: false },
+        { key: 'WECHAT_BOT_SECRET', label: moviePilotCoreText('机器人 Secret'), placeholder: moviePilotCoreText('企业微信智能机器人密钥'), secret: true, isBoolean: false, isNumber: false },
+        { key: 'WECHAT_BOT_WS_URL', label: moviePilotCoreText('WebSocket 地址'), placeholder: 'wss://openws.work.weixin.qq.com', secret: false, isBoolean: false, isNumber: false }
       ];
     }
     return [
-      { key: 'WECHAT_CORPID', label: '企业 ID (CorpID)', placeholder: 'wwxxxxxxxxxxxxxxxx', secret: false, isBoolean: false, isNumber: false },
-      { key: 'WECHAT_APP_ID', label: '应用 AgentID', placeholder: '1000002', secret: false, isBoolean: false, isNumber: false },
-      { key: 'WECHAT_APP_SECRET', label: '应用 Secret', placeholder: '应用密钥', secret: true, isBoolean: false, isNumber: false },
-      { key: 'WECHAT_PROXY', label: '代理地址', placeholder: 'https://qyapi.weixin.qq.com', secret: false, isBoolean: false, isNumber: false },
-      { key: 'WECHAT_TOKEN', label: '回调 Token', placeholder: '选填，交互回调 Token', secret: true, isBoolean: false, isNumber: false },
-      { key: 'WECHAT_ENCODING_AESKEY', label: 'EncodingAESKey', placeholder: '选填，回调加密密钥', secret: true, isBoolean: false, isNumber: false }
+      { key: 'WECHAT_CORPID', label: moviePilotCoreText('企业 ID (CorpID)'), placeholder: 'wwxxxxxxxxxxxxxxxx', secret: false, isBoolean: false, isNumber: false },
+      { key: 'WECHAT_APP_ID', label: moviePilotCoreText('应用 AgentID'), placeholder: '1000002', secret: false, isBoolean: false, isNumber: false },
+      { key: 'WECHAT_APP_SECRET', label: moviePilotCoreText('应用 Secret'), placeholder: moviePilotCoreText('应用密钥'), secret: true, isBoolean: false, isNumber: false },
+      { key: 'WECHAT_PROXY', label: moviePilotCoreText('代理地址'), placeholder: 'https://qyapi.weixin.qq.com', secret: false, isBoolean: false, isNumber: false },
+      { key: 'WECHAT_TOKEN', label: moviePilotCoreText('回调 Token'), placeholder: moviePilotCoreText('选填，交互回调 Token'), secret: true, isBoolean: false, isNumber: false },
+      { key: 'WECHAT_ENCODING_AESKEY', label: 'EncodingAESKey', placeholder: moviePilotCoreText('选填，回调加密密钥'), secret: true, isBoolean: false, isNumber: false }
     ];
   }
   if (provider === 'wechatclawbot') {
     return [
-      { key: 'WECHATCLAWBOT_BASE_URL', label: '接口地址', placeholder: 'https://ilinkai.weixin.qq.com', secret: false, isBoolean: false, isNumber: false },
-      { key: 'WECHATCLAWBOT_POLL_TIMEOUT', label: '轮询超时（秒）', placeholder: '25', secret: false, isBoolean: false, isNumber: true }
+      { key: 'WECHATCLAWBOT_BASE_URL', label: moviePilotCoreText('接口地址'), placeholder: 'https://ilinkai.weixin.qq.com', secret: false, isBoolean: false, isNumber: false },
+      { key: 'WECHATCLAWBOT_POLL_TIMEOUT', label: moviePilotCoreText('轮询超时（秒）'), placeholder: '25', secret: false, isBoolean: false, isNumber: true }
     ];
   }
   if (provider === 'feishu') {
     return [
       { key: 'FEISHU_APP_ID', label: 'App ID', placeholder: 'cli_xxxxxxxx', secret: false, isBoolean: false, isNumber: false },
-      { key: 'FEISHU_APP_SECRET', label: 'App Secret', placeholder: '飞书应用密钥', secret: true, isBoolean: false, isNumber: false }
+      { key: 'FEISHU_APP_SECRET', label: 'App Secret', placeholder: moviePilotCoreText('飞书应用密钥'), secret: true, isBoolean: false, isNumber: false }
     ];
   }
   if (provider === 'telegram') {
     return [
       { key: 'TELEGRAM_TOKEN', label: 'Bot Token', placeholder: '123456:ABC-DEF...', secret: true, isBoolean: false, isNumber: false },
-      { key: 'API_URL', label: '自定义 API 地址', placeholder: '选填，默认 https://api.telegram.org', secret: false, isBoolean: false, isNumber: false }
+      { key: 'API_URL', label: moviePilotCoreText('自定义 API 地址'), placeholder: moviePilotCoreText('选填，默认 https://api.telegram.org'), secret: false, isBoolean: false, isNumber: false }
     ];
   }
   if (provider === 'slack') {
@@ -254,38 +255,38 @@ export function providerConnectionFields(provider: string, wechatMode: string = 
   }
   if (provider === 'discord') {
     return [
-      { key: 'DISCORD_BOT_TOKEN', label: 'Bot Token', placeholder: 'Discord 机器人令牌', secret: true, isBoolean: false, isNumber: false }
+      { key: 'DISCORD_BOT_TOKEN', label: 'Bot Token', placeholder: moviePilotCoreText('Discord 机器人令牌'), secret: true, isBoolean: false, isNumber: false }
     ];
   }
   if (provider === 'synologychat') {
     return [
       { key: 'SYNOLOGYCHAT_WEBHOOK', label: 'Webhook URL', placeholder: 'https://nas/webapi/entry.cgi?...', secret: false, isBoolean: false, isNumber: false },
-      { key: 'SYNOLOGYCHAT_TOKEN', label: '回调令牌', placeholder: '选填，交互验证令牌', secret: true, isBoolean: false, isNumber: false },
-      { key: 'SYNOLOGYCHAT_DETAIL_LINK', label: '消息附带详情链接', placeholder: '', secret: false, isBoolean: true, isNumber: false }
+      { key: 'SYNOLOGYCHAT_TOKEN', label: moviePilotCoreText('回调令牌'), placeholder: moviePilotCoreText('选填，交互验证令牌'), secret: true, isBoolean: false, isNumber: false },
+      { key: 'SYNOLOGYCHAT_DETAIL_LINK', label: moviePilotCoreText('消息附带详情链接'), placeholder: '', secret: false, isBoolean: true, isNumber: false }
     ];
   }
   if (provider === 'dingtalk') {
     return [
       { key: 'DINGTALK_WEBHOOK', label: 'Webhook URL', placeholder: 'https://oapi.dingtalk.com/robot/send?...', secret: false, isBoolean: false, isNumber: false },
-      { key: 'DINGTALK_SECRET', label: '加签密钥', placeholder: 'SEC...', secret: true, isBoolean: false, isNumber: false }
+      { key: 'DINGTALK_SECRET', label: moviePilotCoreText('加签密钥'), placeholder: 'SEC...', secret: true, isBoolean: false, isNumber: false }
     ];
   }
   if (provider === 'vocechat') {
     return [
-      { key: 'VOCECHAT_HOST', label: '服务地址', placeholder: 'https://vocechat.example.com', secret: false, isBoolean: false, isNumber: false },
-      { key: 'VOCECHAT_API_KEY', label: 'API Key', placeholder: '机器人 API Key', secret: true, isBoolean: false, isNumber: false }
+      { key: 'VOCECHAT_HOST', label: moviePilotCoreText('服务地址'), placeholder: 'https://vocechat.example.com', secret: false, isBoolean: false, isNumber: false },
+      { key: 'VOCECHAT_API_KEY', label: 'API Key', placeholder: moviePilotCoreText('机器人 API Key'), secret: true, isBoolean: false, isNumber: false }
     ];
   }
   if (provider === 'qqbot') {
     return [
-      { key: 'QQ_APP_ID', label: 'AppID', placeholder: 'QQ 开放平台 AppID', secret: false, isBoolean: false, isNumber: false },
-      { key: 'QQ_APP_SECRET', label: 'AppSecret', placeholder: 'QQ 开放平台密钥', secret: true, isBoolean: false, isNumber: false }
+      { key: 'QQ_APP_ID', label: 'AppID', placeholder: moviePilotCoreText('QQ 开放平台 AppID'), secret: false, isBoolean: false, isNumber: false },
+      { key: 'QQ_APP_SECRET', label: 'AppSecret', placeholder: moviePilotCoreText('QQ 开放平台密钥'), secret: true, isBoolean: false, isNumber: false }
     ];
   }
   if (provider === 'apppush') {
     return [
-      { key: 'PUSH_SERVER_URL', label: '推送中继服务地址', placeholder: '留空使用官方推送服务', secret: false, isBoolean: false, isNumber: false },
-      { key: 'PUSH_RELAY_KEY', label: '手动中继密钥（选填）', placeholder: '自建推送中继时填写', secret: true, isBoolean: false, isNumber: false }
+      { key: 'PUSH_SERVER_URL', label: moviePilotCoreText('推送中继服务地址'), placeholder: moviePilotCoreText('留空使用官方推送服务'), secret: false, isBoolean: false, isNumber: false },
+      { key: 'PUSH_RELAY_KEY', label: moviePilotCoreText('手动中继密钥（选填）'), placeholder: moviePilotCoreText('自建推送中继时填写'), secret: true, isBoolean: false, isNumber: false }
     ];
   }
   return [];
@@ -367,22 +368,22 @@ export function buildEditableProviderConfig(
 
 /** 投递目标类型的中文标签。 */
 export function notificationTargetKindLabel(kind: string): string {
-  if (kind === 'bound') { return '已绑定成员'; }
-  if (kind === 'account') { return '指定账号'; }
-  if (kind === 'user') { return '指定用户'; }
-  if (kind === 'conversation') { return '指定群组/会话'; }
-  if (kind === 'webhook') { return 'Webhook 默认'; }
-  if (kind === 'all') { return '全体成员'; }
-  if (kind === 'review') { return '待确认'; }
+  if (kind === 'bound') { return moviePilotCoreText('已绑定成员'); }
+  if (kind === 'account') { return moviePilotCoreText('指定账号'); }
+  if (kind === 'user') { return moviePilotCoreText('指定用户'); }
+  if (kind === 'conversation') { return moviePilotCoreText('指定群组/会话'); }
+  if (kind === 'webhook') { return moviePilotCoreText('Webhook 默认'); }
+  if (kind === 'all') { return moviePilotCoreText('全体成员'); }
+  if (kind === 'review') { return moviePilotCoreText('待确认'); }
   return kind;
 }
 
 /** 投递规则通知范围中文标签。 */
 export function notificationAudienceLabel(audience: string): string {
-  if (audience === 'admin') { return '仅管理员'; }
-  if (audience === 'user') { return '操作用户'; }
-  if (audience === 'all') { return '所有用户'; }
-  return '跟随全局';
+  if (audience === 'admin') { return moviePilotCoreText('仅管理员'); }
+  if (audience === 'user') { return moviePilotCoreText('操作用户'); }
+  if (audience === 'all') { return moviePilotCoreText('所有用户'); }
+  return moviePilotCoreText('跟随全局');
 }
 
 /** 按投递目标类型返回允许勾选的通知范围（与后端 `NotificationRule.validate_destination` 一致）。 */
@@ -429,9 +430,9 @@ export function isNotificationRuleValid(
 
 /** 交互匹配条件类型中文标签。 */
 export function interactionRuleKindLabel(kind: string): string {
-  if (kind === 'user') { return '指定用户'; }
-  if (kind === 'group') { return '指定群组'; }
-  if (kind === 'private') { return '私聊'; }
+  if (kind === 'user') { return moviePilotCoreText('指定用户'); }
+  if (kind === 'group') { return moviePilotCoreText('指定群组'); }
+  if (kind === 'private') { return moviePilotCoreText('私聊'); }
   return kind;
 }
 

@@ -282,6 +282,7 @@ export struct NativeTopStatusBarBlur {
  */
 @Component
 export struct NativeBackHeader {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @StorageLink(HarmonyAppearanceStore.KEY_DYNAMIC_LIGHT) dynamicLight: boolean = true;
@@ -323,18 +324,18 @@ export struct NativeBackHeader {
         this.dynamicLight
       ))
       .hoverEffect(HoverEffect.Highlight)
-      .accessibilityText(this.backAccessibility)
+      .accessibilityText(harmonyText(this.locale, this.getUIContext(), this.backAccessibility))
       .onClick(() => this.onBack())
 
       Column({ space: 1 }) {
-        Text(this.title)
+        Text(harmonyText(this.locale, this.getUIContext(), this.title))
           .fontSize(this.isCompact() ? 18 : 20)
           .fontWeight(FontWeight.Bold)
           .fontColor(mpPrimaryText(this.isDark))
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
         if (this.subtitle.length > 0) {
-          Text(this.subtitle)
+          Text(harmonyText(this.locale, this.getUIContext(), this.subtitle))
             .fontSize(11)
             .fontColor(mpSecondaryText(this.isDark))
             .maxLines(1)
@@ -362,7 +363,7 @@ export struct NativeBackHeader {
           this.dynamicLight
         ))
         .hoverEffect(HoverEffect.Highlight)
-        .accessibilityText(this.secondaryAccessibility)
+        .accessibilityText(harmonyText(this.locale, this.getUIContext(), this.secondaryAccessibility))
         .onClick(() => this.onSecondaryClick())
       }
 
@@ -384,10 +385,10 @@ export struct NativeBackHeader {
           this.dynamicLight
         ))
         .hoverEffect(HoverEffect.Highlight)
-        .accessibilityText(this.trailingAccessibility)
+        .accessibilityText(harmonyText(this.locale, this.getUIContext(), this.trailingAccessibility))
         .onClick(() => this.onTrailingClick())
       } else if (this.trailingText.length > 0) {
-        Button(this.trailingText)
+        Button(harmonyText(this.locale, this.getUIContext(), this.trailingText))
           .fontSize(13)
           .fontWeight(FontWeight.Bold)
           .fontColor(this.trailingPrimary ? Color.White : mpPrimaryText(this.isDark))
@@ -424,6 +425,7 @@ export struct NativeBackHeader {
  */
 @Component
 export struct HarmonyPageHeader {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @StorageLink(HarmonyAppearanceStore.KEY_DYNAMIC_LIGHT) dynamicLight: boolean = true;
@@ -473,7 +475,7 @@ export struct HarmonyPageHeader {
       this.dynamicLight
     ))
     .hoverEffect(HoverEffect.Highlight)
-    .accessibilityText(a11yText)
+    .accessibilityText(harmonyText(this.locale, this.getUIContext(), a11yText))
     .onClick(() => onTap())
   }
 
@@ -502,14 +504,14 @@ export struct HarmonyPageHeader {
         .width('100%')
 
         Column({ space: 2 }) {
-          Text(this.title)
+          Text(harmonyText(this.locale, this.getUIContext(), this.title))
             .fontSize(this.isCompact() ? 18 : 20)
             .fontWeight(FontWeight.Bold)
             .fontColor(mpPrimaryText(this.isDark))
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
           if (this.subtitle.length > 0 && !this.isCompact()) {
-            Text(this.subtitle)
+            Text(harmonyText(this.locale, this.getUIContext(), this.subtitle))
               .fontSize(11.5)
               .fontColor(mpSecondaryText(this.isDark))
               .maxLines(1)
@@ -584,6 +586,7 @@ export struct HarmonyPageHeader {
  */
 @Component
 export struct HarmonyPillTabBar {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @Prop tabs: string[] = [];
@@ -613,7 +616,7 @@ export struct HarmonyPillTabBar {
   pillButton(label: string, idx: number, equalWidth: boolean) {
     Column({ space: 5 }) {
       Row() {
-        Text(label)
+        Text(harmonyText(this.locale, this.getUIContext(), label))
           .fontSize(equalWidth && this.tabs.length >= 3 ? 13.5 : 14)
           .fontWeight(this.selectedIndex === idx ? FontWeight.Bold : FontWeight.Medium)
           .fontColor(this.selectedIndex === idx ? Color.White : mpSecondaryText(this.isDark))
@@ -634,7 +637,7 @@ export struct HarmonyPillTabBar {
       .animation({ duration: HarmonyMotionTokens.DURATION_SHORT, curve: HarmonyMotionTokens.CURVE_STANDARD })
       .hoverEffect(HoverEffect.Highlight)
       .focusable(true)
-      .accessibilityText(`${label}${this.selectedIndex === idx ? '，已选中' : ''}`)
+      .accessibilityText(this.selectedIndex === idx ? harmonyText(this.locale, this.getUIContext(), '%@，已选中', harmonyText(this.locale, this.getUIContext(), label)) : harmonyText(this.locale, this.getUIContext(), label))
       .onClick(() => this.onSelect(idx))
 
       Column()
@@ -696,6 +699,7 @@ export struct HarmonyUnderlineTabBar {
  */
 @Component
 export struct HarmonySegmentedSwitch {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @Prop options: string[] = [];
@@ -706,7 +710,7 @@ export struct HarmonySegmentedSwitch {
     Row({ space: 2 }) {
       ForEach(this.options, (label: string, idx: number) => {
         Row() {
-          Text(label)
+          Text(harmonyText(this.locale, this.getUIContext(), label))
             .fontSize(13)
             .fontWeight(this.selectedIndex === idx ? FontWeight.Bold : FontWeight.Medium)
             .fontColor(this.selectedIndex === idx ? Color.White : mpSecondaryText(this.isDark))
@@ -721,7 +725,7 @@ export struct HarmonySegmentedSwitch {
         .animation({ duration: HarmonyMotionTokens.DURATION_SHORT, curve: HarmonyMotionTokens.CURVE_STANDARD })
         .hoverEffect(HoverEffect.Highlight)
         .focusable(true)
-        .accessibilityText(`${label}${this.selectedIndex === idx ? '，已选中' : ''}`)
+        .accessibilityText(this.selectedIndex === idx ? harmonyText(this.locale, this.getUIContext(), '%@，已选中', harmonyText(this.locale, this.getUIContext(), label)) : harmonyText(this.locale, this.getUIContext(), label))
         .onClick(() => this.onSelect(idx))
       })
     }
@@ -738,6 +742,7 @@ export struct HarmonySegmentedSwitch {
  */
 @Component
 export struct HarmonySheetHeader {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @Prop title: string = '';
@@ -750,13 +755,13 @@ export struct HarmonySheetHeader {
   build() {
     Row() {
       if (this.cancelText.length > 0) {
-        Text(this.cancelText)
+        Text(harmonyText(this.locale, this.getUIContext(), this.cancelText))
           .fontSize(14)
           .fontColor(mpSecondaryText(this.isDark))
           .padding({ top: 6, bottom: 6, right: 12 })
           .onClick(() => this.onCancel())
       }
-      Text(this.title)
+      Text(harmonyText(this.locale, this.getUIContext(), this.title))
         .fontSize(17)
         .fontWeight(FontWeight.Bold)
         .fontColor(mpPrimaryText(this.isDark))
@@ -765,7 +770,7 @@ export struct HarmonySheetHeader {
         .textOverflow({ overflow: TextOverflow.Ellipsis })
         .layoutWeight(1)
       if (this.actionText.length > 0) {
-        Button(this.actionText)
+        Button(harmonyText(this.locale, this.getUIContext(), this.actionText))
           .height(34)
           .padding({ left: 14, right: 14 })
           .borderRadius(17)
@@ -1815,6 +1820,7 @@ export struct NativeAdaptiveBadge {
  */
 @Component
 export struct NativeAdaptivePill {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @Prop title: string = '';
@@ -1824,7 +1830,7 @@ export struct NativeAdaptivePill {
 
   build() {
     Row({ space: 4 }) {
-      Text(this.title)
+      Text(harmonyText(this.locale, this.getUIContext(), this.title))
         .fontSize(13)
         .fontWeight(this.selected ? FontWeight.Medium : FontWeight.Regular)
         .fontColor(this.selected ? Color.White : mpPrimaryText(this.isDark))
@@ -1840,7 +1846,7 @@ export struct NativeAdaptivePill {
       .animation({ duration: HarmonyMotionTokens.DURATION_INSTANT, curve: HarmonyMotionTokens.CURVE_STANDARD })
       .hoverEffect(HoverEffect.Highlight)
       .focusable(true)
-      .accessibilityText(`${this.title}${this.selected ? '，已选中' : ''}`)
+      .accessibilityText(this.selected ? harmonyText(this.locale, this.getUIContext(), '%@，已选中', harmonyText(this.locale, this.getUIContext(), this.title)) : harmonyText(this.locale, this.getUIContext(), this.title))
       .onClick(() => this.onTap())
   }
 }

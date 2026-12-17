@@ -2436,7 +2436,7 @@ export struct HarmonySitesPage {
                   HarmonyFormDivider()
                   HarmonyFormValueRow({
                     label: harmonyText(this.locale, this.getUIContext(), '代理 / 仿真'),
-                    value: `${this.selectedSite.proxy ? '开启代理' : '直连'} · ${this.selectedSite.render ? '仿真渲染' : '标准请求'}`,
+                    value: harmonyText(this.locale, this.getUIContext(), '%@ · %@', harmonyText(this.locale, this.getUIContext(), this.selectedSite.proxy ? '开启代理' : '直连'), harmonyText(this.locale, this.getUIContext(), this.selectedSite.render ? '仿真渲染' : '标准请求')),
                     showChevron: false
                   })
                 }.width('100%')

@@ -9,6 +9,7 @@ import { media } from '@kit.MediaKit';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 import { HarmonyPluginDeviceUiGate, HarmonyPluginDeviceUiLease } from './HarmonyPluginDeviceUiGate';
 
+import { moviePilotCoreText } from '@moviepilot/core_rust_bridge';
 /** 选择器统一错误，保留调用方能够区分的失败原因。 */
 export class HarmonyPluginPickerFailure extends Error {
   code: string;
@@ -174,13 +175,13 @@ export class HarmonyPluginPickerService {
     try {
       const options = this.parse(method, requestId, payload);
       if (this.closed || !this.isOwnerCurrent()) {
-        throw new HarmonyPluginPickerFailure('HOST_DISPOSED', 410, '选择器所属插件已关闭');
+        throw new HarmonyPluginPickerFailure('HOST_DISPOSED', 410, moviePilotCoreText('选择器所属插件已关闭'));
       }
-      if (this.pending) { throw new HarmonyPluginPickerFailure('PICKER_BUSY', 409, '已有打开的媒体或文件选择器'); }
+      if (this.pending) { throw new HarmonyPluginPickerFailure('PICKER_BUSY', 409, moviePilotCoreText('已有打开的媒体或文件选择器')); }
       const context = this.getContext();
-      if (!context) { throw new HarmonyPluginPickerFailure('PICKER_FAILED', 500, '当前界面无法打开选择器'); }
+      if (!context) { throw new HarmonyPluginPickerFailure('PICKER_FAILED', 500, moviePilotCoreText('当前界面无法打开选择器')); }
       const lease = this.gate.acquire(this.owner, 'sdkPicker');
-      if (!lease) { throw new HarmonyPluginPickerFailure('PICKER_BUSY', 409, '已有设备界面正在使用'); }
+      if (!lease) { throw new HarmonyPluginPickerFailure('PICKER_BUSY', 409, moviePilotCoreText('已有设备界面正在使用')); }
       pending = { token: ++this.nextToken, requestId, context, lease, deliver: null };
       this.pending = pending;
       // 文件过滤的可表达性也在打开系统界面之前确认。
@@ -232,27 +233,27 @@ export class HarmonyPluginPickerService {
     };
     const copies: string[] = [];
     try {
-      if (this.closed || !this.isOwnerCurrent()) { throw new HarmonyPluginPickerFailure('HOST_DISPOSED', 410, '上传页面已关闭'); }
+      if (this.closed || !this.isOwnerCurrent()) { throw new HarmonyPluginPickerFailure('HOST_DISPOSED', 410, moviePilotCoreText('上传页面已关闭')); }
       const mode = selector.getMode();
-      if (mode !== 0 && mode !== 1) { throw new HarmonyPluginPickerFailure('UNSUPPORTED_PARAMETER', 400, '此上传入口不支持选择目录或保存文件'); }
+      if (mode !== 0 && mode !== 1) { throw new HarmonyPluginPickerFailure('UNSUPPORTED_PARAMETER', 400, moviePilotCoreText('此上传入口不支持选择目录或保存文件')); }
       const accepts = selector.getAcceptType().filter((entry: string): boolean => entry.length > 0);
       const payload: Record<string, Object> = { 'accept': accepts, 'multiple': mode === 1, 'includeBase64': false };
       const options = this.parse('device.pickFile', 'html-upload', payload);
       const capture = selector.isCapture();
       if (capture) {
-        if (mode === 1) { throw new HarmonyPluginPickerFailure('UNSUPPORTED_PARAMETER', 400, '相机上传只支持拍摄一个文件'); }
+        if (mode === 1) { throw new HarmonyPluginPickerFailure('UNSUPPORTED_PARAMETER', 400, moviePilotCoreText('相机上传只支持拍摄一个文件')); }
         const imageOnly = accepts.length > 0 && accepts.every((entry: string): boolean => entry.toLowerCase().startsWith('image/'));
         const videoOnly = accepts.length > 0 && accepts.every((entry: string): boolean => entry.toLowerCase().startsWith('video/'));
-        if (!imageOnly && !videoOnly) { throw new HarmonyPluginPickerFailure('UNSUPPORTED_PARAMETER', 400, '相机上传需要明确的图片或视频类型'); }
+        if (!imageOnly && !videoOnly) { throw new HarmonyPluginPickerFailure('UNSUPPORTED_PARAMETER', 400, moviePilotCoreText('相机上传需要明确的图片或视频类型')); }
         options.source = 'camera';
         options.mediaType = imageOnly ? 'image' : 'video';
       }
-      if (this.pending) { throw new HarmonyPluginPickerFailure('PICKER_BUSY', 409, '已有选择器正在使用'); }
+      if (this.pending) { throw new HarmonyPluginPickerFailure('PICKER_BUSY', 409, moviePilotCoreText('已有选择器正在使用')); }
       const context = this.getContext();
-      if (!context) { throw new HarmonyPluginPickerFailure('PICKER_FAILED', 500, '当前页面无法打开选择器'); }
+      if (!context) { throw new HarmonyPluginPickerFailure('PICKER_FAILED', 500, moviePilotCoreText('当前页面无法打开选择器')); }
       const suffixes = capture ? [] : this.suffixFilters(options.accept);
       const lease = this.gate.acquire(this.owner, 'htmlPicker');
-      if (!lease) { throw new HarmonyPluginPickerFailure('PICKER_BUSY', 409, '扫码或选择器正在使用，请稍后重试'); }
+      if (!lease) { throw new HarmonyPluginPickerFailure('PICKER_BUSY', 409, moviePilotCoreText('扫码或选择器正在使用，请稍后重试')); }
       pending = { token: ++this.nextToken, requestId: 'html-upload', context, lease, deliver };
       this.pending = pending;
       // capture 复用相机分支，但读文件仍按原 accept 验证，不能默默忽略类型。
@@ -280,7 +281,7 @@ export class HarmonyPluginPickerService {
       deliver(uris);
     } catch (error) {
       deliver([]);
-      if (!this.closed && this.isOwnerCurrent()) { feedback(this.failure(error, 'PICKER_FAILED', '打开上传选择器失败').message); }
+      if (!this.closed && this.isOwnerCurrent()) { feedback(this.failure(error, 'PICKER_FAILED', moviePilotCoreText('打开上传选择器失败')).message); }
     } finally {
       for (const path of copies) { this.removeTemporary(path); }
       if (selection?.temporaryPath) { this.removeTemporary(selection.temporaryPath); }
@@ -297,16 +298,16 @@ export class HarmonyPluginPickerService {
       ? ['source', 'mediaType', 'multiple', 'maxCount', 'includeBase64', 'requestId']
       : ['accept', 'multiple', 'includeBase64', 'requestId'];
     for (const key of Object.keys(payload)) {
-      if (allowed.indexOf(key) < 0) { throw new HarmonyPluginPickerFailure('INVALID_REQUEST', 400, `未知选择参数：${key}`); }
+      if (allowed.indexOf(key) < 0) { throw new HarmonyPluginPickerFailure('INVALID_REQUEST', 400, moviePilotCoreText('未知选择参数：%@', key)); }
     }
     if (payload['requestId'] !== undefined &&
       (typeof payload['requestId'] !== 'string' || (payload['requestId'] as string).length < 1 ||
         (payload['requestId'] as string).length > 128 || /[^!-~]/.test(payload['requestId'] as string) || payload['requestId'] !== requestId)) {
-      throw new HarmonyPluginPickerFailure('INVALID_REQUEST', 400, '选择请求标识不匹配');
+      throw new HarmonyPluginPickerFailure('INVALID_REQUEST', 400, moviePilotCoreText('选择请求标识不匹配'));
     }
     for (const key of ['multiple', 'includeBase64']) {
       if (payload[key] !== undefined && typeof payload[key] !== 'boolean') {
-        throw new HarmonyPluginPickerFailure('INVALID_REQUEST', 400, `${key} 必须为布尔值`);
+        throw new HarmonyPluginPickerFailure('INVALID_REQUEST', 400, moviePilotCoreText('%@ 必须为布尔值', key));
       }
     }
     const multiple = payload['multiple'] === true;
@@ -315,22 +316,22 @@ export class HarmonyPluginPickerService {
     const mediaType = payload['mediaType'] === undefined ? 'image' : payload['mediaType'];
     if (typeof source !== 'string' || ['camera', 'library'].indexOf(source as string) < 0 ||
       typeof mediaType !== 'string' || ['image', 'video', 'any'].indexOf(mediaType as string) < 0) {
-      throw new HarmonyPluginPickerFailure('INVALID_REQUEST', 400, '媒体来源或类型无效');
+      throw new HarmonyPluginPickerFailure('INVALID_REQUEST', 400, moviePilotCoreText('媒体来源或类型无效'));
     }
     const maxCount = payload['maxCount'] === undefined ? (multiple ? 9 : 1) : payload['maxCount'];
     if (typeof maxCount !== 'number' || !Number.isInteger(maxCount as number) ||
       (maxCount as number) < 1 || (maxCount as number) > 20) {
-      throw new HarmonyPluginPickerFailure('INVALID_REQUEST', 400, 'maxCount 必须是 1 至 20 的整数');
+      throw new HarmonyPluginPickerFailure('INVALID_REQUEST', 400, moviePilotCoreText('maxCount 必须是 1 至 20 的整数'));
     }
     const accept: string[] = [];
     if (payload['accept'] !== undefined) {
-      if (!Array.isArray(payload['accept'])) { throw new HarmonyPluginPickerFailure('INVALID_REQUEST', 400, 'accept 必须是字符串数组'); }
+      if (!Array.isArray(payload['accept'])) { throw new HarmonyPluginPickerFailure('INVALID_REQUEST', 400, moviePilotCoreText('accept 必须是字符串数组')); }
       const raw = payload['accept'] as Object[];
       for (const entry of raw) {
-        if (typeof entry !== 'string') { throw new HarmonyPluginPickerFailure('INVALID_REQUEST', 400, 'accept 项必须为字符串'); }
+        if (typeof entry !== 'string') { throw new HarmonyPluginPickerFailure('INVALID_REQUEST', 400, moviePilotCoreText('accept 项必须为字符串')); }
         const value = (entry as string).trim().toLowerCase();
         if (!/^(\.[a-z0-9][a-z0-9._+-]*|[a-z0-9!#$%&'+.^_`|~-]+\/(\*|[a-z0-9!#$%&'+.^_`|~-]+)|\*\/\*)$/.test(value)) {
-          throw new HarmonyPluginPickerFailure('INVALID_REQUEST', 400, 'accept 项必须为 MIME 或文件扩展名');
+          throw new HarmonyPluginPickerFailure('INVALID_REQUEST', 400, moviePilotCoreText('accept 项必须为 MIME 或文件扩展名'));
         }
         if (accept.indexOf(value) < 0) { accept.push(value); }
       }
@@ -352,10 +353,10 @@ export class HarmonyPluginPickerService {
           uniformTypeDescriptor.getTypeDescriptor(uniformTypeDescriptor.getUniformDataTypeByMIMEType(value));
         extensions = value.startsWith('.') ? [value] : descriptor ? descriptor.filenameExtensions : [];
       } catch {
-        throw new HarmonyPluginPickerFailure('UNSUPPORTED_PARAMETER', 400, '系统无法映射该文件类型');
+        throw new HarmonyPluginPickerFailure('UNSUPPORTED_PARAMETER', 400, moviePilotCoreText('系统无法映射该文件类型'));
       }
       if (extensions.length === 0) {
-        throw new HarmonyPluginPickerFailure('UNSUPPORTED_PARAMETER', 400, '系统无法映射该文件类型');
+        throw new HarmonyPluginPickerFailure('UNSUPPORTED_PARAMETER', 400, moviePilotCoreText('系统无法映射该文件类型'));
       }
       for (const extension of extensions) {
         const suffix = extension.startsWith('.') ? extension.toLowerCase() : `.${extension.toLowerCase()}`;
@@ -366,7 +367,7 @@ export class HarmonyPluginPickerService {
     // 单个逗号后缀组选项表达 OR，避免多个下拉选项默认只显示第一种类型。
     const combined = suffixes.join(',');
     if (combined.length > 100) {
-      throw new HarmonyPluginPickerFailure('UNSUPPORTED_PARAMETER', 400, '文件类型过滤超出系统范围');
+      throw new HarmonyPluginPickerFailure('UNSUPPORTED_PARAMETER', 400, moviePilotCoreText('文件类型过滤超出系统范围'));
     }
     return [combined];
   }
@@ -380,7 +381,7 @@ export class HarmonyPluginPickerService {
       return { uris, cameraType: '', temporaryPath: '' };
     }
     if (options.mediaType !== 'image' && !canIUse('SystemCapability.Multimedia.Media.AVMetadataExtractor')) {
-      throw new HarmonyPluginPickerFailure('UNSUPPORTED', 400, '当前设备不支持视频格式识别，请选择图片');
+      throw new HarmonyPluginPickerFailure('UNSUPPORTED', 400, moviePilotCoreText('当前设备不支持视频格式识别，请选择图片'));
     }
     if (options.source === 'library') {
       const filter = options.mediaType === 'image' ? photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE :
@@ -389,11 +390,11 @@ export class HarmonyPluginPickerService {
       return { uris: result.photoUris, cameraType: '', temporaryPath: '' };
     }
     if (HarmonyPluginPickerService.cameraAvailability(pending.context) === 'unsupported') {
-      throw new HarmonyPluginPickerFailure('UNSUPPORTED', 400, '当前设备不支持相机拍摄');
+      throw new HarmonyPluginPickerFailure('UNSUPPORTED', 400, moviePilotCoreText('当前设备不支持相机拍摄'));
     }
     const granted = await this.requestPermission('ohos.permission.CAMERA');
     this.assertCurrent(pending);
-    if (!granted) { throw new HarmonyPluginPickerFailure('PERMISSION_DENIED', 403, '未获得相机权限'); }
+    if (!granted) { throw new HarmonyPluginPickerFailure('PERMISSION_DENIED', 403, moviePilotCoreText('未获得相机权限')); }
     const types: cameraPicker.PickerMediaType[] = [];
     if (options.mediaType !== 'video') { types.push(cameraPicker.PickerMediaType.PHOTO); }
     if (options.mediaType !== 'image') { types.push(cameraPicker.PickerMediaType.VIDEO); }
@@ -407,9 +408,9 @@ export class HarmonyPluginPickerService {
         cameraPosition: camera.CameraPosition.CAMERA_POSITION_BACK, saveUri: fileUri.getUriFromPath(path)
       });
       if (result.resultCode !== 0 || result.resultUri.length === 0) {
-        throw new HarmonyPluginPickerFailure('PICKER_FAILED', 500, '相机未返回明确的成功结果');
+        throw new HarmonyPluginPickerFailure('PICKER_FAILED', 500, moviePilotCoreText('相机未返回明确的成功结果'));
       }
-      if (types.indexOf(result.mediaType) < 0) { throw new HarmonyPluginPickerFailure('TYPE_MISMATCH', 400, '相机返回的媒体类型不匹配'); }
+      if (types.indexOf(result.mediaType) < 0) { throw new HarmonyPluginPickerFailure('TYPE_MISMATCH', 400, moviePilotCoreText('相机返回的媒体类型不匹配')); }
       return { uris: [result.resultUri], cameraType: result.mediaType === cameraPicker.PickerMediaType.VIDEO ? 'video' : 'image', temporaryPath: path };
     } catch (error) {
       this.removeTemporary(path);
@@ -431,13 +432,13 @@ export class HarmonyPluginPickerService {
       predicates.equalTo(photoAccessHelper.PhotoKeys.URI, uri);
       result = await helper.getAssets({ fetchColumns: [], predicates });
       this.assertCurrent(pending);
-      if (result.getCount() !== 1) { throw new HarmonyPluginPickerFailure('READ_FAILED', 500, '无法获取所选媒体的准确元数据'); }
+      if (result.getCount() !== 1) { throw new HarmonyPluginPickerFailure('READ_FAILED', 500, moviePilotCoreText('无法获取所选媒体的准确元数据')); }
       const asset = await result.getFirstObject();
       this.assertCurrent(pending);
       const category = asset.photoType === photoAccessHelper.PhotoType.IMAGE ? 'image' :
         asset.photoType === photoAccessHelper.PhotoType.VIDEO ? 'video' : '';
       if (asset.uri !== uri || asset.displayName.length === 0 || category.length === 0) {
-        throw new HarmonyPluginPickerFailure('READ_FAILED', 500, '所选媒体的系统元数据不完整');
+        throw new HarmonyPluginPickerFailure('READ_FAILED', 500, moviePilotCoreText('所选媒体的系统元数据不完整'));
       }
       return { name: asset.displayName, category };
     } finally {
@@ -464,14 +465,14 @@ export class HarmonyPluginPickerService {
         source = image.createImageSource(fd);
         actual = (await source.getImageInfo()).mimeType.toLowerCase();
       } catch {
-        if (categoryHint.length > 0) { throw new HarmonyPluginPickerFailure('READ_FAILED', 500, '无法读取媒体图片格式'); }
+        if (categoryHint.length > 0) { throw new HarmonyPluginPickerFailure('READ_FAILED', 500, moviePilotCoreText('无法读取媒体图片格式')); }
       } finally {
         if (source) { await source.release(); }
       }
     } else if ((category === 'video' || category === 'audio') && size > 0) {
       if (!canIUse('SystemCapability.Multimedia.Media.AVMetadataExtractor')) {
         if (categoryHint.length > 0) {
-          throw new HarmonyPluginPickerFailure('UNSUPPORTED', 400, '当前设备不支持视频格式识别');
+          throw new HarmonyPluginPickerFailure('UNSUPPORTED', 400, moviePilotCoreText('当前设备不支持视频格式识别'));
         }
         // 普通文档没有实际媒体元数据时，按合同保留扩展名回退，且不调用不支持的系统 API。
       } else {
@@ -483,7 +484,7 @@ export class HarmonyPluginPickerService {
           actual = (await extractor.fetchMetadata()).mimeType?.toLowerCase() ?? '';
         } catch (error) {
           if (error instanceof HarmonyPluginPickerFailure) { throw error; }
-          if (categoryHint.length > 0) { throw new HarmonyPluginPickerFailure('READ_FAILED', 500, '无法读取媒体视频格式'); }
+          if (categoryHint.length > 0) { throw new HarmonyPluginPickerFailure('READ_FAILED', 500, moviePilotCoreText('无法读取媒体视频格式')); }
         } finally {
           if (extractor) { await extractor.release(); }
         }
@@ -492,11 +493,11 @@ export class HarmonyPluginPickerService {
     this.assertCurrent(pending);
     if (actual.length > 0 && actual !== 'application/octet-stream' && extensionMime.length > 0 &&
       extensionMime !== 'application/octet-stream' && actual !== extensionMime) {
-      throw new HarmonyPluginPickerFailure('TYPE_MISMATCH', 400, '文件格式与名称扩展名不一致');
+      throw new HarmonyPluginPickerFailure('TYPE_MISMATCH', 400, moviePilotCoreText('文件格式与名称扩展名不一致'));
     }
     const resolved = actual && actual !== 'application/octet-stream' ? actual : extensionMime || 'application/octet-stream';
     if (categoryHint.length > 0 && !resolved.startsWith(`${categoryHint}/`)) {
-      throw new HarmonyPluginPickerFailure('TYPE_MISMATCH', 400, '媒体文件的实际格式不匹配');
+      throw new HarmonyPluginPickerFailure('TYPE_MISMATCH', 400, moviePilotCoreText('媒体文件的实际格式不匹配'));
     }
     return resolved;
   }
@@ -508,20 +509,20 @@ export class HarmonyPluginPickerService {
       file = fileIo.openSync(uri, fileIo.OpenMode.READ_ONLY);
       const stat = fileIo.statSync(file.fd);
       const size = stat.size;
-      if (!stat.isFile()) { throw new HarmonyPluginPickerFailure('READ_FAILED', 500, '所选资源不是普通文件'); }
-      if (!Number.isSafeInteger(size) || size < 0) { throw new HarmonyPluginPickerFailure('READ_FAILED', 500, '无法获取准确的文件大小'); }
+      if (!stat.isFile()) { throw new HarmonyPluginPickerFailure('READ_FAILED', 500, moviePilotCoreText('所选资源不是普通文件')); }
+      if (!Number.isSafeInteger(size) || size < 0) { throw new HarmonyPluginPickerFailure('READ_FAILED', 500, moviePilotCoreText('无法获取准确的文件大小')); }
       if (options.includeBase64 && size > HarmonyPluginPickerService.MAX_BASE64_BYTES) {
-        throw new HarmonyPluginPickerFailure('FILE_TOO_LARGE', 413, '文件超过 15 MiB 字节上限');
+        throw new HarmonyPluginPickerFailure('FILE_TOO_LARGE', 413, moviePilotCoreText('文件超过 15 MiB 字节上限'));
       }
       const metadata = await this.selectedMetadata(pending, uri, options, cameraType);
       this.assertCurrent(pending);
       let name = metadata.name;
-      if (name.length === 0) { throw new HarmonyPluginPickerFailure('READ_FAILED', 500, '无法获取文件名称'); }
+      if (name.length === 0) { throw new HarmonyPluginPickerFailure('READ_FAILED', 500, moviePilotCoreText('无法获取文件名称')); }
       const mime = await this.actualMime(pending, file.fd, size, name, metadata.category);
       this.assertCurrent(pending);
       if (cameraType.length > 0) {
         const extensions = uniformTypeDescriptor.getTypeDescriptor(uniformTypeDescriptor.getUniformDataTypeByMIMEType(mime)).filenameExtensions;
-        if (extensions.length === 0) { throw new HarmonyPluginPickerFailure('READ_FAILED', 500, '无法获取拍摄格式扩展名'); }
+        if (extensions.length === 0) { throw new HarmonyPluginPickerFailure('READ_FAILED', 500, moviePilotCoreText('无法获取拍摄格式扩展名')); }
         const extension = extensions[0].startsWith('.') ? extensions[0] : `.${extensions[0]}`;
         name = `camera_${pending.token}${extension}`;
       }
@@ -533,10 +534,10 @@ export class HarmonyPluginPickerService {
       }
       return result;
     } catch (error) {
-      throw this.failure(error, 'READ_FAILED', '读取所选文件失败');
+      throw this.failure(error, 'READ_FAILED', moviePilotCoreText('读取所选文件失败'));
     } finally {
       if (file) {
-        try { fileIo.closeSync(file); } catch (error) { throw this.failure(error, 'READ_FAILED', '关闭所选文件失败'); }
+        try { fileIo.closeSync(file); } catch (error) { throw this.failure(error, 'READ_FAILED', moviePilotCoreText('关闭所选文件失败')); }
       }
     }
   }
@@ -553,40 +554,40 @@ export class HarmonyPluginPickerService {
       const count = await fileIo.read(fd, buffer, { length });
       this.assertCurrent(pending);
       if (!Number.isInteger(count) || count < 0 || count > length) {
-        throw new HarmonyPluginPickerFailure('READ_FAILED', 500, '系统返回无效读取长度');
+        throw new HarmonyPluginPickerFailure('READ_FAILED', 500, moviePilotCoreText('系统返回无效读取长度'));
       }
       if (count === 0) {
-        if (offset !== expected) { throw new HarmonyPluginPickerFailure('READ_FAILED', 500, '文件在完整读取前结束'); }
+        if (offset !== expected) { throw new HarmonyPluginPickerFailure('READ_FAILED', 500, moviePilotCoreText('文件在完整读取前结束')); }
         return result;
       }
       if (offset + count > HarmonyPluginPickerService.MAX_BASE64_BYTES) {
-        throw new HarmonyPluginPickerFailure('FILE_TOO_LARGE', 413, '文件超过 15 MiB 字节上限');
+        throw new HarmonyPluginPickerFailure('FILE_TOO_LARGE', 413, moviePilotCoreText('文件超过 15 MiB 字节上限'));
       }
-      if (offset + count > expected) { throw new HarmonyPluginPickerFailure('READ_FAILED', 500, '文件大小在读取时发生变化'); }
+      if (offset + count > expected) { throw new HarmonyPluginPickerFailure('READ_FAILED', 500, moviePilotCoreText('文件大小在读取时发生变化')); }
       result.set(new Uint8Array(buffer, 0, count), offset);
       offset += count;
     }
-    throw new HarmonyPluginPickerFailure('READ_FAILED', 500, '文件长度校验失败');
+    throw new HarmonyPluginPickerFailure('READ_FAILED', 500, moviePilotCoreText('文件长度校验失败'));
   }
 
   /** 校验实际返回类型；错误类型不能被过滤成空取消或冒充其它文件。 */
   private validateType(options: PluginPickerOptions, name: string, mime: string): void {
     if (options.method === 'device.pickMedia') {
       const accepted = options.mediaType === 'any' ? (mime.startsWith('image/') || mime.startsWith('video/')) : mime.startsWith(`${options.mediaType}/`);
-      if (!accepted) { throw new HarmonyPluginPickerFailure('TYPE_MISMATCH', 400, '所选文件不是请求的媒体类型'); }
+      if (!accepted) { throw new HarmonyPluginPickerFailure('TYPE_MISMATCH', 400, moviePilotCoreText('所选文件不是请求的媒体类型')); }
       return;
     }
     if (options.accept.length === 0 || options.accept.some((value: string): boolean => value === '*/*' ||
       (value.startsWith('.') ? name.toLowerCase().endsWith(value) :
         value.endsWith('/*') ? mime.startsWith(value.substring(0, value.length - 1)) : mime === value))) { return; }
-    throw new HarmonyPluginPickerFailure('TYPE_MISMATCH', 400, '所选文件不符合 accept 类型');
+    throw new HarmonyPluginPickerFailure('TYPE_MISMATCH', 400, moviePilotCoreText('所选文件不符合 accept 类型'));
   }
 
   /** 每次异步系统边界后校验不可变请求身份和当前宿主。 */
   private assertCurrent(pending: PluginPickerPending): void {
     if (this.closed || !this.pending || this.pending.token !== pending.token ||
       !this.isOwnerCurrent() || this.getContext() !== pending.context) {
-      throw new HarmonyPluginPickerFailure('HOST_DISPOSED', 410, '选择请求所属宿主已失效');
+      throw new HarmonyPluginPickerFailure('HOST_DISPOSED', 410, moviePilotCoreText('选择请求所属宿主已失效'));
     }
   }
 

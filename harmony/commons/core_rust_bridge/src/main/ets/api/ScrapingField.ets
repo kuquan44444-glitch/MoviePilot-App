@@ -1,3 +1,4 @@
+import { moviePilotCoreText } from './CoreText';
 /** 刮削表单的一项元数据，策略代码与中文选项按同一顺序排列。 */
 export class ScrapingField {
   readonly group: string;
@@ -28,6 +29,6 @@ export class ScrapingField {
     if (typeof raw === 'boolean') { return raw ? 'missingOnly' : 'skip'; }
     if (raw === 'always') { return 'overwrite'; }
     if (typeof raw === 'string' && this.options.includes(raw)) { return raw; }
-    throw new Error('刮削策略值无效');
+    throw new Error(moviePilotCoreText('刮削策略值无效'));
   }
 }

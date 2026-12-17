@@ -10,6 +10,7 @@ import {
   AgentConversationValidatedEvent
 } from './AgentConversationModel';
 
+import { moviePilotCoreText } from './CoreText';
 /** 单次 HTTP 请求的不可变归属；请求序号独立于回调事务的撤销代次。 */
 export interface AgentConversationRunContext {
   scopeID: string;
@@ -345,7 +346,7 @@ export class AgentConversationAdapter {
 
   /** HTTP EOF 不等于业务完成；没有明确终态时保留部分正文并报告连接中断。 */
   finishRequest(context: AgentConversationRunContext): AgentConversationApplyResult {
-    return this.failRequest('智能助手连接中断，请重新打开会话记录。', context);
+    return this.failRequest(moviePilotCoreText('智能助手连接中断，请重新打开会话记录。'), context);
   }
 
   /** 网络或解码失败只结束本请求拥有的助手，不影响其他并行请求。 */
@@ -405,11 +406,11 @@ export class AgentConversationAdapter {
     resumeChoice: boolean = false): void {
     const state = this.requests.get(context.runID);
     const history = this.history;
-    if (!history || !state || !this.isRequestOpen(context) || state.clientID) throw new Error('轮次归属无效');
+    if (!history || !state || !this.isRequestOpen(context) || state.clientID) throw new Error(moviePilotCoreText('轮次归属无效'));
     const user = this.messages.find((row: AgentConversationMessage): boolean => row.uiId === state.userUIID && row.role === 'user');
-    if (state.userUIID && (!user || selection)) throw new Error('用户输入归属无效');
+    if (state.userUIID && (!user || selection)) throw new Error(moviePilotCoreText('用户输入归属无效'));
     if (resumeChoice) {
-      if (control || state.userUIID || !history.isUnbound(id)) throw new Error('无法恢复该按钮操作');
+      if (control || state.userUIID || !history.isUnbound(id)) throw new Error(moviePilotCoreText('无法恢复该按钮操作'));
     } else history.begin(id);
     if (user) user.localTurnID = id;
     state.clientID = id;
@@ -523,7 +524,7 @@ export class AgentConversationAdapter {
         const id = this.identity(object['message_id']);
         if (object['status'] === 'queued' && id !== undefined && state.userUIID.length > 0) {
           this.mergeQueuedUser(id, state.userUIID);
-          return this.feedback('已将追问补充传达给正在执行的智能助手。', false);
+          return this.feedback(moviePilotCoreText('已将追问补充传达给正在执行的智能助手。'), false);
         }
         return this.result('ignored');
       }
@@ -739,7 +740,7 @@ export class AgentConversationAdapter {
     this.unconfirmed.add(continuation);
     state.currentAssistantID = continuation;
     state.ownedAssistantIDs.add(continuation);
-    return this.feedback('智能助手已接收你的实时补充指令。', false);
+    return this.feedback(moviePilotCoreText('智能助手已接收你的实时补充指令。'), false);
   }
 
   /** queued 与 applied 任意先后均只按稳定消息身份合并，不猜测相同正文。 */

@@ -4,6 +4,7 @@ import { camera } from '@kit.CameraKit';
 import { customScan, scanBarcode, scanCore } from '@kit.ScanKit';
 import { HarmonyPluginDeviceUiGate, HarmonyPluginDeviceUiLease } from './HarmonyPluginDeviceUiGate';
 
+import { moviePilotCoreText } from '@moviepilot/core_rust_bridge';
 /** 三端共同公开的扫码格式，不泄露 ScanKit 数字和平台私有标识。 */
 export const HARMONY_PLUGIN_SCAN_FORMATS: string[] = [
   'QR_CODE', 'EAN_8', 'EAN_13', 'CODE_128', 'CODE_39', 'PDF_417', 'AZTEC', 'DATA_MATRIX'
@@ -51,18 +52,18 @@ export interface HarmonyPluginScanDriver {
 export class HarmonyPluginScanKitDriver implements HarmonyPluginScanDriver {
   /** 仅在持有界面租约后申请相机，系统调用失败与用户拒绝明确分开。 */
   static async requestPermission(context: common.UIAbilityContext | null): Promise<boolean> {
-    if (!context) { throw new HarmonyPluginScanFailure('SCAN_FAILED', 500, '相机授权上下文已失效'); }
+    if (!context) { throw new HarmonyPluginScanFailure('SCAN_FAILED', 500, moviePilotCoreText('相机授权上下文已失效')); }
     try {
       const manager = abilityAccessCtrl.createAtManager();
       const id = bundleManager.getBundleInfoForSelfSync(bundleManager.BundleFlag.GET_BUNDLE_INFO_WITH_APPLICATION).appInfo.accessTokenId;
       if (manager.checkAccessTokenSync(id, 'ohos.permission.CAMERA') === abilityAccessCtrl.GrantStatus.PERMISSION_GRANTED) { return true; }
       const result = await manager.requestPermissionsFromUser(context, ['ohos.permission.CAMERA']);
-      if (result.authResults.length !== 1) { throw new HarmonyPluginScanFailure('SCAN_FAILED', 500, '相机授权没有返回有效状态'); }
+      if (result.authResults.length !== 1) { throw new HarmonyPluginScanFailure('SCAN_FAILED', 500, moviePilotCoreText('相机授权没有返回有效状态')); }
       return result.authResults[0] === abilityAccessCtrl.GrantStatus.PERMISSION_GRANTED;
     } catch (error) {
       if (error instanceof HarmonyPluginScanFailure) { throw error; }
-      if ((error as BusinessError)?.code === 201) { throw new HarmonyPluginScanFailure('PERMISSION_DENIED', 403, '相机权限被系统拒绝'); }
-      throw new HarmonyPluginScanFailure('SCAN_FAILED', 500, '调用相机授权服务失败');
+      if ((error as BusinessError)?.code === 201) { throw new HarmonyPluginScanFailure('PERMISSION_DENIED', 403, moviePilotCoreText('相机权限被系统拒绝')); }
+      throw new HarmonyPluginScanFailure('SCAN_FAILED', 500, moviePilotCoreText('调用相机授权服务失败'));
     }
   }
 
@@ -531,19 +532,19 @@ export class HarmonyPluginScanService {
   /** 计算 Unicode codepoints 并按冻结 White_Space 检查，不改变显示原文。 */
   private parse(requestId: string, payload: Record<string, Object>): string {
     if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-      throw new HarmonyPluginScanFailure('INVALID_REQUEST', 400, '扫码参数必须为对象');
+      throw new HarmonyPluginScanFailure('INVALID_REQUEST', 400, moviePilotCoreText('扫码参数必须为对象'));
     }
     if (typeof requestId !== 'string' || requestId.length < 1 || requestId.length > 128 || /[^!-~]/.test(requestId)) {
-      throw new HarmonyPluginScanFailure('INVALID_REQUEST', 400, '扫码请求标识无效');
+      throw new HarmonyPluginScanFailure('INVALID_REQUEST', 400, moviePilotCoreText('扫码请求标识无效'));
     }
     for (const key of Object.keys(payload)) {
-      if (key !== 'prompt' && key !== 'requestId') { throw new HarmonyPluginScanFailure('INVALID_REQUEST', 400, '包含未知扫码参数'); }
+      if (key !== 'prompt' && key !== 'requestId') { throw new HarmonyPluginScanFailure('INVALID_REQUEST', 400, moviePilotCoreText('包含未知扫码参数')); }
     }
     if (payload['requestId'] !== undefined && payload['requestId'] !== requestId) {
-      throw new HarmonyPluginScanFailure('INVALID_REQUEST', 400, '扫码请求标识不匹配');
+      throw new HarmonyPluginScanFailure('INVALID_REQUEST', 400, moviePilotCoreText('扫码请求标识不匹配'));
     }
-    if (payload['prompt'] === undefined) { return '将二维码或条形码放入取景框'; }
-    if (typeof payload['prompt'] !== 'string') { throw new HarmonyPluginScanFailure('INVALID_REQUEST', 400, '扫码提示必须为字符串'); }
+    if (payload['prompt'] === undefined) { return moviePilotCoreText('将二维码或条形码放入取景框'); }
+    if (typeof payload['prompt'] !== 'string') { throw new HarmonyPluginScanFailure('INVALID_REQUEST', 400, moviePilotCoreText('扫码提示必须为字符串')); }
     const prompt = payload['prompt'] as string;
     let count = 0;
     for (let i = 0; i < prompt.length; i++) {
@@ -553,7 +554,7 @@ export class HarmonyPluginScanService {
       count++;
     }
     if (count < 1 || count > 200 || /^[\u0009-\u000D\u0020\u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]*$/.test(prompt)) {
-      throw new HarmonyPluginScanFailure('INVALID_REQUEST', 400, '扫码提示须为1至200个字符且不能全为空白');
+      throw new HarmonyPluginScanFailure('INVALID_REQUEST', 400, moviePilotCoreText('扫码提示须为1至200个字符且不能全为空白'));
     }
     return prompt;
   }

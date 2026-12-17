@@ -1,3 +1,4 @@
+import { moviePilotCoreText } from './CoreText';
 /** 鸿蒙端权限分类；分类值必须与共享 Rust / iOS / Android 合同保持一致。 */
 export type HarmonyPermissionCategory = 'discovery' | 'search' | 'subscribe' | 'manage' | 'admin';
 
@@ -47,21 +48,21 @@ export function parseHarmonyPermissions(
   responseValid: boolean = true
 ): HarmonyPermissionState {
   if (!responseValid) {
-    return { status: 'error', message: '当前用户权限读取失败，请重试。' };
+    return { status: 'error', message: moviePilotCoreText('当前用户权限读取失败，请重试。') };
   }
   const raw = normalizedJson.trim();
   if (raw.length === 0) {
-    return { status: 'error', message: '服务器未返回可验证的用户权限。' };
+    return { status: 'error', message: moviePilotCoreText('服务器未返回可验证的用户权限。') };
   }
   let parsed: Object;
   try {
     const candidate: Object = JSON.parse(raw) as Object;
     if (candidate === null || typeof candidate !== 'object' || Array.isArray(candidate)) {
-      return { status: 'error', message: '服务器返回的用户权限格式无效。' };
+      return { status: 'error', message: moviePilotCoreText('服务器返回的用户权限格式无效。') };
     }
     parsed = candidate;
   } catch {
-    return { status: 'error', message: '服务器返回的用户权限格式无效。' };
+    return { status: 'error', message: moviePilotCoreText('服务器返回的用户权限格式无效。') };
   }
 
   // 超级管理员只能由已验证的服务端身份授予；权限 JSON 不能反向提权。
@@ -82,7 +83,7 @@ export function parseHarmonyPermissions(
     } else if (typeof value === 'boolean') {
       values[category] = value as boolean;
     } else {
-      return { status: 'error', message: '服务器返回的用户权限格式无效。' };
+      return { status: 'error', message: moviePilotCoreText('服务器返回的用户权限格式无效。') };
     }
   }
   // 普通用户的管理员权限只由服务端 is_superuser 决定，不能由 permissions.admin 提供。
@@ -91,7 +92,7 @@ export function parseHarmonyPermissions(
   const featureRaw: Object = record['features'];
   if (featureRaw !== undefined && featureRaw !== null) {
     if (typeof featureRaw !== 'object' || Array.isArray(featureRaw)) {
-      return { status: 'error', message: '服务器返回的用户功能权限格式无效。' };
+      return { status: 'error', message: moviePilotCoreText('服务器返回的用户功能权限格式无效。') };
     }
     const featureRecord = featureRaw as Record<string, Object>;
     for (const key of Object.keys(featureRecord)) {
@@ -195,24 +196,24 @@ export function harmonyRouteDeniedReason(
   musicEnabled: boolean = true
 ): string {
   if (!musicEnabled && (route === 'music' || route === 'explore_music')) {
-    return '当前服务器已关闭音乐功能';
+    return moviePilotCoreText('当前服务器已关闭音乐功能');
   }
   if (!resourceSearchEnabled && (route === 'resources' || route === 'sites' || route === 'downloads')) {
-    return '当前服务器已关闭 APP 资源搜索功能';
+    return moviePilotCoreText('当前服务器已关闭 APP 资源搜索功能');
   }
   const requirement = harmonyRouteRequirement(route);
   if (!requirement) {
     return '';
   }
   if (state.status !== 'resolved' || !state.permissions) {
-    return '当前用户权限尚未完成验证，请稍后重试';
+    return moviePilotCoreText('当前用户权限尚未完成验证，请稍后重试');
   }
   if (harmonyPermissionAllows(state, requirement)) {
     return '';
   }
-  if (requirement.category === 'admin') { return '当前账号无管理员权限'; }
-  if (requirement.category === 'manage') { return '当前账号无下载与文件整理权限'; }
-  if (requirement.category === 'search') { return '当前账号无站点资源搜索权限'; }
-  if (requirement.category === 'subscribe') { return '当前账号无订阅管理权限'; }
-  return '当前账号无探索与发现权限';
+  if (requirement.category === 'admin') { return moviePilotCoreText('当前账号无管理员权限'); }
+  if (requirement.category === 'manage') { return moviePilotCoreText('当前账号无下载与文件整理权限'); }
+  if (requirement.category === 'search') { return moviePilotCoreText('当前账号无站点资源搜索权限'); }
+  if (requirement.category === 'subscribe') { return moviePilotCoreText('当前账号无订阅管理权限'); }
+  return moviePilotCoreText('当前账号无探索与发现权限');
 }

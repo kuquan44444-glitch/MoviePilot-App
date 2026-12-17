@@ -1,7 +1,7 @@
 import { FormExtensionAbility, formBindingData, formProvider } from '@kit.FormKit';
 import { preferences } from '@kit.ArkData';
 import { Want, common } from '@kit.AbilityKit';
-import { NativeWidgetBackground, NativeWidgetReadGuard, WidgetBackgroundResult, nativeWidgetSampleTime } from '@moviepilot/core_rust_bridge';
+import { NativeWidgetBackground, NativeWidgetReadGuard, WidgetBackgroundResult, nativeWidgetSampleTime, moviePilotCoreText } from '@moviepilot/core_rust_bridge';
 
 /** 单张已放置鸿蒙桌面卡片的持久化绑定记录。 */
 interface ActiveFormBindingRecord {
@@ -98,11 +98,11 @@ function readWidgetSnapshot(context: common.Context, pref: preferences.Preferenc
 
 /** 将卡片状态映射为用户可理解的登录、刷新失败或数据过期提示。 */
 function widgetStatusText(state: string): string {
-  if (state === 'stale') { return '刷新失败，显示上次有效数据'; }
-  if (state === 'expired') { return '数据已过期，请打开应用刷新'; }
-  if (state === 'authorization_expired') { return '请在 App 中重新启用'; }
-  if (state === 'logged_out') { return '登录后显示私有数据'; }
-  if (state === 'unavailable') { return '暂时无法读取当前账号的小组件数据，请打开应用刷新'; }
+  if (state === 'stale') { return moviePilotCoreText('刷新失败，显示上次有效数据'); }
+  if (state === 'expired') { return moviePilotCoreText('数据已过期，请打开应用刷新'); }
+  if (state === 'authorization_expired') { return moviePilotCoreText('请在 App 中重新启用'); }
+  if (state === 'logged_out') { return moviePilotCoreText('登录后显示私有数据'); }
+  if (state === 'unavailable') { return moviePilotCoreText('暂时无法读取当前账号的小组件数据，请打开应用刷新'); }
   return '';
 }
 
@@ -124,10 +124,10 @@ function mapDimensionCode(rawDim: Object | undefined): string {
 
 /** 把主体分区键转换为卡片标题。 */
 function titleForMainContent(content: string): string {
-  if (content === 'downloads') { return '下载状态'; }
-  if (content === 'imports') { return '近期入库'; }
-  if (content === 'subscriptions') { return '订阅'; }
-  return '系统概览';
+  if (content === 'downloads') { return moviePilotCoreText('下载状态'); }
+  if (content === 'imports') { return moviePilotCoreText('近期入库'); }
+  if (content === 'subscriptions') { return moviePilotCoreText('订阅'); }
+  return moviePilotCoreText('系统概览');
 }
 
 /** 为主体分区生成对应的应用业务深链。 */

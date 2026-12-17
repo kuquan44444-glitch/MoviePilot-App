@@ -7,6 +7,7 @@ import { pushCommon, pushService } from '@kit.PushKit';
 import { RustCoreBridge } from '../bridge/RustCoreBridge';
 import { MoviePilotRepository } from './MoviePilotRepository';
 
+import { moviePilotCoreText } from './CoreText';
 /** 唯一的本机 Push Kit 账号绑定，撤销事务可在下一次启动时继续。 */
 interface BusinessPushBinding {
   scope: string;
@@ -271,7 +272,7 @@ export class HarmonyBusinessNotifications {
     const binding = JSON.parse(raw) as BusinessPushBinding;
     if (!binding || !/^[a-f0-9]{64}$/.test(binding.scope) || !/^[a-f0-9]{32}$/.test(binding.installation) ||
       typeof binding.retired !== 'boolean') {
-      throw new Error('鸿蒙通知绑定记录损坏');
+      throw new Error(moviePilotCoreText('鸿蒙通知绑定记录损坏'));
     }
     return binding;
   }
@@ -334,7 +335,7 @@ export class HarmonyBusinessNotifications {
     if (!this.canBind(context, session, binding)) { return false; }
     const data = await this.request(session, binding, 'register', token, context.abilityInfo.bundleName);
     if (!this.canBind(context, session, binding)) { return false; }
-    if (data['transport'] !== 'harmony') { throw new Error('鸿蒙通知服务暂不可用'); }
+    if (data['transport'] !== 'harmony') { throw new Error(moviePilotCoreText('鸿蒙通知服务暂不可用')); }
     this.registeredProfile = binding.installation;
     this.registeredToken = token;
     return true;
@@ -349,9 +350,9 @@ export class HarmonyBusinessNotifications {
     fields['origin'] = session.origin;
     if (action === 'register') { fields['token'] = token; fields['topic'] = topic; }
     const result = await this.repository.postJson(['notification', 'app', 'harmony'], JSON.stringify(fields));
-    if (result.status !== 200) { throw new Error('请更新 MoviePilot 服务并启用 AppPush 渠道'); }
+    if (result.status !== 200) { throw new Error(moviePilotCoreText('请更新 MoviePilot 服务并启用 AppPush 渠道')); }
     const body = JSON.parse(result.body) as BusinessPushResponse;
-    if (body.success !== true || !body.data) { throw new Error(body.message || '鸿蒙通知服务暂不可用'); }
+    if (body.success !== true || !body.data) { throw new Error(body.message || moviePilotCoreText('鸿蒙通知服务暂不可用')); }
     return body.data;
   }
 }

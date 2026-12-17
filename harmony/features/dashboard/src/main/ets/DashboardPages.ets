@@ -976,7 +976,7 @@ export struct HarmonyDashboardPage {
         })
         NativeAdaptiveBadge({ text: medal.category, tintHex: this.accentHex })
         NativeAdaptiveBadge({
-          text: medal.earned ? '已解锁' : '未解锁',
+          text: harmonyText(this.locale, this.getUIContext(), medal.earned ? '已解锁' : '未解锁'),
           tintHex: medal.earned ? '#34C759' : '#9AA4B2'
         })
         if (medal.worn || this.community.wornMedalId === medal.id) {
@@ -990,7 +990,7 @@ export struct HarmonyDashboardPage {
             Row() {
               Text(harmonyText(this.locale, this.getUIContext(), '晋升里程碑')).fontSize(13.5).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
               Blank()
-              Text(medal.earned ? `已达 Tier ${medal.tier}` : '待解锁').fontSize(12).fontColor('#F5C451').fontWeight(FontWeight.Medium)
+              Text(medal.earned ? harmonyText(this.locale, this.getUIContext(), '已达 Tier %@', medal.tier) : harmonyText(this.locale, this.getUIContext(), '待解锁')).fontSize(12).fontColor('#F5C451').fontWeight(FontWeight.Medium)
             }.width('100%')
 
             Row({ space: 6 }) {
@@ -1028,7 +1028,7 @@ export struct HarmonyDashboardPage {
         }.alignItems(HorizontalAlign.Start)
       }
 
-      Button((medal.worn || this.community.wornMedalId === medal.id) ? '取消佩戴' : '佩戴勋章')
+      Button(harmonyText(this.locale, this.getUIContext(), (medal.worn || this.community.wornMedalId === medal.id) ? '取消佩戴' : '佩戴勋章'))
         .width('100%').height(44).borderRadius(22)
         .backgroundColor((medal.worn || this.community.wornMedalId === medal.id) ? HarmonyThemeColors.chipFill(this.isDark) : this.accentHex)
         .fontColor((medal.worn || this.community.wornMedalId === medal.id) ? mpPrimaryText(this.isDark) : Color.White)
@@ -1047,9 +1047,9 @@ export struct HarmonyDashboardPage {
             this.community = nextState;
             const updated = nextState.medals.find((x: MpCommunityMedal) => x.id === cur.id);
             if (updated) { this.selectedMedal = updated; }
-            this.medalFeedback = isCurrentlyWorn ? `已取消佩戴「${cur.title}」` : `已佩戴「${cur.title}」`;
+            this.medalFeedback = harmonyText(this.locale, this.getUIContext(), isCurrentlyWorn ? '已取消佩戴「%@」' : '已佩戴「%@」', cur.title);
           } else {
-            this.medalFeedback = '更新佩戴状态失败，请确认已关联 GitHub 账号';
+            this.medalFeedback = harmonyText(this.locale, this.getUIContext(), '更新佩戴状态失败，请确认已关联 GitHub 账号');
           }
           this.medalBusy = false;
         })
@@ -1065,7 +1065,7 @@ export struct HarmonyDashboardPage {
         HarmonySheetHeader({
           title: this.selectedMedal.title,
           cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
-          actionText: this.medalBusy ? '刷新中' : '刷新勋章',
+          actionText: harmonyText(this.locale, this.getUIContext(), this.medalBusy ? '刷新中' : '刷新勋章'),
           actionEnabled: !this.medalBusy,
           onCancel: () => { this.showMedalSheet = false; },
           onAction: async () => {
@@ -1075,7 +1075,7 @@ export struct HarmonyDashboardPage {
             const curId = this.selectedMedal ? this.selectedMedal.id : '';
             const refreshed = nextState.medals.find((x: MpCommunityMedal) => x.id === curId);
             if (refreshed) { this.selectedMedal = refreshed; }
-            this.medalFeedback = '已同步最新社区勋章数据';
+            this.medalFeedback = harmonyText(this.locale, this.getUIContext(), '已同步最新社区勋章数据');
             this.medalBusy = false;
           }
         })
@@ -3092,7 +3092,7 @@ export struct HarmonyDiagnosticsPage {
                 Column() {
                   Column({ space: 8 }) {
                     Row() {
-                      Text(this.activeWordCategory().title)
+                      Text(harmonyText(this.locale, this.getUIContext(), this.activeWordCategory().title))
                         .fontSize(16)
                         .fontWeight(FontWeight.Bold)
                         .fontColor(mpPrimaryText(this.isDark))
@@ -3106,7 +3106,7 @@ export struct HarmonyDiagnosticsPage {
                       }
                     }.width('100%')
 
-                    Text(this.activeWordCategory().description)
+                    Text(harmonyText(this.locale, this.getUIContext(), this.activeWordCategory().description))
                       .fontSize(12.5)
                       .fontColor(mpSecondaryText(this.isDark))
                       .lineHeight(18)

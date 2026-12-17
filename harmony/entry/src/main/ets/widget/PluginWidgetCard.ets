@@ -1,3 +1,4 @@
+import { moviePilotCoreText } from '@moviepilot/core_rust_bridge';
 const pluginWidgetStorage = new LocalStorage();
 
 /** 插件预设指标项。 */
@@ -333,7 +334,7 @@ struct PluginWidgetCard {
         .backgroundColor($r('sys.color.comp_background_tertiary'))
         .maxLines(1)
     } else if (node.type === 'button') {
-      Text(node.label.length > 0 ? node.label : (node.text.length > 0 ? node.text : '执行'))
+      Text(node.label.length > 0 ? node.label : (node.text.length > 0 ? node.text : moviePilotCoreText('执行')))
         .fontSize(11)
         .fontWeight(FontWeight.Bold)
         .fontColor(node.filled ? Color.White : this.resolveAccent())
@@ -483,7 +484,7 @@ struct PluginWidgetCard {
         .layoutWeight(1)
 
         if (this.totalWidgets > 1) {
-          Text('切换 ⇄')
+          Text(moviePilotCoreText('切换 ⇄'))
             .fontSize(10)
             .fontWeight(FontWeight.Medium)
             .fontColor(this.resolveAccent())
@@ -510,7 +511,7 @@ struct PluginWidgetCard {
 
       if (!this.hasWidget) {
         Blank()
-        Text('当前暂无已同步的插件卡片')
+        Text(moviePilotCoreText('当前暂无已同步的插件卡片'))
           .fontSize(12.5)
           .fontWeight(FontWeight.Medium)
           .fontColor($r('sys.color.font_primary'))
@@ -565,7 +566,7 @@ struct PluginWidgetCard {
       } else {
         // 默认 metrics / poster 指标布局
         if (parsePluginMetrics(this.metricsJson).length === 0) {
-          Text(this.subtitle.length > 0 ? this.subtitle : '点击打开插件查看完整实时面板')
+          Text(this.subtitle.length > 0 ? this.subtitle : moviePilotCoreText('点击打开插件查看完整实时面板'))
             .fontSize(11.5)
             .fontColor($r('sys.color.font_secondary'))
             .maxLines(3)

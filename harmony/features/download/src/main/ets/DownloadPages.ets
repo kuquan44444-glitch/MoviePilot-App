@@ -520,7 +520,7 @@ export struct HarmonyResourceSearchPage {
       if (this.selectedSiteIds.length === 0) { return harmonyText(this.locale, this.getUIContext(), '默认 ▾'); }
       if (this.selectedSiteIds.length === 1) {
         const s = this.sites.find((x: MpSiteItem) => x.id === this.selectedSiteIds[0]);
-        return `${s ? s.name : '1站'} ▾`;
+        return harmonyText(this.locale, this.getUIContext(), '%@ ▾', s ? s.name : harmonyText(this.locale, this.getUIContext(), '1站'));
       }
       return harmonyText(this.locale, this.getUIContext(), '%@站 ▾', `${this.selectedSiteIds.length}`);
     }
@@ -725,7 +725,7 @@ export struct HarmonyResourceSearchPage {
     const hasDownload = dir.downloadPath.trim().length > 0;
     const reference = hasDownload ? dir.storage : dir.libraryStorage;
     const name = findStorage(this.storages, reference)?.name || reference;
-    return `${dir.name || '目录'} · ${name} (${hasDownload ? dir.downloadPath : dir.libraryPath})`;
+    return harmonyText(this.locale, this.getUIContext(), '%@ · %@ (%@)', dir.name || harmonyText(this.locale, this.getUIContext(), '目录'), name, hasDownload ? dir.downloadPath : dir.libraryPath);
   }
 
   @Builder
@@ -879,7 +879,7 @@ export struct HarmonyResourceSearchPage {
             if (this.facetOptionsFor(this.computeFacetOptions(), dim.key).length > 0) {
               Column({ space: 8 }) {
                 Row() {
-                  Text(harmonyText(this.locale, this.getUIContext(), '%@（可多选）', `${dim.sheetTitle}`))
+                  Text(harmonyText(this.locale, this.getUIContext(), '%@（可多选）', harmonyText(this.locale, this.getUIContext(), dim.sheetTitle)))
                     .fontSize(13)
                     .fontColor(mpSecondaryText(this.isDark))
                     .layoutWeight(1)
@@ -1211,8 +1211,8 @@ export struct HarmonyResourceSearchPage {
             if (this.facetOptionsFor(this.computeFacetOptions(), dim.key).length > 0) {
               Row({ space: 4 }) {
                 Text(this.facetSelectionFor(dim.key).length > 0
-                  ? `${dim.title} ${this.facetSelectionFor(dim.key).length}`
-                  : dim.title)
+                  ? `${harmonyText(this.locale, this.getUIContext(), dim.title)} ${this.facetSelectionFor(dim.key).length}`
+                  : harmonyText(this.locale, this.getUIContext(), dim.title))
                   .fontSize(12.5)
                   .fontWeight(this.facetSelectionFor(dim.key).length > 0 ? FontWeight.Bold : FontWeight.Medium)
                   .fontColor(this.facetSelectionFor(dim.key).length > 0 ? Color.White : mpPrimaryText(this.isDark))

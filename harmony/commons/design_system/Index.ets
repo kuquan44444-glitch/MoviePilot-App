@@ -20,7 +20,9 @@ export {
   HARMONY_LOCALE_OPTIONS,
   harmonyLocaleOption,
   harmonySystemLanguages,
-  harmonyText
+  harmonyText,
+  harmonyCoreText,
+  registerHarmonyHostContext
 } from './src/main/ets/store/HarmonyAppLanguage';
 
 export {

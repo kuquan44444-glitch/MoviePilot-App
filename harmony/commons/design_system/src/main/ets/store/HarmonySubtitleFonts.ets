@@ -5,6 +5,7 @@ import { fileIo, fileUri } from '@kit.CoreFileKit';
 import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { util } from '@kit.ArkTS';
 
+import { harmonyCoreText } from './HarmonyAppLanguage';
 /** 字库记录以内容摘要定位，文件名和字体名称只用于展示。 */
 export interface HarmonySubtitleFont {
   id: string;
@@ -47,7 +48,7 @@ export class HarmonySubtitleFonts {
     const snapshot = JSON.parse(raw) as HarmonySubtitleFontState;
     if (!snapshot || typeof snapshot.enabled !== 'boolean' || !Array.isArray(snapshot.fonts) ||
       snapshot.fonts.length > MAX_FONTS) {
-      throw new Error('字体设置暂不可用，请重试。');
+      throw new Error(harmonyCoreText('字体设置暂不可用，请重试。'));
     }
     const ids: Set<string> = new Set<string>();
     for (const font of snapshot.fonts) {
@@ -55,7 +56,7 @@ export class HarmonySubtitleFonts {
         typeof font.name !== 'string' || font.name.length === 0 ||
         !['ttf', 'otf', 'ttc'].includes(font.format) || !Number.isSafeInteger(font.bytes) ||
         font.bytes <= 0 || font.bytes > MAX_FONT_BYTES || ids.has(font.id)) {
-        throw new Error('字体设置暂不可用，请重试。');
+        throw new Error(harmonyCoreText('字体设置暂不可用，请重试。'));
       }
       ids.add(font.id);
     }
@@ -76,7 +77,7 @@ export class HarmonySubtitleFonts {
         const known = snapshot.fonts.find((font: HarmonySubtitleFont): boolean => font.id === copied.id);
         const acceptedBytes = snapshot.fonts.reduce((sum: number, font: HarmonySubtitleFont): number => sum + font.bytes, 0);
         if (!known && (snapshot.fonts.length >= MAX_FONTS || acceptedBytes + copied.bytes > MAX_LIBRARY_BYTES)) {
-          throw new Error('字体文件或字库超过容量上限。');
+          throw new Error(harmonyCoreText('字体文件或字库超过容量上限。'));
         }
         copied.name = HarmonySubtitleFonts.fontName(pending);
         // 重导同一文件时连同缺失的副本一起恢复，保留原启用规则和排序。
@@ -260,7 +261,7 @@ export class HarmonySubtitleFonts {
     const format = name.slice(name.lastIndexOf('.') + 1);
     if (!name.includes('.') || (!['ttf', 'otf'].includes(format) &&
       !(format === 'ttc' && HarmonySubtitleFonts.allowsCollection()))) {
-      throw new Error('无法读取所选字体。');
+      throw new Error(harmonyCoreText('无法读取所选字体。'));
     }
     return format;
   }
@@ -270,8 +271,8 @@ export class HarmonySubtitleFonts {
     const input = await fileIo.open(uri, fileIo.OpenMode.READ_ONLY);
     try {
       const stat = await fileIo.stat(input.fd);
-      if (!stat.isFile() || stat.size < 12) { throw new Error('无法读取所选字体。'); }
-      if (stat.size > MAX_FONT_BYTES) { throw new Error('字体文件或字库超过容量上限。'); }
+      if (!stat.isFile() || stat.size < 12) { throw new Error(harmonyCoreText('无法读取所选字体。')); }
+      if (stat.size > MAX_FONT_BYTES) { throw new Error(harmonyCoreText('字体文件或字库超过容量上限。')); }
       const output = await fileIo.open(path, fileIo.OpenMode.WRITE_ONLY | fileIo.OpenMode.CREATE | fileIo.OpenMode.TRUNC);
       try {
         const digest = cryptoFramework.createMd('SHA256');
@@ -281,19 +282,19 @@ export class HarmonySubtitleFonts {
         while (total < stat.size) {
           const buffer = new ArrayBuffer(Math.min(CHUNK_BYTES, stat.size - total));
           const count = await fileIo.read(input.fd, buffer);
-          if (count <= 0 || count > buffer.byteLength) { throw new Error('无法读取所选字体。'); }
+          if (count <= 0 || count > buffer.byteLength) { throw new Error(harmonyCoreText('无法读取所选字体。')); }
           const chunk = count === buffer.byteLength ? buffer : buffer.slice(0, count);
           if (total < header.byteLength) {
             header.set(new Uint8Array(chunk, 0, Math.min(count, header.byteLength - total)), total);
             if (total + count >= header.byteLength && !HarmonySubtitleFonts.validHeader(headerBuffer, format)) {
-              throw new Error('无法读取所选字体。');
+              throw new Error(harmonyCoreText('无法读取所选字体。'));
             }
           }
           await digest.update({ data: new Uint8Array(chunk) });
           await HarmonySubtitleFonts.writeAll(output.fd, chunk);
           total += count;
         }
-        if (await fileIo.read(input.fd, new ArrayBuffer(1)) !== 0) { throw new Error('无法读取所选字体。'); }
+        if (await fileIo.read(input.fd, new ArrayBuffer(1)) !== 0) { throw new Error(harmonyCoreText('无法读取所选字体。')); }
         await fileIo.fsync(output.fd);
         const result = await digest.digest();
         const id = Array.from(result.data).map((byte: number): string => byte.toString(16).padStart(2, '0')).join('');
@@ -311,7 +312,7 @@ export class HarmonySubtitleFonts {
     let written = 0;
     while (written < chunk.byteLength) {
       const progress = await fileIo.write(fd, written === 0 ? chunk : chunk.slice(written));
-      if (progress <= 0 || progress > chunk.byteLength - written) { throw new Error('字体设置暂不可用，请重试。'); }
+      if (progress <= 0 || progress > chunk.byteLength - written) { throw new Error(harmonyCoreText('字体设置暂不可用，请重试。')); }
       written += progress;
     }
   }
@@ -328,7 +329,7 @@ export class HarmonySubtitleFonts {
   private static fontName(path: string): string {
     const face = drawing.Typeface.makeFromFile(path);
     const family = face?.getFamilyName().trim().slice(0, 120) ?? '';
-    if (!family) { throw new Error('无法读取所选字体。'); }
+    if (!family) { throw new Error(harmonyCoreText('无法读取所选字体。')); }
     return family;
   }
 }

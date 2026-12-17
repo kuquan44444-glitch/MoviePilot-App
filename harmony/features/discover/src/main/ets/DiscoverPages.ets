@@ -19,7 +19,8 @@ import {
   MpRecommendSource,
   MpSubscribeItem,
   MpRemoteImage,
-  PLAYBACK_SYNC_REVISION_KEY
+  PLAYBACK_SYNC_REVISION_KEY,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import { HarmonySubscribeEditorSheet } from '@moviepilot/subscribe';
 import {
@@ -151,11 +152,11 @@ const BANGUMI_CATS: ExploreFilterOption[] = [
 ];
 
 function buildBangumiYears(): ExploreFilterOption[] {
-  const out: ExploreFilterOption[] = [{ value: '', label: '全部年份' }];
+  const out: ExploreFilterOption[] = [{ value: '', label: moviePilotCoreText('全部年份') }];
   const current = new Date().getFullYear();
   const minYear = Math.max(current - 9, 2010);
   for (let y = current; y >= minYear; y--) {
-    out.push({ value: String(y), label: `${y} 年` });
+    out.push({ value: String(y), label: moviePilotCoreText('%@ 年', y) });
   }
   return out;
 }
@@ -2576,7 +2577,7 @@ export struct HarmonyExplorePage {
                     .maxLines(1)
                     .textOverflow({ overflow: TextOverflow.Ellipsis })
                     .width('100%')
-                  Text(`${al.artist || '音乐专辑'}${al.year ? ' · ' + al.year : ''}`)
+                  Text(al.year ? this.label('%@ · %@', al.artist || this.label('音乐专辑'), al.year) : (al.artist || this.label('音乐专辑')))
                     .fontSize(11.5)
                     .fontColor(mpSecondaryText(this.isDark))
                     .maxLines(1)

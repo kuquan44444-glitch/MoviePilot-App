@@ -2,7 +2,8 @@ import {
   MpAdminStorageConfig,
   MpStorageCatalogOption,
   MpStorageInstancePayload,
-  adminStorageReference
+  adminStorageReference,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 
 /** 内置 7 类存储目录兜底（对应 `/api/v1/storage/catalog` 默认目录）。 */
@@ -19,13 +20,13 @@ export const STORAGE_CATALOG_FALLBACK: MpStorageCatalogOption[] = [
 /** 解析存储提供方类型的中文显示名称。 */
 export function storageTypeDisplayName(storageType: string, catalog?: MpStorageCatalogOption[]): string {
   const key = (storageType ?? '').trim();
-  if (key === 'local') { return '本地存储'; }
-  if (key === 'alipan') { return '阿里云盘'; }
-  if (key === 'u115') { return '115网盘'; }
+  if (key === 'local') { return moviePilotCoreText('本地存储'); }
+  if (key === 'alipan') { return moviePilotCoreText('阿里云盘'); }
+  if (key === 'u115') { return moviePilotCoreText('115网盘'); }
   if (key === 'rclone') { return 'RClone'; }
   if (key === 'alist') { return 'OpenList'; }
   if (key === 'alistgo') { return 'AList'; }
-  if (key === 'smb') { return 'SMB网络共享'; }
+  if (key === 'smb') { return moviePilotCoreText('SMB网络共享'); }
   if (catalog) {
     for (let i = 0; i < catalog.length; i++) {
       if (catalog[i].type === key) {
@@ -251,17 +252,17 @@ export function validateSmbShares(multiShare: boolean, sharesText: string): stri
   }
   const names = parseSmbShareNames(sharesText);
   if (names.length === 0) {
-    return '请至少填写一个共享名称（每行一个）';
+    return moviePilotCoreText('请至少填写一个共享名称（每行一个）');
   }
   const seen = new Set<string>();
   for (let i = 0; i < names.length; i++) {
     const name = names[i];
     if (name === '.' || name === '..' || /[/\\:]/.test(name) || name.includes('\u0000')) {
-      return `共享名称「${name}」包含非法路径字符`;
+      return moviePilotCoreText('共享名称「%@」包含非法路径字符', name);
     }
     const lower = name.toLowerCase();
     if (seen.has(lower)) {
-      return `共享名称「${name}」重复，请去重后保存`;
+      return moviePilotCoreText('共享名称「%@」重复，请去重后保存', name);
     }
     seen.add(lower);
   }

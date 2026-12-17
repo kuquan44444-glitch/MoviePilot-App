@@ -1,5 +1,6 @@
 import { siteFields, siteHours, siteMinutes, siteBrowser } from './SiteFormOptions';
 
+import { moviePilotCoreText } from './CoreText';
 /** 只提取站点设置需要的字段，保留未知选项并隔离原始快照。 */
 export class SitePolicy {
   readonly owner: number;
@@ -14,13 +15,13 @@ export class SitePolicy {
       const value = env[key];
       if (kind === 'toggle') {
         if (key === 'COOKIECLOUD_ENABLE_LOCAL' && value === null) { this.initial[key] = 'false'; continue; }
-        if (typeof value !== 'boolean') { throw new Error('站点开关异常'); }
+        if (typeof value !== 'boolean') { throw new Error(moviePilotCoreText('站点开关异常')); }
       } else if (kind === 'hours' || kind === 'minutes' || kind === 'pages') {
         if (kind === 'minutes' && value === null) { this.initial[key] = '0'; continue; }
         if (typeof value !== 'number' || !Number.isInteger(value) || value > 2147483647 || value < (kind === 'pages' ? 1 : 0)) {
-          throw new Error('站点数字异常');
+          throw new Error(moviePilotCoreText('站点数字异常'));
         }
-      } else if (value !== null && typeof value !== 'string') { throw new Error('站点配置缺失'); }
+      } else if (value !== null && typeof value !== 'string') { throw new Error(moviePilotCoreText('站点配置缺失')); }
       this.initial[key] = value === null ? '' : String(value);
     }
   }
@@ -57,22 +58,22 @@ export class SitePolicy {
 
   /** 用最新状态跳过已成功项，发现其他端修改同一项时中止整次提交。 */
   patch(draft: Record<string, string>, latest: SitePolicy): Record<string, Object> {
-    if (latest.owner !== this.owner || Object.keys(draft).length !== siteFields.length) { throw new Error('无效设置'); }
+    if (latest.owner !== this.owner || Object.keys(draft).length !== siteFields.length) { throw new Error(moviePilotCoreText('无效设置')); }
     const result: Record<string, Object> = {};
     for (const field of siteFields) {
       const key = field[0];
       const kind = field[2];
       const value = draft[key];
-      if (typeof value !== 'string') { throw new Error('站点设置缺失'); }
+      if (typeof value !== 'string') { throw new Error(moviePilotCoreText('站点设置缺失')); }
       if (value === this.initial[key] || value === latest.initial[key] || !SitePolicy.visible(key, draft)) { continue; }
-      if (this.initial[key] !== latest.initial[key]) { throw new Error('站点设置已变化，请重新打开'); }
+      if (this.initial[key] !== latest.initial[key]) { throw new Error(moviePilotCoreText('站点设置已变化，请重新打开')); }
       const options = SitePolicy.options(kind);
-      if (options.length && !options.some((row: string[]) => row[0] === value)) { throw new Error('无效选项'); }
+      if (options.length && !options.some((row: string[]) => row[0] === value)) { throw new Error(moviePilotCoreText('无效选项')); }
       if (kind === 'toggle') {
-        if (value !== 'true' && value !== 'false') { throw new Error('无效开关'); }
+        if (value !== 'true' && value !== 'false') { throw new Error(moviePilotCoreText('无效开关')); }
         result[key] = value === 'true';
       } else if (kind === 'hours' || kind === 'minutes' || kind === 'pages') {
-        if (kind === 'pages' && !SitePolicy.validPages(value)) { throw new Error('无效页数'); }
+        if (kind === 'pages' && !SitePolicy.validPages(value)) { throw new Error(moviePilotCoreText('无效页数')); }
         result[key] = Number(value);
       } else { result[key] = value; }
     }

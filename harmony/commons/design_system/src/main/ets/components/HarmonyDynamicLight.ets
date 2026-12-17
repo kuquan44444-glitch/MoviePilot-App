@@ -3,6 +3,7 @@ import { deviceInfo } from '@kit.BasicServicesKit';
 import { hdsEffect } from '@kit.UIDesignKit';
 import { HarmonyAppearanceStore } from '../store/AppearanceStore';
 
+import { harmonyCoreText } from '../store/HarmonyAppLanguage';
 /**
  * 鸿蒙动态光感与系统材质运行层级：
  * - `harmonyos7_immersive`：HarmonyOS 7（API 26.0.0+），启用官方 `uiMaterial.ImmersiveMaterial` 动态光感与交互形变；
@@ -188,27 +189,27 @@ export class HarmonyDynamicLight {
 
   static materialLevelLabel(): string {
     if (HarmonyDynamicLight.currentTier() !== 'harmonyos7_immersive') {
-      return '标准分层';
+      return harmonyCoreText('标准分层');
     }
     try {
       const lvl = uiMaterial.getGlobalMaterialLevel();
-      if (lvl === uiMaterial.MaterialLevel.EXQUISITE) { return '旗舰光感'; }
-      if (lvl === uiMaterial.MaterialLevel.GENTLE) { return '均衡光感'; }
-      return '流畅光感';
+      if (lvl === uiMaterial.MaterialLevel.EXQUISITE) { return harmonyCoreText('旗舰光感'); }
+      if (lvl === uiMaterial.MaterialLevel.GENTLE) { return harmonyCoreText('均衡光感'); }
+      return harmonyCoreText('流畅光感');
     } catch {
-      return '动态光感';
+      return harmonyCoreText('动态光感');
     }
   }
 
   static tierLabel(): string {
     const tier = HarmonyDynamicLight.currentTier();
     if (tier === 'harmonyos7_immersive') {
-      return `HarmonyOS 7 动态光感 · ${HarmonyDynamicLight.materialLevelLabel()}`;
+      return harmonyCoreText('HarmonyOS 7 动态光感 · %@', HarmonyDynamicLight.materialLevelLabel());
     }
     if (tier === 'harmonyos6_hds_light') {
-      return 'HarmonyOS 6 点光源光感（自动适配）';
+      return harmonyCoreText('HarmonyOS 6 点光源光感（自动适配）');
     }
-    return `标准分层质感（API ${HarmonyDynamicLight.sdkApiVersion()} 自动回退）`;
+    return harmonyCoreText('标准分层质感（API %@ 自动回退）', HarmonyDynamicLight.sdkApiVersion());
   }
 }
 

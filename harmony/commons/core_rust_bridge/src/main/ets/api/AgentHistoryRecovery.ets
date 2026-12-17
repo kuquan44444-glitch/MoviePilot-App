@@ -3,6 +3,7 @@ import { util } from '@kit.ArkTS';
 import { AgentConversationCodec, AgentConversationMessage } from './AgentConversationModel';
 import { AgentHistoryMetadata, AgentHistoryProtocol, AgentHistoryReceipt } from './AgentHistoryProtocol';
 
+import { moviePilotCoreText } from './CoreText';
 /** 成功合并后一次替换展示和待确认身份，失败时原状态完全不变。 */
 export interface AgentHistoryProjection {
   messages: AgentConversationMessage[];
@@ -32,7 +33,7 @@ export class AgentHistoryRecovery {
   /** 登记尚无服务端映射的新输入。 */
   begin(id: string): void {
     AgentHistoryProtocol.uuid(id);
-    if (this.pending.has(id)) throw new Error('输入身份重复');
+    if (this.pending.has(id)) throw new Error(moviePilotCoreText('输入身份重复'));
     this.pending.set(id, '');
   }
 
@@ -82,13 +83,13 @@ export class AgentHistoryRecovery {
   /** 对规范编码后的公开字段计算摘要，不保留第二份可写正文。 */
   fingerprint(rows: AgentConversationMessage[]): string {
     const bytes = new util.TextEncoder().encodeInto(JSON.stringify(AgentConversationCodec.encodeMessages(rows)));
-    if (!canIUse('SystemCapability.Security.CryptoFramework.MessageDigest')) throw new Error('当前设备无法校验历史摘要');
+    if (!canIUse('SystemCapability.Security.CryptoFramework.MessageDigest')) throw new Error(moviePilotCoreText('当前设备无法校验历史摘要'));
     try {
       const md = cryptoFramework.createMd('SHA256');
       md.updateSync({ data: bytes });
       return md.digestSync().data.join('.');
     } catch {
-      throw new Error('会话摘要校验失败');
+      throw new Error(moviePilotCoreText('会话摘要校验失败'));
     }
   }
 

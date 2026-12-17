@@ -4097,7 +4097,7 @@ export struct NativeMediaPlayerView {
                     Text(anime.animeTitle)
                       .fontSize(14.5).fontWeight(FontWeight.Medium).fontColor(Color.White)
                       .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%')
-                    Text(`${anime.animeType ?? '作品'}${anime.episodeCount ? ' · ' + anime.episodeCount + ' 集' : ''}`)
+                    Text(anime.episodeCount ? harmonyText(this.locale, this.getUIContext(), '%@ · %@ 集', anime.animeType ?? harmonyText(this.locale, this.getUIContext(), '作品'), anime.episodeCount) : (anime.animeType ?? harmonyText(this.locale, this.getUIContext(), '作品')))
                       .fontSize(11.5).fontColor('#99FFFFFF').width('100%')
                   }
                   .width('100%')

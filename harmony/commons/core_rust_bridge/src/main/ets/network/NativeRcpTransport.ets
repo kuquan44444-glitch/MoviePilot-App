@@ -5,6 +5,7 @@ import { util } from '@kit.ArkTS';
 import { RustCoreBridge } from '../bridge/RustCoreBridge';
 import { NativeSseParser, NativeSseFrame } from './NativeSseParser';
 
+import { moviePilotCoreText } from '../api/CoreText';
 /** 原生网络响应快照。 */
 export interface NativeHttpResponse {
   status: number;
@@ -102,7 +103,7 @@ export class NativeRcpTransport {
   /** 阻止业务调用方将旧会话的成功载荷当作新会话数据消费。 */
   private requireCurrentSession(session: TransportSessionSnapshot): void {
     if (!this.isCurrentSession(session)) {
-      throw new Error('会话已变化，请重新操作');
+      throw new Error(moviePilotCoreText('会话已变化，请重新操作'));
     }
   }
 
@@ -333,7 +334,7 @@ export class NativeRcpTransport {
     this.applyCloudflareHeaders(header, url);
 
     if (upper === 'PATCH') {
-      if (!sameOrigin || !body.length) { throw new Error('任务更新地址或内容无效'); }
+      if (!sameOrigin || !body.length) { throw new Error(moviePilotCoreText('任务更新地址或内容无效')); }
       return this.executePatch(session, url, header, body);
     }
     const client = http.createHttp();

@@ -1,5 +1,6 @@
 import { image } from '@kit.ImageKit';
 import { HarmonyAppearanceStore } from '../store/AppearanceStore';
+import { harmonyText } from '../store/HarmonyAppLanguage';
 import { HarmonyMotionTokens, HarmonyThemeColors } from './HarmonyDynamicLight';
 
 const entityLogoPixelCache: Map<string, image.PixelMap> = new Map<string, image.PixelMap>();
@@ -240,6 +241,7 @@ export struct HarmonyEntityLogo {
  */
 @Component
 export struct HarmonyEntityLogoPill {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @Prop kind: string = 'mediaserver';
@@ -261,7 +263,7 @@ export struct HarmonyEntityLogoPill {
           cornerRadius: Math.max(4, Math.round(this.logoSize * 0.28))
         })
       }
-      Text(this.title)
+      Text(harmonyText(this.locale, this.getUIContext(), this.title))
         .fontSize(13)
         .fontWeight(this.selected ? FontWeight.Bold : FontWeight.Medium)
         .fontColor(this.selected ? Color.White : HarmonyThemeColors.primaryText(this.isDark))
@@ -278,7 +280,7 @@ export struct HarmonyEntityLogoPill {
     .animation({ duration: HarmonyMotionTokens.DURATION_INSTANT, curve: HarmonyMotionTokens.CURVE_STANDARD })
     .hoverEffect(HoverEffect.Highlight)
     .focusable(true)
-    .accessibilityText(`${this.title}${this.selected ? '，已选中' : ''}`)
+    .accessibilityText(this.selected ? harmonyText(this.locale, this.getUIContext(), '%@，已选中', harmonyText(this.locale, this.getUIContext(), this.title)) : harmonyText(this.locale, this.getUIContext(), this.title))
     .onClick(() => this.onTap())
   }
 }

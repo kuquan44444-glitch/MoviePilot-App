@@ -1,5 +1,5 @@
 import { media } from '@kit.MediaKit';
-import { MpMediaServerDetail, MoviePilotRepository, multipartDetailItemId, playableMediaParts, MpExternalSubtitle, MpPlaybackChapter, MpVideoStreamInfo, PlaybackRouteCandidate, RustCoreBridge } from '@moviepilot/core_rust_bridge';
+import { MpMediaServerDetail, MoviePilotRepository, multipartDetailItemId, playableMediaParts, MpExternalSubtitle, MpPlaybackChapter, MpVideoStreamInfo, PlaybackRouteCandidate, RustCoreBridge, moviePilotCoreText } from '@moviepilot/core_rust_bridge';
 
 /** 字幕轨道选项，包含内封、服务端外挂和用户授权的本地文本字幕。 */
 export interface HarmonySubtitleOption {
@@ -389,7 +389,7 @@ export async function expandMultipartPlayback(request: HarmonyPlaybackRequest): 
   if (selected < 0) { return null; }
   const server = detail?.server || request.server || '';
   const entries: HarmonyQueueItem[] = parts.map((part, index: number): HarmonyQueueItem => ({
-    itemId: part.itemId, title: `${request.title} · 第 ${index + 1} 段`, subtitle: part.name,
+    itemId: part.itemId, title: moviePilotCoreText('%@ · 第 %@ 段', request.title, index + 1), subtitle: part.name,
     server: server, artworkUrl: request.artworkUrl, mediaSourceId: part.mediaSourceId,
     durationMs: part.durationMs, partGroupId: `${server}:${detailId}`
   }));

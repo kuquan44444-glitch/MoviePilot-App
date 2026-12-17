@@ -1,3 +1,4 @@
+import { moviePilotCoreText } from './CoreText';
 /** 原生高级设置控件，只描述类型、范围、选项和依赖关系。 */
 export class SystemField {
   readonly group: string;
@@ -51,36 +52,36 @@ export class SystemField {
         return (value as string[]).join(',');
       }
     } else if (typeof value === 'string') { return value; }
-    throw new Error('配置类型不正确');
+    throw new Error(moviePilotCoreText('配置类型不正确'));
   }
 
   /** 显式区分空值、空列表与零，保留合法的选项值。 */
   encode(value: string): Object | null {
-    if (this.options.length > 0 && !this.options.includes(value)) { throw new Error('无效选项'); }
+    if (this.options.length > 0 && !this.options.includes(value)) { throw new Error(moviePilotCoreText('无效选项')); }
     if (this.kind === 'toggle') {
-      if (value !== 'true' && value !== 'false') { throw new Error('无效开关'); }
+      if (value !== 'true' && value !== 'false') { throw new Error(moviePilotCoreText('无效开关')); }
       return value === 'true';
     }
     if (this.kind === 'integer') {
       if (!/^[0-9]+$/.test(value) || Number(value) < this.minimum || Number(value) > this.maximum) {
-        throw new Error('无效整数');
+        throw new Error(moviePilotCoreText('无效整数'));
       }
       return Number(value);
     }
     if ((this.kind === 'decimal' || this.kind === 'optional') && !value.length &&
       !['CUSTOMIZE_WALLPAPER_API_URL', 'WALLPAPER_IMAGE_URL'].includes(this.key)) { return null; }
     if (this.kind === 'decimal') {
-      if (!/^[0-9]+(\.[0-9]+)?$/.test(value) || Number(value) > 2) { throw new Error('温度超出范围'); }
+      if (!/^[0-9]+(\.[0-9]+)?$/.test(value) || Number(value) > 2) { throw new Error(moviePilotCoreText('温度超出范围')); }
       return Number(value);
     }
     if (this.kind === 'list') {
       const items: string[] = !value.length ? [] : value.split(',').map((part: string) => part.trim());
-      if (items.includes('') || new Set<string>(items).size !== items.length) { throw new Error('无效列表'); }
+      if (items.includes('') || new Set<string>(items).size !== items.length) { throw new Error(moviePilotCoreText('无效列表')); }
       return items;
     }
     if ((this.key === 'API_TOKEN' && value.trim().length < 16) ||
       (['TMDB_API_DOMAIN', 'TMDB_IMAGE_DOMAIN', 'TMDB_API_KEY', 'ACOUSTID_API_KEY', 'CUSTOMIZE_WALLPAPER_API_URL',
-        'WALLPAPER_IMAGE_URL', 'LOG_FILE_FORMAT'].includes(this.key) && !value.trim())) { throw new Error('请检查必填项'); }
+        'WALLPAPER_IMAGE_URL', 'LOG_FILE_FORMAT'].includes(this.key) && !value.trim())) { throw new Error(moviePilotCoreText('请检查必填项')); }
     return value;
   }
 }

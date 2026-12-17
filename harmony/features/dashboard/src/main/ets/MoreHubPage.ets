@@ -333,7 +333,7 @@ export struct HarmonyMoreHubPage {
                         radius: 13
                       })
 
-                      Text(item.title)
+                      Text(harmonyText(this.locale, this.getUIContext(), item.title))
                         .fontSize(12)
                         .fontWeight(FontWeight.Medium)
                         .fontColor(mpPrimaryText(this.isDark))
@@ -344,7 +344,7 @@ export struct HarmonyMoreHubPage {
                     .padding({ top: 4, bottom: 4 })
                     .borderRadius(14)
                     .hoverEffect(HoverEffect.Highlight)
-                    .accessibilityText(item.title)
+                    .accessibilityText(harmonyText(this.locale, this.getUIContext(), item.title))
                     .onClick(() => this.onSelectRoute(item.id))
                   }
                 }, (item: HarmonyToolDockItem) => item.id)

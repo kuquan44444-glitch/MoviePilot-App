@@ -1,3 +1,4 @@
+import { moviePilotCoreText } from '../api/CoreText';
 /** 原生 SSE 完整帧；id 缺省为空，done 标志不代替业务事件消费。 */
 export interface NativeSseFrame {
   event: string;
@@ -29,7 +30,7 @@ export class NativeSseParser {
   constructor(maximumFrameCharacters: number = 1024 * 1024) {
     if (!Number.isFinite(maximumFrameCharacters) || maximumFrameCharacters <= 0 ||
       Math.floor(maximumFrameCharacters) !== maximumFrameCharacters) {
-      throw new Error('SSE 帧上限必须是有限正整数');
+      throw new Error(moviePilotCoreText('SSE 帧上限必须是有限正整数'));
     }
     this.maximumFrameCharacters = maximumFrameCharacters;
   }
@@ -68,7 +69,7 @@ export class NativeSseParser {
 
   /** EOF 仅冲刷已有尾帧，不创造 done；重复调用不重放尾部。 */
   finish(): NativeSseFrame[] {
-    if (this.failed) { throw new Error('SSE 解析已因超限终止'); }
+    if (this.failed) { throw new Error(moviePilotCoreText('SSE 解析已因超限终止')); }
     if (this.finished) { return []; }
     const frames: NativeSseFrame[] = [];
     if (this.line.length > 0) {
@@ -88,7 +89,7 @@ export class NativeSseParser {
     if (nextCount > this.maximumFrameCharacters) {
       this.failed = true;
       this.resetFrame();
-      throw new Error('SSE 帧超过允许的字符上限');
+      throw new Error(moviePilotCoreText('SSE 帧超过允许的字符上限'));
     }
     this.frameCharacters = nextCount;
     this.line += text;
@@ -140,7 +141,7 @@ export class NativeSseParser {
 
   /** finish 后或超限后拒绝复用，避免重复事件和截断后继续误报成功。 */
   private requireOpen(): void {
-    if (this.failed) { throw new Error('SSE 解析已因超限终止'); }
-    if (this.finished) { throw new Error('SSE 解析已经结束'); }
+    if (this.failed) { throw new Error(moviePilotCoreText('SSE 解析已因超限终止')); }
+    if (this.finished) { throw new Error(moviePilotCoreText('SSE 解析已经结束')); }
   }
 }

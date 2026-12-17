@@ -3,6 +3,7 @@ import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { OAuthServerMetadata, RustCoreBridge } from '../bridge/RustCoreBridge';
 import { NativeHuksStore } from '../security/NativeHuksStore';
 
+import { moviePilotCoreText } from './CoreText';
 export interface CloudflareAccessSession {
   serverOrigin: string;
   accessToken: string;
@@ -188,7 +189,7 @@ export class CloudflareAccessOAuthManager {
     const normalized = RustCoreBridge.normalizeServerAddress(serverUrl);
     const origin = CloudflareAccessOAuthManager.normalizedOriginKey(normalized);
     if (!origin) {
-      throw new Error('服务地址无效');
+      throw new Error(moviePilotCoreText('服务地址无效'));
     }
     await this.hydrateOrigin(normalized);
 
@@ -204,7 +205,7 @@ export class CloudflareAccessOAuthManager {
     } else if (serverMeta.registrationEndpoint) {
       clientId = await this.registerDynamicClient(serverMeta.registrationEndpoint, allowSelfSigned);
     } else {
-      throw new Error('Cloudflare Access 未提供动态客户端注册端点，请检查 OAuth 应用配置');
+      throw new Error(moviePilotCoreText('Cloudflare Access 未提供动态客户端注册端点，请检查 OAuth 应用配置'));
     }
 
     const pkce = RustCoreBridge.generatePkcePair(generateEntropyHex());
@@ -221,7 +222,7 @@ export class CloudflareAccessOAuthManager {
     const callbackUrl = await this.awaitBrowserCallback(authorizeUrl, launchBrowser);
     const parsed = RustCoreBridge.parseOAuthCallbackUrl(callbackUrl, pkce.state);
     if (!parsed.valid || !parsed.code) {
-      throw new Error(parsed.errorDescription || parsed.error || 'Cloudflare Access 回调校验失败，请重试');
+      throw new Error(parsed.errorDescription || parsed.error || moviePilotCoreText('Cloudflare Access 回调校验失败，请重试'));
     }
 
     const session = await this.exchangeCodeForToken(
@@ -311,7 +312,7 @@ export class CloudflareAccessOAuthManager {
       if (meta) { return { serverMeta: meta, resource: discoveredResource }; }
     }
 
-    throw new Error('未能发现 Cloudflare Access OAuth 元数据，请确认服务已开启 Cloudflare Access OAuth');
+    throw new Error(moviePilotCoreText('未能发现 Cloudflare Access OAuth 元数据，请确认服务已开启 Cloudflare Access OAuth'));
   }
 
   private async registerDynamicClient(endpoint: string, allowSelfSigned: boolean): Promise<string> {
@@ -324,12 +325,12 @@ export class CloudflareAccessOAuthManager {
     });
     const resp = await this.rawRequest(endpoint, http.RequestMethod.POST, payload, 'application/json', allowSelfSigned);
     if (resp.status < 200 || resp.status >= 300) {
-      throw new Error(`Cloudflare Access 客户端注册失败（HTTP ${resp.status}）`);
+      throw new Error(moviePilotCoreText('Cloudflare Access 客户端注册失败（HTTP %@）', resp.status));
     }
     const obj = JSON.parse(resp.body) as Record<string, Object>;
     const clientId = String(obj['client_id'] ?? '').trim();
     if (!clientId) {
-      throw new Error('Cloudflare Access 注册响应缺少 client_id');
+      throw new Error(moviePilotCoreText('Cloudflare Access 注册响应缺少 client_id'));
     }
     return clientId;
   }
@@ -353,12 +354,12 @@ export class CloudflareAccessOAuthManager {
       allowSelfSigned
     );
     if (resp.status < 200 || resp.status >= 300) {
-      throw new Error(`换取 Cloudflare Access 令牌失败（HTTP ${resp.status}）`);
+      throw new Error(moviePilotCoreText('换取 Cloudflare Access 令牌失败（HTTP %@）', resp.status));
     }
     const obj = JSON.parse(resp.body) as Record<string, Object>;
     const accessToken = String(obj['access_token'] ?? '').trim();
     if (!accessToken) {
-      throw new Error('Cloudflare Access 未返回有效 access_token');
+      throw new Error(moviePilotCoreText('Cloudflare Access 未返回有效 access_token'));
     }
     const refreshToken = String(obj['refresh_token'] ?? '').trim();
     const expiresIn = Number(obj['expires_in']);

@@ -605,7 +605,7 @@ export struct ChannelAuthorizationSheet {
             HarmonyEntityLogoPill({
               kind: 'notification',
               value: ch.channel,
-              title: `${ch.name}${ch.enabled ? '' : ' (未启用)'}`,
+              title: ch.enabled ? ch.name : harmonyText(this.locale, this.getUIContext(), '%@ (未启用)', ch.name),
               selected: this.draftChannelId === ch.id,
               onTap: () => { this.draftChannelId = ch.id; }
             })

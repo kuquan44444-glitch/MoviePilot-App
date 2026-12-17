@@ -15,7 +15,8 @@ import {
   PlaybackRouteCandidate,
   HarmonyPlaybackSyncTracker,
   HarmonyPlaybackProgressReporter,
-  HarmonyPlaybackRouteResolver
+  HarmonyPlaybackRouteResolver,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import {
   HarmonyPlaybackRequest,
@@ -208,7 +209,7 @@ export async function attachSourceToAvPlayer(
     if (RustCoreBridge.isStrmPath(target)) {
       const strmSpec = resolveLocalStrmFile(target, req.cleanupTempOnClose === true);
       if (!strmSpec) {
-        throw new Error('STRM 文件内容无效');
+        throw new Error(moviePilotCoreText('STRM 文件内容无效'));
       }
       if (hasNonEmptyHeaders(strmSpec.headers)) {
         try {

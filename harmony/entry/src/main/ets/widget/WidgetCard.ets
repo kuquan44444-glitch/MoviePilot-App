@@ -1,3 +1,4 @@
+import { moviePilotCoreText } from '@moviepilot/core_rust_bridge';
 const mainWidgetStorage = new LocalStorage();
 
 /** 主体桌面卡片单项统计指标。 */
@@ -49,9 +50,9 @@ function parseMainMetrics(rawJson: string, movies: number, tvs: number, speed: s
     // fallback below
   }
   if (out.length === 0) {
-    out.push({ id: 'movies', title: '电影', value: `${movies}`, tone: 'default' });
-    out.push({ id: 'tvs', title: '剧集', value: `${tvs}`, tone: 'default' });
-    out.push({ id: 'speed', title: '实时下载', value: speed, tone: 'success' });
+    out.push({ id: 'movies', title: moviePilotCoreText('电影'), value: `${movies}`, tone: 'default' });
+    out.push({ id: 'tvs', title: moviePilotCoreText('剧集'), value: `${tvs}`, tone: 'default' });
+    out.push({ id: 'speed', title: moviePilotCoreText('实时下载'), value: speed, tone: 'success' });
   }
   return out;
 }
@@ -279,7 +280,7 @@ struct WidgetCard {
             .strokeWidth(0.5)
 
           if (parseMainItems(this.itemsJson).length === 0) {
-            Text('当前暂无近期记录')
+            Text(moviePilotCoreText('当前暂无近期记录'))
               .fontSize(11)
               .fontColor($r('sys.color.font_secondary'))
               .width('100%')
@@ -335,7 +336,7 @@ struct WidgetCard {
       Blank()
 
       if (this.updatedAt.length > 0) {
-        Text(`更新于 ${this.updatedAt}`)
+        Text(moviePilotCoreText('更新于 %@', this.updatedAt))
           .fontSize(9.5)
           .fontColor($r('sys.color.font_tertiary'))
           .fontFeature('"tnum" 1')

@@ -7,6 +7,7 @@ import { AgentConversationAttachment, AgentConversationCodec, AgentConversationH
 import { AgentChoiceDelivery, AgentConversationCallbacks, AgentConversationCallbackTransaction } from './AgentConversationCallbacks';
 import { NativeSsePostRequest, SseEventChunk } from '../network/NativeRcpTransport';
 
+import { moviePilotCoreText } from './CoreText';
 /** Repository 提供既有认证网络边界；控制器不持有 Token，也不复制 HTTP 实现。 */
 export interface AgentConversationService {
   /** 返回仅包含认证代次的归属标识。 */
@@ -311,7 +312,7 @@ export class AgentConversationController {
       const history = await this.service.readAgentHistory(seed, [], this.newConversation);
       if (!this.accepts(conversation) || presentation !== this.presentation || seed !== this.sessionID) return false;
       if (this.aliases.has(history.session_id) || this.parked.has(history.session_id) || !this.adapter.prepareHistory(history)) {
-        throw new Error('准备会话身份不匹配');
+        throw new Error(moviePilotCoreText('准备会话身份不匹配'));
       }
       this.rememberAlias(history);
       this.newConversation = false;
@@ -332,7 +333,7 @@ export class AgentConversationController {
   /** 版本化的回调、续流和普通输入各自使用一个独立身份。 */
   private identify(payload: Record<string, Object>): string {
     const history = this.adapter.history;
-    if (!history) throw new Error('缺少会话实例');
+    if (!history) throw new Error(moviePilotCoreText('缺少会话实例'));
     const id = util.generateRandomUUID().toLowerCase();
     payload['session_id'] = this.sessionID;
     payload['client_turn_id'] = id;
@@ -448,7 +449,7 @@ export class AgentConversationController {
       const meta = history.historyMeta;
       if (!meta || session !== history.session_id || meta.epoch !== delivery.epoch || meta.receipts.length !== 1 ||
         meta.receipts[0].clientID !== delivery.turnID || this.restoreHistory(history, read).kind !== 'applied') {
-        throw new Error('原操作回执不匹配');
+        throw new Error(moviePilotCoreText('原操作回执不匹配'));
       }
       if (meta.receipts[0].serverID) {
         this.feedback = meta.receipts[0].commitRevision ? '已同步操作记录。' : '服务器已接收，正在确认结果。';
@@ -462,7 +463,7 @@ export class AgentConversationController {
       }
       const payload = JSON.parse(delivery.streamBody) as Record<string, Object>;
       if (payload['client_turn_id'] !== delivery.turnID || payload['expected_display_epoch'] !== meta.epoch ||
-        payload['session_id'] !== session || payload['text'] !== delivery.text) throw new Error('原操作身份无效');
+        payload['session_id'] !== session || payload['text'] !== delivery.text) throw new Error(moviePilotCoreText('原操作身份无效'));
       this.feedback = '';
       this.receiptAttempts = 0;
       this.deliveries.get(session)?.delete(choice);
@@ -684,7 +685,7 @@ export class AgentConversationController {
       });
     } catch {
       this.processingRecoveryNeeded = true;
-      this.showResult(this.adapter.failRequest('智能助手请求未能启动，请重试。', context));
+      this.showResult(this.adapter.failRequest(moviePilotCoreText('智能助手请求未能启动，请重试。'), context));
       this.rememberInterruptedChoice(request);
       this.live.delete(context.runID);
       this.scheduleProcessingCheck();
@@ -698,7 +699,7 @@ export class AgentConversationController {
     try {
       const result = this.adapter.apply(frame.event, frame.data, frame.controlHeader, request.context);
       if (result.kind === 'recoveryRequired') {
-        if (this.versioned) throw new Error('历史归属无效');
+        if (this.versioned) throw new Error(moviePilotCoreText('历史归属无效'));
         this.feedback = '会话内容身份发生变化，请重新打开会话记录。';
         this.changed();
         return;
@@ -721,7 +722,7 @@ export class AgentConversationController {
       }
       if (!request.failure) {
         request.failure = true;
-        this.showResult(this.adapter.failRequest('智能助手响应格式无效，已停止接收本次回复。', request.context));
+        this.showResult(this.adapter.failRequest(moviePilotCoreText('智能助手响应格式无效，已停止接收本次回复。'), request.context));
         this.rememberInterruptedChoice(request);
       }
       this.revision++;

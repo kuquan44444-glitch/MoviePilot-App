@@ -13,7 +13,7 @@ import { connection, http } from '@kit.NetworkKit';
 import { vibrator } from '@kit.SensorServiceKit';
 import { notificationManager } from '@kit.NotificationKit';
 import { userAuth } from '@kit.UserAuthenticationKit';
-import { RustCoreBridge, MoviePilotRepository, CloudflareAccessOAuthManager } from '@moviepilot/core_rust_bridge';
+import { RustCoreBridge, MoviePilotRepository, CloudflareAccessOAuthManager, moviePilotCoreText } from '@moviepilot/core_rust_bridge';
 import { HarmonyAppearanceStore } from '@moviepilot/design_system';
 import { HarmonyPluginCapsuleManager } from './HarmonyPluginCapsule';
 import { HarmonyPluginNotificationService } from './HarmonyPluginNotificationService';
@@ -878,7 +878,7 @@ export class HarmonyPluginNativeCapabilities {
       const f = fileIo.openSync(uris[0], fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.TRUNC);
       try {
         const written = fileIo.writeSync(f.fd, data);
-        if (written !== data.byteLength) { throw new Error('媒体文件未写完整'); }
+        if (written !== data.byteLength) { throw new Error(moviePilotCoreText('媒体文件未写完整')); }
       } finally {
         fileIo.closeSync(f);
       }
@@ -1340,7 +1340,7 @@ export class HarmonyPluginNativeCapabilities {
       if (rawB64.length > 0) {
         const ctx = this.getContext();
         if (!ctx) {
-          throw new Error('无法获取播放缓存目录');
+          throw new Error(moviePilotCoreText('无法获取播放缓存目录'));
         }
         const bytes = this.base64Helper.decodeSync(this.stripDataUriPrefix(rawB64));
         const mime = typeof payload['mimeType'] === 'string' ? (payload['mimeType'] as string).toLowerCase() : '';
@@ -1354,7 +1354,7 @@ export class HarmonyPluginNativeCapabilities {
         this.playbackFd = rf.fd;
       } else if (storage.length > 0 && path.length > 0) {
         const resolved = await this.resolveStorageStreamSource(storage, path);
-        if (this.playbackId !== playId) { throw new Error('播放请求已替换'); }
+        if (this.playbackId !== playId) { throw new Error(moviePilotCoreText('播放请求已替换')); }
         this.audioStream = resolved;
       } else if (rawApi.length > 0 || rawUrl.startsWith('/')) {
         const candidatePath = rawApi.length > 0 ? rawApi : rawUrl;
@@ -1362,13 +1362,13 @@ export class HarmonyPluginNativeCapabilities {
         const origin = this.getServerUrl();
         const token = this.getAuthToken();
         if (!normalized || origin.length === 0 || token.length === 0) {
-          throw new Error('非法或未认证的 API 路径');
+          throw new Error(moviePilotCoreText('非法或未认证的 API 路径'));
         }
         this.audioStream = { url: `${origin}${normalized}`, authHeader: `Bearer ${token}`, locale: 'zh-CN' };
       } else if (rawUrl.startsWith('http://') || rawUrl.startsWith('https://')) {
         this.audioStream = { url: rawUrl, authHeader: '' };
       } else {
-        throw new Error('请提供 url、base64、apiPath 或 storage+path 音频源');
+        throw new Error(moviePilotCoreText('请提供 url、base64、apiPath 或 storage+path 音频源'));
       }
       await this.openInlineAudio(playId, requestId);
     } catch (err) {
@@ -1382,7 +1382,7 @@ export class HarmonyPluginNativeCapabilities {
     const player = await media.createAVPlayer();
     if (this.playbackId !== playId) {
       await player.release();
-      throw new Error('播放请求已替换');
+      throw new Error(moviePilotCoreText('播放请求已替换'));
     }
     this.avPlayer = player;
     const isCurrent = (): boolean => this.avPlayer === player && this.playbackId === playId && !this.audioInterrupted;
@@ -1482,7 +1482,7 @@ export class HarmonyPluginNativeCapabilities {
     } else if (source) {
       player.url = source.url;
     } else {
-      throw new Error('缺少音频来源');
+      throw new Error(moviePilotCoreText('缺少音频来源'));
     }
   }
 
@@ -1988,7 +1988,7 @@ export class HarmonyPluginNativeCapabilities {
       return s;
     } catch {
       try { await s.destroy(); } catch { /* ignore */ }
-      throw new Error('无法激活系统媒体会话');
+      throw new Error(moviePilotCoreText('无法激活系统媒体会话'));
     }
   }
 
@@ -2587,11 +2587,11 @@ export class HarmonyPluginNativeCapabilities {
     counter: number[]
   ): Promise<Record<string, Object>> {
     if (depth > HarmonyPluginNativeCapabilities.MAX_WIDGET_LAYOUT_DEPTH) {
-      throw new Error(`小组件 layout 嵌套深度不能超过 ${HarmonyPluginNativeCapabilities.MAX_WIDGET_LAYOUT_DEPTH} 层`);
+      throw new Error(moviePilotCoreText('小组件 layout 嵌套深度不能超过 %@ 层', HarmonyPluginNativeCapabilities.MAX_WIDGET_LAYOUT_DEPTH));
     }
     counter[0] = counter[0] + 1;
     if (counter[0] > HarmonyPluginNativeCapabilities.MAX_WIDGET_LAYOUT_NODES) {
-      throw new Error(`小组件 layout 节点总数不能超过 ${HarmonyPluginNativeCapabilities.MAX_WIDGET_LAYOUT_NODES} 个`);
+      throw new Error(moviePilotCoreText('小组件 layout 节点总数不能超过 %@ 个', HarmonyPluginNativeCapabilities.MAX_WIDGET_LAYOUT_NODES));
     }
     const out: Record<string, Object> = {};
     const keys = Object.keys(node);
@@ -2604,7 +2604,7 @@ export class HarmonyPluginNativeCapabilities {
         for (let c = 0; c < rawChildren.length; c++) {
           const child = rawChildren[c];
           if (!child || typeof child !== 'object' || Array.isArray(child)) {
-            throw new Error('小组件 layout 子节点必须为对象');
+            throw new Error(moviePilotCoreText('小组件 layout 子节点必须为对象'));
           }
           const processed = await this.validateAndTransformWidgetLayout(
             child as Record<string, Object>,
@@ -3093,7 +3093,7 @@ export class HarmonyPluginNativeCapabilities {
         try { req.destroy(); } catch { /* ignore */ }
       }
     }
-    throw new Error('当前存储暂不支持在线流式播放，请检查存储配置或升级后端');
+    throw new Error(moviePilotCoreText('当前存储暂不支持在线流式播放，请检查存储配置或升级后端'));
   }
 
   // MARK: - Full-Screen Native Media Player (`media.playNative`)
