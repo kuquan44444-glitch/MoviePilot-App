@@ -54,7 +54,7 @@ struct NativeSitesPage: View {
                     ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
                 )
                 .foregroundStyle(feedback.isError ? NativeTheme.warning : NativeTheme.success)
-                Text(feedback.text).font(.caption.weight(.medium))
+                Text(L10n.text(feedback.text)).font(.caption.weight(.medium))
                 Spacer()
               }
             }
@@ -90,7 +90,7 @@ struct NativeSitesPage: View {
       .modifier(NativeSoftTopScrollEdge())
       .accessibilityIdentifier("native-sites-scroll")
     }
-    .navigationTitle(sites.isEmpty ? "站点管理" : "站点管理 (\(sites.count))")
+    .navigationTitle(sites.isEmpty ? L10n.text("站点管理") : L10n.format("站点管理 (%@)", "\(sites.count)"))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
     .searchable(text: $searchText, prompt: L10n.text("搜索站点名称或域名"))
@@ -122,7 +122,7 @@ struct NativeSitesPage: View {
         userdataByDomain = [:]
         userdataByName = [:]
         testStates = [:]
-        feedback = (false, "站点已重置，同步任务已启动。")
+        feedback = (false, L10n.text("站点已重置，同步任务已启动。"))
         NativePageDataCache.shared.remove("sites|all", session: session)
         NativePageDataCache.shared.remove("settingsHub|overview.v2", session: session)
         attempt += 1
@@ -208,12 +208,12 @@ struct NativeSitesPage: View {
           NativeSiteIconView(session: session, siteID: site.id, size: 42, active: active)
           VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 6) {
-              Text(site.name)
+              Text(L10n.text(site.name))
                 .font(.headline)
                 .foregroundStyle(.primary)
                 .lineLimit(1)
               NativeAdaptiveBadge(
-                active ? "已启用" : "已停用", tint: active ? NativeTheme.success : nil)
+                active ? L10n.text("已启用") : L10n.text("已停用"), tint: active ? NativeTheme.success : nil)
             }
             HStack(spacing: 8) {
               if let domain = site.domain, !domain.isEmpty {
@@ -243,7 +243,7 @@ struct NativeSitesPage: View {
                 Image(systemName: "antenna.radiowaves.left.and.right")
                   .font(.caption2.weight(.semibold))
               }
-              Text(state == .testing ? "检测中" : "测试")
+              Text(state == .testing ? L10n.text("检测中") : L10n.text("测试"))
                 .font(.caption.weight(.semibold))
             }
             .foregroundStyle(NativeTheme.chipText)
@@ -323,7 +323,7 @@ struct NativeSitesPage: View {
         }
         Spacer(minLength: 4)
         if stats.ratio > 0 {
-          Text(String(format: "分享率 %.2f", stats.ratio))
+          Text(String(format: L10n.text("分享率 %.2f"), stats.ratio))
             .font(.caption2.monospacedDigit().weight(.medium))
             .foregroundStyle(NativeTheme.brand)
         }
@@ -391,7 +391,7 @@ struct NativeSitesPage: View {
         Image(systemName: "globe")
           .font(.largeTitle)
           .foregroundStyle(.secondary)
-        Text(sites.isEmpty ? "暂无站点，点击右上角「+」新增站点" : "未找到匹配的站点").font(.subheadline).foregroundStyle(
+        Text(sites.isEmpty ? L10n.text("暂无站点，点击右上角「+」新增站点") : L10n.text("未找到匹配的站点")).font(.subheadline).foregroundStyle(
           .secondary)
       }
       .frame(maxWidth: .infinity, minHeight: 140)
@@ -508,9 +508,9 @@ struct NativeSitesPage: View {
       sites.removeAll { $0.id == site.id }
       NativePageDataCache.shared.remove("sites|all", session: session)
       NativePageDataCache.shared.remove("settingsHub|overview.v2", session: session)
-      feedback = (false, "已删除站点「\(site.name)」。")
+      feedback = (false, L10n.format("已删除站点「%@」。", "\(site.name)"))
     } catch {
-      feedback = (true, "删除站点失败，请稍后重试。")
+      feedback = (true, L10n.text("删除站点失败，请稍后重试。"))
     }
   }
 }
@@ -550,8 +550,8 @@ private struct NativeSiteDataSheet: View {
     history.enumerated().map { idx, row in
       NativeSiteTrafficPoint(
         index: idx,
-        rawDay: row.updatedDay ?? "记录 #\(idx + 1)",
-        shortDay: Self.formatShortDate(row.updatedDay ?? "记录 #\(idx + 1)"),
+        rawDay: row.updatedDay ?? L10n.format("记录 #%@", "\(idx + 1)"),
+        shortDay: Self.formatShortDate(row.updatedDay ?? L10n.format("记录 #%@", "\(idx + 1)")),
         uploadGB: row.upload / 1_073_741_824.0,
         downloadGB: row.download / 1_073_741_824.0,
         uploadBytes: row.upload,
@@ -596,7 +596,7 @@ private struct NativeSiteDataSheet: View {
                 NativeSiteIconView(
                   session: session, siteID: site.id, size: 46, active: site.isActive ?? true)
                 VStack(alignment: .leading, spacing: 3) {
-                  Text(site.name).font(.headline)
+                  Text(L10n.text(site.name)).font(.headline)
                   Text(site.url ?? site.domain ?? "").font(.caption.monospaced())
                     .foregroundStyle(.secondary).lineLimit(1)
                 }
@@ -623,7 +623,7 @@ private struct NativeSiteDataSheet: View {
 
             if let message {
               CinematicPanel(padding: 11) {
-                Text(message).font(.caption).foregroundStyle(.secondary)
+                Text(L10n.text(message)).font(.caption).foregroundStyle(.secondary)
                   .frame(maxWidth: .infinity, alignment: .leading)
               }
             }
@@ -640,26 +640,26 @@ private struct NativeSiteDataSheet: View {
                 spacing: 10
               ) {
                 metricTile(
-                  "上传量",
+                  L10n.text("上传量"),
                   value: NativeSitesPage.formatBytes(latest.upload),
                   delta: previousData.map { Self.formatSignedBytes(latest.upload - $0.upload) },
                   deltaPositive: previousData.map { latest.upload >= $0.upload },
                   tint: NativeTheme.success)
                 metricTile(
-                  "下载量",
+                  L10n.text("下载量"),
                   value: NativeSitesPage.formatBytes(latest.download),
                   delta: previousData.map { Self.formatSignedBytes(latest.download - $0.download) },
                   deltaPositive: previousData.map { latest.download >= $0.download },
                   tint: NativeTheme.warning)
                 metricTile(
-                  "分享率",
+                  L10n.text("分享率"),
                   value: latest.download == 0 && latest.ratio == 0
                     ? "∞" : String(format: "%.2f", latest.ratio),
                   delta: previousData.map { Self.formatSignedDouble(latest.ratio - $0.ratio) },
                   deltaPositive: previousData.map { latest.ratio >= $0.ratio },
                   tint: NativeTheme.info)
                 metricTile(
-                  "做种数 / 体积",
+                  L10n.text("做种数 / 体积"),
                   value: "\(latest.seeding) · \(NativeSitesPage.formatBytes(latest.seedingSize))",
                   delta: previousData.map {
                     Self.formatSignedInt(latest.seeding - $0.seeding)
@@ -667,13 +667,13 @@ private struct NativeSiteDataSheet: View {
                   deltaPositive: previousData.map { latest.seeding >= $0.seeding },
                   tint: NativeTheme.brand)
                 metricTile(
-                  "魔力 / 积分",
+                  L10n.text("魔力 / 积分"),
                   value: latest.bonus.formatted(.number.precision(.fractionLength(1))),
                   delta: previousData.map { Self.formatSignedDouble(latest.bonus - $0.bonus) },
                   deltaPositive: previousData.map { latest.bonus >= $0.bonus },
                   tint: NativeTheme.warning)
                 metricTile(
-                  "用户等级", value: latest.userLevel?.isEmpty == false ? latest.userLevel! : "-",
+                  L10n.text("用户等级"), value: latest.userLevel?.isEmpty == false ? latest.userLevel! : "-",
                   tint: NativeTheme.cyan)
               }
 
@@ -690,18 +690,18 @@ private struct NativeSiteDataSheet: View {
               CinematicPanel(padding: 0) {
                 VStack(spacing: 0) {
                   if let username = latest.username, !username.isEmpty {
-                    kvRow("站点账号", value: username)
+                    kvRow(L10n.text("站点账号"), value: username)
                     CinematicFormDivider()
                   }
                   if let joinAt = latest.joinAt, !joinAt.isEmpty {
-                    kvRow("加入时间", value: joinAt)
+                    kvRow(L10n.text("加入时间"), value: joinAt)
                     CinematicFormDivider()
                   }
                   if let updated = latest.updatedDay, !updated.isEmpty {
-                    kvRow("统计日期", value: updated)
+                    kvRow(L10n.text("统计日期"), value: updated)
                     CinematicFormDivider()
                   }
-                  kvRow("未读消息", value: "\(latest.messageUnread)")
+                  kvRow(L10n.text("未读消息"), value: "\(latest.messageUnread)")
                 }
               }
             } else {
@@ -877,7 +877,7 @@ private struct NativeSiteDataSheet: View {
             AreaMark(
               x: .value(L10n.text("日期"), pt.index),
               y: .value(L10n.text("上传量"), pt.uploadGB),
-              series: .value(L10n.text("类型"), "上传量"),
+              series: .value(L10n.text("类型"), L10n.text("上传量")),
               stacking: .unstacked
             )
             .interpolationMethod(.catmullRom)
@@ -891,7 +891,7 @@ private struct NativeSiteDataSheet: View {
             LineMark(
               x: .value(L10n.text("日期"), pt.index),
               y: .value(L10n.text("上传量"), pt.uploadGB),
-              series: .value(L10n.text("类型"), "上传量")
+              series: .value(L10n.text("类型"), L10n.text("上传量"))
             )
             .interpolationMethod(.catmullRom)
             .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round))
@@ -900,7 +900,7 @@ private struct NativeSiteDataSheet: View {
             AreaMark(
               x: .value(L10n.text("日期"), pt.index),
               y: .value(L10n.text("下载量"), pt.downloadGB),
-              series: .value(L10n.text("类型"), "下载量"),
+              series: .value(L10n.text("类型"), L10n.text("下载量")),
               stacking: .unstacked
             )
             .interpolationMethod(.catmullRom)
@@ -914,7 +914,7 @@ private struct NativeSiteDataSheet: View {
             LineMark(
               x: .value(L10n.text("日期"), pt.index),
               y: .value(L10n.text("下载量"), pt.downloadGB),
-              series: .value(L10n.text("类型"), "下载量")
+              series: .value(L10n.text("类型"), L10n.text("下载量"))
             )
             .interpolationMethod(.catmullRom)
             .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round))
@@ -1147,7 +1147,7 @@ private struct NativeSiteDataSheet: View {
     CinematicPanel(padding: 13, cornerRadius: 18, style: .subtle) {
       VStack(alignment: .leading, spacing: 5) {
         HStack(spacing: 4) {
-          Text(title).font(.caption2).foregroundStyle(.secondary)
+          Text(L10n.text(title)).font(.caption2).foregroundStyle(.secondary)
           Spacer(minLength: 2)
           if let delta, !delta.isEmpty, delta != "0" {
             Text(delta)
@@ -1159,7 +1159,7 @@ private struct NativeSiteDataSheet: View {
               .minimumScaleFactor(0.7)
           }
         }
-        Text(value)
+        Text(L10n.text(value))
           .font(.subheadline.monospacedDigit().weight(.bold))
           .foregroundStyle(tint)
           .lineLimit(1)
@@ -1211,7 +1211,7 @@ private struct NativeSiteDataSheet: View {
     HStack {
       Text(k).font(.subheadline).foregroundStyle(.secondary)
       Spacer()
-      Text(value).font(.subheadline.monospacedDigit()).foregroundStyle(.primary)
+      Text(L10n.text(value)).font(.subheadline.monospacedDigit()).foregroundStyle(.primary)
     }
     .padding(.horizontal, 15).padding(.vertical, 11)
   }
@@ -1331,7 +1331,7 @@ private struct NativeSiteEditorSheet: View {
           ProgressView()
         }
       }
-      .navigationTitle(isCreate ? "新增站点" : "编辑站点")
+      .navigationTitle(isCreate ? L10n.text("新增站点") : L10n.text("编辑站点"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -1365,29 +1365,29 @@ private struct NativeSiteEditorSheet: View {
     -> some View
   {
     VStack(alignment: .leading, spacing: 8) {
-      Text(title).font(.subheadline.weight(.medium)).foregroundStyle(.secondary).padding(
+      Text(L10n.text(title)).font(.subheadline.weight(.medium)).foregroundStyle(.secondary).padding(
         .horizontal, 8)
       CinematicPanel(padding: 0) { VStack(spacing: 0) { fields() } }
     }
   }
 
   private var basicFields: some View {
-    section("基本信息") {
+    section(L10n.text("基本信息")) {
       if !isCreate {
-        rowField("站点名称", text: $draft.name, key: "name", placeholder: L10n.text("必填"))
+        rowField(L10n.text("站点名称"), text: $draft.name, key: "name", placeholder: L10n.text("必填"))
         CinematicFormDivider()
       }
-      rowField("站点地址", text: $draft.url, key: "url", placeholder: "https://example.com")
+      rowField(L10n.text("站点地址"), text: $draft.url, key: "url", placeholder: "https://example.com")
       CinematicFormDivider()
-      rowField("搜索优先级", text: $draft.priority, key: "priority", number: true)
+      rowField(L10n.text("搜索优先级"), text: $draft.priority, key: "priority", number: true)
       CinematicFormDivider()
-      toggle("启用站点", $draft.active, key: "active")
+      toggle(L10n.text("启用站点"), $draft.active, key: "active")
     }
   }
 
   private var credentialFields: some View {
-    section("认证凭据与 RSS") {
-      rowField("RSS 地址", text: $draft.rss, key: "rss", secure: true)
+    section(L10n.text("认证凭据与 RSS")) {
+      rowField(L10n.text("RSS 地址"), text: $draft.rss, key: "rss", secure: true)
       CinematicFormDivider()
       rowField("Cookie", text: $draft.cookie, key: "cookie", secure: true)
       CinematicFormDivider()
@@ -1400,12 +1400,12 @@ private struct NativeSiteEditorSheet: View {
   }
 
   private var requestFields: some View {
-    section("请求与下载选项") {
-      toggle("使用代理访问", $draft.proxy, key: "proxy")
+    section(L10n.text("请求与下载选项")) {
+      toggle(L10n.text("使用代理访问"), $draft.proxy, key: "proxy")
       CinematicFormDivider()
-      toggle("浏览器仿真渲染", $draft.render, key: "render")
+      toggle(L10n.text("浏览器仿真渲染"), $draft.render, key: "render")
       CinematicFormDivider()
-      rowField("请求超时（秒）", text: $draft.timeout, key: "timeout", number: true)
+      rowField(L10n.text("请求超时（秒）"), text: $draft.timeout, key: "timeout", number: true)
       CinematicFormDivider()
       Menu {
         Button(L10n.text("默认下载器")) { draft.downloader = "" }
@@ -1414,9 +1414,9 @@ private struct NativeSiteEditorSheet: View {
             draft.downloader = name
           } label: {
             if draft.downloader == name {
-              Label(name, systemImage: "checkmark")
+              Label(L10n.text(name), systemImage: "checkmark")
             } else {
-              Text(name)
+              Text(L10n.text(name))
             }
           }
         }
@@ -1424,7 +1424,7 @@ private struct NativeSiteEditorSheet: View {
         HStack(spacing: 10) {
           Text(L10n.text("指定下载器")).font(.body).foregroundStyle(.primary)
           Spacer(minLength: 8)
-          Text(draft.downloader.isEmpty ? "默认" : draft.downloader).font(.subheadline)
+          Text(draft.downloader.isEmpty ? L10n.text("默认") : draft.downloader).font(.subheadline)
             .foregroundStyle(.secondary)
           Image(systemName: "chevron.up.chevron.down").font(.caption.weight(.medium))
             .foregroundStyle(.secondary)
@@ -1433,7 +1433,7 @@ private struct NativeSiteEditorSheet: View {
       }.buttonStyle(.plain).accessibilityIdentifier("native-site-downloader")
       if optionsFailed { Text(L10n.text("下载器列表暂不可用")).font(.caption).foregroundStyle(.secondary) }
       CinematicFormDivider()
-      rowField("过滤规则", text: $draft.filter, key: "filter", placeholder: L10n.text("可选正则"))
+      rowField(L10n.text("过滤规则"), text: $draft.filter, key: "filter", placeholder: L10n.text("可选正则"))
     }
   }
 
@@ -1446,45 +1446,45 @@ private struct NativeSiteEditorSheet: View {
   }
 
   private var limitFields: some View {
-    section("访问限制") {
-      toggle("启用限流", $draft.limited, key: "limited")
+    section(L10n.text("访问限制")) {
+      toggle(L10n.text("启用限流"), $draft.limited, key: "limited")
       if draft.limited {
         CinematicFormDivider()
-        rowField("单位周期（秒）", text: $draft.interval, key: "interval", number: true)
+        rowField(L10n.text("单位周期（秒）"), text: $draft.interval, key: "interval", number: true)
         CinematicFormDivider()
-        rowField("周期内访问次数", text: $draft.count, key: "count", number: true)
+        rowField(L10n.text("周期内访问次数"), text: $draft.count, key: "count", number: true)
         CinematicFormDivider()
-        rowField("访问间隔（秒）", text: $draft.seconds, key: "seconds", number: true)
+        rowField(L10n.text("访问间隔（秒）"), text: $draft.seconds, key: "seconds", number: true)
       }
     }
   }
 
   /// 统一各开关的触摸高度与强调色。
   private func toggle(_ title: String, _ value: Binding<Bool>, key: String) -> some View {
-    Toggle(title, isOn: value).font(.body).foregroundStyle(.primary).tint(appearance.accentColor)
+    Toggle(L10n.text(title), isOn: value).font(.body).foregroundStyle(.primary).tint(appearance.accentColor)
       .padding(.horizontal, 16).padding(.vertical, 12).frame(minHeight: 52)
       .accessibilityIdentifier("native-site-" + key)
   }
 
   /// 敏感项目使用安全输入框，清除操作独立于未修改的原值。
   private func rowField(
-    _ label: String, text: Binding<String>, key: String, placeholder: String = "可选",
+    _ label: String, text: Binding<String>, key: String, placeholder: String = L10n.text("可选"),
     secure: Bool = false, number: Bool = false
   ) -> some View {
     HStack(spacing: 12) {
-      Text(label).font(.body).foregroundStyle(.primary).layoutPriority(1)
+      Text(L10n.text(label)).font(.body).foregroundStyle(.primary).layoutPriority(1)
       Spacer(minLength: 8)
       Group {
         if secure {
-          SecureField(placeholder, text: text)
+          SecureField(L10n.text(placeholder), text: text)
         } else {
-          TextField(placeholder, text: text).keyboardType(number ? .numberPad : .default)
+          TextField(L10n.text(placeholder), text: text).keyboardType(number ? .numberPad : .default)
         }
       }
       .textFieldStyle(.plain).font(.subheadline).foregroundStyle(.primary)
       .multilineTextAlignment(.trailing).textInputAutocapitalization(.never)
       .autocorrectionDisabled()
-      .accessibilityLabel(label).accessibilityIdentifier("native-site-" + key)
+      .accessibilityLabel(L10n.text(label)).accessibilityIdentifier("native-site-" + key)
       if !text.wrappedValue.isEmpty {
         Button {
           text.wrappedValue = ""
@@ -1544,11 +1544,11 @@ private struct NativeSiteEditorSheet: View {
       let ep = try APIEndpoint(
         path: ["site"], method: isCreate ? .post : .put, body: body, trailingSlash: true)
       try await session.perform(ep, requiring: siteManagement)
-      onSaved(isCreate ? "已新增站点。" : "已更新站点「\(draft.name)」。")
+      onSaved(isCreate ? L10n.text("已新增站点。") : L10n.format("已更新站点「%@」。", "\(draft.name)"))
       dismiss()
     } catch SiteEditor.Failure.conflict {
-      errorMsg = "站点配置已变化，请重新打开。"
-    } catch { errorMsg = "站点保存失败，请检查配置后重试。" }
+      errorMsg = L10n.text("站点配置已变化，请重新打开。")
+    } catch { errorMsg = L10n.text("站点保存失败，请检查配置后重试。") }
   }
 }
 
@@ -1573,7 +1573,7 @@ private struct NativeSitePolicySheet: View {
         CinematicBackground()
         VStack(spacing: 0) {
           if !notice.isEmpty || (policy != nil && !valid) {
-            Text(policy != nil && !valid ? "搜索资源页数应为正整数" : notice)
+            Text(policy != nil && !valid ? L10n.text("搜索资源页数应为正整数") : notice)
               .font(.subheadline).multilineTextAlignment(.center).padding(12).frame(
                 maxWidth: .infinity
               ).background(.thickMaterial)
@@ -1634,7 +1634,7 @@ private struct NativeSitePolicySheet: View {
           let loaded = try await read()
           draft = loaded.initial
           policy = loaded
-        } catch { notice = "无法读取站点设置" }
+        } catch { notice = L10n.text("无法读取站点设置") }
       }
     }.nativeGlassSheet().nativeAdaptiveSheetSizing()
   }
@@ -1645,7 +1645,7 @@ private struct NativeSitePolicySheet: View {
       $0.key.hasPrefix("COOKIECLOUD_") == cloud && SitePolicy.visible($0.key, in: draft)
     }
     return VStack(alignment: .leading, spacing: 8) {
-      Text(cloud ? "CookieCloud" : "站点选项").font(.subheadline.weight(.medium)).foregroundStyle(
+      Text(cloud ? "CookieCloud" : L10n.text("站点选项")).font(.subheadline.weight(.medium)).foregroundStyle(
         .secondary
       ).padding(.horizontal, 8)
       CinematicPanel(padding: 0) {
@@ -1671,20 +1671,19 @@ private struct NativeSitePolicySheet: View {
     let original = policy?.initial[key] ?? ""
     return HStack(spacing: 10) {
       if kind == "toggle" {
-        Toggle(
-          title,
+        Toggle(L10n.text(title),
           isOn: Binding(
             get: { value.wrappedValue == "true" }, set: { value.wrappedValue = String($0) })
         )
         .accessibilityIdentifier("site-policy-" + key)
       } else {
-        Text(title).layoutPriority(1)
+        Text(L10n.text(title)).layoutPriority(1)
         Spacer(minLength: 6)
         if !choices.isEmpty {
-          Picker(title, selection: value) {
-            ForEach(choices, id: \.key) { item in Text(item.title).tag(item.key) }
+          Picker(L10n.text(title), selection: value) {
+            ForEach(choices, id: \.key) { item in Text(L10n.text(item.title)).tag(item.key) }
             if !choices.contains(where: { $0.key == original }) {
-              Text(original.isEmpty ? "默认" : original).tag(original)
+              Text(original.isEmpty ? L10n.text("默认") : original).tag(original)
             }
           }.labelsHidden().tint(.secondary).accessibilityIdentifier("site-policy-" + key)
         } else {
@@ -1692,13 +1691,13 @@ private struct NativeSitePolicySheet: View {
             if kind == "secret" {
               SecureField(L10n.text("可选"), text: value)
             } else {
-              TextField(kind == "pages" ? "必填" : "可选", text: value).keyboardType(
+              TextField(kind == "pages" ? L10n.text("必填") : L10n.text("可选"), text: value).keyboardType(
                 kind == "pages" ? .numberPad : .default)
             }
           }.textFieldStyle(.plain).multilineTextAlignment(.trailing).textInputAutocapitalization(
             .never
           )
-          .autocorrectionDisabled().font(.subheadline).accessibilityLabel(title)
+          .autocorrectionDisabled().font(.subheadline).accessibilityLabel(L10n.text(title))
           .accessibilityIdentifier("site-policy-" + key)
           if !value.wrappedValue.isEmpty {
             Button {
@@ -1738,8 +1737,8 @@ private struct NativeSitePolicySheet: View {
         try await session.perform(endpoint, requiring: .init(category: .admin))
       }
       dismiss()
-    } catch SitePolicy.Failure.conflict { notice = "站点设置已变化，请重新打开" } catch {
-      notice = "未能保存全部设置，请重试"
+    } catch SitePolicy.Failure.conflict { notice = L10n.text("站点设置已变化，请重新打开") } catch {
+      notice = L10n.text("未能保存全部设置，请重试")
     }
   }
 
@@ -1756,9 +1755,9 @@ private struct NativeSitePolicySheet: View {
         onReset()
         dismiss()
       } else {
-        notice = "同步任务已启动"
+        notice = L10n.text("同步任务已启动")
       }
-    } catch { notice = "操作未确认，请检查站点状态" }
+    } catch { notice = L10n.text("操作未确认，请检查站点状态") }
   }
 }
 
