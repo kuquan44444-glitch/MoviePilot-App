@@ -118,6 +118,7 @@ import com.moviepilot.designsystem.NativeAdaptivePill
 import com.moviepilot.designsystem.NativeCardListSkeleton
 import com.moviepilot.designsystem.NativeGlassSheet
 import com.moviepilot.designsystem.SkeletonCardStyle
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.rustbridge.AgentAttachmentDto
 import com.moviepilot.rustbridge.AgentConversationAttachment
 import com.moviepilot.rustbridge.AgentConversationChoice
@@ -706,7 +707,7 @@ fun AgentChatScreen(
             if ((hasUnconfirmed || presentation.historyRetryAvailable) && !presentation.loading && !presentation.busy) {
                 FlowRow(modifier = Modifier.fillMaxWidth().padding(horizontal = margin),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = { controller.openSession(activeSessionId) }) { Text("重新读取") }
+                    TextButton(onClick = { controller.openSession(activeSessionId) }) { Text(moviePilotText("重新读取")) }
                     if (hasUnconfirmed) {
                         TextButton(onClick = { controller.showServerHistory() }) { Text("放弃未确认内容，仅看服务器记录") }
                     }
@@ -723,7 +724,7 @@ fun AgentChatScreen(
                     }
                     items(messages, key = { it.uiId }) { message ->
                         if (message.uiId == presentation.unconfirmedStart) {
-                            Text("以下消息尚未确认保存", color = colors.textSecondary, fontSize = 12.sp)
+                            Text(moviePilotText("以下消息尚未确认保存"), color = colors.textSecondary, fontSize = 12.sp)
                         }
                         AgentConversationMessageRow(message, revision,
                             presentation.pendingChoiceIds, media.active,
@@ -943,7 +944,7 @@ fun AgentChatScreen(
             onDismissRequest = { deleteTarget = null },
             title = { Text("删除会话") },
             text = { Text("确认删除会话「${target.title}」吗？") },
-            dismissButton = { TextButton(onClick = { deleteTarget = null }) { Text("取消") } },
+            dismissButton = { TextButton(onClick = { deleteTarget = null }) { Text(moviePilotText("取消")) } },
             confirmButton = {
                 TextButton(enabled = !deleting, onClick = {
                     deleteTarget = null
@@ -972,7 +973,7 @@ fun AgentChatScreen(
                             }
                         } finally { deleting = false }
                     }
-                }) { Text("确认删除", color = colors.danger) }
+                }) { Text(moviePilotText("确认删除"), color = colors.danger) }
             },
         )
     }
@@ -1006,7 +1007,7 @@ fun AgentChatScreen(
                 sessionsError?.takeIf { failedSessionPage == null || failedSessionPage == 1 }?.let { error ->
                     Text(error, color = colors.danger, fontSize = 13.sp)
                     if (failedSessionPage == 1) {
-                        TextButton(onClick = { scope.launch { refreshSessions() } }) { Text("重试") }
+                        TextButton(onClick = { scope.launch { refreshSessions() } }) { Text(moviePilotText("重试")) }
                     }
                 }
                 val pendingOnly = presentation.pendingSessions.filterNot { id -> sessions.any { it.sessionId == id } }
@@ -1144,7 +1145,7 @@ fun AgentChatScreen(
 
                 commandsError?.let { error ->
                     Text(error, color = colors.danger, fontSize = 13.sp)
-                    TextButton(onClick = { scope.launch { refreshCommands() } }) { Text("重试") }
+                    TextButton(onClick = { scope.launch { refreshCommands() } }) { Text(moviePilotText("重试")) }
                 }
                 val cmdList = commands
                 Text("快捷命令", color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
@@ -1208,7 +1209,7 @@ private fun AgentWelcomeContent(resourceSearchEnabled: Boolean, onSend: (String)
     val colors = LocalMoviePilotColors.current
     CinematicPanel(padding = 14.dp, showsShadow = false) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("智能助手", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(moviePilotText("智能助手"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             Text("搜索影片、管理订阅、查询媒体库，或上传图片、文件和语音进行分析。", color = colors.textSecondary, fontSize = 13.sp)
             val options = listOf("/skills", "查看最近入库",
                 if (resourceSearchEnabled) "检查站点健康状态" else "查看今日整理记录与媒体库状态", "推荐高分 4K 电影")

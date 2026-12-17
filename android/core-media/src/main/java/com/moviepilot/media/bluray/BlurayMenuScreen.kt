@@ -1,5 +1,7 @@
 package com.moviepilot.media.bluray
 
+import com.moviepilot.designsystem.moviePilotText
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -287,7 +289,7 @@ fun BlurayMenuScreen(
                         openFailed = false
                         loading = true
                         retryCount += 1
-                    }) { Text("重试", color = Color.White) }
+                    }) { Text(moviePilotText("重试"), color = Color.White) }
                 }
             }
         }
@@ -377,7 +379,7 @@ fun BlurayMenuScreen(
                 }
             },
             confirmButton = {
-                TextButton(onClick = dismissTitles) { Text("关闭") }
+                TextButton(onClick = dismissTitles) { Text(moviePilotText("关闭")) }
             },
         )
     }

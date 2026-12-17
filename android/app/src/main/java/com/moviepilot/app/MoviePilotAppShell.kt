@@ -104,6 +104,7 @@ import com.moviepilot.designsystem.AndroidKeepAlivePreferencesStore
 import com.moviepilot.designsystem.SystemNotificationPreferencesStore
 import com.moviepilot.designsystem.rememberIsTelevision
 import com.moviepilot.designsystem.remotePageFocus
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.feature.agent.AgentChatScreen
 import com.moviepilot.feature.auth.LoginScreen
 import com.moviepilot.feature.auth.ServerConnectionScreen
@@ -2612,7 +2613,7 @@ fun MoviePilotRootShell(
                     text = { Text("即将播放「${pendingReq.title}」，在线音视频流可能消耗较多移动数据流量，是否继续？") },
                     dismissButton = {
                         TextButton(onClick = dismissPlayback) {
-                            Text("取消")
+                            Text(moviePilotText("取消"))
                         }
                     },
                     confirmButton = {
@@ -2623,7 +2624,7 @@ fun MoviePilotRootShell(
                                 executeStartPlayback(pendingReq, expandOverlay = true)
                             },
                         ) {
-                            Text("继续播放", color = colors.accent)
+                            Text(moviePilotText("继续播放"), color = colors.accent)
                         }
                     },
                 )

@@ -60,6 +60,7 @@ import com.moviepilot.designsystem.NativeFormInputRow
 import com.moviepilot.designsystem.NativeFormSearchBar
 import com.moviepilot.designsystem.NativeFormSection
 import com.moviepilot.designsystem.NativeGlassSheet
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.rustbridge.DanmakuAnimeSearchItemDto
 import com.moviepilot.rustbridge.DanmakuBangumiDto
 import com.moviepilot.rustbridge.DanmakuEpisodeCandidateDto
@@ -107,7 +108,7 @@ fun DanmakuSettingsBottomSheet(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("弹幕设置", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Text(moviePilotText("弹幕设置"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 Switch(
                     checked = prefs.enabled,
                     onCheckedChange = {
@@ -152,7 +153,7 @@ fun DanmakuSettingsBottomSheet(
                         },
                         shape = CircleShape,
                     ) {
-                        Text("更换匹配", fontSize = 12.sp)
+                        Text(moviePilotText("更换匹配"), fontSize = 12.sp)
                     }
                     IconButton(
                         enabled = !busy,
@@ -201,7 +202,7 @@ fun DanmakuSettingsBottomSheet(
                 },
             )
 
-            Text("显示区域", color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+            Text(moviePilotText("显示区域"), color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 areaOptions.forEach { (ratio, label) ->
                     val selected = kotlin.math.abs(prefs.areaRatio - ratio) < 0.05f
@@ -212,7 +213,7 @@ fun DanmakuSettingsBottomSheet(
                 }
             }
 
-            Text("同屏上限", color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+            Text(moviePilotText("同屏上限"), color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 maxOptions.forEach { cap ->
                     DanmakuChip(label = "$cap 条", selected = prefs.maxOnScreen == cap) {
@@ -258,7 +259,7 @@ fun DanmakuSettingsBottomSheet(
             }
 
             HorizontalDivider(color = colors.divider)
-            Text("类型过滤", color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+            Text(moviePilotText("类型过滤"), color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 DanmakuChip(label = "滚动弹幕", selected = prefs.allowScroll) {
                     prefs.updateAllowScroll(!prefs.allowScroll)
@@ -398,7 +399,7 @@ fun DanmakuManualMatchBottomSheet(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("搜索弹幕剧集", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Text(moviePilotText("搜索弹幕剧集"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 if (fromBinding) {
                     OutlinedButton(
                         onClick = {

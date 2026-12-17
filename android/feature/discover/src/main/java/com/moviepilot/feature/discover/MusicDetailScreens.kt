@@ -82,6 +82,7 @@ import com.moviepilot.designsystem.NativeCardListSkeleton
 import com.moviepilot.designsystem.NativeGlassSheet
 import com.moviepilot.designsystem.NativePosterGridSkeleton
 import com.moviepilot.designsystem.SkeletonCardStyle
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.media.MediaPlaybackRequest
 import com.moviepilot.media.QueueTrackSpec
 import com.moviepilot.media.SubtitleTrackItem
@@ -480,7 +481,7 @@ fun MusicAlbumDetailScreen(
             if (isLoading && detail == null) {
                 item(key = "album_tracks_skeleton") {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Text("曲目列表", color = colors.textPrimary, fontSize = 16.5.sp, fontWeight = FontWeight.Bold)
+                        Text(moviePilotText("曲目列表"), color = colors.textPrimary, fontSize = 16.5.sp, fontWeight = FontWeight.Bold)
                         NativeCardListSkeleton(
                             style = SkeletonCardStyle.IconRow,
                             count = 6,
@@ -601,7 +602,7 @@ fun MusicAlbumDetailScreen(
                         }
                     },
                 ) {
-                    Text("取消订阅", color = colors.danger)
+                    Text(moviePilotText("取消订阅"), color = colors.danger)
                 }
             },
         )
@@ -754,7 +755,7 @@ fun MusicArtistDetailScreen(
                     item(span = { GridItemSpan(maxLineSpan) }, key = "artist_bio") {
                         CinematicPanel(padding = 16.dp, showsShadow = false) {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text("艺人简介", color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                                Text(moviePilotText("艺人简介"), color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                                 Text(detail?.overview.orEmpty(), color = colors.textSecondary, fontSize = 13.5.sp, lineHeight = 21.sp)
                             }
                         }
@@ -1044,7 +1045,7 @@ fun QuickSeriesEpisodePickerSheet(
                                     overflow = TextOverflow.Ellipsis,
                                 )
                                 if (ep.resumePositionMs > 30_000L && !ep.played) {
-                                    Text("继续观看", color = colors.accent, fontSize = 11.5.sp)
+                                    Text(moviePilotText("继续观看"), color = colors.accent, fontSize = 11.5.sp)
                                 }
                             }
                             if (ep.played) {

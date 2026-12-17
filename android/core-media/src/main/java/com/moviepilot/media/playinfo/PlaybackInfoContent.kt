@@ -1,5 +1,7 @@
 package com.moviepilot.media.playinfo
 
+import com.moviepilot.designsystem.moviePilotText
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -78,7 +80,7 @@ fun PlaybackInfoContent(
                 .padding(end = headerEndPadding.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("播放信息", color = titleColor, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Text(moviePilotText("播放信息"), color = titleColor, fontSize = 15.sp, fontWeight = FontWeight.Bold)
             if (snapshot.headerSubtitle.isNotBlank()) {
                 Spacer(Modifier.width(8.dp))
                 Text(

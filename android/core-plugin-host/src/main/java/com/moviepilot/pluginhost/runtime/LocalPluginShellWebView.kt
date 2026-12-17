@@ -65,6 +65,7 @@ import com.moviepilot.designsystem.LocalAppearanceStore
 import com.moviepilot.designsystem.LocalMoviePilotColors
 import com.moviepilot.designsystem.NativeCardListSkeleton
 import com.moviepilot.designsystem.SkeletonCardStyle
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.pluginhost.VuePluginChromeController
 import com.moviepilot.pluginhost.VuePluginConfirmation
 import com.moviepilot.pluginhost.VuePluginSessionPayload
@@ -533,15 +534,15 @@ fun LocalPluginShellWebView(
                                     contentColor = colors.primaryButtonFg,
                                 ),
                             ) {
-                                Text("重新加载")
+                                Text(moviePilotText("重新加载"))
                             }
                             OutlinedButton(onClick = onFallbackToLegacy) {
-                                Text("用兼容网页容器打开", color = colors.textPrimary)
+                                Text(moviePilotText("用兼容网页容器打开"), color = colors.textPrimary)
                             }
                         }
                         if (chromeController != null || onRequestExit != null) {
                             TextButton(onClick = dismissHostPage) {
-                                Text("返回上一页", color = colors.textSecondary)
+                                Text(moviePilotText("返回上一页"), color = colors.textSecondary)
                             }
                         }
                     }

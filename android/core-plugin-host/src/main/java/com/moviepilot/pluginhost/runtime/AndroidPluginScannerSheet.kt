@@ -1,5 +1,7 @@
 package com.moviepilot.pluginhost.runtime
 
+import com.moviepilot.designsystem.moviePilotText
+
 import androidx.activity.compose.BackHandler
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.layout.Column
@@ -49,7 +51,7 @@ fun AndroidPluginScannerSheet(session: AndroidPluginScanPresentation, launcher: 
         Column(Modifier.fillMaxWidth().padding(20.dp)) {
             Text(session.options.prompt, Modifier.padding(bottom = 16.dp), style = MaterialTheme.typography.titleMedium)
             AndroidView(factory = { preview }, modifier = Modifier.fillMaxWidth().height(if (compactHeight) 160.dp else 320.dp))
-            Button(onClick = { launcher.cancelByUser(session) }, modifier = Modifier.fillMaxWidth().padding(top = 16.dp)) { Text("取消") }
+            Button(onClick = { launcher.cancelByUser(session) }, modifier = Modifier.fillMaxWidth().padding(top = 16.dp)) { Text(moviePilotText("取消")) }
         }
     }
 }

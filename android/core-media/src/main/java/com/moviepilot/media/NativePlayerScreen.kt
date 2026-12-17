@@ -238,6 +238,7 @@ import com.moviepilot.designsystem.NativeGlassSheet
 import com.moviepilot.designsystem.PlaybackPreferencesStore
 import com.moviepilot.designsystem.rememberIsTelevision
 import com.moviepilot.designsystem.remoteFocusHighlight
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.media.danmaku.DanmakuManualMatchBottomSheet
 import com.moviepilot.media.danmaku.DanmakuOverlayView
 import com.moviepilot.media.danmaku.DanmakuPreferencesStore
@@ -3249,7 +3250,7 @@ private fun EngineSelectorBottomSheet(
                 .padding(horizontal = 20.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("切换播放内核", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(moviePilotText("切换播放内核"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             Text(
                 "切换时自动保留当前进度且不中断媒体服务器正在播放状态",
                 color = colors.textSecondary,
@@ -3265,7 +3266,7 @@ private fun EngineSelectorBottomSheet(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text("播放方式", color = colors.textSecondary, fontSize = 13.5.sp)
+                    Text(moviePilotText("播放方式"), color = colors.textSecondary, fontSize = 13.5.sp)
                     Text(routeSummary, color = colors.textPrimary, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
@@ -6253,7 +6254,7 @@ private fun VideoUpNextCardOverlay(
                                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                             ) {
                                 Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = colors.primaryButtonFg, modifier = Modifier.size(16.dp))
-                                Text("立即播放", color = colors.primaryButtonFg, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
+                                Text(moviePilotText("立即播放"), color = colors.primaryButtonFg, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
                             }
                         }
                         Surface(
@@ -6883,7 +6884,7 @@ private fun SubtitleAdjustContent(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("字幕字号", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                    Text(moviePilotText("字幕字号"), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                     Text(
                         text = "${(subtitleScale * 100).roundToInt()}%",
                         color = accent,
@@ -7180,7 +7181,7 @@ private fun VideoEngineRightDrawer(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text("播放方式", color = Color.White.copy(alpha = 0.62f), fontSize = 12.sp)
+                Text(moviePilotText("播放方式"), color = Color.White.copy(alpha = 0.62f), fontSize = 12.sp)
                 Text(routeSummary, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Medium)
             }
         }

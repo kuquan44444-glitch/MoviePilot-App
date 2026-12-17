@@ -2017,7 +2017,7 @@ fun DiscoverScreen(
     pendingBlurayContinue?.let { pending ->
         AlertDialog(
             onDismissRequest = { pendingBlurayContinue = null },
-            title = { Text("蓝光原盘") },
+            title = { Text(moviePilotText("蓝光原盘")) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Row(
@@ -2650,7 +2650,7 @@ fun ExploreScreen(
                                 onClick = { onOpenMedia(item) },
                                 contextMenuContent = { dismiss ->
                                     DropdownMenuItem(
-                                        text = { Text("查看影视详情") },
+                                        text = { Text(moviePilotText("查看影视详情")) },
                                         leadingIcon = { Icon(Icons.Rounded.ChevronRight, contentDescription = null) },
                                         onClick = {
                                             dismiss()
@@ -2658,7 +2658,7 @@ fun ExploreScreen(
                                         },
                                     )
                                     DropdownMenuItem(
-                                        text = { Text("快捷添加订阅") },
+                                        text = { Text(moviePilotText("快捷添加订阅")) },
                                         leadingIcon = { Icon(Icons.Rounded.BookmarkAdd, contentDescription = null) },
                                         onClick = {
                                             dismiss()

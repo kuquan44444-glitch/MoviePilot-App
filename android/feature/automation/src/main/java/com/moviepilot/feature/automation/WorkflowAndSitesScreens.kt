@@ -139,6 +139,7 @@ import com.moviepilot.designsystem.ProvideSkeletonShimmer
 import com.moviepilot.designsystem.SkeletonCardStyle
 import com.moviepilot.designsystem.SkeletonSurfaceRole
 import com.moviepilot.designsystem.skeletonRootSemantics
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.rustbridge.MoviePilotRepository
 import com.moviepilot.rustbridge.RustCoreBridge
 import com.moviepilot.rustbridge.SiteEditor
@@ -362,7 +363,7 @@ fun WorkflowsScreen(
                     modifier = Modifier.padding(horizontal = margin),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                     keyboardActions = KeyboardActions(onSearch = { submitShareSearch() }),
-                    trailing = { TextButton(onClick = { submitShareSearch() }) { Text("搜索") } },
+                    trailing = { TextButton(onClick = { submitShareSearch() }) { Text(moviePilotText("搜索")) } },
                 )
             }
         },
@@ -400,7 +401,7 @@ fun WorkflowsScreen(
                                 CinematicPanel(padding = 16.dp, showsShadow = false) {
                                     Column {
                                         Text(readError, color = colors.danger)
-                                        TextButton(onClick = { scope.launch { loadPage(pageIdx) } }) { Text("重试读取") }
+                                        TextButton(onClick = { scope.launch { loadPage(pageIdx) } }) { Text(moviePilotText("重试读取")) }
                                     }
                                 }
                             }
@@ -621,7 +622,7 @@ fun WorkflowsScreen(
                             if (shares.isEmpty() && sharesReadError == null) {
                                 item {
                                     CinematicPanel(padding = 26.dp, showsShadow = false) {
-                                        Text("暂无匹配的社区工作流", color = colors.textSecondary, fontSize = 14.sp)
+                                        Text(moviePilotText("暂无匹配的社区工作流"), color = colors.textSecondary, fontSize = 14.sp)
                                     }
                                 }
                             } else {
@@ -724,7 +725,7 @@ fun WorkflowsScreen(
                 Text("读取完整工作流", color = colors.textPrimary, fontWeight = FontWeight.Bold)
                 if (isLoadingEdit) CircularProgressIndicator(color = colors.accent)
                 editReadError?.let { Text(it, color = colors.danger) }
-                TextButton(onClick = { editingWorkflow?.let(::openWorkflowEditor) }, enabled = !isLoadingEdit) { Text("重试读取") }
+                TextButton(onClick = { editingWorkflow?.let(::openWorkflowEditor) }, enabled = !isLoadingEdit) { Text(moviePilotText("重试读取")) }
             }
         }
     }
@@ -778,7 +779,7 @@ fun WorkflowsScreen(
             title = { Text("重置工作流状态") },
             text = { Text("确定要重置工作流「${target.name}」的运行状态和上下文进度吗？") },
             dismissButton = {
-                TextButton(onClick = { confirmResetWorkflow = null }) { Text("取消") }
+                TextButton(onClick = { confirmResetWorkflow = null }) { Text(moviePilotText("取消")) }
             },
             confirmButton = {
                 TextButton(onClick = {
@@ -790,7 +791,7 @@ fun WorkflowsScreen(
                         snackbar?.showSnackbar(msg)
                     }
                 }) {
-                    Text("确认重置", color = colors.warning)
+                    Text(moviePilotText("确认重置"), color = colors.warning)
                 }
             },
         )
@@ -802,7 +803,7 @@ fun WorkflowsScreen(
             title = { Text("确认删除工作流") },
             text = { Text("确定要永久删除工作流「${target.name}」吗？") },
             dismissButton = {
-                TextButton(onClick = { confirmDeleteWorkflow = null }) { Text("取消") }
+                TextButton(onClick = { confirmDeleteWorkflow = null }) { Text(moviePilotText("取消")) }
             },
             confirmButton = {
                 TextButton(onClick = {
@@ -816,7 +817,7 @@ fun WorkflowsScreen(
                         snackbar?.showSnackbar(msg)
                     }
                 }) {
-                    Text("确认删除", color = colors.danger)
+                    Text(moviePilotText("确认删除"), color = colors.danger)
                 }
             },
         )
@@ -858,7 +859,7 @@ private fun WorkflowEditorSheet(
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                 )
-                TextButton(onClick = onDismiss, enabled = !isSaving) { Text("取消") }
+                TextButton(onClick = onDismiss, enabled = !isSaving) { Text(moviePilotText("取消")) }
             }
 
             NativeFormSection(title = "基本信息") {
@@ -1251,7 +1252,7 @@ fun WorkflowCanvasScreen(
                                 verticalArrangement = Arrangement.spacedBy(10.dp),
                             ) {
                                 Icon(Icons.Rounded.AccountTree, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(36.dp))
-                                Text("当前工作流还没有节点", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                Text(moviePilotText("当前工作流还没有节点"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                                 Text(
                                     "点击右上角「+」添加动作节点并自动编排连线，拖动节点即可调整布局。",
                                     color = colors.textSecondary,
@@ -1509,7 +1510,7 @@ private fun WorkflowAddNodeSheet(
         ) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Text("添加动作节点", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                TextButton(onClick = onDismiss) { Text("关闭") }
+                TextButton(onClick = onDismiss) { Text(moviePilotText("关闭")) }
             }
             NativeFormSearchBar(
                 value = query,
@@ -1596,7 +1597,7 @@ private fun WorkflowNodeEditorSheet(
                     Text("节点参数配置", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                     Text(node.type, color = colors.textSecondary, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
                 }
-                TextButton(onClick = onDismiss) { Text("取消") }
+                TextButton(onClick = onDismiss) { Text(moviePilotText("取消")) }
             }
 
             NativeFormSection(title = "基础信息") {
@@ -1717,7 +1718,7 @@ private fun WorkflowNodeLinkSheet(
                     Text("连线管理", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                     Text("从「${sourceNode.name}」指向下游节点", color = colors.textSecondary, fontSize = 12.5.sp)
                 }
-                TextButton(onClick = onDismiss) { Text("完成") }
+                TextButton(onClick = onDismiss) { Text(moviePilotText("完成")) }
             }
             if (targets.isEmpty()) {
                 Text("画布中暂无其他节点可建立连线，请先添加更多动作节点。", color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(vertical = 16.dp))
@@ -2087,9 +2088,9 @@ private fun SiteManagement(repository: MoviePilotRepository, owner: Any, onBack:
                         }
                         snackbar?.showSnackbar(if (ok) "已删除站点「${target.name}」" else "删除失败")
                     }
-                }) { Text("删除", color = colors.danger) }
+                }) { Text(moviePilotText("删除"), color = colors.danger) }
             },
-            dismissButton = { TextButton(enabled = !deleting, onClick = { confirmDeleteSite = null }) { Text("取消") } },
+            dismissButton = { TextButton(enabled = !deleting, onClick = { confirmDeleteSite = null }) { Text(moviePilotText("取消")) } },
         )
     }
 }
@@ -2126,7 +2127,7 @@ private fun SiteEditorSheet(repository: MoviePilotRepository, owner: Any, site: 
             if (original == null) {
                 if (failed) {
                     Text("无法读取完整站点配置", color = colors.danger)
-                    TextButton(onClick = { attempt++ }) { Text("重试") }
+                    TextButton(onClick = { attempt++ }) { Text(moviePilotText("重试")) }
                 } else CircularProgressIndicator()
                 return@Column
             }
@@ -2157,7 +2158,7 @@ private fun SiteEditorSheet(repository: MoviePilotRepository, owner: Any, site: 
                         }, onClick = { draft = draft.copy(downloader = name) })
                     }
                 }
-                if (unavailable) Text("下载器列表暂不可用", Modifier.padding(12.dp), color = colors.textSecondary)
+                if (unavailable) Text(moviePilotText("下载器列表暂不可用"), Modifier.padding(12.dp), color = colors.textSecondary)
             }
             NativeFormSection(title = "访问凭据") {
                 NativeFormInputRow("Cookie", draft.cookie, { draft = draft.copy(cookie = it) }, enabled = enabled, isPassword = true)
@@ -2189,7 +2190,7 @@ private fun SiteEditorSheet(repository: MoviePilotRepository, owner: Any, site: 
             val invalid = draft.validationError(creating)
             (invalid ?: failure).takeIf { it.isNotBlank() }?.let { Text(it, color = colors.danger) }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                if (!creating) TextButton(enabled = enabled, onClick = onDelete) { Text("删除", color = colors.danger) }
+                if (!creating) TextButton(enabled = enabled, onClick = onDelete) { Text(moviePilotText("删除"), color = colors.danger) }
                 Button(enabled = enabled && invalid == null, onClick = {
                     if (saving) return@Button
                     saving = true
@@ -2250,7 +2251,7 @@ private fun SitePolicySheet(repository: MoviePilotRepository, owner: Any, onDism
             if (baseline == null) {
                 if (notice.isEmpty()) CircularProgressIndicator() else {
                     Text(notice, color = colors.danger)
-                    TextButton(onClick = { attempt++ }) { Text("重试") }
+                    TextButton(onClick = { attempt++ }) { Text(moviePilotText("重试")) }
                 }
                 return@Column
             }
@@ -2309,8 +2310,8 @@ private fun SitePolicySheet(repository: MoviePilotRepository, owner: Any, onDism
     if (confirm) {
         AlertDialog(onDismissRequest = { confirm = false }, title = { Text("重置所有站点？") },
             text = { Text("将清空站点数据及影视、音乐的订阅和搜索站点范围，随后重新同步 CookieCloud。此操作无法撤销。") },
-            confirmButton = { TextButton(onClick = { confirm = false; maintain(true) }) { Text("确认重置", color = colors.danger) } },
-            dismissButton = { TextButton(onClick = { confirm = false }) { Text("取消") } })
+            confirmButton = { TextButton(onClick = { confirm = false; maintain(true) }) { Text(moviePilotText("确认重置"), color = colors.danger) } },
+            dismissButton = { TextButton(onClick = { confirm = false }) { Text(moviePilotText("取消")) } })
     }
 }
 
@@ -2508,7 +2509,7 @@ private fun SiteDataDetailSheet(
                         if (failure.isEmpty()) {
                             Text("暂无站点历史统计数据", color = colors.textMuted, fontSize = 13.sp)
                         } else {
-                            TextButton(onClick = { scope.launch { loadHistory() } }) { Text("重新读取") }
+                            TextButton(onClick = { scope.launch { loadHistory() } }) { Text(moviePilotText("重新读取")) }
                         }
                     } else {
                         val gb = 1024.0 * 1024.0 * 1024.0

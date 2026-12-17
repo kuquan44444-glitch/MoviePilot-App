@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moviepilot.designsystem.CinematicPanel
 import com.moviepilot.designsystem.LocalMoviePilotColors
+import com.moviepilot.designsystem.moviePilotText
 import kotlinx.serialization.json.JsonObject
 import kotlin.math.abs
 
@@ -55,7 +56,7 @@ internal fun NativePluginChart(props: JsonObject) {
             spec.warnings.forEach { Text(it, color = colors.textMuted, fontSize = 12.sp) }
             when {
                 spec.kind == NativePluginChartKind.UNSUPPORTED -> Unit
-                spec.dataState == NativePluginChartDataState.NO_DATA -> Text("暂无图表数据", color = colors.textMuted, fontSize = 13.sp)
+                spec.dataState == NativePluginChartDataState.NO_DATA -> Text(moviePilotText("暂无图表数据"), color = colors.textMuted, fontSize = 13.sp)
                 spec.dataState == NativePluginChartDataState.ALL_ZERO -> Text("数据均为 0", color = colors.textMuted, fontSize = 13.sp)
                 spec.pointCountExceeded -> Text("点数过多，已停止绘图；请展开查看完整数据明细。", color = colors.textMuted, fontSize = 13.sp)
                 isCircular -> CircularChart(spec, modifier = Modifier.fillMaxWidth().height(spec.heightDp.coerceAtMost(320f).dp))

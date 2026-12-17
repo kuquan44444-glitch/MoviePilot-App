@@ -128,6 +128,7 @@ import com.moviepilot.designsystem.NativeGlassSheet
 import com.moviepilot.designsystem.NativeNetworkEntityLogo
 import com.moviepilot.designsystem.NativeSectionHeader
 import com.moviepilot.designsystem.SkeletonCardStyle
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.medal3d.CommunityProfile
 import com.moviepilot.medal3d.NativeCommunityMedalsWidget
 import com.moviepilot.pluginhost.NativePluginDataPageView
@@ -668,7 +669,7 @@ fun DashboardScreen(
                                             fontSize = 17.sp,
                                             fontWeight = FontWeight.Bold,
                                         )
-                                        Text("已用 / 总容量", color = colors.textSecondary, fontSize = 13.sp)
+                                        Text(moviePilotText("已用 / 总容量"), color = colors.textSecondary, fontSize = 13.sp)
                                         Text("剩余 ${formatStorage(freeBytes)}", color = colors.success, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                                     }
                                 }
@@ -1086,7 +1087,7 @@ fun DashboardScreen(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
                                 Icon(Icons.Rounded.Tune, contentDescription = null, tint = colors.accent, modifier = Modifier.size(16.dp))
-                                Text("自定义我的模块", color = colors.textPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                Text(moviePilotText("自定义我的模块"), color = colors.textPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }
@@ -1108,7 +1109,7 @@ fun DashboardScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("编辑我的模块", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                        Text(moviePilotText("编辑我的模块"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                         Text("开关显隐并调整内置及插件仪表盘展示顺序", color = colors.textSecondary, fontSize = 12.5.sp)
                     }
                     NativeAdaptivePill(

@@ -137,6 +137,7 @@ import com.moviepilot.designsystem.NativeFormMultilineRow
 import com.moviepilot.designsystem.NativeAdaptivePill
 import com.moviepilot.designsystem.NativeCardListSkeleton
 import com.moviepilot.designsystem.SkeletonCardStyle
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.pluginhost.runtime.AndroidPluginWebViewPool
 import com.moviepilot.pluginhost.runtime.LocalPluginShellWebView
 import com.moviepilot.pluginhost.runtime.PluginRemoteDiskCache
@@ -1694,7 +1695,7 @@ private fun RenderApexChart(props: JsonObject) {
                 }
                 val total = values.sum()
                 if (values.isEmpty() || total <= 0.0) {
-                    Text("暂无图表数据", color = colors.textMuted, fontSize = 13.sp)
+                    Text(moviePilotText("暂无图表数据"), color = colors.textMuted, fontSize = 13.sp)
                 } else {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -1773,7 +1774,7 @@ private fun RenderApexChart(props: JsonObject) {
                 }
                 val maxVal = parsedSeries.flatMap { it.second }.maxOrNull()?.takeIf { it > 0.0 } ?: 0.0
                 if (parsedSeries.isEmpty() || maxVal <= 0.0) {
-                    Text("暂无图表数据", color = colors.textMuted, fontSize = 13.sp)
+                    Text(moviePilotText("暂无图表数据"), color = colors.textMuted, fontSize = 13.sp)
                 } else {
                     val isBar = chartType == "bar" || chartType == "column"
                     if (parsedSeries.size > 1) {
