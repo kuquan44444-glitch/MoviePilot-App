@@ -1,5 +1,6 @@
 package com.moviepilot.feature.settings
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -71,6 +72,7 @@ internal fun formatFontBytes(bytes: Long): String = when {
  */
 @Composable
 fun SubtitleFontsScreen(onBack: () -> Unit) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -105,7 +107,7 @@ fun SubtitleFontsScreen(onBack: () -> Unit) {
         scope.launch {
             withContext(Dispatchers.IO) { SubtitleFontStore.delete(context, font) }
             fonts = SubtitleFontStore.list(context)
-            snackbar?.showSnackbar("已删除字体：${font.name}")
+            snackbar?.showSnackbar(strings.text("已删除字体：%@", "${font.name}"))
         }
     }
 

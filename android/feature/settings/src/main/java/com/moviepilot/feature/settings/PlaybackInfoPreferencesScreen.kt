@@ -210,7 +210,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                         }
                     }
                     Text(
-                        "当前：${store.infoSummaryText} · 背景 ${store.infoBackgroundOpacity}% · " +
+                        moviePilotText("当前：%@ · 背景 %@%% · ", "${store.infoSummaryText}", "${store.infoBackgroundOpacity}") +
                             if (splashVisible) "开播徽章开" else "开播徽章关",
                         color = colors.textMuted,
                         fontSize = 12.sp,

@@ -1,5 +1,6 @@
 package com.moviepilot.feature.settings
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -212,6 +213,7 @@ fun ServerUpdateScreen(
     repository: MoviePilotRepository,
     onBack: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val snackbar = LocalSnackbarHostState.current
     val scope = rememberCoroutineScope()
@@ -249,7 +251,7 @@ fun ServerUpdateScreen(
                     status = it
                     loadError = null
                 }
-                .onFailure { snackbar?.showSnackbar(it.message ?: "${label}失败") }
+                .onFailure { snackbar?.showSnackbar(it.message ?: strings.text("%@失败", "${label}")) }
             busyAction = null
         }
     }
@@ -363,7 +365,7 @@ fun ServerUpdateScreen(
                         scope.launch {
                             repository.installSystemUpdate(installTarget)
                                 .onSuccess { snackbar?.showSnackbar(it) }
-                                .onFailure { snackbar?.showSnackbar(it.message ?: "安装失败") }
+                                .onFailure { snackbar?.showSnackbar(it.message ?: strings.text("安装失败")) }
                             busyAction = null
                         }
                     },
@@ -444,7 +446,7 @@ private fun UnifiedServerUpdateCard(
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
                         Text(
-                            "上次检查：${formatServerTime(status.checkedAt)}",
+                            moviePilotText("上次检查：%@", "${formatServerTime(status.checkedAt)}"),
                             color = colors.textMuted,
                             fontSize = 12.sp,
                         )
@@ -606,7 +608,7 @@ private fun UnifiedActionSection(
                     modifier = Modifier.fillMaxWidth(),
                     enabled = false,
                 ) {
-                    Text("下载中 ${plan.progress}%")
+                    Text(moviePilotText("下载中 %@%%", "${plan.progress}"))
                 }
             }
             plan.state == "ready" && plan.installTarget != null -> {

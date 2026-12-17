@@ -1431,7 +1431,7 @@ fun PluginsCenterScreen(
                     if (active) {
                         HorizontalDivider()
                         DropdownMenuItem(
-                            text = { Text("清空$title", color = colors.danger) },
+                            text = { Text(moviePilotText("清空%@", "${title}"), color = colors.danger) },
                             onClick = {
                                 onSelectionChange(emptySet())
                                 openMarketFacetMenu = null
@@ -2065,7 +2065,7 @@ fun PluginsCenterScreen(
         AlertDialog(
             onDismissRequest = { pendingResetPlugin = null },
             title = { Text(moviePilotText("确认重置插件数据？")) },
-            text = { Text("确定要重置「${target.name}」的配置与缓存数据吗？此操作不可撤销。") },
+            text = { Text(moviePilotText("确定要重置「%@」的配置与缓存数据吗？此操作不可撤销。", "${target.name}")) },
             dismissButton = {
                 TextButton(onClick = { pendingResetPlugin = null }) { Text(moviePilotText("取消")) }
             },
@@ -2089,7 +2089,7 @@ fun PluginsCenterScreen(
         AlertDialog(
             onDismissRequest = { pendingUninstallPlugin = null },
             title = { Text(moviePilotText("确认卸载插件？")) },
-            text = { Text("卸载后将从 MoviePilot 实例移除「${target.name}」。") },
+            text = { Text(moviePilotText("卸载后将从 MoviePilot 实例移除「%@」。", "${target.name}")) },
             dismissButton = {
                 TextButton(onClick = { pendingUninstallPlugin = null }) { Text(moviePilotText("取消")) }
             },
@@ -2476,6 +2476,7 @@ private fun PluginDetailContent(
     openConfigFirst: Boolean,
     onBack: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val margin = AdaptiveDeviceLayout.horizontalMargin()
     val scope = rememberCoroutineScope()
@@ -2605,7 +2606,7 @@ private fun PluginDetailContent(
 
     val attemptLeave: () -> Unit = {
         when {
-            isSavingConfig -> scope.launch { snackbar?.showSnackbar("配置正在保存，请稍候。") }
+            isSavingConfig -> scope.launch { snackbar?.showSnackbar(strings.text("配置正在保存，请稍候。")) }
             openInVueWebView && vueChrome.requestClose() -> Unit
             hasUnsavedChanges -> showDiscardDialog = true
             else -> onBack()
@@ -3029,7 +3030,7 @@ private fun PluginDetailContent(
         AlertDialog(
             onDismissRequest = { showResetConfirm = false },
             title = { Text(moviePilotText("确认重置插件数据？")) },
-            text = { Text("确定要重置「${plugin.name}」的配置与缓存数据吗？此操作不可撤销。") },
+            text = { Text(moviePilotText("确定要重置「%@」的配置与缓存数据吗？此操作不可撤销。", "${plugin.name}")) },
             dismissButton = {
                 TextButton(onClick = { showResetConfirm = false }) { Text(moviePilotText("取消")) }
             },
@@ -3066,7 +3067,7 @@ private fun PluginDetailContent(
         AlertDialog(
             onDismissRequest = { showUninstallConfirm = false },
             title = { Text(moviePilotText("确认卸载插件？")) },
-            text = { Text("卸载后将从 MoviePilot 实例移除「${plugin.name}」。") },
+            text = { Text(moviePilotText("卸载后将从 MoviePilot 实例移除「%@」。", "${plugin.name}")) },
             dismissButton = {
                 TextButton(onClick = { showUninstallConfirm = false }) { Text(moviePilotText("取消")) }
             },
@@ -3125,7 +3126,7 @@ private fun PluginDetailContent(
         AlertDialog(
             onDismissRequest = { showDiscardDialog = false },
             title = { Text(moviePilotText("放弃未保存的配置？")) },
-            text = { Text("您对「${plugin.name}」所做的参数修改尚未保存，离开页面将丢失这些更改。") },
+            text = { Text(moviePilotText("您对「%@」所做的参数修改尚未保存，离开页面将丢失这些更改。", "${plugin.name}")) },
             dismissButton = {
                 TextButton(onClick = { showDiscardDialog = false }) {
                     Text(moviePilotText("继续编辑"))
@@ -3183,6 +3184,7 @@ private fun PluginLogsSheet(
     repository: MoviePilotRepository,
     onDismiss: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val scope = rememberCoroutineScope()
     var lines by remember(plugin.id) { mutableStateOf<List<String>>(emptyList()) }
@@ -3213,7 +3215,7 @@ private fun PluginLogsSheet(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("${plugin.name} · 运行日志", color = colors.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(strings.text("%@ · 运行日志", "${plugin.name}"), color = colors.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text("plugins/${plugin.id.lowercase()}.log", color = colors.textMuted, fontSize = 11.5.sp, fontFamily = FontFamily.Monospace)
                 }
                 NativeAdaptivePill(

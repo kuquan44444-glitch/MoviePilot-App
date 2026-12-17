@@ -1,5 +1,6 @@
 package com.moviepilot.feature.media
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import android.content.Intent
 import android.net.Uri
 import android.util.Log
@@ -424,6 +425,7 @@ fun MediaServerDetailScreen(
     probeBlurayReachable: suspend (embyPath: String) -> Boolean = { false },
     remoteFocusActive: Boolean = true,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val context = LocalContext.current
     val bottomOverlayInset = LocalBottomOverlayInset.current
@@ -1547,7 +1549,7 @@ fun MediaServerDetailScreen(
                                     verticalArrangement = Arrangement.spacedBy(8.dp),
                                 ) {
                                     NativeAdaptivePill(
-                                        title = "外部播放器",
+                                        title = strings.text("外部播放器"),
                                         selected = false,
                                         icon = Icons.AutoMirrored.Rounded.OpenInNew,
                                         onClick = {
@@ -1586,7 +1588,7 @@ fun MediaServerDetailScreen(
 
                                 val parts = MediaServerMultipart.playableParts(partDetail?.parts.orEmpty())
                                 if (parts.isNotEmpty()) {
-                                    Text("选段 · ${partDetail?.partCount ?: parts.size} 段", fontWeight = FontWeight.Bold)
+                                    Text(strings.text("选段 · %@ 段", "${partDetail?.partCount ?: parts.size}"), fontWeight = FontWeight.Bold)
                                     parts.forEachIndexed { index, part ->
                                         TextButton(onClick = {
                                             val ownerId = partOwnerId ?: d.itemId
@@ -1596,7 +1598,7 @@ fun MediaServerDetailScreen(
                                                 queueIndex = queue.indexOfFirst { it.itemId == ownerId }.coerceAtLeast(0),
                                                 partItemId = part.itemId)
                                         }) {
-                                            Text("第 ${index + 1} 段 · ${part.name}", modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                            Text(strings.text("第 %@ 段 · %@", "${index + 1}", "${part.name}"), modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                             part.durationMs?.takeIf { it > 0 }?.let { Text(com.moviepilot.media.formatDurationMs(it)) }
                                         }
                                     }
@@ -1628,7 +1630,7 @@ fun MediaServerDetailScreen(
                                             if (audioStreams.isNotEmpty()) {
                                                 HorizontalDivider(color = colors.divider, modifier = Modifier.padding(start = 16.dp))
                                                 PrePlaySelectorRow(
-                                                    label = "音轨",
+                                                    label = strings.text("音轨"),
                                                     value = curAudioLabel,
                                                     interactive = audioStreams.size > 1,
                                                     onClick = { showPrePlayAudioSheet = true },
@@ -1637,7 +1639,7 @@ fun MediaServerDetailScreen(
                                             if (subtitleStreams.isNotEmpty()) {
                                                 HorizontalDivider(color = colors.divider, modifier = Modifier.padding(start = 16.dp))
                                                 PrePlaySelectorRow(
-                                                    label = "字幕",
+                                                    label = strings.text("字幕"),
                                                     value = curSubtitleLabel,
                                                     interactive = true,
                                                     onClick = { showPrePlaySubtitleSheet = true },
@@ -1840,7 +1842,7 @@ fun MediaServerDetailScreen(
                                                         }
                                                         Icon(
                                                             Icons.Rounded.PlayCircle,
-                                                            contentDescription = "播放 ${track.title}",
+                                                            contentDescription = strings.text("播放 %@", "${track.title}"),
                                                             tint = colors.accent,
                                                             modifier = Modifier.size(24.dp),
                                                         )
@@ -2039,7 +2041,7 @@ fun MediaServerDetailScreen(
                         if (d.people.isNotEmpty()) {
                             item(key = "ms_people") {
                                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                    NativeSectionHeader(title = "演职员", modifier = Modifier.padding(horizontal = margin))
+                                    NativeSectionHeader(title = strings.text("演职员"), modifier = Modifier.padding(horizontal = margin))
                                     LazyRow(
                                         contentPadding = PaddingValues(horizontal = margin),
                                         horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -2113,7 +2115,7 @@ fun MediaServerDetailScreen(
                         if (isLoadingSimilar && similarItems.isEmpty()) {
                             item(key = "ms_similar_loading") {
                                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                    NativeSectionHeader(title = "类似作品", modifier = Modifier.padding(horizontal = margin))
+                                    NativeSectionHeader(title = strings.text("类似作品"), modifier = Modifier.padding(horizontal = margin))
                                     NativePosterShelfSkeleton(
                                         posterWidth = 118.dp,
                                         count = 6,
@@ -2124,7 +2126,7 @@ fun MediaServerDetailScreen(
                         } else if (similarItems.isNotEmpty()) {
                             item(key = "ms_similar") {
                                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                    NativeSectionHeader(title = "类似作品", modifier = Modifier.padding(horizontal = margin))
+                                    NativeSectionHeader(title = strings.text("类似作品"), modifier = Modifier.padding(horizontal = margin))
                                     LazyRow(
                                         contentPadding = PaddingValues(horizontal = margin),
                                         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -2206,7 +2208,7 @@ fun MediaServerDetailScreen(
                         if (externalLinks.isNotEmpty()) {
                             item(key = "ms_links") {
                                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                    NativeSectionHeader(title = "链接", modifier = Modifier.padding(horizontal = margin))
+                                    NativeSectionHeader(title = strings.text("链接"), modifier = Modifier.padding(horizontal = margin))
                                     LazyRow(
                                         contentPadding = PaddingValues(horizontal = margin),
                                         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -2256,7 +2258,7 @@ fun MediaServerDetailScreen(
                         if (activeStreams.isNotEmpty()) {
                             item(key = "ms_media_info") {
                                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                    NativeSectionHeader(title = "媒体信息", modifier = Modifier.padding(horizontal = margin))
+                                    NativeSectionHeader(title = strings.text("媒体信息"), modifier = Modifier.padding(horizontal = margin))
                                     LazyRow(
                                         contentPadding = PaddingValues(horizontal = margin),
                                         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -3128,6 +3130,7 @@ private fun MediaServerUnsubscribeDialog(
     onViewFiles: (Int) -> Unit,
     onConfirm: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -3143,7 +3146,7 @@ private fun MediaServerUnsubscribeDialog(
                 )
                 if (knownSubscribeId != null && knownSubscribeId > 0) {
                     NativeAdaptivePill(
-                        title = "查看订阅文件详情",
+                        title = strings.text("查看订阅文件详情"),
                         selected = true,
                         icon = Icons.Rounded.FolderOpen,
                         tint = colors.accent,

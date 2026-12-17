@@ -1,5 +1,6 @@
 package com.moviepilot.feature.settings
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -110,6 +111,7 @@ fun ChannelAuthorizationScreen(
     isAdmin: Boolean = true,
     onBack: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val margin = AdaptiveDeviceLayout.horizontalMargin()
     val bottomOverlayInset = LocalBottomOverlayInset.current
@@ -294,7 +296,7 @@ fun ChannelAuthorizationScreen(
                                         icon = Icons.Rounded.ContentCopy,
                                         onClick = {
                                             clipboard.setText(AnnotatedString(activeCode.code))
-                                            scope.launch { snackbar?.showSnackbar("已复制绑定码 ${activeCode.code}") }
+                                            scope.launch { snackbar?.showSnackbar(strings.text("已复制绑定码 %@", "${activeCode.code}")) }
                                         },
                                     )
                                     NativeAdaptivePill(
@@ -303,7 +305,7 @@ fun ChannelAuthorizationScreen(
                                         icon = Icons.Rounded.ContentCopy,
                                         onClick = {
                                             clipboard.setText(AnnotatedString(commandText))
-                                            scope.launch { snackbar?.showSnackbar("已复制指令：$commandText") }
+                                            scope.launch { snackbar?.showSnackbar(strings.text("已复制指令：%@", "${commandText}")) }
                                         },
                                     )
                                 }
@@ -409,7 +411,7 @@ fun ChannelAuthorizationScreen(
                                             fontWeight = FontWeight.SemiBold,
                                         )
                                     }
-                                    Text("已选 ${selectedRecords.size} 项", color = colors.textSecondary, fontSize = 12.sp)
+                                    Text(moviePilotText("已选 %@ 项", "${selectedRecords.size}"), color = colors.textSecondary, fontSize = 12.sp)
                                 }
                                 if (selectedRecords.isNotEmpty()) {
                                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -458,7 +460,7 @@ fun ChannelAuthorizationScreen(
                             NativeSkeletonBlock(cornerRadius = 4.dp, role = SkeletonSurfaceRole.Bar, modifier = Modifier.size(width = 36.dp, height = 12.dp))
                         }
                     } else {
-                        Text("${filteredRecords.size} 项", color = colors.textMuted, fontSize = 12.sp)
+                        Text(moviePilotText("%@ 项", "${filteredRecords.size}"), color = colors.textMuted, fontSize = 12.sp)
                     }
                 }
             }
@@ -619,9 +621,9 @@ fun ChannelAuthorizationScreen(
                     ).onSuccess {
                         showCreateSheet = false
                         reloadRecords()
-                        snackbar?.showSnackbar("已直接授权该渠道成员")
+                        snackbar?.showSnackbar(strings.text("已直接授权该渠道成员"))
                     }.onFailure { err ->
-                        snackbar?.showSnackbar(err.message ?: "创建渠道授权失败")
+                        snackbar?.showSnackbar(err.message ?: strings.text("创建渠道授权失败"))
                     }
                 }
             },
@@ -644,9 +646,9 @@ fun ChannelAuthorizationScreen(
                     ).onSuccess {
                         editingMember = null
                         reloadRecords()
-                        snackbar?.showSnackbar("已更新渠道授权权限")
+                        snackbar?.showSnackbar(strings.text("已更新渠道授权权限"))
                     }.onFailure { err ->
-                        snackbar?.showSnackbar(err.message ?: "更新渠道授权失败")
+                        snackbar?.showSnackbar(err.message ?: strings.text("更新渠道授权失败"))
                     }
                 }
             },
@@ -694,13 +696,13 @@ fun ChannelAuthorizationScreen(
                                 confirmApproved = isApproved,
                             ).onSuccess {
                                 reloadRecords()
-                                snackbar?.showSnackbar("已删除渠道授权记录")
+                                snackbar?.showSnackbar(strings.text("已删除渠道授权记录"))
                             }.onFailure { err ->
                                 if (err is ChannelApiConflictException) {
                                     reloadRecords()
-                                    snackbar?.showSnackbar("记录版本已变更，已刷新列表，请重新确认")
+                                    snackbar?.showSnackbar(strings.text("记录版本已变更，已刷新列表，请重新确认"))
                                 } else {
-                                    snackbar?.showSnackbar(err.message ?: "删除失败")
+                                    snackbar?.showSnackbar(err.message ?: strings.text("删除失败"))
                                 }
                             }
                         }
@@ -723,10 +725,10 @@ fun ChannelAuthorizationScreen(
         }
         AlertDialog(
             onDismissRequest = { pendingBatchAction = null },
-            title = { Text("$actionTitle（${targets.size} 项）") },
+            title = { Text(moviePilotText("%@（%@ 项）", "${actionTitle}", "${targets.size}")) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("将在同一事务中对已选中的 ${targets.size} 条渠道记录执行「$actionTitle」操作。")
+                    Text(moviePilotText("将在同一事务中对已选中的 %@ 条渠道记录执行「%@」操作。", "${targets.size}", "${actionTitle}"))
                     if (action == "approve") {
                         Text(moviePilotText("批量通过授予普通成员权限："), fontSize = 12.5.sp, color = colors.textSecondary)
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -767,13 +769,13 @@ fun ChannelAuthorizationScreen(
                                 selectedIds = emptySet()
                                 selectionMode = false
                                 reloadRecords()
-                                snackbar?.showSnackbar("已完成$actionTitle")
+                                snackbar?.showSnackbar(strings.text("已完成%@", "${actionTitle}"))
                             }.onFailure { err ->
                                 if (err is ChannelApiConflictException) {
                                     reloadRecords()
-                                    snackbar?.showSnackbar("部分成员已被其他操作修改，已刷新列表")
+                                    snackbar?.showSnackbar(strings.text("部分成员已被其他操作修改，已刷新列表"))
                                 } else {
-                                    snackbar?.showSnackbar(err.message ?: "${actionTitle}失败")
+                                    snackbar?.showSnackbar(err.message ?: strings.text("%@失败", "${actionTitle}"))
                                 }
                             }
                         }
@@ -807,6 +809,7 @@ private fun ChannelMemberEditorSheet(
         scopes: List<String>,
     ) -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val enabledChannels = remember(channels) { channels.filter { it.enabled } }
     var notificationId by remember(existing, enabledChannels) {
@@ -846,10 +849,10 @@ private fun ChannelMemberEditorSheet(
             )
 
             if (existing == null) {
-                Text("选择目标交互渠道", color = colors.textSecondary, fontSize = 12.5.sp)
+                Text(strings.text("选择目标交互渠道"), color = colors.textSecondary, fontSize = 12.5.sp)
                 if (enabledChannels.isEmpty()) {
                     CinematicPanel(padding = 12.dp, showsShadow = false) {
-                        Text("暂无已开启机器人交互的通知渠道，请先在「通知渠道」中启用至少一个支持交互的连接。", color = colors.warning, fontSize = 12.5.sp)
+                        Text(strings.text("暂无已开启机器人交互的通知渠道，请先在「通知渠道」中启用至少一个支持交互的连接。"), color = colors.warning, fontSize = 12.5.sp)
                     }
                 } else {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -865,20 +868,20 @@ private fun ChannelMemberEditorSheet(
                         }
                     }
                 }
-                NativeFormSection(title = "平台用户身份") {
+                NativeFormSection(title = strings.text("平台用户身份")) {
                     NativeFormInputRow(
-                        label = "发送者 ID",
+                        label = strings.text("发送者 ID"),
                         value = senderId,
                         onValueChange = { senderId = it },
-                        placeholder = "完整平台用户 ID（非群 ID）",
+                        placeholder = strings.text("完整平台用户 ID（非群 ID）"),
                         monospace = true,
                     )
                     NativeFormDivider()
                     NativeFormInputRow(
-                        label = "显示名称（备注）",
+                        label = strings.text("显示名称（备注）"),
                         value = displayName,
                         onValueChange = { displayName = it },
-                        placeholder = "可选昵称",
+                        placeholder = strings.text("可选昵称"),
                     )
                 }
             } else {
@@ -911,7 +914,7 @@ private fun ChannelMemberEditorSheet(
                 )
             }
 
-            Text("成员角色", color = colors.textSecondary, fontSize = 12.5.sp)
+            Text(strings.text("成员角色"), color = colors.textSecondary, fontSize = 12.5.sp)
             NativeSegmentedControl(
                 options = listOf("普通成员", "渠道管理员"),
                 selectedIndex = if (role == "admin") 1 else 0,
@@ -924,8 +927,8 @@ private fun ChannelMemberEditorSheet(
             if (needsAdminConfirm) {
                 NativeFormSection {
                     NativeFormToggleRow(
-                        label = "确认授予渠道管理员权限",
-                        subtitle = "渠道管理员可执行搜索、订阅、下载与定时任务全部操作",
+                        label = strings.text("确认授予渠道管理员权限"),
+                        subtitle = strings.text("渠道管理员可执行搜索、订阅、下载与定时任务全部操作"),
                         checked = adminConfirmed,
                         onCheckedChange = { adminConfirmed = it },
                     )
@@ -933,7 +936,7 @@ private fun ChannelMemberEditorSheet(
             }
 
             if (role != "admin") {
-                Text("允许操作范围（至少选 1 项）", color = colors.textSecondary, fontSize = 12.5.sp)
+                Text(strings.text("允许操作范围（至少选 1 项）"), color = colors.textSecondary, fontSize = 12.5.sp)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     CHANNEL_INTERACTION_SCOPES.forEach { (sc, label) ->
                         val sel = sc in scopes

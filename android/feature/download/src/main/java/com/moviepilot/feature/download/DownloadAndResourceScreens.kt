@@ -416,7 +416,7 @@ fun ResourceSearchScreen(
                 if (count > 0) {
                     HorizontalDivider()
                     DropdownMenuItem(
-                        text = { Text("清空$title", color = colors.danger) },
+                        text = { Text(moviePilotText("清空%@", "${title}"), color = colors.danger) },
                         onClick = {
                             onSelectionChange(emptySet())
                             openFacetMenuKey = null
@@ -584,7 +584,7 @@ fun ResourceSearchScreen(
                 item {
                     Box {
                         NativeAdaptivePill(
-                            title = "排序 · $currentSortLabel",
+                            title = moviePilotText("排序 · %@", "${currentSortLabel}"),
                             selected = sortMode != "seeders",
                             icon = Icons.Rounded.SwapVert,
                             onClick = { showSortMenu = true },
@@ -913,7 +913,7 @@ fun ResourceSearchScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            "选择同规格站点源（已选 ${selectedVariants.size}/${variants.size}）",
+                            moviePilotText("选择同规格站点源（已选 %@/%@）", "${selectedVariants.size}", "${variants.size}"),
                             color = colors.textSecondary,
                             fontSize = 12.5.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -1220,10 +1220,10 @@ fun ResourceSearchScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("$title（可多选）", color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text(moviePilotText("%@（可多选）", "${title}"), color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                     if (selection.isNotEmpty()) {
                         Text(
-                            text = "清空 (${selection.size})",
+                            text = moviePilotText("清空 (%@)", "${selection.size}"),
                             color = colors.danger,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
@@ -1371,7 +1371,7 @@ fun ResourceSearchScreen(
                     shape = CircleShape,
                     modifier = Modifier.fillMaxWidth().height(48.dp),
                 ) {
-                    Text("查看 ${filterResult.filteredCount} 条结果", fontWeight = FontWeight.Bold)
+                    Text(moviePilotText("查看 %@ 条结果", "${filterResult.filteredCount}"), fontWeight = FontWeight.Bold)
                 }
                 Spacer(Modifier.height(16.dp))
             }

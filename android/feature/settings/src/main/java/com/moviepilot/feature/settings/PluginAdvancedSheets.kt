@@ -182,7 +182,7 @@ internal fun PluginInstanceManagementSheet(
                 PluginAdvancedHeader("实例管理", plugin.name.ifBlank { plugin.id }, state.busy, state::refresh) {
                     session.close(); onDismiss()
                 }
-                Text("源插件：$sourceId", style = MaterialTheme.typography.bodySmall)
+                Text(moviePilotText("源插件：%@", "${sourceId}"), style = MaterialTheme.typography.bodySmall)
                 Text(moviePilotText("本体与在册分身各自独立设置，修改立即生效。注册启停与插件业务配置启用是两件事。"), style = MaterialTheme.typography.bodyMedium)
             }
             if (!session.canWrite) item { PluginAdvancedNotice("当前账号不是管理员，仅可查看实例信息。") }
@@ -696,7 +696,7 @@ private fun PluginAdvancedInstanceCard(
                     }
                 }
                 NativeFormSection(
-                    footer = "按设备时区 ${ZoneId.systemDefault().id} 输入；留空表示不过期。提交时自动附带时区，夏令时重复或不存在的时间不接受。",
+                    footer = moviePilotText("按设备时区 %@ 输入；留空表示不过期。提交时自动附带时区，夏令时重复或不存在的时间不接受。", "${ZoneId.systemDefault().id}"),
                 ) {
                     NativeFormInputRow(
                         label = moviePilotText("可选失效时间"),
@@ -716,7 +716,7 @@ private fun PluginAdvancedInstanceCard(
             }
             if (state.confirmingId == row.instanceId && !row.isHost && row.enabledStateKnown && row.isEnabled) {
                 HorizontalDivider()
-                Text("确认停用“${row.displayName.ifBlank { row.instanceId }}”？", style = MaterialTheme.typography.titleSmall)
+                Text(moviePilotText("确认停用“%@”？", "${row.displayName.ifBlank { row.instanceId }}"), style = MaterialTheme.typography.titleSmall)
                 Text(moviePilotText("停用不是删除：业务参数与展示信息原样保留，重新启用即可恢复。默认调用目标置位与日志等级覆盖会清除，重新启用也不会自动恢复。"), style = MaterialTheme.typography.bodyMedium)
                 Text(moviePilotText("停用后它会离开在册清单；本次面板内保留一行便于撤销。"), style = MaterialTheme.typography.bodySmall)
                 if (row.isDefaultTarget) {

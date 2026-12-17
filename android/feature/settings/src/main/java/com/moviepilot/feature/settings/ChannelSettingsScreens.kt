@@ -1,5 +1,6 @@
 package com.moviepilot.feature.settings
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -324,6 +325,7 @@ fun NotificationsSettingsScreen(
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any, onBack: () -> Unit) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val margin = AdaptiveDeviceLayout.horizontalMargin()
     val bottomOverlayInset = LocalBottomOverlayInset.current
@@ -395,14 +397,14 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
             repository.reorderChannelCards("notification", nextIds, expectedOrder)
                 .onSuccess {
                     reload()
-                    snackbar?.showSnackbar("已更新渠道顺序")
+                    snackbar?.showSnackbar(strings.text("已更新渠道顺序"))
                 }
                 .onFailure { err ->
                     if (err is ChannelApiConflictException) {
                         reload()
-                        snackbar?.showSnackbar("渠道顺序已被其他操作修改，已自动刷新")
+                        snackbar?.showSnackbar(strings.text("渠道顺序已被其他操作修改，已自动刷新"))
                     } else {
-                        snackbar?.showSnackbar(err.message ?: "保存顺序失败")
+                        snackbar?.showSnackbar(err.message ?: strings.text("保存顺序失败"))
                     }
                 }
         }
@@ -652,7 +654,7 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
                 scope.launch {
                     val autoOpen = created.provider.equals("wechatclawbot", ignoreCase = true)
                     reload(openConnectionId = if (autoOpen) created.id else null, openTab = 0)
-                    snackbar?.showSnackbar("已创建渠道连接「${created.name}」")
+                    snackbar?.showSnackbar(strings.text("已创建渠道连接「%@」", "${created.name}"))
                 }
             },
         )
@@ -717,14 +719,14 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
                             repository.deleteChannelConnection(conn.id, conn.revision, routeRev, interRev)
                                 .onSuccess {
                                     reload()
-                                    snackbar?.showSnackbar("已删除渠道连接「${conn.name}」")
+                                    snackbar?.showSnackbar(strings.text("已删除渠道连接「%@」", "${conn.name}"))
                                 }
                                 .onFailure { err ->
                                     if (err is ChannelApiConflictException) {
                                         reload()
-                                        snackbar?.showSnackbar("连接版本已变化，已刷新，请重新确认删除")
+                                        snackbar?.showSnackbar(strings.text("连接版本已变化，已刷新，请重新确认删除"))
                                     } else {
-                                        snackbar?.showSnackbar(err.message ?: "删除失败")
+                                        snackbar?.showSnackbar(err.message ?: strings.text("删除失败"))
                                     }
                                 }
                         }
@@ -749,6 +751,7 @@ private fun GlobalNotificationSettingsSheet(
     onDismiss: () -> Unit,
     onSaved: (String) -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val scope = rememberCoroutineScope()
     var baseline by remember { mutableStateOf<NoticeSettings?>(null) }
@@ -797,7 +800,7 @@ private fun GlobalNotificationSettingsSheet(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("全局通知设置", Modifier.weight(1f), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Text(strings.text("全局通知设置"), Modifier.weight(1f), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 TextButton(enabled = !busy, onClick = { if (changed) discard = true else onDismiss() }) { Text(moviePilotText("关闭")) }
             }
             if (isLoading) {
@@ -805,7 +808,7 @@ private fun GlobalNotificationSettingsSheet(
                     CircularProgressIndicator(color = colors.accent)
                 }
             } else if (current == null) {
-                Text("读取全局通知设置失败", color = colors.danger)
+                Text(strings.text("读取全局通知设置失败"), color = colors.danger)
                 TextButton(onClick = { attempt++ }) { Text(moviePilotText("重试")) }
             } else {
                 Text("全局消息通知范围（共 ${switches.count { resourceSearchEnabled || it.type != "站点" }} 类）", color = colors.textSecondary, fontSize = 13.sp)
@@ -824,7 +827,7 @@ private fun GlobalNotificationSettingsSheet(
                                 }
                             }
                             if (selected !in listOf("all", "user", "admin", "user,admin")) {
-                                Text("原有范围 " + item.action, color = colors.textSecondary, fontSize = 12.sp)
+                                Text(strings.text("原有范围 ") + item.action, color = colors.textSecondary, fontSize = 12.sp)
                             }
                             if (hasUserScope) {
                                 Row(
@@ -832,9 +835,9 @@ private fun GlobalNotificationSettingsSheet(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 ) {
-                                    Text("无操作用户时：", color = colors.textSecondary, fontSize = 12.sp)
+                                    Text(strings.text("无操作用户时："), color = colors.textSecondary, fontSize = 12.sp)
                                     NativeAdaptivePill(
-                                        title = "回退管理员",
+                                        title = strings.text("回退管理员"),
                                         selected = item.missingUser != "skip",
                                         onClick = {
                                             if (!busy) switches = switches.toMutableList().also { list ->
@@ -843,7 +846,7 @@ private fun GlobalNotificationSettingsSheet(
                                         },
                                     )
                                     NativeAdaptivePill(
-                                        title = "跳过发送",
+                                        title = strings.text("跳过发送"),
                                         selected = item.missingUser == "skip",
                                         onClick = {
                                             if (!busy) switches = switches.toMutableList().also { list ->
@@ -878,32 +881,32 @@ private fun GlobalNotificationSettingsSheet(
                 HorizontalDivider(color = colors.divider)
 
                 sendTime.forEachIndexed { index, window ->
-                    NativeFormSection(title = "发送时段 " + (index + 1) + "（系统时区）") {
+                    NativeFormSection(title = strings.text("发送时段 ") + (index + 1) + "（系统时区）") {
                         NativeFormInputRow(
-                            label = "开始时间", value = window.start,
+                            label = strings.text("开始时间"), value = window.start,
                             onValueChange = { value ->
                                 if (!busy) sendTime = sendTime.mapIndexed { i, item -> if (i == index) item.copy(start = value) else item }
                             }, placeholder = "00:00", monospace = true,
                         )
                         NativeFormDivider()
                         NativeFormInputRow(
-                            label = "结束时间", value = window.end,
+                            label = strings.text("结束时间"), value = window.end,
                             onValueChange = { value ->
                                 if (!busy) sendTime = sendTime.mapIndexed { i, item -> if (i == index) item.copy(end = value) else item }
                             }, placeholder = "23:59", monospace = true,
                         )
                         if (sendTime.size > 1) {
                             TextButton(enabled = !busy, onClick = { sendTime = sendTime.filterIndexed { i, _ -> i != index } }) {
-                                Text("移除时段", color = colors.danger)
+                                Text(strings.text("移除时段"), color = colors.danger)
                             }
                         }
                     }
                 }
                 TextButton(enabled = !busy, onClick = { sendTime = sendTime + NotificationTimeConfigDto("08:00", "18:00") }) {
-                    Text("添加时段")
+                    Text(strings.text("添加时段"))
                 }
                 if (!timeValid) {
-                    Text("时间格式须为 24 小时制 HH:MM（例如 08:00）", color = colors.danger, fontSize = 12.sp)
+                    Text(strings.text("时间格式须为 24 小时制 HH:MM（例如 08:00）"), color = colors.danger, fontSize = 12.sp)
                 }
                 errorMsg?.let { Text(it, color = colors.danger, fontSize = 12.5.sp) }
 
@@ -942,6 +945,7 @@ private fun AddChannelConnectionSheet(
     onDismiss: () -> Unit,
     onCreated: (ChannelConnectionInfoDto) -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val scope = rememberCoroutineScope()
 
@@ -979,8 +983,8 @@ private fun AddChannelConnectionSheet(
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text("新增通知渠道连接", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-            Text("选择平台类型", color = colors.textSecondary, fontSize = 12.5.sp)
+            Text(strings.text("新增通知渠道连接"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(strings.text("选择平台类型"), color = colors.textSecondary, fontSize = 12.5.sp)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 providerChoices.forEach { (id, label) ->
                     NativeAdaptivePill(
@@ -1001,7 +1005,7 @@ private fun AddChannelConnectionSheet(
             }
 
             if (selectedProvider == "wechat") {
-                Text("企业微信接入模式", color = colors.textSecondary, fontSize = 12.5.sp)
+                Text(strings.text("企业微信接入模式"), color = colors.textSecondary, fontSize = 12.5.sp)
                 NativeSegmentedControl(
                     options = listOf("自建应用", "智能机器人"),
                     selectedIndex = if (wechatMode == "bot") 1 else 0,
@@ -1009,12 +1013,12 @@ private fun AddChannelConnectionSheet(
                 )
             }
 
-            NativeFormSection(title = "连接参数") {
+            NativeFormSection(title = strings.text("连接参数")) {
                 NativeFormInputRow(
-                    label = "连接名称",
+                    label = strings.text("连接名称"),
                     value = name,
                     onValueChange = { name = it },
-                    placeholder = "例如：我的 ${channelProviderLabel(selectedProvider, providersMap)}",
+                    placeholder = strings.text("例如：我的 %@", "${channelProviderLabel(selectedProvider, providersMap)}"),
                 )
                 fields.forEach { spec ->
                     NativeFormDivider()
@@ -1051,11 +1055,11 @@ private fun AddChannelConnectionSheet(
 
             if (selectedProvider == "webpush") {
                 CinematicPanel(padding = 12.dp, showsShadow = false) {
-                    Text("WebPush 无需额外连接参数，创建后即可在「通知管理」中配置事件投递规则。", color = colors.textSecondary, fontSize = 12.5.sp)
+                    Text(strings.text("WebPush 无需额外连接参数，创建后即可在「通知管理」中配置事件投递规则。"), color = colors.textSecondary, fontSize = 12.5.sp)
                 }
             } else if (selectedProvider == "wechatclawbot") {
                 CinematicPanel(padding = 12.dp, showsShadow = false) {
-                    Text("创建后将自动打开连接配置以扫描微信二维码完成登录。", color = colors.textSecondary, fontSize = 12.5.sp)
+                    Text(strings.text("创建后将自动打开连接配置以扫描微信二维码完成登录。"), color = colors.textSecondary, fontSize = 12.5.sp)
                 }
             }
 
@@ -1494,7 +1498,7 @@ private fun ChannelEditorSheet(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text("投递规则（${routeRules.size} / 100）", color = colors.textSecondary, fontSize = 13.sp)
+                            Text(moviePilotText("投递规则（%@ / 100）", "${routeRules.size}"), color = colors.textSecondary, fontSize = 13.sp)
                             NativeAdaptivePill(
                                 title = moviePilotText("新增规则"),
                                 selected = true,
@@ -1683,7 +1687,7 @@ private fun ChannelEditorSheet(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text("准入规则（${admissionRules.size} / 100）", color = colors.textSecondary, fontSize = 13.sp)
+                            Text(moviePilotText("准入规则（%@ / 100）", "${admissionRules.size}"), color = colors.textSecondary, fontSize = 13.sp)
                             NativeAdaptivePill(
                                 title = moviePilotText("新增规则"),
                                 selected = true,
@@ -1774,7 +1778,7 @@ private fun ChannelEditorSheet(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text("自动下载规则（${autoDownloadRules.size} / 100）", color = colors.textSecondary, fontSize = 13.sp)
+                            Text(moviePilotText("自动下载规则（%@ / 100）", "${autoDownloadRules.size}"), color = colors.textSecondary, fontSize = 13.sp)
                             NativeAdaptivePill(
                                 title = moviePilotText("新增规则"),
                                 selected = true,
@@ -1899,7 +1903,7 @@ private fun ChannelEditorSheet(
         AlertDialog(
             onDismissRequest = { pendingDiscardAdmission = null },
             title = { Text(moviePilotText("切换准入策略")) },
-            text = { Text("切换到「${admissionModeLabel(nextMode)}」将清空当前的 ${admissionRules.size} 条准入规则，是否继续？") },
+            text = { Text(moviePilotText("切换到「%@」将清空当前的 %@ 条准入规则，是否继续？", "${admissionModeLabel(nextMode)}", "${admissionRules.size}")) },
             confirmButton = {
                 TextButton(onClick = {
                     admission = nextMode
@@ -1915,7 +1919,7 @@ private fun ChannelEditorSheet(
         AlertDialog(
             onDismissRequest = { pendingDiscardDownload = null },
             title = { Text(moviePilotText("切换自动下载模式")) },
-            text = { Text("切换到「${autoDownloadModeLabel(nextMode)}」将清空当前的 ${autoDownloadRules.size} 条自动下载规则，是否继续？") },
+            text = { Text(moviePilotText("切换到「%@」将清空当前的 %@ 条自动下载规则，是否继续？", "${autoDownloadModeLabel(nextMode)}", "${autoDownloadRules.size}")) },
             confirmButton = {
                 TextButton(onClick = {
                     autoDownload = nextMode
@@ -2077,7 +2081,7 @@ private fun WechatClawBotLoginPanel(
             }
             if (connected) {
                 if (accountId.isNotBlank()) {
-                    Text("已登录账号：$accountId", color = colors.textSecondary, fontSize = 12.5.sp, fontFamily = FontFamily.Monospace)
+                    Text(moviePilotText("已登录账号：%@", "${accountId}"), color = colors.textSecondary, fontSize = 12.5.sp, fontFamily = FontFamily.Monospace)
                 }
                 OutlinedButton(
                     enabled = !busy,
@@ -2186,6 +2190,7 @@ private fun NotificationRuleEditorSheet(
     onDismiss: () -> Unit,
     onSave: (NotificationRuleDto) -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     var name by remember(initialRule) { mutableStateOf(initialRule.name) }
     var enabled by remember(initialRule) { mutableStateOf(initialRule.enabled) }
@@ -2234,14 +2239,14 @@ private fun NotificationRuleEditorSheet(
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text("编辑投递规则", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-            NativeFormSection(title = "基本信息") {
-                NativeFormInputRow(label = "规则名称", value = name, onValueChange = { name = it }, placeholder = "例如：入库通知")
+            Text(strings.text("编辑投递规则"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            NativeFormSection(title = strings.text("基本信息")) {
+                NativeFormInputRow(label = strings.text("规则名称"), value = name, onValueChange = { name = it }, placeholder = strings.text("例如：入库通知"))
                 NativeFormDivider()
-                NativeFormToggleRow(label = "启用此规则", checked = enabled, onCheckedChange = { enabled = it })
+                NativeFormToggleRow(label = strings.text("启用此规则"), checked = enabled, onCheckedChange = { enabled = it })
             }
 
-            Text("接收对象类型", color = colors.textSecondary, fontSize = 12.5.sp)
+            Text(strings.text("接收对象类型"), color = colors.textSecondary, fontSize = 12.5.sp)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 allowedTargetKinds.filter { it != "review" || kind == "review" }.forEach { tk ->
                     NativeAdaptivePill(
@@ -2253,7 +2258,7 @@ private fun NotificationRuleEditorSheet(
             }
 
             if (kind == "account") {
-                Text("选择本地账号", color = colors.textSecondary, fontSize = 12.5.sp)
+                Text(strings.text("选择本地账号"), color = colors.textSecondary, fontSize = 12.5.sp)
                 if (accounts.isNotEmpty()) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         accounts.forEach { acc ->
@@ -2265,28 +2270,28 @@ private fun NotificationRuleEditorSheet(
                         }
                     }
                 }
-                NativeFormSection(title = "账号通知标识") {
+                NativeFormSection(title = strings.text("账号通知标识")) {
                     NativeFormInputRow(
-                        label = "账号 Identity",
+                        label = strings.text("账号 Identity"),
                         value = target,
                         onValueChange = { target = it },
-                        placeholder = "从上方选择或输入账号标识",
+                        placeholder = strings.text("从上方选择或输入账号标识"),
                         monospace = true,
                     )
                 }
             } else if (needsTarget) {
-                NativeFormSection(title = "目标地址") {
+                NativeFormSection(title = strings.text("目标地址")) {
                     NativeFormInputRow(
                         label = if (kind == "conversation") "会话 / 群组 ID" else "平台用户 ID",
                         value = target,
                         onValueChange = { target = it },
-                        placeholder = "输入精确平台 ID",
+                        placeholder = strings.text("输入精确平台 ID"),
                         monospace = true,
                     )
                     if (kind == "conversation" && supportsThreadId) {
                         NativeFormDivider()
                         NativeFormInputRow(
-                            label = "话题 / 线程 ID（可选）",
+                            label = strings.text("话题 / 线程 ID（可选）"),
                             value = threadId,
                             onValueChange = { threadId = it },
                             placeholder = "Topic / Thread ID",
@@ -2296,7 +2301,7 @@ private fun NotificationRuleEditorSheet(
                 }
             }
 
-            Text("限定受众范围（不选表示跟随全局）", color = colors.textSecondary, fontSize = 12.5.sp)
+            Text(strings.text("限定受众范围（不选表示跟随全局）"), color = colors.textSecondary, fontSize = 12.5.sp)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 allowedAudiences.forEach { sc ->
                     val sel = sc in audiences
@@ -2314,7 +2319,7 @@ private fun NotificationRuleEditorSheet(
                 }
             }
 
-            Text("匹配消息类型（至少选 1 项）", color = colors.textSecondary, fontSize = 12.5.sp)
+            Text(strings.text("匹配消息类型（至少选 1 项）"), color = colors.textSecondary, fontSize = 12.5.sp)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 ALL_NOTIFICATION_MESSAGE_TYPES.filter { resourceSearchEnabled || it != "站点" }.forEach { mt ->
                     val sel = mt in messageTypes
@@ -2326,28 +2331,28 @@ private fun NotificationRuleEditorSheet(
                 }
             }
 
-            NativeFormSection(title = "高级选项") {
+            NativeFormSection(title = strings.text("高级选项")) {
                 NativeFormToggleRow(
-                    label = "仅作为未绑定回退",
-                    subtitle = "仅当原消息在此连接没有已绑定目标时触发",
+                    label = strings.text("仅作为未绑定回退"),
+                    subtitle = strings.text("仅当原消息在此连接没有已绑定目标时触发"),
                     checked = fallbackOnly,
                     onCheckedChange = { fallbackOnly = it },
                 )
                 NativeFormDivider()
                 NativeFormToggleRow(
-                    label = "限制发送时段",
+                    label = strings.text("限制发送时段"),
                     checked = useSendTime,
                     onCheckedChange = { useSendTime = it },
                 )
                 if (useSendTime) {
                     NativeFormDivider()
-                    NativeFormInputRow(label = "开始时间", value = startTime, onValueChange = { startTime = it }, placeholder = "08:00", monospace = true)
+                    NativeFormInputRow(label = strings.text("开始时间"), value = startTime, onValueChange = { startTime = it }, placeholder = "08:00", monospace = true)
                     NativeFormDivider()
-                    NativeFormInputRow(label = "结束时间", value = endTime, onValueChange = { endTime = it }, placeholder = "23:00", monospace = true)
+                    NativeFormInputRow(label = strings.text("结束时间"), value = endTime, onValueChange = { endTime = it }, placeholder = "23:00", monospace = true)
                 }
             }
             if (!sendTimeValid) {
-                Text("时间格式须为 HH:MM（00:00~23:59）", color = colors.danger, fontSize = 12.sp)
+                Text(strings.text("时间格式须为 HH:MM（00:00~23:59）"), color = colors.danger, fontSize = 12.sp)
             }
 
             Button(
@@ -2395,6 +2400,7 @@ private fun InteractionRuleEditorSheet(
     onDismiss: () -> Unit,
     onSave: (name: String, kind: String, target: String?, enabled: Boolean, scopes: List<String>) -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     var name by remember { mutableStateOf(initialName) }
     var kind by remember { mutableStateOf(initialKind.takeIf { it in allowedKinds } ?: allowedKinds.first()) }
@@ -2415,10 +2421,10 @@ private fun InteractionRuleEditorSheet(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Text(title, color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-            NativeFormSection(title = "规则信息") {
-                NativeFormInputRow(label = "规则名称", value = name, onValueChange = { name = it }, placeholder = "输入规则名称")
+            NativeFormSection(title = strings.text("规则信息")) {
+                NativeFormInputRow(label = strings.text("规则名称"), value = name, onValueChange = { name = it }, placeholder = strings.text("输入规则名称"))
                 NativeFormDivider()
-                NativeFormToggleRow(label = "启用此规则", checked = enabled, onCheckedChange = { enabled = it })
+                NativeFormToggleRow(label = strings.text("启用此规则"), checked = enabled, onCheckedChange = { enabled = it })
             }
             Text(moviePilotText("匹配条件"), color = colors.textSecondary, fontSize = 12.5.sp)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -2434,18 +2440,18 @@ private fun InteractionRuleEditorSheet(
                 }
             }
             if (kind != "private") {
-                NativeFormSection(title = "目标标识") {
+                NativeFormSection(title = strings.text("目标标识")) {
                     NativeFormInputRow(
                         label = if (kind == "group") "群组 ID" else "用户 ID",
                         value = target,
                         onValueChange = { target = it },
-                        placeholder = "输入精确平台 ID",
+                        placeholder = strings.text("输入精确平台 ID"),
                         monospace = true,
                     )
                 }
             }
             if (includeScopes) {
-                Text("授予权限（至少选 1 项）", color = colors.textSecondary, fontSize = 12.5.sp)
+                Text(strings.text("授予权限（至少选 1 项）"), color = colors.textSecondary, fontSize = 12.5.sp)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     CHANNEL_INTERACTION_SCOPES.forEach { (sc, label) ->
                         val sel = sc in scopes

@@ -1,5 +1,6 @@
 package com.moviepilot.feature.settings
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -197,6 +198,7 @@ internal fun StorageAddSheet(
     onDismiss: () -> Unit,
     onCreate: (payload: StorageInstancePayload, openConfigAfter: Boolean) -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     var modeIndex by remember { mutableIntStateOf(0) }
     val hasLocal = remember(existingStorages) { existingStorages.any { it.type == "local" } }
@@ -226,7 +228,7 @@ internal fun StorageAddSheet(
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text("新增存储", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(strings.text("新增存储"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             NativeSegmentedControl(
                 options = listOf("官方存储", "自定义存储"),
                 selectedIndex = modeIndex,
@@ -234,7 +236,7 @@ internal fun StorageAddSheet(
             )
             if (modeIndex == 0) {
                 Text(
-                    "选择存储类型后将自动创建实例；远程网盘与挂载存储创建后可直接进入配置与授权。",
+                    strings.text("选择存储类型后将自动创建实例；远程网盘与挂载存储创建后可直接进入配置与授权。"),
                     color = colors.textSecondary,
                     fontSize = 12.5.sp,
                 )
@@ -277,13 +279,13 @@ internal fun StorageAddSheet(
                 }
             } else {
                 Text(
-                    "用于对接插件提供的自定义存储类型；类型标识仅在创建时可编辑，创建后将固定为不可变标识。",
+                    strings.text("用于对接插件提供的自定义存储类型；类型标识仅在创建时可编辑，创建后将固定为不可变标识。"),
                     color = colors.textSecondary,
                     fontSize = 12.5.sp,
                 )
-                NativeFormSection(title = "自定义存储信息") {
+                NativeFormSection(title = strings.text("自定义存储信息")) {
                     NativeFormInputRow(
-                        label = "存储类型",
+                        label = strings.text("存储类型"),
                         value = customType,
                         onValueChange = { customType = it },
                         placeholder = "custom1",
@@ -291,10 +293,10 @@ internal fun StorageAddSheet(
                     )
                     NativeFormDivider()
                     NativeFormInputRow(
-                        label = "显示名称",
+                        label = strings.text("显示名称"),
                         value = customName,
                         onValueChange = { customName = it },
-                        placeholder = "例如：我的网盘",
+                        placeholder = strings.text("例如：我的网盘"),
                     )
                 }
                 customError?.let {
@@ -316,7 +318,7 @@ internal fun StorageAddSheet(
                     shape = CircleShape,
                     modifier = Modifier.fillMaxWidth().height(48.dp),
                 ) {
-                    Text("创建自定义存储", fontWeight = FontWeight.Bold)
+                    Text(strings.text("创建自定义存储"), fontWeight = FontWeight.Bold)
                 }
             }
             Spacer(Modifier.height(16.dp))
@@ -335,6 +337,7 @@ internal fun StorageRenameSheet(
     onDismiss: () -> Unit,
     onSaveName: (String) -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     var name by remember(storage.reference) { mutableStateOf(storage.name) }
     val conflict = remember(name, existingNames, storage.name) {
@@ -350,10 +353,10 @@ internal fun StorageRenameSheet(
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text("重命名存储", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-            NativeFormSection(title = "存储实例") {
+            Text(strings.text("重命名存储"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            NativeFormSection(title = strings.text("存储实例")) {
                 NativeFormInputRow(
-                    label = "存储类型",
+                    label = strings.text("存储类型"),
                     value = storage.type,
                     onValueChange = {},
                     enabled = false,
@@ -362,11 +365,11 @@ internal fun StorageRenameSheet(
                 )
                 NativeFormDivider()
                 NativeFormInputRow(
-                    label = "显示名称",
+                    label = strings.text("显示名称"),
                     value = name,
                     onValueChange = { name = it },
-                    placeholder = "输入存储显示名称",
-                    errorText = if (conflict) "名称与其他存储重复" else null,
+                    placeholder = strings.text("输入存储显示名称"),
+                    errorText = if (conflict) strings.text("名称与其他存储重复") else null,
                 )
             }
             Button(
@@ -492,6 +495,7 @@ private fun AlipanStorageAuthContent(
     onCompleted: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val scope = rememberCoroutineScope()
     var qrUrl by remember(target) { mutableStateOf("") }
@@ -558,7 +562,7 @@ private fun AlipanStorageAuthContent(
                 CircularProgressIndicator(color = colors.accent)
             }
         } else if (qrUrl.isNotBlank()) {
-            NativeQrImageBox(imageSource = qrUrl, contentDescription = "阿里云盘登录二维码")
+            NativeQrImageBox(imageSource = qrUrl, contentDescription = strings.text("阿里云盘登录二维码"))
         }
         CinematicPanel(padding = 12.dp, showsShadow = false) {
             Text(
@@ -576,7 +580,7 @@ private fun AlipanStorageAuthContent(
             ) {
                 Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(4.dp))
-                Text("刷新二维码")
+                Text(strings.text("刷新二维码"))
             }
             OutlinedButton(
                 enabled = !busy,
@@ -872,7 +876,7 @@ private fun AlistStorageConfigContent(
     var busy by remember(ref) { mutableStateOf(false) }
     var errorMsg by remember(ref) { mutableStateOf<String?>(null) }
 
-    NativeFormSection(title = "$title 服务地址") {
+    NativeFormSection(title = moviePilotText("%@ 服务地址", "${title}")) {
         NativeFormInputRow(
             label = moviePilotText("服务器 URL"),
             value = url,
@@ -897,12 +901,12 @@ private fun AlistStorageConfigContent(
         }
         1 -> {
             NativeFormSection(title = moviePilotText("令牌凭据")) {
-                NativeFormInputRow(label = "Token", value = token, onValueChange = { token = it }, placeholder = "输入 $title API Token", isPassword = true, monospace = true)
+                NativeFormInputRow(label = "Token", value = token, onValueChange = { token = it }, placeholder = moviePilotText("输入 %@ API Token", "${title}"), isPassword = true, monospace = true)
             }
         }
         else -> {
             CinematicPanel(padding = 12.dp, showsShadow = false) {
-                Text("访客模式不携带账号或令牌，将仅访问 $title 公开目录。", color = colors.textSecondary, fontSize = 12.5.sp)
+                Text(moviePilotText("访客模式不携带账号或令牌，将仅访问 %@ 公开目录。", "${title}"), color = colors.textSecondary, fontSize = 12.5.sp)
             }
         }
     }

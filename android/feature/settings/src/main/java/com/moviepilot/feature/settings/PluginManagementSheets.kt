@@ -2,6 +2,7 @@
 
 package com.moviepilot.feature.settings
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.layout.*
@@ -68,6 +69,7 @@ private fun PluginAboutSheet(
     onDismiss: () -> Unit,
     historyOnly: Boolean = false,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val scope = rememberCoroutineScope()
     var loading by remember { mutableStateOf(true) }
@@ -112,12 +114,12 @@ private fun PluginAboutSheet(
                         SelectionContainer {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Text(if (isInstance) plugin.name else about?.name?.ifBlank { plugin.name } ?: plugin.name, fontWeight = FontWeight.Bold, color = colors.textPrimary)
-                                Text("版本：${about?.version ?: plugin.version}", color = colors.textSecondary)
-                                Text("作者：${about?.author?.ifBlank { plugin.author } ?: plugin.author}", color = colors.textSecondary)
+                                Text(strings.text("版本：%@", "${about?.version ?: plugin.version}"), color = colors.textSecondary)
+                                Text(strings.text("作者：%@", "${about?.author?.ifBlank { plugin.author } ?: plugin.author}"), color = colors.textSecondary)
                                 Text(if (isInstance) plugin.desc else about?.description?.ifBlank { plugin.desc } ?: plugin.desc, color = colors.textSecondary)
-                                Text("插件 ID：${plugin.id}", fontSize = 12.sp, color = colors.textMuted)
-                                if (plugin.sourcePluginId.isNotBlank() && plugin.sourcePluginId != plugin.id) Text("源插件：${plugin.sourcePluginId}", fontSize = 12.sp, color = colors.textMuted)
-                                if (!plugin.runtimeState.isNullOrBlank()) Text("运行状态：${plugin.runtimeState}", fontSize = 12.sp, color = colors.textSecondary)
+                                Text(strings.text("插件 ID：%@", "${plugin.id}"), fontSize = 12.sp, color = colors.textMuted)
+                                if (plugin.sourcePluginId.isNotBlank() && plugin.sourcePluginId != plugin.id) Text(strings.text("源插件：%@", "${plugin.sourcePluginId}"), fontSize = 12.sp, color = colors.textMuted)
+                                if (!plugin.runtimeState.isNullOrBlank()) Text(strings.text("运行状态：%@", "${plugin.runtimeState}"), fontSize = 12.sp, color = colors.textSecondary)
                                 if (!plugin.runtimeMessage.isNullOrBlank()) Text(plugin.runtimeMessage.orEmpty(), color = colors.warning)
                             }
                         }
@@ -131,12 +133,12 @@ private fun PluginAboutSheet(
                         PluginExternalLink("项目主页", plugin.repoUrl)
                     }
                 }
-                if (about?.documentationUnavailable == true) item { Text("当前服务端未提供可用的使用说明链接。", fontSize = 12.sp, color = colors.textMuted) }
+                if (about?.documentationUnavailable == true) item { Text(strings.text("当前服务端未提供可用的使用说明链接。"), fontSize = 12.sp, color = colors.textMuted) }
             }
             if (loading) item { LinearProgressIndicator(modifier = Modifier.fillMaxWidth()) }
             if (error != null) item { Text(error.orEmpty(), color = colors.danger) }
             if (releaseError != null) item { Text(releaseError.orEmpty(), color = colors.warning) }
-            if (versions.isNotEmpty()) item { Text("更新记录", fontWeight = FontWeight.Bold, color = colors.textPrimary) }
+            if (versions.isNotEmpty()) item { Text(strings.text("更新记录"), fontWeight = FontWeight.Bold, color = colors.textPrimary) }
             items(versions, key = { it }) { version ->
                 CinematicPanel(padding = 14.dp, showsShadow = false) {
                     SelectionContainer {
@@ -147,7 +149,7 @@ private fun PluginAboutSheet(
                     }
                 }
             }
-            if (!loading && versions.isEmpty()) item { Text("暂无版本历史", color = colors.textMuted) }
+            if (!loading && versions.isEmpty()) item { Text(strings.text("暂无版本历史"), color = colors.textMuted) }
             item { TextButton(enabled = !loading, onClick = { scope.launch { load() } }) { Text(moviePilotText("重新读取")) } }
         }
     }
@@ -211,14 +213,14 @@ private fun PluginCloneSheet(
     LaunchedEffect(plugin.id) { if (!isClone) loadRestorable() }
     NativeGlassSheet(onDismissRequest = { if (!busy) onDismiss() }) {
         LazyColumn(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            item { Text("分身 · ${plugin.name}", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary) }
+            item { Text(moviePilotText("分身 · %@", "${plugin.name}"), fontSize = 19.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary) }
             if (isClone) {
-                item { Text("分身不能再次创建分身，请回到源插件「${pluginManagementSourceId(plugin)}」操作。", color = colors.warning) }
+                item { Text(moviePilotText("分身不能再次创建分身，请回到源插件「%@」操作。", "${pluginManagementSourceId(plugin)}"), color = colors.warning) }
             } else if (completed != null) {
                 item {
                     val result = completed!!
                     Text(if (result.partialSuccess) "分身已创建，但运行时补挂未全部完成。请到实例管理检查，不要重复提交。" else "分身操作成功", color = if (result.partialSuccess) colors.warning else colors.success)
-                    Text("实例 ID：${result.instanceId}", color = colors.textPrimary)
+                    Text(moviePilotText("实例 ID：%@", "${result.instanceId}"), color = colors.textPrimary)
                     if (result.message.isNotBlank()) Text(result.message, color = colors.textSecondary)
                     TextButton(onClick = onDismiss) { Text(moviePilotText("关闭")) }
                 }
@@ -227,7 +229,7 @@ private fun PluginCloneSheet(
                 if (!canManage) item { Text(moviePilotText("仅管理员可创建或恢复分身。"), color = colors.warning) }
                 if (loading) item { LinearProgressIndicator(modifier = Modifier.fillMaxWidth()) }
                 if (loadError != null) item {
-                    Text("${loadError}。仍可新建；若填写旧后缀，默认保留已有配置。", color = colors.warning, fontSize = 12.sp)
+                    Text(moviePilotText("%@。仍可新建；若填写旧后缀，默认保留已有配置。", "${loadError}"), color = colors.warning, fontSize = 12.sp)
                     TextButton(enabled = !busy && !loading, onClick = { scope.launch { loadRestorable() } }) { Text(moviePilotText("重新读取可恢复实例")) }
                 }
                 if (restorable.isNotEmpty()) item { Text(moviePilotText("可恢复实例"), fontWeight = FontWeight.Bold, color = colors.textPrimary) }
@@ -279,7 +281,7 @@ private fun PluginCloneSheet(
                     }
                 }
                 if (matched != null) item {
-                    Text("将恢复：${matched.instanceId}", fontWeight = FontWeight.Bold, color = colors.accent)
+                    Text(moviePilotText("将恢复：%@", "${matched.instanceId}"), fontWeight = FontWeight.Bold, color = colors.accent)
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Checkbox(checked = restorePrevious, onCheckedChange = { restorePrevious = it }, enabled = !busy)
                         Text(moviePilotText("沿用该实例留存的业务配置；取消勾选将使用源插件重新建立配置。"), color = colors.textSecondary, modifier = Modifier.weight(1f))

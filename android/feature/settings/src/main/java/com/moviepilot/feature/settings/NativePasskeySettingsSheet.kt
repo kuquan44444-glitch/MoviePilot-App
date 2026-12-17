@@ -1,5 +1,6 @@
 package com.moviepilot.feature.settings
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -56,6 +57,7 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDismiss: () -> Unit) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val manager = remember(repository) { NativePasskeyManagement(repository) }
     val context = LocalContext.current
@@ -110,7 +112,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(moviePilotText("通行密钥"), color = colors.textPrimary, fontSize = 19.sp, fontWeight = FontWeight.Bold)
                     Text(
-                        "网页密钥继续保留。添加原生密钥后，即可在 App 内直接登录当前实例。",
+                        strings.text("网页密钥继续保留。添加原生密钥后，即可在 App 内直接登录当前实例。"),
                         color = colors.textSecondary,
                         fontSize = 13.sp,
                     )
@@ -120,12 +122,12 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
             if (loading) item { CircularProgressIndicator() }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    NativeFormSection(title = "注册新密钥") {
+                    NativeFormSection(title = strings.text("注册新密钥")) {
                         NativeFormInputRow(
-                            label = "密钥名称",
+                            label = strings.text("密钥名称"),
                             value = name,
                             onValueChange = { name = it.take(100) },
-                            placeholder = "如：Pixel 9 / 手机主设备",
+                            placeholder = strings.text("如：Pixel 9 / 手机主设备"),
                             enabled = !busy,
                         )
                     }
@@ -144,7 +146,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
                                     manager.register(name) { options ->
                                         NativePasskeyAuthenticator.register(context, options)
                                     }
-                                    message = "通行密钥已添加。"
+                                    message = strings.text("通行密钥已添加。")
                                     reload()
                                 } catch (error: CancellationException) {
                                     throw error
@@ -152,7 +154,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
                                 } catch (error: NativePasskeyException) {
                                     message = error.message
                                 } catch (error: Exception) {
-                                    message = "添加失败，请检查实例配置和 App 的域名关联后重试。"
+                                    message = strings.text("添加失败，请检查实例配置和 App 的域名关联后重试。")
                                 } finally {
                                     busy = false
                                 }
@@ -167,7 +169,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
                         (unavailableReason == NativePasskeyUnavailableReason.INSTANCE_URL_NOT_CONFIGURED ||
                             unavailableReason == NativePasskeyUnavailableReason.INSTANCE_URL_MISMATCH)
                     ) {
-                        TextButton(enabled = !busy, onClick = { confirmingInstance = true }) { Text("启用当前地址") }
+                        TextButton(enabled = !busy, onClick = { confirmingInstance = true }) { Text(strings.text("启用当前地址")) }
                     }
                     if (!loading && !available) {
                         Text(
@@ -191,7 +193,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
             }
             if (keys.isNotEmpty()) {
                 item {
-                    NativeFormSection(title = "已注册密钥") {
+                    NativeFormSection(title = strings.text("已注册密钥")) {
                         keys.forEachIndexed { idx, key ->
                             Row(
                                 modifier = Modifier
@@ -204,7 +206,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
                                     Text(if (key.native) "App 原生密钥" else "网页密钥", color = colors.textSecondary, fontSize = 12.sp)
                                 }
                                 IconButton(enabled = !busy, onClick = { password = ""; deleting = key }) {
-                                    Icon(Icons.Outlined.Delete, contentDescription = "删除通行密钥", tint = colors.danger)
+                                    Icon(Icons.Outlined.Delete, contentDescription = strings.text("删除通行密钥"), tint = colors.danger)
                                 }
                             }
                             if (idx < keys.lastIndex) NativeFormDivider()
@@ -226,7 +228,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
         AlertDialog(
             onDismissRequest = { confirmingInstance = false },
             title = { Text(moviePilotText("启用当前地址")) },
-            text = { Text("确认允许通过以下地址使用通行密钥登录当前实例：\n${(repository.session.value as? com.moviepilot.rustbridge.SessionState.Authenticated)?.serverUrl.orEmpty()}") },
+            text = { Text(moviePilotText("确认允许通过以下地址使用通行密钥登录当前实例：\n%@", "${(repository.session.value as? com.moviepilot.rustbridge.SessionState.Authenticated)?.serverUrl.orEmpty()}")) },
             dismissButton = { TextButton(onClick = { confirmingInstance = false }) { Text(moviePilotText("取消")) } },
             confirmButton = {
                 TextButton(enabled = !busy, onClick = {
@@ -240,7 +242,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
                         } catch (error: CancellationException) {
                             throw error
                         } catch (error: Exception) {
-                            message = "启用失败，请确认管理员权限并更新服务端后重试。"
+                            message = strings.text("启用失败，请确认管理员权限并更新服务端后重试。")
                         } finally {
                             busy = false
                         }
@@ -259,7 +261,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
             ) {
                 Text(moviePilotText("删除通行密钥"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 Text(
-                    "确认后仅删除当前实例中的记录（${key.name}），系统密码管理器中的密钥可另行移除。",
+                    moviePilotText("确认后仅删除当前实例中的记录（%@），系统密码管理器中的密钥可另行移除。", "${key.name}"),
                     color = colors.textSecondary,
                     fontSize = 13.sp,
                 )
@@ -293,7 +295,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
                                 } catch (error: CancellationException) {
                                     throw error
                                 } catch (error: Exception) {
-                                    message = "删除失败，请检查登录密码后重试。"
+                                    message = strings.text("删除失败，请检查登录密码后重试。")
                                 } finally {
                                     busy = false
                                 }

@@ -1,5 +1,6 @@
 package com.moviepilot.feature.media
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -159,6 +160,7 @@ fun MediaDetailScreen(
     onOpenSeasonDetail: ((seriesItem: MediaCardItem, season: MediaSeasonDto, seriesItemId: String, server: String) -> Unit)? = null,
     remoteFocusActive: Boolean = true,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val bottomOverlayInset = LocalBottomOverlayInset.current
     val margin = AdaptiveDeviceLayout.horizontalMargin()
@@ -949,7 +951,7 @@ fun MediaDetailScreen(
                             Column(modifier = Modifier.padding(horizontal = margin), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                                     Text(moviePilotText("剧集分季"), color = colors.textPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                                    Text("共 ${seasons.size} 季", color = colors.textMuted, fontSize = 13.sp)
+                                    Text(strings.text("共 %@ 季", "${seasons.size}"), color = colors.textMuted, fontSize = 13.sp)
                                 }
                                 seasons.forEach { season ->
                                     val isExpanded = expandedSeason == season.seasonNumber && onOpenSeasonDetail == null
@@ -1017,15 +1019,15 @@ fun MediaDetailScreen(
                                                         when {
                                                             seasonExistingSet.isNotEmpty() && season.episodeCount > 0 && seasonExistingSet.size < season.episodeCount -> {
                                                                 NativeAdaptiveBadge(
-                                                                    text = "已入库 ${seasonExistingSet.size}/${season.episodeCount}",
+                                                                    text = strings.text("已入库 %@/%@", "${seasonExistingSet.size}", "${season.episodeCount}"),
                                                                     tint = colors.warning,
                                                                 )
                                                             }
                                                             seasonExistingSet.isNotEmpty() -> {
-                                                                NativeAdaptiveBadge(text = "已入库", tint = colors.success)
+                                                                NativeAdaptiveBadge(text = strings.text("已入库"), tint = colors.success)
                                                             }
                                                             episodeAvailabilityLoaded -> {
-                                                                NativeAdaptiveBadge(text = "未入库", tint = colors.textMuted)
+                                                                NativeAdaptiveBadge(text = strings.text("未入库"), tint = colors.textMuted)
                                                             }
                                                         }
                                                         Icon(
@@ -1167,7 +1169,7 @@ fun MediaDetailScreen(
                                                                                 .background(Color.Black.copy(alpha = 0.64f))
                                                                                 .padding(horizontal = 6.dp, vertical = 2.dp),
                                                                         ) {
-                                                                            Text("${ep.runtime}分钟", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Medium)
+                                                                            Text(strings.text("%@分钟", "${ep.runtime}"), color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Medium)
                                                                         }
                                                                     }
                                                                 }
@@ -1214,7 +1216,7 @@ fun MediaDetailScreen(
                     } else if (credits.isNotEmpty()) {
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                NativeSectionHeader(title = "演职员", modifier = Modifier.padding(horizontal = margin))
+                                NativeSectionHeader(title = strings.text("演职员"), modifier = Modifier.padding(horizontal = margin))
                                 LazyRow(
                                     contentPadding = PaddingValues(horizontal = margin),
                                     horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -1327,7 +1329,7 @@ fun MediaDetailScreen(
                     )
                     if (knownSubId != null && knownSubId > 0) {
                         NativeAdaptivePill(
-                            title = "查看订阅文件详情",
+                            title = strings.text("查看订阅文件详情"),
                             selected = true,
                             icon = Icons.Rounded.FolderOpen,
                             tint = colors.accent,
@@ -1677,7 +1679,7 @@ fun PersonDetailScreen(
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     NativeSectionHeader(
                         title = moviePilotText("参演作品"),
-                        subtitle = "${works.size} 部",
+                        subtitle = moviePilotText("%@ 部", "${works.size}"),
                     )
                 }
                 items(works, key = { it.resolvedId + it.title }) { work ->
@@ -2125,7 +2127,7 @@ fun MediaSeasonDetailScreen(
         AlertDialog(
             onDismissRequest = { showUnsubscribeConfirm = false },
             title = { Text(moviePilotText("取消订阅")) },
-            text = { Text("确认取消《${seriesItem.title}》$seasonTitle 的订阅吗？") },
+            text = { Text(moviePilotText("确认取消《%@》%@ 的订阅吗？", "${seriesItem.title}", "${seasonTitle}")) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -2318,13 +2320,13 @@ private fun SeasonDetailHeroCard(
                 val srvSuffix = if (serverName.isNotBlank()) " · $serverName" else ""
                 when {
                     inLibraryCount > 0 && totalEpisodes > 0 && inLibraryCount < totalEpisodes -> {
-                        NativeAdaptiveBadge(text = "部分入库 $inLibraryCount/$totalEpisodes 集$srvSuffix", tint = colors.warning)
+                        NativeAdaptiveBadge(text = moviePilotText("部分入库 %@/%@ 集%@", "${inLibraryCount}", "${totalEpisodes}", "${srvSuffix}"), tint = colors.warning)
                     }
                     inLibraryCount > 0 && totalEpisodes > 0 -> {
-                        NativeAdaptiveBadge(text = "已入库 $inLibraryCount/$totalEpisodes 集$srvSuffix", tint = colors.success)
+                        NativeAdaptiveBadge(text = moviePilotText("已入库 %@/%@ 集%@", "${inLibraryCount}", "${totalEpisodes}", "${srvSuffix}"), tint = colors.success)
                     }
                     inLibraryCount > 0 -> {
-                        NativeAdaptiveBadge(text = "已入库 $inLibraryCount 集$srvSuffix", tint = colors.success)
+                        NativeAdaptiveBadge(text = moviePilotText("已入库 %@ 集%@", "${inLibraryCount}", "${srvSuffix}"), tint = colors.success)
                     }
                     !isLoading -> {
                         NativeAdaptiveBadge(text = moviePilotText("未入库"), tint = colors.textMuted)
@@ -2491,6 +2493,7 @@ private fun SeasonDetailEpisodeCard(
     showSearchEpisode: Boolean = true,
     onSearchEpisode: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val isUpcoming = remember(episode.airDate) {
         runCatching {
@@ -2551,7 +2554,7 @@ private fun SeasonDetailEpisodeCard(
                                 .background(Color.Black.copy(alpha = 0.66f))
                                 .padding(horizontal = 5.5.dp, vertical = 1.5.dp),
                         ) {
-                            Text("${episode.runtime}分钟", color = Color.White, fontSize = 9.5.sp)
+                            Text(strings.text("%@分钟", "${episode.runtime}"), color = Color.White, fontSize = 9.5.sp)
                         }
                     }
                     if (isPlayable) {
@@ -2591,9 +2594,9 @@ private fun SeasonDetailEpisodeCard(
                             modifier = Modifier.weight(1f),
                         )
                         when {
-                            inLibrary -> NativeAdaptiveBadge(text = "已入库", tint = colors.success)
-                            isUpcoming -> NativeAdaptiveBadge(text = "未开播", tint = colors.info)
-                            else -> NativeAdaptiveBadge(text = "未入库", tint = colors.textMuted)
+                            inLibrary -> NativeAdaptiveBadge(text = strings.text("已入库"), tint = colors.success)
+                            isUpcoming -> NativeAdaptiveBadge(text = strings.text("未开播"), tint = colors.info)
+                            else -> NativeAdaptiveBadge(text = strings.text("未入库"), tint = colors.textMuted)
                         }
                     }
 
@@ -2643,7 +2646,7 @@ private fun SeasonDetailEpisodeCard(
                         )
                     } else if (showSearchEpisode) {
                         NativeAdaptivePill(
-                            title = "搜本集",
+                            title = strings.text("搜本集"),
                             selected = false,
                             icon = Icons.Rounded.Search,
                             onClick = onSearchEpisode,

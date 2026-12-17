@@ -280,7 +280,7 @@ fun AppUpdateDialogHost(updateRepository: AppUpdateRepository) {
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (release != null) {
-                    Text("当前版本：v$currentVersion")
+                    Text(moviePilotText("当前版本：v%@", "${currentVersion}"))
                     // 只有更新说明滚动，操作进度及错误始终处于窗口可见区域。
                     Text(
                         release.notes.ifBlank { "此版本暂无更新说明。" },
