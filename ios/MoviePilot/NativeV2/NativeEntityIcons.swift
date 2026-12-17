@@ -100,7 +100,7 @@ struct NativeBrandIcon: View {
       }
     case .notification:
       switch key {
-      case "wechat", "微信", "企业微信": return "logo-wechat"
+      case "wechat", "微信", L10n.text("企业微信"): return "logo-wechat"
       case "wechatclawbot", "clawbot", "微信clawbot": return "logo-clawbot"
       case "feishu", "飞书": return "logo-feishu"
       case "telegram": return "logo-telegram"

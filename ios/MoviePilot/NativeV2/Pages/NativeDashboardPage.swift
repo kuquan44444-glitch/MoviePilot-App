@@ -264,7 +264,7 @@ struct NativeDashboardPage: View {
               Button {
                 showsWidgetEditor = true
               } label: {
-                Label("编辑仪表盘组件", systemImage: "slider.horizontal.3")
+                Label(L10n.text("编辑仪表盘组件"), systemImage: "slider.horizontal.3")
                   .font(.footnote.weight(.medium))
                   .foregroundStyle(NativeTheme.chipText)
                   .padding(.horizontal, 16)
@@ -534,20 +534,20 @@ struct NativeDashboardPage: View {
       sectionTitle("媒体库统计", detail: "本月入库")
       LazyVGrid(columns: columns, alignment: .leading, spacing: 12) {
         metricCard(
-          title: "电影", count: values.movieCount, added: values.movieCountMonth,
+          title: L10n.text("电影"), count: values.movieCount, added: values.movieCountMonth,
           symbol: "film", tint: NativeTheme.warning,
           accessibilityIdentifier: "native-dashboard-metric-movies")
         metricCard(
-          title: "剧集", count: values.tvCount, added: values.tvCountMonth, symbol: "tv",
+          title: L10n.text("剧集"), count: values.tvCount, added: values.tvCountMonth, symbol: "tv",
           tint: NativeTheme.brand,
           accessibilityIdentifier: "native-dashboard-metric-tv")
         metricCard(
-          title: "剧集单集", count: values.episodeCount, added: values.episodeCountMonth,
+          title: L10n.text("剧集单集"), count: values.episodeCount, added: values.episodeCountMonth,
           symbol: "rectangle.stack", tint: NativeTheme.cyan,
           accessibilityIdentifier: "native-dashboard-metric-episodes")
         if policyStore.isMusicEnabled {
           metricCard(
-            title: "音乐", count: values.musicCount, added: values.musicCountMonth,
+            title: L10n.text("音乐"), count: values.musicCount, added: values.musicCountMonth,
             symbol: "music.note", tint: NativeTheme.pink,
             accessibilityIdentifier: "native-dashboard-metric-music")
         }
@@ -587,7 +587,7 @@ struct NativeDashboardPage: View {
         if added > 0 {
           NativeAdaptiveBadge("本月 +\(added.formatted(.number))", tint: tint)
         } else {
-          Text("本月无新增")
+          Text(L10n.text("本月无新增"))
             .font(.caption2.weight(.medium))
             .foregroundStyle(.secondary.opacity(0.68))
             .padding(.vertical, 3)
@@ -613,7 +613,7 @@ struct NativeDashboardPage: View {
       ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14))
       : AnyLayout(HStackLayout(alignment: .center, spacing: 18))
     return VStack(alignment: .leading, spacing: 10) {
-      sectionTitle("存储空间", detail: "服务器")
+      sectionTitle("存储空间", detail: L10n.text("服务器"))
       CinematicPanel(padding: 16) {
         layout {
           ZStack {
@@ -659,7 +659,7 @@ struct NativeDashboardPage: View {
       sectionTitle("最近入库", detail: recentImports.isEmpty ? "暂无记录" : "\(recentImports.count) 条")
       if recentImports.isEmpty {
         CinematicPanel(padding: 14) {
-          Label("近期暂无整理入库记录", systemImage: "tray")
+          Label(L10n.text("近期暂无整理入库记录"), systemImage: "tray")
             .font(.subheadline)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -947,7 +947,7 @@ struct NativeDashboardPage: View {
   /// 没有可保留列表时仍显示后台服务卡片，并给出明确重试入口。
   private var serviceUnavailableSummary: some View {
     VStack(alignment: .leading, spacing: 10) {
-      sectionTitle("后台服务", detail: "更新失败")
+      sectionTitle("后台服务", detail: L10n.text("更新失败"))
       CinematicPanel(padding: 14) {
         VStack(alignment: .leading, spacing: 8) {
           Label("暂时无法获取后台服务", systemImage: "exclamationmark.triangle.fill")
@@ -1686,7 +1686,7 @@ private struct NativeDashboardMemoryTitle: View {
 
   var body: some View {
     NativeDashboardSectionTitle(
-      title: "内存占用",
+      title: L10n.text("内存占用"),
       detail: "总计 \(NativeDashboardPage.storageSize(Double(model.memory?.total ?? 0)))")
   }
 }
@@ -2075,7 +2075,7 @@ private struct NativeDashboardDownloadTask: Decodable, Sendable, Identifiable {
   var displayTitle: String {
     if let title, !title.isEmpty { return title }
     if let name, !name.isEmpty { return name }
-    return "下载任务"
+    return L10n.text("下载任务")
   }
   var normalizedProgress: Double {
     let raw = progress ?? 0
@@ -2091,33 +2091,33 @@ private struct NativeDashboardDownloadTask: Decodable, Sendable, Identifiable {
     let lower = raw.lowercased()
     switch lower {
     case "downloading", "forceddl", "metadl", "allocating":
-      return "下载中"
+      return L10n.text("下载中")
     case "paused", "pauseddl", "pausedup", "stopped", "stoppeddl", "stoppedup":
-      return "已暂停"
+      return L10n.text("已暂停")
     case "completed", "complete", "finished":
-      return "已完成"
+      return L10n.text("已完成")
     case "seeding", "uploading", "forcedup", "stalledup":
-      return "做种中"
+      return L10n.text("做种中")
     case "stalleddl", "stalled":
-      return "等待中"
+      return L10n.text("等待中")
     case "queueddl", "queuedup", "queued", "waiting", "check_wait", "download_wait", "seed_wait":
-      return "排队中"
+      return L10n.text("排队中")
     case "checkingdl", "checkingup", "checkingresumedata", "checking", "check":
-      return "校验中"
+      return L10n.text("校验中")
     case "moving":
       return "移动中"
     case "error", "missingfiles":
-      return "出错"
+      return L10n.text("出错")
     case "unknown":
-      return "未知"
+      return L10n.text("未知")
     default:
-      if lower.contains("pause") || lower.contains("stop") { return "已暂停" }
-      if lower.contains("download") { return "下载中" }
-      if lower.contains("seed") || lower.contains("upload") { return "做种中" }
-      if lower.contains("check") { return "校验中" }
-      if lower.contains("queue") || lower.contains("wait") { return "排队中" }
-      if lower.contains("complete") || lower.contains("finish") { return "已完成" }
-      if lower.contains("error") || lower.contains("fail") { return "出错" }
+      if lower.contains("pause") || lower.contains("stop") { return L10n.text("已暂停") }
+      if lower.contains("download") { return L10n.text("下载中") }
+      if lower.contains("seed") || lower.contains("upload") { return L10n.text("做种中") }
+      if lower.contains("check") { return L10n.text("校验中") }
+      if lower.contains("queue") || lower.contains("wait") { return L10n.text("排队中") }
+      if lower.contains("complete") || lower.contains("finish") { return L10n.text("已完成") }
+      if lower.contains("error") || lower.contains("fail") { return L10n.text("出错") }
       return raw
     }
   }
@@ -2284,25 +2284,25 @@ private struct NativeDashboardWidgetConfig: Identifiable, Codable, Equatable, Se
 
   static let defaults: [NativeDashboardWidgetConfig] = [
     NativeDashboardWidgetConfig(
-      id: "communityMedals", title: "社区勋章", symbol: "medal.fill", enabled: true),
+      id: "communityMedals", title: L10n.text("社区勋章"), symbol: "medal.fill", enabled: true),
     NativeDashboardWidgetConfig(
-      id: "statistics", title: "媒体库统计", symbol: "film.stack", enabled: true),
+      id: "statistics", title: L10n.text("媒体库统计"), symbol: "film.stack", enabled: true),
     NativeDashboardWidgetConfig(
-      id: "storage", title: "存储空间", symbol: "externaldrive", enabled: true),
+      id: "storage", title: L10n.text("存储空间"), symbol: "externaldrive", enabled: true),
     NativeDashboardWidgetConfig(
-      id: "downloader", title: "下载器", symbol: "arrow.down.circle", enabled: true),
+      id: "downloader", title: L10n.text("下载器"), symbol: "arrow.down.circle", enabled: true),
     NativeDashboardWidgetConfig(
-      id: "recentImports", title: "最近入库", symbol: "tray.and.arrow.down", enabled: true),
+      id: "recentImports", title: L10n.text("最近入库"), symbol: "tray.and.arrow.down", enabled: true),
     NativeDashboardWidgetConfig(
-      id: "cpu", title: "CPU 占用", symbol: "cpu", enabled: true),
+      id: "cpu", title: L10n.text("CPU 占用"), symbol: "cpu", enabled: true),
     NativeDashboardWidgetConfig(
-      id: "memory", title: "内存占用", symbol: "memorychip", enabled: true),
+      id: "memory", title: L10n.text("内存占用"), symbol: "memorychip", enabled: true),
     NativeDashboardWidgetConfig(
       id: "network", title: "实时网络", symbol: "network", enabled: true),
     NativeDashboardWidgetConfig(
-      id: "transferTrend", title: "整理趋势", symbol: "chart.bar.fill", enabled: true),
+      id: "transferTrend", title: L10n.text("整理趋势"), symbol: "chart.bar.fill", enabled: true),
     NativeDashboardWidgetConfig(
-      id: "schedules", title: "后台服务", symbol: "clock.arrow.2.circlepath", enabled: true),
+      id: "schedules", title: L10n.text("后台服务"), symbol: "clock.arrow.2.circlepath", enabled: true),
     NativeDashboardWidgetConfig(
       id: "systemInfo", title: "系统信息", symbol: "info.circle", enabled: false),
   ]
@@ -2420,7 +2420,7 @@ private struct NativeDashboardWidgetsSheet: View {
         .scrollContentBackground(.hidden)
         .environment(\.editMode, $editMode)
       }
-      .navigationTitle("编辑仪表盘组件")
+      .navigationTitle(L10n.text("编辑仪表盘组件"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {

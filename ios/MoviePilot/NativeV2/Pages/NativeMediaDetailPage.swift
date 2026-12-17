@@ -705,7 +705,7 @@ struct NativeMediaDetailPage: View {
         title: target.title,
         onSaved: {
           NativePageDataCache.shared.remove("subscriptions|list", session: session)
-          actionFeedback = NativeDetailActionFeedback(isError: false, message: "订阅规则已更新。")
+          actionFeedback = NativeDetailActionFeedback(isError: false, message: L10n.text("订阅规则已更新。"))
           Task { await refreshStatusAfterSubscribeEdit() }
         },
         onDeleted: {
@@ -1218,7 +1218,7 @@ struct NativeMediaDetailPage: View {
                 resourceSearchDestination(detail)
               } label: {
                 detailCapsuleLabel(
-                  title: "搜索资源",
+                  title: L10n.text("搜索资源"),
                   symbol: "magnifyingglass",
                   prominent: !hasPlay && !canSubscribe,
                   accentFilled: false
@@ -2192,7 +2192,7 @@ struct NativeMediaDetailPage: View {
       return
     } catch {
       actionFeedback = NativeDetailActionFeedback(
-        isError: true, message: "订阅请求失败，请稍后重试。")
+        isError: true, message: L10n.text("订阅请求失败，请稍后重试。"))
     }
   }
 
@@ -2262,7 +2262,7 @@ struct NativeMediaDetailPage: View {
       return
     } catch {
       actionFeedback = NativeDetailActionFeedback(
-        isError: true, message: "取消订阅失败，请稍后重试。")
+        isError: true, message: L10n.text("取消订阅失败，请稍后重试。"))
     }
   }
 
@@ -3713,7 +3713,7 @@ struct NativeMediaSeasonDetailPage: View {
     } catch is CancellationError {
       return
     } catch {
-      feedback = NativeDetailActionFeedback(isError: true, message: "订阅请求失败，请稍后重试。")
+      feedback = NativeDetailActionFeedback(isError: true, message: L10n.text("订阅请求失败，请稍后重试。"))
     }
   }
 
@@ -3742,7 +3742,7 @@ struct NativeMediaSeasonDetailPage: View {
     } catch is CancellationError {
       return
     } catch {
-      feedback = NativeDetailActionFeedback(isError: true, message: "取消订阅失败，请稍后重试。")
+      feedback = NativeDetailActionFeedback(isError: true, message: L10n.text("取消订阅失败，请稍后重试。"))
     }
   }
 }

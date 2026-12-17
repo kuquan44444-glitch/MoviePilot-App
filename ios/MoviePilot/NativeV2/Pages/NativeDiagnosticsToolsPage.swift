@@ -382,10 +382,10 @@ struct NativeDiagnosticsToolsPage: View {
           .frame(height: 7)
 
           HStack(spacing: 8) {
-            healthStatTile(title: "总计", count: modules.count, tint: NativeTheme.info)
-            healthStatTile(title: "正常", count: okCount, tint: NativeTheme.success)
-            healthStatTile(title: "异常", count: failedCount, tint: NativeTheme.danger)
-            healthStatTile(title: "未启用", count: disabledCount, tint: NativeTheme.badgeMutedText)
+            healthStatTile(title: L10n.text("总计"), count: modules.count, tint: NativeTheme.info)
+            healthStatTile(title: L10n.text("正常"), count: okCount, tint: NativeTheme.success)
+            healthStatTile(title: L10n.text("异常"), count: failedCount, tint: NativeTheme.danger)
+            healthStatTile(title: L10n.text("未启用"), count: disabledCount, tint: NativeTheme.badgeMutedText)
           }
         }
       }
@@ -620,9 +620,9 @@ struct NativeDiagnosticsToolsPage: View {
                 selectedMediaSource = ""
               } label: {
                 if selectedMediaSource.isEmpty {
-                  Label("系统默认", systemImage: "checkmark")
+                  Label(L10n.text("系统默认"), systemImage: "checkmark")
                 } else {
-                  Text("系统默认")
+                  Text(L10n.text("系统默认"))
                 }
               }
               ForEach(mediaSources.filter { policyStore.policy.allowsMediaSource($0.mediaSource) })
@@ -704,7 +704,7 @@ struct NativeDiagnosticsToolsPage: View {
           VStack(alignment: .leading, spacing: 10) {
             if ruleGroups.isEmpty {
               HStack {
-                Text("目标规则组")
+                Text(L10n.text("目标规则组"))
                   .font(.body)
                   .foregroundStyle(.primary)
                 Spacer(minLength: 8)
@@ -727,7 +727,7 @@ struct NativeDiagnosticsToolsPage: View {
                 }
               } label: {
                 HStack(spacing: 10) {
-                  Text("目标规则组")
+                  Text(L10n.text("目标规则组"))
                     .font(.body)
                     .foregroundStyle(.primary)
                   Spacer(minLength: 8)
@@ -908,7 +908,7 @@ struct NativeDiagnosticsToolsPage: View {
                 NavigationLink {
                   NativeMediaDetailPage(session: session, identity: identity)
                 } label: {
-                  Label("查看媒体详情", systemImage: "arrow.up.right.square")
+                  Label(L10n.text("查看媒体详情"), systemImage: "arrow.up.right.square")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(appearance.accentColor)
                 }
@@ -920,7 +920,7 @@ struct NativeDiagnosticsToolsPage: View {
 
           if !result.metaFields.isEmpty {
             Divider().overlay(NativeTheme.divider)
-            Text("元信息解析链路")
+            Text(L10n.text("元信息解析链路"))
               .font(.caption.weight(.semibold))
               .foregroundStyle(.secondary)
             LazyVGrid(
@@ -1048,7 +1048,7 @@ struct NativeDiagnosticsToolsPage: View {
         switch wordsTab {
         case .identifiers:
           wordsTextEditorCard(
-            title: "自定义识别词",
+            title: L10n.text("自定义识别词"),
             description: "添加规则对种子名或者文件名进行预处理以校正识别",
             inlineHint: "支持正则表达式，特殊字符需要 \\ 转义，一行为一组",
             placeholder: "每行输入一组识别规则",
@@ -1291,7 +1291,7 @@ struct NativeDiagnosticsToolsPage: View {
             Button {
               showsAddEpisodeRule = true
             } label: {
-              Label("新增规则", systemImage: "plus.circle.fill")
+              Label(L10n.text("新增规则"), systemImage: "plus.circle.fill")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(appearance.accentColor)
             }
@@ -1341,7 +1341,7 @@ struct NativeDiagnosticsToolsPage: View {
       }
 
       wordsGuidePanel(
-        title: "规则编写提示",
+        title: L10n.text("规则编写提示"),
         isExpanded: $showEpisodeRulesGuide,
         codeLines: [],
         notes: Self.episodeRuleGuideNotes
@@ -1578,7 +1578,7 @@ struct NativeDiagnosticsToolsPage: View {
                     } else {
                       Image(systemName: "play.fill").font(.caption2)
                     }
-                    Text("运行").font(.caption.weight(.semibold))
+                    Text(L10n.text("运行")).font(.caption.weight(.semibold))
                   }
                   .foregroundStyle(.white)
                   .padding(.horizontal, 12)
@@ -2100,7 +2100,7 @@ private struct NativeEpisodeRuleEditorSheet: View {
                   .padding(.horizontal, 15)
                   .padding(.vertical, 9)
                   CinematicFormDivider()
-                  Toggle("启用此规则", isOn: $rule.enabled)
+                  Toggle(L10n.text("启用此规则"), isOn: $rule.enabled)
                     .font(.subheadline)
                     .tint(appearance.accentColor)
                     .padding(.horizontal, 15)
@@ -2120,7 +2120,7 @@ private struct NativeEpisodeRuleEditorSheet: View {
                   Image(systemName: "info.circle")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.primary)
-                  Text("规则编写提示")
+                  Text(L10n.text("规则编写提示"))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.primary)
                 }
@@ -2659,15 +2659,15 @@ private struct NativeRecognizeDisplayResult {
     if let v = meta?.name, !v.isEmpty { fields.append(.init(label: "提取名称", value: v)) }
     if let v = meta?.cnName, !v.isEmpty { fields.append(.init(label: "中文名", value: v)) }
     if let v = meta?.enName, !v.isEmpty { fields.append(.init(label: "英文名", value: v)) }
-    if let v = meta?.year, !v.isEmpty { fields.append(.init(label: "年份", value: v)) }
+    if let v = meta?.year, !v.isEmpty { fields.append(.init(label: L10n.text("年份"), value: v)) }
     if let v = meta?.seasonEpisode, !v.isEmpty { fields.append(.init(label: "季 / 集", value: v)) }
-    if let v = meta?.resourcePix, !v.isEmpty { fields.append(.init(label: "分辨率", value: v)) }
+    if let v = meta?.resourcePix, !v.isEmpty { fields.append(.init(label: L10n.text("分辨率"), value: v)) }
     if let v = meta?.edition ?? meta?.resourceType, !v.isEmpty {
-      fields.append(.init(label: "质量版本", value: v))
+      fields.append(.init(label: L10n.text("质量版本"), value: v))
     }
-    if let v = meta?.videoEncode, !v.isEmpty { fields.append(.init(label: "视频编码", value: v)) }
-    if let v = meta?.audioEncode, !v.isEmpty { fields.append(.init(label: "音频编码", value: v)) }
-    if let v = meta?.resourceTeam, !v.isEmpty { fields.append(.init(label: "制作组", value: v)) }
+    if let v = meta?.videoEncode, !v.isEmpty { fields.append(.init(label: L10n.text("视频编码"), value: v)) }
+    if let v = meta?.audioEncode, !v.isEmpty { fields.append(.init(label: L10n.text("音频编码"), value: v)) }
+    if let v = meta?.resourceTeam, !v.isEmpty { fields.append(.init(label: L10n.text("制作组"), value: v)) }
     metaFields = fields
     applyWords = meta?.applyWords ?? []
   }

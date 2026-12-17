@@ -149,7 +149,7 @@ final class NativeMediaPlaybackLauncher: ObservableObject {
           detail: selectedDetail, title: title, artworkURL: artworkURL?.absoluteString)
         if !parts.isEmpty {
           let partIndex = partItemID.flatMap { id in parts.firstIndex { $0.itemId == id } } ?? 0
-          if let partItemID, parts[partIndex].itemId != partItemID { return "所选分段已不可用，请刷新详情后重试。" }
+          if let partItemID, parts[partIndex].itemId != partItemID { return L10n.text("所选分段已不可用，请刷新详情后重试。") }
           if resolvedQueue.isEmpty {
             resolvedQueue = parts
             resolvedQueueIndex = partIndex
@@ -167,7 +167,7 @@ final class NativeMediaPlaybackLauncher: ObservableObject {
             selection?.subtitleExternalID = nil
           }
         } else if partItemID != nil {
-          return "所选分段已不可用，请刷新详情后重试。"
+          return L10n.text("所选分段已不可用，请刷新详情后重试。")
         }
       } else if partItemID != nil {
         return "无法读取分段详情，请稍后重试。"
@@ -182,7 +182,7 @@ final class NativeMediaPlaybackLauncher: ObservableObject {
         resumeAutomatically: resumeAutomatically)
     } catch MediaPlaybackError.unauthorized {
       session.handleExternalUnauthorized()
-      return "登录已过期，请重新登录。"
+      return L10n.text("登录已过期，请重新登录。")
     } catch {
       return "无法读取媒体服务器播放流，请确认影片仍在媒体库中并检查后台连接。"
     }
@@ -278,7 +278,7 @@ final class NativeMediaPlaybackLauncher: ObservableObject {
         queue: queue, queueIndex: queueIndex)
     } catch MediaPlaybackError.unauthorized {
       session.handleExternalUnauthorized()
-      return "登录已过期，请重新登录。"
+      return L10n.text("登录已过期，请重新登录。")
     } catch {
       return "当前曲目未在媒体服务器中匹配到可播放音频文件。"
     }
@@ -306,9 +306,9 @@ final class NativeMediaPlaybackLauncher: ObservableObject {
         deleteContentFileOnClose: manifest.contentUrl.isFileURL)
     } catch MediaPlaybackError.unauthorized {
       session.handleExternalUnauthorized()
-      return "登录已过期，请重新登录。"
+      return L10n.text("登录已过期，请重新登录。")
     } catch MediaPlaybackError.streamingUnsupported {
-      return "当前存储或后端版本暂不支持在线流式播放，请升级 MoviePilot 后端或检查存储配置。"
+      return L10n.text("当前存储或后端版本暂不支持在线流式播放，请升级 MoviePilot 后端或检查存储配置。")
     } catch {
       return "无法读取该存储文件的媒体内容，请检查存储挂载状态与权限。"
     }

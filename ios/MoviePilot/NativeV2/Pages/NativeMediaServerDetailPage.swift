@@ -1096,11 +1096,11 @@ struct NativeMediaServerDetailPage: View {
               }
             }
           } label: {
-            selectorRow(label: "版本", value: source.specSummary, showChevron: true)
+            selectorRow(label: L10n.text("版本"), value: source.specSummary, showChevron: true)
           }
           .accessibilityIdentifier("native-mediaserver-preplay-source")
         } else {
-          selectorRow(label: "视频", value: source.specSummary, showChevron: false)
+          selectorRow(label: L10n.text("视频"), value: source.specSummary, showChevron: false)
         }
 
         // 2. 音轨选择行
@@ -1121,7 +1121,7 @@ struct NativeMediaServerDetailPage: View {
             }
           } label: {
             selectorRow(
-              label: "音轨",
+              label: L10n.text("音轨"),
               value: trackSelection.audioDisplayTitle
                 ?? source.audioStreams.first?.resolvedLabel
                 ?? "默认音轨",
@@ -1159,7 +1159,7 @@ struct NativeMediaServerDetailPage: View {
             }
           } label: {
             selectorRow(
-              label: "字幕",
+              label: L10n.text("字幕"),
               value: trackSelection.subtitleDisabled
                 ? "关闭字幕"
                 : (trackSelection.subtitleDisplayTitle ?? "默认字幕"),
@@ -2022,7 +2022,7 @@ struct NativeMediaServerDetailPage: View {
 
     var items: [MediaServerExternalLinkChip] = []
     if let doubanID, let url = URL(string: "https://movie.douban.com/subject/\(doubanID)/") {
-      items.append(MediaServerExternalLinkChip(id: "douban", title: "豆瓣", url: url))
+      items.append(MediaServerExternalLinkChip(id: "douban", title: L10n.text("豆瓣"), url: url))
     }
     if let imdbID, let url = URL(string: "https://www.imdb.com/title/\(imdbID)/") {
       items.append(MediaServerExternalLinkChip(id: "imdb", title: "IMDb", url: url))
@@ -2103,7 +2103,7 @@ struct NativeMediaServerDetailPage: View {
           ForEach(Array(source.videoStreams.enumerated()), id: \.element.id) { idx, stream in
             mediaStreamInfoCard(
               symbol: "video",
-              title: "视频",
+              title: L10n.text("视频"),
               isSelected: source.videoStreams.count > 1 && idx == 0,
               rows: videoStreamRows(stream, sourceBitrate: source.bitrate)
             )
@@ -2116,7 +2116,7 @@ struct NativeMediaServerDetailPage: View {
               : stream.isDefault
             mediaStreamInfoCard(
               symbol: "speaker.wave.2",
-              title: "音频",
+              title: L10n.text("音频"),
               isSelected: selected,
               rows: audioStreamRows(stream)
             )
@@ -2131,7 +2131,7 @@ struct NativeMediaServerDetailPage: View {
                 && stream.isDefault)
             mediaStreamInfoCard(
               symbol: "captions.bubble",
-              title: "字幕",
+              title: L10n.text("字幕"),
               isSelected: selected,
               rows: subtitleStreamRows(stream)
             )
@@ -2430,9 +2430,9 @@ struct NativeMediaServerDetailPage: View {
   private func primaryPlayLabel(_ detail: MediaServerItemDetailDTO) -> String {
     if detail.kind.isDirectlyPlayable {
       if let resume = detail.resumePositionMs, resume > 30_000 {
-        return "继续播放"
+        return L10n.text("继续播放")
       }
-      return "立即播放"
+      return L10n.text("立即播放")
     }
     if detail.kind == .series || detail.kind == .season {
       if let target = nextPlayableEpisodeIndex(), episodes.indices.contains(target) {
@@ -2443,8 +2443,8 @@ struct NativeMediaServerDetailPage: View {
       }
       return detail.kind == .season ? "播放本季" : "开始播放"
     }
-    if detail.kind == .musicAlbum { return "播放全部" }
-    return "立即播放"
+    if detail.kind == .musicAlbum { return L10n.text("播放全部") }
+    return L10n.text("立即播放")
   }
 
   /// 当前季必须独立匹配，不能因同剧其他季已有订阅而阻止新增。
@@ -2489,11 +2489,11 @@ struct NativeMediaServerDetailPage: View {
       if detail.kind == .series, subscribedSeasons.count > 0 {
         return "已订阅 \(subscribedSeasons.count) 季"
       }
-      return "已订阅"
+      return L10n.text("已订阅")
     }
-    if libraryComplete == true { return "洗版" }
-    if detail.kind == .season || detail.kind == .episode { return "订阅本季" }
-    return "订阅"
+    if libraryComplete == true { return L10n.text("洗版") }
+    if detail.kind == .season || detail.kind == .episode { return L10n.text("订阅本季") }
+    return L10n.text("订阅")
   }
 
   private func nextPlayableEpisodeIndex() -> Int? {

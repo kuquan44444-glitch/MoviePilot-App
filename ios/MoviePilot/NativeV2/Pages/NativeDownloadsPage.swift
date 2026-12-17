@@ -151,7 +151,7 @@ struct NativeDownloadsPage: View {
           session: session, target: target, title: task.displayTitle(language: currentLanguage),
           currentLanguage: currentLanguage
         ) {
-          feedback = NativeDownloadFeedback(isError: false, message: "已更新下载任务。")
+          feedback = NativeDownloadFeedback(isError: false, message: L10n.text("已更新下载任务。"))
         }
       }
     }
@@ -598,7 +598,7 @@ struct NativeDownloadsPage: View {
     } catch is CancellationError {
       return
     } catch {
-      feedback = NativeDownloadFeedback(isError: true, message: "更新任务状态失败，请稍后重试。")
+      feedback = NativeDownloadFeedback(isError: true, message: L10n.text("更新任务状态失败，请稍后重试。"))
     }
   }
 
@@ -616,11 +616,11 @@ struct NativeDownloadsPage: View {
       try Task.checkCancellation()
       tasks.removeAll { $0.id == task.id }
       attempt += 1
-      feedback = NativeDownloadFeedback(isError: false, message: "已删除下载任务。")
+      feedback = NativeDownloadFeedback(isError: false, message: L10n.text("已删除下载任务。"))
     } catch is CancellationError {
       return
     } catch {
-      feedback = NativeDownloadFeedback(isError: true, message: "删除下载任务失败，请稍后重试。")
+      feedback = NativeDownloadFeedback(isError: true, message: L10n.text("删除下载任务失败，请稍后重试。"))
     }
   }
 }
@@ -1019,21 +1019,21 @@ private struct NativeTaskSettingsSheet: View {
     Text(t("速度与做种")).font(.subheadline).foregroundStyle(.secondary)
     CinematicPanel(padding: 14) {
       VStack(spacing: 12) {
-        input(.download, "下载限速", hint: "0 不限速")
+        input(.download, "下载限速", hint: L10n.text("0 不限速"))
         Divider()
-        input(.upload, "上传限速", hint: "0 不限速")
+        input(.upload, "上传限速", hint: L10n.text("0 不限速"))
         if current.supports(.ratio) {
           Divider()
-          input(.ratio, "分享率上限", hint: "留空不修改")
+          input(.ratio, "分享率上限", hint: L10n.text("留空不修改"))
           Divider()
-          input(.minutes, "做种时长", hint: "留空不修改")
+          input(.minutes, "做种时长", hint: L10n.text("留空不修改"))
         }
       }
     }
     Text(t("保存位置与分类")).font(.subheadline).foregroundStyle(.secondary)
     CinematicPanel(padding: 14) {
       VStack(alignment: .leading, spacing: 12) {
-        input(.path, "保存路径", hint: "下载器路径")
+        input(.path, "保存路径", hint: L10n.text("下载器路径"))
         if current.supports(.category) {
           Divider()
           input(.category, "下载器分类", hint: "qBittorrent")
@@ -1045,10 +1045,10 @@ private struct NativeTaskSettingsSheet: View {
     Text(t("追加内容")).font(.subheadline).foregroundStyle(.secondary)
     CinematicPanel(padding: 14) {
       VStack(spacing: 12) {
-        input(.tags, "新增标签", hint: "逗号或换行分隔")
+        input(.tags, "新增标签", hint: L10n.text("逗号或换行分隔"))
         if current.supports(.trackers) {
           Divider()
-          input(.trackers, "新增 Tracker", hint: "每行一个地址")
+          input(.trackers, "新增 Tracker", hint: L10n.text("每行一个地址"))
         }
       }
     }

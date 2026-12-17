@@ -49,7 +49,7 @@ struct NativeCalendarPage: View {
         .nativeTopNavigationBar()
         .toolbar {
           ToolbarItem(placement: .topBarTrailing) {
-            Button("今天") {
+            Button(L10n.text("今天")) {
               jumpToToday()
             }
             .tint(.primary)
@@ -90,7 +90,7 @@ struct NativeCalendarPage: View {
                 jumpToToday()
               }
             } label: {
-              Text("回到今天")
+              Text(L10n.text("回到今天"))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(NativeTheme.chipText)
                 .padding(.horizontal, 11)
@@ -251,8 +251,8 @@ struct NativeCalendarPage: View {
           Image(systemName: "tv")
             .font(.title)
             .foregroundStyle(.primary.opacity(0.55))
-          Text("这天没有播出的剧").font(.headline)
-          Text("切换其他日期查看，或在媒体详情中添加订阅追剧。")
+          Text(L10n.text("这天没有播出的剧")).font(.headline)
+          Text(L10n.text("切换其他日期查看，或在媒体详情中添加订阅追剧。"))
             .font(.footnote)
             .foregroundStyle(.primary.opacity(0.62))
             .multilineTextAlignment(.center)
@@ -274,7 +274,7 @@ struct NativeCalendarPage: View {
   private var weekOverviewSection: some View {
     LazyVStack(alignment: .leading, spacing: 12) {
       HStack {
-        Text("本周排期").font(.title3.weight(.bold)).accessibilityAddTraits(.isHeader)
+        Text(L10n.text("本周排期")).font(.title3.weight(.bold)).accessibilityAddTraits(.isHeader)
         Spacer()
         Text("\(entries.count) 项").font(.caption).foregroundStyle(.primary.opacity(0.62))
       }
@@ -355,7 +355,7 @@ struct NativeCalendarPage: View {
   private var failureCard: some View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
-        Label("暂时无法载入追剧日历", systemImage: "exclamationmark.triangle").font(.headline)
+        Label(L10n.text("暂时无法载入追剧日历"), systemImage: "exclamationmark.triangle").font(.headline)
         Button(L10n.text("重试")) { attempt += 1 }
           .frame(minHeight: 44)
           .accessibilityIdentifier("native-calendar-retry")
@@ -567,7 +567,7 @@ private struct NativeCalendarEntry: Decodable, Sendable, Identifiable {
   /// 解析可跳转详情页的媒体身份（兼容 media_source/media_id、tmdbid 与 doubanid）。
   var detailIdentity: NativeMediaIdentity? {
     guard let sub = subscribe else { return nil }
-    let mediaType = sub.type ?? "电视剧"
+    let mediaType = sub.type ?? L10n.text("电视剧")
     if let src = sub.mediaSource, !src.isEmpty, let mid = sub.mediaID, !mid.isEmpty {
       return NativeMediaIdentity(source: src, mediaID: mid, type: mediaType)
     }
@@ -582,7 +582,7 @@ private struct NativeCalendarEntry: Decodable, Sendable, Identifiable {
 
   /// 剧名与季号。
   var displayTitle: String {
-    let base = subscribe?.name ?? "订阅更新"
+    let base = subscribe?.name ?? L10n.text("订阅更新")
     if let season = subscribe?.season {
       return "\(base) S\(String(format: "%02d", season))"
     }

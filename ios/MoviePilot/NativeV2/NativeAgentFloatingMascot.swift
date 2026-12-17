@@ -1,4 +1,5 @@
 import SwiftUI
+import MoviePilotCore
 import UIKit
 
 /// 与 Web 端 `agentPetActions.ts` 1:1 对齐的 16 个内置助手动作。
@@ -745,19 +746,19 @@ private final class NativeMascotInteractiveHostView: UIView, UIContextMenuIntera
     UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { [weak self] _ in
       guard let self else { return UIMenu() }
       var actions: [UIAction] = [
-        UIAction(title: "打开智能助手", image: UIImage(systemName: "text.bubble")) { [weak self] _ in
+        UIAction(title: L10n.text("打开智能助手"), image: UIImage(systemName: "text.bubble")) { [weak self] _ in
           self?.onOpen?()
         }
       ]
       if let onSelectPet = self.onSelectPet {
         actions.append(
-          UIAction(title: "更换助手形象", image: UIImage(systemName: "sparkles")) { _ in
+          UIAction(title: L10n.text("更换助手形象"), image: UIImage(systemName: "sparkles")) { _ in
             onSelectPet()
           }
         )
       }
       actions.append(
-        UIAction(title: "重置默认位置", image: UIImage(systemName: "arrow.uturn.backward")) {
+        UIAction(title: L10n.text("重置默认位置"), image: UIImage(systemName: "arrow.uturn.backward")) {
           [weak self] _ in
           guard let self else { return }
           self.normalizedX = 0.96
@@ -770,7 +771,7 @@ private final class NativeMascotInteractiveHostView: UIView, UIContextMenuIntera
       )
       actions.append(
         UIAction(
-          title: "隐藏浮动助手", image: UIImage(systemName: "eye.slash"), attributes: .destructive
+          title: L10n.text("隐藏浮动助手"), image: UIImage(systemName: "eye.slash"), attributes: .destructive
         ) { [weak self] _ in
           self?.onHide?()
         }

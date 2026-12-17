@@ -447,7 +447,7 @@ struct NativeCommunityMedalShowcaseView: View {
                   Button {
                     showsDetailSheet = true
                   } label: {
-                    Label("勋章详情", systemImage: "info.circle")
+                    Label(L10n.text("勋章详情"), systemImage: "info.circle")
                   }
                 } label: {
                   HStack(spacing: 6) {
@@ -480,7 +480,7 @@ struct NativeCommunityMedalShowcaseView: View {
                       }
                   }
                 }
-                .accessibilityLabel("勋章操作菜单")
+                .accessibilityLabel(L10n.text("勋章操作菜单"))
                 .accessibilityIdentifier("native-medal-showcase-menu")
               }
               Spacer()
@@ -520,7 +520,7 @@ struct NativeCommunityMedalShowcaseView: View {
                     .accessibilityIdentifier("native-medal-3d-stage")
                   }
 
-                  Label("轻点翻面 · 拖动转动", systemImage: "hand.draw")
+                  Label(L10n.text("轻点翻面 · 拖动转动"), systemImage: "hand.draw")
                     .font(.caption2.weight(.medium))
                     .foregroundStyle(.primary.opacity(0.56))
                 }
@@ -584,7 +584,7 @@ struct NativeCommunityMedalShowcaseView: View {
                         Button {
                           showsDetailSheet = true
                         } label: {
-                          Label("勋章详情", systemImage: "info.circle")
+                          Label(L10n.text("勋章详情"), systemImage: "info.circle")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(.primary.opacity(0.88))
                             .padding(.horizontal, 11)
@@ -633,7 +633,7 @@ struct NativeCommunityMedalShowcaseView: View {
               }
 
               // 交互提示
-              Label("轻点翻面 · 拖动转动", systemImage: "hand.draw")
+              Label(L10n.text("轻点翻面 · 拖动转动"), systemImage: "hand.draw")
                 .font(.caption2.weight(.medium))
                 .foregroundStyle(.primary.opacity(0.56))
                 .padding(.top, 2)
@@ -1109,7 +1109,7 @@ private struct NativeCommunityMedalDetailSheet: View {
         .frame(maxWidth: .infinity)
       }
       .scrollIndicators(.hidden)
-      .navigationTitle("勋章详情")
+      .navigationTitle(L10n.text("勋章详情"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {

@@ -269,7 +269,7 @@ struct NativeChannelFieldSpec: Identifiable, Sendable {
         return [
           .init(key: "WECHAT_BOT_ID", label: "机器人 ID", placeholder: "WECHAT_BOT_ID"),
           .init(
-            key: "WECHAT_BOT_SECRET", label: "机器人密钥", placeholder: "WECHAT_BOT_SECRET",
+            key: "WECHAT_BOT_SECRET", label: L10n.text("机器人密钥"), placeholder: "WECHAT_BOT_SECRET",
             isSecret: true),
           .init(
             key: "WECHAT_BOT_WS_URL", label: "WebSocket 地址",
@@ -277,22 +277,22 @@ struct NativeChannelFieldSpec: Identifiable, Sendable {
         ]
       }
       return [
-        .init(key: "WECHAT_CORPID", label: "企业 ID", placeholder: "WECHAT_CORPID"),
-        .init(key: "WECHAT_APP_ID", label: "应用 AgentId", placeholder: "WECHAT_APP_ID"),
+        .init(key: "WECHAT_CORPID", label: L10n.text("企业 ID"), placeholder: "WECHAT_CORPID"),
+        .init(key: "WECHAT_APP_ID", label: L10n.text("应用 AgentId"), placeholder: "WECHAT_APP_ID"),
         .init(
-          key: "WECHAT_APP_SECRET", label: "应用 Secret", placeholder: "WECHAT_APP_SECRET",
+          key: "WECHAT_APP_SECRET", label: L10n.text("应用 Secret"), placeholder: "WECHAT_APP_SECRET",
           isSecret: true),
         .init(
-          key: "WECHAT_PROXY", label: "代理地址", placeholder: "默认 https://qyapi.weixin.qq.com"),
-        .init(key: "WECHAT_TOKEN", label: "回调 Token", placeholder: "可选"),
+          key: "WECHAT_PROXY", label: L10n.text("代理地址"), placeholder: "默认 https://qyapi.weixin.qq.com"),
+        .init(key: "WECHAT_TOKEN", label: L10n.text("回调 Token"), placeholder: L10n.text("可选")),
         .init(
-          key: "WECHAT_ENCODING_AESKEY", label: "EncodingAESKey", placeholder: "可选",
+          key: "WECHAT_ENCODING_AESKEY", label: "EncodingAESKey", placeholder: L10n.text("可选"),
           isSecret: true),
       ]
     case "wechatclawbot":
       return [
         .init(
-          key: "WECHATCLAWBOT_BASE_URL", label: "服务地址",
+          key: "WECHATCLAWBOT_BASE_URL", label: L10n.text("服务地址"),
           placeholder: "https://ilinkai.weixin.qq.com"),
         .init(
           key: "WECHATCLAWBOT_POLL_TIMEOUT", label: "轮询超时 (秒)", placeholder: "25",
@@ -330,23 +330,23 @@ struct NativeChannelFieldSpec: Identifiable, Sendable {
     case "synologychat":
       return [
         .init(
-          key: "SYNOLOGYCHAT_WEBHOOK", label: "Webhook 地址",
+          key: "SYNOLOGYCHAT_WEBHOOK", label: L10n.text("Webhook 地址"),
           placeholder: "群晖 Chat Incoming Webhook"),
-        .init(key: "SYNOLOGYCHAT_TOKEN", label: "Token", placeholder: "可选", isSecret: true),
+        .init(key: "SYNOLOGYCHAT_TOKEN", label: "Token", placeholder: L10n.text("可选"), isSecret: true),
         .init(
           key: "SYNOLOGYCHAT_DETAIL_LINK", label: "详情链接前缀", placeholder: "可选，消息点击跳转地址"),
       ]
     case "dingtalk":
       return [
         .init(
-          key: "DINGTALK_WEBHOOK", label: "Webhook 地址",
+          key: "DINGTALK_WEBHOOK", label: L10n.text("Webhook 地址"),
           placeholder: "https://oapi.dingtalk.com/robot/send?..."),
-        .init(key: "DINGTALK_SECRET", label: "加签密钥", placeholder: "SEC...", isSecret: true),
+        .init(key: "DINGTALK_SECRET", label: L10n.text("加签密钥"), placeholder: "SEC...", isSecret: true),
       ]
     case "vocechat":
       return [
-        .init(key: "VOCECHAT_HOST", label: "服务器地址", placeholder: "https://chat.example.com"),
-        .init(key: "VOCECHAT_API_KEY", label: "API Key", placeholder: "机器人密钥", isSecret: true),
+        .init(key: "VOCECHAT_HOST", label: L10n.text("服务器地址"), placeholder: "https://chat.example.com"),
+        .init(key: "VOCECHAT_API_KEY", label: "API Key", placeholder: L10n.text("机器人密钥"), isSecret: true),
       ]
     case "qqbot":
       return [
@@ -356,8 +356,8 @@ struct NativeChannelFieldSpec: Identifiable, Sendable {
       ]
     case "apppush":
       return [
-        .init(key: "PUSH_SERVER_URL", label: "推送中继地址", placeholder: "留空使用官方中继"),
-        .init(key: "PUSH_RELAY_KEY", label: "中继密钥", placeholder: "留空自动管理", isSecret: true),
+        .init(key: "PUSH_SERVER_URL", label: L10n.text("推送中继地址"), placeholder: "留空使用官方中继"),
+        .init(key: "PUSH_RELAY_KEY", label: L10n.text("中继密钥"), placeholder: "留空自动管理", isSecret: true),
       ]
     case "webpush":
       return []
@@ -448,7 +448,7 @@ struct NativeChannelCreateSheet: View {
                 .padding(.horizontal, 4)
               CinematicPanel(padding: 0) {
                 HStack(spacing: 12) {
-                  Text("连接名称")
+                  Text(L10n.text("连接名称"))
                     .font(.body)
                   TextField("例如：家庭 Telegram", text: $name)
                     .multilineTextAlignment(.trailing)
@@ -460,7 +460,7 @@ struct NativeChannelCreateSheet: View {
             }
 
             VStack(alignment: .leading, spacing: 8) {
-              Text("连接配置")
+              Text(L10n.text("连接配置"))
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 4)
@@ -468,9 +468,9 @@ struct NativeChannelCreateSheet: View {
                 VStack(spacing: 0) {
                   if provider.lowercased() == "wechat" {
                     HStack {
-                      Text("接入方式").font(.body)
+                      Text(L10n.text("接入方式")).font(.body)
                       Spacer()
-                      Picker("接入方式", selection: $wechatMode) {
+                      Picker(L10n.text("接入方式"), selection: $wechatMode) {
                         Text("自建应用").tag("app")
                         Text("智能机器人").tag("bot")
                       }
@@ -540,7 +540,7 @@ struct NativeChannelCreateSheet: View {
         }
         .scrollIndicators(.hidden)
       }
-      .navigationTitle("新建渠道连接")
+      .navigationTitle(L10n.text("新建渠道连接"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -1062,8 +1062,8 @@ struct NativeChannelEditorSheet: View {
         CinematicPanel(padding: 0) {
           VStack(spacing: 0) {
             HStack(spacing: 12) {
-              Text("连接名称").font(.body)
-              TextField("连接显示名称", text: $draftName)
+              Text(L10n.text("连接名称")).font(.body)
+              TextField(L10n.text("连接显示名称"), text: $draftName)
                 .accessibilityIdentifier("native-channel-name")
                 .multilineTextAlignment(.trailing)
                 .font(.body)
@@ -1228,7 +1228,7 @@ struct NativeChannelEditorSheet: View {
         sectionCaption("回调验证令牌")
         Spacer()
         if connection?.inboundTokenConfigured == true {
-          Text("已配置")
+          Text(L10n.text("已配置"))
             .font(.caption2.weight(.semibold))
             .foregroundStyle(NativeTheme.success)
             .padding(.horizontal, 8)
@@ -1351,7 +1351,7 @@ struct NativeChannelEditorSheet: View {
             Button {
               Task { await refreshClawBotQRCode() }
             } label: {
-              Label("刷新二维码", systemImage: "qrcode")
+              Label(L10n.text("刷新二维码"), systemImage: "qrcode")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity, minHeight: 40)
@@ -1445,7 +1445,7 @@ struct NativeChannelEditorSheet: View {
             Button {
               showsNewNotificationRule = true
             } label: {
-              Label("添加规则", systemImage: "plus.circle.fill")
+              Label(L10n.text("添加规则"), systemImage: "plus.circle.fill")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(appearance.accentColor)
             }
@@ -1608,7 +1608,7 @@ struct NativeChannelEditorSheet: View {
       }
 
       CinematicPanel(padding: 0) {
-        Toggle("启用机器人交互", isOn: $draftInteractEnabled)
+        Toggle(L10n.text("启用机器人交互"), isOn: $draftInteractEnabled)
           .font(.body)
           .tint(appearance.accentColor)
           .padding(.horizontal, 16)
@@ -1680,7 +1680,7 @@ struct NativeChannelEditorSheet: View {
             Button {
               showsNewAdmissionRule = true
             } label: {
-              Label("添加规则", systemImage: "plus.circle.fill")
+              Label(L10n.text("添加规则"), systemImage: "plus.circle.fill")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(appearance.accentColor)
             }
@@ -1776,7 +1776,7 @@ struct NativeChannelEditorSheet: View {
             Button {
               showsNewDownloadRule = true
             } label: {
-              Label("添加规则", systemImage: "plus.circle.fill")
+              Label(L10n.text("添加规则"), systemImage: "plus.circle.fill")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(appearance.accentColor)
             }
@@ -2537,7 +2537,7 @@ private struct NativeNotificationRuleEditorSheet: View {
                 .padding(.horizontal, 16)
                 .frame(minHeight: 52)
                 CinematicFormDivider()
-                Toggle("启用规则", isOn: $enabled)
+                Toggle(L10n.text("启用规则"), isOn: $enabled)
                   .font(.body)
                   .tint(appearance.accentColor)
                   .padding(.horizontal, 16)
@@ -2788,7 +2788,7 @@ private struct NativeNotificationRuleEditorSheet: View {
                 onDelete()
                 dismiss()
               } label: {
-                Label("删除该规则", systemImage: "trash")
+                Label(L10n.text("删除该规则"), systemImage: "trash")
                   .font(.body.weight(.semibold))
                   .foregroundStyle(NativeTheme.danger)
                   .frame(maxWidth: .infinity, minHeight: 48)
@@ -2920,7 +2920,7 @@ private struct NativeAdmissionRuleEditorSheet: View {
               VStack(spacing: 0) {
                 HStack {
                   Text(L10n.text("规则名称")).font(.body)
-                  TextField("可选备注", text: $name)
+                  TextField(L10n.text("可选备注"), text: $name)
                     .multilineTextAlignment(.trailing)
                     .font(.body)
                 }
@@ -2964,7 +2964,7 @@ private struct NativeAdmissionRuleEditorSheet: View {
                     Text(kind == "user" ? "平台用户 ID" : "群组或频道 ID")
                       .font(.footnote.weight(.medium))
                       .foregroundStyle(.secondary)
-                    TextField("输入平台原始 ID", text: $target)
+                    TextField(L10n.text("输入平台原始 ID"), text: $target)
                       .textInputAutocapitalization(.never)
                       .autocorrectionDisabled()
                       .font(.body.monospaced())
@@ -2974,7 +2974,7 @@ private struct NativeAdmissionRuleEditorSheet: View {
                 }
 
                 CinematicFormDivider()
-                Toggle("启用规则", isOn: $enabled)
+                Toggle(L10n.text("启用规则"), isOn: $enabled)
                   .font(.body)
                   .tint(appearance.accentColor)
                   .padding(.horizontal, 16)
@@ -3018,7 +3018,7 @@ private struct NativeAdmissionRuleEditorSheet: View {
                 onDelete()
                 dismiss()
               } label: {
-                Label("删除该规则", systemImage: "trash")
+                Label(L10n.text("删除该规则"), systemImage: "trash")
                   .font(.body.weight(.semibold))
                   .foregroundStyle(NativeTheme.danger)
                   .frame(maxWidth: .infinity, minHeight: 48)
@@ -3121,7 +3121,7 @@ private struct NativeAutoDownloadRuleEditorSheet: View {
               VStack(spacing: 0) {
                 HStack {
                   Text(L10n.text("规则名称")).font(.body)
-                  TextField("可选备注", text: $name)
+                  TextField(L10n.text("可选备注"), text: $name)
                     .multilineTextAlignment(.trailing)
                     .font(.body)
                 }
@@ -3165,7 +3165,7 @@ private struct NativeAutoDownloadRuleEditorSheet: View {
                     Text(kind == "user" ? "平台用户 ID" : "群组或频道 ID")
                       .font(.footnote.weight(.medium))
                       .foregroundStyle(.secondary)
-                    TextField("输入平台原始 ID", text: $target)
+                    TextField(L10n.text("输入平台原始 ID"), text: $target)
                       .textInputAutocapitalization(.never)
                       .autocorrectionDisabled()
                       .font(.body.monospaced())
@@ -3175,7 +3175,7 @@ private struct NativeAutoDownloadRuleEditorSheet: View {
                 }
 
                 CinematicFormDivider()
-                Toggle("启用规则", isOn: $enabled)
+                Toggle(L10n.text("启用规则"), isOn: $enabled)
                   .font(.body)
                   .tint(appearance.accentColor)
                   .padding(.horizontal, 16)
@@ -3188,7 +3188,7 @@ private struct NativeAutoDownloadRuleEditorSheet: View {
                 onDelete()
                 dismiss()
               } label: {
-                Label("删除该规则", systemImage: "trash")
+                Label(L10n.text("删除该规则"), systemImage: "trash")
                   .font(.body.weight(.semibold))
                   .foregroundStyle(NativeTheme.danger)
                   .frame(maxWidth: .infinity, minHeight: 48)
@@ -3302,7 +3302,7 @@ struct NativeGlobalNotificationSettingsSheet: View {
                 ForEach(schedule.windows.indices, id: \.self) { index in
                   timePanel(index)
                 }
-                Button("添加时段") {
+                Button(L10n.text("添加时段")) {
                   schedule.windows.append(.init(start: "08:00", end: "18:00"))
                 }.accessibilityIdentifier("global-notice-add")
                 if !timeValid {
@@ -3359,7 +3359,7 @@ struct NativeGlobalNotificationSettingsSheet: View {
 
                         if switches[idx].includesPersonalScope {
                           HStack {
-                            Text("无操作用户时")
+                            Text(L10n.text("无操作用户时"))
                               .font(.caption)
                               .foregroundStyle(.secondary)
                             Spacer()
@@ -3406,7 +3406,7 @@ struct NativeGlobalNotificationSettingsSheet: View {
         .scrollIndicators(.hidden)
         .disabled(isSaving)
       }
-      .navigationTitle("全局通知设置")
+      .navigationTitle(L10n.text("全局通知设置"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -3431,9 +3431,9 @@ struct NativeGlobalNotificationSettingsSheet: View {
         }
       }
       .interactiveDismissDisabled(isSaving || changed)
-      .alert("放弃当前修改？", isPresented: $confirmDiscard) {
+      .alert(L10n.text("放弃当前修改？"), isPresented: $confirmDiscard) {
         Button(L10n.text("取消"), role: .cancel) {}
-        Button("放弃", role: .destructive) { dismiss() }
+        Button(L10n.text("放弃"), role: .destructive) { dismiss() }
       }
       .task { await loadAll() }
     }
@@ -3461,7 +3461,7 @@ struct NativeGlobalNotificationSettingsSheet: View {
         }
         if schedule.windows.count > 1 {
           CinematicFormDivider()
-          Button("移除时段", role: .destructive) {
+          Button(L10n.text("移除时段"), role: .destructive) {
             if schedule.windows.indices.contains(index) { schedule.windows.remove(at: index) }
           }.frame(minHeight: 44).accessibilityIdentifier("global-notice-remove-\(index)")
         }

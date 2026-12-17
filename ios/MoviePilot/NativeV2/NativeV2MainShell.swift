@@ -681,7 +681,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
   /// 右侧 +1 圆形按钮标题：页面动态动作 > 全局搜索。
   private var trailingButtonTitle: String {
     if let dynamic = dynamicActionCenter.current { return dynamic.title }
-    return "搜索"
+    return L10n.text("搜索")
   }
 
   /// 右侧 +1 圆形按钮图标：页面动态动作 > 放大镜。
@@ -1246,7 +1246,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
           }
 
           HStack(spacing: 12) {
-            memberShortcutCard(title: "消息中心", symbol: "bell.fill") {
+            memberShortcutCard(title: L10n.text("消息中心"), symbol: "bell.fill") {
               showsMessagesSheet = true
             }
             if petStore.isAgentEnabled {
@@ -2278,7 +2278,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
                   .contentShape(Rectangle())
               }
               .buttonStyle(.plain)
-              .accessibilityLabel("下一首")
+              .accessibilityLabel(L10n.text("下一首"))
               .accessibilityIdentifier("native-mini-music-next")
             }
 
@@ -2294,7 +2294,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("关闭音乐播放")
+            .accessibilityLabel(L10n.text("关闭音乐播放"))
             .accessibilityIdentifier("native-mini-music-close")
           }
         }
@@ -2350,7 +2350,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
               .frame(width: 28, height: 28)
           }
           .buttonStyle(.plain)
-          .accessibilityLabel("关闭提示")
+          .accessibilityLabel(L10n.text("关闭提示"))
         }
       }
       .padding(.horizontal, CinematicStyle.margin)
@@ -2490,21 +2490,21 @@ struct NativeV2MainShell<PluginDestination: View>: View {
     if let projectedMovies {
       rails.append(
         NativeDiscoverRail(
-          id: "movies", title: "热门电影",
+          id: "movies", title: L10n.text("热门电影"),
           items: projectedMovies,
           hasMore: !projectedMovies.isEmpty))
     }
     if let projectedTVs {
       rails.append(
         NativeDiscoverRail(
-          id: "television", title: "热门剧集",
+          id: "television", title: L10n.text("热门剧集"),
           items: projectedTVs,
           hasMore: !projectedTVs.isEmpty))
     }
     if let trending, !trending.isEmpty {
       rails.append(
         NativeDiscoverRail(
-          id: "trending", title: "本周趋势",
+          id: "trending", title: L10n.text("本周趋势"),
           items: projectPage(trending, fallbackType: "电影", identities: &identities),
           hasMore: true, style: .backdrop))
     }
@@ -2514,7 +2514,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
       if !projectedMusic.isEmpty {
         rails.append(
           NativeDiscoverRail(
-            id: "doubanMusic", title: "热门音乐",
+            id: "doubanMusic", title: L10n.text("热门音乐"),
             items: projectedMusic,
             hasMore: true, style: .square))
       }
@@ -2522,21 +2522,21 @@ struct NativeV2MainShell<PluginDestination: View>: View {
     if let doubanShowing, !doubanShowing.isEmpty {
       rails.append(
         NativeDiscoverRail(
-          id: "doubanShowing", title: "豆瓣热映",
+          id: "doubanShowing", title: L10n.text("豆瓣热映"),
           items: projectPage(doubanShowing, fallbackType: "电影", identities: &identities),
           hasMore: true))
     }
     if let doubanTop, !doubanTop.isEmpty {
       rails.append(
         NativeDiscoverRail(
-          id: "doubanTop250", title: "豆瓣 Top250",
+          id: "doubanTop250", title: L10n.text("豆瓣 Top250"),
           items: projectPage(doubanTop, fallbackType: "电影", identities: &identities),
           hasMore: true))
     }
     if !latestItems.isEmpty {
       rails.append(
         NativeDiscoverRail(
-          id: "latest", title: "最新入库", items: latestItems, hasMore: latestItems.count >= 20))
+          id: "latest", title: L10n.text("最新入库"), items: latestItems, hasMore: latestItems.count >= 20))
     }
     for entry in loadedPluginRails where !entry.rail.items.isEmpty {
       rails.append(entry.rail)
@@ -2550,23 +2550,23 @@ struct NativeV2MainShell<PluginDestination: View>: View {
 
     let exploreCategories: [NativeDiscoverCategory] = [
       NativeDiscoverCategory(
-        id: NativeExploreSourceKind.tmdbMovies.rawValue, title: "TheMovieDB 电影",
+        id: NativeExploreSourceKind.tmdbMovies.rawValue, title: L10n.text("TheMovieDB 电影"),
         posterReference: projectedMovies?.first?.posterReference),
       NativeDiscoverCategory(
-        id: NativeExploreSourceKind.tmdbTVs.rawValue, title: "TheMovieDB 剧集",
+        id: NativeExploreSourceKind.tmdbTVs.rawValue, title: L10n.text("TheMovieDB 剧集"),
         posterReference: projectedTVs?.first?.posterReference),
       NativeDiscoverCategory(
-        id: NativeExploreSourceKind.doubanMovies.rawValue, title: "豆瓣电影",
+        id: NativeExploreSourceKind.doubanMovies.rawValue, title: L10n.text("豆瓣电影"),
         posterReference: doubanShowing?.first?.posterPath
           ?? projectedMovies?.dropFirst().first?.posterReference),
       NativeDiscoverCategory(
-        id: NativeExploreSourceKind.doubanTVs.rawValue, title: "豆瓣剧集",
+        id: NativeExploreSourceKind.doubanTVs.rawValue, title: L10n.text("豆瓣剧集"),
         posterReference: projectedTVs?.dropFirst().first?.posterReference),
       NativeDiscoverCategory(
-        id: NativeExploreSourceKind.bangumi.rawValue, title: "Bangumi 番剧",
+        id: NativeExploreSourceKind.bangumi.rawValue, title: L10n.text("Bangumi 番剧"),
         posterReference: projectedTVs?.dropFirst(2).first?.posterReference),
       NativeDiscoverCategory(
-        id: NativeExploreSourceKind.music.rawValue, title: "音乐探索",
+        id: NativeExploreSourceKind.music.rawValue, title: L10n.text("音乐探索"),
         posterReference: doubanMusic?.first?.coverURL
           ?? doubanMusic?.first?.posterPath
           ?? projectedMovies?.dropFirst(2).first?.posterReference),

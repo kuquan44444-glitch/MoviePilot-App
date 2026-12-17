@@ -1391,14 +1391,14 @@ private struct NativePluginAgentPetRuntimeOverlay: View {
         Button {
           onOpenAgent(nil)
         } label: {
-          Label("打开智能助手", systemImage: "text.bubble")
+          Label(L10n.text("打开智能助手"), systemImage: "text.bubble")
         }
         .onAppear { NativeAgentPetWindowCoordinator.shared.setContextMenuVisible(true) }
         .onDisappear { NativeAgentPetWindowCoordinator.shared.setContextMenuVisible(false) }
         Button {
           onOpenPetPicker()
         } label: {
-          Label("更换助手形象", systemImage: "sparkles")
+          Label(L10n.text("更换助手形象"), systemImage: "sparkles")
         }
         Button {
           withAnimation(.spring(response: 0.32, dampingFraction: 0.82)) {
@@ -1406,12 +1406,12 @@ private struct NativePluginAgentPetRuntimeOverlay: View {
             normalizedY = 0.74
           }
         } label: {
-          Label("重置默认位置", systemImage: "arrow.uturn.backward")
+          Label(L10n.text("重置默认位置"), systemImage: "arrow.uturn.backward")
         }
         Button(role: .destructive) {
           onHideFloating()
         } label: {
-          Label("隐藏浮动助手", systemImage: "eye.slash")
+          Label(L10n.text("隐藏浮动助手"), systemImage: "eye.slash")
         }
       }
       .gesture(

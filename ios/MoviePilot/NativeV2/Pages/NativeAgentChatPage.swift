@@ -750,7 +750,7 @@ final class NativeAgentChatStore: ObservableObject {
     originalMessageID: String? = nil
   ) {
     guard !isStoppingCurrentSession else {
-      feedback = NativeAgentFeedback(isError: true, message: "正在停止后台任务，请稍后发送。")
+      feedback = NativeAgentFeedback(isError: true, message: L10n.text("正在停止后台任务，请稍后发送。"))
       return
     }
     let text = rawText.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -1164,7 +1164,7 @@ struct NativeAgentChatPage: View {
             Image(systemName: "sparkles")
           }
           .tint(.primary)
-          .accessibilityLabel("更换助手形象")
+          .accessibilityLabel(L10n.text("更换助手形象"))
           .accessibilityIdentifier("native-agent-pet-picker")
         }
 
@@ -1184,7 +1184,7 @@ struct NativeAgentChatPage: View {
           Image(systemName: "clock.arrow.circlepath")
         }
         .tint(.primary)
-        .accessibilityLabel("历史会话")
+        .accessibilityLabel(L10n.text("历史会话"))
         .accessibilityIdentifier("native-agent-sessions")
       }
     }
@@ -1281,7 +1281,7 @@ struct NativeAgentChatPage: View {
     {
       VStack(alignment: .leading, spacing: 6) {
         if hasUnconfirmed {
-          Text("服务器未确认部分消息，已保留本地内容。")
+          Text(L10n.text("服务器未确认部分消息，已保留本地内容。"))
             .font(.caption)
             .foregroundStyle(.secondary)
         }
@@ -1292,7 +1292,7 @@ struct NativeAgentChatPage: View {
           .font(.caption.weight(.medium))
           .accessibilityIdentifier("native-agent-reload-history")
           if hasUnconfirmed {
-            Button("放弃未确认内容，仅看服务器记录", role: .destructive) {
+            Button(L10n.text("放弃未确认内容，仅看服务器记录"), role: .destructive) {
               Task { await store.showServerHistory() }
             }
             .font(.caption.weight(.medium))
@@ -1449,7 +1449,7 @@ struct NativeAgentChatPage: View {
         .frame(width: 66, height: 66)
         .shadow(color: appearance.accentColor.opacity(0.32), radius: 14, y: 6)
 
-        Text("MoviePilot 智能助手")
+        Text(L10n.text("MoviePilot 智能助手"))
           .font(.title3.bold())
           .foregroundStyle(.primary)
         Text("支持语音、图片、文件交互与工具调用，帮你搜索影视、订阅追剧、查看下载或触发整理。")
@@ -1845,12 +1845,12 @@ struct NativeAgentChatPage: View {
         Button {
           showsPhotoPicker = true
         } label: {
-          Label("发送图片", systemImage: "photo.on.rectangle")
+          Label(L10n.text("发送图片"), systemImage: "photo.on.rectangle")
         }
         Button {
           showsFileImporter = true
         } label: {
-          Label("发送文件", systemImage: "doc")
+          Label(L10n.text("发送文件"), systemImage: "doc")
         }
       } label: {
         Image(systemName: "plus.circle.fill")
@@ -2002,7 +2002,7 @@ struct NativeAgentChatPage: View {
                       Button(role: .destructive) {
                         pendingDeleteSession = item
                       } label: {
-                        Label("删除会话", systemImage: "trash")
+                        Label(L10n.text("删除会话"), systemImage: "trash")
                       }
                     }
                     .accessibilityIdentifier("native-agent-session-\(item.sessionID)")
@@ -2029,7 +2029,7 @@ struct NativeAgentChatPage: View {
         .scrollIndicators(.hidden)
         .accessibilityIdentifier("native-agent-sessions-scroll")
       }
-      .navigationTitle("历史会话")
+      .navigationTitle(L10n.text("历史会话"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -2045,7 +2045,7 @@ struct NativeAgentChatPage: View {
         }
       }
       .alert(
-        "删除会话",
+        L10n.text("删除会话"),
         isPresented: Binding(
           get: { pendingDeleteSession != nil }, set: { if !$0 { pendingDeleteSession = nil } }),
         presenting: pendingDeleteSession
@@ -2123,7 +2123,7 @@ struct NativeAgentChatPage: View {
     let uploads = pendingUploads
     guard !text.isEmpty || !uploads.isEmpty else { return }
     guard !store.isStoppingCurrentSession else {
-      store.feedback = NativeAgentFeedback(isError: true, message: "正在停止后台任务，请稍后发送。")
+      store.feedback = NativeAgentFeedback(isError: true, message: L10n.text("正在停止后台任务，请稍后发送。"))
       return
     }
     draftText = ""
@@ -2270,7 +2270,7 @@ struct NativeAgentChatPage: View {
         return
       }
       guard AgentAttachmentContract.accepts(size: fileSize) else {
-        store.feedback = NativeAgentFeedback(isError: true, message: "附件超过 32 MB，无法发送给智能助手。")
+        store.feedback = NativeAgentFeedback(isError: true, message: L10n.text("附件超过 32 MB，无法发送给智能助手。"))
         return
       }
       let data = try Data(contentsOf: url)
@@ -2299,7 +2299,7 @@ struct NativeAgentChatPage: View {
         return
       }
       if !AgentAttachmentContract.accepts(size: fileSize) {
-        store.feedback = NativeAgentFeedback(isError: true, message: "附件超过 32 MB，无法发送给智能助手。")
+        store.feedback = NativeAgentFeedback(isError: true, message: L10n.text("附件超过 32 MB，无法发送给智能助手。"))
         return
       }
       if let data = try? Data(contentsOf: fileURL), !data.isEmpty {

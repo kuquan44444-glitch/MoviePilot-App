@@ -765,7 +765,7 @@ final class NativeAppModel: ObservableObject {
     let key: String
     switch error {
     case let passkey as PasskeyFailure:
-      key = passkey.errorDescription ?? "未能完成通行密钥验证，请重新尝试。"
+      key = passkey.errorDescription ?? L10n.text("未能完成通行密钥验证，请重新尝试。")
     case NativeAuthenticationError.credentials: key = "用户名、密码或验证码不正确。"
     case NativeAuthenticationError.verificationRequired: key = "请输入身份验证器验证码。"
     case NativeAuthenticationError.invalidInput: key = "请检查用户名、密码和 API Key。"

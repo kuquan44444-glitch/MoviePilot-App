@@ -572,7 +572,7 @@ struct NativeAgentPetPickerSheet: View {
                 let defaultName = petStore.adminDefaultDeclaration?.name ?? "内置机器人"
                 petOptionCard(
                   title: "跟随默认（\(defaultName)）",
-                  subtitle: "使用管理员配置的默认助手形象",
+                  subtitle: L10n.text("使用管理员配置的默认助手形象"),
                   badge: "系统默认",
                   isSelected: draftSelection == .followDefault,
                   leading: {
@@ -590,7 +590,7 @@ struct NativeAgentPetPickerSheet: View {
               }
 
               petOptionCard(
-                title: "内置机器人",
+                title: L10n.text("内置机器人"),
                 subtitle: "原生矢量绘制，支持贴边探头、呼吸眨眼与 16 种动作，零额外内存占用",
                 badge: "原生",
                 isSelected: draftSelection == .builtin
@@ -694,7 +694,7 @@ struct NativeAgentPetPickerSheet: View {
         }
         .scrollIndicators(.hidden)
       }
-      .navigationTitle("更换助手形象")
+      .navigationTitle(L10n.text("更换助手形象"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {

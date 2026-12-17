@@ -19,7 +19,7 @@ struct NativePluginLazyFormDestination: View {
       ZStack {
         CinematicBackground()
         CinematicPanel {
-          Label("无法打开该插件的配置表单。", systemImage: "exclamationmark.triangle")
+          Label(L10n.text("无法打开该插件的配置表单。"), systemImage: "exclamationmark.triangle")
             .font(.subheadline)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -118,7 +118,7 @@ struct NativePluginFormView: View {
                   HStack(spacing: 16) {
                     Button(L10n.text("重试")) { loadAgain() }.frame(minHeight: 44)
                     Spacer()
-                    Button("兼容弹窗配置") {
+                    Button(L10n.text("兼容弹窗配置")) {
                       dismissAfterVueSheet = false
                       showsVueSheet = true
                     }
@@ -133,7 +133,7 @@ struct NativePluginFormView: View {
                 HStack(spacing: 16) {
                   Button(L10n.text("重试")) { loadAgain() }.frame(minHeight: 44)
                   Spacer()
-                  Button("兼容弹窗配置") {
+                  Button(L10n.text("兼容弹窗配置")) {
                     dismissAfterVueSheet = false
                     showsVueSheet = true
                   }
