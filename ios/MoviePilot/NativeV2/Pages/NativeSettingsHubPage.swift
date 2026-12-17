@@ -1065,13 +1065,13 @@ struct NativeChannelAuthorizationPage: View {
 
   private var batchConfirmTitle: String {
     switch pendingBatchAction {
-    case "approve": return "批量批准授权"
-    case "reject": return "批量拒绝申请"
-    case "disable": return "批量停用成员"
+    case "approve": return L10n.text("批量批准授权")
+    case "reject": return L10n.text("批量拒绝申请")
+    case "disable": return L10n.text("批量停用成员")
     case "delete":
       let hasApproved = selectedBatchMembers.contains { $0.status == "approved" }
       return hasApproved ? "再次确认批量删除（含已授权成员）" : "批量删除授权记录"
-    default: return "确认批量操作"
+    default: return L10n.text("确认批量操作")
     }
   }
 
@@ -1478,9 +1478,9 @@ private struct NativeChannelAuthCreateSheet: View {
             }
             CinematicPanel(padding: 0) {
               VStack(spacing: 0) {
-                inlineInputRow("发送者 ID", placeholder: "Telegram/企微用户 ID", text: $senderID)
+                inlineInputRow("发送者 ID", placeholder: L10n.text("Telegram/企微用户 ID"), text: $senderID)
                 CinematicFormDivider()
-                inlineInputRow("显示昵称", placeholder: "便于核对的昵称", text: $displayName)
+                inlineInputRow("显示昵称", placeholder: L10n.text("便于核对的昵称"), text: $displayName)
                 CinematicFormDivider()
                 HStack {
                   Text(L10n.text("授权角色")).font(.body)
@@ -1960,7 +1960,7 @@ struct NativeSubscribeSearchSettingsPage: View {
                 VStack(spacing: 0) {
                   NavigationLink {
                     NativeSiteScopePickerView(
-                      session: session, title: "订阅站点范围", sites: allSites, selection: $rssSites)
+                      session: session, title: L10n.text("订阅站点范围"), sites: allSites, selection: $rssSites)
                   } label: {
                     pickerRow(
                       "订阅站点", value: rssSites.isEmpty ? "全部启用站点" : "已选 \(rssSites.count) 站")
@@ -1970,7 +1970,7 @@ struct NativeSubscribeSearchSettingsPage: View {
                   CinematicFormDivider()
                   NavigationLink {
                     NativeSiteScopePickerView(
-                      session: session, title: "搜索站点范围", sites: allSites,
+                      session: session, title: L10n.text("搜索站点范围"), sites: allSites,
                       selection: $indexerSites)
                   } label: {
                     pickerRow(
@@ -2023,7 +2023,7 @@ struct NativeSubscribeSearchSettingsPage: View {
                 VStack(spacing: 0) {
                   NavigationLink {
                     NativeStringMultiPickerView(
-                      title: "订阅规则组", options: allRuleGroups, selection: $subscribeRuleGroups)
+                      title: L10n.text("订阅规则组"), options: allRuleGroups, selection: $subscribeRuleGroups)
                   } label: {
                     pickerRow(
                       "订阅优先级规则",
@@ -2033,7 +2033,7 @@ struct NativeSubscribeSearchSettingsPage: View {
                   CinematicFormDivider()
                   NavigationLink {
                     NativeStringMultiPickerView(
-                      title: "洗版规则组", options: allRuleGroups, selection: $bestVersionRuleGroups)
+                      title: L10n.text("洗版规则组"), options: allRuleGroups, selection: $bestVersionRuleGroups)
                   } label: {
                     pickerRow(
                       "洗版优先级规则",
@@ -2044,7 +2044,7 @@ struct NativeSubscribeSearchSettingsPage: View {
                   CinematicFormDivider()
                   NavigationLink {
                     NativeStringMultiPickerView(
-                      title: "搜索规则组", options: allRuleGroups, selection: $searchRuleGroups)
+                      title: L10n.text("搜索规则组"), options: allRuleGroups, selection: $searchRuleGroups)
                   } label: {
                     pickerRow(
                       "搜索优先级规则",
@@ -2430,15 +2430,15 @@ struct NativeMediaSourceSettingsPage: View {
 
   private static let builtInPresets: [String: NativeBrandChoiceItem] = Dictionary(
     uniqueKeysWithValues: [
-      NativeBrandChoiceItem(id: "themoviedb", title: "TheMovieDb", subtitle: "全球影视元数据"),
-      NativeBrandChoiceItem(id: "douban", title: L10n.text("豆瓣"), subtitle: "中文影评与榜单"),
-      NativeBrandChoiceItem(id: "bangumi", title: "Bangumi", subtitle: "番剧与动画索引"),
-      NativeBrandChoiceItem(id: "anilist", title: "AniList", subtitle: "全球番剧与动画数据"),
-      NativeBrandChoiceItem(id: "imdb", title: "IMDb", subtitle: "全球影视评分与资料"),
-      NativeBrandChoiceItem(id: "tvdb", title: "TVDB", subtitle: "剧集分集与元数据"),
-      NativeBrandChoiceItem(id: "musicbrainz", title: "MusicBrainz", subtitle: "音乐专辑与曲目"),
-      NativeBrandChoiceItem(id: "theaudiodb", title: "TheAudioDB", subtitle: "音乐艺人、专辑与封面"),
-      NativeBrandChoiceItem(id: "doubanmusic", title: "豆瓣音乐", subtitle: "中文音乐专辑与评分"),
+      NativeBrandChoiceItem(id: "themoviedb", title: "TheMovieDb", subtitle: L10n.text("全球影视元数据")),
+      NativeBrandChoiceItem(id: "douban", title: L10n.text("豆瓣"), subtitle: L10n.text("中文影评与榜单")),
+      NativeBrandChoiceItem(id: "bangumi", title: "Bangumi", subtitle: L10n.text("番剧与动画索引")),
+      NativeBrandChoiceItem(id: "anilist", title: "AniList", subtitle: L10n.text("全球番剧与动画数据")),
+      NativeBrandChoiceItem(id: "imdb", title: "IMDb", subtitle: L10n.text("全球影视评分与资料")),
+      NativeBrandChoiceItem(id: "tvdb", title: "TVDB", subtitle: L10n.text("剧集分集与元数据")),
+      NativeBrandChoiceItem(id: "musicbrainz", title: "MusicBrainz", subtitle: L10n.text("音乐专辑与曲目")),
+      NativeBrandChoiceItem(id: "theaudiodb", title: "TheAudioDB", subtitle: L10n.text("音乐艺人、专辑与封面")),
+      NativeBrandChoiceItem(id: "doubanmusic", title: L10n.text("豆瓣音乐"), subtitle: L10n.text("中文音乐专辑与评分")),
     ].map { ($0.id, $0) })
 
   /// 展示源目录仅包含当前策略允许的来源，隐藏设置仍保留在草稿中。
@@ -3579,9 +3579,9 @@ private struct NativeMediaServerEditorSheet: View {
     NativeBrandChoiceItem(id: "emby", title: "Emby"),
     NativeBrandChoiceItem(id: "jellyfin", title: "Jellyfin"),
     NativeBrandChoiceItem(id: "plex", title: "Plex"),
-    NativeBrandChoiceItem(id: "trimemedia", title: "飞牛影视"),
-    NativeBrandChoiceItem(id: "ugreen", title: "绿联影视"),
-    NativeBrandChoiceItem(id: "zspace", title: "极空间"),
+    NativeBrandChoiceItem(id: "trimemedia", title: L10n.text("飞牛影视")),
+    NativeBrandChoiceItem(id: "ugreen", title: L10n.text("绿联影视")),
+    NativeBrandChoiceItem(id: "zspace", title: L10n.text("极空间")),
     NativeBrandChoiceItem(id: "navidrome", title: "Navidrome"),
     NativeBrandChoiceItem(id: "mediavault", title: "Vyo"),
   ]
@@ -3668,7 +3668,7 @@ private struct NativeMediaServerEditorSheet: View {
 
             CinematicPanel(padding: 0) {
               VStack(spacing: 0) {
-                rowField("名称", placeholder: "例如：客厅 Emby", text: $name)
+                rowField("名称", placeholder: L10n.text("例如：客厅 Emby"), text: $name)
                 CinematicFormDivider()
                 Toggle(L10n.text("启用服务器"), isOn: $enabled)
                   .font(.body).tint(appearance.accentColor)
@@ -3680,7 +3680,7 @@ private struct NativeMediaServerEditorSheet: View {
               VStack(spacing: 0) {
                 rowField("服务地址", placeholder: "http://192.168.1.2:8096", text: $host)
                 CinematicFormDivider()
-                rowField("外网地址", placeholder: "可选播放地址", text: $playHost)
+                rowField("外网地址", placeholder: L10n.text("可选播放地址"), text: $playHost)
                   .accessibilityIdentifier("native-mediaserver-play")
                 connectionFields
               }
@@ -3841,7 +3841,7 @@ private struct NativeMediaServerEditorSheet: View {
     }
     if NativeMediaServerConf.keys.contains(type) {
       CinematicFormDivider()
-      rowSecureField("API Key", placeholder: "密钥", text: $apiKey)
+      rowSecureField("API Key", placeholder: L10n.text("密钥"), text: $apiKey)
     }
     if type == "trimemedia" {
       CinematicFormDivider()
@@ -3956,10 +3956,10 @@ struct NativePlaybackPreferencesPage: View {
 
   private var subtitleScaleLabel: String {
     switch subtitleScale {
-    case ..<0.92: return "小 (0.85x)"
-    case 1.08..<1.22: return "大 (1.15x)"
-    case 1.22...: return "特大 (1.3x)"
-    default: return "标准 (1.0x)"
+    case ..<0.92: return L10n.text("小 (0.85x)")
+    case 1.08..<1.22: return L10n.text("大 (1.15x)")
+    case 1.22...: return L10n.text("特大 (1.3x)")
+    default: return L10n.text("标准 (1.0x)")
     }
   }
 

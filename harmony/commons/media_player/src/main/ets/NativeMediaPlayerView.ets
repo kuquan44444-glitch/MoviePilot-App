@@ -541,7 +541,7 @@ export struct NativeMediaPlayerView {
       return harmonyText(this.locale, this.getUIContext(), '铺满裁剪');
     }
     if (this.scaleMode === 'stretch') {
-      return '拉伸填充';
+      return harmonyText(this.locale, this.getUIContext(), '拉伸填充');
     }
     return harmonyText(this.locale, this.getUIContext(), '自适应');
   }
@@ -919,12 +919,12 @@ export struct NativeMediaPlayerView {
       let session: EmbyDirectSession = previous;
       const device = await HarmonyPlaybackProgressReporter.shared().ensureClientId();
       if (epoch !== this.qualityEpoch || generation !== this.videoLoadGeneration || this.viewDisappeared) { return; }
-      if (!device.trim()) { throw new Error('未获取到设备标识'); }
+      if (!device.trim()) { throw new Error(harmonyText(this.locale, this.getUIContext(), '未获取到设备标识')); }
       if (level.height > 0 && this.encodingDevice.length > 0) {
         const old = previous.original;
         const stream = await MoviePilotRepository.shared().fetchVideoStreamInfo(old.itemId ?? '', old.server ?? '', previous.sourceId);
         if (epoch !== this.qualityEpoch || generation !== this.videoLoadGeneration || this.viewDisappeared) { return; }
-        if (!stream) { throw new Error('清单不可用'); }
+        if (!stream) { throw new Error(harmonyText(this.locale, this.getUIContext(), '清单不可用')); }
         const next = buildPlaybackRequestFromStreamInfo(stream, old.title, old.subtitle, {
           queue: old.queue, queueIndex: old.queueIndex, overrideArtworkUrl: old.artworkUrl,
           preferredAudioLang: old.preferredAudioLang, preferredAudioIndex: old.preferredAudioIndex,
@@ -933,7 +933,7 @@ export struct NativeMediaPlayerView {
         });
         next.partGroupId = old.partGroupId;
         const fresh = EmbyDirectSession.from(next);
-        if (!fresh || !fresh.canReplace(previous)) { throw new Error('会话不匹配'); }
+        if (!fresh || !fresh.canReplace(previous)) { throw new Error(harmonyText(this.locale, this.getUIContext(), '会话不匹配')); }
         session = fresh;
       }
       const position = this.resolveLiveVideoPositionMs();
@@ -972,10 +972,10 @@ export struct NativeMediaPlayerView {
   /** 根据当前实际播放方式显示路由说明。 */
   private routeSummaryLabel(): string {
     if (this.streamLoader) { return harmonyText(this.locale, this.getUIContext(), 'Emby 转码 · HLS'); }
-    if (this.activeRouteKind === 'server_lan') { return '直流播放 · 局域网直连'; }
-    if (this.activeRouteKind === 'server_wan') { return '直流播放 · 外网直连'; }
-    if (this.activeRouteKind === 'strm_direct') { return '直流播放 · STRM 直链'; }
-    if (this.activeRouteKind === 'mp_proxy') { return '非直流播放 · 后台中转'; }
+    if (this.activeRouteKind === 'server_lan') { return harmonyText(this.locale, this.getUIContext(), '直流播放 · 局域网直连'); }
+    if (this.activeRouteKind === 'server_wan') { return harmonyText(this.locale, this.getUIContext(), '直流播放 · 外网直连'); }
+    if (this.activeRouteKind === 'strm_direct') { return harmonyText(this.locale, this.getUIContext(), '直流播放 · STRM 直链'); }
+    if (this.activeRouteKind === 'mp_proxy') { return harmonyText(this.locale, this.getUIContext(), '非直流播放 · 后台中转'); }
     return '';
   }
 
@@ -1526,7 +1526,7 @@ export struct NativeMediaPlayerView {
 
       if (this.streamLoader) {
         const direct = EmbyDirectSession.from(req);
-        if (!direct) { throw new Error('缺少直连信息'); }
+        if (!direct) { throw new Error(harmonyText(this.locale, this.getUIContext(), '缺少直连信息')); }
         await player.setMediaSource(this.streamLoader.source(direct.playlist(this.quality, this.encodingDevice)), strategy);
         return;
       }
@@ -2271,7 +2271,7 @@ export struct NativeMediaPlayerView {
     if (this.danmakuAnimeTitle.length > 0) {
       return this.danmakuAnimeTitle;
     }
-    return '暂未自动匹配到弹幕分集';
+    return harmonyText(this.locale, this.getUIContext(), '暂未自动匹配到弹幕分集');
   }
 
   /** 每次关闭都失效旧的定时任务和仍在等待系统回执的采样。 */
@@ -2563,15 +2563,15 @@ export struct NativeMediaPlayerView {
 
   private repeatModeLabel(): string {
     if (this.audioRepeatMode === 'one') {
-      return '单曲循环';
+      return harmonyText(this.locale, this.getUIContext(), '单曲循环');
     }
     if (this.audioRepeatMode === 'all') {
-      return '列表循环';
+      return harmonyText(this.locale, this.getUIContext(), '列表循环');
     }
     if (this.audioRepeatMode === 'shuffle') {
       return harmonyText(this.locale, this.getUIContext(), '随机播放');
     }
-    return '顺序播放';
+    return harmonyText(this.locale, this.getUIContext(), '顺序播放');
   }
 
   /** 当前段对应的累计展示时间轴，未知时长保持段内显示。 */
@@ -3947,7 +3947,7 @@ export struct NativeMediaPlayerView {
                 .fontSize(14)
                 .fontColor(Color.White)
                 .flexShrink(0)
-              TextInput({ text: this.danmakuKeywordDraft, placeholder: '支持 /正则/' })
+              TextInput({ text: this.danmakuKeywordDraft, placeholder: harmonyText(this.locale, this.getUIContext(), '支持 /正则/') })
                 .layoutWeight(1)
                 .textAlign(TextAlign.End)
                 .fontSize(13.5)

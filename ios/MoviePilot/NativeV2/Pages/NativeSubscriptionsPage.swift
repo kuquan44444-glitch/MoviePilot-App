@@ -1287,7 +1287,7 @@ struct NativeSubscriptionsPage: View {
     } catch is CancellationError {
       return
     } catch {
-      feedback = NativeSubscribeFeedback(isError: true, message: "触发订阅搜索失败，请稍后重试。")
+      feedback = NativeSubscribeFeedback(isError: true, message: L10n.text("触发订阅搜索失败，请稍后重试。"))
     }
   }
 
@@ -1312,7 +1312,7 @@ struct NativeSubscriptionsPage: View {
     } catch is CancellationError {
       return
     } catch {
-      feedback = NativeSubscribeFeedback(isError: true, message: "更新订阅状态失败，请稍后重试。")
+      feedback = NativeSubscribeFeedback(isError: true, message: L10n.text("更新订阅状态失败，请稍后重试。"))
     }
   }
 
@@ -1327,7 +1327,7 @@ struct NativeSubscriptionsPage: View {
       try Task.checkCancellation()
       items.removeAll { $0.id == item.id }
       NativePageDataCache.shared.set(items, for: "subscriptions|list", session: session)
-      feedback = NativeSubscribeFeedback(isError: false, message: "已取消订阅。")
+      feedback = NativeSubscribeFeedback(isError: false, message: L10n.text("已取消订阅。"))
     } catch is CancellationError {
       return
     } catch {
@@ -2741,7 +2741,7 @@ struct NativeSubscribeHistoryPage: View {
       return
     } catch {
       feedback = NativeSubscribeFeedback(
-        isError: true, message: "重新订阅失败，请稍后重试。")
+        isError: true, message: L10n.text("重新订阅失败，请稍后重试。"))
     }
   }
 
@@ -2763,7 +2763,7 @@ struct NativeSubscribeHistoryPage: View {
       return
     } catch {
       feedback = NativeSubscribeFeedback(
-        isError: true, message: "删除订阅历史失败，请稍后重试。")
+        isError: true, message: L10n.text("删除订阅历史失败，请稍后重试。"))
     }
   }
 }

@@ -54,7 +54,7 @@ struct MoviePilotNowPlayingWidget: Widget {
       MoviePilotNowPlayingWidgetView(entry: $0)
     }
     .configurationDisplayName("MoviePilot 正在播放")
-    .description("查看正在播放的插件音频、专辑封面与歌词，并快捷控制播放。")
+    .description(L10n.text("查看正在播放的插件音频、专辑封面与歌词，并快捷控制播放。"))
     .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
   }
 }
@@ -70,7 +70,7 @@ struct MoviePilotPluginWidget: Widget {
       MoviePilotPluginWidgetView(entry: $0)
     }
     .configurationDisplayName("MoviePilot 插件")
-    .description("将已启用插件的实时指标、列表或自定义交互卡片固定到桌面。")
+    .description(L10n.text("将已启用插件的实时指标、列表或自定义交互卡片固定到桌面。"))
     .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
   }
 }

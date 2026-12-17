@@ -1182,21 +1182,21 @@ fun SubscribeEditorSheet(
                                 HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
                             }
                             NativeFormInputRow(
-                                label = moviePilotText("总集数"), value = totalEpText, placeholder = "留空自动获取",
+                                label = moviePilotText("总集数"), value = totalEpText, placeholder = moviePilotText("留空自动获取"),
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                 errorText = if (validTotal) null else moviePilotText("请填写非负整数"),
                                 onValueChange = { totalEpText = it },
                             )
                             HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
                             NativeFormInputRow(
-                                label = moviePilotText("开始集数"), value = startEpText, placeholder = "从第几集开始订阅",
+                                label = moviePilotText("开始集数"), value = startEpText, placeholder = moviePilotText("从第几集开始订阅"),
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                 errorText = if (validStart) null else moviePilotText("请填写非负整数"),
                                 onValueChange = { startEpText = it },
                             )
                             HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
                             NativeFormInputRow(
-                                label = moviePilotText("指定季号"), value = seasonText, placeholder = "0(特别篇)~100，留空默认",
+                                label = moviePilotText("指定季号"), value = seasonText, placeholder = moviePilotText("0(特别篇)~100，留空默认"),
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                 errorText = if (validSeason) null else moviePilotText("可填 0–100，0 为特别篇"),
                                 onValueChange = { seasonText = it },
