@@ -289,6 +289,7 @@ fun NativeFormInputRow(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     trailing: (@Composable RowScope.() -> Unit)? = null,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val inputFocused = rememberRemoteInputFocusState()
     var passwordVisible by remember { mutableStateOf(false) }
@@ -377,7 +378,7 @@ fun NativeFormInputRow(
             if (showClearButton && enabled && value.isNotEmpty()) {
                 Icon(
                     imageVector = Icons.Rounded.Cancel,
-                    contentDescription = "清空",
+                    contentDescription = strings.text("清空"),
                     tint = colors.textMuted.copy(alpha = 0.72f),
                     modifier = Modifier
                         .size(18.dp)
@@ -422,6 +423,7 @@ fun NativeFormMultilineRow(
     maxLines: Int = 6,
     showClearButton: Boolean = true,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     Column(
         modifier = modifier
@@ -443,7 +445,7 @@ fun NativeFormMultilineRow(
             if (showClearButton && enabled && value.isNotEmpty()) {
                 Icon(
                     imageVector = Icons.Rounded.Cancel,
-                    contentDescription = "清空",
+                    contentDescription = strings.text("清空"),
                     tint = colors.textMuted.copy(alpha = 0.72f),
                     modifier = Modifier
                         .size(18.dp)
@@ -534,6 +536,7 @@ fun NativeFormSearchBar(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     trailing: (@Composable RowScope.() -> Unit)? = null,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     CinematicPanel(
         modifier = modifier.fillMaxWidth(),
@@ -578,7 +581,7 @@ fun NativeFormSearchBar(
             if (value.isNotEmpty()) {
                 Icon(
                     imageVector = Icons.Rounded.Close,
-                    contentDescription = "清空",
+                    contentDescription = strings.text("清空"),
                     tint = colors.textMuted,
                     modifier = Modifier
                         .size(18.dp)

@@ -619,6 +619,7 @@ fun NativeGlassFab(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val strings = rememberMoviePilotStrings()
     val container = MaterialTheme.colorScheme.primary
     val content = MaterialTheme.colorScheme.onPrimary
     if (!label.isNullOrBlank()) {
@@ -654,7 +655,7 @@ fun NativeGlassFab(
         ) {
             Icon(
                 imageVector = icon,
-                contentDescription = "主操作",
+                contentDescription = strings.text("主操作"),
                 modifier = Modifier.size(24.dp),
             )
         }
@@ -1017,6 +1018,7 @@ fun NativePosterCard(
     contextMenuContent: (@Composable ColumnScope.(dismiss: () -> Unit) -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
@@ -1202,7 +1204,7 @@ fun NativePosterCard(
                     .remoteFocusHighlight(CircleShape)
                     .background(Color.Black.copy(alpha = 0.72f), CircleShape),
             ) {
-                Icon(Icons.Rounded.MoreVert, contentDescription = "$title 更多操作", tint = Color.White)
+                Icon(Icons.Rounded.MoreVert, contentDescription = strings.text("%@ 更多操作", "${title}"), tint = Color.White)
             }
         }
         if (contextMenuContent != null) {

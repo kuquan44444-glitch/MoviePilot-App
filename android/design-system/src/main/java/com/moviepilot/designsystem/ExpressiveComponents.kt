@@ -789,6 +789,7 @@ fun ExpressiveMixCollageHeader(
     onPlayClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val scheme = MaterialTheme.colorScheme
     val cfg = LocalConfiguration.current
@@ -954,7 +955,7 @@ fun ExpressiveMixCollageHeader(
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = Icons.Rounded.PlayArrow,
-                            contentDescription = "播放精选",
+                            contentDescription = strings.text("播放精选"),
                             tint = scheme.onPrimary,
                             modifier = Modifier.size(36.dp),
                         )

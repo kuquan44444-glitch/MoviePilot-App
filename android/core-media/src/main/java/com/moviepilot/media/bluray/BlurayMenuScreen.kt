@@ -1,5 +1,6 @@
 package com.moviepilot.media.bluray
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import com.moviepilot.designsystem.moviePilotText
 
 import androidx.compose.foundation.background
@@ -71,6 +72,7 @@ fun BlurayMenuScreen(
     /** BD-J 盘没有可驱动的 HDMV 菜单，用这里返回的片段直接播放正片。 */
     resolveMainFeatureClip: (suspend (BlurayVfs) -> String?)? = null,
 ) {
+    val strings = rememberMoviePilotStrings()
     val openedSource = remember(sourceKey) { mutableStateOf<Pair<BlurayVfs, BlurayMenuEngine>?>(null) }
     val vfs = openedSource.value?.first
     val engine = openedSource.value?.second
@@ -239,7 +241,7 @@ fun BlurayMenuScreen(
             IconButton(onClick = onBack, modifier = Modifier.size(40.dp)) {
                 Icon(
                     Icons.AutoMirrored.Rounded.ArrowBack,
-                    contentDescription = "返回",
+                    contentDescription = strings.text("返回"),
                     tint = Color.White,
                     modifier = Modifier.size(22.dp),
                 )
@@ -303,7 +305,7 @@ fun BlurayMenuScreen(
         }
         AlertDialog(
             onDismissRequest = dismissTitles,
-            title = { Text("蓝光标题") },
+            title = { Text(strings.text("蓝光标题")) },
             text = {
                 if (titlesLoading) {
                     Row(
@@ -362,13 +364,13 @@ fun BlurayMenuScreen(
                                 }
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "标题 ${item.index + 1}",
+                                        text = moviePilotText("标题 %@", "${item.index + 1}"),
                                         color = Color.White,
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Medium,
                                     )
                                     Text(
-                                        text = "${(item.durationMs / 60_000L).coerceAtLeast(1L)} 分钟 · 片段 ${item.clipName}",
+                                        text = moviePilotText("%@ 分钟 · 片段 %@", "${(item.durationMs / 60_000L).coerceAtLeast(1L)}", "${item.clipName}"),
                                         color = Color.White.copy(alpha = 0.6f),
                                         fontSize = 12.sp,
                                     )

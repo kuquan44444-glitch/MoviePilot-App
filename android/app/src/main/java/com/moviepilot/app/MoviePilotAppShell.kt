@@ -1,5 +1,6 @@
 package com.moviepilot.app
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import android.Manifest
 import android.app.Activity
 import android.content.Context
@@ -403,6 +404,7 @@ fun MoviePilotRootShell(
         onConsumeExternalMedia()
     },
 ) {
+    val strings = rememberMoviePilotStrings()
     val context = LocalContext.current
     val activity = context as? Activity
     val colors = LocalMoviePilotColors.current
@@ -929,7 +931,7 @@ fun MoviePilotRootShell(
                     return@launch
                 }
             }
-            snackbarHostState.showSnackbar("队列中后续曲目暂未在媒体服务器中找到音频流")
+            snackbarHostState.showSnackbar(strings.text("队列中后续曲目暂未在媒体服务器中找到音频流"))
         }
     }
 
@@ -990,7 +992,7 @@ fun MoviePilotRootShell(
             }
             if (req == null) {
                 rawReq.blurayMainPlayback?.close()
-                snackbarHostState.showSnackbar("暂无法解析「${rawReq.title}」的可播放流")
+                snackbarHostState.showSnackbar(strings.text("暂无法解析「%@」的可播放流", "${rawReq.title}"))
                 return@launch
             }
             // 异步解析期间可能已登出或切换账号，不得再把旧凭据交给新的外播会话。
@@ -1380,7 +1382,7 @@ fun MoviePilotRootShell(
             // 其余业务路由与媒体库/存储深链播放需等待会话进入 Authenticated 后再执行
             val activeSession = session as? SessionState.Authenticated ?: return@LaunchedEffect
             if (!AndroidPushProvider.matchesServerOrigin(incomingDeepLinkOrigin, activeSession.serverUrl)) {
-                snackbarHostState.showSnackbar("这条通知属于其他实例或账号，请切换服务后查看消息中心")
+                snackbarHostState.showSnackbar(strings.text("这条通知属于其他实例或账号，请切换服务后查看消息中心"))
                 onConsumeDeepLink()
                 return@LaunchedEffect
             }
@@ -1436,7 +1438,7 @@ fun MoviePilotRootShell(
                                     ),
                                 )
                             } else {
-                                snackbarHostState.showSnackbar("无法拉取媒体服务器条目（$itemId）播放流")
+                                snackbarHostState.showSnackbar(strings.text("无法拉取媒体服务器条目（%@）播放流", "${itemId}"))
                             }
                         }
                     }
@@ -1474,7 +1476,7 @@ fun MoviePilotRootShell(
                                     ),
                                 )
                             } else {
-                                snackbarHostState.showSnackbar("无法从存储（$storage）拉取媒体文件")
+                                snackbarHostState.showSnackbar(strings.text("无法从存储（%@）拉取媒体文件", "${storage}"))
                             }
                         }
                     }
@@ -1768,7 +1770,7 @@ fun MoviePilotRootShell(
                                         }) {
                                             isSwitchingServer = false
                                         } else {
-                                            scope.launch { snackbarHostState.showSnackbar("无法切换服务，本机登录状态正在恢复，请稍后重试") }
+                                            scope.launch { snackbarHostState.showSnackbar(strings.text("无法切换服务，本机登录状态正在恢复，请稍后重试")) }
                                         }
                                     },
                                     onDeleteSaved = { url ->
@@ -1776,7 +1778,7 @@ fun MoviePilotRootShell(
                                             languages.forget(NativeSecretStore.instanceId(url))
                                             if (repository.session.value is SessionState.Unconnected) isSwitchingServer = false
                                         } else {
-                                            scope.launch { snackbarHostState.showSnackbar("无法忘记服务，本机登录状态未能安全保存，请重试") }
+                                            scope.launch { snackbarHostState.showSnackbar(strings.text("无法忘记服务，本机登录状态未能安全保存，请重试")) }
                                         }
                                     },
                                     allowSelfSignedTls = allowSelfSignedTls,
@@ -2138,7 +2140,7 @@ fun MoviePilotRootShell(
                                                                         MediaPlaybackRequest(
                                                                             url = url,
                                                                             title = route.title.ifBlank { "蓝光原盘" },
-                                                                            subtitle = "蓝光原盘",
+                                                                            subtitle = strings.text("蓝光原盘"),
                                                                             artworkUrl = route.poster,
                                                                             subtitles = if (mainFeature) {
                                                                                 LocalBlurayResolver.subtitles(localTarget, clipName)
@@ -2609,8 +2611,8 @@ fun MoviePilotRootShell(
                 }
                 AlertDialog(
                     onDismissRequest = dismissPlayback,
-                    title = { Text("当前使用移动数据网络") },
-                    text = { Text("即将播放「${pendingReq.title}」，在线音视频流可能消耗较多移动数据流量，是否继续？") },
+                    title = { Text(strings.text("当前使用移动数据网络")) },
+                    text = { Text(strings.text("即将播放「%@」，在线音视频流可能消耗较多移动数据流量，是否继续？", "${pendingReq.title}")) },
                     dismissButton = {
                         TextButton(onClick = dismissPlayback) {
                             Text(moviePilotText("取消"))

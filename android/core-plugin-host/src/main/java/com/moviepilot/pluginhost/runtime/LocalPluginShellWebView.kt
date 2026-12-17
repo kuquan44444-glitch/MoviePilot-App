@@ -1,5 +1,6 @@
 package com.moviepilot.pluginhost.runtime
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import android.app.Activity
 import android.app.KeyguardManager
 import android.content.Context
@@ -124,6 +125,7 @@ fun LocalPluginShellWebView(
     onRequestExit: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
+    val strings = rememberMoviePilotStrings()
     val context = LocalContext.current
     val colors = LocalMoviePilotColors.current
     val appearance = LocalAppearanceStore.current
@@ -159,7 +161,7 @@ fun LocalPluginShellWebView(
         object : AndroidPluginActivityHost {
             /** 不覆盖尚未返回的系统权限回调；失败由调用方按未获授权处理。 */
             override fun requestPermission(permission: String, onResult: (Boolean) -> Unit) {
-                if (pendingPermissionCb.value != null) throw IllegalStateException("已有系统权限请求正在使用")
+                if (pendingPermissionCb.value != null) throw IllegalStateException(strings.text("已有系统权限请求正在使用"))
                 pendingPermissionCb.value = onResult
                 try { permissionLauncher.launch(permission) } catch (error: Exception) {
                     pendingPermissionCb.value = null
@@ -376,7 +378,7 @@ fun LocalPluginShellWebView(
             }
             slot.onRenderProcessGone = {
                 isMounted = false
-                errorMessage = "插件渲染进程异常中断，请重新加载。"
+                errorMessage = strings.text("插件渲染进程异常中断，请重新加载。")
                 chromeController?.isReady = false
             }
 
@@ -425,7 +427,7 @@ fun LocalPluginShellWebView(
             rawRemoteUrl = descriptor.url,
         )
         if (plan == null) {
-            errorMessage = "联邦插件入口路径不符合安全规范。"
+            errorMessage = strings.text("联邦插件入口路径不符合安全规范。")
             return@LaunchedEffect
         }
 

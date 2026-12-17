@@ -1,5 +1,6 @@
 package com.moviepilot.media.danmaku
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -84,6 +85,7 @@ fun DanmakuSettingsBottomSheet(
     onForceRefresh: suspend () -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val scope = rememberCoroutineScope()
     var keywordInput by remember { mutableStateOf("") }
@@ -172,7 +174,7 @@ fun DanmakuSettingsBottomSheet(
             }
 
             DanmakuSliderRow(
-                label = "不透明度",
+                label = strings.text("不透明度"),
                 valueLabel = "${(prefs.opacity * 100f).roundToInt()}%",
                 value = prefs.opacity,
                 range = 0.2f..1.0f,
@@ -182,7 +184,7 @@ fun DanmakuSettingsBottomSheet(
                 },
             )
             DanmakuSliderRow(
-                label = "字号大小",
+                label = strings.text("字号大小"),
                 valueLabel = "%.2fx".format(prefs.fontScale),
                 value = prefs.fontScale,
                 range = 0.75f..1.5f,
@@ -192,7 +194,7 @@ fun DanmakuSettingsBottomSheet(
                 },
             )
             DanmakuSliderRow(
-                label = "滚动速度",
+                label = strings.text("滚动速度"),
                 valueLabel = "%.1fx".format(prefs.speed),
                 value = prefs.speed,
                 range = 0.6f..1.6f,
@@ -216,7 +218,7 @@ fun DanmakuSettingsBottomSheet(
             Text(moviePilotText("同屏上限"), color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 maxOptions.forEach { cap ->
-                    DanmakuChip(label = "$cap 条", selected = prefs.maxOnScreen == cap) {
+                    DanmakuChip(label = strings.text("%@ 条", "${cap}"), selected = prefs.maxOnScreen == cap) {
                         prefs.updateMaxOnScreen(cap)
                         onPreferencesChanged()
                     }
@@ -230,12 +232,12 @@ fun DanmakuSettingsBottomSheet(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 val offsetLabel = if (shiftMs == 0) "0.0s" else "%+.1fs".format(shiftMs / 1000.0)
-                Text("时间偏移：$offsetLabel", color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                Text(strings.text("时间偏移：%@", "${offsetLabel}"), color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (shiftMs != 0) {
-                        DanmakuChip(label = "重置", selected = false) { onShiftChanged(0) }
+                        DanmakuChip(label = strings.text("重置"), selected = false) { onShiftChanged(0) }
                     }
-                    DanmakuChip(label = "保存到服务端", selected = true) {
+                    DanmakuChip(label = strings.text("保存到服务端"), selected = true) {
                         if (!busy) {
                             scope.launch {
                                 busy = true
@@ -261,34 +263,34 @@ fun DanmakuSettingsBottomSheet(
             HorizontalDivider(color = colors.divider)
             Text(moviePilotText("类型过滤"), color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                DanmakuChip(label = "滚动弹幕", selected = prefs.allowScroll) {
+                DanmakuChip(label = strings.text("滚动弹幕"), selected = prefs.allowScroll) {
                     prefs.updateAllowScroll(!prefs.allowScroll)
                     onPreferencesChanged()
                 }
-                DanmakuChip(label = "顶部弹幕", selected = prefs.allowTop) {
+                DanmakuChip(label = strings.text("顶部弹幕"), selected = prefs.allowTop) {
                     prefs.updateAllowTop(!prefs.allowTop)
                     onPreferencesChanged()
                 }
-                DanmakuChip(label = "底部弹幕", selected = prefs.allowBottom) {
+                DanmakuChip(label = strings.text("底部弹幕"), selected = prefs.allowBottom) {
                     prefs.updateAllowBottom(!prefs.allowBottom)
                     onPreferencesChanged()
                 }
-                DanmakuChip(label = "彩色弹幕", selected = prefs.allowColor) {
+                DanmakuChip(label = strings.text("彩色弹幕"), selected = prefs.allowColor) {
                     prefs.updateAllowColor(!prefs.allowColor)
                     onPreferencesChanged()
                 }
-                DanmakuChip(label = "合并重复", selected = prefs.mergeDuplicates) {
+                DanmakuChip(label = strings.text("合并重复"), selected = prefs.mergeDuplicates) {
                     prefs.updateMergeDuplicates(!prefs.mergeDuplicates)
                     onPreferencesChanged()
                 }
             }
 
-            NativeFormSection(title = "关键词屏蔽") {
+            NativeFormSection(title = strings.text("关键词屏蔽")) {
                 NativeFormInputRow(
-                    label = "新增屏蔽词",
+                    label = strings.text("新增屏蔽词"),
                     value = keywordInput,
                     onValueChange = { keywordInput = it },
-                    placeholder = "支持 /正则/",
+                    placeholder = strings.text("支持 /正则/"),
                     trailing = {
                         IconButton(
                             onClick = {
@@ -355,6 +357,7 @@ fun DanmakuManualMatchBottomSheet(
     onUnbind: suspend () -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val scope = rememberCoroutineScope()
     var keyword by remember(initialKeyword) { mutableStateOf(initialKeyword) }
@@ -425,7 +428,7 @@ fun DanmakuManualMatchBottomSheet(
                 NativeFormSearchBar(
                     value = keyword,
                     onValueChange = { keyword = it },
-                    placeholder = "输入作品名搜索弹幕",
+                    placeholder = strings.text("输入作品名搜索弹幕"),
                     modifier = Modifier.weight(1f),
                 )
                 Button(

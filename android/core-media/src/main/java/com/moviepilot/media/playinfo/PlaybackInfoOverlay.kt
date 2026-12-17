@@ -1,5 +1,6 @@
 package com.moviepilot.media.playinfo
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -68,6 +69,7 @@ fun PlaybackInfoOverlay(
     landscape: Boolean = false,
     onDismiss: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     if (!visible) return
     BackHandler(onBack = onDismiss)
 
@@ -142,7 +144,7 @@ fun PlaybackInfoOverlay(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Close,
-                        contentDescription = "关闭播放信息",
+                        contentDescription = strings.text("关闭播放信息"),
                         tint = Color.White.copy(alpha = 0.86f),
                         modifier = Modifier.size(16.dp),
                     )

@@ -1,5 +1,7 @@
 package com.moviepilot.media
 
+import com.moviepilot.designsystem.moviePilotText
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import android.app.PendingIntent
 import android.content.Intent
 import android.net.Uri
@@ -44,6 +46,7 @@ fun ExternalPlayerPicker(
     onLaunched: () -> Unit,
     onFallback: (String) -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val context = LocalContext.current
     val colors = LocalMoviePilotColors.current
     val scope = rememberCoroutineScope()
@@ -79,7 +82,7 @@ fun ExternalPlayerPicker(
                     return
                 }
                 prefs.clearPreferredExternalPlayer()
-                errorText = "已记住的播放器无法打开，请重新选择"
+                errorText = moviePilotText("已记住的播放器无法打开，请重新选择")
             }
 
             session?.let { ExternalPlaybackService.start(context, it) } ?: ExternalPlaybackService.stop(context)
@@ -120,22 +123,22 @@ fun ExternalPlayerPicker(
             Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text("选择外部播放器", color = colors.textPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            Text("外部播放期间请保留 MoviePilot，观看进度不会自动同步", color = colors.textMuted, fontSize = 12.sp)
+            Text(strings.text("选择外部播放器"), color = colors.textPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text(strings.text("外部播放期间请保留 MoviePilot，观看进度不会自动同步"), color = colors.textMuted, fontSize = 12.sp)
             if (isPreparing) {
                 CircularProgressIndicator(color = colors.accent)
-                Text("正在准备播放…", color = colors.textMuted)
+                Text(strings.text("正在准备播放…"), color = colors.textMuted)
             } else {
                 errorText?.let { Text(it, color = colors.textMuted) }
                 Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = rememberSelection, onCheckedChange = { rememberSelection = it })
-                    Text("记住此播放器", color = colors.textPrimary)
+                    Text(strings.text("记住此播放器"), color = colors.textPrimary)
                 }
                 OutlinedButton(
                     modifier = Modifier.fillMaxWidth(),
                     onClick = { scope.launch { prepareAndLaunch() } },
                 ) { Text(if (prefs.preferredExternalPlayer.isBlank()) "继续到系统选择器" else "重新选择播放器") }
-                TextButton(onClick = { onFallback("已改用 App 内播放") }) { Text("改用 App 内播放") }
+                TextButton(onClick = { onFallback("已改用 App 内播放") }) { Text(strings.text("改用 App 内播放")) }
             }
         }
     }

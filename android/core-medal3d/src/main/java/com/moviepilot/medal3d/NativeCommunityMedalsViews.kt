@@ -1,5 +1,6 @@
 package com.moviepilot.medal3d
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import com.moviepilot.designsystem.moviePilotText
 import android.content.ClipData
 import android.content.ContentValues
@@ -186,7 +187,7 @@ fun NativeCommunityMedalsWidget(
                         .border(0.65.dp, champagne.copy(alpha = 0.42f), CircleShape)
                         .padding(horizontal = 8.dp, vertical = 2.5.dp),
                 ) {
-                    Text("$unseen 枚新解锁", color = champagneInk, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
+                    Text(moviePilotText("%@ 枚新解锁", "${unseen}"), color = champagneInk, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
             Spacer(Modifier.weight(1f))
@@ -240,6 +241,7 @@ private fun MedalDashboardTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val strings = rememberMoviePilotStrings()
     val context = LocalContext.current
     val colors = LocalMoviePilotColors.current
     val spec = record.spec
@@ -295,7 +297,7 @@ private fun MedalDashboardTile(
             } else if (isWorn) {
                 Icon(
                     imageVector = Icons.Rounded.Verified,
-                    contentDescription = "已佩戴",
+                    contentDescription = strings.text("已佩戴"),
                     tint = tone,
                     modifier = Modifier
                         .align(Alignment.TopEnd)
@@ -348,6 +350,7 @@ fun NativeCommunityMedalShowcaseOverlay(
     onDismiss: () -> Unit,
     onRefreshProfile: (suspend () -> CommunityProfile?)? = null,
 ) {
+    val strings = rememberMoviePilotStrings()
     val context = LocalContext.current
     val colors = LocalMoviePilotColors.current
     val scope = rememberCoroutineScope()
@@ -549,7 +552,7 @@ fun NativeCommunityMedalShowcaseOverlay(
                                                 persistHonorPosterBitmap(context, poster, activeRecord.key)
                                             }
                                             if (savedUri != null) {
-                                                noticeText = "已保存 1080×1350 荣誉海报至相册"
+                                                noticeText = strings.text("已保存 1080×1350 荣誉海报至相册")
                                                 runCatching {
                                                     val caption = "我在 MoviePilot 获得了「${spec?.name ?: activeRecord.key}」社区勋章！"
                                                     val shareIntent = Intent(Intent.ACTION_SEND).apply {
@@ -562,7 +565,7 @@ fun NativeCommunityMedalShowcaseOverlay(
                                                     context.startActivity(Intent.createChooser(shareIntent, "分享社区荣誉海报"))
                                                 }
                                             } else {
-                                                noticeText = "海报保存失败，请稍后重试"
+                                                noticeText = strings.text("海报保存失败，请稍后重试")
                                             }
                                         }
                                     }
@@ -587,7 +590,7 @@ fun NativeCommunityMedalShowcaseOverlay(
                     modifier = Modifier.size(38.dp).clickable(onClick = onDismiss),
                 ) {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Rounded.Close, contentDescription = "关闭", tint = colors.textPrimary, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Rounded.Close, contentDescription = strings.text("关闭"), tint = colors.textPrimary, modifier = Modifier.size(18.dp))
                     }
                 }
             }
@@ -826,6 +829,7 @@ private fun NativeCommunityMedalDetailSheet(
     onRefresh: () -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val context = LocalContext.current
     val colors = LocalMoviePilotColors.current
     val spec = record.spec
@@ -848,9 +852,9 @@ private fun NativeCommunityMedalDetailSheet(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("勋章详情", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Text(strings.text("勋章详情"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 Text(
-                    text = "完成",
+                    text = strings.text("完成"),
                     color = colors.accent,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -886,12 +890,12 @@ private fun NativeCommunityMedalDetailSheet(
             // 规则
             spec?.let {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("规则", color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text(strings.text("规则"), color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                     CinematicPanel(padding = 14.dp) {
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(it.rule, color = colors.textPrimary.copy(alpha = 0.90f), fontSize = 14.sp)
                             record.note?.takeIf { n -> n.isNotBlank() }?.let { note ->
-                                Text("贡献 · $note", color = tone, fontSize = 12.sp)
+                                Text(strings.text("贡献 · %@", "${note}"), color = tone, fontSize = 12.sp)
                             }
                         }
                     }
@@ -902,7 +906,7 @@ private fun NativeCommunityMedalDetailSheet(
             val progress = CommunityMedalCatalog.tierProgress(record)
             if (spec != null && progress != null) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("档位进度", color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text(strings.text("档位进度"), color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                     CinematicPanel(padding = 14.dp) {
                         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Canvas(modifier = Modifier.fillMaxWidth().height(16.dp)) {
@@ -960,20 +964,20 @@ private fun NativeCommunityMedalDetailSheet(
                 val repos = record.facts.repositories.sortedByDescending { it.effectiveCount }
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
-                        "已采纳贡献 ${CommunityMedalCatalog.formatCount(record.facts.total ?: 0)} 次",
+                        strings.text("已采纳贡献 %@ 次", "${CommunityMedalCatalog.formatCount(record.facts.total ?: 0)}"),
                         color = colors.textSecondary,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
                     CinematicPanel(padding = 14.dp) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("仅列出有贡献的仓库。同一仓库的 PR 与提交，只按其中较多的一项计算。", color = colors.textMuted, fontSize = 11.sp)
+                            Text(strings.text("仅列出有贡献的仓库。同一仓库的 PR 与提交，只按其中较多的一项计算。"), color = colors.textMuted, fontSize = 11.sp)
                             repos.forEach { repo ->
                                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                                     Column {
                                         Text(repo.repository, color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                                         Text(
-                                            "PR ${repo.mergedPRs} · 提交 ${repo.commits}",
+                                            strings.text("PR %@ · 提交 %@", "${repo.mergedPRs}", "${repo.commits}"),
                                             color = colors.textSecondary,
                                             fontSize = 11.sp,
                                         )
@@ -997,7 +1001,7 @@ private fun NativeCommunityMedalDetailSheet(
                 val visible = if (showAllPlugins) sorted else sorted.take(5)
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
-                        "累计安装 ${CommunityMedalCatalog.formatCount(record.facts.installs ?: 0)} 次",
+                        strings.text("累计安装 %@ 次", "${CommunityMedalCatalog.formatCount(record.facts.installs ?: 0)}"),
                         color = colors.textSecondary,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -1036,7 +1040,7 @@ private fun NativeCommunityMedalDetailSheet(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("数据来自 MoviePilot Wiki 社区荣誉名单。", color = colors.textSecondary, fontSize = 12.sp, modifier = Modifier.weight(1f))
+                    Text(strings.text("数据来自 MoviePilot Wiki 社区荣誉名单。"), color = colors.textSecondary, fontSize = 12.sp, modifier = Modifier.weight(1f))
                     Row(
                         modifier = Modifier
                             .clip(CircleShape)

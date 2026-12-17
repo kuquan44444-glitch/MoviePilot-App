@@ -1,5 +1,6 @@
 package com.moviepilot.media
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import com.moviepilot.media.subtitle.SubtitleFontStore
 import com.moviepilot.rustbridge.PlaybackChapterDto
 import android.app.Activity
@@ -3079,6 +3080,7 @@ private fun ResumeFromHistoryBanner(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val strings = rememberMoviePilotStrings()
     if (savedMs == null) return
     val colors = LocalMoviePilotColors.current
     Surface(
@@ -3094,7 +3096,7 @@ private fun ResumeFromHistoryBanner(
         ) {
             Icon(Icons.Rounded.Replay, contentDescription = null, tint = colors.accent, modifier = Modifier.size(16.dp))
             Text(
-                text = "已从 ${formatDurationMs(savedMs)} 继续播放",
+                text = moviePilotText("已从 %@ 继续播放", "${formatDurationMs(savedMs)}"),
                 color = Color.White,
                 fontSize = 12.5.sp,
                 fontWeight = FontWeight.Medium,
@@ -3105,7 +3107,7 @@ private fun ResumeFromHistoryBanner(
                 color = colors.accent,
             ) {
                 Text(
-                    text = "从头开始",
+                    text = strings.text("从头开始"),
                     color = colors.primaryButtonFg,
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.Bold,
@@ -3127,6 +3129,7 @@ private fun BlurayResumePrompt(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val strings = rememberMoviePilotStrings()
     if (savedMs == null) return
     val colors = LocalMoviePilotColors.current
     Surface(
@@ -3142,7 +3145,7 @@ private fun BlurayResumePrompt(
         ) {
             Icon(Icons.Rounded.Replay, contentDescription = null, tint = colors.accent, modifier = Modifier.size(16.dp))
             Text(
-                text = "上次看到 ${formatDurationMs(savedMs)}，是否继续播放？",
+                text = moviePilotText("上次看到 %@，是否继续播放？", "${formatDurationMs(savedMs)}"),
                 color = Color.White,
                 fontSize = 12.5.sp,
                 fontWeight = FontWeight.Medium,
@@ -3153,7 +3156,7 @@ private fun BlurayResumePrompt(
                 color = colors.accent,
             ) {
                 Text(
-                    text = "继续播放",
+                    text = strings.text("继续播放"),
                     color = colors.primaryButtonFg,
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.Bold,
@@ -3629,7 +3632,7 @@ private fun AudioTopBar(
                     )
                 }
                 DropdownMenuItem(
-                    text = { Text("播放速度 ($currentSpeedLabel)") },
+                    text = { Text(moviePilotText("播放速度 (%@)", "${currentSpeedLabel}")) },
                     leadingIcon = { Icon(Icons.Rounded.Speed, contentDescription = null) },
                     onClick = {
                         showMenu = false
@@ -4235,6 +4238,7 @@ private fun AudioQueueBottomSheet(
     onSelectTrack: (MediaPlaybackRequest) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     if (!visible) return
     val colors = LocalMoviePilotColors.current
     NativeGlassSheet(onDismissRequest = onDismiss) {
@@ -4246,7 +4250,7 @@ private fun AudioQueueBottomSheet(
         ) {
             val list = if (request.queue.isNotEmpty()) request.queue else listOf(request)
             Text(
-                text = "播放队列 (${list.size})",
+                text = strings.text("播放队列 (%@)", "${list.size}"),
                 color = colors.textPrimary,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
@@ -4298,6 +4302,7 @@ private fun NativeVideoPlayerStage(
     activity: Activity?,
     danmakuPrefs: DanmakuPreferencesStore,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val hostView = LocalView.current
     val cfg = LocalConfiguration.current
@@ -4593,7 +4598,7 @@ private fun NativeVideoPlayerStage(
         val engine = blurayMenuSession?.engine ?: return@LaunchedEffect
         engine.audioStream.collect { stream ->
             runBlurayTrackSwitch(
-                label = "正在切换音轨…",
+                label = strings.text("正在切换音轨…"),
                 // 轨道序号越界时 applyBdAudio 会直接返回，不暂停。
                 shouldRun = (stream - 1).coerceAtLeast(0) < session.mpvAudioTracks.size,
             ) { applyBdAudio(stream, "event") }
@@ -4603,7 +4608,7 @@ private fun NativeVideoPlayerStage(
         val engine = blurayMenuSession?.engine ?: return@LaunchedEffect
         engine.subtitleState.collect { (enabled, stream) ->
             runBlurayTrackSwitch(
-                label = "正在切换字幕…",
+                label = strings.text("正在切换字幕…"),
                 shouldRun = !willSkipBdSubtitle(enabled, stream),
             ) { applyBdSubtitle(enabled, stream, "event") }
         }
@@ -5529,6 +5534,7 @@ private fun BlurayVirtualRemote(
     onCollapse: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
+    val strings = rememberMoviePilotStrings()
     if (!visible) return
     val ui = controller.ui
     if (session != null) {
@@ -5583,7 +5589,7 @@ private fun BlurayVirtualRemote(
         ) {
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = "虚拟遥控器",
+                    text = strings.text("虚拟遥控器"),
                     color = Color.White,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -5878,7 +5884,7 @@ private fun VideoTopBarOverlay(
             if (isLandscape && !request.blurayMenuMode && !menuOverlayVisible) {
                 VideoIconButton(
                     icon = videoResizeModeIcon(ui.resizeModeIndex),
-                    label = "画面比例 · $resizeModeLabel",
+                    label = moviePilotText("画面比例 · %@", "${resizeModeLabel}"),
                     onClick = { cycleVideoResizeMode(controller) },
                     tint = if (ui.resizeModeIndex == 0) Color.White else Color(0xFF4DD0E1),
                 )
@@ -5976,7 +5982,7 @@ private fun VideoTopBarOverlay(
                         }
                     }
                     val routeSummary = if (request.server.isNotBlank()) formatPlaybackRouteSummary(session.currentRouteKind) else null
-                    if (routeSummary != null) DropdownMenuItem(text = { Text("播放方式 · $routeSummary") }, enabled = false, onClick = {})
+                    if (routeSummary != null) DropdownMenuItem(text = { Text(moviePilotText("播放方式 · %@", "${routeSummary}")) }, enabled = false, onClick = {})
                 }
             }
         }
@@ -6208,6 +6214,7 @@ private fun VideoUpNextCardOverlay(
     onCancelUpNext: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     AnimatedVisibility(
         visible = visible,
@@ -6231,7 +6238,7 @@ private fun VideoUpNextCardOverlay(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Text(
-                        text = "即将播放下一集 · ${nextEp.title}",
+                        text = moviePilotText("即将播放下一集 · %@", "${nextEp.title}"),
                         color = Color.White,
                         fontSize = 13.5.sp,
                         fontWeight = FontWeight.Bold,
@@ -6262,7 +6269,7 @@ private fun VideoUpNextCardOverlay(
                             color = Color.White.copy(alpha = 0.14f),
                         ) {
                             Text(
-                                text = "取消",
+                                text = strings.text("取消"),
                                 color = Color.White.copy(alpha = 0.90f),
                                 fontSize = 12.5.sp,
                                 fontWeight = FontWeight.Medium,
@@ -7559,6 +7566,7 @@ private fun CastOptionsBottomSheet(
     controller: PlayerRuntimeController,
     onDismiss: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     if (!visible) return
     val colors = LocalMoviePilotColors.current
     val request = controller.request
@@ -7572,13 +7580,13 @@ private fun CastOptionsBottomSheet(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
-                text = "投屏与输出设备",
+                text = strings.text("投屏与输出设备"),
                 color = colors.textPrimary,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
             )
             Text(
-                text = "使用系统无线显示或选择音频输出设备。",
+                text = strings.text("使用系统无线显示或选择音频输出设备。"),
                 color = colors.textSecondary,
                 fontSize = 12.5.sp,
             )

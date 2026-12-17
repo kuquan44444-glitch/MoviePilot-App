@@ -1,5 +1,6 @@
 package com.moviepilot.pluginhost.runtime
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color as AndroidColor
@@ -1105,6 +1106,7 @@ fun AndroidAgentPetPickerSheet(
     repository: MoviePilotRepository,
     onDismiss: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val scope = rememberCoroutineScope()
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -1146,7 +1148,7 @@ fun AndroidAgentPetPickerSheet(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    text = "取消",
+                    text = strings.text("取消"),
                     fontSize = 15.sp,
                     color = colors.textSecondary,
                     modifier = Modifier
@@ -1159,12 +1161,12 @@ fun AndroidAgentPetPickerSheet(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Icon(Icons.Rounded.AutoAwesome, contentDescription = null, tint = colors.accent, modifier = Modifier.size(18.dp))
-                    Text("更换助手形象", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
+                    Text(strings.text("更换助手形象"), fontSize = 17.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
                     IconButton(
                         onClick = { scope.launch { AndroidAgentPetManager.refresh(repository, clearFailures = true) } },
                         modifier = Modifier.size(30.dp),
                     ) {
-                        Icon(Icons.Rounded.Refresh, contentDescription = "刷新", tint = colors.textSecondary, modifier = Modifier.size(17.dp))
+                        Icon(Icons.Rounded.Refresh, contentDescription = strings.text("刷新"), tint = colors.textSecondary, modifier = Modifier.size(17.dp))
                     }
                 }
                 Text(
@@ -1208,8 +1210,8 @@ fun AndroidAgentPetPickerSheet(
                     item(key = "follow-default") {
                         val defName = AndroidAgentPetManager.adminDefaultDeclaration?.name ?: "内置机器人"
                         PetPickerRowCard(
-                            title = "跟随默认（$defName）",
-                            subtitle = "使用管理员配置的默认助手形象",
+                            title = strings.text("跟随默认（%@）", "${defName}"),
+                            subtitle = strings.text("使用管理员配置的默认助手形象"),
                             badge = "系统默认",
                             previewUrl = null,
                             selected = draftSelection == AgentPetSelection.FollowDefault,
@@ -1224,8 +1226,8 @@ fun AndroidAgentPetPickerSheet(
                     val isBuiltinSelected = draftSelection == AgentPetSelection.Builtin ||
                         (draftSelection == AgentPetSelection.FollowDefault && AndroidAgentPetManager.adminDefaultPetId.isBlank())
                     PetPickerRowCard(
-                        title = "内置机器人",
-                        subtitle = "原生绘制，支持贴边探头、呼吸眨眼与 16 种动作，零额外内存",
+                        title = strings.text("内置机器人"),
+                        subtitle = strings.text("原生绘制，支持贴边探头、呼吸眨眼与 16 种动作，零额外内存"),
                         badge = "原生",
                         previewUrl = null,
                         selected = isBuiltinSelected,
@@ -1246,7 +1248,7 @@ fun AndroidAgentPetPickerSheet(
                         ) {
                             CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = colors.accent)
                             Spacer(Modifier.size(10.dp))
-                            Text("正在加载插件形象…", fontSize = 13.sp, color = colors.textSecondary)
+                            Text(strings.text("正在加载插件形象…"), fontSize = 13.sp, color = colors.textSecondary)
                         }
                     }
                 } else {
@@ -1283,6 +1285,7 @@ private fun PetPickerRowCard(
     selected: Boolean,
     onClick: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     CinematicPanel(
         padding = 12.dp,
@@ -1337,7 +1340,7 @@ private fun PetPickerRowCard(
                 Text(subtitle, fontSize = 12.sp, color = colors.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             if (selected) {
-                Icon(Icons.Rounded.CheckCircle, contentDescription = "已选中", tint = colors.accent, modifier = Modifier.size(22.dp))
+                Icon(Icons.Rounded.CheckCircle, contentDescription = strings.text("已选中"), tint = colors.accent, modifier = Modifier.size(22.dp))
             }
         }
     }
