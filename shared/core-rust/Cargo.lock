@@ -952,6 +952,7 @@ dependencies = [
 name = "mp-core-plugin"
 version = "2.1.4"
 dependencies = [
+ "mp-core-model",
  "serde",
  "serde_json",
  "thiserror",
