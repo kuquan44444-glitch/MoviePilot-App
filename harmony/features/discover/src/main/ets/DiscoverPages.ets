@@ -3020,7 +3020,7 @@ export struct HarmonyGlobalSearchPage {
                 .fontSize(18)
                 .fontColor([mpSecondaryText(this.isDark)])
                 .margin({ left: 8 })
-              TextInput({ placeholder: '搜索媒体、媒体库、人物或合集…', text: this.query })
+              TextInput({ placeholder: harmonyText(this.locale, this.getUIContext(), '搜索媒体、媒体库、人物或合集…'), text: this.query })
                 .layoutWeight(1)
                 .fontColor(mpPrimaryText(this.isDark))
                 .placeholderColor(mpSecondaryText(this.isDark))

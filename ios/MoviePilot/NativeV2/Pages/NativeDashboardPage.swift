@@ -531,7 +531,7 @@ struct NativeDashboardPage: View {
       repeating: GridItem(.flexible(), spacing: 12, alignment: .top),
       count: metricColumnsCount)
     return VStack(alignment: .leading, spacing: 10) {
-      sectionTitle("媒体库统计", detail: "本月入库")
+      sectionTitle("媒体库统计", detail: L10n.text("本月入库"))
       LazyVGrid(columns: columns, alignment: .leading, spacing: 12) {
         metricCard(
           title: L10n.text("电影"), count: values.movieCount, added: values.movieCountMonth,
@@ -805,7 +805,7 @@ struct NativeDashboardPage: View {
 
   private var cpuSummary: some View {
     VStack(alignment: .leading, spacing: 10) {
-      sectionTitle("CPU 占用", detail: "每 5 秒刷新")
+      sectionTitle("CPU 占用", detail: L10n.text("每 5 秒刷新"))
       CinematicPanel(padding: 15) {
         NativeDashboardCPUContent(model: realtime)
       }
@@ -829,7 +829,7 @@ struct NativeDashboardPage: View {
 
   private var networkSummary: some View {
     VStack(alignment: .leading, spacing: 10) {
-      sectionTitle("实时网络", detail: "主机吞吐")
+      sectionTitle("实时网络", detail: L10n.text("主机吞吐"))
       CinematicPanel(padding: 15) {
         NativeDashboardNetworkContent(model: realtime)
       }
@@ -899,7 +899,7 @@ struct NativeDashboardPage: View {
       if values.isEmpty {
         CinematicPanel(padding: 14) {
           VStack(alignment: .leading, spacing: 8) {
-            Label("暂时没有后台服务", systemImage: "checkmark.circle")
+            Label(L10n.text("暂时没有后台服务"), systemImage: "checkmark.circle")
               .foregroundStyle(.secondary)
               .frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
             if scheduleCoordinator.refreshFailed { scheduleRefreshRetryButton }
@@ -950,7 +950,7 @@ struct NativeDashboardPage: View {
       sectionTitle("后台服务", detail: L10n.text("更新失败"))
       CinematicPanel(padding: 14) {
         VStack(alignment: .leading, spacing: 8) {
-          Label("暂时无法获取后台服务", systemImage: "exclamationmark.triangle.fill")
+          Label(L10n.text("暂时无法获取后台服务"), systemImage: "exclamationmark.triangle.fill")
             .foregroundStyle(NativeTheme.warning)
             .frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
           scheduleRefreshRetryButton
@@ -972,7 +972,7 @@ struct NativeDashboardPage: View {
     if scheduleCoordinator.refreshFailed {
       return scheduleCoordinator.schedules == nil ? "更新失败" : "更新失败，显示缓存"
     }
-    return "已更新"
+    return L10n.text("已更新")
   }
 
   /// 后台服务请求失败时允许只重试该卡片，不重新加载整页数据。
@@ -980,7 +980,7 @@ struct NativeDashboardPage: View {
     Button {
       Task { await scheduleCoordinator.refresh(force: true) }
     } label: {
-      Label("重试更新后台服务", systemImage: "arrow.clockwise")
+      Label(L10n.text("重试更新后台服务"), systemImage: "arrow.clockwise")
         .font(.caption.weight(.medium))
         .frame(minHeight: 34)
     }
@@ -1085,7 +1085,7 @@ struct NativeDashboardPage: View {
   private var errorPanel: some View {
     CinematicPanel(padding: 14) {
       VStack(alignment: .leading, spacing: 8) {
-        Label("部分仪表盘数据无法更新", systemImage: "exclamationmark.triangle.fill")
+        Label(L10n.text("部分仪表盘数据无法更新"), systemImage: "exclamationmark.triangle.fill")
           .font(.headline)
           .foregroundStyle(NativeTheme.warning)
         Text(failedSections.formatted(.list(type: .and)))
@@ -1111,7 +1111,7 @@ struct NativeDashboardPage: View {
   private var loadingIndicator: some View {
     HStack(spacing: 10) {
       ProgressView().tint(.primary)
-      Text("正在更新仪表盘…").font(.caption).foregroundStyle(.secondary)
+      Text(L10n.text("正在更新仪表盘…")).font(.caption).foregroundStyle(.secondary)
     }
     .frame(maxWidth: .infinity, alignment: .center)
     .padding(.vertical, 10)
@@ -1609,10 +1609,10 @@ private struct NativeDashboardDownloaderRates: View {
     if let dl = model.downloader {
       HStack(spacing: 12) {
         NativeDashboardSpeedTile(
-          title: "实时下载", value: model.down.value.map(NativeDashboardPage.speedText) ?? "—",
+          title: L10n.text("实时下载"), value: model.down.value.map(NativeDashboardPage.speedText) ?? "—",
           symbol: "arrow.down.circle.fill", tint: NativeTheme.success, status: model.down.status)
         NativeDashboardSpeedTile(
-          title: "实时上传", value: model.up.value.map(NativeDashboardPage.speedText) ?? "—",
+          title: L10n.text("实时上传"), value: model.up.value.map(NativeDashboardPage.speedText) ?? "—",
           symbol: "arrow.up.circle.fill", tint: NativeTheme.info, status: model.up.status)
       }
       if dl.downloadSizeValue != nil || dl.uploadSizeValue != nil || dl.freeSpace > 0 {
@@ -1768,10 +1768,10 @@ private struct NativeDashboardNetworkContent: View {
     VStack(alignment: .leading, spacing: 10) {
       HStack(spacing: 12) {
         NativeDashboardSpeedTile(
-          title: "下行速率", value: NativeDashboardPage.speedText(latest.down),
+          title: L10n.text("下行速率"), value: NativeDashboardPage.speedText(latest.down),
           symbol: "arrow.down.circle.fill", tint: NativeTheme.success)
         NativeDashboardSpeedTile(
-          title: "上行速率", value: NativeDashboardPage.speedText(latest.up),
+          title: L10n.text("上行速率"), value: NativeDashboardPage.speedText(latest.up),
           symbol: "arrow.up.circle.fill", tint: NativeTheme.info)
       }
       ZStack {
@@ -2105,7 +2105,7 @@ private struct NativeDashboardDownloadTask: Decodable, Sendable, Identifiable {
     case "checkingdl", "checkingup", "checkingresumedata", "checking", "check":
       return L10n.text("校验中")
     case "moving":
-      return "移动中"
+      return L10n.text("移动中")
     case "error", "missingfiles":
       return L10n.text("出错")
     case "unknown":
@@ -2298,13 +2298,13 @@ private struct NativeDashboardWidgetConfig: Identifiable, Codable, Equatable, Se
     NativeDashboardWidgetConfig(
       id: "memory", title: L10n.text("内存占用"), symbol: "memorychip", enabled: true),
     NativeDashboardWidgetConfig(
-      id: "network", title: "实时网络", symbol: "network", enabled: true),
+      id: "network", title: L10n.text("实时网络"), symbol: "network", enabled: true),
     NativeDashboardWidgetConfig(
       id: "transferTrend", title: L10n.text("整理趋势"), symbol: "chart.bar.fill", enabled: true),
     NativeDashboardWidgetConfig(
       id: "schedules", title: L10n.text("后台服务"), symbol: "clock.arrow.2.circlepath", enabled: true),
     NativeDashboardWidgetConfig(
-      id: "systemInfo", title: "系统信息", symbol: "info.circle", enabled: false),
+      id: "systemInfo", title: L10n.text("系统信息"), symbol: "info.circle", enabled: false),
   ]
 
   /// 仅恢复本次可用的组件，避免旧编排重新引入无法渲染的卡片。
@@ -2408,11 +2408,11 @@ private struct NativeDashboardWidgetsSheet: View {
               items.move(fromOffsets: source, toOffset: destination)
             }
           } header: {
-            Text("开启或拖动调整组件顺序")
+            Text(L10n.text("开启或拖动调整组件顺序"))
               .font(.footnote)
               .foregroundStyle(.secondary)
           } footer: {
-            Text("隐藏的组件不会在「我的」仪表盘中显示，可随时重新开启。")
+            Text(L10n.text("隐藏的组件不会在「我的」仪表盘中显示，可随时重新开启。"))
               .font(.caption)
               .foregroundStyle(.secondary)
           }

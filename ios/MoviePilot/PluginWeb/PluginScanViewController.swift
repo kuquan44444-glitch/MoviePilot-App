@@ -45,17 +45,17 @@ final class PluginScanViewController: UIViewController {
       presenter.viewIfLoaded?.window?.windowScene?.activationState == .foregroundActive,
       presenter.presentedViewController == nil, !presenter.isBeingPresented,
       !presenter.isBeingDismissed
-    else { throw PluginDeviceScanFailure("SCAN_BUSY", 409, "当前宿主无法呈现扫码器") }
+    else { throw PluginDeviceScanFailure("SCAN_BUSY", 409, L10n.text("当前宿主无法呈现扫码器")) }
     var ancestor = presenter.parent
     while let current = ancestor {
       guard !current.isBeingPresented, !current.isBeingDismissed else {
-        throw PluginDeviceScanFailure("SCAN_BUSY", 409, "当前宿主正在切换界面")
+        throw PluginDeviceScanFailure("SCAN_BUSY", 409, L10n.text("当前宿主正在切换界面"))
       }
       if let modal = current.presentedViewController {
         var descendant: UIViewController? = presenter
         while descendant != nil, descendant !== modal { descendant = descendant?.parent }
         guard descendant != nil else {
-          throw PluginDeviceScanFailure("SCAN_BUSY", 409, "当前宿主存在系统弹窗")
+          throw PluginDeviceScanFailure("SCAN_BUSY", 409, L10n.text("当前宿主存在系统弹窗"))
         }
       }
       ancestor = current.parent

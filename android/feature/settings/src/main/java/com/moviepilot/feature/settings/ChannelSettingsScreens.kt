@@ -350,7 +350,7 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
                 editorTarget?.first?.let { previous ->
                     if (loaded.connections.none { it.id == previous.id && it.identityNamespace == previous.identityNamespace }) {
                         editorTarget = null
-                        snackbar?.showSnackbar("连接已变化，请重新打开")
+                        snackbar?.showSnackbar(moviePilotText("连接已变化，请重新打开"))
                     }
                 }
                 if (!openConnectionId.isNullOrBlank()) {
@@ -450,7 +450,7 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
             ) {
                 item(key = "add_connection") {
                     NativeAdaptivePill(
-                        title = "新增渠道连接",
+                        title = moviePilotText("新增渠道连接"),
                         selected = true,
                         icon = Icons.Rounded.Add,
                         onClick = { showAddSheet = true },
@@ -461,7 +461,7 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
                     item(key = "load_error") {
                         CinematicPanel(padding = 18.dp) {
                             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                                Text("加载通知渠道设置失败", color = colors.danger, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                Text(moviePilotText("加载通知渠道设置失败"), color = colors.danger, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                                 Text(loadError.orEmpty(), color = colors.textSecondary, fontSize = 13.sp)
                                 Button(
                                     onClick = {
@@ -478,9 +478,9 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
                     item(key = "empty") {
                         CinematicPanel(padding = 20.dp) {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text("暂未配置通知渠道连接", color = colors.textPrimary, fontSize = 15.5.sp, fontWeight = FontWeight.Bold)
+                                Text(moviePilotText("暂未配置通知渠道连接"), color = colors.textPrimary, fontSize = 15.5.sp, fontWeight = FontWeight.Bold)
                                 Text(
-                                    "点击右上角「+」即可新增企业微信、微信、Telegram、飞书、Slack、Discord、钉钉、QQ 机器人、App 推送等渠道。",
+                                    moviePilotText("点击右上角「+」即可新增企业微信、微信、Telegram、飞书、Slack、Discord、钉钉、QQ 机器人、App 推送等渠道。"),
                                     color = colors.textSecondary,
                                     fontSize = 13.sp,
                                 )
@@ -537,7 +537,7 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
                                             onClick = { menuOpen = true },
                                             modifier = Modifier.size(34.dp),
                                         ) {
-                                            Icon(Icons.Rounded.MoreVert, contentDescription = "渠道菜单", tint = colors.textSecondary, modifier = Modifier.size(20.dp))
+                                            Icon(Icons.Rounded.MoreVert, contentDescription = moviePilotText("渠道菜单"), tint = colors.textSecondary, modifier = Modifier.size(20.dp))
                                         }
                                         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                                             DropdownMenuItem(
@@ -583,7 +583,7 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
                                             }
                                             if (currentSettings.canDeleteConnections) {
                                                 DropdownMenuItem(
-                                                    text = { Text("删除连接", color = colors.danger) },
+                                                    text = { Text(moviePilotText("删除连接"), color = colors.danger) },
                                                     onClick = {
                                                         menuOpen = false
                                                         requestDeleteConnection(conn)
@@ -682,11 +682,11 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
     if (loadingDeleteRefs) {
         AlertDialog(
             onDismissRequest = {},
-            title = { Text("正在检查连接引用…") },
+            title = { Text(moviePilotText("正在检查连接引用…")) },
             text = {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-                    Text("正在读取该连接关联的授权成员与任务数…")
+                    Text(moviePilotText("正在读取该连接关联的授权成员与任务数…"))
                 }
             },
             confirmButton = {},
@@ -1236,7 +1236,7 @@ private fun ChannelEditorSheet(
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Icon(Icons.Rounded.Warning, contentDescription = null, tint = colors.danger, modifier = Modifier.size(18.dp))
                                 Text(
-                                    "当前连接凭据身份待核验，收发已暂停。请在下方输入最新凭据完成核验轮换。",
+                                    moviePilotText("当前连接凭据身份待核验，收发已暂停。请在下方输入最新凭据完成核验轮换。"),
                                     color = colors.danger,
                                     fontSize = 12.5.sp,
                                 )
@@ -1244,17 +1244,17 @@ private fun ChannelEditorSheet(
                         }
                     }
 
-                    NativeFormSection(title = "基础状态") {
+                    NativeFormSection(title = moviePilotText("基础状态")) {
                         NativeFormInputRow(
                             label = moviePilotText("连接名称"),
                             value = connName,
                             onValueChange = { connName = it },
-                            placeholder = "输入连接名称",
+                            placeholder = moviePilotText("输入连接名称"),
                         )
                         NativeFormDivider()
                         NativeFormToggleRow(
                             label = moviePilotText("启用此共享连接"),
-                            subtitle = "关闭后将同时暂停该连接的通知投递和机器人交互",
+                            subtitle = moviePilotText("关闭后将同时暂停该连接的通知投递和机器人交互"),
                             checked = connEnabled,
                             onCheckedChange = { connEnabled = it },
                         )
@@ -1270,7 +1270,7 @@ private fun ChannelEditorSheet(
                             providerConnectionFields(latestConn.provider, connWechatMode)
                         }
                         if (fields.isNotEmpty()) {
-                            NativeFormSection(title = "平台连接配置") {
+                            NativeFormSection(title = moviePilotText("平台连接配置")) {
                                 fields.forEachIndexed { fIdx, spec ->
                                     if (fIdx > 0) NativeFormDivider()
                                     val editable = settings.canEditProviderConfig && spec.key in editableSet
@@ -1313,9 +1313,9 @@ private fun ChannelEditorSheet(
                         }
 
                         if (capabilities.inboundToken) {
-                            NativeFormSection(title = "回调入站令牌") {
+                            NativeFormSection(title = moviePilotText("回调入站令牌")) {
                                 NativeFormInputRow(
-                                    label = "入站令牌",
+                                    label = moviePilotText("入站令牌"),
                                     subtitle = if (latestConn.inboundTokenConfigured) "已配置，留空保持不变（32~256 字符）" else "可选，设置 32~256 字符专用回调令牌",
                                     value = inboundToken,
                                     onValueChange = { inboundToken = it },
@@ -1329,12 +1329,12 @@ private fun ChannelEditorSheet(
 
                     // 凭据同身份核验与轮换
                     if (latestConn.canRotateCredential) {
-                        NativeFormSection(title = "凭据核验与轮换") {
+                        NativeFormSection(title = moviePilotText("凭据核验与轮换")) {
                             NativeFormInputRow(
-                                label = "新平台凭据",
+                                label = moviePilotText("新平台凭据"),
                                 value = rotateSecret,
                                 onValueChange = { rotateSecret = it },
-                                placeholder = "输入新 Token / Secret 以核验轮换",
+                                placeholder = moviePilotText("输入新 Token / Secret 以核验轮换"),
                                 isPassword = true,
                                 monospace = true,
                             )
@@ -1479,10 +1479,10 @@ private fun ChannelEditorSheet(
                             ?: capabilities.targetKinds.takeIf { it.isNotEmpty() }
                             ?: listOf("bound", "user", "conversation")
                     }
-                    NativeFormSection(title = "事件通知开关") {
+                    NativeFormSection(title = moviePilotText("事件通知开关")) {
                         NativeFormToggleRow(
-                            label = "开启事件消息通知",
-                            subtitle = "仅控制事件推送，不影响机器人指令回复",
+                            label = moviePilotText("开启事件消息通知"),
+                            subtitle = moviePilotText("仅控制事件推送，不影响机器人指令回复"),
                             checked = routeEnabled,
                             onCheckedChange = { routeEnabled = it },
                         )
@@ -1517,7 +1517,7 @@ private fun ChannelEditorSheet(
 
                         if (routeRules.isEmpty()) {
                             CinematicPanel(padding = 14.dp, showsShadow = false) {
-                                Text("暂无事件投递规则，点击「新增规则」添加接收对象与消息类型。", color = colors.textSecondary, fontSize = 12.5.sp)
+                                Text(moviePilotText("暂无事件投递规则，点击「新增规则」添加接收对象与消息类型。"), color = colors.textSecondary, fontSize = 12.5.sp)
                             }
                         } else {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1564,13 +1564,13 @@ private fun ChannelEditorSheet(
                                                     colors = SwitchDefaults.colors(checkedThumbColor = colors.primaryButtonFg, checkedTrackColor = colors.accent),
                                                 )
                                                 IconButton(onClick = { editingNotifRule = idx to rule }, modifier = Modifier.size(32.dp)) {
-                                                    Icon(Icons.Rounded.Edit, contentDescription = "编辑规则", tint = colors.accent, modifier = Modifier.size(18.dp))
+                                                    Icon(Icons.Rounded.Edit, contentDescription = moviePilotText("编辑规则"), tint = colors.accent, modifier = Modifier.size(18.dp))
                                                 }
                                                 IconButton(
                                                     onClick = { routeRules = routeRules.toMutableList().also { it.removeAt(idx) } },
                                                     modifier = Modifier.size(32.dp),
                                                 ) {
-                                                    Icon(Icons.Rounded.Delete, contentDescription = "删除规则", tint = colors.danger, modifier = Modifier.size(18.dp))
+                                                    Icon(Icons.Rounded.Delete, contentDescription = moviePilotText("删除规则"), tint = colors.danger, modifier = Modifier.size(18.dp))
                                                 }
                                             }
                                             val visibleTypes = rule.messageTypes.filter { resourceSearchEnabled || it != "站点" }
@@ -1585,7 +1585,7 @@ private fun ChannelEditorSheet(
                             }
                         }
                     } else {
-                        Text("推送消息类型（多选）", color = colors.textSecondary, fontSize = 12.5.sp)
+                        Text(moviePilotText("推送消息类型（多选）"), color = colors.textSecondary, fontSize = 12.5.sp)
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             ALL_NOTIFICATION_MESSAGE_TYPES.filter { resourceSearchEnabled || it != "站点" }.forEach { mt ->
                                 val selected = mt in routeMessageTypes
@@ -1649,16 +1649,16 @@ private fun ChannelEditorSheet(
                     }
                     val admissionUsesRules = admission in setOf("manual_rules", "rules")
 
-                    NativeFormSection(title = "机器人交互") {
+                    NativeFormSection(title = moviePilotText("机器人交互")) {
                         NativeFormToggleRow(
-                            label = "开启机器人交互",
-                            subtitle = "按准入策略开放搜索、订阅、下载和 AI 对话",
+                            label = moviePilotText("开启机器人交互"),
+                            subtitle = moviePilotText("按准入策略开放搜索、订阅、下载和 AI 对话"),
                             checked = interEnabled,
                             onCheckedChange = { interEnabled = it },
                         )
                     }
 
-                    Text("首次使用准入策略", color = colors.textSecondary, fontSize = 12.5.sp)
+                    Text(moviePilotText("首次使用准入策略"), color = colors.textSecondary, fontSize = 12.5.sp)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         allowedAdmissionModes.forEach { mode ->
                             NativeAdaptivePill(
@@ -1703,7 +1703,7 @@ private fun ChannelEditorSheet(
                         }
                         if (admissionRules.isEmpty()) {
                             CinematicPanel(padding = 12.dp, showsShadow = false) {
-                                Text("暂无准入规则，点击「新增规则」按用户、群组或私聊授予权限。", color = colors.textSecondary, fontSize = 12.5.sp)
+                                Text(moviePilotText("暂无准入规则，点击「新增规则」按用户、群组或私聊授予权限。"), color = colors.textSecondary, fontSize = 12.5.sp)
                             }
                         } else {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1746,7 +1746,7 @@ private fun ChannelEditorSheet(
                         }
                     }
 
-                    Text("搜索命中自动择优下载", color = colors.textSecondary, fontSize = 12.5.sp)
+                    Text(moviePilotText("搜索命中自动择优下载"), color = colors.textSecondary, fontSize = 12.5.sp)
                     NativeSegmentedControl(
                         options = listOf("关闭", "按指定规则", "全部自动择优"),
                         selectedIndex = when (autoDownload) {
@@ -1793,7 +1793,7 @@ private fun ChannelEditorSheet(
                         }
                         if (autoDownloadRules.isEmpty()) {
                             CinematicPanel(padding = 12.dp, showsShadow = false) {
-                                Text("暂无自动下载匹配规则。", color = colors.textSecondary, fontSize = 12.5.sp)
+                                Text(moviePilotText("暂无自动下载匹配规则。"), color = colors.textSecondary, fontSize = 12.5.sp)
                             }
                         } else {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1833,13 +1833,13 @@ private fun ChannelEditorSheet(
 
                     // Discord 专属平台交互扩展：command_guild_id
                     if (capabilities.interactionForm == "discord-command" || latestConn.provider == "discord") {
-                        NativeFormSection(title = "Discord 指令作用域") {
+                        NativeFormSection(title = moviePilotText("Discord 指令作用域")) {
                             NativeFormInputRow(
                                 label = moviePilotText("服务器 Guild ID"),
-                                subtitle = "留空则注册全局斜杠指令；填写后仅在指定服务器即时生效",
+                                subtitle = moviePilotText("留空则注册全局斜杠指令；填写后仅在指定服务器即时生效"),
                                 value = discordGuildId,
                                 onValueChange = { discordGuildId = it.filter(Char::isDigit) },
-                                placeholder = "可选数字 Guild ID",
+                                placeholder = moviePilotText("可选数字 Guild ID"),
                                 monospace = true,
                             )
                         }
@@ -1898,7 +1898,7 @@ private fun ChannelEditorSheet(
     pendingDiscardAdmission?.let { nextMode ->
         AlertDialog(
             onDismissRequest = { pendingDiscardAdmission = null },
-            title = { Text("切换准入策略") },
+            title = { Text(moviePilotText("切换准入策略")) },
             text = { Text("切换到「${admissionModeLabel(nextMode)}」将清空当前的 ${admissionRules.size} 条准入规则，是否继续？") },
             confirmButton = {
                 TextButton(onClick = {
@@ -1914,7 +1914,7 @@ private fun ChannelEditorSheet(
     pendingDiscardDownload?.let { nextMode ->
         AlertDialog(
             onDismissRequest = { pendingDiscardDownload = null },
-            title = { Text("切换自动下载模式") },
+            title = { Text(moviePilotText("切换自动下载模式")) },
             text = { Text("切换到「${autoDownloadModeLabel(nextMode)}」将清空当前的 ${autoDownloadRules.size} 条自动下载规则，是否继续？") },
             confirmButton = {
                 TextButton(onClick = {
@@ -2069,7 +2069,7 @@ private fun WechatClawBotLoginPanel(
     CinematicPanel(padding = 14.dp, showsShadow = false) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
-                Text("微信扫码登录状态", color = colors.textPrimary, fontSize = 14.5.sp, fontWeight = FontWeight.Bold)
+                Text(moviePilotText("微信扫码登录状态"), color = colors.textPrimary, fontSize = 14.5.sp, fontWeight = FontWeight.Bold)
                 NativeAdaptiveBadge(
                     text = if (connected) "已连接" else "待扫码",
                     tint = if (connected) colors.success else colors.warning,
@@ -2105,11 +2105,11 @@ private fun WechatClawBotLoginPanel(
                     },
                     shape = CircleShape,
                     modifier = Modifier.fillMaxWidth().height(44.dp),
-                ) { Text("退出当前微信登录") }
+                ) { Text(moviePilotText("退出当前微信登录")) }
             } else {
                 if (isDirectImageUrl(qrcodeUrl)) {
                     Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        NativeQrImageBox(imageSource = qrcodeUrl, contentDescription = "微信登录二维码")
+                        NativeQrImageBox(imageSource = qrcodeUrl, contentDescription = moviePilotText("微信登录二维码"))
                     }
                 } else if (resolvedLink.isNotBlank()) {
                     Text(
@@ -2119,7 +2119,7 @@ private fun WechatClawBotLoginPanel(
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         NativeAdaptivePill(
-                            title = "打开授权链接",
+                            title = moviePilotText("打开授权链接"),
                             selected = true,
                             icon = Icons.AutoMirrored.Rounded.OpenInNew,
                             onClick = {
@@ -2127,7 +2127,7 @@ private fun WechatClawBotLoginPanel(
                             },
                         )
                         NativeAdaptivePill(
-                            title = "复制链接",
+                            title = moviePilotText("复制链接"),
                             selected = false,
                             icon = Icons.Rounded.ContentCopy,
                             onClick = {
@@ -2164,7 +2164,7 @@ private fun WechatClawBotLoginPanel(
                 ) {
                     Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text("刷新登录二维码")
+                    Text(moviePilotText("刷新登录二维码"))
                 }
             }
             statusError?.let { Text(it, color = colors.danger, fontSize = 12.sp) }

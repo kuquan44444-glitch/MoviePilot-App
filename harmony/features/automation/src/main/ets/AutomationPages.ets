@@ -278,11 +278,11 @@ export struct HarmonyWorkflowCanvasPage {
 
   private stateLabel(state: string): string {
     const st = (state || '').toUpperCase();
-    if (st === 'R') { return '运行中'; }
+    if (st === 'R') { return harmonyText(this.locale, this.getUIContext(), '运行中'); }
     if (st === 'S') { return harmonyText(this.locale, this.getUIContext(), '已完成'); }
     if (st === 'F') { return harmonyText(this.locale, this.getUIContext(), '失败'); }
     if (st === 'P' || st === 'PAUSE' || st === 'STOP') { return harmonyText(this.locale, this.getUIContext(), '已停用'); }
-    return '待触发';
+    return harmonyText(this.locale, this.getUIContext(), '待触发');
   }
 
   private stateColor(state: string): string {
@@ -917,16 +917,16 @@ export struct HarmonyWorkflowCanvasPage {
           CinematicPanel({ panelPadding: 0, cornerRadius: 16 }) {
             Column() {
               HarmonyFormInputRow({
-                label: '工作流名称',
+                label: harmonyText(this.locale, this.getUIContext(), '工作流名称'),
                 value: this.wfEditName,
-                placeholder: '例如：自动订阅清洗',
+                placeholder: harmonyText(this.locale, this.getUIContext(), '例如：自动订阅清洗'),
                 onChange: (v: string) => { this.wfEditName = v; }
               })
               HarmonyFormDivider()
               HarmonyFormInputRow({
                 label: harmonyText(this.locale, this.getUIContext(), '描述'),
                 value: this.wfEditDesc,
-                placeholder: '可选，说明该工作流用途',
+                placeholder: harmonyText(this.locale, this.getUIContext(), '可选，说明该工作流用途'),
                 onChange: (v: string) => { this.wfEditDesc = v; }
               })
             }.width('100%')
@@ -937,7 +937,7 @@ export struct HarmonyWorkflowCanvasPage {
             Column() {
               Row({ space: 8 }) {
                 NativeAdaptivePill({
-                  title: '定时调度',
+                  title: harmonyText(this.locale, this.getUIContext(), '定时调度'),
                   selected: this.wfEditTriggerType === 'timer',
                   onTap: () => { this.wfEditTriggerType = 'timer'; }
                 })
@@ -947,7 +947,7 @@ export struct HarmonyWorkflowCanvasPage {
                   onTap: () => { this.wfEditTriggerType = 'event'; }
                 })
                 NativeAdaptivePill({
-                  title: '仅手动',
+                  title: harmonyText(this.locale, this.getUIContext(), '仅手动'),
                   selected: this.wfEditTriggerType === 'manual',
                   onTap: () => { this.wfEditTriggerType = 'manual'; }
                 })
@@ -968,7 +968,7 @@ export struct HarmonyWorkflowCanvasPage {
                 HarmonyFormInputRow({
                   label: harmonyText(this.locale, this.getUIContext(), '事件标识'),
                   value: this.wfEditEventType,
-                  placeholder: '例如：transfer.complete',
+                  placeholder: harmonyText(this.locale, this.getUIContext(), '例如：transfer.complete'),
                   onChange: (v: string) => { this.wfEditEventType = v; }
                 })
               }
@@ -997,14 +997,14 @@ export struct HarmonyWorkflowCanvasPage {
       })
       HarmonyFormSearchBar({
         value: this.nodeSearchQuery,
-        placeholder: '搜索动作名称或类型',
+        placeholder: harmonyText(this.locale, this.getUIContext(), '搜索动作名称或类型'),
         onChange: (v: string) => { this.nodeSearchQuery = v; }
       })
 
       Scroll() {
         Column({ space: 8 }) {
           if (this.filteredCatalog().length === 0) {
-            Text('暂无匹配的动作节点').fontSize(13).fontColor(mpSecondaryText(this.isDark)).margin({ top: 24 })
+            Text(harmonyText(this.locale, this.getUIContext(), '暂无匹配的动作节点')).fontSize(13).fontColor(mpSecondaryText(this.isDark)).margin({ top: 24 })
           } else {
             ForEach(this.filteredCatalog(), (def: MpWorkflowActionDef) => {
               Column() {
@@ -1031,7 +1031,7 @@ export struct HarmonyWorkflowCanvasPage {
   private nodeEditorSheetBuilder() {
     Column({ space: 12 }) {
       HarmonySheetHeader({
-        title: '节点参数配置',
+        title: harmonyText(this.locale, this.getUIContext(), '节点参数配置'),
         cancelText: harmonyText(this.locale, this.getUIContext(), '取消'),
         actionText: harmonyText(this.locale, this.getUIContext(), '应用'),
         onCancel: () => { this.showNodeEditorSheet = false; },
@@ -1039,11 +1039,11 @@ export struct HarmonyWorkflowCanvasPage {
       })
       Scroll() {
         Column({ space: 14 }) {
-          HarmonyFormSectionHeader({ title: '节点信息' })
+          HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '节点信息') })
           CinematicPanel({ panelPadding: 0, cornerRadius: 16 }) {
             Column() {
               HarmonyFormValueRow({
-                label: '节点类型',
+                label: harmonyText(this.locale, this.getUIContext(), '节点类型'),
                 value: this.editNodeType,
                 valueColor: this.accentHex,
                 showChevron: false
@@ -1057,14 +1057,14 @@ export struct HarmonyWorkflowCanvasPage {
               })
               HarmonyFormDivider()
               HarmonyFormInputRow({
-                label: '节点说明',
+                label: harmonyText(this.locale, this.getUIContext(), '节点说明'),
                 value: this.editNodeDesc,
                 placeholder: harmonyText(this.locale, this.getUIContext(), '可选说明'),
                 onChange: (v: string) => { this.editNodeDesc = v; }
               })
               HarmonyFormDivider()
               HarmonyFormInputRow({
-                label: '超时时间 (秒)',
+                label: harmonyText(this.locale, this.getUIContext(), '超时时间 (秒)'),
                 value: this.editNodeTimeout,
                 placeholder: harmonyText(this.locale, this.getUIContext(), '留空使用默认'),
                 inputType: InputType.Number,
@@ -1074,7 +1074,7 @@ export struct HarmonyWorkflowCanvasPage {
           }
 
           if (this.editBoolParams.length > 0 || this.editTextParams.length > 0) {
-            HarmonyFormSectionHeader({ title: '动作参数' })
+            HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '动作参数') })
             CinematicPanel({ panelPadding: 0, cornerRadius: 16 }) {
               Column() {
                 ForEach(this.editBoolParams, (bp: WorkflowBoolParamItem, idx: number) => {
@@ -1116,25 +1116,25 @@ export struct HarmonyWorkflowCanvasPage {
             }
           }
 
-          HarmonyFormSectionHeader({ title: '新增自定义参数' })
+          HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '新增自定义参数') })
           CinematicPanel({ panelPadding: 0, cornerRadius: 16 }) {
             Column() {
               HarmonyFormInputRow({
-                label: '参数键',
+                label: harmonyText(this.locale, this.getUIContext(), '参数键'),
                 value: this.newParamKey,
-                placeholder: '例如：timeout',
+                placeholder: harmonyText(this.locale, this.getUIContext(), '例如：timeout'),
                 onChange: (v: string) => { this.newParamKey = v; }
               })
               HarmonyFormDivider()
               HarmonyFormInputRow({
-                label: '参数值',
+                label: harmonyText(this.locale, this.getUIContext(), '参数值'),
                 value: this.newParamVal,
-                placeholder: '参数内容',
+                placeholder: harmonyText(this.locale, this.getUIContext(), '参数内容'),
                 onChange: (v: string) => { this.newParamVal = v; }
               })
             }.width('100%')
           }
-          Button('添加自定义参数')
+          Button(harmonyText(this.locale, this.getUIContext(), '添加自定义参数'))
             .width('100%')
             .height(42)
             .borderRadius(21)
@@ -1161,7 +1161,7 @@ export struct HarmonyWorkflowCanvasPage {
   private linkSheetBuilder() {
     Column({ space: 12 }) {
       HarmonySheetHeader({
-        title: '连线管理',
+        title: harmonyText(this.locale, this.getUIContext(), '连线管理'),
         cancelText: harmonyText(this.locale, this.getUIContext(), '完成'),
         onCancel: () => { this.showLinkSheet = false; }
       })
@@ -1173,7 +1173,7 @@ export struct HarmonyWorkflowCanvasPage {
       Scroll() {
         Column({ space: 8 }) {
           if (this.otherCanvasNodes().length === 0) {
-            Text('画布中暂无其他节点，请先添加更多动作节点。')
+            Text(harmonyText(this.locale, this.getUIContext(), '画布中暂无其他节点，请先添加更多动作节点。'))
               .fontSize(13)
               .fontColor(mpSecondaryText(this.isDark))
               .margin({ top: 24 })
@@ -1298,7 +1298,7 @@ export struct HarmonyWorkflowCanvasPage {
             Column({ space: 12 }) {
               Text(this.canvasDetailError.length > 0 ? this.canvasDetailError : '工作流详情尚未加载')
                 .fontSize(14).fontColor(mpSecondaryText(this.isDark)).textAlign(TextAlign.Center)
-              Button('重新加载详情')
+              Button(harmonyText(this.locale, this.getUIContext(), '重新加载详情'))
                 .height(38).padding({ left: 18, right: 18 }).borderRadius(19)
                 .backgroundColor(this.accentHex).fontColor(Color.White).fontSize(13).fontWeight(FontWeight.Bold)
                 .onClick(() => { this.retryCanvasDetail(); })
@@ -1308,7 +1308,7 @@ export struct HarmonyWorkflowCanvasPage {
           } else if (this.canvasNodes.length === 0) {
             Column({ space: 10 }) {
               Text(harmonyText(this.locale, this.getUIContext(), '当前工作流还没有节点')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
-              Text('点击右上角「+」添加动作节点并自动编排连线，拖动节点即可调整位置。')
+              Text(harmonyText(this.locale, this.getUIContext(), '点击右上角「+」添加动作节点并自动编排连线，拖动节点即可调整位置。'))
                 .fontSize(12.5).fontColor(mpSecondaryText(this.isDark)).textAlign(TextAlign.Center)
               Button(harmonyText(this.locale, this.getUIContext(), '添加动作节点'))
                 .height(38).padding({ left: 18, right: 18 }).borderRadius(19)
@@ -1479,7 +1479,7 @@ export struct HarmonyWorkflowCanvasPage {
                     selected: false,
                     onTap: () => { this.showLinkSheet = true; }
                   })
-                  Button('删除节点')
+                  Button(harmonyText(this.locale, this.getUIContext(), '删除节点'))
                     .height(30).padding({ left: 12, right: 12 }).borderRadius(15)
                     .fontSize(12).fontWeight(FontWeight.Medium)
                     .backgroundColor(HarmonyThemeColors.softDangerBg(this.isDark))
@@ -1564,8 +1564,8 @@ export struct HarmonyWorkflowCanvasPage {
                         .backgroundColor(this.accentHex).fontColor(Color.White).fontSize(13).fontWeight(FontWeight.Bold)
                         .onClick(() => { this.loadWorkflows(); })
                     } else {
-                      Text('暂无已配置工作流').fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
-                      Text('点击右上角「新增」创建自动化工作流，或切至「工作流广场」一键复用社区模板。')
+                      Text(harmonyText(this.locale, this.getUIContext(), '暂无已配置工作流')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
+                      Text(harmonyText(this.locale, this.getUIContext(), '点击右上角「新增」创建自动化工作流，或切至「工作流广场」一键复用社区模板。'))
                         .fontSize(12.5).fontColor(mpSecondaryText(this.isDark)).textAlign(TextAlign.Center)
                       Button(harmonyText(this.locale, this.getUIContext(), '新建工作流'))
                         .height(38).padding({ left: 18, right: 18 }).borderRadius(19)
@@ -1638,7 +1638,7 @@ export struct HarmonyWorkflowCanvasPage {
                                 onTap: () => { this.handleToggleState(wf); }
                               })
                               NativeAdaptivePill({
-                                title: '分享',
+                                title: harmonyText(this.locale, this.getUIContext(), '分享'),
                                 selected: false,
                                 onTap: () => { this.handleShareWorkflow(wf); }
                               })
@@ -2083,7 +2083,7 @@ export struct HarmonySitesPage {
     const targetName = this.edName;
     const version = this.editVersion;
     this.getUIContext().showAlertDialog({
-      title: harmonyText(this.locale, this.getUIContext(), '确认删除站点'), message: '确定要删除站点「' + targetName + '」吗？', autoCancel: true,
+      title: harmonyText(this.locale, this.getUIContext(), '确认删除站点'), message: harmonyText(this.locale, this.getUIContext(), '确定要删除站点「%@」吗？', targetName), autoCancel: true,
       primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '取消'), action: () => {} },
       secondaryButton: { value: harmonyText(this.locale, this.getUIContext(), '确认删除'), fontColor: '#E84855', action: () => {
         if (version === this.editVersion && targetId === this.edId) { this.executeDeleteSite(targetId, targetName); }
@@ -2333,7 +2333,7 @@ export struct HarmonySitesPage {
               Column() {
                 CinematicPanel({ panelPadding: 12, cornerRadius: 14 }) {
                   Column({ space: 3 }) {
-                    Text('累计上传').fontSize(11).fontColor(mpSecondaryText(this.isDark))
+                    Text(harmonyText(this.locale, this.getUIContext(), '累计上传')).fontSize(11).fontColor(mpSecondaryText(this.isDark))
                     Text(formatByteSize(this.selectedSite.uploadBytes))
                       .fontSize(15).fontWeight(FontWeight.Bold).fontColor('#34C759')
                   }.alignItems(HorizontalAlign.Start).width('100%')
@@ -2342,7 +2342,7 @@ export struct HarmonySitesPage {
               Column() {
                 CinematicPanel({ panelPadding: 12, cornerRadius: 14 }) {
                   Column({ space: 3 }) {
-                    Text('累计下载').fontSize(11).fontColor(mpSecondaryText(this.isDark))
+                    Text(harmonyText(this.locale, this.getUIContext(), '累计下载')).fontSize(11).fontColor(mpSecondaryText(this.isDark))
                     Text(formatByteSize(this.selectedSite.downloadBytes))
                       .fontSize(15).fontWeight(FontWeight.Bold).fontColor('#EE6896')
                   }.alignItems(HorizontalAlign.Start).width('100%')
@@ -2354,7 +2354,7 @@ export struct HarmonySitesPage {
               Column() {
                 CinematicPanel({ panelPadding: 12, cornerRadius: 14 }) {
                   Column({ space: 3 }) {
-                    Text('分享率').fontSize(11).fontColor(mpSecondaryText(this.isDark))
+                    Text(harmonyText(this.locale, this.getUIContext(), '分享率')).fontSize(11).fontColor(mpSecondaryText(this.isDark))
                     Text(this.formatRatioText(this.selectedSite.ratio, this.selectedSite.uploadBytes, this.selectedSite.downloadBytes))
                       .fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
                   }.alignItems(HorizontalAlign.Start).width('100%')
@@ -2363,7 +2363,7 @@ export struct HarmonySitesPage {
               Column() {
                 CinematicPanel({ panelPadding: 12, cornerRadius: 14 }) {
                   Column({ space: 3 }) {
-                    Text('做种数 / 体积').fontSize(11).fontColor(mpSecondaryText(this.isDark))
+                    Text(harmonyText(this.locale, this.getUIContext(), '做种数 / 体积')).fontSize(11).fontColor(mpSecondaryText(this.isDark))
                     Text(`${this.selectedSite.seeding} · ${formatByteSize(this.selectedSite.seedingSizeBytes)}`)
                       .fontSize(13.5).fontWeight(FontWeight.Bold).fontColor(this.accentHex)
                       .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -2376,7 +2376,7 @@ export struct HarmonySitesPage {
               Column() {
                 CinematicPanel({ panelPadding: 12, cornerRadius: 14 }) {
                   Column({ space: 3 }) {
-                    Text('魔力 / 积分').fontSize(11).fontColor(mpSecondaryText(this.isDark))
+                    Text(harmonyText(this.locale, this.getUIContext(), '魔力 / 积分')).fontSize(11).fontColor(mpSecondaryText(this.isDark))
                     Text(this.formatBonusText(this.latestHistoryRecord()?.bonus ?? this.selectedSite.bonus))
                       .fontSize(15).fontWeight(FontWeight.Bold).fontColor('#F59E0B')
                   }.alignItems(HorizontalAlign.Start).width('100%')
@@ -2385,7 +2385,7 @@ export struct HarmonySitesPage {
               Column() {
                 CinematicPanel({ panelPadding: 12, cornerRadius: 14 }) {
                   Column({ space: 3 }) {
-                    Text('用户等级').fontSize(11).fontColor(mpSecondaryText(this.isDark))
+                    Text(harmonyText(this.locale, this.getUIContext(), '用户等级')).fontSize(11).fontColor(mpSecondaryText(this.isDark))
                     Text((this.latestHistoryRecord()?.userLevel ?? '').length > 0 ? this.latestHistoryRecord()!.userLevel : '--')
                       .fontSize(14).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
                       .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -2395,7 +2395,7 @@ export struct HarmonySitesPage {
             }.width('100%')
 
             if (this.latestHistoryRecord()) {
-              HarmonyFormSectionHeader({ title: '账号详情' })
+              HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '账号详情') })
               CinematicPanel({ panelPadding: 0, cornerRadius: 16 }) {
                 Column() {
                   HarmonyFormValueRow({
@@ -2405,13 +2405,13 @@ export struct HarmonySitesPage {
                   })
                   HarmonyFormDivider()
                   HarmonyFormValueRow({
-                    label: '加入时间',
+                    label: harmonyText(this.locale, this.getUIContext(), '加入时间'),
                     value: this.latestHistoryRecord()!.joinAt || '--',
                     showChevron: false
                   })
                   HarmonyFormDivider()
                   HarmonyFormValueRow({
-                    label: '未读消息',
+                    label: harmonyText(this.locale, this.getUIContext(), '未读消息'),
                     value: `${this.latestHistoryRecord()!.messageUnread}`,
                     valueColor: this.latestHistoryRecord()!.messageUnread > 0 ? '#E84855' : '',
                     showChevron: false
@@ -2425,7 +2425,7 @@ export struct HarmonySitesPage {
                 }.width('100%')
               }
             } else {
-              HarmonyFormSectionHeader({ title: '站点信息' })
+              HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '站点信息') })
               CinematicPanel({ panelPadding: 0, cornerRadius: 16 }) {
                 Column() {
                   HarmonyFormValueRow({
@@ -2435,7 +2435,7 @@ export struct HarmonySitesPage {
                   })
                   HarmonyFormDivider()
                   HarmonyFormValueRow({
-                    label: '代理 / 仿真',
+                    label: harmonyText(this.locale, this.getUIContext(), '代理 / 仿真'),
                     value: `${this.selectedSite.proxy ? '开启代理' : '直连'} · ${this.selectedSite.render ? '仿真渲染' : '标准请求'}`,
                     showChevron: false
                   })
@@ -2448,12 +2448,12 @@ export struct HarmonySitesPage {
               CinematicPanel({ panelPadding: 14, cornerRadius: 16 }) {
                 Row({ space: 10 }) {
                   LoadingProgress().width(20).height(20).color(this.accentHex)
-                  Text('正在加载站点历史数据…').fontSize(13).fontColor(mpSecondaryText(this.isDark))
+                  Text(harmonyText(this.locale, this.getUIContext(), '正在加载站点历史数据…')).fontSize(13).fontColor(mpSecondaryText(this.isDark))
                 }.width('100%')
               }
             } else if (this.siteHistory.length === 0) {
               CinematicPanel({ panelPadding: 14, cornerRadius: 16 }) {
-                Text('暂无站点历史统计数据，可点击上方「刷新数据」立即抓取。')
+                Text(harmonyText(this.locale, this.getUIContext(), '暂无站点历史统计数据，可点击上方「刷新数据」立即抓取。'))
                   .fontSize(12.5)
                   .fontColor(mpSecondaryText(this.isDark))
                   .width('100%')
@@ -2752,7 +2752,7 @@ export struct HarmonySitesPage {
       } else if (this.sites.length === 0 && !this.listFailed) {
         Column({ space: 8 }) {
           SymbolGlyph($r('sys.symbol.worldclock')).fontSize(38).fontColor([mpSecondaryText(this.isDark)])
-          Text('暂无已配置站点，点击右上角添加').fontSize(14).fontColor(mpSecondaryText(this.isDark))
+          Text(harmonyText(this.locale, this.getUIContext(), '暂无已配置站点，点击右上角添加')).fontSize(14).fontColor(mpSecondaryText(this.isDark))
         }
         .width('100%')
         .layoutWeight(1)

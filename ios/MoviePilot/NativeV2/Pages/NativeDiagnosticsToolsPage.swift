@@ -213,7 +213,7 @@ struct NativeDiagnosticsToolsPage: View {
           }
           .tint(.primary)
           .disabled(isLoadingLog)
-          .accessibilityLabel("刷新日志")
+          .accessibilityLabel(L10n.text("刷新日志"))
           .accessibilityIdentifier("native-diag-log-refresh")
         }
       }
@@ -423,7 +423,7 @@ struct NativeDiagnosticsToolsPage: View {
                     .foregroundStyle(NativeTheme.danger)
                     .fixedSize(horizontal: false, vertical: true)
                 } else if mod.state == .disabled {
-                  Text("当前未配置或未启用此模块")
+                  Text(L10n.text("当前未配置或未启用此模块"))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                 }
@@ -600,14 +600,14 @@ struct NativeDiagnosticsToolsPage: View {
         formInputRow(
           "标题 / 种子名",
           text: $testTitle,
-          placeholder: "如 The.Matrix.1999.2160p",
+          placeholder: L10n.text("如 The.Matrix.1999.2160p"),
           accessibilityID: "native-diag-test-title"
         )
         CinematicFormDivider()
         formInputRow(
           "副标题",
           text: $testSubtitle,
-          placeholder: "可选描述或中文译名",
+          placeholder: L10n.text("可选描述或中文译名"),
           accessibilityID: "native-diag-test-subtitle"
         )
       }
@@ -673,7 +673,7 @@ struct NativeDiagnosticsToolsPage: View {
                   Color.primary.opacity(0.05),
                   in: RoundedRectangle(cornerRadius: 10, style: .continuous)
                 )
-              Text("支持正则表达式，特殊字符需要 \\ 转义，一行为一组（如：屏蔽词、被替换词 => 替换词、前定位词 <> 后定位词 >> 集偏移量）。")
+              Text(L10n.text("支持正则表达式，特殊字符需要 \\ 转义，一行为一组（如：屏蔽词、被替换词 => 替换词、前定位词 <> 后定位词 >> 集偏移量）。"))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -681,7 +681,7 @@ struct NativeDiagnosticsToolsPage: View {
             .padding(.top, 10)
           } label: {
             HStack(spacing: 8) {
-              Text("临时自定义识别词")
+              Text(L10n.text("临时自定义识别词"))
                 .font(.subheadline)
                 .foregroundStyle(.primary)
               Spacer(minLength: 8)
@@ -708,7 +708,7 @@ struct NativeDiagnosticsToolsPage: View {
                   .font(.body)
                   .foregroundStyle(.primary)
                 Spacer(minLength: 8)
-                Text("未检测到规则组")
+                Text(L10n.text("未检测到规则组"))
                   .font(.caption)
                   .foregroundStyle(NativeTheme.warning)
               }
@@ -1049,13 +1049,13 @@ struct NativeDiagnosticsToolsPage: View {
         case .identifiers:
           wordsTextEditorCard(
             title: L10n.text("自定义识别词"),
-            description: "添加规则对种子名或者文件名进行预处理以校正识别",
+            description: L10n.text("添加规则对种子名或者文件名进行预处理以校正识别"),
             inlineHint: "支持正则表达式，特殊字符需要 \\ 转义，一行为一组",
-            placeholder: "每行输入一组识别规则",
+            placeholder: L10n.text("每行输入一组识别规则"),
             text: $identifiersText
           )
           wordsGuidePanel(
-            title: "支持的配置格式（注意空格）：",
+            title: L10n.text("支持的配置格式（注意空格）："),
             isExpanded: $showIdentifiersGuide,
             codeLines: [
               "屏蔽词",
@@ -1069,26 +1069,26 @@ struct NativeDiagnosticsToolsPage: View {
           )
         case .releaseGroups:
           wordsTextEditorCard(
-            title: "自定义制作组 / 字幕组",
-            description: "添加无法识别的制作组/字幕组。",
+            title: L10n.text("自定义制作组 / 字幕组"),
+            description: L10n.text("添加无法识别的制作组/字幕组。"),
             inlineHint: "支持正则表达式，特殊字符需要 \\ 转义，一行代表一个制作组/字幕组",
-            placeholder: "每行输入一个制作组/字幕组",
+            placeholder: L10n.text("每行输入一个制作组/字幕组"),
             text: $releaseGroupsText
           )
         case .customization:
           wordsTextEditorCard(
-            title: "自定义占位符",
-            description: "添加自定义占位符识别正则，重命名格式中添加 {customization} 使用。",
+            title: L10n.text("自定义占位符"),
+            description: L10n.text("添加自定义占位符识别正则，重命名格式中添加 {customization} 使用。"),
             inlineHint: "支持正则表达式，特殊字符需要 \\ 转义，多个匹配对象请换行分隔",
-            placeholder: "每行输入一个占位符识别正则",
+            placeholder: L10n.text("每行输入一个占位符识别正则"),
             text: $customizationText
           )
         case .excludeWords:
           wordsTextEditorCard(
-            title: "文件整理屏蔽词",
-            description: "目录名或文件名中包含屏蔽词时不进行整理。",
+            title: L10n.text("文件整理屏蔽词"),
+            description: L10n.text("目录名或文件名中包含屏蔽词时不进行整理。"),
             inlineHint: "支持正则表达式，特殊字符需要 \\ 转义，一行代表一个屏蔽词",
-            placeholder: "每行输入一个屏蔽词",
+            placeholder: L10n.text("每行输入一个屏蔽词"),
             text: $excludeWordsText
           )
         case .episodeRules:
@@ -1277,13 +1277,13 @@ struct NativeDiagnosticsToolsPage: View {
       CinematicPanel(padding: 14) {
         VStack(alignment: .leading, spacing: 6) {
           HStack {
-            Text("手动整理集数定位规则")
+            Text(L10n.text("手动整理集数定位规则"))
               .font(.subheadline.weight(.semibold))
               .foregroundStyle(.primary)
             Spacer()
             NativeAdaptiveBadge("\(episodeRules.count) 条", tint: NativeTheme.info)
           }
-          Text("用于匹配媒体文件名，命中后自动生成对应的集数定位正则。")
+          Text(L10n.text("用于匹配媒体文件名，命中后自动生成对应的集数定位正则。"))
             .font(.caption)
             .foregroundStyle(.secondary)
           HStack {
@@ -1375,7 +1375,7 @@ struct NativeDiagnosticsToolsPage: View {
           Image(systemName: "magnifyingglass")
             .font(.caption)
             .foregroundStyle(.secondary)
-          TextField("过滤模块或日志关键字", text: $logFilter)
+          TextField(L10n.text("过滤模块或日志关键字"), text: $logFilter)
             .textFieldStyle(.plain)
             .font(.caption)
             .foregroundStyle(.primary)
@@ -1685,7 +1685,7 @@ struct NativeDiagnosticsToolsPage: View {
           }
         } catch {
           modules[index].state = .failed
-          modules[index].errorMessage = "模块检测请求失败"
+          modules[index].errorMessage = L10n.text("模块检测请求失败")
         }
         modules[index].isTesting = false
         healthProgress = Double(index + 1) / Double(modules.count)
@@ -2051,7 +2051,7 @@ private struct NativeEpisodeRuleEditorSheet: View {
         ScrollView {
           VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 8) {
-              Text("规则参数")
+              Text(L10n.text("规则参数"))
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 4)
@@ -2060,7 +2060,7 @@ private struct NativeEpisodeRuleEditorSheet: View {
                 VStack(spacing: 0) {
                   settingRow(
                     "规则名称",
-                    placeholder: "输入规则名称",
+                    placeholder: L10n.text("输入规则名称"),
                     text: $rule.name
                   )
                   CinematicFormDivider()
@@ -2072,7 +2072,7 @@ private struct NativeEpisodeRuleEditorSheet: View {
                   )
                   CinematicFormDivider()
                   HStack {
-                    Text("排序优先级")
+                    Text(L10n.text("排序优先级"))
                       .font(.subheadline)
                       .foregroundStyle(.primary)
                     Spacer()
@@ -2084,7 +2084,7 @@ private struct NativeEpisodeRuleEditorSheet: View {
                   .padding(.vertical, 9)
                   CinematicFormDivider()
                   HStack {
-                    Text("最小大小")
+                    Text(L10n.text("最小大小"))
                       .font(.subheadline)
                       .foregroundStyle(.primary)
                     Spacer()
@@ -2108,7 +2108,7 @@ private struct NativeEpisodeRuleEditorSheet: View {
                 }
               }
 
-              Text("正则表达式必须包含 (?<ep>...) 命名组；小于最小大小的文件将不参与匹配。")
+              Text(L10n.text("正则表达式必须包含 (?<ep>...) 命名组；小于最小大小的文件将不参与匹配。"))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 4)
@@ -2124,13 +2124,13 @@ private struct NativeEpisodeRuleEditorSheet: View {
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.primary)
                 }
-                Text("从上到下依次匹配，第一个匹配的则使用该规则。")
+                Text(L10n.text("从上到下依次匹配，第一个匹配的则使用该规则。"))
                   .font(.caption2)
                   .foregroundStyle(.secondary)
-                Text("固定文本直接匹配，集数必须使用命名分组 (?<ep>...) 标记；其余不固定但需保留位置的内容可用 (?<a>...)、(?<b>...) 承接。")
+                Text(L10n.text("固定文本直接匹配，集数必须使用命名分组 (?<ep>...) 标记；其余不固定但需保留位置的内容可用 (?<a>...)、(?<b>...) 承接。"))
                   .font(.caption2)
                   .foregroundStyle(.secondary)
-                Text("如需按字面量匹配 [](). 等特殊字符，请进行转义；建议使用 ^ 和 $ 完整约束整条文件名，其中 $ 尤其重要，可避免只匹配前半段就被误判为命中。")
+                Text(L10n.text("如需按字面量匹配 [](). 等特殊字符，请进行转义；建议使用 ^ 和 $ 完整约束整条文件名，其中 $ 尤其重要，可避免只匹配前半段就被误判为命中。"))
                   .font(.caption2)
                   .foregroundStyle(.secondary)
               }
@@ -2656,11 +2656,11 @@ private struct NativeRecognizeDisplayResult {
       detailIdentity = nil
     }
     var fields: [MetaField] = []
-    if let v = meta?.name, !v.isEmpty { fields.append(.init(label: "提取名称", value: v)) }
-    if let v = meta?.cnName, !v.isEmpty { fields.append(.init(label: "中文名", value: v)) }
-    if let v = meta?.enName, !v.isEmpty { fields.append(.init(label: "英文名", value: v)) }
+    if let v = meta?.name, !v.isEmpty { fields.append(.init(label: L10n.text("提取名称"), value: v)) }
+    if let v = meta?.cnName, !v.isEmpty { fields.append(.init(label: L10n.text("中文名"), value: v)) }
+    if let v = meta?.enName, !v.isEmpty { fields.append(.init(label: L10n.text("英文名"), value: v)) }
     if let v = meta?.year, !v.isEmpty { fields.append(.init(label: L10n.text("年份"), value: v)) }
-    if let v = meta?.seasonEpisode, !v.isEmpty { fields.append(.init(label: "季 / 集", value: v)) }
+    if let v = meta?.seasonEpisode, !v.isEmpty { fields.append(.init(label: L10n.text("季 / 集"), value: v)) }
     if let v = meta?.resourcePix, !v.isEmpty { fields.append(.init(label: L10n.text("分辨率"), value: v)) }
     if let v = meta?.edition ?? meta?.resourceType, !v.isEmpty {
       fields.append(.init(label: L10n.text("质量版本"), value: v))
@@ -2786,7 +2786,7 @@ private struct NativeDiagSchedule: Decodable, Sendable, Identifiable {
   var statusLabel: String {
     if let statusI18n, !statusI18n.isEmpty { return statusI18n }
     if let status, !status.isEmpty { return status }
-    return "等待"
+    return L10n.text("等待")
   }
 
   var nextRunLabel: String? {

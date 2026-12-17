@@ -219,7 +219,7 @@ struct NativeSystemModulesPage: View {
         }
       }
       .alert(
-        "移除通知渠道连接",
+        L10n.text("移除通知渠道连接"),
         isPresented: Binding(
           get: { pendingDeleteChannel != nil },
           set: { if !$0 { pendingDeleteChannel = nil } })
@@ -242,7 +242,7 @@ struct NativeSystemModulesPage: View {
         }
       }
       .alert(
-        "删除存储实例",
+        L10n.text("删除存储实例"),
         isPresented: Binding(
           get: { pendingDeleteStorage != nil },
           set: { if !$0 { pendingDeleteStorage = nil } })
@@ -272,7 +272,7 @@ struct NativeSystemModulesPage: View {
         Text("确认清除存储「\(pendingResetStorage?.name ?? "")」已保存的连接参数或授权信息吗？")
       }
       .alert(
-        "删除整理目录",
+        L10n.text("删除整理目录"),
         isPresented: Binding(
           get: { pendingDeleteDirectoryIndex != nil },
           set: { if !$0 { pendingDeleteDirectoryIndex = nil } })
@@ -284,14 +284,14 @@ struct NativeSystemModulesPage: View {
         }
         Button(L10n.text("取消"), role: .cancel) {}
       } message: {
-        Text("确认删除该整理目录配置吗？")
+        Text(L10n.text("确认删除该整理目录配置吗？"))
       }
   }
 
   /// 当前导航栏显示的分区标题（资源搜索关闭时服务页仅展示媒体服务器）。
   private var displayedNavigationTitle: String {
     if domain == .services && !policyStore.isResourceSearchEnabled {
-      return "媒体服务"
+      return L10n.text("媒体服务")
     }
     return domain.rawValue
   }
@@ -366,7 +366,7 @@ struct NativeSystemModulesPage: View {
               if isTestingAllNet {
                 ProgressView().controlSize(.small).tint(.primary)
               } else {
-                Text("测试全部").fontWeight(.semibold)
+                Text(L10n.text("测试全部")).fontWeight(.semibold)
               }
             }
             .disabled(isTestingAllNet || netTargets.isEmpty)
@@ -888,27 +888,27 @@ struct NativeSystemModulesPage: View {
             Button {
               editingDirectoryIndex = idx
             } label: {
-              Label("编辑目录", systemImage: "pencil")
+              Label(L10n.text("编辑目录"), systemImage: "pencil")
             }
             if idx > 0 {
               Button {
                 Task { await moveDirectory(from: idx, to: idx - 1) }
               } label: {
-                Label("提高优先级", systemImage: "arrow.up")
+                Label(L10n.text("提高优先级"), systemImage: "arrow.up")
               }
             }
             if idx < directories.count - 1 {
               Button {
                 Task { await moveDirectory(from: idx, to: idx + 1) }
               } label: {
-                Label("降低优先级", systemImage: "arrow.down")
+                Label(L10n.text("降低优先级"), systemImage: "arrow.down")
               }
             }
             Divider()
             Button(role: .destructive) {
               pendingDeleteDirectoryIndex = idx
             } label: {
-              Label("删除目录", systemImage: "trash")
+              Label(L10n.text("删除目录"), systemImage: "trash")
             }
           }
         }
@@ -1125,15 +1125,15 @@ struct NativeSystemModulesPage: View {
     let providerLabel = ChannelSettingsHelper.displayProviderName(
       conn.provider, serverProviders: channelSettings.providers)
     let notifySummary: String = {
-      guard let route else { return "通知：未配置" }
-      if !route.enabled { return "通知：已停用" }
+      guard let route else { return L10n.text("通知：未配置") }
+      if !route.enabled { return L10n.text("通知：已停用") }
       if let rules = route.rules {
         return "通知：\(rules.count) 条规则"
       }
       return "通知：\(route.messageTypes.count) 类消息"
     }()
     let interactionSummary: String? = policy.map { item in
-      if !item.enabled { return "交互：已停用" }
+      if !item.enabled { return L10n.text("交互：已停用") }
       return "交互：\(ChannelSettingsHelper.admissionModeLabel(item.admission))"
     }
 
@@ -1157,7 +1157,7 @@ struct NativeSystemModulesPage: View {
             }
             Spacer(minLength: 6)
             if conn.requiresVerification {
-              Text("待核验")
+              Text(L10n.text("待核验"))
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(NativeTheme.warning)
                 .padding(.horizontal, 7)
@@ -1220,7 +1220,7 @@ struct NativeSystemModulesPage: View {
         Button(role: .destructive) {
           Task { await requestDeleteChannel(conn) }
         } label: {
-          Label("移除连接", systemImage: "trash")
+          Label(L10n.text("移除连接"), systemImage: "trash")
         }
       }
     }
@@ -1629,7 +1629,7 @@ struct NativeSystemModulesPage: View {
     _ record: StorageInstanceRecord, openConfigAfterCreate: Bool
   ) async -> String? {
     guard loadedDomain == .directories, !isLoading, !loadFailed else {
-      return "当前列表尚未加载完成，请稍后重试。"
+      return L10n.text("当前列表尚未加载完成，请稍后重试。")
     }
     var next = storages
     next.append(record)
@@ -1644,7 +1644,7 @@ struct NativeSystemModulesPage: View {
       }
       return nil
     } catch {
-      return "保存新增存储失败，请检查名称与类型后重试。"
+      return L10n.text("保存新增存储失败，请检查名称与类型后重试。")
     }
   }
 
@@ -1653,7 +1653,7 @@ struct NativeSystemModulesPage: View {
     -> String?
   {
     guard let idx = storages.firstIndex(where: { $0.reference == target.reference }) else {
-      return "目标存储不存在，请下拉刷新。"
+      return L10n.text("目标存储不存在，请下拉刷新。")
     }
     var next = storages
     next[idx].name = newName
@@ -1664,7 +1664,7 @@ struct NativeSystemModulesPage: View {
       feedback = "已将存储重命名为「\(newName)」。"
       return nil
     } catch {
-      return "重命名存储失败，请稍后重试。"
+      return L10n.text("重命名存储失败，请稍后重试。")
     }
   }
 
@@ -2343,7 +2343,7 @@ private struct NativeDirectoryEditorSheet: View {
         CinematicBackground()
         ScrollView {
           VStack(alignment: .leading, spacing: 20) {
-            if saveFailed { Text("保存未确认，请核对目录名称和服务端配置后重试").foregroundStyle(NativeTheme.danger) }
+            if saveFailed { Text(L10n.text("保存未确认，请核对目录名称和服务端配置后重试")).foregroundStyle(NativeTheme.danger) }
             basicSection
             sourceStorageSection
             transferRuleSection
@@ -2354,7 +2354,7 @@ private struct NativeDirectoryEditorSheet: View {
                 dismiss()
                 onDelete()
               } label: {
-                Label("删除该整理目录", systemImage: "trash")
+                Label(L10n.text("删除该整理目录"), systemImage: "trash")
                   .font(.body.weight(.semibold))
                   .foregroundStyle(NativeTheme.danger)
                   .frame(maxWidth: .infinity, minHeight: 50)
@@ -2404,16 +2404,16 @@ private struct NativeDirectoryEditorSheet: View {
 
   private var basicSection: some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text("目录标识与适用范围")
+      Text(L10n.text("目录标识与适用范围"))
         .font(.footnote.weight(.medium))
         .foregroundStyle(.secondary)
         .padding(.horizontal, 4)
       CinematicPanel(padding: 0) {
         VStack(spacing: 0) {
           HStack(spacing: 12) {
-            Text("别名")
+            Text(L10n.text("别名"))
               .font(.body)
-            TextField("例如：电影主目录", text: $name)
+            TextField(L10n.text("例如：电影主目录"), text: $name)
               .multilineTextAlignment(.trailing)
               .font(.body)
           }
@@ -2431,7 +2431,7 @@ private struct NativeDirectoryEditorSheet: View {
           if !mediaType.isEmpty || hasReference {
             CinematicFormDivider()
             if categoryFailed {
-              Button("分类读取失败，重新加载") { attempt += 1 }.padding(12)
+              Button(L10n.text("分类读取失败，重新加载")) { attempt += 1 }.padding(12)
             } else if catalog == nil {
               ProgressView().padding(12)
             } else {
@@ -2455,7 +2455,7 @@ private struct NativeDirectoryEditorSheet: View {
 
   private var sourceStorageSection: some View {
     VStack(alignment: .leading, spacing: 10) {
-      Text("源目录与存储")
+      Text(L10n.text("源目录与存储"))
         .font(.footnote.weight(.medium))
         .foregroundStyle(.secondary)
         .padding(.horizontal, 4)
@@ -2470,7 +2470,7 @@ private struct NativeDirectoryEditorSheet: View {
       CinematicPanel(padding: 0) {
         VStack(spacing: 0) {
           VStack(alignment: .leading, spacing: 6) {
-            Text("源目录路径（下载目录）")
+            Text(L10n.text("源目录路径（下载目录）"))
               .font(.footnote.weight(.medium))
               .foregroundStyle(.secondary)
             TextField("/downloads", text: $downloadPath)
@@ -2503,7 +2503,7 @@ private struct NativeDirectoryEditorSheet: View {
 
   private var transferRuleSection: some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text("监控与整理方式")
+      Text(L10n.text("监控与整理方式"))
         .font(.footnote.weight(.medium))
         .foregroundStyle(.secondary)
         .padding(.horizontal, 4)
@@ -2527,7 +2527,7 @@ private struct NativeDirectoryEditorSheet: View {
           }
           CinematicFormDivider()
           if transferFailed {
-            Button("整理方式读取失败，重新加载") { transferAttempt += 1 }.padding(12)
+            Button(L10n.text("整理方式读取失败，重新加载")) { transferAttempt += 1 }.padding(12)
           } else if loadedPair != transferKey {
             ProgressView().padding(12)
           } else {
@@ -2559,7 +2559,7 @@ private struct NativeDirectoryEditorSheet: View {
 
   private var targetLibrarySection: some View {
     VStack(alignment: .leading, spacing: 10) {
-      Text("目标媒体库目录")
+      Text(L10n.text("目标媒体库目录"))
         .font(.footnote.weight(.medium))
         .foregroundStyle(.secondary)
         .padding(.horizontal, 4)
@@ -2642,7 +2642,7 @@ private struct NativeDirectoryEditorSheet: View {
 
   private var behaviorSwitchesSection: some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text("入库处理选项")
+      Text(L10n.text("入库处理选项"))
         .font(.footnote.weight(.medium))
         .foregroundStyle(.secondary)
         .padding(.horizontal, 4)
@@ -2660,7 +2660,7 @@ private struct NativeDirectoryEditorSheet: View {
             .padding(.horizontal, 16)
             .frame(minHeight: 52)
           CinematicFormDivider()
-          Toggle("入库完成后发送通知", isOn: $notify)
+          Toggle(L10n.text("入库完成后发送通知"), isOn: $notify)
             .font(.body)
             .tint(appearance.accentColor)
             .padding(.horizontal, 16)

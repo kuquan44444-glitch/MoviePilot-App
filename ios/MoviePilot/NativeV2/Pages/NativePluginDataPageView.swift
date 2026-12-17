@@ -77,7 +77,7 @@ struct NativePluginDataPageView: View {
             } else if loadFailed && nodes.isEmpty {
               CinematicPanel {
                 VStack(alignment: .leading, spacing: 10) {
-                  Label("暂时无法载入插件页面", systemImage: "exclamationmark.triangle").font(.headline)
+                  Label(L10n.text("暂时无法载入插件页面"), systemImage: "exclamationmark.triangle").font(.headline)
                   Button(L10n.text("重试")) { reloadToken += 1 }
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("native-plugin-page-retry")
@@ -90,11 +90,11 @@ struct NativePluginDataPageView: View {
                   Image(systemName: "doc.plaintext")
                     .font(.largeTitle)
                     .foregroundStyle(.secondary)
-                  Text("此插件没有详情页面").font(.headline)
+                  Text(L10n.text("此插件没有详情页面")).font(.headline)
                   Button {
                     openSettings()
                   } label: {
-                    Label("打开插件设置", systemImage: "gearshape")
+                    Label(L10n.text("打开插件设置"), systemImage: "gearshape")
                   }
                   .buttonStyle(.borderedProminent)
                   .tint(NativeTheme.brand)
@@ -135,7 +135,7 @@ struct NativePluginDataPageView: View {
             Image(systemName: "gearshape")
           }
           .tint(.primary)
-          .accessibilityLabel("插件设置")
+          .accessibilityLabel(L10n.text("插件设置"))
           .accessibilityIdentifier("native-plugin-page-settings")
         }
         ToolbarItem(placement: .topBarTrailing) {
@@ -143,7 +143,7 @@ struct NativePluginDataPageView: View {
             Button {
               showsWebStyleSheet = true
             } label: {
-              Label("网页样式查看", systemImage: "safari")
+              Label(L10n.text("网页样式查看"), systemImage: "safari")
             }
             Button {
               reloadToken += 1

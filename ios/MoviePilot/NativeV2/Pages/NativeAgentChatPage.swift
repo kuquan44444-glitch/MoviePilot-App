@@ -485,14 +485,14 @@ final class NativeAgentChatStore: ObservableObject {
       else { return }
       feedback = nil
       if !acceptHistory(snapshot, requestedSessionID: sessionID, serverOnly: serverOnly) {
-        feedback = NativeAgentFeedback(isError: true, message: "会话记录身份不匹配，请重新选择会话。")
+        feedback = NativeAgentFeedback(isError: true, message: L10n.text("会话记录身份不匹配，请重新选择会话。"))
       } else if let traditional, snapshot.hasUnknownReceipt, !detail.isProcessing {
         guard
           let command = conversation.resumeTraditionalChoice(
             choiceID: traditional.choiceID,
             turnID: traditional.turnID, snapshot: snapshot, messages: messages)
         else {
-          feedback = NativeAgentFeedback(isError: true, message: "选择已变化，请核对会话记录。")
+          feedback = NativeAgentFeedback(isError: true, message: L10n.text("选择已变化，请核对会话记录。"))
           return
         }
         feedback = nil
@@ -504,7 +504,7 @@ final class NativeAgentChatStore: ObservableObject {
       else { return }
       unconfirmedStart = conversation.pendingRows(in: messages).first?.id
       historyRetryAvailable = true
-      if !silentOnFailure { feedback = NativeAgentFeedback(isError: true, message: "读取会话记录失败。") }
+      if !silentOnFailure { feedback = NativeAgentFeedback(isError: true, message: L10n.text("读取会话记录失败。")) }
     }
   }
 
@@ -544,7 +544,7 @@ final class NativeAgentChatStore: ObservableObject {
     // 处理中的有效快照中断连续失败，空闲且回执仍未提交时继续累计。
     if detail.isProcessing || !conversation.hasPendingTurns { receiptAttempts = 0 }
     if conversation.historyFeedback == .legacy {
-      feedback = NativeAgentFeedback(isError: false, message: "当前服务暂不能确认部分消息，已保留本地内容。")
+      feedback = NativeAgentFeedback(isError: false, message: L10n.text("当前服务暂不能确认部分消息，已保留本地内容。"))
     }
     if conversation.hasPendingTurns && !detail.isProcessing {
       receiptAttempts += 1
@@ -651,10 +651,10 @@ final class NativeAgentChatStore: ObservableObject {
       if canonicalSession(activeSessionID) == canonicalSession(item.sessionID) {
         startNewSession(keepPending: false)
       }
-      feedback = NativeAgentFeedback(isError: false, message: "已删除会话。")
+      feedback = NativeAgentFeedback(isError: false, message: L10n.text("已删除会话。"))
       if hasOlderSessions || isLoadingSessions { await loadSessions() }
     } catch {
-      feedback = NativeAgentFeedback(isError: true, message: "删除会话失败。")
+      feedback = NativeAgentFeedback(isError: true, message: L10n.text("删除会话失败。"))
     }
   }
 
@@ -724,12 +724,12 @@ final class NativeAgentChatStore: ObservableObject {
         processingRecoveryNeeded = conversation.hasPendingTurns
         recoveryRequired = false
         didConfirmCurrentStop = true
-        feedback = NativeAgentFeedback(isError: false, message: "已停止后台任务。")
+        feedback = NativeAgentFeedback(isError: false, message: L10n.text("已停止后台任务。"))
       } else {
         // false 仅说明服务端此刻没有 worker；需重新读取详情，才能同步可能已完成的最终消息。
         requireProcessingConfirmation()
         feedback = NativeAgentFeedback(
-          isError: false, message: "当前没有可停止的后台任务，正在确认最新会话记录。")
+          isError: false, message: L10n.text("当前没有可停止的后台任务，正在确认最新会话记录。"))
       }
     } catch {
       guard session.scope == stoppedScope, conversationGeneration == generation,
@@ -737,7 +737,7 @@ final class NativeAgentChatStore: ObservableObject {
         !Task.isCancelled
       else { return }
       requireProcessingConfirmation()
-      feedback = NativeAgentFeedback(isError: true, message: "停止后台任务失败，正在确认任务状态。")
+      feedback = NativeAgentFeedback(isError: true, message: L10n.text("停止后台任务失败，正在确认任务状态。"))
     }
   }
 
@@ -891,7 +891,7 @@ final class NativeAgentChatStore: ObservableObject {
           if !conversation.isSteeringRequest(context) { requireProcessingConfirmation() }
           publishConversationResult(
             conversation.failRequest(
-              message: "会话消息读取失败，请重新打开会话记录。", context: context, messages: &messages))
+              message: L10n.text("会话消息读取失败，请重新打开会话记录。"), context: context, messages: &messages))
           recoveryRequired = true
           contentRevision &+= 1
         }
@@ -935,7 +935,7 @@ final class NativeAgentChatStore: ObservableObject {
     case .recoveryRequired:
       recoveryRequired = true
       requireProcessingConfirmation()
-      feedback = NativeAgentFeedback(isError: true, message: "会话消息已变化，请重新打开会话记录。")
+      feedback = NativeAgentFeedback(isError: true, message: L10n.text("会话消息已变化，请重新打开会话记录。"))
     case .feedback(let message, let isError):
       feedback = NativeAgentFeedback(isError: isError, message: message)
     case .applied, .ignored, .unhandled: break
@@ -988,7 +988,7 @@ final class NativeAgentChatStore: ObservableObject {
     card: NativeAgentChoiceCard, button: NativeAgentChoiceButton, messageID: String
   ) async {
     guard !isStoppingCurrentSession else {
-      feedback = NativeAgentFeedback(isError: true, message: "正在停止后台任务，请稍后提交选择。")
+      feedback = NativeAgentFeedback(isError: true, message: L10n.text("正在停止后台任务，请稍后提交选择。"))
       return
     }
     guard
@@ -1063,7 +1063,7 @@ final class NativeAgentChatStore: ObservableObject {
       case .rejected:
         if activeSessionID == callbackSessionID {
           requireProcessingConfirmation()
-          feedback = NativeAgentFeedback(isError: true, message: "选择回执与当前会话不一致，请重新读取会话记录。")
+          feedback = NativeAgentFeedback(isError: true, message: L10n.text("选择回执与当前会话不一致，请重新读取会话记录。"))
         }
       }
     } catch {
@@ -1073,11 +1073,11 @@ final class NativeAgentChatStore: ObservableObject {
       else { return }
       if let feedbackID, error is AgentHistoryFailure {
         conversation.finishHistoryTurn(feedbackID)
-        feedback = NativeAgentFeedback(isError: true, message: "该选择未被接受，请重新读取会话记录。")
+        feedback = NativeAgentFeedback(isError: true, message: L10n.text("该选择未被接受，请重新读取会话记录。"))
       } else if feedbackID != nil {
-        feedback = NativeAgentFeedback(isError: true, message: "选择结果待确认，正在读取会话记录。")
+        feedback = NativeAgentFeedback(isError: true, message: L10n.text("选择结果待确认，正在读取会话记录。"))
       } else {
-        feedback = NativeAgentFeedback(isError: true, message: "提交选择项失败，请稍后重试。")
+        feedback = NativeAgentFeedback(isError: true, message: L10n.text("提交选择项失败，请稍后重试。"))
       }
     }
   }
@@ -1174,7 +1174,7 @@ struct NativeAgentChatPage: View {
           Image(systemName: "square.and.pencil")
         }
         .tint(.primary)
-        .accessibilityLabel("新建对话")
+        .accessibilityLabel(L10n.text("新建对话"))
         .accessibilityIdentifier("native-agent-new")
 
         Button {
@@ -1335,7 +1335,7 @@ struct NativeAgentChatPage: View {
           }
           ForEach(store.protectedDeliveries) { delivery in
             VStack(alignment: .leading, spacing: 8) {
-              Label("受保护结果", systemImage: "lock.shield.fill")
+              Label(L10n.text("受保护结果"), systemImage: "lock.shield.fill")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(NativeTheme.warning)
               Text(verbatim: delivery.content)
@@ -1452,7 +1452,7 @@ struct NativeAgentChatPage: View {
         Text(L10n.text("MoviePilot 智能助手"))
           .font(.title3.bold())
           .foregroundStyle(.primary)
-        Text("支持语音、图片、文件交互与工具调用，帮你搜索影视、订阅追剧、查看下载或触发整理。")
+        Text(L10n.text("支持语音、图片、文件交互与工具调用，帮你搜索影视、订阅追剧、查看下载或触发整理。"))
           .font(.subheadline)
           .foregroundStyle(.secondary)
           .multilineTextAlignment(.center)
@@ -1460,7 +1460,7 @@ struct NativeAgentChatPage: View {
       .padding(.top, 16)
 
       VStack(alignment: .leading, spacing: 10) {
-        Text("快捷提问")
+        Text(L10n.text("快捷提问"))
           .font(.caption.weight(.semibold))
           .foregroundStyle(.secondary)
         ForEach(quickPrompts, id: \.self) { prompt in
@@ -1490,7 +1490,7 @@ struct NativeAgentChatPage: View {
 
       if !commands.isEmpty {
         VStack(alignment: .leading, spacing: 8) {
-          Text("可用斜杠命令")
+          Text(L10n.text("可用斜杠命令"))
             .font(.caption.weight(.semibold))
             .foregroundStyle(.secondary)
           ScrollView(.horizontal, showsIndicators: false) {
@@ -1803,7 +1803,7 @@ struct NativeAgentChatPage: View {
         if isUploadingAttachment {
           HStack(spacing: 6) {
             ProgressView().controlSize(.mini)
-            Text("上传附件中…").font(.caption2).foregroundStyle(.secondary)
+            Text(L10n.text("上传附件中…")).font(.caption2).foregroundStyle(.secondary)
           }
           .padding(.horizontal, 10).padding(.vertical, 6)
           .background(NativeTheme.chipFill, in: Capsule())
@@ -1858,10 +1858,10 @@ struct NativeAgentChatPage: View {
           .foregroundStyle(.secondary)
           .frame(width: 34, height: 34)
       }
-      .accessibilityLabel("添加图片或文件")
+      .accessibilityLabel(L10n.text("添加图片或文件"))
 
       TextField(
-        "输入消息或 / 命令…",
+        L10n.text("输入消息或 / 命令…"),
         text: $draftText,
         prompt: Text(isSending ? "输入内容可实时追问补充…" : "输入消息或 / 命令…").foregroundColor(.secondary)
       )
@@ -1894,7 +1894,7 @@ struct NativeAgentChatPage: View {
             .foregroundStyle(NativeTheme.danger)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("停止生成")
+        .accessibilityLabel(L10n.text("停止生成"))
         .accessibilityIdentifier("native-agent-stop")
       } else {
         Button {
@@ -1906,7 +1906,7 @@ struct NativeAgentChatPage: View {
         }
         .buttonStyle(.plain)
         .disabled(!canSend)
-        .accessibilityLabel("发送消息")
+        .accessibilityLabel(L10n.text("发送消息"))
         .accessibilityIdentifier("native-agent-send")
       }
     }
@@ -1963,7 +1963,7 @@ struct NativeAgentChatPage: View {
                 VStack(spacing: 8) {
                   Image(systemName: "bubble.left.and.bubble.right")
                     .font(.largeTitle).foregroundStyle(.secondary)
-                  Text("暂无历史会话").font(.headline)
+                  Text(L10n.text("暂无历史会话")).font(.headline)
                 }
                 .frame(maxWidth: .infinity, minHeight: 140)
               }
@@ -2252,7 +2252,7 @@ struct NativeAgentChatPage: View {
         compressed, fileName: "photo_\(Int(Date().timeIntervalSince1970)).jpg",
         mimeType: "image/jpeg")
     } catch {
-      store.feedback = NativeAgentFeedback(isError: true, message: "读取相册图片失败。")
+      store.feedback = NativeAgentFeedback(isError: true, message: L10n.text("读取相册图片失败。"))
     }
   }
 
@@ -2266,7 +2266,7 @@ struct NativeAgentChatPage: View {
       // 先读取文件元信息，超限时不把完整文件加载进内存，也不把前缀当成成功附件。
       let values = try url.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey])
       guard values.isRegularFile == true, let fileSize = values.fileSize else {
-        store.feedback = NativeAgentFeedback(isError: true, message: "无法读取所选附件。")
+        store.feedback = NativeAgentFeedback(isError: true, message: L10n.text("无法读取所选附件。"))
         return
       }
       guard AgentAttachmentContract.accepts(size: fileSize) else {
@@ -2279,7 +2279,7 @@ struct NativeAgentChatPage: View {
         ?? "application/octet-stream"
       await uploadAttachmentData(data, fileName: url.lastPathComponent, mimeType: mime)
     } catch {
-      store.feedback = NativeAgentFeedback(isError: true, message: "读取本地文件失败。")
+      store.feedback = NativeAgentFeedback(isError: true, message: L10n.text("读取本地文件失败。"))
     }
   }
 
@@ -2295,7 +2295,7 @@ struct NativeAgentChatPage: View {
       guard let values = try? fileURL.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey]),
         values.isRegularFile == true, let fileSize = values.fileSize
       else {
-        store.feedback = NativeAgentFeedback(isError: true, message: "无法读取录音附件。")
+        store.feedback = NativeAgentFeedback(isError: true, message: L10n.text("无法读取录音附件。"))
         return
       }
       if !AgentAttachmentContract.accepts(size: fileSize) {
@@ -2312,7 +2312,7 @@ struct NativeAgentChatPage: View {
     } else {
       let ok = await audioBridge.startRecording()
       if !ok {
-        store.feedback = NativeAgentFeedback(isError: true, message: "无法启动麦克风录音，请在系统设置中授权麦克风权限。")
+        store.feedback = NativeAgentFeedback(isError: true, message: L10n.text("无法启动麦克风录音，请在系统设置中授权麦克风权限。"))
       }
     }
   }
