@@ -262,7 +262,7 @@ final class PluginNativeCapabilitiesService: NSObject {
       pickerSettled = true
       dismissPicker()
       sendError(
-        requestId: pending.requestID, code: "HOST_DISPOSED", status: 410, message: "插件宿主已释放选择器请求")
+        requestId: pending.requestID, code: "HOST_DISPOSED", status: 410, message: L10n.text("插件宿主已释放选择器请求"))
     }
     // cleanup 也会撤销正在关闭但尚未回包的成功，不以 interrupt 遗漏 closing 状态。
     scanHandler?.cleanup()
@@ -645,7 +645,7 @@ final class PluginNativeCapabilitiesService: NSObject {
     else {
       sendError(
         requestId: requestId, code: "UNSUPPORTED_PARAMETER", status: 400,
-        message: "当前设备桥支持 M4A 和 WAV 录音")
+        message: L10n.text("当前设备桥支持 M4A 和 WAV 录音"))
       return
     }
     let sampleRate = min(max((payload["sampleRate"] as? Double) ?? 24_000, 8_000), 48_000)
@@ -660,7 +660,7 @@ final class PluginNativeCapabilitiesService: NSObject {
       guard granted else {
         self.sendError(
           requestId: requestId, code: "PERMISSION_DENIED", status: 403,
-          message: "未获得麦克风权限，请在系统设置中允许访问麦克风")
+          message: L10n.text("未获得麦克风权限，请在系统设置中允许访问麦克风"))
         return
       }
 
@@ -794,7 +794,7 @@ final class PluginNativeCapabilitiesService: NSObject {
 
   private func handleRecordStop(requestId: String, payload: [String: Any]) {
     guard let recorder = audioRecorder, let recID = recordingID, let fileURL = recordingURL else {
-      sendError(requestId: requestId, code: "NOT_RECORDING", status: 400, message: "当前没有进行中的录音")
+      sendError(requestId: requestId, code: "NOT_RECORDING", status: 400, message: L10n.text("当前没有进行中的录音"))
       return
     }
     let includeBase64 = (payload["includeBase64"] as? Bool) ?? true
@@ -964,7 +964,7 @@ final class PluginNativeCapabilitiesService: NSObject {
       let cleanBase64 = Self.stripDataURIPrefix(rawBase64)
       guard let data = Data(base64Encoded: cleanBase64), !data.isEmpty else {
         sendError(
-          requestId: requestId, code: "INVALID_AUDIO", status: 400, message: "无效的 Base64 音频数据")
+          requestId: requestId, code: "INVALID_AUDIO", status: 400, message: L10n.text("无效的 Base64 音频数据"))
         return
       }
       do {
@@ -1080,7 +1080,7 @@ final class PluginNativeCapabilitiesService: NSObject {
     }()
     if let rawAPIPath = resolvedRelativeURLPath {
       guard let normalized = try? PluginRemoteRuntime.validateAPIPath(rawAPIPath) else {
-        sendError(requestId: requestId, code: "FORBIDDEN_PATH", status: 403, message: "非法 API 路径")
+        sendError(requestId: requestId, code: "FORBIDDEN_PATH", status: 403, message: L10n.text("非法 API 路径"))
         return
       }
       guard let context = sessionContextProvider(),
@@ -1150,7 +1150,7 @@ final class PluginNativeCapabilitiesService: NSObject {
 
     sendError(
       requestId: requestId, code: "INVALID_AUDIO_SOURCE", status: 400,
-      message: "请提供 url、base64、apiPath 或 storage+path 音频源")
+      message: L10n.text("请提供 url、base64、apiPath 或 storage+path 音频源"))
   }
 
   private func configurePlaybackAudioSession() throws {
@@ -1921,7 +1921,7 @@ final class PluginNativeCapabilitiesService: NSObject {
   private func handleAudioSetNowPlaying(requestId: String, payload: [String: Any]) {
     let title = (payload["title"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
     guard !title.isEmpty else {
-      sendError(requestId: requestId, code: "INVALID_PARAMS", status: 400, message: "title 不能为空")
+      sendError(requestId: requestId, code: "INVALID_PARAMS", status: 400, message: L10n.text("title 不能为空"))
       return
     }
     let artist = (payload["artist"] as? String ?? "").trimmingCharacters(
@@ -2650,7 +2650,7 @@ final class PluginNativeCapabilitiesService: NSObject {
     let title = (payload["title"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
     guard !title.isEmpty else {
       sendError(
-        requestId: requestId, code: "INVALID_PARAMS", status: 400, message: "小组件 title 不能为空")
+        requestId: requestId, code: "INVALID_PARAMS", status: 400, message: L10n.text("小组件 title 不能为空"))
       return
     }
     let widgetKey = Self.normalizeWidgetKey(payload["widgetKey"])
@@ -2746,13 +2746,13 @@ final class PluginNativeCapabilitiesService: NSObject {
         let encoded = try? JSONSerialization.data(withJSONObject: entry)
       else {
         self.sendError(
-          requestId: requestId, code: "INVALID_PARAMS", status: 400, message: "小组件数据不是有效 JSON")
+          requestId: requestId, code: "INVALID_PARAMS", status: 400, message: L10n.text("小组件数据不是有效 JSON"))
         return
       }
       guard encoded.count <= Self.maxWidgetPayloadBytes else {
         self.sendError(
           requestId: requestId, code: "PAYLOAD_TOO_LARGE", status: 400,
-          message: "小组件序列化数据超过 32 KiB 上限")
+          message: L10n.text("小组件序列化数据超过 32 KiB 上限"))
         return
       }
 
@@ -2986,14 +2986,14 @@ final class PluginNativeCapabilitiesService: NSObject {
 
     sendError(
       requestId: requestId, code: "INVALID_MEDIA", status: 400,
-      message: "请提供 url、storage+path 或 itemId 媒体参数")
+      message: L10n.text("请提供 url、storage+path 或 itemId 媒体参数"))
   }
 
   // MARK: - Share / Notify / Save Media / Biometric / Pickers / QR Scan
 
   private func handleShare(requestId: String, payload: [String: Any]) {
     guard let presenter = Self.topViewController() else {
-      sendError(requestId: requestId, code: "NO_PRESENTER", status: 500, message: "当前界面无法打开系统分享")
+      sendError(requestId: requestId, code: "NO_PRESENTER", status: 500, message: L10n.text("当前界面无法打开系统分享"))
       return
     }
     var items: [Any] = []
@@ -3019,7 +3019,7 @@ final class PluginNativeCapabilitiesService: NSObject {
       }
     }
     guard !items.isEmpty else {
-      sendError(requestId: requestId, code: "EMPTY_SHARE", status: 400, message: "缺少可分享的内容")
+      sendError(requestId: requestId, code: "EMPTY_SHARE", status: 400, message: L10n.text("缺少可分享的内容"))
       return
     }
     let vc = UIActivityViewController(activityItems: items, applicationActivities: nil)
@@ -3287,7 +3287,7 @@ final class PluginNativeCapabilitiesService: NSObject {
       let authStatus = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
       guard authStatus == .authorized || authStatus == .limited else {
         self.sendError(
-          requestId: requestId, code: "PERMISSION_DENIED", status: 403, message: "未获得保存至相册的权限")
+          requestId: requestId, code: "PERMISSION_DENIED", status: 403, message: L10n.text("未获得保存至相册的权限"))
         return
       }
       do {
@@ -3396,11 +3396,11 @@ final class PluginNativeCapabilitiesService: NSObject {
       available: { PluginAVCaptureScanBackend.camera() != nil },
       authorize: { [weak self] in
         guard let self, self.originatingPresenter() != nil else {
-          throw PluginDeviceScanFailure("SCAN_BUSY", 409, "当前宿主存在系统弹窗或无法呈现扫码器")
+          throw PluginDeviceScanFailure("SCAN_BUSY", 409, L10n.text("当前宿主存在系统弹窗或无法呈现扫码器"))
         }
         guard Bundle.main.object(forInfoDictionaryKey: "NSCameraUsageDescription") as? String != nil
         else {
-          throw PluginDeviceScanFailure("SCAN_FAILED", 500, "扫码相机缺少系统权限说明")
+          throw PluginDeviceScanFailure("SCAN_FAILED", 500, L10n.text("扫码相机缺少系统权限说明"))
         }
         let status = AVCaptureDevice.authorizationStatus(for: .video)
         if status == .authorized { return true }
@@ -3411,7 +3411,7 @@ final class PluginNativeCapabilitiesService: NSObject {
         guard let self, let presenter = self.originatingPresenter(),
           presenter.viewIfLoaded?.window != nil, !presenter.isBeingDismissed,
           presenter.presentedViewController == nil
-        else { throw PluginDeviceScanFailure("SCAN_FAILED", 500, "当前界面无法打开扫码器") }
+        else { throw PluginDeviceScanFailure("SCAN_FAILED", 500, L10n.text("当前界面无法打开扫码器")) }
         let driver = PluginScanCameraDriver()
         let controller = PluginScanViewController(
           token: id, prompt: options.prompt ?? L10n.text("将二维码或条形码放入框内扫描"), driver: driver,
@@ -3990,7 +3990,7 @@ private final class PluginPickerAccumulator: @unchecked Sendable {
     defer { lock.unlock() }
     return try (0..<count).map { index in
       guard let result = entries[index] else {
-        throw PluginDevicePickerFailure("READ_FAILED", 500, "缺少所选文件的读取结果")
+        throw PluginDevicePickerFailure("READ_FAILED", 500, L10n.text("缺少所选文件的读取结果"))
       }
       return try result.get()
     }
@@ -4095,7 +4095,7 @@ extension PluginNativeCapabilitiesService: UIImagePickerControllerDelegate,
             let destination = CGImageDestinationCreateWithURL(
               url as CFURL, UTType.jpeg.identifier as CFString, 1, nil)
           else {
-            throw PluginDevicePickerFailure("READ_FAILED", 500, "无法创建拍摄文件")
+            throw PluginDevicePickerFailure("READ_FAILED", 500, L10n.text("无法创建拍摄文件"))
           }
           CGImageDestinationAddImage(
             destination, cgImage,
@@ -4105,12 +4105,12 @@ extension PluginNativeCapabilitiesService: UIImagePickerControllerDelegate,
             ] as CFDictionary
           )
           guard CGImageDestinationFinalize(destination) else {
-            throw PluginDevicePickerFailure("READ_FAILED", 500, "无法编码拍摄照片")
+            throw PluginDevicePickerFailure("READ_FAILED", 500, L10n.text("无法编码拍摄照片"))
           }
           file = try PluginDevicePickerReader.read(
             url: url, options: token.options, providerType: UTType.jpeg.identifier)
         } else {
-          throw PluginDevicePickerFailure("READ_FAILED", 500, "相机没有返回可读取的媒体")
+          throw PluginDevicePickerFailure("READ_FAILED", 500, L10n.text("相机没有返回可读取的媒体"))
         }
         self.finishPicker(token, files: [file])
       } catch {

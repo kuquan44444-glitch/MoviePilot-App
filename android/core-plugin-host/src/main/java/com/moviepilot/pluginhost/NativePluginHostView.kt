@@ -1023,10 +1023,10 @@ fun NativePluginFormRenderer(
                             if (component == "VCombobox") {
                                 NativeFormDivider(startIndent = 0.dp, endIndent = 0.dp)
                                 NativeFormInputRow(
-                                    label = "自定义值",
+                                    label = moviePilotText("自定义值"),
                                     value = current,
                                     onValueChange = { updateField(key, it) },
-                                    placeholder = "可直接输入自定义值",
+                                    placeholder = moviePilotText("可直接输入自定义值"),
                                 )
                             }
                         }
@@ -1113,7 +1113,7 @@ fun NativePluginFormRenderer(
         }
 
         liveModelResult.exceptionOrNull()?.let {
-            Text("配置格式暂时无效，请检查数字或多选内容；草稿仍保留。", color = colors.warning, fontSize = 13.sp)
+            Text(moviePilotText("配置格式暂时无效，请检查数字或多选内容；草稿仍保留。"), color = colors.warning, fontSize = 13.sp)
         }
         Spacer(Modifier.height(6.dp))
         Button(
@@ -1227,7 +1227,7 @@ fun NativePluginDataPageView(
                 modifier = modifier.fillMaxWidth().then(if (scrollable) Modifier else Modifier.heightIn(min = 240.dp, max = 480.dp)),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("插件仪表盘已暂停", color = colors.textMuted, fontSize = 12.sp)
+                Text(moviePilotText("插件仪表盘已暂停"), color = colors.textMuted, fontSize = 12.sp)
             }
         }
         return
@@ -1254,7 +1254,7 @@ fun NativePluginDataPageView(
                 Text(treeError, color = colors.warning, fontSize = 13.sp)
             }
             nodes.isEmpty() -> CinematicPanel(padding = 16.dp, showsShadow = false) {
-                Text("暂无插件数据内容", color = colors.textSecondary, fontSize = 14.sp)
+                Text(moviePilotText("暂无插件数据内容"), color = colors.textSecondary, fontSize = 14.sp)
             }
             else -> nodes.forEach { el ->
                 RenderVuetifyNode(
@@ -1904,7 +1904,7 @@ private fun RenderVuetifyTable(
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             if (table.truncated) {
-                Text("表格内容较多，仅显示前 15 行、每行前 6 列；完整内容请在网页版查看。", color = colors.warning, fontSize = 11.sp)
+                Text(moviePilotText("表格内容较多，仅显示前 15 行、每行前 6 列；完整内容请在网页版查看。"), color = colors.warning, fontSize = 11.sp)
             }
             rows.forEachIndexed { rIdx, cells ->
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.padding(vertical = 4.dp)) {

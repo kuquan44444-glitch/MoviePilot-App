@@ -4676,7 +4676,7 @@ struct NativeMediaExistsBadge: View {
         .foregroundStyle(.white)
     }
     .frame(width: size, height: size)
-    .accessibilityLabel("媒体库已存在")
+    .accessibilityLabel(L10n.text("媒体库已存在"))
   }
 }
 

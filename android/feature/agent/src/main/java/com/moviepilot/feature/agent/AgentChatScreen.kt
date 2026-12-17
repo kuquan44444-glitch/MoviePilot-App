@@ -261,7 +261,7 @@ fun AgentChatScreen(
     }
     if (snapshot == null || controller == null) {
         ExpressiveTintedScaffold(title = moviePilotText("智能助手"), onBack = onBack) {
-            Text("请重新连接服务后使用智能助手。", modifier = Modifier.padding(20.dp), color = colors.textSecondary)
+            Text(moviePilotText("请重新连接服务后使用智能助手。"), modifier = Modifier.padding(20.dp), color = colors.textSecondary)
         }
         return
     }
@@ -700,7 +700,7 @@ fun AgentChatScreen(
                 }
             }
             if (presentation.backgroundStatusPending) {
-                Text("后台状态待确认", color = colors.textSecondary, fontSize = 12.sp,
+                Text(moviePilotText("后台状态待确认"), color = colors.textSecondary, fontSize = 12.sp,
                     modifier = Modifier.padding(horizontal = margin, vertical = 4.dp))
             }
             val hasUnconfirmed = presentation.unconfirmedStart != null || presentation.pendingReceipts
@@ -769,7 +769,7 @@ fun AgentChatScreen(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
                                 CircularProgressIndicator(color = colors.accent, strokeWidth = 2.dp, modifier = Modifier.size(14.dp))
-                                Text("上传中...", color = colors.textSecondary, fontSize = 12.sp)
+                                Text(moviePilotText("上传中..."), color = colors.textSecondary, fontSize = 12.sp)
                             }
                         }
                     }
@@ -800,7 +800,7 @@ fun AgentChatScreen(
                             Text(att.name.ifBlank { att.kind }, color = colors.textPrimary, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 120.dp))
                             Icon(
                                 Icons.Rounded.Close,
-                                contentDescription = "移除附件",
+                                contentDescription = moviePilotText("移除附件"),
                                 tint = colors.textMuted,
                                 modifier = Modifier.size(16.dp).clickable { pendingUploads.remove(att) },
                             )
@@ -825,7 +825,7 @@ fun AgentChatScreen(
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Icon(Icons.Rounded.GraphicEq, contentDescription = null, tint = colors.danger, modifier = Modifier.size(18.dp))
                         Text(
-                            "正在录音 %02d:%02d".format(recordingSeconds / 60, recordingSeconds % 60),
+                            moviePilotText("正在录音 %@", "%02d:%02d".format(recordingSeconds / 60, recordingSeconds % 60)),
                             color = colors.textPrimary,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -862,10 +862,10 @@ fun AgentChatScreen(
                             .clickable { showAttachSheet = true },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(Icons.Rounded.Add, contentDescription = "附件与命令", tint = colors.accent, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Rounded.Add, contentDescription = moviePilotText("附件与命令"), tint = colors.accent, modifier = Modifier.size(20.dp))
                     }
                     Box(modifier = Modifier.weight(1f)) {
-                        if (input.isEmpty()) Text("输入消息、/ 命令或添加附件...", color = colors.textMuted, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        if (input.isEmpty()) Text(moviePilotText("输入消息、/ 命令或添加附件..."), color = colors.textMuted, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         BasicTextField(
                             value = input,
                             onValueChange = {
@@ -995,7 +995,7 @@ fun AgentChatScreen(
                         fontWeight = FontWeight.Bold,
                     )
                     NativeAdaptivePill(
-                        title = "新对话",
+                        title = moviePilotText("新对话"),
                         selected = true,
                         icon = Icons.Rounded.EditNote,
                         onClick = {
@@ -1020,7 +1020,7 @@ fun AgentChatScreen(
                     )
                 } else if (sessions.isEmpty() && sessionsError == null && pendingOnly.isEmpty()) {
                     CinematicPanel(padding = 20.dp, showsShadow = false) {
-                        Text("暂无历史对话记录，发送首条消息后会自动保存会话。", color = colors.textSecondary, fontSize = 13.5.sp)
+                        Text(moviePilotText("暂无历史对话记录，发送首条消息后会自动保存会话。"), color = colors.textSecondary, fontSize = 13.5.sp)
                     }
                 } else {
                     LazyColumn(
@@ -1103,7 +1103,7 @@ fun AgentChatScreen(
                     .padding(horizontal = 20.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                Text("添加附件或快捷命令", color = colors.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                Text(moviePilotText("添加附件或快捷命令"), color = colors.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     AgentActionCard(
                         icon = Icons.Rounded.Image,
@@ -1129,7 +1129,7 @@ fun AgentChatScreen(
                     )
                     AgentActionCard(
                         icon = Icons.Rounded.Mic,
-                        label = "语音输入",
+                        label = moviePilotText("语音输入"),
                         tint = colors.pink,
                         modifier = Modifier.weight(1f),
                         onClick = {
@@ -1148,7 +1148,7 @@ fun AgentChatScreen(
                     TextButton(onClick = { scope.launch { refreshCommands() } }) { Text(moviePilotText("重试")) }
                 }
                 val cmdList = commands
-                Text("快捷命令", color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text(moviePilotText("快捷命令"), color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     cmdList.take(8).forEach { cmd ->
                         Row(
@@ -1194,7 +1194,7 @@ fun AgentChatScreen(
             ) {
                 AsyncImage(
                     model = bytes,
-                    contentDescription = "图片预览",
+                    contentDescription = moviePilotText("图片预览"),
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 160.dp, max = maxPreviewHeight),
                 )
@@ -1210,7 +1210,7 @@ private fun AgentWelcomeContent(resourceSearchEnabled: Boolean, onSend: (String)
     CinematicPanel(padding = 14.dp, showsShadow = false) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(moviePilotText("智能助手"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-            Text("搜索影片、管理订阅、查询媒体库，或上传图片、文件和语音进行分析。", color = colors.textSecondary, fontSize = 13.sp)
+            Text(moviePilotText("搜索影片、管理订阅、查询媒体库，或上传图片、文件和语音进行分析。"), color = colors.textSecondary, fontSize = 13.sp)
             val options = listOf("/skills", "查看最近入库",
                 if (resourceSearchEnabled) "检查站点健康状态" else "查看今日整理记录与媒体库状态", "推荐高分 4K 电影")
             options.forEach { option ->
@@ -1263,7 +1263,7 @@ private fun AgentConversationMessageRow(
                 if (message.thinking == true) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         CircularProgressIndicator(color = colors.accent, strokeWidth = 2.dp, modifier = Modifier.size(14.dp))
-                        Text("正在思考...", color = colors.textSecondary, fontSize = 12.5.sp)
+                        Text(moviePilotText("正在思考..."), color = colors.textSecondary, fontSize = 12.5.sp)
                     }
                 }
                 // 旧版缺失 segments 已在 codec 中重建；显式空 segments 不重新拼回正文或工具。
@@ -1291,7 +1291,7 @@ private fun AgentConversationMessageRow(
                 }
                 when (message.status) {
                     "cancelled" -> Text(moviePilotText("已停止"), color = colors.textMuted, fontSize = 12.sp)
-                    "error" -> Text("本次回复未完成", color = colors.danger, fontSize = 12.sp)
+                    "error" -> Text(moviePilotText("本次回复未完成"), color = colors.danger, fontSize = 12.sp)
                 }
             }
         }
@@ -1331,7 +1331,7 @@ private fun AgentConversationChoiceCard(
         if (pending) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 CircularProgressIndicator(color = colors.accent, strokeWidth = 1.8.dp, modifier = Modifier.size(13.dp))
-                Text("正在提交选择...", color = colors.textSecondary, fontSize = 12.sp)
+                Text(moviePilotText("正在提交选择..."), color = colors.textSecondary, fontSize = 12.sp)
             }
         } else if (recovery != null) {
             TextButton(onClick = onRecover) {
@@ -1459,7 +1459,7 @@ private fun AgentAttachmentsRow(
                     if (thumbnail != null) AsyncImage(
                         model = thumbnail, contentDescription = item.name ?: "图片", contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize(), onError = { thumbnail = null; failed = true })
-                    else if (failed) Text("点击重试", color = colors.textSecondary, fontSize = 12.sp)
+                    else if (failed) Text(moviePilotText("点击重试"), color = colors.textSecondary, fontSize = 12.sp)
                     else CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
                 }
             } else {
@@ -1558,7 +1558,7 @@ private fun ExpressiveMarkdownContent(markdown: String) {
                                 onClick = { clipboard.setText(AnnotatedString(codeBody)) },
                                 modifier = Modifier.size(24.dp),
                             ) {
-                                Icon(Icons.Rounded.ContentCopy, contentDescription = "复制代码", tint = colors.textSecondary, modifier = Modifier.size(14.dp))
+                                Icon(Icons.Rounded.ContentCopy, contentDescription = moviePilotText("复制代码"), tint = colors.textSecondary, modifier = Modifier.size(14.dp))
                             }
                         }
                         HorizontalDivider(color = colors.divider)

@@ -2659,7 +2659,7 @@ struct NativeMediaSeasonDetailPage: View {
         title: target.title,
         onSaved: {
           NativePageDataCache.shared.remove("subscriptions|list", session: session)
-          feedback = NativeDetailActionFeedback(isError: false, message: "本季订阅规则已更新。")
+          feedback = NativeDetailActionFeedback(isError: false, message: L10n.text("本季订阅规则已更新。"))
         },
         onDeleted: {
           isSubscribed = false
@@ -2924,7 +2924,7 @@ struct NativeMediaSeasonDetailPage: View {
                 seasonResourceSearchDestination(episode: nil)
               } label: {
                 seasonCapsuleLabel(
-                  title: "搜索本季资源",
+                  title: L10n.text("搜索本季资源"),
                   symbol: "magnifyingglass",
                   prominent: !hasPlayable && !canSubscribe,
                   accentFilled: false
@@ -3606,7 +3606,7 @@ struct NativeMediaSeasonDetailPage: View {
   /// 播放指定单集，并将本季全部已入库单集组装为连续播放队列。
   private func playEpisode(_ target: NativeSeasonEpisodeDTO) async {
     guard let epItemID = playableEpisodeIDs[target.episodeNumber], !epItemID.isEmpty else {
-      feedback = NativeDetailActionFeedback(isError: true, message: "该集暂未在媒体服务器中入库。")
+      feedback = NativeDetailActionFeedback(isError: true, message: L10n.text("该集暂未在媒体服务器中入库。"))
       return
     }
     playingEpisodeNumber = target.episodeNumber

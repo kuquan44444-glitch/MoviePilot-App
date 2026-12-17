@@ -940,7 +940,7 @@ export struct HarmonyDashboardPage {
 
       // 交互式回复输入栏（POST /api/v1/message/web）
       Row({ space: 8 }) {
-        TextInput({ placeholder: '输入消息或命令（如 /help）…', text: this.replyText })
+        TextInput({ placeholder: harmonyText(this.locale, this.getUIContext(), '输入消息或命令（如 /help）…'), text: this.replyText })
           .layoutWeight(1)
           .height(42)
           .fontSize(13.5)
@@ -1266,7 +1266,7 @@ export struct HarmonyDashboardPage {
                   if ((this.stats.musicCount ?? 0) > 0 || (this.stats.musicMonthly ?? 0) > 0) {
                     NativeAdaptiveBadge({ text: this.monthlyBadgeText(this.stats.musicMonthly, '音乐库'), tintHex: '#EE6896' })
                   } else {
-                    Text('暂无曲目').fontSize(11).fontColor(mpSecondaryText(this.isDark)).padding({ top: 3, bottom: 3 })
+                    Text(harmonyText(this.locale, this.getUIContext(), '暂无曲目')).fontSize(11).fontColor(mpSecondaryText(this.isDark)).padding({ top: 3, bottom: 3 })
                   }
                 }.alignItems(HorizontalAlign.Start)
               }
@@ -1305,12 +1305,13 @@ export struct HarmonyDashboardPage {
         CinematicPanel({ panelPadding: 16, cornerRadius: 18 }) {
           Column({ space: 10 }) {
             Row({ space: 12 }) {
-              this.rateTile('实时下载', '↓ ', this.rates.down, this.rates.downStatus, '#34C759')
-              this.rateTile('实时上传', '↑ ', this.rates.up, this.rates.upStatus, this.accentHex)
+              this.rateTile(harmonyText(this.locale, this.getUIContext(), '实时下载'), '↓ ', this.rates.down, this.rates.downStatus, '#34C759')
+              this.rateTile(harmonyText(this.locale, this.getUIContext(), '实时上传'), '↑ ', this.rates.up, this.rates.upStatus, this.accentHex)
             }
             if (this.rates.downloaded !== undefined || this.rates.uploaded !== undefined) {
-              Text('累计下载 ' + (this.rates.downloaded === undefined ? '—' : formatByteSize(this.rates.downloaded)) +
-                ' · 累计上传 ' + (this.rates.uploaded === undefined ? '—' : formatByteSize(this.rates.uploaded)))
+              Text(harmonyText(this.locale, this.getUIContext(), '累计下载 %@ · 累计上传 %@',
+                this.rates.downloaded === undefined ? '—' : formatByteSize(this.rates.downloaded),
+                this.rates.uploaded === undefined ? '—' : formatByteSize(this.rates.uploaded)))
                 .fontSize(12).fontColor(mpSecondaryText(this.isDark)).width('100%')
             }
           }
@@ -1335,7 +1336,7 @@ export struct HarmonyDashboardPage {
         CinematicPanel({ panelPadding: 16, cornerRadius: 18 }) {
           Column({ space: 8 }) {
             Row() {
-              Text('服务端内存').fontSize(14).fontColor(mpSecondaryText(this.isDark)).layoutWeight(1)
+              Text(harmonyText(this.locale, this.getUIContext(), '服务端内存')).fontSize(14).fontColor(mpSecondaryText(this.isDark)).layoutWeight(1)
               Text(`${formatByteSize(this.stats.memoryUsedBytes)} · ${this.stats.memoryPercent.toFixed(1)}%`)
                 .fontSize(14).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
             }.width('100%')
@@ -1825,7 +1826,7 @@ export struct HarmonyDiagnosticsPage {
     if (this.initialSection === 'check') { return harmonyText(this.locale, this.getUIContext(), '系统检查'); }
     if (this.initialSection === 'logs') { return harmonyText(this.locale, this.getUIContext(), '实时日志'); }
     if (this.initialSection === 'words') { return harmonyText(this.locale, this.getUIContext(), '词表'); }
-    if (this.initialSection === 'recognize') { return '识别和规则'; }
+    if (this.initialSection === 'recognize') { return harmonyText(this.locale, this.getUIContext(), '识别和规则'); }
     if (this.initialSection === 'network') { return harmonyText(this.locale, this.getUIContext(), '网络测试'); }
     return (this.loading && this.schedulers.length === 0) ? '定时服务' : `定时服务 (${this.schedulers.length})`;
   }
@@ -2201,7 +2202,7 @@ export struct HarmonyDiagnosticsPage {
                 ))
 
                 Column({ space: 2 }) {
-                  Text('系统模块健康自检')
+                  Text(harmonyText(this.locale, this.getUIContext(), '系统模块健康自检'))
                     .fontSize(15.5)
                     .fontWeight(FontWeight.Bold)
                     .fontColor(mpPrimaryText(this.isDark))
@@ -2478,7 +2479,7 @@ export struct HarmonyDiagnosticsPage {
           Column() {
             HarmonyFormSearchBar({
               value: this.logFilter,
-              placeholder: '搜索模块、关键词或错误栈…',
+              placeholder: harmonyText(this.locale, this.getUIContext(), '搜索模块、关键词或错误栈…'),
               onChange: (v: string) => { this.logFilter = v; }
             })
           }.layoutWeight(1)
@@ -2575,7 +2576,7 @@ export struct HarmonyDiagnosticsPage {
             }
           } else if (this.filteredLogEntries().length === 0) {
             CinematicPanel({ panelPadding: 22, cornerRadius: 16 }) {
-              Text('暂无匹配的实时日志输出')
+              Text(harmonyText(this.locale, this.getUIContext(), '暂无匹配的实时日志输出'))
                 .fontSize(13)
                 .fontColor(mpSecondaryText(this.isDark))
                 .textAlign(TextAlign.Center)
@@ -2659,18 +2660,18 @@ export struct HarmonyDiagnosticsPage {
             }
           })
 
-          HarmonyFormSectionHeader({ title: '输入待测信息' })
+          HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '输入待测信息') })
           CinematicPanel({ panelPadding: 0, cornerRadius: 20 }) {
             Column() {
               HarmonyFormInputRow({
-                label: '标题 / 种子名',
+                label: harmonyText(this.locale, this.getUIContext(), '标题 / 种子名'),
                 value: this.recTitle,
-                placeholder: '如 Dune.Part.Two.2024.2160p',
+                placeholder: harmonyText(this.locale, this.getUIContext(), '如 Dune.Part.Two.2024.2160p'),
                 onChange: (v: string) => { this.recTitle = v; }
               })
               HarmonyFormDivider()
               HarmonyFormInputRow({
-                label: '副标题',
+                label: harmonyText(this.locale, this.getUIContext(), '副标题'),
                 value: this.recSubtitle,
                 placeholder: harmonyText(this.locale, this.getUIContext(), '可选'),
                 onChange: (v: string) => { this.recSubtitle = v; }
@@ -2718,7 +2719,7 @@ export struct HarmonyDiagnosticsPage {
                 HarmonyFormDivider()
 
                 Row() {
-                  Text('临时自定义识别词（仅本次测试生效）')
+                  Text(harmonyText(this.locale, this.getUIContext(), '临时自定义识别词（仅本次测试生效）'))
                     .fontSize(14)
                     .fontColor(mpPrimaryText(this.isDark))
                     .layoutWeight(1)
@@ -2734,9 +2735,9 @@ export struct HarmonyDiagnosticsPage {
                 if (this.showCustomWords) {
                   HarmonyFormDivider()
                   HarmonyFormMultilineRow({
-                    label: '自定义规则',
+                    label: harmonyText(this.locale, this.getUIContext(), '自定义规则'),
                     value: this.recCustomWords,
-                    placeholder: '每行一条，支持 屏蔽词 / A => B / 前 <> 后 >> EP',
+                    placeholder: harmonyText(this.locale, this.getUIContext(), '每行一条，支持 屏蔽词 / A => B / 前 <> 后 >> EP'),
                     minAreaHeight: 82,
                     onChange: (v: string) => { this.recCustomWords = v; }
                   })
@@ -2750,7 +2751,7 @@ export struct HarmonyDiagnosticsPage {
                     .width('100%')
 
                   if (this.ruleGroups.length === 0) {
-                    Text('尚未配置优先级规则组，请先在服务端设置中创建')
+                    Text(harmonyText(this.locale, this.getUIContext(), '尚未配置优先级规则组，请先在服务端设置中创建'))
                       .fontSize(12)
                       .fontColor('#F29B38')
                       .width('100%')
@@ -3131,7 +3132,7 @@ export struct HarmonyDiagnosticsPage {
                     }
                   } else {
                     HarmonyFormMultilineRow({
-                      label: '词表内容',
+                      label: harmonyText(this.locale, this.getUIContext(), '词表内容'),
                       subtitle: this.activeWordCategory().inlineHint,
                       value: this.wordContent,
                       placeholder: this.activeWordCategory().placeholder,
@@ -3190,7 +3191,7 @@ export struct HarmonyDiagnosticsPage {
         } else if (this.netRows.length === 0) {
           Column({ space: 8 }) {
             SymbolGlyph($r('sys.symbol.worldclock')).fontSize(38).fontColor([mpSecondaryText(this.isDark)])
-            Text('暂无网络测试目标').fontSize(14).fontColor(mpSecondaryText(this.isDark))
+            Text(harmonyText(this.locale, this.getUIContext(), '暂无网络测试目标')).fontSize(14).fontColor(mpSecondaryText(this.isDark))
           }.width('100%').layoutWeight(1).justifyContent(FlexAlign.Center)
         } else {
           Grid() {
@@ -3277,7 +3278,7 @@ export struct HarmonyDiagnosticsPage {
         } else if (this.schedulers.length === 0) {
           Column({ space: 8 }) {
             SymbolGlyph($r('sys.symbol.clock')).fontSize(38).fontColor([mpSecondaryText(this.isDark)])
-            Text('暂无后台定时服务记录').fontSize(14).fontColor(mpSecondaryText(this.isDark))
+            Text(harmonyText(this.locale, this.getUIContext(), '暂无后台定时服务记录')).fontSize(14).fontColor(mpSecondaryText(this.isDark))
           }.width('100%').layoutWeight(1).justifyContent(FlexAlign.Center)
         } else {
           Grid() {

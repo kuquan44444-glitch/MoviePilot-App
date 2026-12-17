@@ -1110,7 +1110,7 @@ fun DashboardScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(moviePilotText("编辑我的模块"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                        Text("开关显隐并调整内置及插件仪表盘展示顺序", color = colors.textSecondary, fontSize = 12.5.sp)
+                        Text(moviePilotText("开关显隐并调整内置及插件仪表盘展示顺序"), color = colors.textSecondary, fontSize = 12.5.sp)
                     }
                     NativeAdaptivePill(
                         title = moviePilotText("恢复默认"),
@@ -1371,7 +1371,7 @@ private fun DashboardUserProfileCard(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Dns,
-                        contentDescription = "已连接实例",
+                        contentDescription = moviePilotText("已连接实例"),
                         tint = colors.textMuted,
                         modifier = Modifier.size(14.dp),
                     )
