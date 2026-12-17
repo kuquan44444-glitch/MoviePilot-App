@@ -27,25 +27,25 @@ public enum RelativeTimeFormatter {
       return L10n.text("刚刚")
     }
     if elapsed < 60 {
-      return "\(elapsed)秒前"
+      return L10n.format("%@秒前", "\(elapsed)")
     }
     if elapsed < 3_600 {
-      return "\(elapsed / 60)分钟前"
+      return L10n.format("%@分钟前", "\(elapsed / 60)")
     }
     if elapsed < 86_400 {
-      return "\(elapsed / 3_600)小时前"
+      return L10n.format("%@小时前", "\(elapsed / 3_600)")
     }
     let daySeconds = 86_400
     let days = elapsed / daySeconds
     if days < 30 {
-      return "\(days)天前"
+      return L10n.format("%@天前", "\(days)")
     }
     if days < 365 {
       let months = min(max(days / 30, 1), 11)
-      return "\(months)个月前"
+      return L10n.format("%@个月前", "\(months)")
     }
     let years = max(days / 365, 1)
-    return "\(years)年前"
+    return L10n.format("%@年前", "\(years)")
   }
 
   /// 解析常见后端时间字符串（含本地 `yyyy-MM-dd HH:mm:ss`、ISO 8601 带/不带时区与小数秒）。

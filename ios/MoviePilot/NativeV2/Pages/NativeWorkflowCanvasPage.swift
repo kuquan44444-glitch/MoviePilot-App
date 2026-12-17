@@ -198,7 +198,7 @@ struct NativeWorkflowCanvasPage: View {
   /// 画布顶部摘要与缩放/居中控制条。
   private var canvasToolbar: some View {
     HStack(spacing: 10) {
-      Label("\(actions.count) 节点 · \(flows.count) 连线", systemImage: "flowchart")
+      Label(L10n.format("%@ 节点 · %@ 连线", "\(actions.count)", "\(flows.count)"), systemImage: "flowchart")
         .font(.caption.weight(.semibold))
         .foregroundStyle(.primary.opacity(0.84))
       Spacer(minLength: 4)
@@ -392,7 +392,7 @@ struct NativeWorkflowCanvasPage: View {
               .foregroundStyle(.primary.opacity(0.68))
               .lineLimit(1)
           } else {
-            Text("参数 \(paramCount) 项")
+            Text(L10n.format("参数 %@ 项", "\(paramCount)"))
               .font(.caption2)
               .foregroundStyle(.primary.opacity(0.64))
           }
@@ -470,7 +470,7 @@ struct NativeWorkflowCanvasPage: View {
               .font(.subheadline.weight(.semibold))
               .foregroundStyle(.primary)
               .lineLimit(1)
-            Text("\(node.type) · 参数 \(node.data.count) · 出边 \(outgoing)")
+            Text(L10n.format("%@ · 参数 %@ · 出边 %@", "\(node.type)", "\(node.data.count)", "\(outgoing)"))
               .font(.caption2)
               .foregroundStyle(.primary.opacity(0.66))
               .lineLimit(1)
@@ -540,7 +540,7 @@ struct NativeWorkflowCanvasPage: View {
           HStack {
             VStack(alignment: .leading, spacing: 2) {
               Text(node.name).font(.headline).foregroundStyle(.primary)
-              Text("\(node.type) · 参数 \(node.data.count) 项 · 出边 \(outgoing) 条")
+              Text(L10n.format("%@ · 参数 %@ 项 · 出边 %@ 条", "\(node.type)", "\(node.data.count)", "\(outgoing)"))
                 .font(.caption)
                 .foregroundStyle(.primary.opacity(0.68))
             }
@@ -771,7 +771,7 @@ struct NativeWorkflowCanvasPage: View {
     }
     selectedNodeID = newID
     feedback = NativeWorkflowCanvasFeedback(
-      isError: false, message: "已添加节点「\(node.name)」，点击右上角保存生效。")
+      isError: false, message: L10n.format("已添加节点「%@」，点击右上角保存生效。", "\(node.name)"))
   }
 
   /// 切换两节点间的有向连线。
@@ -1272,7 +1272,7 @@ private struct NativeWorkflowLinkSheet: View {
           .frame(maxWidth: .infinity)
         }
       }
-      .navigationTitle("从「\(source.name)」连线")
+      .navigationTitle(L10n.format("从「%@」连线", "\(source.name)"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {

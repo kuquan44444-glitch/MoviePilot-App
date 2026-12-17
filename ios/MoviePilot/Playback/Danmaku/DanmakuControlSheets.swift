@@ -684,7 +684,7 @@ struct NativeDanmakuAdminConfigPage: View {
                 HStack(spacing: 12) {
                   Text(L10n.text("缓存有效期")).font(.body).foregroundStyle(.primary)
                   Spacer(minLength: 8)
-                  Text("\(cacheTtlHours) 小时").font(.subheadline.monospacedDigit()).foregroundStyle(
+                  Text(L10n.format("%@ 小时", "\(cacheTtlHours)")).font(.subheadline.monospacedDigit()).foregroundStyle(
                     .secondary)
                   Stepper("", value: $cacheTtlHours, in: 1...720)
                     .labelsHidden()
@@ -706,7 +706,7 @@ struct NativeDanmakuAdminConfigPage: View {
                 HStack(spacing: 12) {
                   Text(L10n.text("请求超时")).font(.body).foregroundStyle(.primary)
                   Spacer(minLength: 8)
-                  Text("\(timeoutSeconds) 秒").font(.subheadline.monospacedDigit()).foregroundStyle(
+                  Text(L10n.format("%@ 秒", "\(timeoutSeconds)")).font(.subheadline.monospacedDigit()).foregroundStyle(
                     .secondary)
                   Stepper("", value: $timeoutSeconds, in: 3...60)
                     .labelsHidden()
@@ -734,7 +734,7 @@ struct NativeDanmakuAdminConfigPage: View {
                   VStack(alignment: .leading, spacing: 3) {
                     Text(L10n.text("磁盘缓存统计")).font(.body)
                     Text(
-                      "\(cacheStats.fileCount) 个分集 · \(ByteCountFormatter.string(fromByteCount: Int64(cacheStats.totalBytes), countStyle: .file)) / \(cacheStats.maxMb) MB"
+                      L10n.format("%@ 个分集 · %@ / %@ MB", "\(cacheStats.fileCount)", "\(ByteCountFormatter.string(fromByteCount: Int64(cacheStats.totalBytes), countStyle: .file))", "\(cacheStats.maxMb)")
                     )
                     .font(.caption)
                     .foregroundStyle(.secondary)

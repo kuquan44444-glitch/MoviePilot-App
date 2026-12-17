@@ -103,7 +103,7 @@ public struct PluginDevicePickerOptions: Equatable, Sendable {
       }
       if value.hasPrefix("."), type == nil || type?.isDynamic == true { return .item }
       guard let type, !type.isDynamic else {
-        throw PluginDevicePickerFailure("UNSUPPORTED_PARAMETER", 400, "系统无法表达 accept 中的类型：\(value)")
+        throw PluginDevicePickerFailure("UNSUPPORTED_PARAMETER", 400, L10n.format("系统无法表达 accept 中的类型：%@", "\(value)"))
       }
       return type
     }
@@ -155,7 +155,7 @@ public struct PluginDevicePickerOptions: Equatable, Sendable {
   ) throws -> String {
     guard let raw = payload[key] else { return fallback }
     guard let value = raw as? String, values.contains(value) else {
-      throw PluginDevicePickerFailure("INVALID_REQUEST", 400, "\(key) 参数无效")
+      throw PluginDevicePickerFailure("INVALID_REQUEST", 400, L10n.format("%@ 参数无效", "\(key)"))
     }
     return value
   }
@@ -165,7 +165,7 @@ public struct PluginDevicePickerOptions: Equatable, Sendable {
   {
     guard let raw = payload[key] else { return fallback }
     guard let value = raw as? NSNumber, CFGetTypeID(value) == CFBooleanGetTypeID() else {
-      throw PluginDevicePickerFailure("INVALID_REQUEST", 400, "\(key) 必须为布尔值")
+      throw PluginDevicePickerFailure("INVALID_REQUEST", 400, L10n.format("%@ 必须为布尔值", "\(key)"))
     }
     return value.boolValue
   }

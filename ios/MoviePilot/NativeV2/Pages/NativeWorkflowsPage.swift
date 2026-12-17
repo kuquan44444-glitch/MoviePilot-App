@@ -133,7 +133,7 @@ struct NativeWorkflowsPage: View {
       }
       Button(L10n.text("取消"), role: .cancel) {}
     } message: { workflow in
-      Text("确认重置「\(workflow.name)」的执行状态与上下文吗？")
+      Text(L10n.format("确认重置「%@」的执行状态与上下文吗？", "\(workflow.name)"))
     }
     .alert(
       L10n.text("删除工作流"),
@@ -148,7 +148,7 @@ struct NativeWorkflowsPage: View {
       }
       Button(L10n.text("取消"), role: .cancel) {}
     } message: { workflow in
-      Text("确认删除工作流「\(workflow.name)」吗？删除后无法恢复。")
+      Text(L10n.format("确认删除工作流「%@」吗？删除后无法恢复。", "\(workflow.name)"))
     }
   }
 
@@ -185,10 +185,10 @@ struct NativeWorkflowsPage: View {
               .foregroundStyle(.secondary)
               .lineLimit(1)
           }
-          Label("\(workflow.actionCount) 个动作", systemImage: "square.grid.2x2")
+          Label(L10n.format("%@ 个动作", "\(workflow.actionCount)"), systemImage: "square.grid.2x2")
             .font(.caption)
             .foregroundStyle(.secondary)
-          Label("已运行 \(workflow.runCount ?? 0) 次", systemImage: "bolt.horizontal")
+          Label(L10n.format("已运行 %@ 次", "\(workflow.runCount ?? 0)"), systemImage: "bolt.horizontal")
             .font(.caption)
             .foregroundStyle(.secondary)
         }
@@ -422,7 +422,7 @@ struct NativeWorkflowsPage: View {
       try await session.perform(endpoint, requiring: .init(category: .manage))
       workflows.removeAll { $0.id == workflow.id }
       NativePageDataCache.shared.remove("workflows|mine", session: session)
-      feedback = NativeWorkflowFeedback(isError: false, message: "已删除工作流「\(workflow.name)」。")
+      feedback = NativeWorkflowFeedback(isError: false, message: L10n.format("已删除工作流「%@」。", "\(workflow.name)"))
     } catch {
       feedback = NativeWorkflowFeedback(isError: true, message: L10n.text("删除工作流失败。"))
     }
@@ -440,7 +440,7 @@ struct NativeWorkflowsPage: View {
       let body = try JSONEncoder().encode(payload)
       let ep = try APIEndpoint(path: ["workflow", "share"], method: .post, body: body)
       try await session.perform(ep, requiring: .init(category: .manage))
-      feedback = NativeWorkflowFeedback(isError: false, message: "已分享工作流「\(workflow.name)」到社区。")
+      feedback = NativeWorkflowFeedback(isError: false, message: L10n.format("已分享工作流「%@」到社区。", "\(workflow.name)"))
     } catch {
       feedback = NativeWorkflowFeedback(isError: true, message: L10n.text("分享工作流失败，请稍后重试。"))
     }
@@ -478,7 +478,7 @@ private struct NativeWorkflowEditorSheet: View {
         ScrollView {
           VStack(alignment: .leading, spacing: 16) {
             if isLoadingDetail {
-              ProgressView("正在读取完整工作流…")
+              ProgressView(L10n.text("正在读取完整工作流…"))
                 .frame(maxWidth: .infinity)
                 .accessibilityIdentifier("native-workflow-editor-loading")
             }
@@ -876,7 +876,7 @@ private struct NativeWorkflowCommunityPage: View {
                         .lineLimit(1)
                     }
                     if share.actionCount > 0 {
-                      Label("\(share.actionCount) 个动作", systemImage: "square.grid.2x2")
+                      Label(L10n.format("%@ 个动作", "\(share.actionCount)"), systemImage: "square.grid.2x2")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     }
@@ -942,7 +942,7 @@ private struct NativeWorkflowCommunityPage: View {
       Button(L10n.text("确认复用")) { Task { await forkShare(share) } }
       Button(L10n.text("取消"), role: .cancel) {}
     } message: { share in
-      Text("确认将「\(share.displayTitle)」复制到我的工作流吗？")
+      Text(L10n.format("确认将「%@」复制到我的工作流吗？", "\(share.displayTitle)"))
     }
     .task(id: "\(session.scope.generation)|\(reload)") { await loadPage(reset: true) }
     .onDisappear { generation += 1 }
@@ -1099,7 +1099,7 @@ private struct NativeWorkflowShareItem: Codable, Sendable, Identifiable {
   var displayTitle: String {
     if let shareTitle, !shareTitle.isEmpty { return shareTitle }
     if let name, !name.isEmpty { return name }
-    return "工作流分享 #\(id)"
+    return L10n.format("工作流分享 #%@", "\(id)")
   }
 
   var displaySummary: String? {

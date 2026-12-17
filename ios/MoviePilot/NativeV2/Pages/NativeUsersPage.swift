@@ -66,10 +66,10 @@ struct NativeUsersPage: View {
             let members = filteredUsers.filter { !$0.isSuperuser }
 
             if !admins.isEmpty {
-              userGroupSection(title: "管理员 (\(admins.count))", list: admins)
+              userGroupSection(title: L10n.format("管理员 (%@)", "\(admins.count)"), list: admins)
             }
             if !members.isEmpty {
-              userGroupSection(title: "普通成员 (\(members.count))", list: members)
+              userGroupSection(title: L10n.format("普通成员 (%@)", "\(members.count)"), list: members)
             }
           }
         }
@@ -136,7 +136,7 @@ struct NativeUsersPage: View {
       }
       Button(L10n.text("取消"), role: .cancel) {}
     } message: { target in
-      Text("确认删除普通用户「\(target.name)」吗？删除后该账号将立即失效。")
+      Text(L10n.format("确认删除普通用户「%@」吗？删除后该账号将立即失效。", "\(target.name)"))
     }
     .task(id: attempt) { await load(forceRefresh: attempt > 0) }
   }

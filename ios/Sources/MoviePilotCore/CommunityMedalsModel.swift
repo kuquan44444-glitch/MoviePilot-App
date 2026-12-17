@@ -540,9 +540,9 @@ public enum CommunityMedalCatalog {
     let dotted = raw.replacingOccurrences(of: "-", with: ".")
     switch record.basis {
     case "reached":
-      return "达成 \(dotted)"
+      return L10n.format("达成 %@", "\(dotted)")
     case "recognized":
-      return "认定 \(dotted)"
+      return L10n.format("认定 %@", "\(dotted)")
     default:
       return dotted
     }
@@ -557,7 +557,7 @@ public enum CommunityMedalCatalog {
     let recipient: String? = {
       guard let login = login?.trimmingCharacters(in: .whitespacesAndNewlines), !login.isEmpty
       else { return nil }
-      return "授予 @\(login)"
+      return L10n.format("授予 @%@", "\(login)")
     }()
     return CommunityMedalEngraving(
       title: title,
@@ -601,7 +601,7 @@ public enum CommunityMedalCatalog {
         toThreshold: nil,
         fractionToNext: 1,
         trackFill: 1,
-        statusText: "已达最高档"
+        statusText: L10n.text("已达最高档")
       )
     }
 
@@ -614,9 +614,9 @@ public enum CommunityMedalCatalog {
     let nextName = tierStyle(for: nextTier).name
     let statusText: String
     if record.key == "code" {
-      statusText = "距\(nextName)还差 \(formatCount(remaining)) 次贡献"
+      statusText = L10n.format("距%@还差 %@ 次贡献", "\(nextName)", "\(formatCount(remaining))")
     } else {
-      statusText = "距\(nextName)还差 \(formatCount(remaining)) 次安装"
+      statusText = L10n.format("距%@还差 %@ 次安装", "\(nextName)", "\(formatCount(remaining))")
     }
 
     return CommunityMedalTierProgress(

@@ -547,7 +547,7 @@ public struct MediaServerBrowseItemDTO: Decodable, Identifiable, Hashable, Senda
       return String(format: "S%02dE%02d", s, e)
     }
     if let e = episodeNumber {
-      return "第 \(e) 集"
+      return L10n.format("第 %@ 集", "\(e)")
     }
     return nil
   }
@@ -572,7 +572,7 @@ public struct MediaServerBrowseItemDTO: Decodable, Identifiable, Hashable, Senda
     if hours > 0 {
       return minutes > 0 ? "\(hours) 小时 \(minutes) 分" : "\(hours) 小时"
     }
-    return "\(minutes) 分钟"
+    return L10n.format("%@ 分钟", "\(minutes)")
   }
 
   private enum CodingKeys: String, CodingKey {
@@ -855,7 +855,7 @@ public struct MediaServerItemDetailDTO: Decodable, Identifiable, Hashable, Senda
     if hours > 0 {
       return minutes > 0 ? "\(hours) 小时 \(minutes) 分" : "\(hours) 小时"
     }
-    return "\(minutes) 分钟"
+    return L10n.format("%@ 分钟", "\(minutes)")
   }
 
   /// 解析用于订阅或跳转 MoviePilot 外部元数据详情页的身份（优先 TMDB / 豆瓣）；合集、目录与音频无对应的影视媒体源编号，统一返回 nil。

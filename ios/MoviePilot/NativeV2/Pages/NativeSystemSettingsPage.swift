@@ -1062,7 +1062,7 @@ struct NativeServerUpdateSheet: View {
               .font(.title2.weight(.bold))
               .monospacedDigit()
             HStack(spacing: 8) {
-              Text("上次检查：\(formatTime(status.checkedAt))")
+              Text(L10n.format("上次检查：%@", "\(formatTime(status.checkedAt))"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
               Spacer(minLength: 0)
@@ -1197,7 +1197,7 @@ struct NativeServerUpdateSheet: View {
         .accessibilityIdentifier("native-server-update-action")
         secondaryRecheckButton
       } else if plan.state == "downloading" {
-        Button("下载中 \(plan.progress)%") {}
+        Button(L10n.format("下载中 %@%%", "\(plan.progress)")) {}
           .buttonStyle(.bordered)
           .disabled(true)
           .frame(maxWidth: .infinity)
@@ -1316,7 +1316,7 @@ struct NativeServerUpdateSheet: View {
 
   private func install(_ target: String) async {
     guard busyLabel == nil else { return }
-    busyLabel = "安装更新"
+    busyLabel = L10n.text("安装更新")
     defer { busyLabel = nil }
     do {
       toast = try await NativeSystemUpdateAPI.install(target: target, session: session)

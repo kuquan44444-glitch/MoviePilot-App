@@ -889,7 +889,7 @@ struct NativePluginFloatingCapsuleOverlay: View {
         .contentShape(Rectangle())
       }
       .buttonStyle(.plain)
-      .accessibilityLabel("恢复打开 \(snap.displayTitle)")
+      .accessibilityLabel(L10n.format("恢复打开 %@", "\(snap.displayTitle)"))
 
       ForEach(Array(snap.actions.prefix(3))) { action in
         inlineActionButton(action: action, isPlaying: snap.isPlaying)

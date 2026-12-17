@@ -1373,7 +1373,7 @@ public enum ChannelSettingsHelper {
   public static func bindingCommand(code: String) -> String {
     let trimmed = code.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !trimmed.isEmpty else { return "" }
-    return "绑定账号 \(trimmed)"
+    return L10n.format("绑定账号 %@", "\(trimmed)")
   }
 
   private static func defaultTargetKindLabel(_ kind: String) -> String {
