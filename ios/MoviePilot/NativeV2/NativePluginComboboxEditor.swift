@@ -122,7 +122,7 @@ struct NativePluginComboboxEditor: View {
           .frame(maxWidth: 680).accessibilityIdentifier("native-combobox-form")
           .disabled(field.disabled)
       }
-      .navigationTitle(field.label).navigationBarTitleDisplayMode(.inline)
+      .navigationTitle(L10n.text(field.label)).navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {

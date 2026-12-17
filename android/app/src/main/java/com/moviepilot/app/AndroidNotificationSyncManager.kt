@@ -146,7 +146,7 @@ object AndroidNotificationSyncManager {
         val builder = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(R.mipmap.ic_launcher_monochrome)
             .setSubText(item.category.ifBlank { "MoviePilot" })
-            .setContentTitle(item.title.ifBlank { "MoviePilot 通知" })
+            .setContentTitle(item.title.ifBlank { moviePilotCoreText("MoviePilot 通知") })
             .setContentText(bodyText)
             .setStyle(NotificationCompat.BigTextStyle().bigText(bodyText))
             .setPriority(

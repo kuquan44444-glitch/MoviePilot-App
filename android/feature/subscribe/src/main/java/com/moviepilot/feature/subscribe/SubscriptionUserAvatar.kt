@@ -1,5 +1,6 @@
 package com.moviepilot.feature.subscribe
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
@@ -25,7 +26,7 @@ internal fun SubscriptionUserAvatar(
             cornerRadius = 10.dp,
             frameless = true,
             modifier = modifier.clearAndSetSemantics {
-                contentDescription = if (isPlugin) "订阅来自插件：$username" else "订阅用户：$username"
+                contentDescription = if (isPlugin) moviePilotCoreText("订阅来自插件：%@", username) else moviePilotCoreText("订阅用户：%@", username)
             },
         )
     }

@@ -4,7 +4,8 @@ import {
   MpAuthorizationBatchTarget,
   MpAuthorizationChannel,
   MpAuthorizationItem,
-  isMpConflictError
+  isMpConflictError,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import {
   CinematicPanel,
@@ -103,7 +104,7 @@ export struct ChannelAuthorizationSheet {
     } catch (error) {
       if (!this.disposed) {
         this.feedbackErr = true;
-        this.feedback = (error as Error).message || '加载渠道授权失败';
+        this.feedback = (error as Error).message || harmonyText(this.locale, this.getUIContext(), '加载渠道授权失败');
       }
     } finally {
       if (!this.disposed) { this.loading = false; }
@@ -126,7 +127,7 @@ export struct ChannelAuthorizationSheet {
       }
     } catch (error) {
       this.feedbackErr = true;
-      this.feedback = (error as Error).message || '生成绑定码失败';
+      this.feedback = (error as Error).message || harmonyText(this.locale, this.getUIContext(), '生成绑定码失败');
     } finally {
       this.bindingGenerating = false;
     }
@@ -139,10 +140,10 @@ export struct ChannelAuthorizationSheet {
       const pbData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, cmd);
       pasteboard.getSystemPasteboard().setData(pbData);
       this.feedbackErr = false;
-      this.feedback = `已复制命令「${cmd}」到剪贴板`;
+      this.feedback = harmonyText(this.locale, this.getUIContext(), '已复制命令「%@」到剪贴板', cmd);
     } catch {
       this.feedbackErr = true;
-      this.feedback = '复制失败，请手动输入绑定命令';
+      this.feedback = harmonyText(this.locale, this.getUIContext(), '复制失败，请手动输入绑定命令');
     }
   }
 
@@ -198,12 +199,12 @@ export struct ChannelAuthorizationSheet {
     if (this.busy) { return; }
     if (this.draftScopes.length === 0) {
       this.feedbackErr = true;
-      this.feedback = '请至少选择一项成员能力范围';
+      this.feedback = harmonyText(this.locale, this.getUIContext(), '请至少选择一项成员能力范围');
       return;
     }
     if (this.formMode === 'create' && (this.draftChannelId.length === 0 || this.draftSenderId.trim().length === 0)) {
       this.feedbackErr = true;
-      this.feedback = '请选择通知实例并填写平台发送者 ID';
+      this.feedback = harmonyText(this.locale, this.getUIContext(), '请选择通知实例并填写平台发送者 ID');
       return;
     }
     this.busy = true;
@@ -219,7 +220,7 @@ export struct ChannelAuthorizationSheet {
           this.draftRole,
           this.draftScopes
         );
-        this.feedback = '已添加并授权该渠道成员';
+        this.feedback = harmonyText(this.locale, this.getUIContext(), '已添加并授权该渠道成员');
       } else {
         await MoviePilotRepository.shared().updateAuthorization(
           this.editMemberId,
@@ -227,14 +228,14 @@ export struct ChannelAuthorizationSheet {
           this.draftRole,
           this.draftScopes
         );
-        this.feedback = '已更新渠道成员授权';
+        this.feedback = harmonyText(this.locale, this.getUIContext(), '已更新渠道成员授权');
       }
       this.formMode = '';
       this.feedbackErr = false;
       await this.reloadSnapshot();
     } catch (error) {
       this.feedbackErr = true;
-      this.feedback = (error as Error).message || '保存渠道授权失败';
+      this.feedback = (error as Error).message || harmonyText(this.locale, this.getUIContext(), '保存渠道授权失败');
     } finally {
       this.busy = false;
     }
@@ -244,10 +245,10 @@ export struct ChannelAuthorizationSheet {
   private confirmHardDelete(item: MpAuthorizationItem): void {
     const isApproved = item.status === 'approved';
     this.getUIContext().showAlertDialog({
-      title: isApproved ? '确认删除已授权成员' : '删除授权记录',
+      title: isApproved ? harmonyText(this.locale, this.getUIContext(), '确认删除已授权成员') : harmonyText(this.locale, this.getUIContext(), '删除授权记录'),
       message: isApproved
-        ? `「${item.name}」当前处于已授权状态，删除后将立即撤销访问权限且不可恢复，确定继续吗？`
-        : `确定永久删除「${item.name}」的渠道申请/记录吗？`,
+        ? harmonyText(this.locale, this.getUIContext(), '「%@」当前处于已授权状态，删除后将立即撤销访问权限且不可恢复，确定继续吗？', item.name)
+        : harmonyText(this.locale, this.getUIContext(), '确定永久删除「%@」的渠道申请/记录吗？', item.name),
       autoCancel: true,
       primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '取消'), action: () => {} },
       secondaryButton: {
@@ -261,11 +262,11 @@ export struct ChannelAuthorizationSheet {
             isApproved
           ).then(async () => {
             this.feedbackErr = false;
-            this.feedback = `已删除「${item.name}」`;
+            this.feedback = harmonyText(this.locale, this.getUIContext(), '已删除「%@」', item.name);
             await this.reloadSnapshot();
           }).catch(async (error: Error) => {
             this.feedbackErr = true;
-            this.feedback = error.message || '删除失败';
+            this.feedback = error.message || harmonyText(this.locale, this.getUIContext(), '删除失败');
             if (isMpConflictError(error)) {
               await this.reloadSnapshot();
             }
@@ -300,12 +301,12 @@ export struct ChannelAuthorizationSheet {
       }
     }
     if (targets.length === 0) { return; }
-    const actionLabel = action === 'approve' ? '批量批准' : (action === 'reject' ? '批量拒绝' : (action === 'disable' ? '批量停用' : '批量删除'));
+    const actionLabel = action === 'approve' ? moviePilotCoreText('批量批准') : (action === 'reject' ? moviePilotCoreText('批量拒绝') : (action === 'disable' ? moviePilotCoreText('批量停用') : moviePilotCoreText('批量删除')));
     this.getUIContext().showAlertDialog({
       title: actionLabel,
       message: action === 'delete' && hasApproved
-        ? `所选 ${targets.length} 条记录中包含已授权成员，确认永久删除吗？`
-        : `确定对所选 ${targets.length} 条记录执行「${actionLabel}」吗？`,
+        ? harmonyText(this.locale, this.getUIContext(), '所选 %@ 条记录中包含已授权成员，确认永久删除吗？', targets.length)
+        : harmonyText(this.locale, this.getUIContext(), '确定对所选 %@ 条记录执行「%@」吗？', targets.length, actionLabel),
       autoCancel: true,
       primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '取消'), action: () => {} },
       secondaryButton: {
@@ -322,11 +323,11 @@ export struct ChannelAuthorizationSheet {
             this.selectedIds = [];
             this.batchMode = false;
             this.feedbackErr = false;
-            this.feedback = `${actionLabel}完成`;
+            this.feedback = harmonyText(this.locale, this.getUIContext(), '%@完成', actionLabel);
             await this.reloadSnapshot();
           }).catch(async (error: Error) => {
             this.feedbackErr = true;
-            this.feedback = error.message || `${actionLabel}失败`;
+            this.feedback = error.message || harmonyText(this.locale, this.getUIContext(), '%@失败', actionLabel);
             if (isMpConflictError(error)) {
               await this.reloadSnapshot();
             }
@@ -355,14 +356,14 @@ export struct ChannelAuthorizationSheet {
     Column({ space: 12 }) {
       HarmonySheetHeader({
         title: this.formMode === 'create'
-          ? '直接添加渠道授权'
+          ? harmonyText(this.locale, this.getUIContext(), '直接添加渠道授权')
           : (this.formMode === 'edit'
-            ? '编辑成员授权'
-            : (!this.isSuperuser ? '渠道授权与绑定' : `渠道授权 (${this.members.length})`)),
-        cancelText: this.formMode.length > 0 ? '返回' : '关闭',
+            ? moviePilotCoreText('编辑成员授权')
+            : (!this.isSuperuser ? moviePilotCoreText('渠道授权与绑定') : moviePilotCoreText('渠道授权 (%@)', this.members.length))),
+        cancelText: this.formMode.length > 0 ? harmonyText(this.locale, this.getUIContext(), '返回') : harmonyText(this.locale, this.getUIContext(), '关闭'),
         actionText: this.formMode.length > 0
-          ? (this.busy ? '保存中' : '保存')
-          : (this.isSuperuser ? (this.loading ? '加载中' : '刷新') : ''),
+          ? (this.busy ? harmonyText(this.locale, this.getUIContext(), '保存中') : harmonyText(this.locale, this.getUIContext(), '保存'))
+          : (this.isSuperuser ? (this.loading ? harmonyText(this.locale, this.getUIContext(), '加载中') : harmonyText(this.locale, this.getUIContext(), '刷新')) : ''),
         actionEnabled: this.formMode.length > 0 ? !this.busy : (this.isSuperuser && !this.loading),
         onCancel: () => {
           if (this.formMode.length > 0) {
@@ -382,7 +383,7 @@ export struct ChannelAuthorizationSheet {
       })
 
       if (this.feedback.length > 0) {
-        Text(this.feedback)
+        Text(harmonyText(this.locale, this.getUIContext(), this.feedback))
           .fontSize(12.5)
           .fontColor(this.feedbackErr ? '#E84855' : '#34C759')
           .width('100%')
@@ -443,7 +444,7 @@ export struct ChannelAuthorizationSheet {
           .backgroundColor(HarmonyThemeColors.chipFill(this.isDark))
         }
 
-        Button(this.bindingGenerating ? '正在生成绑定码…' : '生成 5 分钟绑定码')
+        Button(this.bindingGenerating ? harmonyText(this.locale, this.getUIContext(), '正在生成绑定码…') : harmonyText(this.locale, this.getUIContext(), '生成 5 分钟绑定码'))
           .width('100%').height(42).borderRadius(21)
           .backgroundColor(HarmonyAppearanceStore.withAlpha(this.accentHex, this.isDark ? '2C' : '18'))
           .fontColor(this.accentHex).fontWeight(FontWeight.Bold)
@@ -460,7 +461,7 @@ export struct ChannelAuthorizationSheet {
         .layoutWeight(1).height(36).borderRadius(18).fontSize(12.5).fontWeight(FontWeight.Medium)
         .backgroundColor(this.accentHex).fontColor(Color.White)
         .onClick(() => { this.openCreateMember(); })
-      Button(this.batchMode ? `退出批量 (${this.selectedIds.length})` : '批量管理')
+      Button(this.batchMode ? harmonyText(this.locale, this.getUIContext(), '退出批量 (%@)', this.selectedIds.length) : harmonyText(this.locale, this.getUIContext(), '批量管理'))
         .layoutWeight(1).height(36).borderRadius(18).fontSize(12.5).fontWeight(FontWeight.Medium)
         .backgroundColor(HarmonyThemeColors.chipFill(this.isDark)).fontColor(mpPrimaryText(this.isDark))
         .onClick(() => {
@@ -566,11 +567,11 @@ export struct ChannelAuthorizationSheet {
                           auth.scopes && auth.scopes.length > 0 ? auth.scopes : ['search', 'subscribe', 'download']
                         );
                         this.feedbackErr = false;
-                        this.feedback = `已批准「${auth.name}」`;
+                        this.feedback = harmonyText(this.locale, this.getUIContext(), '已批准「%@」', auth.name);
                         await this.reloadSnapshot();
                       } catch (error) {
                         this.feedbackErr = true;
-                        this.feedback = (error as Error).message || '审批失败';
+                        this.feedback = (error as Error).message || harmonyText(this.locale, this.getUIContext(), '审批失败');
                       }
                     })
                 }

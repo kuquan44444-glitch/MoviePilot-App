@@ -63,7 +63,7 @@ struct HarmonyPluginScannerContent {
           .enabled(this.presentation.phase !== 'closing')
           .onClick(() => { HarmonyPluginScanManager.shared().cancelByUser(this.presentation.token); })
         Blank()
-        Text(this.presentation.phase === 'closing' ? '正在关闭相机' : '扫码')
+        Text(this.presentation.phase === 'closing' ? harmonyText(this.locale, this.getUIContext(), '正在关闭相机') : harmonyText(this.locale, this.getUIContext(), '扫码'))
           .fontColor(Color.White)
           .fontSize(18)
         Blank()

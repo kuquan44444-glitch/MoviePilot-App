@@ -46,6 +46,19 @@ pub enum TransportError {
     RedirectRefused,
 }
 
+impl TransportError {
+    /// 返回按界面语言本地化的错误文案。
+    pub fn localized_message(&self, locale: mp_core_model::CoreLocale) -> String {
+        use mp_core_model::{localized, localized_format};
+        match self {
+            Self::Network(detail) => localized_format("网络连接失败：%@", locale, &[detail]),
+            Self::Timeout => localized("请求超时", locale).to_string(),
+            Self::Cancelled => localized("请求已取消", locale).to_string(),
+            Self::RedirectRefused => localized("拒绝跨源重定向", locale).to_string(),
+        }
+    }
+}
+
 /// 由三端原生实现并注入的同步传输 Trait（便于单元测试与无 Tokio 重型依赖）。
 pub trait HttpTransport: Send + Sync {
     fn execute(&self, request: &HttpRequestSpec) -> Result<HttpResponseData, TransportError>;

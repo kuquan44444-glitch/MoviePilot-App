@@ -202,7 +202,7 @@ export struct NativePasskeySettingsSheet {
               })
               HarmonyFormDivider()
               Column({ space: 10 }) {
-                NativeAdaptivePill({ title: this.busy ? '处理中' : '添加通行密钥',
+                NativeAdaptivePill({ title: this.busy ? harmonyText(this.locale, this.getUIContext(), '处理中') : harmonyText(this.locale, this.getUIContext(), '添加通行密钥'),
                   onTap: () => { if (!this.loading) { this.register(); } } })
                   .opacity(this.available && !this.busy ? 1 : 0.5)
                 if (!this.loading && !this.available) {
@@ -218,7 +218,7 @@ export struct NativePasskeySettingsSheet {
             CinematicPanel({ panelPadding: 16 }) {
               Row({ space: 12 }) {
                 Text(key.name).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
-                Text(key.native ? 'App' : '网页').fontSize(12).fontColor(mpSecondaryText(this.isDark))
+                Text(key.native ? 'App' : harmonyText(this.locale, this.getUIContext(), '网页')).fontSize(12).fontColor(mpSecondaryText(this.isDark))
                 NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '删除'), onTap: () => {
                   if (this.isCurrentSession() && !this.busy) { this.deletingID = key.id; this.password = ''; }
                 } })

@@ -30,7 +30,7 @@ struct NativeGitHubAuthorizationSheet: View {
         ScrollView {
           VStack(alignment: .leading, spacing: 12) {
             if let error {
-              Text(error).font(.subheadline).foregroundStyle(NativeTheme.warning)
+              Text(L10n.text(error)).font(.subheadline).foregroundStyle(NativeTheme.warning)
             }
             if let status {
               CinematicPanel(padding: 0) {
@@ -148,9 +148,9 @@ struct NativeGitHubAuthorizationSheet: View {
   /// 使用标准设置行，标签与状态各保持同侧对齐。
   private func row(_ label: String, _ value: String) -> some View {
     HStack(spacing: 8) {
-      Text(label)
+      Text(L10n.text(label))
       Spacer(minLength: 8)
-      Text(value).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
+      Text(L10n.text(value)).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
     }
     .padding(.horizontal, 16)
     .padding(.vertical, 13)
@@ -161,7 +161,7 @@ struct NativeGitHubAuthorizationSheet: View {
     -> some View
   {
     Button(role: role, action: run) {
-      Text(title)
+      Text(L10n.text(title))
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 16)
         .padding(.vertical, 13)
@@ -316,9 +316,9 @@ private struct NativeGitHubPollResult: Decodable, Sendable {
     /// 后端未带文案时提供本地的终止提示。
     var errorKey: String {
       switch self {
-      case .denied: "GitHub 授权被拒绝"
-      case .expired: "设备授权码已过期"
-      default: "GitHub 授权请求失败，请重试"
+      case .denied: L10n.text("GitHub 授权被拒绝")
+      case .expired: L10n.text("设备授权码已过期")
+      default: L10n.text("GitHub 授权请求失败，请重试")
       }
     }
   }

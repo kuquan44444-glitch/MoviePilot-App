@@ -1,6 +1,7 @@
 package com.moviepilot.medal3d
 
 
+import com.moviepilot.rustbridge.MoviePilotCoreText
 import com.moviepilot.rustbridge.moviePilotCoreText
 import android.content.Context
 import androidx.compose.runtime.Stable
@@ -389,7 +390,7 @@ object CommunityMedalCatalog {
         record.normalizedTier?.let { "${record.key}-badge-t$it" } ?: "${record.key}-badge"
 
     fun formatCount(count: Int): String =
-        NumberFormat.getNumberInstance(Locale.CHINA).format(count)
+        NumberFormat.getNumberInstance(Locale.forLanguageTag(MoviePilotCoreText.currentLocaleTag())).format(count)
 
     fun parseColor(hex: String, alpha: Float = 1f): Color {
         val cleaned = hex.trim().removePrefix("#")

@@ -1,5 +1,6 @@
 package com.moviepilot.feature.download
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
@@ -84,7 +85,7 @@ abstract class DownloadTaskCardTestHost {
         /** 仅为精确匹配的本机夹具生成绿色海报，其他地址受控报错。 */
         override suspend fun fetch(): FetchResult {
             attempts += url
-            if (url != posterUrl) throw IOException("离线合成图片缺失；禁止网络回退")
+            if (url != posterUrl) throw IOException(moviePilotCoreText("离线合成图片缺失；禁止网络回退"))
             return DrawableResult(ColorDrawable(Color.GREEN), false, DataSource.MEMORY)
         }
     }
@@ -92,10 +93,10 @@ abstract class DownloadTaskCardTestHost {
     /** 固定匿名合成任务，不实例化仓库、下载器连接或真实服务器配置。 */
     protected fun task(): DownloadTaskDto = DownloadTaskDto(
         hash = "offline-task", downloader = "离线下载器", title = "Offline.Show.S01E02.1080p",
-        name = "旧任务名称", year = "2026", seasonEpisode = "S09E09", siteName = "演示站点",
+        name = moviePilotCoreText("旧任务名称"), year = "2026", seasonEpisode = "S09E09", siteName = "演示站点",
         size = 1610612736.0, progress = 40.5, dlspeed = "2 MiB", upspeed = "0 B/s",
         leftTime = "1小时20分", media = DownloadTaskMediaDto(
-            title = "离线剧集", type = "tv", season = "S01", episode = "E02", poster = posterUrl,
+            title = moviePilotCoreText("离线剧集"), type = "tv", season = "S01", episode = "E02", poster = posterUrl,
         ),
     )
 

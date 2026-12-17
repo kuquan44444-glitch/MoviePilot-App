@@ -6,7 +6,7 @@ import MoviePilotCore
 struct NativeBluRayDisc: Sendable {
   private static let subtitleExtensions: Set<String> = ["srt", "ass", "ssa", "vtt"]
   private static let subtitleFolders: Set<String> = [
-    "sub", "subs", "subtitle", "subtitles", "字幕", "字幕文件",
+    "sub", "subs", "subtitle", "subtitles", L10n.text("字幕"), L10n.text("字幕文件"),
   ]
   static let subtitleLimit = 12
 

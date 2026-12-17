@@ -1,4 +1,4 @@
-import { MoviePilotRepository, MpDownloaderSample } from '@moviepilot/core_rust_bridge';
+import { MoviePilotRepository, MpDownloaderSample, moviePilotCoreText } from '@moviepilot/core_rust_bridge';
 
 /** 速率独立标记失败，暂停时保留最后一次同账号的有效读数。 */
 export class DownloaderReadings {
@@ -16,11 +16,11 @@ export class DownloaderReadings {
     this.downloaded = sample?.downloaded ?? old?.downloaded;
     this.uploaded = sample?.uploaded ?? old?.uploaded;
     if (sample === undefined) {
-      this.downStatus = this.down === undefined ? '' : '数据待更新';
-      this.upStatus = this.up === undefined ? '' : '数据待更新';
+      this.downStatus = this.down === undefined ? '' : moviePilotCoreText('数据待更新');
+      this.upStatus = this.up === undefined ? '' : moviePilotCoreText('数据待更新');
     } else {
-      this.downStatus = sample?.down === undefined ? '更新失败' : '';
-      this.upStatus = sample?.up === undefined ? '更新失败' : '';
+      this.downStatus = sample?.down === undefined ? moviePilotCoreText('更新失败') : '';
+      this.upStatus = sample?.up === undefined ? moviePilotCoreText('更新失败') : '';
     }
   }
 }

@@ -24,7 +24,7 @@ public struct StorageInstanceRecord: Codable, Sendable, Identifiable, Equatable 
   public init(from decoder: Decoder) throws {
     let container = try decoder.container(keyedBy: CodingKeys.self)
     let decodedType = (try? container.decodeIfPresent(String.self, forKey: .type)) ?? "local"
-    let decodedName = (try? container.decodeIfPresent(String.self, forKey: .name)) ?? "存储"
+    let decodedName = (try? container.decodeIfPresent(String.self, forKey: .name)) ?? L10n.text("存储")
     let decodedID = try? container.decodeIfPresent(String.self, forKey: .id)
     let trimmedID = decodedID?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     type = decodedType
@@ -249,14 +249,14 @@ public enum StorageManagementHelper {
     case "alist": return "OpenList"
     case "alistgo": return "AList"
     case "smb": return "SMB"
-    default: return type.isEmpty ? "自定义存储" : type
+    default: return type.isEmpty ? L10n.text("自定义存储") : type
     }
   }
 
   /// 为新增存储生成不与现有名称冲突的唯一名称（`<base>`, `<base> 2`, ...）。
   public static func uniqueName(base: String, existingNames: [String]) -> String {
     let trimmedBase = base.trimmingCharacters(in: .whitespacesAndNewlines)
-    let fallbackBase = trimmedBase.isEmpty ? "存储" : trimmedBase
+    let fallbackBase = trimmedBase.isEmpty ? L10n.text("存储") : trimmedBase
     let existingSet = Set(
       existingNames.map { $0.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
     )
@@ -365,17 +365,17 @@ public enum StorageManagementHelper {
       .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
       .filter { !$0.isEmpty }
     if names.isEmpty {
-      return ([], "请至少填写一个共享名称")
+      return ([], L10n.text("请至少填写一个共享名称"))
     }
     let forbidden = CharacterSet(charactersIn: "/\\:\u{0}")
     for name in names {
       if name == "." || name == ".." || name.rangeOfCharacter(from: forbidden) != nil {
-        return (names, "共享名称不能为 . / .. 或包含 / \\ : 等非法字符")
+        return (names, L10n.text("共享名称不能为 . / .. 或包含 / \\ : 等非法字符"))
       }
     }
     let lowered = Set(names.map { $0.lowercased() })
     if lowered.count != names.count {
-      return (names, "共享名称存在重复（不区分大小写）")
+      return (names, L10n.text("共享名称存在重复（不区分大小写）"))
     }
     return (names, nil)
   }

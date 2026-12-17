@@ -1,5 +1,6 @@
 package com.moviepilot.app
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -139,7 +140,7 @@ object AndroidAppUpdateSyncManager {
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return false
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             manager.createNotificationChannel(
-                NotificationChannel(CHANNEL_ID, "客户端版本更新", NotificationManager.IMPORTANCE_DEFAULT),
+                NotificationChannel(CHANNEL_ID, moviePilotCoreText("客户端版本更新"), NotificationManager.IMPORTANCE_DEFAULT).apply { description = moviePilotCoreText("MoviePilot 客户端新版本发布提醒") },
             )
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
@@ -154,10 +155,10 @@ object AndroidAppUpdateSyncManager {
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        val body = release.notes.lineSequence().firstOrNull().orEmpty().ifBlank { "新版本已发布，点击查看更新说明" }
+        val body = release.notes.lineSequence().firstOrNull().orEmpty().ifBlank { moviePilotCoreText("新版本已发布，点击查看更新说明") }
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.mipmap.ic_launcher_monochrome)
-            .setContentTitle("MoviePilot 客户端有新版本 v${release.version}")
+            .setContentTitle(moviePilotCoreText("MoviePilot 客户端有新版本 v%@", release.version))
             .setContentText(body.take(160))
             .setStyle(NotificationCompat.BigTextStyle().bigText(body.take(500)))
             .setContentIntent(pendingIntent)

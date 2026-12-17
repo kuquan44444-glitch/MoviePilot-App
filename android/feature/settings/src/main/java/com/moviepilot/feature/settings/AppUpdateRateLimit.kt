@@ -1,5 +1,6 @@
 package com.moviepilot.feature.settings
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 
@@ -14,7 +15,7 @@ internal class AppUpdateRateLimit(
         val remainingMs = blockedUntilMs() - nowMs()
         check(remainingMs <= 0) {
             val seconds = remainingMs / 1_000 + if (remainingMs % 1_000 == 0L) 0 else 1
-            "GitHub 请求频率受限，请在 $seconds 秒后重试"
+            moviePilotCoreText("GitHub 请求频率受限，请在 %@ 秒后重试", seconds)
         }
     }
 

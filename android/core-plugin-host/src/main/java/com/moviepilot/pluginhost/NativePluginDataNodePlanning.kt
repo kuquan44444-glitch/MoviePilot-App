@@ -1,5 +1,6 @@
 package com.moviepilot.pluginhost
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import java.util.Locale
 import kotlinx.serialization.json.JsonArray
@@ -88,7 +89,7 @@ internal fun planVuetifyButtonNode(node: JsonObject): NativePluginButtonNodePlan
     val explicitText = node.nodeString("text") ?: props?.nodeString("text")
     return NativePluginButtonNodePlan(
         text = if (hasVisualContent) explicitText else explicitText ?: props?.nodeString("title")
-            ?: collectAllText(children).ifBlank { "执行" },
+            ?: collectAllText(children).ifBlank { moviePilotCoreText("执行") },
         children = if (hasVisualContent) children else JsonArray(emptyList()),
         api = click?.nodeString("api") ?: props?.nodeString("api"),
         method = click?.nodeString("method") ?: props?.nodeString("method") ?: "GET",

@@ -33,8 +33,8 @@ class DownloaderSettings internal constructor(
     internal val source: JsonObject,
 ) {
     companion object {
-        val qbOptions = linkedMapOf("category" to "自动分类管理", "sequentail" to "顺序下载",
-            "force_resume" to "强制启动", "first_last_piece" to "优先首尾分块", "incomplete_files_ext" to "未完成文件添加 .!qB")
+        val qbOptions = linkedMapOf("category" to moviePilotCoreText("自动分类管理"), "sequentail" to moviePilotCoreText("顺序下载"),
+            "force_resume" to moviePilotCoreText("强制启动"), "first_last_piece" to moviePilotCoreText("优先首尾分块"), "incomplete_files_ext" to moviePilotCoreText("未完成文件添加 .!qB"))
         val trOptions = mapOf("rename_partial_files" to "未完成文件添加 .part")
         private val allOptions = qbOptions.keys + trOptions.keys
 

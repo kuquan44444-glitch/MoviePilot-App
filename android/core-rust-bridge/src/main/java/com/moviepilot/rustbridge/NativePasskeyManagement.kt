@@ -107,7 +107,7 @@ class NativePasskeyManagement(private val repository: MoviePilotRepository) {
             val item = it as JsonObject
             NativePasskeyInfo(
                 item["id"]?.jsonPrimitive?.intOrNull ?: error("invalid"),
-                item["name"]?.jsonPrimitive?.contentOrNull ?: "通行密钥",
+                item["name"]?.jsonPrimitive?.contentOrNull ?: moviePilotCoreText("通行密钥"),
                 item["client"]?.jsonPrimitive?.content == "native",
             )
         }

@@ -100,7 +100,7 @@ struct NativeBrandIcon: View {
       }
     case .notification:
       switch key {
-      case "wechat", "微信", "企业微信": return "logo-wechat"
+      case "wechat", L10n.text("微信"), "企业微信": return "logo-wechat"
       case "wechatclawbot", "clawbot", "微信clawbot": return "logo-clawbot"
       case "feishu", "飞书": return "logo-feishu"
       case "telegram": return "logo-telegram"
@@ -187,13 +187,13 @@ struct NativeBrandOptionGrid: View {
       NativeBrandIcon(
         kind: kind, type: item.resolvedIconType, size: 36, cornerRadius: 10)
       VStack(spacing: 2) {
-        Text(item.title)
+        Text(L10n.text(item.title))
           .font(.caption.weight(isSelected ? .semibold : .medium))
           .foregroundStyle(isSelected ? appearance.accentColor : .primary)
           .lineLimit(1)
           .minimumScaleFactor(0.82)
         if let subtitle = item.subtitle, !subtitle.isEmpty {
-          Text(subtitle)
+          Text(L10n.text(subtitle))
             .font(.caption2)
             .foregroundStyle(.secondary)
             .lineLimit(1)
@@ -257,7 +257,7 @@ struct NativeBrandMultiOptionGrid: View {
             NativeBrandIcon(
               kind: kind, type: item.resolvedIconType, size: 36, cornerRadius: 10)
             VStack(alignment: .leading, spacing: 2) {
-              Text(item.title)
+              Text(L10n.text(item.title))
                 .font(
                   (singleColumn ? Font.body : Font.subheadline).weight(
                     isSelected ? .semibold : .medium)
@@ -267,7 +267,7 @@ struct NativeBrandMultiOptionGrid: View {
                 .minimumScaleFactor(singleColumn ? 1.0 : 0.85)
                 .multilineTextAlignment(.leading)
               if let subtitle = item.subtitle, !subtitle.isEmpty {
-                Text(subtitle)
+                Text(L10n.text(subtitle))
                   .font(singleColumn ? .caption : .caption2)
                   .foregroundStyle(.secondary)
                   .lineLimit(singleColumn ? 2 : 1)

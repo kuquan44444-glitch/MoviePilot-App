@@ -541,7 +541,7 @@ object CommunityMedalAssetEngine {
 
         val metaParts = buildList {
             CommunityMedalCatalog.tierLine(record)?.let { add(it) }
-            if (!login.isNullOrBlank()) add("授予 @$login")
+            if (!login.isNullOrBlank()) add(moviePilotCoreText("授予 @%@", login))
             CommunityMedalCatalog.timeLine(record)?.let { add(it) }
         }
         if (metaParts.isNotEmpty()) {

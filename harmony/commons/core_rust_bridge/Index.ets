@@ -1,6 +1,8 @@
 export {
   MoviePilotCoreTextResolver,
   registerMoviePilotCoreText,
+  setMoviePilotLocale,
+  moviePilotCurrentLocale,
   moviePilotCoreText
 } from './src/main/ets/api/CoreText';
 

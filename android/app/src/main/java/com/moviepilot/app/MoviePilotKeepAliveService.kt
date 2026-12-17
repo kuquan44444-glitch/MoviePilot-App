@@ -143,10 +143,9 @@ class MoviePilotKeepAliveService : Service() {
         fun ensureKeepAliveChannel(context: Context) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 val manager = context.getSystemService(NotificationManager::class.java) ?: return
-                if (manager.getNotificationChannel(CHANNEL_ID) != null) return
                 val channel = NotificationChannel(
                     CHANNEL_ID,
-                    "MoviePilot 消息保活",
+                    moviePilotCoreText("MoviePilot 消息保活"),
                     NotificationManager.IMPORTANCE_LOW,
                 ).apply {
                     description = moviePilotCoreText("锁屏或后台期间持续同步消息的常驻通知，可在设置中关闭锁屏后台保活后移除")
@@ -166,7 +165,7 @@ class MoviePilotKeepAliveService : Service() {
             val pendingIntent = PendingIntent.getActivity(context, NOTIFICATION_ID, launchIntent, pendingFlags)
             return NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(android.R.drawable.ic_menu_recent_history)
-                .setContentTitle("MoviePilot 消息保活运行中")
+                .setContentTitle(moviePilotCoreText("MoviePilot 消息保活运行中"))
                 .setContentText(moviePilotCoreText("锁屏或后台期间持续同步消息，可在设置中关闭"))
                 .setOngoing(true)
                 .setPriority(NotificationCompat.PRIORITY_LOW)

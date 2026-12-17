@@ -127,7 +127,7 @@ export class DownloadTaskSettings {
     if (!text || !this.supports(key)) { return ''; }
     if (limits.includes(key)) {
       if (text.length > 128 || !/^[0-9eE.+-]+$/.test(text) || !Number.isFinite(Number(text))) { return moviePilotCoreText('请输入有效数字'); }
-      if (!validNumber(key, Number(text))) { return key === 'seeding_time_limit' ? '请输入整数分钟' : '限速不能为负数'; }
+      if (!validNumber(key, Number(text))) { return key === 'seeding_time_limit' ? moviePilotCoreText('请输入整数分钟') : moviePilotCoreText('限速不能为负数'); }
     }
     if (key === 'trackers' && additions(key, text).some((address: string): boolean =>
       !/^(https?|udp):[/][/][^/?:#\s]+(:[0-9]+)?([/?#]\S*)?$/i.test(address))) { return moviePilotCoreText('每行填写一个 HTTP、HTTPS 或 UDP 地址'); }

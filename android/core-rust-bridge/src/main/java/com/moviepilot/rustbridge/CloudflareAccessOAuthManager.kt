@@ -142,7 +142,7 @@ class CloudflareAccessOAuthManager(
         launchBrowser: (authorizeUrl: String) -> Unit,
     ): Result<CloudflareAccessSessionDto> = runCatching {
         val normalized = RustCoreBridge.normalizeAddress(serverUrl).getOrThrow()
-        val origin = normalizedOriginKey(normalized) ?: error("服务地址无效")
+        val origin = normalizedOriginKey(normalized) ?: error(moviePilotCoreText("服务地址无效"))
 
         val hintUrl = probeResourceMetadataHint(normalized)
         val (serverMeta, discoveredResource) = discoverServerMetadata(normalized, hintUrl)
@@ -154,7 +154,7 @@ class CloudflareAccessOAuthManager(
             existing.clientId
         } else {
             val regEndpoint = serverMeta.registrationEndpoint
-                ?: error("Cloudflare Access 未提供动态客户端注册端点，请检查 OAuth 应用配置")
+                ?: error(moviePilotCoreText("Cloudflare Access 未提供动态客户端注册端点，请检查 OAuth 应用配置"))
             registerDynamicClient(regEndpoint)
         }
 
@@ -247,7 +247,7 @@ class CloudflareAccessOAuthManager(
             }
         }
 
-        error("未能发现 Cloudflare Access OAuth 元数据，请确认服务已开启 Cloudflare Access OAuth")
+        error(moviePilotCoreText("未能发现 Cloudflare Access OAuth 元数据，请确认服务已开启 Cloudflare Access OAuth"))
     }
 
     private suspend fun registerDynamicClient(endpoint: String): String = withContext(Dispatchers.IO) {
@@ -266,7 +266,7 @@ class CloudflareAccessOAuthManager(
             body = payload,
             contentType = "application/json; charset=utf-8",
         )
-        if (resp.status !in 200..299) error("Cloudflare Access 客户端注册失败（HTTP ${resp.status}）")
+        if (resp.status !in 200..299) error(moviePilotCoreText("Cloudflare Access 客户端注册失败（HTTP %@）", resp.status))
         val obj = runCatching { json.parseToJsonElement(resp.body) as? JsonObject }.getOrNull()
         val clientId = (obj?.get("client_id") as? JsonPrimitive)?.content?.trim().orEmpty()
         if (clientId.isEmpty()) error("Cloudflare Access 注册响应缺少 client_id")
@@ -296,7 +296,7 @@ class CloudflareAccessOAuthManager(
         if (resp.status !in 200..299) error("换取 Cloudflare Access 令牌失败（HTTP ${resp.status}）")
         val obj = runCatching { json.parseToJsonElement(resp.body) as? JsonObject }.getOrNull()
         val accessToken = (obj?.get("access_token") as? JsonPrimitive)?.content?.trim().orEmpty()
-        if (accessToken.isEmpty()) error("Cloudflare Access 未返回有效 access_token")
+        if (accessToken.isEmpty()) error(moviePilotCoreText("Cloudflare Access 未返回有效 access_token"))
         val refreshToken = (obj?.get("refresh_token") as? JsonPrimitive)?.content?.trim()?.takeIf { it.isNotEmpty() }
         val expiresIn = (obj?.get("expires_in") as? JsonPrimitive)?.longOrNull
         CloudflareAccessSessionDto(

@@ -1,5 +1,6 @@
 package com.moviepilot.pluginhost.runtime
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.ActivityNotFoundException
@@ -36,19 +37,19 @@ class AndroidPluginPickerLauncher(
     /** 库和文件走同一个系统 OPEN_DOCUMENT 协调器，HTML 上传也受同一 busy 保护。 */
     fun pick(owner: Any, options: AndroidPluginPickerOptions, callback: (AndroidPluginPickerOutcome) -> Unit) {
         if (pending != null || !AndroidPluginInteractionLease.reserve(owner)) {
-            callback(AndroidPluginPickerOutcome.Failed("PICKER_BUSY", 409, "已有选择器正在使用"))
+            callback(AndroidPluginPickerOutcome.Failed("PICKER_BUSY", 409, moviePilotCoreText("已有选择器正在使用")))
             return
         }
         val current = Pending(owner, callback)
         pending = current
         if (options.source == "camera" && !context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) {
-            fail(current, "UNSUPPORTED", 400, "当前设备没有可用相机")
+            fail(current, "UNSUPPORTED", 400, moviePilotCoreText("当前设备没有可用相机"))
         } else if (options.source == "camera" && options.mediaType == "any") {
-            current.dialog = AlertDialog.Builder(context).setTitle("选择拍摄方式")
+            current.dialog = AlertDialog.Builder(context).setTitle(moviePilotCoreText("选择拍摄方式"))
                 .setItems(arrayOf("拍照", "录像")) { _, index ->
                     if (pending === current) launchCamera(current, index == 1)
                 }.setOnCancelListener { settle(current, AndroidPluginPickerOutcome.Cancelled) }.create()
-            try { current.dialog?.show() } catch (error: Exception) { fail(current, "PICKER_FAILED", 500, "无法选择拍摄方式") }
+            try { current.dialog?.show() } catch (error: Exception) { fail(current, "PICKER_FAILED", 500, moviePilotCoreText("无法选择拍摄方式")) }
         } else if (options.source == "camera") {
             launchCamera(current, options.mediaType == "video")
         } else {
@@ -67,12 +68,12 @@ class AndroidPluginPickerLauncher(
     /** 只撤销相同 owner 的交互，取消注册后旧 registry key 与新请求完全隔离。 */
     fun cancel(owner: Any) {
         val current = pending ?: return
-        if (current.owner === owner) settle(current, AndroidPluginPickerOutcome.Failed("HOST_DISPOSED", 409, "插件宿主已释放"))
+        if (current.owner === owner) settle(current, AndroidPluginPickerOutcome.Failed("HOST_DISPOSED", 409, moviePilotCoreText("插件宿主已释放")))
     }
 
     /** 宿主 UI 离开时释放其拥有的所有交互与临时文件。 */
     fun dispose() {
-        pending?.let { settle(it, AndroidPluginPickerOutcome.Failed("HOST_DISPOSED", 409, "插件宿主已释放")) }
+        pending?.let { settle(it, AndroidPluginPickerOutcome.Failed("HOST_DISPOSED", 409, moviePilotCoreText("插件宿主已释放"))) }
     }
 
     /** 根据实际拍摄类型生成应用私有输出；不暗中保存到用户相册。 */
@@ -86,7 +87,7 @@ class AndroidPluginPickerLauncher(
                 clipData = ClipData.newRawUri("capture", uri)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
             })
-        } catch (error: Exception) { fail(current, "PICKER_FAILED", 500, "无法启动相机") }
+        } catch (error: Exception) { fail(current, "PICKER_FAILED", 500, moviePilotCoreText("无法启动相机")) }
     }
 
     /** 相机只写可授权的私有缓存文件，不引入相册写入副作用。 */
@@ -99,33 +100,33 @@ class AndroidPluginPickerLauncher(
     private fun launch(current: Pending, intent: Intent) {
         if (pending !== current) return
         val host = activity()
-        if (host == null) { fail(current, "PICKER_FAILED", 500, "当前界面无法打开选择器"); return }
+        if (host == null) { fail(current, "PICKER_FAILED", 500, moviePilotCoreText("当前界面无法打开选择器")); return }
         try {
             current.launcher = host.activityResultRegistry.register("plugin-picker-${UUID.randomUUID()}", ActivityResultContracts.StartActivityForResult()) { result ->
                 onResult(current, result)
             }
             current.launcher?.launch(intent)
-        } catch (error: ActivityNotFoundException) { fail(current, "UNSUPPORTED", 400, "当前系统没有相应选择器") }
-        catch (error: Exception) { fail(current, "PICKER_FAILED", 500, "无法启动系统选择器") }
+        } catch (error: ActivityNotFoundException) { fail(current, "UNSUPPORTED", 400, moviePilotCoreText("当前系统没有相应选择器")) }
+        catch (error: Exception) { fail(current, "PICKER_FAILED", 500, moviePilotCoreText("无法启动系统选择器")) }
     }
 
     /** 系统成功必须有非空 URI；失败结果不能当作空选择成功。 */
     private fun onResult(current: Pending, result: ActivityResult) {
         if (pending !== current) return
         when (result.resultCode) {
-            Activity.RESULT_CANCELED -> fail(current, "PICKER_INTERRUPTED", 409, "系统选择器已结束，无法确认是否由用户取消")
+            Activity.RESULT_CANCELED -> fail(current, "PICKER_INTERRUPTED", 409, moviePilotCoreText("系统选择器已结束，无法确认是否由用户取消"))
             Activity.RESULT_OK -> {
                 val uris = current.uri?.let { listOf(it) } ?: result.data?.let { data ->
                     data.clipData?.let { clip -> (0 until clip.itemCount).map { clip.getItemAt(it).uri } } ?: data.data?.let { listOf(it) }
                 }.orEmpty()
-                if (uris.isEmpty()) fail(current, "PICKER_FAILED", 500, "系统未返回选择资源")
+                if (uris.isEmpty()) fail(current, "PICKER_FAILED", 500, moviePilotCoreText("系统未返回选择资源"))
                 else {
                     val temporary = current.file
                     current.file = null
                     settle(current, AndroidPluginPickerOutcome.Selected(uris) { temporary?.delete() })
                 }
             }
-            else -> fail(current, "PICKER_FAILED", 500, "系统选择器处理失败")
+            else -> fail(current, "PICKER_FAILED", 500, moviePilotCoreText("系统选择器处理失败"))
         }
     }
 

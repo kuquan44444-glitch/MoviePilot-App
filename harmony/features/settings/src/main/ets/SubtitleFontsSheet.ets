@@ -1,3 +1,4 @@
+import { moviePilotCoreText } from '@moviepilot/core_rust_bridge';
 import { common } from '@kit.AbilityKit';
 import { picker } from '@kit.CoreFileKit';
 import {
@@ -29,7 +30,7 @@ export struct SubtitleFontsSheet {
       this.state = HarmonySubtitleFonts.state(context);
       this.loaded = true;
     } catch {
-      this.error = '字体设置暂不可用，请重试。';
+      this.error = moviePilotCoreText('字体设置暂不可用，请重试。');
     }
   }
 
@@ -99,13 +100,13 @@ export struct SubtitleFontsSheet {
         .fontColor(mpPrimaryText(this.isDark))
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
-      this.actionButton($r('sys.symbol.chevron_up'), '上移', index > 0, () => {
+      this.actionButton($r('sys.symbol.chevron_up'), moviePilotCoreText('上移'), index > 0, () => {
         this.change((host: common.Context) => HarmonySubtitleFonts.move(host, font.id, -1));
       })
-      this.actionButton($r('sys.symbol.chevron_down'), '下移', index + 1 < this.state.fonts.length, () => {
+      this.actionButton($r('sys.symbol.chevron_down'), moviePilotCoreText('下移'), index + 1 < this.state.fonts.length, () => {
         this.change((host: common.Context) => HarmonySubtitleFonts.move(host, font.id, 1));
       })
-      this.actionButton($r('sys.symbol.trash'), '删除', true, () => { this.confirmDelete(font); })
+      this.actionButton($r('sys.symbol.trash'), moviePilotCoreText('删除'), true, () => { this.confirmDelete(font); })
     }.width('100%').padding({ left: 16, right: 12 })
   }
 

@@ -1,5 +1,6 @@
 package com.moviepilot.feature.settings
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -87,9 +88,9 @@ class AppUpdateRepository(context: Context) {
         val release = JSONObject(json)
         require(parseVersion(release.optString("tag_name")) != null &&
             !release.optBoolean("draft") && !release.optBoolean("prerelease")) {
-            "GitHub 未返回有效的稳定版信息"
+            moviePilotCoreText("GitHub 未返回有效的稳定版信息")
         }
-        val assets = release.optJSONArray("assets") ?: error("Release 未提供安装包")
+        val assets = release.optJSONArray("assets") ?: error(moviePilotCoreText("Release 未提供安装包"))
         val isArm64 = android.os.Build.SUPPORTED_ABIS.any { it.equals("arm64-v8a", ignoreCase = true) }
         val byName = buildMap<String, JSONObject> {
             for (index in 0 until assets.length()) {
@@ -98,8 +99,8 @@ class AppUpdateRepository(context: Context) {
             }
         }
         val selectedApk = selectAndroidApk(byName.keys, isArm64)
-            ?: error("Release 中没有适用于此设备架构的 APK")
-        val checksumAsset = byName["SHA256SUMS"] ?: error("Release 未提供 SHA256SUMS，已停止安装以保护设备")
+            ?: error(moviePilotCoreText("Release 中没有适用于此设备架构的 APK"))
+        val checksumAsset = byName["SHA256SUMS"] ?: error(moviePilotCoreText("Release 未提供 SHA256SUMS，已停止安装以保护设备"))
         return AppReleaseInfo(
             version = selectedApk.version,
             notes = release.optString("body").trim().take(MAX_RELEASE_NOTES_CHARS),
@@ -123,8 +124,8 @@ class AppUpdateRepository(context: Context) {
         appUpdateWithinDeadline(INSTALL_TIMEOUT_MS) {
             downloadMutex.withLock {
                 withContext(Dispatchers.IO) {
-                    require(isNewerVersion(release.version, currentVersion)) { "当前已是最新版本" }
-                    require(AppUpdateUrls.source(release.checksumsUrl).host == "github.com") { "SHA256SUMS 链接必须来自 GitHub HTTPS" }
+                    require(isNewerVersion(release.version, currentVersion)) { moviePilotCoreText("当前已是最新版本") }
+                    require(AppUpdateUrls.source(release.checksumsUrl).host == "github.com") { moviePilotCoreText("SHA256SUMS 链接必须来自 GitHub HTTPS") }
                     AppUpdateUrls.source(release.apkUrl)
                     AppUpdateNetwork(proxySnapshot).use { network ->
                         onProgress(AppUpdateProgress(AppUpdateStage.CHECKSUM))
@@ -246,7 +247,7 @@ class AppUpdateRepository(context: Context) {
 
         /** 从 SHA256SUMS 精确匹配目标文件名，不接受路径或前缀匹配。 */
         fun parseSha256(contents: String, fileName: String): String {
-            require(fileName.isNotBlank() && '/' !in fileName && '\\' !in fileName) { "无效的安装包名称" }
+            require(fileName.isNotBlank() && '/' !in fileName && '\\' !in fileName) { moviePilotCoreText("无效的安装包名称") }
             return contents.lineSequence().mapNotNull { line ->
                 val match = SHA256_LINE.matchEntire(line.trim()) ?: return@mapNotNull null
                 val name = match.groupValues[2].removePrefix("*")

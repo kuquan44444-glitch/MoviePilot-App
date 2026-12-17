@@ -1,5 +1,6 @@
 package com.moviepilot.feature.agent
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.content.Context
 import android.media.MediaDataSource
 import android.media.MediaPlayer
@@ -35,7 +36,7 @@ internal fun AgentConversationMessage.spokenReply(): String? =
 internal fun agentExportName(raw: String?): String = raw.orEmpty().trim().takeIf { name ->
     name.isNotEmpty() && !name.startsWith('.') && name.toByteArray().size <= 220 &&
         name.none { it == '/' || it.code == 92 || it.isISOControl() }
-} ?: "附件"
+} ?: moviePilotCoreText("附件")
 
 /** 内存数据源只向播放器交付已校验的字节。 */
 private class AgentAudioSource(private val bytes: ByteArray) : MediaDataSource() {
@@ -108,7 +109,7 @@ internal class AgentReplyMedia(private val context: Context) {
                     if (token != id) return@post
                     if (!current()) return@post finish(id)
                     val engine = speech ?: return@post finish(id, failed)
-                    if (status != TextToSpeech.SUCCESS || engine.setLanguage(Locale.SIMPLIFIED_CHINESE) < 0) {
+                    if (status != TextToSpeech.SUCCESS || engine.setLanguage(Locale.forLanguageTag(com.moviepilot.rustbridge.MoviePilotCoreText.currentLocaleTag())) < 0) {
                         return@post finish(id, failed)
                     }
                     val chunks = text.chunked(TextToSpeech.getMaxSpeechInputLength())

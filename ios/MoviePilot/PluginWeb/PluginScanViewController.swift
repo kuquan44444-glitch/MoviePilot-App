@@ -126,7 +126,7 @@ final class PluginScanViewController: UIViewController {
         guard let self, scene === (self.originatingScene ?? self.view.window?.windowScene),
           !self.closing
         else { return }
-        self.onOutcome(.failure(.init("SCAN_INTERRUPTED", 409, "扫码因应用进入后台而结束")))
+        self.onOutcome(.failure(.init("SCAN_INTERRUPTED", 409, L10n.text("扫码因应用进入后台而结束"))))
       }
     }
   }
@@ -144,7 +144,7 @@ final class PluginScanViewController: UIViewController {
       // UIKit 可能在 didDisappear 后才拆除 presenting 关联；下一轮只检查实际状态，不按时间解锁。
       continueCloseAfterTransition()
     } else {
-      onOutcome(.failure(.init("SCAN_INTERRUPTED", 409, "扫码界面已中断")))
+      onOutcome(.failure(.init("SCAN_INTERRUPTED", 409, L10n.text("扫码界面已中断"))))
     }
   }
 

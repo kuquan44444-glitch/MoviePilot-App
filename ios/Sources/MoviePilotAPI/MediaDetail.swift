@@ -197,7 +197,7 @@ public struct MediaSeasonSummary: Decodable, Equatable, Sendable, Identifiable {
     if let name = name?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty {
       return name
     }
-    return seasonNumber == 0 ? "特别篇" : "第 \(seasonNumber) 季"
+    return seasonNumber == 0 ? L10n.text("特别篇") : L10n.format("第 %@ 季", "\(seasonNumber)")
   }
 
   private enum CodingKeys: String, CodingKey {

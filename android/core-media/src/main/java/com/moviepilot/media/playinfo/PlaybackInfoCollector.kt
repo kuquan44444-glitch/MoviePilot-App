@@ -336,19 +336,19 @@ internal fun buildVideoRows(
     }
 
     val rows = mutableListOf(
-        InfoRow("显示模式", displayMode),
-        InfoRow("容器", containerLabel(request, format, mpv, isMpvActive, embyInfo)),
-        InfoRow("分辨率", if (width != null && height != null) "$width×$height" else null),
-        InfoRow("编码", codec),
+        InfoRow(moviePilotCoreText("显示模式"), displayMode),
+        InfoRow(moviePilotCoreText("容器"), containerLabel(request, format, mpv, isMpvActive, embyInfo)),
+        InfoRow(moviePilotCoreText("分辨率"), if (width != null && height != null) "$width×$height" else null),
+        InfoRow(moviePilotCoreText("编码"), codec),
         InfoRow(
-            "像素格式",
+            moviePilotCoreText("像素格式"),
             listOfNotNull(pixelFormat, bitDepth?.let { "$it bit" })
                 .joinToString(" · ")
                 .takeIf { it.isNotBlank() },
         ),
-        InfoRow("帧率", fps?.let { formatFps(it) }),
-        InfoRow("码率", formatBitrate(bitrate)),
-        InfoRow("色彩", listOfNotNull(primaries, eotf).joinToString(" / ").takeIf { it.isNotBlank() }),
+        InfoRow(moviePilotCoreText("帧率"), fps?.let { formatFps(it) }),
+        InfoRow(moviePilotCoreText("码率"), formatBitrate(bitrate)),
+        InfoRow(moviePilotCoreText("色彩"), listOfNotNull(primaries, eotf).joinToString(" / ").takeIf { it.isNotBlank() }),
     )
     // DV 的 Profile / Level 只有 Emby 静态信息能给，非 DV 片源不占行位。
     embyInfo?.dvProfile?.let { rows += InfoRow("DV Profile", "Profile $it") }
@@ -425,19 +425,19 @@ internal fun buildAudioRows(
     // 优先 Emby 的源位深；mpv 的采样格式是解码后位深，标注「解码」避免误导。
     val bitDepth = audio?.bitDepth?.let { "$it bit" }
         ?: if (isMpvActive) {
-            mpv["audio-params/format"]?.let(::audioSampleFormatLabel)?.let { "$it (解码)" }
+            mpv["audio-params/format"]?.let(::audioSampleFormatLabel)?.let { moviePilotCoreText("%@ (解码)", it) }
         } else {
             media3PcmBitDepth(format)
         }
 
     return listOf(
-        InfoRow("编码", codec),
-        InfoRow("声道", channels?.let { count -> listOfNotNull(layout ?: channelLayoutLabel(count), "($count ch)").joinToString(" ") }),
-        InfoRow("采样率", sampleRate?.takeIf { it > 0 }?.let { "${(it / 1000.0).toString().removeSuffix(".0")} kHz" }),
-        InfoRow("位深", bitDepth),
-        InfoRow("码率", formatBitrate(bitrate)),
-        InfoRow("语言", language),
-        InfoRow("标题", title),
+        InfoRow(moviePilotCoreText("编码"), codec),
+        InfoRow(moviePilotCoreText("声道"), channels?.let { count -> listOfNotNull(layout ?: channelLayoutLabel(count), "($count ch)").joinToString(" ") }),
+        InfoRow(moviePilotCoreText("采样率"), sampleRate?.takeIf { it > 0 }?.let { "${(it / 1000.0).toString().removeSuffix(".0")} kHz" }),
+        InfoRow(moviePilotCoreText("位深"), bitDepth),
+        InfoRow(moviePilotCoreText("码率"), formatBitrate(bitrate)),
+        InfoRow(moviePilotCoreText("语言"), language),
+        InfoRow(moviePilotCoreText("标题"), title),
     )
 }
 
@@ -508,10 +508,10 @@ private fun buildRealtimeRows(
     if (isMpvActive) {
         val cache = mpv["demuxer-cache-duration"]?.toDoubleOrNull()?.let { "%.1f s".format(Locale.US, it) }
         return listOf(
-            InfoRow("丢帧", mpv["frame-drop-count"]),
-            InfoRow("缓冲", cache),
-            InfoRow("实时码率", formatBitrate(mpv["video-bitrate"]?.toDoubleOrNull()?.toLong())),
-            InfoRow("硬解", mpv["hwdec-current"]),
+            InfoRow(moviePilotCoreText("丢帧"), mpv["frame-drop-count"]),
+            InfoRow(moviePilotCoreText("缓冲"), cache),
+            InfoRow(moviePilotCoreText("实时码率"), formatBitrate(mpv["video-bitrate"]?.toDoubleOrNull()?.toLong())),
+            InfoRow(moviePilotCoreText("硬解"), mpv["hwdec-current"]),
         )
     }
     val buffered = runCatching {
@@ -520,9 +520,9 @@ private fun buildRealtimeRows(
         }?.let { "%.1f s".format(Locale.US, it) }
     }.getOrNull()
     return listOf(
-        InfoRow("丢帧", metrics.droppedFrames.toString()),
-        InfoRow("缓冲", buffered),
-        InfoRow("硬解", metrics.decoderName.takeIf { it.isNotBlank() }),
+        InfoRow(moviePilotCoreText("丢帧"), metrics.droppedFrames.toString()),
+        InfoRow(moviePilotCoreText("缓冲"), buffered),
+        InfoRow(moviePilotCoreText("硬解"), metrics.decoderName.takeIf { it.isNotBlank() }),
     )
 }
 
@@ -531,18 +531,18 @@ private fun buildBlurayRows(request: MediaPlaybackRequest): List<InfoRow> {
     if (!request.isBlurayDisc) return emptyList()
     val playlist = request.fileName?.takeIf { it.isNotBlank() }
     return listOf(
-        InfoRow("主标题", request.title.takeIf { it.isNotBlank() }),
-        InfoRow("播放列表", playlist),
-        InfoRow("章节", request.chapters.size.takeIf { it > 0 }?.let { "$it 个" }),
-        InfoRow("音轨", request.audioTrackLabels.size.takeIf { it > 0 }?.let { "$it 条" }),
-        InfoRow("字幕", request.subtitleTrackLabels.size.takeIf { it > 0 }?.let { "$it 条" }),
+        InfoRow(moviePilotCoreText("主标题"), request.title.takeIf { it.isNotBlank() }),
+        InfoRow(moviePilotCoreText("播放列表"), playlist),
+        InfoRow(moviePilotCoreText("章节"), request.chapters.size.takeIf { it > 0 }?.let { moviePilotCoreText("%@ 个", it) }),
+        InfoRow(moviePilotCoreText("音轨"), request.audioTrackLabels.size.takeIf { it > 0 }?.let { moviePilotCoreText("%@ 条", it) }),
+        InfoRow(moviePilotCoreText("字幕"), request.subtitleTrackLabels.size.takeIf { it > 0 }?.let { moviePilotCoreText("%@ 条", it) }),
     )
 }
 
 /** 设备能力行；目前只有屏幕支持的 HDR 类型。 */
 private fun buildSystemRows(context: Context): List<InfoRow> {
     return listOf(
-        InfoRow("设备 HDR", deviceHdrLabel(context)),
+        InfoRow(moviePilotCoreText("设备 HDR"), deviceHdrLabel(context)),
     )
 }
 
@@ -553,14 +553,14 @@ private fun buildHeaderSubtitle(
     isMpvActive: Boolean,
 ): String {
     val source = when {
-        request.isBlurayDisc -> "蓝光原盘"
+        request.isBlurayDisc -> moviePilotCoreText("蓝光原盘")
         request.server.isNotBlank() -> listOfNotNull(
             request.server.takeIf { it.isNotBlank() },
             request.serverType.takeIf { it.isNotBlank() }?.uppercase(Locale.US),
         ).joinToString(" · ")
-        else -> "本地文件"
+        else -> moviePilotCoreText("本地文件")
     }
-    val engine = if (isMpvActive) "MPV 内核" else "Media3 内核"
+    val engine = if (isMpvActive) moviePilotCoreText("MPV 内核") else moviePilotCoreText("Media3 内核")
     val appVersion = runCatching {
         context.packageManager.getPackageInfo(context.packageName, 0).versionName
     }.getOrNull()
@@ -789,12 +789,12 @@ private fun languageLabel(code: String): String? {
     if (normalized.isBlank() || normalized == "und") return null
     return when (normalized) {
         "zh", "chi", "zho", "cmn" -> "中文"
-        "en", "eng" -> "英语"
-        "ja", "jpn" -> "日语"
-        "ko", "kor" -> "韩语"
+        "en", "eng" -> moviePilotCoreText("英语")
+        "ja", "jpn" -> moviePilotCoreText("日语")
+        "ko", "kor" -> moviePilotCoreText("韩语")
         "fr", "fra", "fre" -> "法语"
         "de", "deu", "ger" -> "德语"
-        "es", "spa" -> "西班牙语"
+        "es", "spa" -> moviePilotCoreText("西班牙语")
         "ru", "rus" -> "俄语"
         else -> code.uppercase(Locale.US)
     }

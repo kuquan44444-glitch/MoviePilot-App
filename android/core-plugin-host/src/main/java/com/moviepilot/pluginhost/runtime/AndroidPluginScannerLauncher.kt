@@ -53,13 +53,13 @@ class AndroidPluginScannerLauncher(
     fun start(owner: Any, options: AndroidPluginScanOptions, callback: (AndroidPluginScanOutcome) -> Unit) {
         if (disposed) {
             if (pending == null) AndroidPluginInteractionLease.release(owner)
-            callback(AndroidPluginScanOutcome.Failed("HOST_DISPOSED", 410, "插件宿主已释放")); return
+            callback(AndroidPluginScanOutcome.Failed("HOST_DISPOSED", 410, moviePilotCoreText("插件宿主已释放"))); return
         }
-        if (pending != null || !AndroidPluginInteractionLease.reserve(owner)) { callback(AndroidPluginScanOutcome.Failed("SCAN_BUSY", 409, "已有原生交互正在使用")); return }
+        if (pending != null || !AndroidPluginInteractionLease.reserve(owner)) { callback(AndroidPluginScanOutcome.Failed("SCAN_BUSY", 409, moviePilotCoreText("已有原生交互正在使用"))); return }
         val current = Pending(AndroidPluginScanPresentation(owner, options), callback)
         pending = current
         val host = activity()
-        if (!context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) { finish(current, AndroidPluginScanOutcome.Failed("UNSUPPORTED", 501, "当前设备没有可用相机")); return }
+        if (!context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) { finish(current, AndroidPluginScanOutcome.Failed("UNSUPPORTED", 501, moviePilotCoreText("当前设备没有可用相机"))); return }
         if (host == null || host.isFinishing || host.isDestroyed) { finish(current, AndroidPluginScanOutcome.Failed(message = moviePilotCoreText("当前界面无法扫码"))); return }
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) show(current)
         else try {
@@ -68,7 +68,7 @@ class AndroidPluginScannerLauncher(
                     current.permissionPending = false
                     current.permission?.unregister(); current.permission = null
                     if (current.result != null) complete(current)
-                    else if (granted) show(current) else finish(current, AndroidPluginScanOutcome.Failed("PERMISSION_DENIED", 403, "未获得相机权限"))
+                    else if (granted) show(current) else finish(current, AndroidPluginScanOutcome.Failed("PERMISSION_DENIED", 403, moviePilotCoreText("未获得相机权限")))
                 }
             }
             current.permissionPending = true
@@ -84,7 +84,7 @@ class AndroidPluginScannerLauncher(
         if (pending !== current || current.result != null || disposed) return
         val host = activity()
         if (host == null || host.isFinishing || host.isDestroyed || !host.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
-            finish(current, AndroidPluginScanOutcome.Failed("SCAN_INTERRUPTED", 409, "扫码界面已离开前台")); return
+            finish(current, AndroidPluginScanOutcome.Failed("SCAN_INTERRUPTED", 409, moviePilotCoreText("扫码界面已离开前台"))); return
         }
         presentation = current.presentation
     }
@@ -106,7 +106,7 @@ class AndroidPluginScannerLauncher(
         if (current.lifecycleObserver != null) return
         current.lifecycleOwner = lifecycleOwner
         current.lifecycleObserver = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_STOP || event == Lifecycle.Event.ON_DESTROY) outcome(session, AndroidPluginScanOutcome.Failed("SCAN_INTERRUPTED", 409, "扫码已离开前台"))
+            if (event == Lifecycle.Event.ON_STOP || event == Lifecycle.Event.ON_DESTROY) outcome(session, AndroidPluginScanOutcome.Failed("SCAN_INTERRUPTED", 409, moviePilotCoreText("扫码已离开前台")))
         }.also { lifecycleOwner.lifecycle.addObserver(it) }
         try { camera.start(preview, lifecycleOwner) { outcome(session, it) } }
         catch (_: Exception) { outcome(session, AndroidPluginScanOutcome.Failed(message = moviePilotCoreText("无法启动扫码"))) }
@@ -124,14 +124,14 @@ class AndroidPluginScannerLauncher(
     fun detached(session: AndroidPluginScanPresentation) {
         val current = pending?.takeIf { it.presentation === session } ?: return
         current.uiClosed = true
-        if (current.result == null) finish(current, AndroidPluginScanOutcome.Failed("SCAN_INTERRUPTED", 409, "扫码界面已中断"))
+        if (current.result == null) finish(current, AndroidPluginScanOutcome.Failed("SCAN_INTERRUPTED", 409, moviePilotCoreText("扫码界面已中断")))
         complete(current)
     }
 
     /** 撤销包含 closing 在内的响应权；系统窗口和相机关闭未确认时仍保持旧租约。 */
     fun cancel(owner: Any) {
         val current = pending?.takeIf { it.presentation.owner === owner } ?: return
-        val disposed = AndroidPluginScanOutcome.Failed("HOST_DISPOSED", 410, "插件宿主已释放")
+        val disposed = AndroidPluginScanOutcome.Failed("HOST_DISPOSED", 410, moviePilotCoreText("插件宿主已释放"))
         if (current.result == null) finish(current, disposed) else current.result = disposed
         if (!current.replied) { current.replied = true; current.callback(disposed) }
     }

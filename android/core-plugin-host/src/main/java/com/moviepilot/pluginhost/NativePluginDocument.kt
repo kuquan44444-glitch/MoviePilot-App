@@ -1,5 +1,6 @@
 package com.moviepilot.pluginhost
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -38,7 +39,7 @@ fun parseNativePluginDocument(raw: String): NativePluginDocument = try {
     val data = rootObj?.get("data") ?: root
     val obj = data as? JsonObject
     if (data is JsonNull || data !is JsonArray && obj == null) {
-        NativePluginDocument(error = "插件返回的数据格式无效")
+        NativePluginDocument(error = moviePilotCoreText("插件返回的数据格式无效"))
     } else {
         val mode = rootObj?.documentString("render_mode") ?: obj?.documentString("render_mode") ?: "vuetify"
         val attrs = obj?.get("attrs") as? JsonObject ?: JsonObject(emptyMap())
@@ -53,7 +54,7 @@ fun parseNativePluginDocument(raw: String): NativePluginDocument = try {
         NativePluginDocument(mode, nodes, attrs, obj?.get("cols") as? JsonObject ?: JsonObject(emptyMap()), obj ?: JsonObject(emptyMap()))
     }
 } catch (_: Exception) {
-    NativePluginDocument(error = "插件数据无法解析，请重试或检查插件版本")
+    NativePluginDocument(error = moviePilotCoreText("插件数据无法解析，请重试或检查插件版本"))
 }
 
 /** 数据树的递归资源边界；超限明确提示，不执行任意脚本或外部样式。 */
@@ -68,5 +69,5 @@ internal fun validateNativePluginTree(nodes: JsonArray): String? {
         val obj = value as? JsonObject ?: return true
         return obj.vuetifyChildren().all { walk(it, depth + 1) }
     }
-    return if (nodes.all { walk(it, 0) }) null else "插件内容超过安全显示上限（5000节点/48层），请精简卡片或在网页版查看完整内容"
+    return if (nodes.all { walk(it, 0) }) null else moviePilotCoreText("插件内容超过安全显示上限（5000节点/48层），请精简卡片或在网页版查看完整内容")
 }

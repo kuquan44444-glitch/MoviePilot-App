@@ -1,5 +1,6 @@
 package com.moviepilot.media.playinfo
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import androidx.annotation.DrawableRes
 import com.moviepilot.media.MediaPlaybackRequest
 
@@ -9,7 +10,7 @@ enum class PlaybackHdrType(val label: String) {
     HDR10("HDR10"),
     HDR10_PLUS("HDR10+"),
     HLG("HLG"),
-    DOLBY_VISION("杜比视界"),
+    DOLBY_VISION(moviePilotCoreText("杜比视界")),
 }
 
 /**

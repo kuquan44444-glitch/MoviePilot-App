@@ -1,5 +1,6 @@
 package com.moviepilot.media.danmaku
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -133,7 +134,7 @@ fun DanmakuSettingsBottomSheet(
                 ) {
                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
-                            text = matchedSummary.ifBlank { "未匹配到弹幕" },
+                            text = matchedSummary.ifBlank { moviePilotText("未匹配到弹幕") },
                             color = colors.textPrimary,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -142,7 +143,7 @@ fun DanmakuSettingsBottomSheet(
                         )
                         if (totalCount > 0) {
                             Text(
-                                text = if (fromBinding) "手动绑定 · 共 $totalCount 条弹幕" else "自动匹配 · 共 $totalCount 条弹幕",
+                                text = if (fromBinding) moviePilotText("手动绑定 · 共 %@ 条弹幕", totalCount) else moviePilotText("自动匹配 · 共 %@ 条弹幕", totalCount),
                                 color = colors.textMuted,
                                 fontSize = 12.sp,
                             )
@@ -164,7 +165,7 @@ fun DanmakuSettingsBottomSheet(
                                 busy = true
                                 onForceRefresh()
                                 busy = false
-                                feedback = "已强制刷新服务端弹幕"
+                                feedback = moviePilotCoreText("已强制刷新服务端弹幕")
                             }
                         },
                     ) {
@@ -243,7 +244,7 @@ fun DanmakuSettingsBottomSheet(
                                 busy = true
                                 onSaveShiftToServer()
                                 busy = false
-                                feedback = "时间偏移已保存到服务端"
+                                feedback = moviePilotCoreText("时间偏移已保存到服务端")
                             }
                         }
                     }
@@ -376,9 +377,9 @@ fun DanmakuManualMatchBottomSheet(
             repository.searchDanmaku(q)
                 .onSuccess {
                     results = it
-                    if (it.isEmpty()) errorMsg = "未搜索到匹配作品，请尝试简化剧名关键词"
+                    if (it.isEmpty()) errorMsg = moviePilotCoreText("未搜索到匹配作品，请尝试简化剧名关键词")
                 }
-                .onFailure { errorMsg = it.message ?: "搜索弹幕失败" }
+                .onFailure { errorMsg = it.message ?: moviePilotCoreText("搜索弹幕失败") }
             loading = false
         }
     }
@@ -508,7 +509,7 @@ fun DanmakuManualMatchBottomSheet(
                                             errorMsg = null
                                             repository.fetchDanmakuBangumi(anime.animeId)
                                                 .onSuccess { activeBangumi = it }
-                                                .onFailure { errorMsg = it.message ?: "获取分集失败" }
+                                                .onFailure { errorMsg = it.message ?: moviePilotCoreText("获取分集失败") }
                                             loading = false
                                         }
                                     }
@@ -517,7 +518,7 @@ fun DanmakuManualMatchBottomSheet(
                             verticalArrangement = Arrangement.spacedBy(3.dp),
                         ) {
                             Text(anime.animeTitle, color = colors.textPrimary, fontSize = 14.5.sp, fontWeight = FontWeight.SemiBold)
-                            val meta = listOfNotNull(anime.animeType, anime.episodeCount?.let { "共 $it 集" }).joinToString(" · ")
+                            val meta = listOfNotNull(anime.animeType, anime.episodeCount?.let { moviePilotCoreText("共 %@ 集", it) }).joinToString(" · ")
                             if (meta.isNotBlank()) {
                                 Text(meta, color = colors.textMuted, fontSize = 12.sp)
                             }
@@ -561,7 +562,7 @@ private fun DanmakuEpisodePickRow(
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Text(
-            text = ep.episodeTitle.ifBlank { "第 ${ep.episodeNumber ?: ep.episodeId} 集" },
+            text = ep.episodeTitle.ifBlank { moviePilotText("第 %@ 集", ep.episodeNumber ?: ep.episodeId) },
             color = colors.textPrimary,
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
@@ -586,8 +587,8 @@ private fun DanmakuSliderRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Text(label, color = colors.textPrimary, fontSize = 14.sp)
-            Text(valueLabel, color = colors.textMuted, fontSize = 13.sp)
+            Text(moviePilotText(label), color = colors.textPrimary, fontSize = 14.sp)
+            Text(moviePilotText(valueLabel), color = colors.textMuted, fontSize = 13.sp)
         }
         Slider(value = value, onValueChange = onValueChange, valueRange = range)
     }

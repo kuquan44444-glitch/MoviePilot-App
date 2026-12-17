@@ -83,9 +83,9 @@ struct NativeMessagesPage: View {
                 category = option
               } label: {
                 if category == option {
-                  Label(option.rawValue, systemImage: "checkmark")
+                  Label(L10n.text(option.rawValue), systemImage: "checkmark")
                 } else {
-                  Text(option.rawValue)
+                  Text(L10n.text(option.rawValue))
                 }
               }
             }
@@ -140,7 +140,7 @@ struct NativeMessagesPage: View {
           Button {
             category = option
           } label: {
-            Text(option.rawValue)
+            Text(L10n.text(option.rawValue))
               .font(.subheadline.weight(selected ? .semibold : .regular))
               .foregroundStyle(.primary.opacity(selected ? 0.98 : 0.78))
               .padding(.horizontal, 13)
@@ -182,7 +182,7 @@ struct NativeMessagesPage: View {
         }
         HStack(spacing: 8) {
           if let mtype = item.mtype, !mtype.isEmpty {
-            Text(mtype)
+            Text(L10n.text(mtype))
               .font(.caption2.weight(.semibold))
               .foregroundStyle(.primary)
               .padding(.horizontal, 8)
@@ -199,12 +199,12 @@ struct NativeMessagesPage: View {
           }
         }
         if let title = item.title, !title.isEmpty {
-          Text(title)
+          Text(L10n.text(title))
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(.primary)
         }
         if let text = item.text?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty {
-          Text(text)
+          Text(L10n.text(text))
             .font(.footnote)
             .lineSpacing(3)
             .foregroundStyle(.primary.opacity(0.76))
@@ -220,7 +220,7 @@ struct NativeMessagesPage: View {
         Image(systemName: "bell")
           .font(.largeTitle)
           .foregroundStyle(.primary.opacity(0.55))
-        Text(hasMore ? "已载入的消息中暂无匹配" : "暂无通知消息").font(.headline)
+        Text(hasMore ? L10n.text("已载入的消息中暂无匹配") : L10n.text("暂无通知消息")).font(.headline)
       }
       .frame(maxWidth: .infinity, minHeight: 150)
     }
@@ -233,7 +233,7 @@ struct NativeMessagesPage: View {
         if isLoadingMore {
           ProgressView().tint(.primary)
         } else {
-          Button(loadMoreFailed ? "读取失败，重试" : "查看更早消息") {
+          Button(loadMoreFailed ? L10n.text("读取失败，重试") : L10n.text("查看更早消息")) {
             Task { await loadMore() }
           }
           .frame(minHeight: 44)

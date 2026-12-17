@@ -77,8 +77,8 @@ data class MediaServerDraft(
         kotlinx.serialization.json.Json.parseToJsonElement(service.rawJson) as JsonObject
 
     companion object {
-        val types = linkedMapOf("emby" to "Emby", "jellyfin" to "Jellyfin", "plex" to "Plex", "trimemedia" to "飞牛影视",
-            "ugreen" to "绿联影视", "zspace" to "极空间", "navidrome" to "Navidrome", "mediavault" to "Vyo")
+        val types = linkedMapOf("emby" to "Emby", "jellyfin" to "Jellyfin", "plex" to "Plex", "trimemedia" to moviePilotCoreText("飞牛影视"),
+            "ugreen" to moviePilotCoreText("绿联影视"), "zspace" to moviePilotCoreText("极空间"), "navidrome" to "Navidrome", "mediavault" to "Vyo")
         val modes = mapOf("internal" to "NAS 内部接口", "media_service" to "媒体库服务", "auto" to "自动识别")
         val scans = mapOf("new_and_modified" to "新增与修改", "supplement_missing" to "补充缺失", "full_override" to "全部覆盖")
         private val accounts = setOf("trimemedia", "ugreen", "zspace", "navidrome")

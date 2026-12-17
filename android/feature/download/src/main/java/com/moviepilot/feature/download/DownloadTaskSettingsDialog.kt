@@ -1,5 +1,6 @@
 package com.moviepilot.feature.download
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -320,7 +321,7 @@ private fun DownloadSettingsFields(
     onPreview: () -> Unit,
     onExecute: () -> Unit,
 ) {
-    SettingsSection("速度与做种", Icons.Outlined.Speed) {
+    SettingsSection(moviePilotCoreText("速度与做种"), Icons.Outlined.Speed) {
         SettingsPair(compact, first = { modifier ->
             SettingsNumber("下载限速", form.downloadLimit, "KB/s（0 表示不限速）", editable, errors[DownloadTaskSettingsField.DOWNLOAD_LIMIT], modifier) { onChange(form.copy(downloadLimit = it)) }
         }, second = { modifier ->
@@ -334,12 +335,12 @@ private fun DownloadSettingsFields(
                 errors[DownloadTaskSettingsField.SEEDING_TIME_LIMIT], modifier) { onChange(form.copy(seedingTimeLimit = it)) }
         })
     }
-    SettingsSection("保存位置与分类", Icons.Outlined.FolderOpen) {
-        SettingsText(moviePilotText("保存路径"), form.savePath, editable, singleLine = true, supporting = "只在点击“保存”后提交") { onChange(form.copy(savePath = it)) }
+    SettingsSection(moviePilotCoreText("保存位置与分类"), Icons.Outlined.FolderOpen) {
+        SettingsText(moviePilotText("保存路径"), form.savePath, editable, singleLine = true, supporting = moviePilotCoreText("只在点击“保存”后提交")) { onChange(form.copy(savePath = it)) }
         if (capabilities.category) SettingsText(moviePilotText("qBittorrent 分类"), form.category, editable, singleLine = true,
-            supporting = "仅 qBittorrent 支持") { onChange(form.copy(category = it)) }
+            supporting = moviePilotCoreText("仅 qBittorrent 支持")) { onChange(form.copy(category = it)) }
         SettingsText(moviePilotText("手动媒体分类（可选）"), manualMediaCategory, editable, singleLine = true,
-            supporting = "用于来源分类预览；预览后还需再次点击执行才会移动目录") { onMediaCategoryChange(it) }
+            supporting = moviePilotCoreText("用于来源分类预览；预览后还需再次点击执行才会移动目录")) { onMediaCategoryChange(it) }
         Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = .38f),
             modifier = Modifier.fillMaxWidth().testTag("download-settings-classification")) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -362,10 +363,10 @@ private fun DownloadSettingsFields(
             }
         }
     }
-    SettingsSection("标签与 Tracker", Icons.Outlined.Label) {
-        SettingsText(moviePilotText("新增标签"), form.tags, editable, singleLine = false, supporting = "逗号或换行分隔；只增量添加，不会覆盖现有标签") { onChange(form.copy(tags = it)) }
+    SettingsSection(moviePilotCoreText("标签与 Tracker"), Icons.Outlined.Label) {
+        SettingsText(moviePilotText("新增标签"), form.tags, editable, singleLine = false, supporting = moviePilotCoreText("逗号或换行分隔；只增量添加，不会覆盖现有标签")) { onChange(form.copy(tags = it)) }
         if (capabilities.trackers) SettingsText(moviePilotText("新增 Tracker"), form.trackers, editable, singleLine = false,
-            supporting = "每行一个，仅支持 HTTP、HTTPS 或 UDP；只增量添加",
+            supporting = moviePilotCoreText("每行一个，仅支持 HTTP、HTTPS 或 UDP；只增量添加"),
             error = errors[DownloadTaskSettingsField.TRACKERS]) { onChange(form.copy(trackers = it)) }
     }
 }
@@ -415,7 +416,7 @@ private fun SettingsText(label: String, value: String, enabled: Boolean, singleL
 private fun SettingsMessage(message: String, error: Boolean) {
     Surface(shape = RoundedCornerShape(12.dp), color = (if (error) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer).copy(alpha = .7f),
         modifier = Modifier.fillMaxWidth().testTag(if (error) "download-settings-error" else "download-settings-info")) {
-        Text(message, modifier = Modifier.padding(14.dp), color = if (error) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer)
+        Text(moviePilotText(message), modifier = Modifier.padding(14.dp), color = if (error) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer)
     }
 }
 

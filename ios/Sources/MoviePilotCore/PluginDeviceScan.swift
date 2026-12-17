@@ -32,7 +32,7 @@ public struct PluginDeviceScanOptions: Equatable, Sendable {
 
   /// Unicode codepoint 长度和空白集合与三端合同一致，显示时保留原文。
   public init(payload: [String: Any], requestID: String) throws {
-    let invalid = PluginDeviceScanFailure("INVALID_REQUEST", 400, "扫码参数无效")
+    let invalid = PluginDeviceScanFailure("INVALID_REQUEST", 400, L10n.text("扫码参数无效"))
     guard Set(payload.keys).isSubset(of: ["requestId", "prompt"]),
       !requestID.isEmpty, requestID.utf8.count <= 128,
       requestID.utf8.allSatisfy({ (33...126).contains($0) })
@@ -205,7 +205,7 @@ public final class PluginDeviceScanHandler {
           guard self.isActive(current.id), !Task.isCancelled else { return }
           self.receive(
             current.id,
-            .failure(error as? PluginDeviceScanFailure ?? .init("SCAN_FAILED", 500, "无法申请扫码权限")))
+            .failure(error as? PluginDeviceScanFailure ?? .init("SCAN_FAILED", 500, L10n.text("无法申请扫码权限"))))
           return
         }
         self.authorizationReturned(current.id)
@@ -223,13 +223,13 @@ public final class PluginDeviceScanHandler {
             current.id,
             .failure(
               error as? PluginDeviceScanFailure
-                ?? .init("SCAN_FAILED", 500, "无法启动扫码界面")))
+                ?? .init("SCAN_FAILED", 500, L10n.text("无法启动扫码界面"))))
         }
       }
     } catch {
       reply(
         requestID,
-        .failure(error as? PluginDeviceScanFailure ?? .init("SCAN_FAILED", 500, "扫码失败")))
+        .failure(error as? PluginDeviceScanFailure ?? .init("SCAN_FAILED", 500, L10n.text("扫码失败"))))
     }
   }
 
@@ -239,17 +239,17 @@ public final class PluginDeviceScanHandler {
     if current.closing {
       if !current.replied {
         request?.replied = true
-        reply(current.requestID, .failure(.init("HOST_DISPOSED", 410, "插件宿主已释放扫码请求")))
+        reply(current.requestID, .failure(.init("HOST_DISPOSED", 410, L10n.text("插件宿主已释放扫码请求"))))
       }
       return
     }
-    finish(current, outcome: .failure(.init("HOST_DISPOSED", 410, "插件宿主已释放扫码请求")), immediate: true)
+    finish(current, outcome: .failure(.init("HOST_DISPOSED", 410, L10n.text("插件宿主已释放扫码请求"))), immediate: true)
   }
 
   /// 真正进入后台属于系统中断，不能把授权弹窗造成的 inactive 当用户取消。
   public func interrupt() {
     guard let current = request, !current.closing else { return }
-    receive(current.id, .failure(.init("SCAN_INTERRUPTED", 409, "扫码因系统中断而结束")))
+    receive(current.id, .failure(.init("SCAN_INTERRUPTED", 409, L10n.text("扫码因系统中断而结束"))))
   }
 
   /// 单一请求只接受一次终态；驱动重复帧或旧 callback 不影响下一次请求。

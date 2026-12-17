@@ -1,7 +1,8 @@
 import { common, Want } from '@kit.AbilityKit';
 import { pasteboard } from '@kit.BasicServicesKit';
 import {
-  GITHUB_DEVICE_VERIFICATION_PAGE, MoviePilotRepository, MpGitHubDeviceCode, MpGitHubTokenStatus
+  GITHUB_DEVICE_VERIFICATION_PAGE, MoviePilotRepository, MpGitHubDeviceCode, MpGitHubTokenStatus,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import {
   CinematicPanel, HarmonyAppearanceStore, HarmonyFormDivider, HarmonyFormInputRow, HarmonyFormValueRow,
@@ -126,8 +127,8 @@ export struct GitHubAuthorizationSheet {
         const status = result.status ?? await MoviePilotRepository.shared().gitHubTokenStatus(this.owner);
         if (this.ownsCode(code)) { this.status = status; }
       } else {
-        const key = result.state === 'expired' ? '设备授权码已过期' :
-          (result.state === 'denied' ? 'GitHub 授权被拒绝' : 'GitHub 授权请求失败，请重试');
+        const key = result.state === 'expired' ? moviePilotCoreText('设备授权码已过期') :
+          (result.state === 'denied' ? moviePilotCoreText('GitHub 授权被拒绝') : moviePilotCoreText('GitHub 授权请求失败，请重试'));
         this.feedback = result.message || this.t(key);
       }
     } catch {
@@ -216,7 +217,7 @@ export struct GitHubAuthorizationSheet {
       Scroll() {
         Column({ space: 12 }) {
           if (this.feedback.length > 0) {
-            Text(this.feedback).fontSize(13).fontColor('#E84855').width('100%')
+            Text(harmonyText(this.locale, this.getUIContext(), this.feedback)).fontSize(13).fontColor('#E84855').width('100%')
           }
           if (this.busy) { LoadingProgress().width(24).height(24) }
           if (this.status !== null) {

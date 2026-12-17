@@ -51,8 +51,8 @@ internal object PluginMenuProtocol {
                 field to message
             }.distinct().groupBy({ it.first }, { it.second })
         } else emptyMap()
-        val fallback = if (status == 404) "当前后端版本不支持此插件功能或插件不存在，请升级后端或刷新列表（HTTP 404）"
-            else "插件请求失败（HTTP $status）"
+        val fallback = if (status == 404) moviePilotCoreText("当前后端版本不支持此插件功能或插件不存在，请升级后端或刷新列表（HTTP 404）")
+            else moviePilotCoreText("插件请求失败（HTTP %@）", status)
         val message = obj?.let { text(it, "message") ?: text(it, "detail") }
             ?: issues.values.flatten().joinToString("；").takeIf { it.isNotBlank() } ?: fallback
         return PluginApiException(message, status, issues)
@@ -135,7 +135,7 @@ internal object PluginMenuProtocol {
         }
         return PluginCloneOutcomeDto(id, partialSuccess = !success,
             message = text(obj, "message") ?: if (success) moviePilotCoreText("插件分身创建成功")
-            else "分身 $id 已创建，但宿主注册未完成；请检查配置并重载，不要再次创建")
+            else moviePilotCoreText("分身 %@ 已创建，但宿主注册未完成；请检查配置并重载，不要再次创建", id))
     }
 
     /** 文档与作者外链只允许无凭据、无空白的绝对 HTTP(S) 地址。 */

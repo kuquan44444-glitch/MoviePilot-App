@@ -1,3 +1,4 @@
+import { moviePilotCoreText } from '@moviepilot/core_rust_bridge';
 /** 插件市场作者、标签与仓库三维筛选的纯数据逻辑。 */
 
 /** 插件市场筛选逻辑所需的最小插件条目形状。 */
@@ -87,7 +88,7 @@ export function pluginMarketRepositoryLabel(rawRepository: string): string {
   }
   if (key.toLowerCase().startsWith('local://')) {
     const localPath = key.slice('local://'.length).replace(/^\/+/, '');
-    return localPath.length > 0 ? `本地插件 · ${localPath}` : '本地插件';
+    return localPath.length > 0 ? moviePilotCoreText('本地插件 · %@', localPath) : moviePilotCoreText('本地插件');
   }
   return repositoryPathLabel(key);
 }

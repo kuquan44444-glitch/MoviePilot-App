@@ -1,5 +1,6 @@
 package com.moviepilot.media.playinfo
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.moviePilotText
 
 import androidx.compose.foundation.background
@@ -333,7 +334,7 @@ private fun InfoSection(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(13.dp))
             Spacer(Modifier.width(5.dp))
-            Text(title, color = titleColor, fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+            Text(moviePilotText(title), color = titleColor, fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
             if (badgeStyle != PlaybackBadgeStyle.OFF) {
                 badges.forEach { res ->
                     Spacer(Modifier.width(6.dp))
@@ -388,7 +389,7 @@ private fun InfoRowLine(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = row.label,
+            text = moviePilotText(row.label),
             color = labelColor,
             fontSize = labelSize,
             maxLines = 1,
@@ -458,7 +459,7 @@ private fun MiniSection(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(11.dp))
             Spacer(Modifier.width(4.dp))
-            Text(title, color = titleColor, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
+            Text(moviePilotText(title), color = titleColor, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
         }
         Spacer(Modifier.height(3.dp))
         Column(

@@ -155,7 +155,7 @@ internal fun resolveServerUpdatePlan(
     val appNotes = (app?.releaseNotes ?: status.releaseNotes).orEmpty().trim()
     val resNotes = resources?.releaseNotes.orEmpty().trim()
     val releaseNotes = when {
-        appNotes.isNotEmpty() && resNotes.isNotEmpty() -> "【主程序】\n$appNotes\n\n【站点资源】\n$resNotes"
+        appNotes.isNotEmpty() && resNotes.isNotEmpty() -> moviePilotCoreText("【主程序】\n%@\n\n【站点资源】\n%@", appNotes, resNotes)
         appNotes.isNotEmpty() -> appNotes
         resNotes.isNotEmpty() -> resNotes
         else -> null
@@ -239,7 +239,7 @@ fun ServerUpdateScreen(
                 loadError = null
             }
             .onFailure {
-                if (status == null) loadError = it.message ?: "读取服务器更新状态失败"
+                if (status == null) loadError = it.message ?: moviePilotCoreText("读取服务器更新状态失败")
             }
         isLoading = false
     }
@@ -346,11 +346,11 @@ fun ServerUpdateScreen(
                 Text(
                     when {
                         target == "all" && resourceSearchEnabled ->
-                            "将重启服务并一次性安装主程序与站点资源更新，重启期间会短暂断连。"
+                            moviePilotText("将重启服务并一次性安装主程序与站点资源更新，重启期间会短暂断连。")
                         target == "resources" ->
-                            "将重启服务并安装站点资源更新，重启期间会短暂断连。"
+                            moviePilotText("将重启服务并安装站点资源更新，重启期间会短暂断连。")
                         else ->
-                            "将重启服务并安装主程序更新，重启期间会短暂断连。"
+                            moviePilotText("将重启服务并安装主程序更新，重启期间会短暂断连。")
                     },
                 )
             },
@@ -453,7 +453,7 @@ private fun UnifiedServerUpdateCard(
                             fontSize = 12.sp,
                         )
                         Text(
-                            if (status.autoUpdate) "自动检查已开启" else "自动检查未开启",
+                            if (status.autoUpdate) moviePilotText("自动检查已开启") else moviePilotText("自动检查未开启"),
                             color = if (status.autoUpdate) colors.accent else colors.textMuted,
                             fontSize = 12.sp,
                         )
@@ -505,7 +505,7 @@ private fun UnifiedServerUpdateCard(
                         )
                         Icon(
                             if (notesExpanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
-                            contentDescription = if (notesExpanded) "收起更新内容" else "展开更新内容",
+                            contentDescription = if (notesExpanded) moviePilotCoreText("收起更新内容") else moviePilotCoreText("展开更新内容"),
                             tint = colors.textMuted,
                             modifier = Modifier.size(18.dp),
                         )
@@ -591,7 +591,7 @@ private fun UnifiedActionSection(
     ) {
         when {
             plan.state == "available" && plan.downloadTarget != null -> {
-                val baseLabel = if (plan.updatesBoth) "同时下载更新" else "下载更新"
+                val baseLabel = if (plan.updatesBoth) moviePilotCoreText("同时下载更新") else moviePilotCoreText("下载更新")
                 val label = "$baseLabel${formatSizeSuffix(plan.downloadSizeBytes)}"
                 Button(
                     onClick = { onDownload(plan.downloadTarget, label) },
@@ -601,7 +601,7 @@ private fun UnifiedActionSection(
                     Text(label)
                 }
                 TextButton(onClick = onCheck, enabled = busyAction == null) {
-                    Text(if (busyAction == "检测更新") "正在检测…" else "重新检测", color = colors.textSecondary, fontSize = 13.sp)
+                    Text(if (busyAction == "检测更新") moviePilotText("正在检测…") else moviePilotText("重新检测"), color = colors.textSecondary, fontSize = 13.sp)
                 }
             }
             plan.state == "downloading" -> {
@@ -627,7 +627,7 @@ private fun UnifiedActionSection(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp),
                 )
                 TextButton(onClick = onCheck, enabled = busyAction == null) {
-                    Text(if (busyAction == "检测更新") "正在检测…" else "重新检测", color = colors.textSecondary, fontSize = 13.sp)
+                    Text(if (busyAction == "检测更新") moviePilotText("正在检测…") else moviePilotText("重新检测"), color = colors.textSecondary, fontSize = 13.sp)
                 }
             }
             plan.state == "installing" -> {
@@ -641,14 +641,14 @@ private fun UnifiedActionSection(
             }
             plan.state == "failed" && plan.downloadTarget != null -> {
                 Button(
-                    onClick = { onDownload(plan.downloadTarget, "重试下载") },
+                    onClick = { onDownload(plan.downloadTarget, moviePilotCoreText("重试下载")) },
                     modifier = Modifier.fillMaxWidth(),
                     enabled = busyAction == null,
                 ) {
                     Text(moviePilotText("重试下载"))
                 }
                 TextButton(onClick = onCheck, enabled = busyAction == null) {
-                    Text(if (busyAction == "检测更新") "正在检测…" else "重新检测", color = colors.textSecondary, fontSize = 13.sp)
+                    Text(if (busyAction == "检测更新") moviePilotText("正在检测…") else moviePilotText("重新检测"), color = colors.textSecondary, fontSize = 13.sp)
                 }
             }
             else -> {
@@ -657,7 +657,7 @@ private fun UnifiedActionSection(
                     modifier = Modifier.fillMaxWidth(),
                     enabled = busyAction == null,
                 ) {
-                    Text(if (busyAction == "检测更新") "正在检测…" else "检测更新")
+                    Text(if (busyAction == "检测更新") moviePilotText("正在检测…") else moviePilotText("检测更新"))
                 }
             }
         }
@@ -680,12 +680,12 @@ private fun stateTintColor(state: String): Color {
 @Composable
 private fun UpdateStateBadge(state: String) {
     val label = when (state) {
-        "available" -> "有可用更新"
-        "downloading" -> "正在下载"
-        "ready" -> "待安装"
-        "installing" -> "正在安装"
-        "failed" -> "更新失败"
-        else -> "已是最新"
+        "available" -> moviePilotCoreText("有可用更新")
+        "downloading" -> moviePilotCoreText("正在下载")
+        "ready" -> moviePilotCoreText("待安装")
+        "installing" -> moviePilotCoreText("正在安装")
+        "failed" -> moviePilotCoreText("更新失败")
+        else -> moviePilotCoreText("已是最新")
     }
     NativeAdaptiveBadge(label, tint = stateTintColor(state))
 }

@@ -7,7 +7,8 @@ import {
   MpMediaItem,
   MpMediaServerEpisode,
   MpSubscribeItem,
-  MpRemoteImage
+  MpRemoteImage,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import { HarmonySubscribeEditorSheet } from '@moviepilot/subscribe';
 import {
@@ -120,7 +121,7 @@ export struct MusicAlbumArtistSheetHost {
         this.albumDetail.mediaSource || mediaSource
       );
     } catch {
-      this.statusTip = '专辑详情加载失败，请稍后重试';
+      this.statusTip = moviePilotCoreText('专辑详情加载失败，请稍后重试');
     }
     this.loadingAlbum = false;
   }
@@ -128,7 +129,7 @@ export struct MusicAlbumArtistSheetHost {
   private async openArtistView(artistId: string, artistName: string, mediaSource: string): Promise<void> {
     const cleanId = artistId.trim();
     if (!cleanId) {
-      this.statusTip = '当前专辑未关联歌手标识';
+      this.statusTip = moviePilotCoreText('当前专辑未关联歌手标识');
       return;
     }
     this.mode = 'artist';
@@ -151,7 +152,7 @@ export struct MusicAlbumArtistSheetHost {
         };
       }
     } catch {
-      this.statusTip = '歌手详情加载失败';
+      this.statusTip = moviePilotCoreText('歌手详情加载失败');
     }
     this.loadingArtist = false;
   }
@@ -172,30 +173,30 @@ export struct MusicAlbumArtistSheetHost {
         const ok = await repo.unsubscribeMusicAlbum(targetId, src);
         if (ok) {
           this.isSubscribed = false;
-          this.statusTip = '已取消专辑订阅';
+          this.statusTip = moviePilotCoreText('已取消专辑订阅');
         } else {
-          this.statusTip = '取消订阅失败';
+          this.statusTip = moviePilotCoreText('取消订阅失败');
         }
       } else {
         const res = await repo.subscribeMusicAlbumWithId(detail);
         if (res.ok) {
           this.isSubscribed = true;
-          this.statusTip = res.message || '已添加音乐专辑订阅';
+          this.statusTip = res.message || moviePilotCoreText('已添加音乐专辑订阅');
           if (res.id > 0 && await repo.shouldShowEditDialogOnSubscribe('音乐')) {
             const loadedSub = await repo.fetchSubscriptionDetail(res.id);
             if (loadedSub !== null) {
               this.activeSubscribeEditor = loadedSub;
               this.showSubscribeEditorSheet = true;
             } else {
-              this.statusTip = '已订阅，规则读取失败，请到我的订阅中编辑';
+              this.statusTip = moviePilotCoreText('已订阅，规则读取失败，请到我的订阅中编辑');
             }
           }
         } else {
-          this.statusTip = res.message || '订阅专辑失败';
+          this.statusTip = res.message || moviePilotCoreText('订阅专辑失败');
         }
       }
     } catch {
-      this.statusTip = '订阅操作异常';
+      this.statusTip = moviePilotCoreText('订阅操作异常');
     }
     this.mutatingSubscribe = false;
   }
@@ -240,14 +241,14 @@ export struct MusicAlbumArtistSheetHost {
       );
       this.resolvingTrackIdx = -1;
       if (!stream || stream.contentUrl.length === 0) {
-        this.statusTip = '本地媒体库暂未找到该专辑音频文件，可先点击订阅';
+        this.statusTip = moviePilotCoreText('本地媒体库暂未找到该专辑音频文件，可先点击订阅');
         return;
       }
       this.visible = false;
       this.onPlayMedia(buildPlaybackRequestFromStreamInfo(
         stream,
         detail.title,
-        detail.artist || '音乐播放',
+        detail.artist || moviePilotCoreText('音乐播放'),
         { overrideArtworkUrl: detail.coverUrl }
       ));
       return;
@@ -270,7 +271,7 @@ export struct MusicAlbumArtistSheetHost {
     );
     this.resolvingTrackIdx = -1;
     if (!stream || stream.contentUrl.length === 0) {
-      this.statusTip = `媒体库暂未收录《${track.title}》本地音源，可先订阅专辑`;
+      this.statusTip = moviePilotCoreText('媒体库暂未收录《%@》本地音源，可先订阅专辑', track.title);
       return;
     }
     const queue = this.buildAlbumQueue(detail);
@@ -340,7 +341,7 @@ export struct MusicAlbumArtistSheetHost {
               SymbolGlyph($r('sys.symbol.person_fill'))
                 .fontSize(13)
                 .fontColor([this.accentHex])
-              Text(this.albumDetail.artist || '未知歌手')
+              Text(this.albumDetail.artist || harmonyText(this.locale, this.getUIContext(), '未知歌手'))
                 .fontSize(13)
                 .fontWeight(FontWeight.Medium)
                 .fontColor(this.accentHex)
@@ -365,7 +366,7 @@ export struct MusicAlbumArtistSheetHost {
 
             Text(
               (this.albumDetail.releaseDate || this.albumDetail.year || harmonyText(this.locale, this.getUIContext(), '音乐专辑')) +
-              `${this.albumDetail.tracks.length > 0 ? ' · 共 ' + this.albumDetail.tracks.length + ' 首' : ''}`
+              (this.albumDetail.tracks.length > 0 ? harmonyText(this.locale, this.getUIContext(), ' · 共 %@ 首', this.albumDetail.tracks.length) : '')
             )
               .fontSize(11.5)
               .fontColor(mpSecondaryText(this.isDark))
@@ -408,7 +409,7 @@ export struct MusicAlbumArtistSheetHost {
             SymbolGlyph($r(this.isSubscribed ? 'sys.symbol.checkmark_circle_fill' : 'sys.symbol.plus_circle_fill'))
               .fontSize(16)
               .fontColor([this.isSubscribed ? '#34C759' : mpPrimaryText(this.isDark)])
-            Text(this.isSubscribed ? '已订阅' : '订阅专辑')
+            Text(this.isSubscribed ? harmonyText(this.locale, this.getUIContext(), '已订阅') : harmonyText(this.locale, this.getUIContext(), '订阅专辑'))
               .fontSize(13.5)
               .fontWeight(FontWeight.Medium)
               .fontColor(this.isSubscribed ? '#34C759' : mpPrimaryText(this.isDark))
@@ -425,7 +426,7 @@ export struct MusicAlbumArtistSheetHost {
         .padding({ left: 18, right: 18 })
 
         if (this.statusTip.length > 0) {
-          Text(this.statusTip)
+          Text(harmonyText(this.locale, this.getUIContext(), this.statusTip))
             .fontSize(12)
             .fontColor(this.accentHex)
             .width('100%')
@@ -720,7 +721,7 @@ export struct MusicAlbumArtistSheetHost {
         },
         onDeleted: () => {
           this.isSubscribed = false;
-          this.statusTip = '已取消专辑订阅';
+          this.statusTip = moviePilotCoreText('已取消专辑订阅');
         }
       })
     }
@@ -872,7 +873,7 @@ export struct LibrarySeriesEpisodeSheetHost {
     Column({ space: 12 }) {
       Row({ space: 10 }) {
         Column({ space: 2 }) {
-          Text(this.seriesItem?.title ?? '选集播放')
+          Text(this.seriesItem?.title ?? harmonyText(this.locale, this.getUIContext(), '选集播放'))
             .fontSize(17)
             .fontWeight(FontWeight.Bold)
             .fontColor(mpPrimaryText(this.isDark))
@@ -923,7 +924,7 @@ export struct LibrarySeriesEpisodeSheetHost {
           Row({ space: 8 }) {
             ForEach(this.seasons, (s: MpMediaServerEpisode, idx: number) => {
               NativeAdaptivePill({
-                title: s.title || `第 ${s.seasonNumber} 季`,
+                title: s.title || harmonyText(this.locale, this.getUIContext(), '第 %@ 季', s.seasonNumber),
                 selected: this.selectedSeasonIdx === idx,
                 onTap: () => {
                   this.selectedSeasonIdx = idx;
@@ -988,7 +989,7 @@ export struct LibrarySeriesEpisodeSheetHost {
                   if (ep.durationMs > 0 || ep.resumePositionMs > 30000) {
                     Text(
                       `${ep.durationMs > 0 ? formatMediaDurationMs(ep.durationMs) : ''}` +
-                      `${ep.resumePositionMs > 30000 ? ' · 已看至 ' + formatMediaDurationMs(ep.resumePositionMs) : ''}`
+                      (ep.resumePositionMs > 30000 ? harmonyText(this.locale, this.getUIContext(), ' · 已看至 %@', formatMediaDurationMs(ep.resumePositionMs)) : '')
                     )
                       .fontSize(11.5)
                       .fontColor(mpSecondaryText(this.isDark))

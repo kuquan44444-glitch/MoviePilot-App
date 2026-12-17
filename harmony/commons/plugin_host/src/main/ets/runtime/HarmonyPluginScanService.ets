@@ -187,7 +187,7 @@ export class HarmonyPluginScanManager {
 
   /** 根页销毁时立即撤销扫码，不因异步相机关闭重建已经失效的 UI。 */
   detachHost(): void {
-    this.interrupt('扫码界面已离开');
+    this.interrupt(moviePilotCoreText('扫码界面已离开'));
     this.render = null;
     const pending = this.pending;
     if (pending) {
@@ -222,17 +222,17 @@ export class HarmonyPluginScanManager {
   /** 在任何权限 await 前同步预留跨 SDK/HTML 的租约并捕获当前宿主。 */
   async begin(owner: PluginScanOwner, context: common.UIAbilityContext | null, prompt: string,
     permission: () => Promise<boolean>): Promise<void> {
-    if (!owner.current()) { owner.respond(false, '{}', new HarmonyPluginScanFailure('HOST_DISPOSED', 410, '扫码所属插件已关闭')); return; }
+    if (!owner.current()) { owner.respond(false, '{}', new HarmonyPluginScanFailure('HOST_DISPOSED', 410, moviePilotCoreText('扫码所属插件已关闭'))); return; }
     const lease = this.gate.acquire(owner.id, 'scan');
     if (!lease) {
       owner.respond(false, '{}', new HarmonyPluginScanFailure(this.gate.isUnavailable() ? 'SCAN_FAILED' : 'SCAN_BUSY',
-        this.gate.isUnavailable() ? 500 : 409, '设备界面正在使用或相机尚未确认释放')); return;
+        this.gate.isUnavailable() ? 500 : 409, moviePilotCoreText('设备界面正在使用或相机尚未确认释放'))); return;
     }
     const availability = this.driver.availability(context);
     if (!context || !this.render || availability !== 'supported') {
       this.gate.release(lease);
       owner.respond(false, '{}', new HarmonyPluginScanFailure(availability === 'unsupported' ? 'UNSUPPORTED' : 'SCAN_FAILED',
-        availability === 'unsupported' ? 501 : 500, '当前设备无法提供扫码预览')); return;
+        availability === 'unsupported' ? 501 : 500, moviePilotCoreText('当前设备无法提供扫码预览'))); return;
     }
     const pending: PluginScanPending = { lease, owner, context, prompt, phase: 'permission', epoch: 0,
       permissionPending: true, initialized: false, startAttempted: false, width: 0, height: 0, surface: '',
@@ -249,10 +249,10 @@ export class HarmonyPluginScanManager {
       }, 295000);
       const granted = await permission();
       if (!this.current(pending)) {
-        this.close(pending, '', new HarmonyPluginScanFailure('HOST_DISPOSED', 410, '扫码所属插件已关闭'));
+        this.close(pending, '', new HarmonyPluginScanFailure('HOST_DISPOSED', 410, moviePilotCoreText('扫码所属插件已关闭')));
       } else if (pending.phase !== 'closing') {
         if (!granted || this.driver.permission() !== 'granted') {
-          this.close(pending, '', new HarmonyPluginScanFailure('PERMISSION_DENIED', 403, '未获得相机权限'));
+          this.close(pending, '', new HarmonyPluginScanFailure('PERMISSION_DENIED', 403, moviePilotCoreText('未获得相机权限')));
         } else {
           pending.phase = 'surface';
           this.publish(pending);
@@ -305,15 +305,15 @@ export class HarmonyPluginScanManager {
           if (!this.current(pending)) { this.disposeOwner(pending.owner.id, false); return; }
           if (error && error.code) { this.close(pending, '', this.failure(error)); return; }
           if (!Array.isArray(data) || data.length < 1) {
-            this.close(pending, '', new HarmonyPluginScanFailure('SCAN_FAILED', 500, '扫码未返回有效结果')); return;
+            this.close(pending, '', new HarmonyPluginScanFailure('SCAN_FAILED', 500, moviePilotCoreText('扫码未返回有效结果'))); return;
           }
           const result = data[0];
           if (!result || typeof result !== 'object') {
-            this.close(pending, '', new HarmonyPluginScanFailure('SCAN_FAILED', 500, '扫码结果不完整')); return;
+            this.close(pending, '', new HarmonyPluginScanFailure('SCAN_FAILED', 500, moviePilotCoreText('扫码结果不完整'))); return;
           }
           const format = HarmonyPluginScanManager.format(result.scanType);
           if (typeof result.originalValue !== 'string' || result.originalValue.length === 0 || !format) {
-            this.close(pending, '', new HarmonyPluginScanFailure('SCAN_FAILED', 500, '扫码内容或格式无效')); return;
+            this.close(pending, '', new HarmonyPluginScanFailure('SCAN_FAILED', 500, moviePilotCoreText('扫码内容或格式无效'))); return;
           }
           this.close(pending, JSON.stringify({ cancelled: false, value: result.originalValue, format }), null);
         });
@@ -328,7 +328,7 @@ export class HarmonyPluginScanManager {
     if (!pending || pending.surface !== surface) { return; }
     pending.surfaceGone = true;
     pending.surface = '';
-    if (pending.phase !== 'closing') { this.close(pending, '', new HarmonyPluginScanFailure('SCAN_INTERRUPTED', 409, '扫码预览已中断')); }
+    if (pending.phase !== 'closing') { this.close(pending, '', new HarmonyPluginScanFailure('SCAN_INTERRUPTED', 409, moviePilotCoreText('扫码预览已中断'))); }
     this.finish(pending);
   }
 
@@ -337,7 +337,7 @@ export class HarmonyPluginScanManager {
     const pending = this.forToken(token);
     if (!pending) { return; }
     pending.uiGone = true;
-    if (pending.phase !== 'closing') { this.close(pending, '', new HarmonyPluginScanFailure('SCAN_INTERRUPTED', 409, '扫码界面已中断')); }
+    if (pending.phase !== 'closing') { this.close(pending, '', new HarmonyPluginScanFailure('SCAN_INTERRUPTED', 409, moviePilotCoreText('扫码界面已中断'))); }
     this.finish(pending);
   }
 
@@ -355,7 +355,7 @@ export class HarmonyPluginScanManager {
   }
 
   /** 后台、路由或实例切换有明确中断错误，不冒充用户取消。 */
-  interrupt(message: string = '扫码操作已中断'): void {
+  interrupt(message: string = moviePilotCoreText('扫码操作已中断')): void {
     if (this.pending) { this.close(this.pending, '', new HarmonyPluginScanFailure('SCAN_INTERRUPTED', 409, message)); }
   }
 
@@ -365,9 +365,9 @@ export class HarmonyPluginScanManager {
     if (!pending || pending.owner.id !== owner) { return; }
     if (!pending.settled) {
       pending.settled = true;
-      if (mayRespond) { pending.owner.respond(false, '{}', new HarmonyPluginScanFailure('HOST_DISPOSED', 410, '扫码所属插件已关闭')); }
+      if (mayRespond) { pending.owner.respond(false, '{}', new HarmonyPluginScanFailure('HOST_DISPOSED', 410, moviePilotCoreText('扫码所属插件已关闭'))); }
     }
-    this.close(pending, '', new HarmonyPluginScanFailure('HOST_DISPOSED', 410, '扫码所属插件已关闭'));
+    this.close(pending, '', new HarmonyPluginScanFailure('HOST_DISPOSED', 410, moviePilotCoreText('扫码所属插件已关闭')));
   }
 
   /** 仅映射冻结八格式，未知值或格式集合不会默认为二维码。 */
@@ -428,7 +428,7 @@ export class HarmonyPluginScanManager {
     pending.closeTimer = setTimeout((): void => {
       if (this.pending !== pending) { return; }
       this.gate.markUnavailable(pending.lease);
-      this.reply(pending, new HarmonyPluginScanFailure('SCAN_FAILED', 500, '相机或扫码界面尚未确认关闭'));
+      this.reply(pending, new HarmonyPluginScanFailure('SCAN_FAILED', 500, moviePilotCoreText('相机或扫码界面尚未确认关闭')));
     }, 10000);
     this.enqueue(async (): Promise<void> => {
       try {
@@ -478,9 +478,9 @@ export class HarmonyPluginScanManager {
     if (error instanceof HarmonyPluginScanFailure) { return error; }
     const code = (error as BusinessError)?.code;
     if (code === 201 || (code === 1000500001 && this.driver.permission() === 'denied')) {
-      return new HarmonyPluginScanFailure('PERMISSION_DENIED', 403, '相机授权已失效');
+      return new HarmonyPluginScanFailure('PERMISSION_DENIED', 403, moviePilotCoreText('相机授权已失效'));
     }
-    return new HarmonyPluginScanFailure('SCAN_FAILED', 500, '扫码相机或识码服务失败');
+    return new HarmonyPluginScanFailure('SCAN_FAILED', 500, moviePilotCoreText('扫码相机或识码服务失败'));
   }
 }
 

@@ -1,5 +1,6 @@
 package com.moviepilot.feature.dashboard
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import kotlin.math.ceil
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -46,10 +47,10 @@ internal fun pluginDashboardRefreshIntervalMs(body: String?): Long? {
 
 /** 纯展示文案；刷新失败但仍有正文时明确告知正在显示上次成功内容。 */
 internal fun pluginDashboardStatusLabel(card: PluginDashboardCardState, active: Boolean): String = when {
-    card.loading -> if (card.body == null) "正在获取" else "正在更新 · 显示上次内容"
-    card.error -> if (card.body == null) "更新失败 · 暂无内容" else "更新失败 · 显示上次内容"
-    !active -> if (card.body == null) "已暂停 · 暂无内容" else "已暂停 · 显示上次内容"
-    card.body == null -> "等待获取"
-    card.stale -> "待更新 · 显示上次内容"
-    else -> "已更新"
+    card.loading -> if (card.body == null) moviePilotCoreText("正在获取") else moviePilotCoreText("正在更新 · 显示上次内容")
+    card.error -> if (card.body == null) moviePilotCoreText("更新失败 · 暂无内容") else moviePilotCoreText("更新失败 · 显示上次内容")
+    !active -> if (card.body == null) moviePilotCoreText("已暂停 · 暂无内容") else moviePilotCoreText("已暂停 · 显示上次内容")
+    card.body == null -> moviePilotCoreText("等待获取")
+    card.stale -> moviePilotCoreText("待更新 · 显示上次内容")
+    else -> moviePilotCoreText("已更新")
 }

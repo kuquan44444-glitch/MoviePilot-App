@@ -62,7 +62,7 @@ struct NativeBluRaySheet: View {
           if let errorMessage {
             CinematicFormSection {
               CinematicFormRow {
-                Text(errorMessage).foregroundStyle(.secondary)
+                Text(L10n.text(errorMessage)).foregroundStyle(.secondary)
               }
             }
           }

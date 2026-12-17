@@ -104,7 +104,7 @@ export struct HarmonyLocalPluginShellView {
         },
         onPluginError: (_code: string, msg: string, _rec: boolean) => {
           this.isMounted = false;
-          this.errorMessage = msg || '本地运行时加载插件失败';
+          this.errorMessage = msg || harmonyText(this.locale, this.getUIContext(), '本地运行时加载插件失败');
         },
         onPluginClose: () => {
           this.clearBackFallbackTimer();
@@ -282,13 +282,13 @@ export struct HarmonyLocalPluginShellView {
     }).then((resp: http.HttpResponse) => {
       req.destroy();
       if (resp.responseCode < 200 || resp.responseCode >= 300) {
-        this.errorMessage = `获取联邦插件入口失败（HTTP ${resp.responseCode}）`;
+        this.errorMessage = harmonyText(this.locale, this.getUIContext(), '获取联邦插件入口失败（HTTP %@）', resp.responseCode);
         return;
       }
       const rawText = typeof resp.result === 'string' ? resp.result : '';
       const descriptor = this.findDescriptor(rawText, this.pluginId);
       if (!descriptor) {
-        this.errorMessage = `未在运行态联邦插件列表中找到 ${this.pluginId}`;
+        this.errorMessage = harmonyText(this.locale, this.getUIContext(), '未在运行态联邦插件列表中找到 %@', this.pluginId);
         return;
       }
       const cacheVer = descriptor.bundleHash
@@ -300,7 +300,7 @@ export struct HarmonyLocalPluginShellView {
         descriptor.url
       );
       if (!plan) {
-        this.errorMessage = '联邦插件入口路径不符合安全规范';
+        this.errorMessage = harmonyText(this.locale, this.getUIContext(), '联邦插件入口路径不符合安全规范');
         return;
       }
       const virtualEntryUrl = `${HarmonyLocalPluginShellView.VIRTUAL_ORIGIN}${plan.virtual_entry_path}`;
@@ -349,7 +349,7 @@ export struct HarmonyLocalPluginShellView {
       } catch {
         // ignore
       }
-      this.errorMessage = err ? String(err) : '无法从后端获取联邦插件入口';
+      this.errorMessage = err ? String(err) : harmonyText(this.locale, this.getUIContext(), '无法从后端获取联邦插件入口');
     });
   }
 
@@ -652,7 +652,7 @@ export struct HarmonyLocalPluginShellView {
         .onRenderExited(() => {
           this.bridge?.cleanupNativeCapabilities();
           this.isMounted = false;
-          this.errorMessage = '插件渲染进程异常中断，请重新加载';
+          this.errorMessage = harmonyText(this.locale, this.getUIContext(), '插件渲染进程异常中断，请重新加载');
         })
         .onShowFileSelector((event) => {
           if (!event) { return true; }
@@ -671,7 +671,7 @@ export struct HarmonyLocalPluginShellView {
             .fontSize(16)
             .fontWeight(FontWeight.Bold)
             .fontColor(mpPrimaryText(this.isDark))
-          Text(this.errorMessage)
+          Text(harmonyText(this.locale, this.getUIContext(), this.errorMessage))
             .fontSize(13)
             .fontColor(mpSecondaryText(this.isDark))
             .textAlign(TextAlign.Center)
@@ -727,7 +727,7 @@ export struct HarmonyLocalPluginShellView {
 
       if (this.toastText.length > 0) {
         Row({ space: 8 }) {
-          Text(this.toastText)
+          Text(harmonyText(this.locale, this.getUIContext(), this.toastText))
             .fontSize(13)
             .fontColor(mpPrimaryText(this.isDark))
         }

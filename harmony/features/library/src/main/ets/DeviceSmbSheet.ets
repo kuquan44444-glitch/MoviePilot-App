@@ -311,21 +311,21 @@ export struct HarmonyDeviceSmbSheet {
           if (this.draft) {
             CinematicPanel({ panelPadding: 0, cornerRadius: 16 }) {
               Column() {
-                this.input('名称', 'name', this.draft.name)
+                this.input(harmonyText(this.locale, this.getUIContext(), '名称'), 'name', this.draft.name)
                 HarmonyFormDivider()
-                this.input('主机', 'host', this.draft.host)
+                this.input(harmonyText(this.locale, this.getUIContext(), '主机'), 'host', this.draft.host)
                 HarmonyFormDivider()
-                this.input('端口', 'port', this.draft.port, true)
+                this.input(harmonyText(this.locale, this.getUIContext(), '端口'), 'port', this.draft.port, true)
                 HarmonyFormDivider()
-                this.input('共享名称', 'share', this.draft.share)
+                this.input(harmonyText(this.locale, this.getUIContext(), '共享名称'), 'share', this.draft.share)
                 HarmonyFormDivider()
-                this.input('起始目录', 'root', this.draft.root)
+                this.input(harmonyText(this.locale, this.getUIContext(), '起始目录'), 'root', this.draft.root)
                 HarmonyFormDivider()
-                this.input('域', 'domain', this.draft.domain)
+                this.input(harmonyText(this.locale, this.getUIContext(), '域'), 'domain', this.draft.domain)
                 HarmonyFormDivider()
-                this.input('用户名', 'username', this.draft.username)
+                this.input(harmonyText(this.locale, this.getUIContext(), '用户名'), 'username', this.draft.username)
                 HarmonyFormDivider()
-                this.input('密码', 'password', this.draft.password, false, true)
+                this.input(harmonyText(this.locale, this.getUIContext(), '密码'), 'password', this.draft.password, false, true)
               }
             }
           } else if (this.selected) {

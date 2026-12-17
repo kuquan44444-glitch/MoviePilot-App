@@ -162,7 +162,7 @@ export class HarmonyPluginPickerService {
     this.pending = null;
     if (pending?.deliver) { pending.deliver([]); pending.deliver = null; }
     else if (pending && this.isOwnerCurrent()) {
-      this.respond(pending.requestId, false, '{}', 'HOST_DISPOSED', 410, '选择器所属插件已关闭');
+      this.respond(pending.requestId, false, '{}', 'HOST_DISPOSED', 410, moviePilotCoreText('选择器所属插件已关闭'));
     }
     for (const path of this.uploadPaths) { this.removeTemporary(path); }
     this.uploadPaths = [];
@@ -200,7 +200,7 @@ export class HarmonyPluginPickerService {
       this.assertCurrent(pending);
       this.complete(pending, true, JSON.stringify({ cancelled: false, files }));
     } catch (error) {
-      const failure = this.failure(error, 'PICKER_FAILED', '打开选择器失败');
+      const failure = this.failure(error, 'PICKER_FAILED', moviePilotCoreText('打开选择器失败'));
       if (pending) {
         this.complete(pending, false, '{}', failure);
       } else if (this.isOwnerCurrent()) {
@@ -604,7 +604,7 @@ export class HarmonyPluginPickerService {
     if (error instanceof HarmonyPluginPickerFailure) { return error; }
     const code = error ? (error as BusinessError).code : 0;
     if (code === 201 || code === 13900012 || code === 7400102) {
-      return new HarmonyPluginPickerFailure('PERMISSION_DENIED', 403, '未获得选择或读取权限');
+      return new HarmonyPluginPickerFailure('PERMISSION_DENIED', 403, moviePilotCoreText('未获得选择或读取权限'));
     }
     return new HarmonyPluginPickerFailure(fallbackCode, 500, message);
   }

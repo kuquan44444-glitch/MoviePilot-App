@@ -24,7 +24,7 @@ struct DanmakuSettingsSheetView: View {
   @State private var feedbackMessage: String?
 
   private let areaOptions: [(String, Double)] = [
-    ("1/4 屏", 0.25), ("半屏", 0.5), ("3/4 屏", 0.75), ("全屏", 1.0),
+    (L10n.text("1/4 屏"), 0.25), (L10n.text("半屏"), 0.5), (L10n.text("3/4 屏"), 0.75), (L10n.text("全屏"), 1.0),
   ]
   private let densityOptions: [Int] = [20, 40, 60, 100]
   private let shiftDeltas: [(String, Int)] = [
@@ -47,8 +47,8 @@ struct DanmakuSettingsSheetView: View {
               if totalCount > 0 {
                 Text(
                   isFromBinding
-                    ? "手动绑定 · 共 \(totalCount) 条弹幕"
-                    : "自动匹配 · 共 \(totalCount) 条弹幕"
+                    ? L10n.format("手动绑定 · 共 %@ 条弹幕", "\(totalCount)")
+                    : L10n.format("自动匹配 · 共 %@ 条弹幕", "\(totalCount)")
                 )
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -68,7 +68,7 @@ struct DanmakuSettingsSheetView: View {
             Task {
               await onForceRefresh()
               isRefreshing = false
-              feedbackMessage = "已从服务端刷新最新弹幕"
+              feedbackMessage = L10n.text("已从服务端刷新最新弹幕")
             }
           } label: {
             HStack {
@@ -113,7 +113,7 @@ struct DanmakuSettingsSheetView: View {
 
           Picker(L10n.text("显示区域"), selection: $prefs.areaRatio) {
             ForEach(areaOptions, id: \.1) { option in
-              Text(option.0).tag(option.1)
+              Text(L10n.text(option.0)).tag(option.1)
             }
           }
           .pickerStyle(.segmented)
@@ -164,7 +164,7 @@ struct DanmakuSettingsSheetView: View {
             Task {
               await onSaveShiftToServer()
               isSavingShift = false
-              feedbackMessage = "已将当前时间偏移保存到服务端"
+              feedbackMessage = L10n.text("已将当前时间偏移保存到服务端")
             }
           } label: {
             HStack {
@@ -313,7 +313,7 @@ struct DanmakuManualMatchSheetView: View {
 
         if let errorMessage {
           Section {
-            Text(errorMessage).foregroundStyle(.red).font(.caption)
+            Text(L10n.text(errorMessage)).foregroundStyle(.red).font(.caption)
           }
         }
 
@@ -387,11 +387,11 @@ struct DanmakuManualMatchSheetView: View {
   private func animeHeader(_ anime: DanmakuAnimeSearchItemDTO) -> some View {
     VStack(alignment: .leading, spacing: 2) {
       Text(anime.animeTitle).font(.subheadline.weight(.medium)).foregroundStyle(.primary)
-      let meta = [anime.animeType, anime.episodeCount.map { "共 \($0) 集" }]
+      let meta = [anime.animeType, anime.episodeCount.map { L10n.format("共 %@ 集", "\($0)") }]
         .compactMap { $0 }
         .joined(separator: " · ")
       if !meta.isEmpty {
-        Text(meta).font(.caption).foregroundStyle(.secondary)
+        Text(L10n.text(meta)).font(.caption).foregroundStyle(.secondary)
       }
     }
   }
@@ -405,7 +405,7 @@ struct DanmakuManualMatchSheetView: View {
     } label: {
       VStack(alignment: .leading, spacing: 2) {
         Text(
-          ep.episodeTitle.isEmpty ? "第 \(ep.episodeNumber ?? "\(ep.episodeId)") 集" : ep.episodeTitle
+          ep.episodeTitle.isEmpty ? L10n.format("第 %@ 集", "\(ep.episodeNumber ?? "\(ep.episodeId)")") : ep.episodeTitle
         )
         .font(.subheadline)
         .foregroundStyle(.primary)
@@ -496,7 +496,7 @@ struct NativeDanmakuAdminConfigPage: View {
 
   private func menuOptionLabel(_ value: String) -> some View {
     HStack(spacing: 5) {
-      Text(value)
+      Text(L10n.text(value))
         .font(.subheadline)
         .foregroundStyle(.secondary)
         .lineLimit(1)
@@ -525,7 +525,7 @@ struct NativeDanmakuAdminConfigPage: View {
                   systemName: banner.ok ? "checkmark.circle.fill" : "exclamationmark.triangle.fill"
                 )
                 .foregroundStyle(banner.ok ? .green : NativeTheme.danger)
-                Text(banner.text)
+                Text(L10n.text(banner.text))
                   .font(.footnote)
                   .foregroundStyle(.primary)
               }
@@ -571,9 +571,9 @@ struct NativeDanmakuAdminConfigPage: View {
                         authMode = key
                       } label: {
                         if authMode == key {
-                          Label(title, systemImage: "checkmark")
+                          Label(L10n.text(title), systemImage: "checkmark")
                         } else {
-                          Text(title)
+                          Text(L10n.text(title))
                         }
                       }
                     }
@@ -602,7 +602,7 @@ struct NativeDanmakuAdminConfigPage: View {
                   HStack {
                     Text("AppSecret").font(.body).foregroundStyle(.primary).frame(
                       width: 96, alignment: .leading)
-                    SecureField(hasAppSecret ? "已加密保存（留空不变）" : "输入 AppSecret", text: $appSecret)
+                    SecureField(hasAppSecret ? L10n.text("已加密保存（留空不变）") : L10n.text("输入 AppSecret"), text: $appSecret)
                       .font(.subheadline)
                       .multilineTextAlignment(.trailing)
                   }
@@ -637,7 +637,7 @@ struct NativeDanmakuAdminConfigPage: View {
                   HStack {
                     Text(L10n.text("令牌")).font(.body).foregroundStyle(.primary).frame(
                       width: 96, alignment: .leading)
-                    SecureField(hasToken ? "已加密保存（留空不变）" : "输入令牌", text: $token)
+                    SecureField(hasToken ? L10n.text("已加密保存（留空不变）") : L10n.text("输入令牌"), text: $token)
                       .font(.subheadline)
                       .multilineTextAlignment(.trailing)
                   }
@@ -667,9 +667,9 @@ struct NativeDanmakuAdminConfigPage: View {
                         chConvert = val
                       } label: {
                         if chConvert == val {
-                          Label(title, systemImage: "checkmark")
+                          Label(L10n.text(title), systemImage: "checkmark")
                         } else {
-                          Text(title)
+                          Text(L10n.text(title))
                         }
                       }
                     }
@@ -862,7 +862,7 @@ struct NativeDanmakuAdminConfigPage: View {
       apply(updated)
       appSecret = ""
       token = ""
-      statusBanner = (true, "弹幕服务配置已加密保存")
+      statusBanner = (true, L10n.text("弹幕服务配置已加密保存"))
     } catch {
       statusBanner = (false, error.localizedDescription)
     }
@@ -899,7 +899,7 @@ struct NativeDanmakuAdminConfigPage: View {
     do {
       let res = try await makeRepository().clearServerCache()
       let freed = ByteCountFormatter.string(fromByteCount: Int64(res.freedBytes), countStyle: .file)
-      statusBanner = (true, "已清理 \(res.removedFiles) 个缓存文件（释放 \(freed)）")
+      statusBanner = (true, L10n.format("已清理 %@ 个缓存文件（释放 %@）", "\(res.removedFiles)", "\(freed)"))
       let refreshed = try await makeRepository().fetchAdminConfig()
       apply(refreshed)
     } catch {

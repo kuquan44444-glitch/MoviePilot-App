@@ -302,7 +302,7 @@ struct NativeSubscribeCommunityPage: View {
         Button {
           select(value)
         } label: {
-          if selection == value { Label(label, systemImage: "checkmark") } else { Text(label) }
+          if selection == value { Label(L10n.text(label), systemImage: "checkmark") } else { Text(L10n.text(label)) }
         }
       }
     } label: {
@@ -495,7 +495,7 @@ struct NativeSubscribeCommunityPage: View {
           inset: 5
         )
         .nativeMediaZoomSource(id: zoomSourceID, in: detailZoomNamespace, cornerRadius: 13)
-      Text(item.title)
+      Text(L10n.text(item.title))
         .font(.footnote.weight(.medium))
         .foregroundStyle(.primary.opacity(0.95))
         .lineLimit(1)
@@ -614,7 +614,7 @@ struct NativeSubscribeCommunityPage: View {
           }
         VStack(alignment: .leading, spacing: 6) {
           HStack(alignment: .top, spacing: 8) {
-            Text(item.displayTitle)
+            Text(L10n.text(item.displayTitle))
               .font(.headline)
               .foregroundStyle(.primary)
               .lineLimit(2)
@@ -645,7 +645,7 @@ struct NativeSubscribeCommunityPage: View {
               .foregroundStyle(.primary.opacity(0.64))
           }
           if let comment = item.shareComment, !comment.isEmpty {
-            Text(comment)
+            Text(L10n.text(comment))
               .font(.caption)
               .foregroundStyle(.primary.opacity(0.78))
               .lineLimit(2)
@@ -711,7 +711,7 @@ struct NativeSubscribeCommunityPage: View {
           systemName: feedback.isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
         )
         .foregroundStyle(feedback.isError ? .orange : NativeTheme.success)
-        Text(feedback.message).font(.subheadline).foregroundStyle(.primary.opacity(0.92))
+        Text(L10n.text(feedback.message)).font(.subheadline).foregroundStyle(.primary.opacity(0.92))
         Spacer(minLength: 0)
         Button {
           self.feedback = nil
@@ -969,26 +969,26 @@ private struct NativePopularSubscribeFilters: Equatable {
 
   static let sorts: [(String, String)] = [("count", "热度"), ("time", "最新"), ("rating", "评分")]
   static let ratings: [(String, String)] =
-    [("0", "不限评分")]
+    [("0", L10n.text("不限评分"))]
     + (1...10).map {
-      (String($0), "评分 ≥ %d")
+      (String($0), L10n.text("评分 ≥ %d"))
     }
 
   /// 电影和剧集使用后端认可的不同类型编号。
   static func genres(television: Bool) -> [(String, String)] {
     if television {
       return [
-        ("", "全部类型"), ("10759", "动作冒险"), ("16", "动画"), ("35", "喜剧"), ("80", "犯罪"),
-        ("99", "纪录"), ("18", "剧情"), ("10751", "家庭"), ("10762", "儿童"), ("9648", "悬疑"),
-        ("10763", "新闻"), ("10764", "真人秀"), ("10765", "科幻奇幻"), ("10766", "肥皂剧"),
-        ("10767", "脱口秀"), ("10768", "战争政治"), ("37", "西部"),
+        ("", L10n.text("全部类型")), ("10759", L10n.text("动作冒险")), ("16", L10n.text("动画")), ("35", L10n.text("喜剧")), ("80", L10n.text("犯罪")),
+        ("99", L10n.text("纪录")), ("18", L10n.text("剧情")), ("10751", L10n.text("家庭")), ("10762", L10n.text("儿童")), ("9648", L10n.text("悬疑")),
+        ("10763", L10n.text("新闻")), ("10764", L10n.text("真人秀")), ("10765", L10n.text("科幻奇幻")), ("10766", L10n.text("肥皂剧")),
+        ("10767", L10n.text("脱口秀")), ("10768", L10n.text("战争政治")), ("37", L10n.text("西部")),
       ]
     }
     return [
-      ("", "全部类型"), ("28", "动作"), ("12", "冒险"), ("16", "动画"), ("35", "喜剧"),
-      ("80", "犯罪"), ("99", "纪录"), ("18", "剧情"), ("10751", "家庭"), ("14", "奇幻"),
-      ("36", "历史"), ("27", "恐怖"), ("10402", "音乐"), ("9648", "悬疑"), ("10749", "爱情"),
-      ("878", "科幻"), ("10770", "电视电影"), ("53", "惊悚"), ("10752", "战争"), ("37", "西部"),
+      ("", L10n.text("全部类型")), ("28", L10n.text("动作")), ("12", L10n.text("冒险")), ("16", L10n.text("动画")), ("35", L10n.text("喜剧")),
+      ("80", L10n.text("犯罪")), ("99", L10n.text("纪录")), ("18", L10n.text("剧情")), ("10751", L10n.text("家庭")), ("14", L10n.text("奇幻")),
+      ("36", L10n.text("历史")), ("27", L10n.text("恐怖")), ("10402", L10n.text("音乐")), ("9648", L10n.text("悬疑")), ("10749", L10n.text("爱情")),
+      ("878", L10n.text("科幻")), ("10770", L10n.text("电视电影")), ("53", L10n.text("惊悚")), ("10752", L10n.text("战争")), ("37", L10n.text("西部")),
     ]
   }
 }
@@ -1106,7 +1106,7 @@ private struct NativeSubscribeShareItem: Codable, Sendable, Identifiable {
   /// 优先展示分享标题，缺省回退片名与季号。
   var displayTitle: String {
     if let shareTitle, !shareTitle.isEmpty { return shareTitle }
-    let base = name ?? "未命名分享"
+    let base = name ?? L10n.text("未命名分享")
     if let season, type == "电视剧" {
       return "\(base) S\(String(format: "%02d", season))"
     }

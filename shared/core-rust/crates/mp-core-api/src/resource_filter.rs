@@ -74,6 +74,11 @@ impl ResourceItem {
         }
     }
 
+    /// 返回按界面语言本地化的促销标签；筛选匹配仍使用 `promotion_label` 的规范中文值。
+    pub fn promotion_label_localized(&self, locale: mp_core_model::CoreLocale) -> String {
+        mp_core_model::localized(&self.promotion_label(), locale).to_string()
+    }
+
     /// 只合并同标题、同体积和同音视频规格的发行版，缺少识别元数据时也不跨影片或季集合并。
     pub fn spec_group_key(&self) -> String {
         serde_json::json!([

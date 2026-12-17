@@ -1,5 +1,6 @@
 package com.moviepilot.pluginhost
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -47,7 +48,7 @@ internal fun NativePluginChart(props: JsonObject) {
     val spec = remember(props) { parseNativePluginChart(props) }
     val colors = LocalMoviePilotColors.current
     var detailsExpanded by remember(props) { mutableStateOf(false) }
-    val chartValues = spec.series.flatMap { series -> series.points.mapIndexed { i, point -> "${series.name} · ${point.x ?: (i + 1)}: ${point.y?.let(::chartValueText) ?: "缺测"}" } }
+    val chartValues = spec.series.flatMap { series -> series.points.mapIndexed { i, point -> "${series.name} · ${point.x ?: (i + 1)}: ${point.y?.let(::chartValueText) ?: moviePilotCoreText("缺测")}" } }
     val accessibleValues = chartValues.joinToString("；")
     val isCircular = spec.kind in setOf(NativePluginChartKind.PIE, NativePluginChartKind.DONUT, NativePluginChartKind.RADIAL_BAR)
     CinematicPanel(padding = 16.dp, cornerRadius = 20.dp, showsShadow = false) {
@@ -73,11 +74,11 @@ internal fun NativePluginChart(props: JsonObject) {
                 }
             }
             Text(
-                text = if (detailsExpanded) "隐藏数据明细" else "显示数据明细（${chartValues.size}）",
+                text = if (detailsExpanded) moviePilotText("隐藏数据明细") else moviePilotText("显示数据明细（%@）", chartValues.size),
                 color = colors.textSecondary,
                 fontSize = 12.sp,
                 modifier = Modifier.fillMaxWidth().clickable { detailsExpanded = !detailsExpanded }
-                    .semantics { contentDescription = buildString { append("${spec.title}，图表数值："); append(accessibleValues.ifEmpty { "无数据" }) } }
+                    .semantics { contentDescription = buildString { append(moviePilotCoreText("%@，图表数值：", spec.title)); append(accessibleValues.ifEmpty { moviePilotCoreText("无数据") }) } }
                     .padding(vertical = 4.dp),
             )
             if (detailsExpanded) {
@@ -98,7 +99,7 @@ private fun CircularChart(spec: NativePluginChartSpec, modifier: Modifier) {
     if (values.isEmpty()) return
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         Canvas(Modifier.size(132.dp).semantics {
-            contentDescription = points.mapIndexed { i, p -> "${p.x ?: i}: ${p.y?.let(::chartValueText) ?: "缺测"}" }.joinToString("，")
+            contentDescription = points.mapIndexed { i, p -> "${p.x ?: i}: ${p.y?.let(::chartValueText) ?: moviePilotCoreText("缺测")}" }.joinToString("，")
         }) {
             val stroke = 18.dp.toPx()
             val inset = stroke / 2f
@@ -139,9 +140,9 @@ private fun CircularChart(spec: NativePluginChartSpec, modifier: Modifier) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(8.dp).clip(CircleShape).background(spec.chartColor(index)))
-                        Text(point.x ?: "项 ${index + 1}", color = colors.textSecondary, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(point.x ?: moviePilotText("项 %@", index + 1), color = colors.textSecondary, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
-                    Text(point.y?.let { if (spec.kind == NativePluginChartKind.RADIAL_BAR) "${chartValueText(it)}%" else chartValueText(it) } ?: "缺测",
+                    Text(point.y?.let { if (spec.kind == NativePluginChartKind.RADIAL_BAR) "${chartValueText(it)}%" else chartValueText(it) } ?: moviePilotText("缺测"),
                         color = colors.textPrimary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
@@ -164,7 +165,7 @@ private fun CartesianChart(spec: NativePluginChartSpec, modifier: Modifier) {
     val maxX = xValues.maxOrNull() ?: maxOf(1.0, points.maxOfOrNull { it.x?.toDoubleOrNull() ?: 0.0 } ?: 1.0)
     val horizontal = spec.kind == NativePluginChartKind.BAR && spec.horizontal
     Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Canvas(Modifier.fillMaxWidth().weight(1f).semantics { contentDescription = points.mapIndexed { i, p -> "${p.x ?: i}: ${p.y?.let(::chartValueText) ?: "缺测"}" }.joinToString("，") }) {
+        Canvas(Modifier.fillMaxWidth().weight(1f).semantics { contentDescription = points.mapIndexed { i, p -> "${p.x ?: i}: ${p.y?.let(::chartValueText) ?: moviePilotCoreText("缺测")}" }.joinToString("，") }) {
         val padLeft = 8.dp.toPx(); val padRight = 8.dp.toPx(); val padTop = 8.dp.toPx(); val padBottom = 8.dp.toPx()
         val plotW = (size.width - padLeft - padRight).coerceAtLeast(1f)
         val plotH = (size.height - padTop - padBottom).coerceAtLeast(1f)

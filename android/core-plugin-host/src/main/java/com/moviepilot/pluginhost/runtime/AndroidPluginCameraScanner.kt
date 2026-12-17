@@ -58,15 +58,15 @@ class AndroidPluginCameraScanner(private val context: Context) : AndroidPluginSc
                 val selector = when {
                     available.hasCamera(CameraSelector.DEFAULT_BACK_CAMERA) -> CameraSelector.DEFAULT_BACK_CAMERA
                     available.hasCamera(CameraSelector.DEFAULT_FRONT_CAMERA) -> CameraSelector.DEFAULT_FRONT_CAMERA
-                    else -> { outcome(AndroidPluginScanOutcome.Failed("UNSUPPORTED", 501, "当前设备没有可用相机")); return@addListener }
+                    else -> { outcome(AndroidPluginScanOutcome.Failed("UNSUPPORTED", 501, moviePilotCoreText("当前设备没有可用相机"))); return@addListener }
                 }
                 this.preview.setSurfaceProvider(preview.surfaceProvider)
                 analysis.setAnalyzer(executor, ::analyze)
                 camera = available.bindToLifecycle(lifecycleOwner, selector, this.preview, analysis)
                 bound = true
                 camera!!.cameraInfo.cameraState.observeForever(stateObserver)
-            } catch (_: SecurityException) { outcome(AndroidPluginScanOutcome.Failed("PERMISSION_DENIED", 403, "未获得相机权限")) }
-            catch (_: Exception) { fail("无法启动扫码相机") }
+            } catch (_: SecurityException) { outcome(AndroidPluginScanOutcome.Failed("PERMISSION_DENIED", 403, moviePilotCoreText("未获得相机权限"))) }
+            catch (_: Exception) { fail(moviePilotCoreText("无法启动扫码相机")) }
         }, ContextCompat.getMainExecutor(context))
     }
 
@@ -114,8 +114,8 @@ class AndroidPluginCameraScanner(private val context: Context) : AndroidPluginSc
     companion object {
         /** CameraState 公共错误码转换为稳定插件错误，不暴露设备内部异常。 */
         fun cameraFailure(code: Int): AndroidPluginScanOutcome.Failed = when (code) {
-            CameraState.ERROR_CAMERA_DISABLED -> AndroidPluginScanOutcome.Failed("PERMISSION_DENIED", 403, "系统限制了相机访问")
-            CameraState.ERROR_CAMERA_IN_USE, CameraState.ERROR_MAX_CAMERAS_IN_USE -> AndroidPluginScanOutcome.Failed("SCAN_BUSY", 409, "相机正在使用")
+            CameraState.ERROR_CAMERA_DISABLED -> AndroidPluginScanOutcome.Failed("PERMISSION_DENIED", 403, moviePilotCoreText("系统限制了相机访问"))
+            CameraState.ERROR_CAMERA_IN_USE, CameraState.ERROR_MAX_CAMERAS_IN_USE -> AndroidPluginScanOutcome.Failed("SCAN_BUSY", 409, moviePilotCoreText("相机正在使用"))
             else -> AndroidPluginScanOutcome.Failed(message = moviePilotCoreText("相机无法继续扫码"))
         }
     }

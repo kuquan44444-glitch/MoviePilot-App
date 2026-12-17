@@ -15,6 +15,6 @@ internal fun pluginActionReceipt(status: Int, body: String): Pair<Boolean, Strin
         (successValue != null && !successValue.isString && successValue.booleanOrNull == true))
     val message = ((root?.get("message") as? JsonPrimitive)?.content
         ?: (data?.get("message") as? JsonPrimitive)?.content)?.takeIf { it.isNotBlank() }
-        ?: if (success) "操作已执行" else "操作失败 (HTTP $status)"
+        ?: if (success) moviePilotCoreText("操作已执行") else moviePilotCoreText("操作失败 (HTTP %@)", status)
     return success to message
 }

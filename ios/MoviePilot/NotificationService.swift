@@ -261,7 +261,7 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
   func failedRegistration(_ error: (any Error)? = nil) {
     let detail = error?.localizedDescription.trimmingCharacters(in: .whitespacesAndNewlines)
     if let detail, !detail.isEmpty {
-      registrationError = "\(L10n.text("系统未能注册 APNs 推送，请检查签名推送能力或网络后重试。"))（\(detail)）"
+      registrationError = L10n.format("%@（%@）", "\(L10n.text("系统未能注册 APNs 推送，请检查签名推送能力或网络后重试。"))", "\(detail)")
     } else {
       registrationError = L10n.text("系统未能注册 APNs 推送，请检查签名推送能力或网络后重试。")
     }

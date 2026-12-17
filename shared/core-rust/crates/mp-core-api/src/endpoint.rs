@@ -15,6 +15,24 @@ pub enum ApiEndpointError {
     EscapedServerBoundary,
 }
 
+impl ApiEndpointError {
+    /// 返回按界面语言本地化的错误文案。
+    pub fn localized_message(&self, locale: mp_core_model::CoreLocale) -> String {
+        use mp_core_model::{localized, localized_format};
+        match self {
+            Self::InvalidPathLength => {
+                localized("端点路径不能为空或超过 64 段", locale).to_string()
+            }
+            Self::InvalidSegment(segment) => {
+                localized_format("端点路径包含非法段：%@", locale, &[segment])
+            }
+            Self::EscapedServerBoundary => {
+                localized("构造后的地址超出了实例源路径边界", locale).to_string()
+            }
+        }
+    }
+}
+
 /// 相对 `/api/v1` 的 V3 端点构造器。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ApiEndpoint {

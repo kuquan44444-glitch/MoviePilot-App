@@ -285,7 +285,7 @@ public enum DanmakuTimelineProcessor {
           !base.contains("第\(season)季"),
           !base.lowercased().contains("season \(season)")
         {
-          return "\(base) 第\(season)季"
+          return L10n.format("%@ 第%@季", "\(base)", "\(season)")
         }
         return base
       }

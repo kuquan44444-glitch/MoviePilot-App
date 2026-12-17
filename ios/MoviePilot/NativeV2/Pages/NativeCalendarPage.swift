@@ -236,7 +236,7 @@ struct NativeCalendarPage: View {
         .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
-    .accessibilityLabel(label)
+    .accessibilityLabel(L10n.text(label))
     .accessibilityIdentifier(id)
   }
 
@@ -321,7 +321,7 @@ struct NativeCalendarPage: View {
           .nativeMediaZoomSource(id: zoomSourceID, in: detailZoomNamespace, cornerRadius: 10)
         VStack(alignment: .leading, spacing: 5) {
           HStack {
-            Text(entry.displayTitle)
+            Text(L10n.text(entry.displayTitle))
               .font(.headline)
               .foregroundStyle(.primary)
               .lineLimit(1)
@@ -331,13 +331,13 @@ struct NativeCalendarPage: View {
               .foregroundStyle(.secondary)
           }
           if !entry.episodesSummary.isEmpty {
-            Text(entry.episodesSummary)
+            Text(L10n.text(entry.episodesSummary))
               .font(.subheadline)
               .foregroundStyle(.primary.opacity(0.84))
               .lineLimit(2)
           }
           if let progressText = entry.progressSummary {
-            Text(progressText)
+            Text(L10n.text(progressText))
               .font(.caption)
               .foregroundStyle(.secondary)
           }
@@ -473,13 +473,13 @@ struct NativeCalendarPage: View {
   private static func weekdayShort(_ weekday: Int) -> String {
     L10n.text(
       switch weekday {
-      case 1: "日"
-      case 2: "一"
-      case 3: "二"
-      case 4: "三"
-      case 5: "四"
-      case 6: "五"
-      default: "六"
+      case 1: L10n.text("日")
+      case 2: L10n.text("一")
+      case 3: L10n.text("二")
+      case 4: L10n.text("三")
+      case 5: L10n.text("四")
+      case 6: L10n.text("五")
+      default: L10n.text("六")
       })
   }
 }

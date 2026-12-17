@@ -52,6 +52,18 @@ pub enum CoreFfiError {
     InvalidJson { msg: String },
 }
 
+impl CoreFfiError {
+    /// 返回按界面语言本地化的错误文案（FFI 错误类型本身保持兼容）。
+    pub fn localized_message(&self, locale: mp_core_model::CoreLocale) -> String {
+        use mp_core_model::localized_format;
+        match self {
+            Self::InvalidAddress { msg } => localized_format("无效地址：%@", locale, &[msg]),
+            Self::InvalidEndpoint { msg } => localized_format("无效端点：%@", locale, &[msg]),
+            Self::InvalidJson { msg } => localized_format("JSON 解析错误：%@", locale, &[msg]),
+        }
+    }
+}
+
 /// 跨端 FFI Markdown 块记录。
 #[derive(Debug, Clone, uniffi::Record)]
 pub struct MarkdownBlockFfi {

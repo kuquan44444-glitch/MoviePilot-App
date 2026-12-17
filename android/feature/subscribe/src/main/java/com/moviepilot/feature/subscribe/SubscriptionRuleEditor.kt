@@ -1,5 +1,6 @@
 package com.moviepilot.feature.subscribe
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -33,7 +34,7 @@ internal class SubscriptionRuleEditor(
         val item = read()
         if (!isCurrent() || request != generation) return false
         if (item == null || item.id != (id ?: 0) || item.type != type) {
-            error = "读取订阅规则失败，请稍后重试"
+            error = moviePilotCoreText("读取订阅规则失败，请稍后重试")
             return false
         }
         draft = item
@@ -58,11 +59,11 @@ internal class SubscriptionRuleEditor(
             }
             if (!isCurrent()) return null
             if (!ok) {
-                error = message.ifBlank { "保存订阅规则失败，请稍后重试" }
+                error = message.ifBlank { moviePilotCoreText("保存订阅规则失败，请稍后重试") }
                 return null
             }
             draft = null
-            return message.ifBlank { "订阅规则已更新" }
+            return message.ifBlank { moviePilotCoreText("订阅规则已更新") }
         } finally {
             saving = false
         }

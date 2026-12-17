@@ -72,7 +72,7 @@ function parseMainItems(rawJson: string): MainCardItem[] {
           const prog = hasProg ? Math.max(0, Math.min(100, Math.round(Number(r['progress']) * 100))) : 0;
           out.push({
             id: r['id'] !== undefined ? String(r['id']) : `i-${i}`,
-            title: r['title'] !== undefined ? String(r['title']) : `项目 ${i + 1}`,
+            title: r['title'] !== undefined ? String(r['title']) : moviePilotCoreText('项目 %@', i + 1),
             subtitle: r['subtitle'] !== undefined ? String(r['subtitle']) : '',
             progress: prog,
             hasProgress: hasProg
@@ -129,7 +129,7 @@ struct WidgetCard {
   @Builder
   private metricCell(metric: MainCardMetric) {
     Column({ space: 2 }) {
-      Text(metric.title)
+      Text(moviePilotCoreText(metric.title))
         .fontSize(10)
         .fontColor($r('sys.color.font_secondary'))
         .maxLines(1)
@@ -162,7 +162,7 @@ struct WidgetCard {
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
           if (this.dimension === '2*2') {
-            Text(this.title)
+            Text(moviePilotCoreText(this.title))
               .fontSize(10)
               .fontWeight(FontWeight.Medium)
               .fontColor('#3B82F6')
@@ -180,7 +180,7 @@ struct WidgetCard {
 
         if (this.dimension !== '2*2') {
           if (this.dimension === '4*4' && this.content !== 'overview') {
-            Text(this.showMediaNames ? '显名' : '脱敏')
+            Text(this.showMediaNames ? moviePilotCoreText('显名') : moviePilotCoreText('脱敏'))
               .fontSize(10)
               .fontWeight(FontWeight.Medium)
               .fontColor($r('sys.color.font_secondary'))
@@ -213,7 +213,7 @@ struct WidgetCard {
       .width('100%')
 
       if (this.statusText.length > 0) {
-        Text(this.statusText)
+        Text(moviePilotCoreText(this.statusText))
           .fontSize(11)
           .fontColor($r('sys.color.font_secondary'))
           .maxLines(2)

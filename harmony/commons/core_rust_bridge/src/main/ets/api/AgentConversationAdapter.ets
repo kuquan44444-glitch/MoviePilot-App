@@ -507,7 +507,7 @@ export class AgentConversationAdapter {
     if (!this.isCurrent(context) || this.sessionID.length === 0) { return undefined; }
     const firstUser = this.messages.find((message: AgentConversationMessage) =>
       message.role === 'user' && message.content.length > 0);
-    const title = firstUser ? firstUser.content.substring(0, 40) : '新会话';
+    const title = firstUser ? firstUser.content.substring(0, 40) : moviePilotCoreText('新会话');
     const payload: Record<string, Object> = {};
     payload['title'] = title;
     payload['messages'] = AgentConversationCodec.encodeMessages(this.messages);
@@ -680,7 +680,7 @@ export class AgentConversationAdapter {
   ): void {
     const status = this.text(object['status']) ?? 'running';
     const name = this.identity(object['tool_name']);
-    const text = (this.text(object['message']) ?? name ?? '调用工具').replace(/^=>\s*/, '').trim();
+    const text = (this.text(object['message']) ?? name ?? moviePilotCoreText('调用工具')).replace(/^=>\s*/, '').trim();
     if (toolID !== undefined) {
       const normalized = status === 'done' || status === 'error' ? status : 'running';
       const old = message.tools.findIndex((tool: AgentConversationTool) => tool.id === toolID);
@@ -820,7 +820,7 @@ export class AgentConversationAdapter {
 
   /** 业务错误只接纳规范字符串，不将任意对象展示为消息。 */
   private errorText(object: Record<string, Object>): string {
-    return this.text(object['message']) ?? this.text(object['error']) ?? '智能助手执行出错。';
+    return this.text(object['message']) ?? this.text(object['error']) ?? moviePilotCoreText('智能助手执行出错。');
   }
 
   /** 生成只用于当前适配器的本地条目身份，避免时钟相同导致碰撞。 */

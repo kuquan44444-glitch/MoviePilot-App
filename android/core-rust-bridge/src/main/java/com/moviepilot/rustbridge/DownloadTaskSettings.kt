@@ -19,8 +19,8 @@ data class DownloadTaskSettingsCapabilities(val type: String) {
 data class DownloadTaskSettingsIdentity(val hash: String, val downloader: String) {
     fun validate() {
         require(hash.isNotBlank() && hash.length <= 256 && hash !in setOf(".", "..") &&
-            hash.none { it.isWhitespace() || it in "/\\?#%" }) { "任务缺少有效 Hash，请刷新列表后重试" }
-        require(downloader.isNotBlank()) { "任务缺少下载器名称，请刷新列表后重试" }
+            hash.none { it.isWhitespace() || it in "/\\?#%" }) { moviePilotCoreText("任务缺少有效 Hash，请刷新列表后重试") }
+        require(downloader.isNotBlank()) { moviePilotCoreText("任务缺少下载器名称，请刷新列表后重试") }
     }
 }
 
@@ -113,7 +113,7 @@ fun validateDownloadTaskSettings(form: DownloadTaskSettingsForm, capabilities: D
 /** Blank fields mean no change; existing tags/trackers are never resubmitted as replacements. */
 fun createDownloadTaskSettingsPatch(snapshot: DownloadTaskSettingsSnapshot, form: DownloadTaskSettingsForm): DownloadTaskSettingsPatch {
     snapshot.identity.validate()
-    require(validateDownloadTaskSettings(form, snapshot.capabilities).isEmpty()) { "请修正表单中标出的输入错误" }
+    require(validateDownloadTaskSettings(form, snapshot.capabilities).isEmpty()) { moviePilotCoreText("请修正表单中标出的输入错误") }
     val initial = snapshot.initial
     val caps = snapshot.capabilities
     return DownloadTaskSettingsPatch(buildJsonObject {
@@ -167,14 +167,14 @@ fun acceptDownloadTaskSettingsChanges(snapshot: DownloadTaskSettingsSnapshot, fo
 internal object DownloadTaskSettingsProtocol {
     private fun root(response: NativeHttpResponse): JsonElement {
         val raw = runCatching { Json.parseToJsonElement(response.body) }.getOrNull()
-        check(raw != null) { "下载设置响应不是有效 JSON（HTTP ${response.status}）" }
+        check(raw != null) { moviePilotCoreText("下载设置响应不是有效 JSON（HTTP %@）", response.status) }
         return raw
     }
     private fun text(obj: JsonObject, key: String): String? = (obj[key] as? JsonPrimitive)?.takeIf { it.isString }?.content
     private fun bool(obj: JsonObject, key: String): Boolean? = (obj[key] as? JsonPrimitive)?.takeUnless { it.isString }?.booleanOrNull
     private fun error(response: NativeHttpResponse, obj: JsonObject? = null): Nothing = throw IllegalStateException(
         text(obj ?: JsonObject(emptyMap()), "message")?.takeIf { it.isNotBlank() }
-            ?: "下载设置请求失败（HTTP ${response.status}），请重试")
+            ?: moviePilotCoreText("下载设置请求失败（HTTP %@），请重试", response.status))
     private fun checked(response: NativeHttpResponse): JsonElement {
         val raw = root(response)
         val obj = raw as? JsonObject
@@ -186,11 +186,11 @@ internal object DownloadTaskSettingsProtocol {
     private fun sameIdentity(obj: JsonObject, identity: DownloadTaskSettingsIdentity): Boolean =
         text(obj, "hash") == identity.hash && text(obj, "downloader") == identity.downloader
     private fun identity(obj: JsonObject, expected: DownloadTaskSettingsIdentity) {
-        check(sameIdentity(obj, expected)) { "响应不属于当前任务与下载器，已拒绝应用" }
+        check(sameIdentity(obj, expected)) { moviePilotCoreText("响应不属于当前任务与下载器，已拒绝应用") }
     }
     fun capabilities(response: NativeHttpResponse, expected: DownloadTaskSettingsIdentity): DownloadTaskSettingsCapabilities {
         val entries = array(response).mapNotNull { it as? JsonObject }.filter { text(it, "name") == expected.downloader }
-        check(entries.size == 1) { "无法确认此任务的下载器类型，请检查下载器配置后重试" }
+        check(entries.size == 1) { moviePilotCoreText("无法确认此任务的下载器类型，请检查下载器配置后重试") }
         val type = text(entries.single(), "type")?.takeIf { it.isNotBlank() }
             ?: throw IllegalStateException(moviePilotCoreText("下载器未返回类型，无法安全编辑设置"))
         return DownloadTaskSettingsCapabilities(type)
@@ -198,9 +198,9 @@ internal object DownloadTaskSettingsProtocol {
     fun snapshot(response: NativeHttpResponse, expected: DownloadTaskSettingsIdentity, capabilities: DownloadTaskSettingsCapabilities): DownloadTaskSettingsSnapshot {
         expected.validate()
         val tasks = array(response).mapNotNull { it as? JsonObject }.filter { sameIdentity(it, expected) }
-        check(tasks.size == 1) { "未找到唯一匹配的下载任务（Hash 与下载器必须同时匹配），请刷新列表后重试" }
+        check(tasks.size == 1) { moviePilotCoreText("未找到唯一匹配的下载任务（Hash 与下载器必须同时匹配），请刷新列表后重试") }
         val task = tasks.single()
-        check((LIMIT_KEYS + listOf("save_path", "category", "tags")).any { it in task }) { "服务器未返回任务设置快照，当前版本不能安全编辑；请升级服务器后重试" }
+        check((LIMIT_KEYS + listOf("save_path", "category", "tags")).any { it in task }) { moviePilotCoreText("服务器未返回任务设置快照，当前版本不能安全编辑；请升级服务器后重试") }
         fun optionalText(key: String): String {
             if (task[key] == null || task[key] == JsonNull) return ""
             return text(task, key) ?: throw IllegalStateException(moviePilotCoreText("任务设置字段 %@ 格式无效，请重试", key))
@@ -210,7 +210,7 @@ internal object DownloadTaskSettingsProtocol {
             if (value == null || value == JsonNull) return ""
             val primitive = value as? JsonPrimitive
             val parsed = primitive?.takeUnless { it.isString }?.content?.let(::number)
-            check(parsed != null) { "任务设置字段 $key 不是有限数字，请重试" }
+            check(parsed != null) { moviePilotCoreText("任务设置字段 %@ 不是有限数字，请重试", key) }
             return canonical(parsed)
         }
         return DownloadTaskSettingsSnapshot(expected, capabilities, DownloadTaskSettingsForm(
@@ -231,22 +231,22 @@ internal object DownloadTaskSettingsProtocol {
                 bool(obj, "success") ?: throw IllegalStateException(moviePilotCoreText("保存结果缺少成功状态")),
                 text(obj, "message").orEmpty())
         }.toMutableList()
-        check(results.map { it.operation }.distinct().size == results.size) { "保存结果包含重复操作，请重新读取设置确认状态" }
+        check(results.map { it.operation }.distinct().size == results.size) { moviePilotCoreText("保存结果包含重复操作，请重新读取设置确认状态") }
         for (operation in patch.operations - results.map { it.operation }.toSet()) {
-            results += DownloadTaskSettingsOperation(operation, false, "服务器未确认此项结果；未更新本地基线，请重试或重新打开确认")
+            results += DownloadTaskSettingsOperation(operation, false, moviePilotCoreText("服务器未确认此项结果；未更新本地基线，请重试或重新打开确认"))
         }
-        check(results.isNotEmpty()) { "服务器未返回修改结果，请重新读取设置确认状态" }
+        check(results.isNotEmpty()) { moviePilotCoreText("服务器未返回修改结果，请重新读取设置确认状态") }
         val success = response.status in 200..299 && bool(envelope, "success") == true && results.all { it.success }
         return DownloadTaskSettingsMutation(success, results,
-            text(envelope, "message")?.takeIf { it.isNotBlank() } ?: if (success) "设置已保存" else "部分设置未保存；成功项已保留，仅重试未成功的修改")
+            text(envelope, "message")?.takeIf { it.isNotBlank() } ?: if (success) moviePilotCoreText("设置已保存") else moviePilotCoreText("部分设置未保存；成功项已保留，仅重试未成功的修改"))
     }
     fun classification(response: NativeHttpResponse, expected: DownloadTaskSettingsIdentity, mediaCategory: String, execute: Boolean): DownloadTaskSourceClassification {
         val data = checked(response) as? JsonObject ?: throw IllegalStateException(moviePilotCoreText("资源目录分类响应格式无效"))
         identity(data, expected)
         val changed = bool(data, "changed") ?: throw IllegalStateException(moviePilotCoreText("目录分类缺少变更状态"))
         val executed = bool(data, "executed") ?: throw IllegalStateException(moviePilotCoreText("目录分类缺少执行状态"))
-        check(execute || !executed) { "预览响应意外报告已执行，请刷新任务确认状态" }
-        check(!execute || !changed || executed) { "目录分类尚未执行，已保留预览，请重试" }
+        check(execute || !executed) { moviePilotCoreText("预览响应意外报告已执行，请刷新任务确认状态") }
+        check(!execute || !changed || executed) { moviePilotCoreText("目录分类尚未执行，已保留预览，请重试") }
         return DownloadTaskSourceClassification(expected, mediaCategory.trim(), text(data, "category").orEmpty(),
             text(data, "current_save_path") ?: throw IllegalStateException(moviePilotCoreText("目录分类缺少当前保存路径")),
             text(data, "target_save_path") ?: throw IllegalStateException(moviePilotCoreText("目录分类缺少目标保存路径")),
@@ -276,16 +276,16 @@ class DownloadTaskSettingsApi internal constructor(
     }
     suspend fun save(snapshot: DownloadTaskSettingsSnapshot, form: DownloadTaskSettingsForm): DownloadTaskSettingsMutation {
         currentCoroutineContext().ensureActive()
-        require(snapshot.identity == identity) { "设置快照不属于当前任务" }
+        require(snapshot.identity == identity) { moviePilotCoreText("设置快照不属于当前任务") }
         val patch = createDownloadTaskSettingsPatch(snapshot, form)
-        require(patch.hasChanges) { "没有需要保存的修改" }
+        require(patch.hasChanges) { moviePilotCoreText("没有需要保存的修改") }
         val response = request(DownloadTaskSettingsRequest(listOf("download", identity.hash), method = "PATCH", body = patch.body.toString()))
         currentCoroutineContext().ensureActive()
         return DownloadTaskSettingsProtocol.mutation(response, identity, patch)
     }
     suspend fun preview(mediaCategory: String): DownloadTaskSourceClassification = classify(mediaCategory, false)
     suspend fun execute(preview: DownloadTaskSourceClassification): DownloadTaskSourceClassification {
-        require(preview.identity == identity && preview.changed && !preview.executed) { "请先预览并确认需要调整的目标路径" }
+        require(preview.identity == identity && preview.changed && !preview.executed) { moviePilotCoreText("请先预览并确认需要调整的目标路径") }
         return classify(preview.mediaCategory, true, preview)
     }
     private suspend fun classify(
@@ -318,7 +318,7 @@ fun MoviePilotRepository.downloadTaskSettingsApi(identity: DownloadTaskSettingsI
     val auth = session.value as? SessionState.Authenticated
     suspend fun verify() {
         currentCoroutineContext().ensureActive()
-        check(auth != null && repository.session.value === auth) { "登录或服务器已切换，请重新打开下载任务设置" }
+        check(auth != null && repository.session.value === auth) { moviePilotCoreText("登录或服务器已切换，请重新打开下载任务设置") }
     }
     return DownloadTaskSettingsApi(identity) { request ->
         verify()

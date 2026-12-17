@@ -1,3 +1,5 @@
+import { moviePilotCoreText } from './CoreText';
+
 /** 计算缺集所需的订阅字段，三端遵循同一普通/洗版分配语义。 */
 export interface SubscribeAirInput {
   totalEpisode?: number;
@@ -101,38 +103,40 @@ export class SubscribeAirSchedule {
 
   /** 同年显示月日和星期，跨年显示完整年份。 */
   static formatDay(date: Date, today: Date): string {
-    const monthDay = `${date.getMonth() + 1}月${date.getDate()}日`;
-    return date.getFullYear() !== today.getFullYear() ? `${date.getFullYear()}年${monthDay}` :
-      `${monthDay} ${['周日', '周一', '周二', '周三', '周四', '周五', '周六'][date.getDay()]}`;
+    if (date.getFullYear() !== today.getFullYear()) {
+      return moviePilotCoreText('%@年%@月%@日', date.getFullYear(), date.getMonth() + 1, date.getDate());
+    }
+    const weekday = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][date.getDay()];
+    return moviePilotCoreText('%@月%@日 %@', date.getMonth() + 1, date.getDate(), moviePilotCoreText(weekday));
   }
 
   /** 生成电影或目标集的即将上线、今天、已过或待定文案。 */
   static project(episode: number | null, raw: string | undefined, today: Date = new Date()): SubscribeAirProjection {
     const movie = episode === null;
     const prefix = movie ? '' : `E${String(episode).padStart(2, '0')} · `;
-    const spoken = movie ? '' : `第${episode}集，`;
+    const spoken = movie ? '' : moviePilotCoreText('第%@集，', episode);
     const date = SubscribeAirSchedule.parseDay(raw);
     if (date === null) {
-      const text = movie ? '上映时间待定' : '播出时间待定';
+      const text = movie ? moviePilotCoreText('上映时间待定') : moviePilotCoreText('播出时间待定');
       return { phase: 'pending', title: prefix + text, relativeText: '', accessibilityText: spoken + text };
     }
     const delta = SubscribeAirSchedule.dayNumber(date) - SubscribeAirSchedule.dayNumber(today);
     const dateText = SubscribeAirSchedule.formatDay(date, today);
     if (delta === 0) {
-      const text = movie ? '今天上映' : '今天播出';
+      const text = movie ? moviePilotCoreText('今天上映') : moviePilotCoreText('今天播出');
       return { phase: 'today', title: prefix + text, relativeText: '', accessibilityText: spoken + text };
     }
     if (delta > 0) {
-      const verb = movie ? '上映' : '播出';
-      const relative = delta === 1 ? '明天' : (delta <= 99 ? `${delta}天后` : '');
-      return { phase: 'upcoming', title: `${prefix}${dateText} ${verb}`, relativeText: relative,
-        accessibilityText: `${spoken}${dateText}${verb}${relative ? '，' + relative : ''}` };
+      const verb = movie ? moviePilotCoreText('%@上映', dateText) : moviePilotCoreText('%@播出', dateText);
+      const relative = delta === 1 ? moviePilotCoreText('明天') : (delta <= 99 ? moviePilotCoreText('%@天后', delta) : '');
+      return { phase: 'upcoming', title: prefix + verb, relativeText: relative,
+        accessibilityText: spoken + verb + (relative ? moviePilotCoreText('，%@', relative) : '') };
     }
     const elapsed = -delta;
-    const relative = elapsed === 1 ? '昨天' : (elapsed <= 30 ? `${elapsed}天前` : '');
-    return { phase: 'passed', title: movie ? `已上映 · ${dateText}` : `${prefix}${dateText} 已播出`,
-      relativeText: relative, accessibilityText: (movie ? `已上映，${dateText}` : `${spoken}${dateText}已播出`) +
-        (relative ? '，' + relative : '') };
+    const relative = elapsed === 1 ? moviePilotCoreText('昨天') : (elapsed <= 30 ? moviePilotCoreText('%@天前', elapsed) : '');
+    return { phase: 'passed', title: movie ? moviePilotCoreText('已上映 · %@', dateText) : moviePilotCoreText('%@%@ 已播出', prefix, dateText),
+      relativeText: relative, accessibilityText: (movie ? moviePilotCoreText('已上映，%@', dateText) : moviePilotCoreText('%@%@已播出', spoken, dateText)) +
+        (relative ? moviePilotCoreText('，%@', relative) : '') };
   }
 }
 

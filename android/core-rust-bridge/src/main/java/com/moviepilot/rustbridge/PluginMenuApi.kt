@@ -17,8 +17,8 @@ internal class PluginMenuApi(private val repository: MoviePilotRepository) {
 
     private suspend fun verify() {
         currentCoroutineContext().ensureActive()
-        check(auth != null) { "未登录" }
-        check(repository.session.value === auth) { "请求所属会话已切换，请在当前实例重新打开插件菜单" }
+        check(auth != null) { moviePilotCoreText("未登录") }
+        check(repository.session.value === auth) { moviePilotCoreText("请求所属会话已切换，请在当前实例重新打开插件菜单") }
     }
 
     private suspend fun <T> result(block: suspend () -> T): Result<T> = try {
@@ -34,15 +34,15 @@ internal class PluginMenuApi(private val repository: MoviePilotRepository) {
     }
 
     private fun id(value: String): String = value.trim().also {
-        require(it.matches(Regex("^[A-Za-z][A-Za-z0-9_]{0,127}$"))) { "插件或实例 ID 格式不正确" }
+        require(it.matches(Regex("^[A-Za-z][A-Za-z0-9_]{0,127}$"))) { moviePilotCoreText("插件或实例 ID 格式不正确") }
     }
 
     private fun sourceId(value: String): String = id(value).also { clean ->
         val item = repository.cachedInstalledPlugins?.firstOrNull { it.id.equals(clean, ignoreCase = true) }
         require(item == null || item.sourcePluginId.isBlank() || item.sourcePluginId.equals(clean, ignoreCase = true)) {
-            "此操作需要源插件 ID，请使用 ${item?.sourcePluginId} 而非分身 ID"
+            moviePilotCoreText("此操作需要源插件 ID，请使用 %@ 而非分身 ID", item?.sourcePluginId)
         }
-        require(item?.isInstance != true) { "分身不能作为源插件，请从源插件打开此功能" }
+        require(item?.isInstance != true) { moviePilotCoreText("分身不能作为源插件，请从源插件打开此功能") }
     }
 
     private suspend fun request(
@@ -65,7 +65,7 @@ internal class PluginMenuApi(private val repository: MoviePilotRepository) {
 
     private suspend fun changed() {
         verify()
-        check(repository.invalidatePluginMenuCaches(auth!!)) { "请求所属会话已切换" }
+        check(repository.invalidatePluginMenuCaches(auth!!)) { moviePilotCoreText("请求所属会话已切换") }
     }
 
     private suspend fun mutate(segments: List<String>, method: String, body: String? = null) {
@@ -124,9 +124,9 @@ internal class PluginMenuApi(private val repository: MoviePilotRepository) {
         val segments = listOf("plugin", "loglevel", sourceId(pluginId), id(instanceId))
         val body = if (level != null) {
             val normalized = level.trim().uppercase()
-            require(normalized in setOf("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL")) { "不支持的日志等级" }
+            require(normalized in setOf("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL")) { moviePilotCoreText("不支持的日志等级") }
             if (expiresAt != null) {
-                require(runCatching { OffsetDateTime.parse(expiresAt) }.isSuccess) { "失效时间必须是带时区的 ISO-8601 时间" }
+                require(runCatching { OffsetDateTime.parse(expiresAt) }.isSuccess) { moviePilotCoreText("失效时间必须是带时区的 ISO-8601 时间") }
             }
             buildJsonObject {
                 put("level", normalized)
@@ -145,7 +145,7 @@ internal class PluginMenuApi(private val repository: MoviePilotRepository) {
         val clean = sourceId(pluginId)
         val suffix = payload.suffix?.trim()?.takeIf { it.isNotEmpty() }
         require(suffix == null || (suffix.length <= 20 && suffix.matches(Regex("^[A-Za-z0-9]+$")))) {
-            "分身后缀只能包含至多 20 位 ASCII 字母或数字"
+            moviePilotCoreText("分身后缀只能包含至多 20 位 ASCII 字母或数字")
         }
         val body = buildJsonObject {
             put("suffix", suffix?.let(::JsonPrimitive) ?: JsonNull)
@@ -174,7 +174,7 @@ internal class PluginMenuApi(private val repository: MoviePilotRepository) {
         } catch (error: Exception) {
             verify()
             // 文档是可选增强，单列错误仍保留已经取得的历史详情；取消、切服和会话失效不得降级。
-            documentationError = error.message ?: "插件使用说明入口读取失败"
+            documentationError = error.message ?: moviePilotCoreText("插件使用说明入口读取失败")
             null
         }
         PluginMenuProtocol.about(detail, clean, documentation?.let { PluginMenuProtocol.text(it, "url") },
@@ -191,6 +191,6 @@ internal class PluginMenuApi(private val repository: MoviePilotRepository) {
         PluginMenuProtocol.checked(response.status, response.body, envelope = true)
         changed()
         (PluginMenuProtocol.root(response.body) as? JsonObject)?.let { PluginMenuProtocol.text(it, "message") }
-            ?: "插件已重新加载"
+            ?: moviePilotCoreText("插件已重新加载")
     }
 }

@@ -1,5 +1,6 @@
 package com.moviepilot.pluginhost.runtime
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import android.app.Activity
 import android.app.KeyguardManager
@@ -72,6 +73,7 @@ import com.moviepilot.pluginhost.VuePluginConfirmation
 import com.moviepilot.pluginhost.VuePluginSessionPayload
 import com.moviepilot.pluginhost.VuePluginSurface
 import com.moviepilot.rustbridge.RustCoreBridge
+import com.moviepilot.rustbridge.MoviePilotCoreText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -209,7 +211,7 @@ fun LocalPluginShellWebView(
             /** 系统设备凭据交互独立于扫码和媒体选择器。 */
             override fun authenticate(reason: String, onResult: (Boolean, String) -> Unit) {
                 val km = context.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
-                val intent = km?.createConfirmDeviceCredentialIntent("身份验证", reason)
+                val intent = km?.createConfirmDeviceCredentialIntent(moviePilotCoreText("身份验证"), reason)
                 if (intent == null) {
                     onResult(false, "none")
                     return
@@ -418,7 +420,7 @@ fun LocalPluginShellWebView(
             fetchRemoteDescriptor(session, pluginId)
         }
         val descriptor = remoteResult.getOrElse { err ->
-            errorMessage = err.message ?: "无法从后端获取联邦插件入口。"
+            errorMessage = err.message ?: moviePilotCoreText("无法从后端获取联邦插件入口。")
             return@LaunchedEffect
         }
         val plan = RustCoreBridge.normalizePluginRemoteEntry(
@@ -676,11 +678,11 @@ private fun fetchRemoteDescriptor(
     val req = Request.Builder()
         .url(url)
         .header("Authorization", "Bearer ${session.authToken}")
-        .header("X-MoviePilot-Locale", "zh-CN")
+        .header("X-MoviePilot-Locale", MoviePilotCoreText.currentLocaleTag())
         .build()
     client.newCall(req).execute().use { resp ->
         if (!resp.isSuccessful) {
-            error("获取联邦插件入口失败（HTTP ${resp.code}）")
+            error(moviePilotCoreText("获取联邦插件入口失败（HTTP %@）", resp.code))
         }
         val body = resp.body?.string().orEmpty()
         val json = Json { ignoreUnknownKeys = true; isLenient = true }
@@ -704,7 +706,7 @@ private fun fetchRemoteDescriptor(
             )
         }
         metas.firstOrNull { it.id.equals(pluginId, ignoreCase = true) }
-            ?: error("未在运行态联邦插件列表中找到 $pluginId")
+            ?: error(moviePilotCoreText("未在运行态联邦插件列表中找到 %@", pluginId))
     }
 }
 
@@ -735,7 +737,7 @@ private fun buildMountPayload(
         if (mountProps.isNotEmpty()) put("props", mountProps)
         if (surface is VuePluginSurface.AppPage) put("navKey", surface.navKey)
         put("showSwitch", pluginHasPage)
-        put("locale", "zh-CN")
+        put("locale", MoviePilotCoreText.currentLocaleTag())
         put("visualTokens", visualTokens.toJsonObject())
         put(
             "safeArea",

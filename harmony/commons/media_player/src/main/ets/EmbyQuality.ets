@@ -14,7 +14,7 @@ export class EmbyQuality {
   constructor(height: number, mbps: number) {
     this.height = height;
     this.mbps = mbps;
-    this.label = height > 0 ? height.toString() + 'p · ' + mbps.toString() + ' Mbps' : '原画';
+    this.label = height > 0 ? height.toString() + 'p · ' + mbps.toString() + ' Mbps' : moviePilotCoreText('原画');
   }
 }
 

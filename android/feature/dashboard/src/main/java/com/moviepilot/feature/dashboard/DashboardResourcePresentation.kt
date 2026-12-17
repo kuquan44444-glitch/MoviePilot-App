@@ -1,5 +1,6 @@
 package com.moviepilot.feature.dashboard
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -20,15 +21,15 @@ internal fun dashboardResourceStatusLabel(
     zoneId: ZoneId = ZoneId.systemDefault(),
 ): String {
     val lastSuccess = reading.updatedAtMs?.let {
-        "上次成功 ${DateTimeFormatter.ofPattern("HH:mm:ss").withZone(zoneId).format(Instant.ofEpochMilli(it))}"
+        moviePilotCoreText("上次成功 %@", DateTimeFormatter.ofPattern)HH:mm:ss").withZone(zoneId).format(Instant.ofEpochMilli(it))}"
     }
     val invalidValue = reading.value?.let { !it.isFinite() || it < 0.0 } == true
     return when {
-        reading.failed || invalidValue -> if (lastSuccess == null) "更新失败 · 暂无读数" else "更新失败 · $lastSuccess"
-        !active -> if (lastSuccess == null) "已暂停" else "已暂停 · $lastSuccess"
+        reading.failed || invalidValue -> if (lastSuccess == null) moviePilotCoreText("更新失败 · 暂无读数") else moviePilotCoreText("更新失败 · %@", lastSuccess)
+        !active -> if (lastSuccess == null) moviePilotCoreText("已暂停") else moviePilotCoreText("已暂停 · %@", lastSuccess)
         reading.stale || reading.value == null || lastSuccess == null ->
-            if (lastSuccess == null) "正在获取" else "数据待更新 · $lastSuccess"
-        else -> "每 3 秒更新 · $lastSuccess"
+            if (lastSuccess == null) moviePilotCoreText("正在获取") else moviePilotCoreText("数据待更新 · %@", lastSuccess)
+        else -> moviePilotCoreText("每 3 秒更新 · %@", lastSuccess)
     }
 }
 
@@ -75,12 +76,12 @@ internal fun dashboardDownloaderHeaderLabel(
 ): String {
     val speeds = listOf(downloadSpeed, uploadSpeed)
     return when {
-        !active -> "已暂停"
-        speeds.any { it.failed || (it.value != null && !isDashboardDownloaderValueValid(it.value)) } -> "更新失败"
+        !active -> moviePilotCoreText("已暂停")
+        speeds.any { it.failed || (it.value != null && !isDashboardDownloaderValueValid(it.value)) } -> moviePilotCoreText("更新失败")
         speeds.any { it.value == null || it.updatedAtMs == null } ->
-            if (speeds.any { it.updatedAtMs != null }) "数据待更新" else "正在获取"
-        speeds.any { it.stale } -> "数据待更新"
-        speeds.any { requireNotNull(it.value) > 0.0 } -> "运行中"
+            if (speeds.any { it.updatedAtMs != null }) moviePilotCoreText("数据待更新") else moviePilotCoreText("正在获取")
+        speeds.any { it.stale } -> moviePilotCoreText("数据待更新")
+        speeds.any { requireNotNull(it.value) > 0.0 } -> moviePilotCoreText("运行中")
         else -> "空闲"
     }
 }
@@ -93,7 +94,7 @@ internal fun dashboardDownloaderReadingStatusLabel(
 ): String {
     val status = dashboardResourceStatusLabel(reading = reading, active = active, zoneId = zoneId)
     val retained = isDashboardDownloaderValueValid(reading.value) && reading.updatedAtMs != null
-    return if (retained && (reading.failed || reading.stale || !active)) "陈旧 · $status" else status
+    return if (retained && (reading.failed || reading.stale || !active)) moviePilotCoreText("陈旧 · %@", status) else status
 }
 
 /** 下载器字段共用非负有限数值约束，不将空值或失败解读为零。 */

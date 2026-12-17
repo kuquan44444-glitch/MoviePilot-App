@@ -188,40 +188,40 @@ object SubscribeAirSchedule {
     fun project(episode: Int?, dateString: String?, today: LocalDate = LocalDate.now()): SubscribeAirProjection {
         val isMovie = episode == null
         val prefix = episode?.let { "${episodeCode(it)} · " } ?: ""
-        val spokenPrefix = episode?.let { "第${it}集，" } ?: ""
+        val spokenPrefix = episode?.let { moviePilotCoreText("第%@集，", it) } ?: ""
         val day = parseDay(dateString)
         if (day == null) {
-            val text = if (isMovie) "上映时间待定" else "播出时间待定"
+            val text = if (isMovie) moviePilotCoreText("上映时间待定") else moviePilotCoreText("播出时间待定")
             return SubscribeAirProjection(SubscribeAirPhase.PENDING, episode, prefix + text, null, spokenPrefix + text)
         }
         val delta = ChronoUnit.DAYS.between(today, day)
         val dateText = formatDay(day, today)
         if (delta == 0L) {
-            val verb = if (isMovie) "今天上映" else "今天播出"
+            val verb = if (isMovie) moviePilotCoreText("今天上映") else moviePilotCoreText("今天播出")
             return SubscribeAirProjection(SubscribeAirPhase.TODAY, episode, prefix + verb, null, spokenPrefix + verb)
         }
         if (delta > 0) {
-            val verb = if (isMovie) "上映" else "播出"
+            val verb = if (isMovie) moviePilotCoreText("%@上映", dateText) else moviePilotCoreText("%@播出", dateText)
             val relative = when {
-                delta == 1L -> "明天"
-                delta <= MAX_COUNTDOWN_DAYS -> "${delta}天后"
+                delta == 1L -> moviePilotCoreText("明天")
+                delta <= MAX_COUNTDOWN_DAYS -> moviePilotCoreText("%@天后", delta)
                 else -> null
             }
             return SubscribeAirProjection(
-                SubscribeAirPhase.UPCOMING, episode, "$prefix$dateText $verb", relative,
-                spokenPrefix + "$dateText$verb" + (relative?.let { "，$it" } ?: ""),
+                SubscribeAirPhase.UPCOMING, episode, prefix + verb, relative,
+                spokenPrefix + verb + (relative?.let { moviePilotCoreText("，%@", it) } ?: ""),
             )
         }
         val elapsed = -delta
         val relative = when {
-            elapsed == 1L -> "昨天"
-            elapsed <= MAX_ELAPSED_DAYS -> "${elapsed}天前"
+            elapsed == 1L -> moviePilotCoreText("昨天")
+            elapsed <= MAX_ELAPSED_DAYS -> moviePilotCoreText("%@天前", elapsed)
             else -> null
         }
-        val title = if (isMovie) "已上映 · $dateText" else "$prefix$dateText 已播出"
-        val spoken = if (isMovie) "已上映，$dateText" else "$spokenPrefix${dateText}已播出"
+        val title = if (isMovie) moviePilotCoreText("已上映 · %@", dateText) else moviePilotCoreText("%@%@ 已播出", prefix, dateText)
+        val spoken = if (isMovie) moviePilotCoreText("已上映，%@", dateText) else moviePilotCoreText("%@%@已播出", spokenPrefix, dateText)
         return SubscribeAirProjection(
-            SubscribeAirPhase.PASSED, episode, title, relative, spoken + (relative?.let { "，$it" } ?: ""),
+            SubscribeAirPhase.PASSED, episode, title, relative, spoken + (relative?.let { moviePilotCoreText("，%@", it) } ?: ""),
         )
     }
 
@@ -229,7 +229,7 @@ object SubscribeAirSchedule {
     fun formatDay(day: LocalDate, today: LocalDate): String {
         if (day.year != today.year) return moviePilotCoreText("%@年%@月%@日", day.year.toString(), day.monthValue.toString(), day.dayOfMonth.toString())
         val weekday = listOf("周一", "周二", "周三", "周四", "周五", "周六", "周日")[day.dayOfWeek.value - 1]
-        return moviePilotCoreText("%@月%@日 %@", day.monthValue.toString(), day.dayOfMonth.toString(), weekday)
+        return moviePilotCoreText("%@月%@日 %@", day.monthValue.toString(), day.dayOfMonth.toString(), moviePilotCoreText(weekday))
     }
 
     /** 集号短码（`E05` / `E108`）。 */

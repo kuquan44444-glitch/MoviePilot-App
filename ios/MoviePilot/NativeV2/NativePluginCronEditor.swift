@@ -14,16 +14,15 @@ struct NativePluginCronField: View {
   /// 说明/清除/计划动作与现有表单共享一块玻璃，不堆叠额外重玻璃层。
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text(field.label).font(.subheadline).foregroundStyle(.secondary)
+      Text(L10n.text(field.label)).font(.subheadline).foregroundStyle(.secondary)
       HStack(alignment: .top, spacing: 6) {
-        TextField(
-          field.label, text: binding,
-          prompt: Text(field.placeholder).foregroundColor(.secondary)
+        TextField(L10n.text(field.label), text: binding,
+          prompt: Text(L10n.text(field.placeholder)).foregroundColor(.secondary)
         )
         .font(.system(.body, design: .monospaced))
         .textInputAutocapitalization(.never).autocorrectionDisabled().keyboardType(.asciiCapable)
         .accessibilityIdentifier("native-plugin-field-" + field.key)
-        if !field.suffix.isEmpty { Text(field.suffix).foregroundStyle(.secondary) }
+        if !field.suffix.isEmpty { Text(L10n.text(field.suffix)).foregroundStyle(.secondary) }
         if field.clearable, !field.text.isEmpty {
           Button {
             update(.null, field.key)
@@ -37,7 +36,7 @@ struct NativePluginCronField: View {
         }.buttonStyle(.plain).accessibilityLabel(L10n.text("编辑计划"))
           .accessibilityIdentifier("native-plugin-cron-edit-" + field.key)
       }
-      if !field.hint.isEmpty { Text(field.hint).font(.caption).foregroundStyle(.secondary) }
+      if !field.hint.isEmpty { Text(L10n.text(field.hint)).font(.caption).foregroundStyle(.secondary) }
     }.padding(.vertical, 3).disabled(field.disabled)
   }
 
@@ -77,7 +76,7 @@ struct NativePluginCronEditor: View {
             CinematicFormRow {
               TextField(
                 L10n.text("完整表达式"), text: $expression,
-                prompt: Text(field.placeholder).foregroundColor(.secondary)
+                prompt: Text(L10n.text(field.placeholder)).foregroundColor(.secondary)
               )
               .font(.system(.body, design: .monospaced))
               .textInputAutocapitalization(.never).autocorrectionDisabled().keyboardType(
@@ -136,7 +135,7 @@ struct NativePluginCronEditor: View {
         }.scrollContentBackground(.hidden).scrollDismissesKeyboard(.interactively)
           .frame(maxWidth: 680).accessibilityIdentifier("native-cron-form")
       }
-      .navigationTitle(field.label).navigationBarTitleDisplayMode(.inline)
+      .navigationTitle(L10n.text(field.label)).navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .navigationDestination(for: NativeCronUnit.self) { unit in
         if let fields = NativeCronExpression(expression).fields {
@@ -319,7 +318,7 @@ private struct NativeCronFieldEditor: View {
       CinematicFormSection {
         CinematicFormRow {
           Stepper(
-            L10n.text("开始") + " · " + NativeCronLabels.value(first, unit: draft.unit),
+            L10n.format("开始 · %@", NativeCronLabels.value(first, unit: draft.unit)),
             value: rangeStart, in: draft.unit.bounds
           )
           .accessibilityIdentifier("native-cron-range-start")
@@ -327,7 +326,7 @@ private struct NativeCronFieldEditor: View {
         CinematicFormDivider()
         CinematicFormRow {
           Stepper(
-            L10n.text("结束") + " · " + NativeCronLabels.value(last, unit: draft.unit),
+            L10n.format("结束 · %@", NativeCronLabels.value(last, unit: draft.unit)),
             value: rangeEnd, in: first...draft.unit.bounds.upperBound
           )
           .accessibilityIdentifier("native-cron-range-end")
@@ -343,7 +342,7 @@ private struct NativeCronFieldEditor: View {
           CinematicFormDivider()
           CinematicFormRow {
             Stepper(
-              L10n.text("起点") + " · " + NativeCronLabels.value(start, unit: draft.unit),
+              L10n.format("起点 · %@", NativeCronLabels.value(start, unit: draft.unit)),
               value: stepStart,
               in: draft.unit.bounds.lowerBound...(draft.unit.bounds.upperBound - 1)
             )
@@ -353,7 +352,7 @@ private struct NativeCronFieldEditor: View {
         CinematicFormDivider()
         CinematicFormRow {
           Stepper(
-            L10n.text("间隔") + " · " + String(every), value: stepInterval,
+            L10n.format("间隔 · %@", String(every)), value: stepInterval,
             in: 1...(draft.unit.bounds.upperBound - (start ?? draft.unit.bounds.lowerBound))
           )
           .accessibilityIdentifier("native-cron-step-interval")
@@ -520,11 +519,11 @@ private enum NativeCronLabels {
   static func unit(_ unit: NativeCronUnit) -> String {
     let key =
       switch unit {
-      case .minute: "分钟"
-      case .hour: "小时"
-      case .day: "日期"
-      case .month: "月份"
-      case .weekday: "星期"
+      case .minute: L10n.text("分钟")
+      case .hour: L10n.text("小时")
+      case .day: L10n.text("日期")
+      case .month: L10n.text("月份")
+      case .weekday: L10n.text("星期")
       }
     return L10n.text(key)
   }
@@ -533,12 +532,12 @@ private enum NativeCronLabels {
   static func preset(_ preset: NativeCronPreset) -> String {
     let key =
       switch preset {
-      case .quarterHourly: "每 15 分钟"
-      case .hourly: "每小时"
-      case .daily: "每天 09:00"
-      case .weekdays: "工作日 09:00"
-      case .monthly: "每月 1 日"
-      case .yearly: "每年 1 月 1 日"
+      case .quarterHourly: L10n.text("每 15 分钟")
+      case .hourly: L10n.text("每小时")
+      case .daily: L10n.text("每天 09:00")
+      case .weekdays: L10n.text("工作日 09:00")
+      case .monthly: L10n.text("每月 1 日")
+      case .yearly: L10n.text("每年 1 月 1 日")
       }
     return L10n.text(key)
   }
@@ -547,12 +546,12 @@ private enum NativeCronLabels {
   static func mode(_ mode: NativeCronMode) -> String {
     let key =
       switch mode {
-      case .every: "全部"
-      case .values: "指定值"
-      case .range: "范围"
-      case .step: "间隔"
-      case .lastDay: "月底"
-      case .custom: "自定义"
+      case .every: L10n.text("全部")
+      case .values: L10n.text("指定值")
+      case .range: L10n.text("范围")
+      case .step: L10n.text("间隔")
+      case .lastDay: L10n.text("月底")
+      case .custom: L10n.text("自定义")
       }
     return L10n.text(key)
   }

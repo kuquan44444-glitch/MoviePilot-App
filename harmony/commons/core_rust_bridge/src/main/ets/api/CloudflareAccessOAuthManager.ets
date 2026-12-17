@@ -248,14 +248,14 @@ export class CloudflareAccessOAuthManager {
   ): Promise<string> {
     if (this.pendingSlot) {
       clearTimeout(this.pendingSlot.timerId);
-      this.pendingSlot.reject(new Error('已发起新的认证会话'));
+      this.pendingSlot.reject(new Error(moviePilotCoreText('已发起新的认证会话')));
       this.pendingSlot = null;
     }
     return new Promise<string>((resolve, reject) => {
       const timerId = setTimeout(() => {
         if (this.pendingSlot && this.pendingSlot.timerId === timerId) {
           this.pendingSlot = null;
-          reject(new Error('Cloudflare Access 认证等待超时，请重试'));
+          reject(new Error(moviePilotCoreText('Cloudflare Access 认证等待超时，请重试')));
         }
       }, 5 * 60 * 1000);
       this.pendingSlot = { resolve: resolve, reject: reject, timerId: timerId };
@@ -264,7 +264,7 @@ export class CloudflareAccessOAuthManager {
       } catch (e) {
         clearTimeout(timerId);
         this.pendingSlot = null;
-        reject(new Error(`无法拉起系统浏览器：${(e as Error).message}`));
+        reject(new Error(moviePilotCoreText('无法拉起系统浏览器：%@', (e as Error).message)));
       }
     });
   }

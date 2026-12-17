@@ -1,5 +1,6 @@
 package com.moviepilot.pluginhost.runtime
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -15,6 +16,7 @@ import com.moviepilot.pluginhost.VuePluginConfirmation
 import com.moviepilot.pluginhost.VuePluginSessionPayload
 import com.moviepilot.pluginhost.VuePluginSheetAction
 import com.moviepilot.rustbridge.RustCoreBridge
+import com.moviepilot.rustbridge.MoviePilotCoreText
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -287,7 +289,7 @@ class AndroidPluginHostBridgeV2(
             }
             "plugin.error" -> {
                 val stage = payload["stage"]?.strOrNull() ?: "load"
-                val msg = payload["message"]?.strOrNull() ?: "插件加载失败"
+                val msg = payload["message"]?.strOrNull() ?: moviePilotCoreText("插件加载失败")
                 val rec = (payload["recoverable"] as? JsonPrimitive)?.booleanOrNull ?: true
                 mainHandler.post { onPluginError?.invoke(stage, msg, rec) }
             }
@@ -373,10 +375,10 @@ class AndroidPluginHostBridgeV2(
                 val confirmId = payload["requestId"]?.strOrNull()?.takeIf { it.isNotBlank() } ?: return
                 val item = VuePluginConfirmation(
                     id = confirmId,
-                    title = payload["title"]?.strOrNull()?.takeIf { it.isNotBlank() } ?: "请确认",
+                    title = payload["title"]?.strOrNull()?.takeIf { it.isNotBlank() } ?: moviePilotCoreText("请确认"),
                     message = payload["message"]?.strOrNull().orEmpty(),
-                    confirmText = payload["confirmText"]?.strOrNull()?.takeIf { it.isNotBlank() } ?: "确定",
-                    cancelText = payload["cancelText"]?.strOrNull()?.takeIf { it.isNotBlank() } ?: "取消",
+                    confirmText = payload["confirmText"]?.strOrNull()?.takeIf { it.isNotBlank() } ?: moviePilotCoreText("确定"),
+                    cancelText = payload["cancelText"]?.strOrNull()?.takeIf { it.isNotBlank() } ?: moviePilotCoreText("取消"),
                     destructive = (payload["destructive"] as? JsonPrimitive)?.booleanOrNull ?: false,
                 )
                 mainHandler.post {
@@ -488,7 +490,7 @@ class AndroidPluginHostBridgeV2(
             }
         }
         reqBuilder.header("Authorization", "Bearer ${session.authToken}")
-        reqBuilder.header("X-MoviePilot-Locale", "zh-CN")
+        reqBuilder.header("X-MoviePilot-Locale", MoviePilotCoreText.currentLocaleTag())
         val cookieHeader = session.originCookies
             .mapNotNull { it.substringBefore(';').trim().takeIf(String::isNotEmpty) }
             .joinToString("; ")

@@ -26,7 +26,7 @@ struct NativePluginLazyFormDestination: View {
         }
         .padding(.horizontal, CinematicStyle.margin)
       }
-      .navigationTitle(plugin.name)
+      .navigationTitle(L10n.text(plugin.name))
       .navigationBarTitleDisplayMode(.inline)
     }
   }
@@ -99,7 +99,7 @@ struct NativePluginFormView: View {
           if let actionFeedback {
             CinematicFormSection {
               CinematicFormRow(symbol: "info.circle") {
-                Text(actionFeedback).font(.callout)
+                Text(L10n.text(actionFeedback)).font(.callout)
               }
             }
           }
@@ -201,7 +201,7 @@ struct NativePluginFormView: View {
         .frame(maxWidth: 680)
       }
     }
-    .navigationTitle(plugin.name)
+    .navigationTitle(L10n.text(plugin.name))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
     .toolbar(isVuePlugin ? .hidden : .visible, for: .navigationBar)
@@ -325,9 +325,9 @@ struct NativePluginFormView: View {
     do {
       let endpoint = try APIEndpoint(path: apiSegments, method: httpMethod, timeout: 30)
       try await form.activeSession.perform(endpoint)
-      actionFeedback = "插件操作已执行。"
+      actionFeedback = L10n.text("插件操作已执行。")
     } catch {
-      actionFeedback = "插件操作失败：\(error.localizedDescription)"
+      actionFeedback = L10n.format("插件操作失败：%@", "\(error.localizedDescription)")
     }
   }
 
@@ -364,8 +364,7 @@ private struct NativePluginControlView: View {
   @ViewBuilder private var control: some View {
     switch element.control {
     case .toggle(let field):
-      Toggle(
-        field.label,
+      Toggle(L10n.text(field.label),
         isOn: Binding(
           get: { read(field.key) == .bool(true) }, set: { update(.bool($0), field.key) })
       )
@@ -375,8 +374,7 @@ private struct NativePluginControlView: View {
       hint(field)
 
     case .toggleValue(let field, let itemValue):
-      Toggle(
-        field.label,
+      Toggle(L10n.text(field.label),
         isOn: Binding(
           get: {
             let current = read(field.key)?.array ?? []
@@ -413,7 +411,7 @@ private struct NativePluginControlView: View {
         select(element)
       } label: {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
-          Text(field.label).multilineTextAlignment(.leading)
+          Text(L10n.text(field.label)).multilineTextAlignment(.leading)
           Spacer(minLength: 4)
           Text(selectionText(field, options: options, multiple: multiple))
             .foregroundStyle(.secondary)
@@ -431,7 +429,7 @@ private struct NativePluginControlView: View {
         select(element)
       } label: {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
-          Text(field.label).multilineTextAlignment(.leading)
+          Text(L10n.text(field.label)).multilineTextAlignment(.leading)
           Spacer(minLength: 4)
           Text(
             draft.selected.isEmpty
@@ -459,7 +457,7 @@ private struct NativePluginControlView: View {
 
     case .chipGroup(let field, let options, let multiple):
       VStack(alignment: .leading, spacing: 8) {
-        Text(field.label).font(.subheadline).foregroundStyle(.secondary)
+        Text(L10n.text(field.label)).font(.subheadline).foregroundStyle(.secondary)
         ScrollView(.horizontal, showsIndicators: false) {
           HStack(spacing: 8) {
             ForEach(options) { option in
@@ -516,8 +514,8 @@ private struct NativePluginControlView: View {
         )
         .accessibilityHidden(true)
         VStack(alignment: .leading, spacing: 6) {
-          if !title.isEmpty { Text(title).font(.headline) }
-          if !text.isEmpty { Text(text).font(.callout).foregroundStyle(.secondary) }
+          if !title.isEmpty { Text(L10n.text(title)).font(.headline) }
+          if !text.isEmpty { Text(L10n.text(text)).font(.callout).foregroundStyle(.secondary) }
         }
       }.padding(.vertical, 4).accessibilityElement(children: .combine)
 
@@ -527,7 +525,7 @@ private struct NativePluginControlView: View {
       } label: {
         HStack(spacing: 8) {
           Image(systemName: "safari")
-          Text(label).fontWeight(.medium)
+          Text(L10n.text(label)).fontWeight(.medium)
           Spacer(minLength: 0)
           Image(systemName: "arrow.up.right").font(.caption)
         }
@@ -541,7 +539,7 @@ private struct NativePluginControlView: View {
         Button {
           if let api { onAction(api, method) }
         } label: {
-          Text(label)
+          Text(L10n.text(label))
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(
               api != nil ? NativePluginJSONRenderer.tintColor(color ?? "primary") : .secondary
@@ -564,7 +562,7 @@ private struct NativePluginControlView: View {
 
     case .chip(let text, let color):
       let tint = NativePluginJSONRenderer.tintColor(color)
-      Text(text)
+      Text(L10n.text(text))
         .font(.caption.weight(.semibold))
         .foregroundStyle(tint)
         .padding(.horizontal, 10)
@@ -577,7 +575,7 @@ private struct NativePluginControlView: View {
       Button {
         update(presetValue, field)
       } label: {
-        Text(text)
+        Text(L10n.text(text))
           .font(.caption.weight(.semibold))
           .foregroundStyle(isSelected ? .white : tint)
           .padding(.horizontal, 12)
@@ -612,7 +610,7 @@ private struct NativePluginControlView: View {
       }
 
     case .text(let text):
-      Text(text)
+      Text(L10n.text(text))
 
     case .divider:
       Divider()
@@ -624,7 +622,7 @@ private struct NativePluginControlView: View {
   }
 
   @ViewBuilder private func hint(_ field: NativeFormField) -> some View {
-    if !field.hint.isEmpty { Text(field.hint).font(.caption).foregroundStyle(.secondary) }
+    if !field.hint.isEmpty { Text(L10n.text(field.hint)).font(.caption).foregroundStyle(.secondary) }
   }
 
   private func selectionText(_ field: NativeFormField, options: [NativeFormOption], multiple: Bool)
@@ -675,7 +673,7 @@ private struct NativePluginColorPickerView: View {
       .autocorrectionDisabled()
       .disabled(field.disabled)
       if !field.hint.isEmpty {
-        Text(field.hint).font(.caption).foregroundStyle(.secondary)
+        Text(L10n.text(field.hint)).font(.caption).foregroundStyle(.secondary)
       }
     }
   }
@@ -738,7 +736,7 @@ private struct NativePluginFormExpansionView: View {
       }
       .padding(.top, 8)
     } label: {
-      Text(title)
+      Text(L10n.text(title))
         .font(.subheadline.weight(.semibold))
         .foregroundStyle(.primary)
     }
@@ -757,7 +755,7 @@ private struct NativePluginCodeEditorView: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
       HStack {
-        Text(field.label)
+        Text(L10n.text(field.label))
           .font(.subheadline.weight(.medium))
           .foregroundStyle(.secondary)
         Spacer()
@@ -789,7 +787,7 @@ private struct NativePluginCodeEditorView: View {
       }
       .disabled(field.disabled)
       if !field.hint.isEmpty {
-        Text(field.hint).font(.caption).foregroundStyle(.secondary)
+        Text(L10n.text(field.hint)).font(.caption).foregroundStyle(.secondary)
       }
     }
     .padding(.vertical, 3)
@@ -814,7 +812,7 @@ private struct NativePluginSliderView: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 6) {
       HStack {
-        Text(field.label).font(.subheadline).foregroundStyle(.primary)
+        Text(L10n.text(field.label)).font(.subheadline).foregroundStyle(.primary)
         Spacer()
         Text(formatValue(currentDouble))
           .font(.caption.monospacedDigit().weight(.semibold))
@@ -837,7 +835,7 @@ private struct NativePluginSliderView: View {
       .tint(NativeTheme.brand)
       .disabled(field.disabled)
       if !field.hint.isEmpty {
-        Text(field.hint).font(.caption).foregroundStyle(.secondary)
+        Text(L10n.text(field.hint)).font(.caption).foregroundStyle(.secondary)
       }
     }
   }
@@ -868,7 +866,7 @@ private struct NativePluginRangeSliderView: View {
     let current = bounds
     return VStack(alignment: .leading, spacing: 8) {
       HStack {
-        Text(field.label).font(.subheadline).foregroundStyle(.primary)
+        Text(L10n.text(field.label)).font(.subheadline).foregroundStyle(.primary)
         Spacer()
         Text("\(formatValue(current.0)) - \(formatValue(current.1))")
           .font(.caption.monospacedDigit().weight(.semibold))
@@ -895,7 +893,7 @@ private struct NativePluginRangeSliderView: View {
         .font(.caption)
       }
       if !field.hint.isEmpty {
-        Text(field.hint).font(.caption).foregroundStyle(.secondary)
+        Text(L10n.text(field.hint)).font(.caption).foregroundStyle(.secondary)
       }
     }
     .disabled(field.disabled)
@@ -928,12 +926,12 @@ private struct NativePluginInputView: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text(field.label).font(.subheadline).foregroundStyle(.secondary).fixedSize(
+      Text(L10n.text(field.label)).font(.subheadline).foregroundStyle(.secondary).fixedSize(
         horizontal: false, vertical: true)
       HStack(alignment: .top, spacing: 8) {
-        input.accessibilityLabel(field.label).accessibilityIdentifier(
+        input.accessibilityLabel(L10n.text(field.label)).accessibilityIdentifier(
           "native-plugin-field-" + field.key)
-        if !field.suffix.isEmpty { Text(field.suffix).foregroundStyle(.secondary) }
+        if !field.suffix.isEmpty { Text(L10n.text(field.suffix)).foregroundStyle(.secondary) }
         if case .password = kind {
           Button {
             showsSecret.toggle()
@@ -951,7 +949,7 @@ private struct NativePluginInputView: View {
           .buttonStyle(.plain).accessibilityLabel(L10n.text("清除"))
         }
       }
-      if !field.hint.isEmpty { Text(field.hint).font(.caption).foregroundStyle(.secondary) }
+      if !field.hint.isEmpty { Text(L10n.text(field.hint)).font(.caption).foregroundStyle(.secondary) }
     }.padding(.vertical, 3).disabled(field.disabled)
       .onReceive(NotificationCenter.default.publisher(for: UIScene.willDeactivateNotification)) {
         _ in showsSecret = false
@@ -968,17 +966,17 @@ private struct NativePluginInputView: View {
     case .multiline:
       ZStack(alignment: .topLeading) {
         if field.text.isEmpty {
-          Text(field.placeholder).foregroundStyle(.secondary).padding(.top, 8).padding(
+          Text(L10n.text(field.placeholder)).foregroundStyle(.secondary).padding(.top, 8).padding(
             .leading, 5
           ).allowsHitTesting(false).accessibilityHidden(true)
         }
         TextEditor(text: binding).scrollContentBackground(.hidden).frame(minHeight: editorHeight)
       }
     case .password where !showsSecret:
-      SecureField(field.label, text: binding, prompt: prompt).textInputAutocapitalization(.never)
+      SecureField(L10n.text(field.label), text: binding, prompt: prompt).textInputAutocapitalization(.never)
         .autocorrectionDisabled()
     default:
-      TextField(field.label, text: binding, prompt: prompt)
+      TextField(L10n.text(field.label), text: binding, prompt: prompt)
         .textInputAutocapitalization(.never)
         .autocorrectionDisabled()
         .keyboardType(
@@ -988,7 +986,7 @@ private struct NativePluginInputView: View {
     }
   }
 
-  private var prompt: Text { Text(field.placeholder).foregroundColor(.secondary) }
+  private var prompt: Text { Text(L10n.text(field.placeholder)).foregroundColor(.secondary) }
 }
 
 /// 单/多选共用原生弹层（选项较多时自动提供搜索筛选，兼容 `VSelect` 与 `VAutocomplete`）。
@@ -1015,7 +1013,7 @@ private struct NativePluginSelectionView: View {
                     choose(option, field: field, multiple: multiple)
                   } label: {
                     HStack {
-                      Text(option.title).multilineTextAlignment(.leading)
+                      Text(L10n.text(option.title)).multilineTextAlignment(.leading)
                       Spacer()
                       if values(multiple).contains(where: option.matches) {
                         Image(systemName: "checkmark")
@@ -1048,7 +1046,7 @@ private struct NativePluginSelectionView: View {
           }
           .scrollContentBackground(.hidden)
           .frame(maxWidth: 680)
-          .navigationTitle(field.label)
+          .navigationTitle(L10n.text(field.label))
           .navigationBarTitleDisplayMode(.inline)
           .modifier(ConditionalSearchableModifier(enabled: options.count > 8, text: $searchQuery))
         }

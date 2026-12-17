@@ -4,7 +4,8 @@ import {
   MpSubscribeOption,
   MpSiteItem,
   MpServiceConfig,
-  MpFilterRuleGroup
+  MpFilterRuleGroup,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import {
   CinematicPanel,
@@ -178,7 +179,7 @@ export struct HarmonySubscribeEditorSheet {
       }).catch(() => { this.episodeGroups = []; });
     }
     this.loadAuxiliaryOptions().catch(() => {
-      this.errorTip = '部分可选项读取失败，保留原有选择';
+      this.errorTip = harmonyText(this.locale, this.getUIContext(), '部分可选项读取失败，保留原有选择');
     });
   }
 
@@ -347,15 +348,15 @@ export struct HarmonySubscribeEditorSheet {
         const ok = await repo.saveSubscription(updated);
         this.isSaving = false;
         if (ok) {
-          this.onSaved(updated, '订阅规则已更新');
+          this.onSaved(updated, moviePilotCoreText('订阅规则已更新'));
           this.onDismiss();
         } else {
-          this.errorTip = '保存订阅规则失败，请稍后重试';
+          this.errorTip = harmonyText(this.locale, this.getUIContext(), '保存订阅规则失败，请稍后重试');
         }
       }
     } catch {
       this.isSaving = false;
-      this.errorTip = '保存订阅规则异常，请稍后重试';
+      this.errorTip = harmonyText(this.locale, this.getUIContext(), '保存订阅规则异常，请稍后重试');
     }
   }
 
@@ -382,7 +383,7 @@ export struct HarmonySubscribeEditorSheet {
             this.onDeleted(this.item);
             this.onDismiss();
           } else {
-            this.errorTip = '取消订阅失败，请稍后重试';
+            this.errorTip = harmonyText(this.locale, this.getUIContext(), '取消订阅失败，请稍后重试');
           }
         }
       }
@@ -392,7 +393,7 @@ export struct HarmonySubscribeEditorSheet {
   /** 影视与音乐沿用相同的换行选择布局，保留非预设值直至用户主动改选。 */
   @Builder
   filterOptions(title: string, options: MpSubscribeOption[], selected: string, choose: (value: string) => void) {
-    Text(title).fontSize(13).fontColor(mpSecondaryText(this.isDark)).width('100%')
+    Text(harmonyText(this.locale, this.getUIContext(), title)).fontSize(13).fontColor(mpSecondaryText(this.isDark)).width('100%')
     Flex({ wrap: FlexWrap.Wrap, space: { main: { value: 6, unit: 1 }, cross: { value: 6, unit: 1 } } }) {
       ForEach(options, (option: MpSubscribeOption) => {
         NativeAdaptivePill({
@@ -402,7 +403,7 @@ export struct HarmonySubscribeEditorSheet {
         })
       }, (option: MpSubscribeOption) => title + '_' + option.value + '_' + String(selected === option.value))
       if (selected.length > 0 && !hasEditorPreset(options, selected)) {
-        Text(harmonyText(this.locale, this.getUIContext(), '自定义 (') + selected + ')').fontSize(13).fontColor(this.accentHex)
+        Text(harmonyText(this.locale, this.getUIContext(), '自定义 (%@)', selected)).fontSize(13).fontColor(this.accentHex)
       }
     }
   }
@@ -425,7 +426,7 @@ export struct HarmonySubscribeEditorSheet {
   build() {
     Column({ space: 12 }) {
       HarmonySheetHeader({
-        title: this.isDefaultRule ? `默认订阅规则 · ${this.item.type}` : `编辑订阅 · ${this.item.name}`,
+        title: this.isDefaultRule ? harmonyText(this.locale, this.getUIContext(), '默认订阅规则 · %@', this.item.type) : harmonyText(this.locale, this.getUIContext(), '编辑订阅 · %@', this.item.name),
         cancelText: harmonyText(this.locale, this.getUIContext(), '取消'),
         actionText: this.isSaving ? harmonyText(this.locale, this.getUIContext(), '保存中') : harmonyText(this.locale, this.getUIContext(), '保存'),
         actionEnabled: !this.isSaving && !this.deletingSubscribe && this.validDraft(),
@@ -475,7 +476,7 @@ export struct HarmonySubscribeEditorSheet {
             HarmonyFormSectionHeader({
               title: this.item.type === '电视剧'
                 ? (this.resourceSearchEnable ? harmonyText(this.locale, this.getUIContext(), '搜索与集数范围') : harmonyText(this.locale, this.getUIContext(), '集数范围'))
-                : '搜索关键词'
+                : harmonyText(this.locale, this.getUIContext(), '搜索关键词')
             })
             CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
               Column() {
@@ -635,7 +636,7 @@ export struct HarmonySubscribeEditorSheet {
               if (this.resourceSearchEnable) {
                 Row() {
                   Text(harmonyText(this.locale, this.getUIContext(), '订阅站点')).fontSize(14).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
-                  Text((this.edSites.length === 0 ? harmonyText(this.locale, this.getUIContext(), '跟随系统设置') : `已选 ${this.edSites.length} 站`) + (this.showSitePicker ? ' ⌄' : ' ›'))
+                  Text((this.edSites.length === 0 ? harmonyText(this.locale, this.getUIContext(), '跟随系统设置') : moviePilotCoreText('已选 %@ 站', this.edSites.length)) + (this.showSitePicker ? ' ⌄' : ' ›'))
                     .fontSize(13).fontColor(this.accentHex)
                 }
                 .width('100%')
@@ -666,7 +667,7 @@ export struct HarmonySubscribeEditorSheet {
 
               Row() {
                 Text(harmonyText(this.locale, this.getUIContext(), '优先级规则组')).fontSize(14).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
-                Text((this.edFilterGroups.length === 0 ? harmonyText(this.locale, this.getUIContext(), '跟随系统设置') : `已选 ${this.edFilterGroups.length} 组`) + (this.showGroupPicker ? ' ⌄' : ' ›'))
+                Text((this.edFilterGroups.length === 0 ? harmonyText(this.locale, this.getUIContext(), '跟随系统设置') : moviePilotCoreText('已选 %@ 组', this.edFilterGroups.length)) + (this.showGroupPicker ? ' ⌄' : ' ›'))
                   .fontSize(13).fontColor(this.accentHex)
               }
               .width('100%')

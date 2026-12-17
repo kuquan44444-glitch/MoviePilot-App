@@ -1,5 +1,6 @@
 package com.moviepilot.media.playinfo
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.graphics.BitmapFactory
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Canvas
@@ -187,8 +188,8 @@ fun ChannelLayoutDiagram(
 
 /** 文字胶囊模式下使用的徽章文案；未知资源返回空串由调用方忽略。 */
 fun badgeLabel(@DrawableRes resId: Int): String = when (resId) {
-    R.drawable.dolby_vision -> "杜比视界"
-    R.drawable.dolby_vision_imax -> "杜比视界 IMAX"
+    R.drawable.dolby_vision -> moviePilotCoreText("杜比视界")
+    R.drawable.dolby_vision_imax -> moviePilotCoreText("杜比视界 IMAX")
     R.drawable.hdr10 -> "HDR10"
     R.drawable.hdr10_imax -> "HDR10 IMAX"
     R.drawable.hdr10plus -> "HDR10+"
@@ -222,43 +223,43 @@ fun badgeLabel(@DrawableRes resId: Int): String = when (resId) {
 
 /** 设置页预览用的示例快照：Emby 直连播放 + 杜比视界 + TrueHD Atmos 5.1。 */
 fun demoPlaybackInfoSnapshot(): PlaybackInfoSnapshot = PlaybackInfoSnapshot(
-    headerSubtitle = "服务器1 · EMBY · MPV 内核 · v2.1.3",
+    headerSubtitle = moviePilotCoreText("服务器1 · EMBY · MPV 内核 · v2.1.3"),
     fileName = "Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.DV.HDR.TrueHD.7.1.Atmos.mkv",
     hdrType = PlaybackHdrType.DOLBY_VISION,
     // 行列与真实面板保持一致：视频 / 音频 / 实时 / 蓝光 / 设备。
     videoRows = listOf(
-        InfoRow("显示模式", "1120×2436 · 60Hz · HDR"),
-        InfoRow("容器", "MATROSKA"),
-        InfoRow("分辨率", "3840×2160"),
-        InfoRow("编码", "HEVC"),
-        InfoRow("像素格式", "yuv420p10 · 10 bit"),
-        InfoRow("帧率", "23.976 fps"),
-        InfoRow("码率", "68.42 Mbps"),
-        InfoRow("色彩", "BT.2020 / PQ"),
+        InfoRow(moviePilotCoreText("显示模式"), "1120×2436 · 60Hz · HDR"),
+        InfoRow(moviePilotCoreText("容器"), "MATROSKA"),
+        InfoRow(moviePilotCoreText("分辨率"), "3840×2160"),
+        InfoRow(moviePilotCoreText("编码"), "HEVC"),
+        InfoRow(moviePilotCoreText("像素格式"), "yuv420p10 · 10 bit"),
+        InfoRow(moviePilotCoreText("帧率"), "23.976 fps"),
+        InfoRow(moviePilotCoreText("码率"), "68.42 Mbps"),
+        InfoRow(moviePilotCoreText("色彩"), "BT.2020 / PQ"),
         InfoRow("DV Profile", "Profile 7"),
         InfoRow("DV Level", "6"),
     ),
     hdrBadges = listOfNotNull(hdrBadgeRes(PlaybackHdrType.DOLBY_VISION)),
     audioRows = listOf(
-        InfoRow("编码", "TrueHD"),
-        InfoRow("声道", "5.1 (6 ch)"),
-        InfoRow("采样率", "48 kHz"),
-        InfoRow("位深", "24 bit"),
-        InfoRow("码率", "3.28 Mbps"),
-        InfoRow("语言", "中文"),
-        InfoRow("标题", "TrueHD Atmos 5.1"),
+        InfoRow(moviePilotCoreText("编码"), "TrueHD"),
+        InfoRow(moviePilotCoreText("声道"), "5.1 (6 ch)"),
+        InfoRow(moviePilotCoreText("采样率"), "48 kHz"),
+        InfoRow(moviePilotCoreText("位深"), "24 bit"),
+        InfoRow(moviePilotCoreText("码率"), "3.28 Mbps"),
+        InfoRow(moviePilotCoreText("语言"), moviePilotCoreText("中文")),
+        InfoRow(moviePilotCoreText("标题"), "TrueHD Atmos 5.1"),
     ),
     audioBadges = listOfNotNull(audioBadgeRes("truehd", atmos = true)),
     channelCount = 6,
     channelLayout = "5.1",
     realtimeRows = listOf(
-        InfoRow("丢帧", "0"),
-        InfoRow("缓冲", "12.4 s"),
-        InfoRow("实时码率", "71.05 Mbps"),
-        InfoRow("硬解", "mediacodec"),
+        InfoRow(moviePilotCoreText("丢帧"), "0"),
+        InfoRow(moviePilotCoreText("缓冲"), "12.4 s"),
+        InfoRow(moviePilotCoreText("实时码率"), "71.05 Mbps"),
+        InfoRow(moviePilotCoreText("硬解"), "mediacodec"),
     ),
     blurayRows = emptyList(),
     systemRows = listOf(
-        InfoRow("设备 HDR", "DV / HDR10 / HLG / HDR10+"),
+        InfoRow(moviePilotCoreText("设备 HDR"), "DV / HDR10 / HLG / HDR10+"),
     ),
 )

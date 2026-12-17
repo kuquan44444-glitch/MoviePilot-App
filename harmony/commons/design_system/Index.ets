@@ -22,7 +22,10 @@ export {
   harmonySystemLanguages,
   harmonyText,
   harmonyCoreText,
-  registerHarmonyHostContext
+  registerHarmonyHostContext,
+  registerHarmonyAbilityContext,
+  HarmonyStringResourceManager,
+  HarmonyResourceConfiguration
 } from './src/main/ets/store/HarmonyAppLanguage';
 
 export {

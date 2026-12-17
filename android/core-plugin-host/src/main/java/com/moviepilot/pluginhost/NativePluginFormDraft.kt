@@ -1,5 +1,6 @@
 package com.moviepilot.pluginhost
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
@@ -37,20 +38,20 @@ private fun encodeNativePluginDraftValue(original: JsonElement?, text: String, f
         return when (text) {
             "true" -> JsonPrimitive(true)
             "false" -> JsonPrimitive(false)
-            else -> error("开关值无效")
+            else -> error(moviePilotCoreText("开关值无效"))
         }
     }
     if (original is JsonArray || multiple) {
-        return parseNativePluginContainer(text).also { require(it is JsonArray) { "多选值必须是数组" } }
+        return parseNativePluginContainer(text).also { require(it is JsonArray) { moviePilotCoreText("多选值必须是数组") } }
     }
     if (original is JsonObject) {
-        return parseNativePluginContainer(text).also { require(it is JsonObject) { "配置值必须是对象" } }
+        return parseNativePluginContainer(text).also { require(it is JsonObject) { moviePilotCoreText("配置值必须是对象") } }
     }
     if (primitive?.isString == true) return JsonPrimitive(text)
     val numberControl = component == "VSlider" || component == "VRangeSlider" ||
         (props?.get("type") as? JsonPrimitive)?.content == "number"
     if ((primitive != null && primitive != JsonNull && !primitive.isString) || numberControl) {
-        require(jsonNumber.matches(text)) { "数字格式无效" }
+        require(jsonNumber.matches(text)) { moviePilotCoreText("数字格式无效") }
         return Json.parseToJsonElement(text)
     }
     return JsonPrimitive(text)
@@ -99,7 +100,7 @@ internal suspend fun submitNativePluginForm(
 ): Boolean {
     val patch = buildNativePluginFormPatch(original, draft, fields, typedEdits)
     val merged = merge(original.toString(), patch.toString())
-    require(Json.parseToJsonElement(merged) is JsonObject) { "合并后的配置不是对象" }
+    require(Json.parseToJsonElement(merged) is JsonObject) { moviePilotCoreText("合并后的配置不是对象") }
     return save(merged)
 }
 
@@ -117,7 +118,7 @@ internal data class NativePluginFormSaveState(
 
     /** 同一表单只允许一个在途保存，记录本次提交的版本。 */
     fun beginSave(): NativePluginFormSaveState {
-        check(!isSaving) { "配置正在保存" }
+        check(!isSaving) { moviePilotCoreText("配置正在保存") }
         return copy(savingRevision = revision)
     }
 

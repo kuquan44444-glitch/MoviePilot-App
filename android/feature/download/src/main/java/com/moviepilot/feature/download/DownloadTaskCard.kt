@@ -280,7 +280,7 @@ private fun DownloadTaskMeta(info: DownloadTaskPresentation, typeIcon: ImageVect
                 Icon(typeIcon, null, tint = palette.foreground, modifier = Modifier.size(14.dp))
                 Text(
                     when (info.mediaType) {
-                        "电影", "电视剧", "音乐" -> moviePilotText(info.mediaType)
+                        moviePilotText("电影"), moviePilotText("电视剧"), "音乐" -> moviePilotText(info.mediaType)
                         else -> info.mediaType
                     }, color = palette.foreground, fontSize = 12.sp, fontWeight = FontWeight.Medium,
                     maxLines = 1, style = downloadTaskTextStyle(16.2f))

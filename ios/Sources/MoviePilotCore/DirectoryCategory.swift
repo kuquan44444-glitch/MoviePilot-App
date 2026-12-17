@@ -142,6 +142,6 @@ public struct DirectoryTransfers: Decodable, Sendable {
       target.transtype[$0] != nil
         && (sameInstance || !["link", "softlink", "reflink"].contains($0))
     }
-    return [("", "不整理")] + keys.sorted().map { ($0, transtype[$0] ?? $0) }
+    return [("", L10n.text("不整理"))] + keys.sorted().map { ($0, transtype[$0] ?? $0) }
   }
 }

@@ -2,7 +2,7 @@ import { textToSpeech } from '@kit.CoreSpeechKit';
 import { fileIo } from '@kit.CoreFileKit';
 import { image } from '@kit.ImageKit';
 import { media } from '@kit.MediaKit';
-import { AgentConversationAttachment, AgentConversationMessage, moviePilotCoreText } from '@moviepilot/core_rust_bridge';
+import { AgentConversationAttachment, AgentConversationMessage, moviePilotCoreText, moviePilotCurrentLocale } from '@moviepilot/core_rust_bridge';
 
 /** 点击时的消息行和公开内容。更新同一行时核对附件或正文后才能交付。 */
 export class AgentReplySource {
@@ -112,7 +112,12 @@ export class AgentReplyAudio {
     completed: () => void, failed: () => void): Promise<void> {
     try {
       if (!canIUse('SystemCapability.AI.TextToSpeech')) { failed(); return; }
-      const engine = await textToSpeech.createEngine({ language: 'zh-CN', person: 0, online: 1 });
+      let engine: textToSpeech.TextToSpeechEngine;
+      try {
+        engine = await textToSpeech.createEngine({ language: moviePilotCurrentLocale(), person: 0, online: 1 });
+      } catch {
+        engine = await textToSpeech.createEngine({ language: 'zh-CN', person: 0, online: 1 });
+      }
       if (!current()) { engine.shutdown(); return; }
       this.speech = engine;
       const characters = Array.from(text);

@@ -35,7 +35,7 @@ struct NativeAppearanceSettingsPage: View {
   /// 顶部实时预览卡片：遵循外圆角 24pt / 内边距 12pt / 内卡 12pt 的同心秩序，即时呈现主题色、背景与播放胶囊层次。
   private var livePreviewCard: some View {
     VStack(alignment: .leading, spacing: 10) {
-      sectionHeader("实时预览")
+      sectionHeader(L10n.text("实时预览"))
       ZStack {
         CinematicAmbientGradient()
         VStack(alignment: .leading, spacing: 10) {
@@ -135,7 +135,7 @@ struct NativeAppearanceSettingsPage: View {
   /// 外观模式分区：深色、浅色与跟随系统，以及深色下的 OLED 纯黑开关。
   private var themeModeSection: some View {
     VStack(alignment: .leading, spacing: 10) {
-      sectionHeader("外观主题")
+      sectionHeader(L10n.text("外观主题"))
       HStack(spacing: 10) {
         ForEach(NativeAppearanceMode.allCases) { option in
           let selected = appearance.mode == option
@@ -188,7 +188,7 @@ struct NativeAppearanceSettingsPage: View {
   /// 背景过渡颜色分区：6 款预设多段渐变，仅选中「自定义」时平滑展开起/中/止三色拾色器。
   private var backgroundGradientSection: some View {
     VStack(alignment: .leading, spacing: 10) {
-      sectionHeader("背景过渡颜色")
+      sectionHeader(L10n.text("背景过渡颜色"))
       LazyVGrid(
         columns: Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top), count: 3),
         spacing: 10
@@ -286,7 +286,7 @@ struct NativeAppearanceSettingsPage: View {
   /// 前景色分区：主题强调色（图标、开关、高亮控件）+ 可选自定义全局文字前景色。
   private var foregroundColorSection: some View {
     VStack(alignment: .leading, spacing: 10) {
-      sectionHeader("前景色")
+      sectionHeader(L10n.text("前景色"))
       CinematicPanel(padding: 14) {
         VStack(alignment: .leading, spacing: 14) {
           Text(L10n.text("强调前景色"))

@@ -1,5 +1,6 @@
 package com.moviepilot.media
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -37,7 +38,7 @@ class ExternalPlaybackService : Service() {
     override fun onCreate() {
         super.onCreate()
         getSystemService(NotificationManager::class.java).createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, "外部播放器取流", NotificationManager.IMPORTANCE_LOW),
+            NotificationChannel(CHANNEL_ID, moviePilotCoreText("外部播放器取流"), NotificationManager.IMPORTANCE_LOW).apply { description = moviePilotCoreText("外部播放器播放期间的取流服务通知") },
         )
     }
 
@@ -60,12 +61,12 @@ class ExternalPlaybackService : Service() {
         )
         val notification = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_media_play)
-            .setContentTitle("外部播放器正在播放")
+            .setContentTitle(moviePilotCoreText("外部播放器正在播放"))
             .setContentText(session.request.title)
             .setCategory(NotificationCompat.CATEGORY_TRANSPORT)
             .setOnlyAlertOnce(true)
             .setOngoing(true)
-            .addAction(0, "停止转发", stopAction)
+            .addAction(0, moviePilotCoreText("停止转发"), stopAction)
         packageManager.getLaunchIntentForPackage(packageName)?.let { launchIntent ->
             notification.setContentIntent(PendingIntent.getActivity(
                 this, 0, launchIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,

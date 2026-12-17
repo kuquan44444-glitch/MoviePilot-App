@@ -146,7 +146,7 @@ struct PlaybackInfoView: View {
     }
 
     let audioCodec = active.contains(.audioCodec) ? info[.audioCodec] : nil
-    let channels = active.contains(.channels) ? info[.channels].map { "\($0) 声道" } : nil
+    let channels = active.contains(.channels) ? info[.channels].map { L10n.format("%@ 声道", "\($0)") } : nil
     if let primary = audioCodec ?? channels {
       groups.append(
         BadgeGroup(
@@ -233,7 +233,7 @@ struct PlaybackInfoView: View {
         Text("·")
           .font(.system(size: (compact ? 10 : 10.5) * unit, weight: .regular))
           .foregroundStyle(Color.white.opacity(0.35))
-        Text(secondary)
+        Text(L10n.text(secondary))
           .font(.system(size: (compact ? 10.5 : 11) * unit, weight: .medium))
           .monospacedDigit()
           .foregroundStyle(Color.white.opacity(0.64))
@@ -273,9 +273,9 @@ private struct PlaybackInfoRow: View {
 
   var body: some View {
     HStack {
-      Text(field.rawValue).foregroundStyle(.white.opacity(0.7)).fixedSize()
+      Text(L10n.text(field.rawValue)).foregroundStyle(.white.opacity(0.7)).fixedSize()
       Spacer(minLength: 4)
-      Text(value).monospacedDigit().multilineTextAlignment(.trailing).foregroundStyle(
+      Text(L10n.text(value)).monospacedDigit().multilineTextAlignment(.trailing).foregroundStyle(
         highlight ? accent : .white
       )
       .accessibilityIdentifier("playback-info-" + field.section + "-" + field.rawValue)
@@ -300,7 +300,7 @@ struct PlaybackInfoPreferencesPage: View {
   private let sample = PlaybackInformation([
     .resolution: "3840 × 2160", .videoCodec: "HEVC", .fps: "23.98 fps", .depth: "10 bit",
     .hdr: "HDR10", .color: "BT.2020", .audioCodec: "AAC", .channels: "6", .sampleRate: "48 kHz",
-    .buffer: "12 秒", .dropped: "0", .chapters: "12", .heat: "正常", .file: "示例影片.mkv",
+    .buffer: L10n.text("12 秒"), .dropped: "0", .chapters: "12", .heat: L10n.text("正常"), .file: L10n.text("示例影片.mkv"),
   ])
 
   /// 更新单个字段，避免多个控件互相覆盖。
@@ -347,42 +347,42 @@ struct PlaybackInfoPreferencesPage: View {
           Text(L10n.text("面板外观")).font(.subheadline).foregroundStyle(.secondary)
           CinematicPanel {
             VStack {
-              choice("面板尺寸", "size", ["标准 84%", "紧凑 60%", "宽敞 90%"])
-              choice("字号密度", "density", ["标准", "小", "大"])
-              choice("徽章样式", "badge", ["图形标", "文字胶囊", "关闭"])
-              choice("背景不透明度", "opacity", ["75%", "0%", "25%", "50%", "100%"])
-              choice("自动关闭", "autoHide", ["不自动", "5 秒", "10 秒"])
+              choice(L10n.text("面板尺寸"), "size", [L10n.text("标准 84%"), L10n.text("紧凑 60%"), L10n.text("宽敞 90%")])
+              choice(L10n.text("字号密度"), "density", [L10n.text("标准"), L10n.text("小"), L10n.text("大")])
+              choice(L10n.text("徽章样式"), "badge", [L10n.text("图形标"), L10n.text("文字胶囊"), L10n.text("关闭")])
+              choice(L10n.text("背景不透明度"), "opacity", ["75%", "0%", "25%", "50%", "100%"])
+              choice(L10n.text("自动关闭"), "autoHide", [L10n.text("不自动"), L10n.text("5 秒"), L10n.text("10 秒")])
             }
           }
           Text(L10n.text("显示内容")).font(.subheadline).foregroundStyle(.secondary)
           CinematicPanel {
             VStack {
-              flag("视频技术详情", "video")
-              flag("HDR 深度", "hdr").disabled(!options.enabled("video"))
-              flag("音频与声道", "audio")
-              flag("实时状态", "realtime")
-              flag("蓝光与章节信息", "bluray")
-              flag("设备状态", "system")
-              flag("文件名", "file")
+              flag(L10n.text("视频技术详情"), "video")
+              flag(L10n.text("HDR 深度"), "hdr").disabled(!options.enabled("video"))
+              flag(L10n.text("音频与声道"), "audio")
+              flag(L10n.text("实时状态"), "realtime")
+              flag(L10n.text("蓝光与章节信息"), "bluray")
+              flag(L10n.text("设备状态"), "system")
+              flag(L10n.text("文件名"), "file")
             }
           }
           Text(L10n.text("开播徽章")).font(.subheadline).foregroundStyle(.secondary)
           CinematicPanel {
             VStack {
-              flag("启用开播徽章", "splash").disabled(options["badge"] == "off")
+              flag(L10n.text("启用开播徽章"), "splash").disabled(options["badge"] == "off")
               if options.splashEnabled {
-                choice("位置", "position", ["右下", "左下", "右上", "左上"])
-                choice("颜色", "color", ["跟随主题", "白", "青", "金"])
-                choice("停留时长", "seconds", ["4 秒", "3 秒", "6 秒"])
+                choice(L10n.text("位置"), "position", [L10n.text("右下"), L10n.text("左下"), L10n.text("右上"), L10n.text("左上")])
+                choice(L10n.text("颜色"), "color", [L10n.text("跟随主题"), L10n.text("白"), L10n.text("青"), L10n.text("金")])
+                choice(L10n.text("停留时长"), "seconds", [L10n.text("4 秒"), L10n.text("3 秒"), L10n.text("6 秒")])
               }
             }
           }
           CinematicPanel {
             VStack {
-              flag("在播放器更多菜单显示入口", "menu")
-              flag("数值变化高亮", "highlight")
+              flag(L10n.text("在播放器更多菜单显示入口"), "menu")
+              flag(L10n.text("数值变化高亮"), "highlight")
               if options.enabled("highlight") {
-                choice("高亮时长", "highlightMs", ["1 秒", "0.5 秒", "2 秒"])
+                choice(L10n.text("高亮时长"), "highlightMs", [L10n.text("1 秒"), L10n.text("0.5 秒"), L10n.text("2 秒")])
               }
               Button(L10n.text("恢复默认")) { stored = "" }.frame(minHeight: 44).accessibilityIdentifier(
                 "info-reset")

@@ -1,7 +1,7 @@
 import { curves } from '@kit.ArkUI';
 import { image } from '@kit.ImageKit';
 import { util } from '@kit.ArkTS';
-import { RustCoreBridge, MedalPalette, MpCommunityMedal } from '@moviepilot/core_rust_bridge';
+import { RustCoreBridge, MedalPalette, MpCommunityMedal, moviePilotCoreText } from '@moviepilot/core_rust_bridge';
 import {
   CinematicPanel,
   NativeAdaptiveBadge,
@@ -742,7 +742,7 @@ export struct CommunityMedal3DComponent {
       .width(Math.round(this.resolvedMedalSize() * 1.24))
       .height(Math.round(this.resolvedMedalSize() * 1.12))
 
-      Text(this.isShowingBack() ? '点击勋章翻回正面 · 拖动检视金属雕刻' : '点击勋章翻转背面 · 拖动检视金属质感')
+      Text(this.isShowingBack() ? moviePilotCoreText('点击勋章翻回正面 · 拖动检视金属雕刻') : moviePilotCoreText('点击勋章翻转背面 · 拖动检视金属质感'))
         .fontSize(this.resolvedMedalSize() < 200 ? 11 : 12)
         .fontColor(mpSecondaryText(this.isDark))
         .textAlign(TextAlign.Center)

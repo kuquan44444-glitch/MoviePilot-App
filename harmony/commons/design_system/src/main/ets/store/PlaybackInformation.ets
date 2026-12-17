@@ -1,3 +1,4 @@
+import { harmonyCoreText } from './HarmonyAppLanguage';
 /** 控件值与标签固定配对，第一档为默认值。 */
 export interface PlaybackInfoChoice {
   key: string;
@@ -126,7 +127,7 @@ export class PlaybackInformation {
     } else if (type === 0) {
       this.add('audio', '音频编码', codec, true);
       const channels = Number(desc['channel_count']);
-      if (channels > 0 && channels <= 64) { this.add('audio', '声道', channels.toString() + ' 声道', true); }
+      if (channels > 0 && channels <= 64) { this.add('audio', '声道', harmonyCoreText('%@ 声道', channels), true); }
       this.add('audio', '语言', String(desc['language'] ?? ''));
       this.measure('audio', '采样率', Number(desc['sample_rate']) / 1000, 'kHz');
       this.measure('audio', '音频码率', Number(desc['bitrate']) / 1000, 'kbps', 0);

@@ -2,7 +2,7 @@ import { common } from '@kit.AbilityKit';
 import { http } from '@kit.NetworkKit';
 import { pasteboard } from '@kit.BasicServicesKit';
 import { webview } from '@kit.ArkWeb';
-import { RustCoreBridge } from '@moviepilot/core_rust_bridge';
+import { RustCoreBridge, moviePilotCurrentLocale, moviePilotCoreText } from '@moviepilot/core_rust_bridge';
 import { HarmonyPluginNativeCapabilities } from './HarmonyPluginNativeCapabilities';
 import { HarmonyPluginVisualTokens } from './HarmonyPluginVisualTokens';
 
@@ -221,7 +221,7 @@ export class HarmonyPluginHostBridgeV2 {
       }
       case 'plugin.error': {
         const stage = typeof payload['stage'] === 'string' ? (payload['stage'] as string) : 'load';
-        const msg = typeof payload['message'] === 'string' ? (payload['message'] as string) : '插件加载失败';
+        const msg = typeof payload['message'] === 'string' ? (payload['message'] as string) : moviePilotCoreText('插件加载失败');
         const rec = typeof payload['recoverable'] === 'boolean' ? (payload['recoverable'] as boolean) : true;
         this.callbacks.onPluginError(stage, msg, rec);
         break;
@@ -349,14 +349,14 @@ export class HarmonyPluginHostBridgeV2 {
         }
         const title = typeof payload['title'] === 'string' && (payload['title'] as string).length > 0
           ? (payload['title'] as string)
-          : '请确认';
+          : moviePilotCoreText('请确认');
         const message = typeof payload['message'] === 'string' ? (payload['message'] as string) : '';
         const confirmText = typeof payload['confirmText'] === 'string' && (payload['confirmText'] as string).length > 0
           ? (payload['confirmText'] as string)
-          : '确定';
+          : moviePilotCoreText('确定');
         const cancelText = typeof payload['cancelText'] === 'string' && (payload['cancelText'] as string).length > 0
           ? (payload['cancelText'] as string)
-          : '取消';
+          : moviePilotCoreText('取消');
         const destructive = typeof payload['destructive'] === 'boolean' ? (payload['destructive'] as boolean) : false;
         this.callbacks.onConfirm({
           id: confirmId,
@@ -448,7 +448,7 @@ export class HarmonyPluginHostBridgeV2 {
     const headers: Record<string, string> = {
       'Authorization': `Bearer ${this.authToken}`,
       'Accept': 'application/json, text/plain, */*',
-      'X-MoviePilot-Locale': 'zh-CN'
+      'X-MoviePilot-Locale': moviePilotCurrentLocale()
     };
     const customHeaders = payload['headers'];
     if (customHeaders && typeof customHeaders === 'object') {

@@ -1,4 +1,4 @@
-import { MoviePilotRepository, MpCalendarEpisodeItem, MpRemoteImage, MpSubscribeItem } from '@moviepilot/core_rust_bridge';
+import { MoviePilotRepository, MpCalendarEpisodeItem, MpRemoteImage, MpSubscribeItem, moviePilotCoreText } from '@moviepilot/core_rust_bridge';
 import {
   CinematicPanel,
   HarmonyAdaptiveLayout,
@@ -82,7 +82,7 @@ export struct HarmonySubscribeCalendar {
       if (this.isCurrentLoad(repo, generation, owner)) { this.items = items; }
     } catch (error) {
       if (this.isCurrentLoad(repo, generation, owner)) {
-        this.failure = (error as Error).message || '加载日历失败，请重试';
+        this.failure = (error as Error).message || moviePilotCoreText('加载日历失败，请重试');
       }
     } finally {
       if (this.isCurrentLoad(repo, generation, owner)) { this.loading = false; }
@@ -175,7 +175,7 @@ export struct HarmonySubscribeCalendar {
     .height(48)
     .padding(0)
     .backgroundColor(Color.Transparent)
-    .accessibilityText(title)
+    .accessibilityText(harmonyText(this.locale, this.getUIContext(), title))
     .onClick(() => { this.shiftWeek(offset); })
   }
 
@@ -188,7 +188,7 @@ export struct HarmonySubscribeCalendar {
           .fontSize(15)
           .fontWeight(FontWeight.Bold)
           .fontColor(mpPrimaryText(this.isDark))
-        Text(day.weekday)
+        Text(harmonyText(this.locale, this.getUIContext(), day.weekday))
           .fontSize(11)
           .fontColor(mpSecondaryText(this.isDark))
         Circle()
@@ -205,7 +205,7 @@ export struct HarmonySubscribeCalendar {
     .backgroundColor(day.key === calendarDateKey(this.selectedDate)
       ? HarmonyThemeColors.chipFill(this.isDark) : Color.Transparent)
     .border({ width: day.key === calendarDateKey(this.selectedDate) ? 1 : 0, color: this.accentHex })
-    .accessibilityText(harmonyText(this.locale, this.getUIContext(), '%@，星期%@%@%@', `${day.key}`, `${day.weekday}`, `${this.hasEntries(day.key) ? '，有排期' : ''}`, `${day.key === calendarDateKey(this.selectedDate) ? '，已选中' : ''}`))
+    .accessibilityText(harmonyText(this.locale, this.getUIContext(), '%@，星期%@%@%@', `${day.key}`, harmonyText(this.locale, this.getUIContext(), day.weekday), this.hasEntries(day.key) ? harmonyText(this.locale, this.getUIContext(), '，有排期') : '', day.key === calendarDateKey(this.selectedDate) ? harmonyText(this.locale, this.getUIContext(), '，已选中') : ''))
     .onClick(() => { this.chooseDate(day.date); })
   }
 

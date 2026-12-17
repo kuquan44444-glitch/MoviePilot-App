@@ -1,5 +1,6 @@
 //! 原生 5 字段 Cron 表达式分析、可读描述与预设生成器（对齐 iOS NativeCron 与 cron-constructors 夹具）。
 
+use mp_core_model::{CoreLocale, localized, localized_format};
 use serde::{Deserialize, Serialize};
 
 /// Cron 表达式格式分类。
@@ -89,6 +90,64 @@ impl NativeCron {
             description_zh: desc,
             is_valid_five_field: valid,
         }
+    }
+
+    /// 分析 Cron 表达式，摘要按界面语言本地化（写入 `description_zh` 字段保持 FFI 兼容）。
+    pub fn analyze_localized(source: &str, locale: CoreLocale) -> CronSummary {
+        let mut summary = Self::analyze(source);
+        summary.description_zh = Self::localize_description(&summary.description_zh, locale);
+        summary
+    }
+
+    /// 将简体中文 Cron 摘要键转换为指定语言文案。
+    pub fn localize_description(raw: &str, locale: CoreLocale) -> String {
+        if let Some(rest) = raw.strip_prefix("自定义调度（") {
+            if let Some(count) = rest.strip_suffix(" 段）") {
+                return localized_format("自定义调度（%@ 段）", locale, &[count]);
+            }
+        }
+        if let Some(expr) = raw.strip_prefix("自定义表达式：") {
+            return localized_format("自定义表达式：%@", locale, &[expr]);
+        }
+        if let Some(rest) = raw.strip_prefix("每 ") {
+            if let Some(step) = rest.strip_suffix(" 分钟执行一次") {
+                return localized_format("每 %@ 分钟执行一次", locale, &[step]);
+            }
+            if let Some((step, min)) = rest.split_once(" 小时的第 ") {
+                if let Some(min) = min.strip_suffix(" 分执行") {
+                    return localized_format("每 %@ 小时的第 %@ 分执行", locale, &[step, min]);
+                }
+            }
+        }
+        if let Some(rest) = raw.strip_prefix("每天 ") {
+            if let Some(time) = rest.strip_suffix(" 执行") {
+                if let Some((hour, min)) = time.split_once(':') {
+                    return localized_format("每天 %@:%@ 执行", locale, &[hour, min]);
+                }
+            }
+        }
+        if let Some(rest) = raw.strip_prefix("每月最后一天 ") {
+            if let Some(time) = rest.strip_suffix(" 执行") {
+                if let Some((hour, min)) = time.split_once(':') {
+                    return localized_format("每月最后一天 %@:%@ 执行", locale, &[hour, min]);
+                }
+            }
+        }
+        if let Some(rest) = raw.strip_prefix("分:") {
+            let fields: Vec<&str> = rest.split(' ').collect();
+            if fields.len() == 5 {
+                let values: Vec<&str> = fields
+                    .iter()
+                    .map(|field| field.split_once(':').map(|(_, value)| value).unwrap_or(field))
+                    .collect();
+                return localized_format(
+                    "分:%@ 时:%@ 日:%@ 月:%@ 周:%@",
+                    locale,
+                    &[values[0], values[1], values[2], values[3], values[4]],
+                );
+            }
+        }
+        localized(raw, locale).to_string()
     }
 
     fn valid_token(tok: &str, min: i32, max: i32, allow_last: bool) -> bool {
@@ -215,6 +274,11 @@ mod tests {
 
         let last_day = NativeCron::analyze("0 0 last * *");
         assert!(last_day.is_valid_five_field);
+
+        let localized = NativeCron::analyze_localized("*/15 * * * *", CoreLocale::En);
+        assert_eq!(localized.description_zh, "Runs every 15 minutes");
+        let daily = NativeCron::analyze_localized("30 9 * * *", CoreLocale::Vi);
+        assert_eq!(daily.description_zh, "Chạy hằng ngày lúc 09:30");
 
         let amb = NativeCron::analyze("0 9 * * 1-5");
         assert!(amb.has_ambiguous_weekday);

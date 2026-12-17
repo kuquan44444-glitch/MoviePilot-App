@@ -49,7 +49,7 @@ export function availableStorageCatalogForAdd(
 
 /** 生成不与已有存储重名的默认名称（`<base>`、`<base> 2`、`<base> 3`...）。 */
 export function generateUniqueStorageName(baseName: string, existing: MpAdminStorageConfig[]): string {
-  const cleanBase = baseName.trim().length > 0 ? baseName.trim() : '存储';
+  const cleanBase = baseName.trim().length > 0 ? baseName.trim() : moviePilotCoreText('存储');
   const used = new Set<string>();
   for (let i = 0; i < existing.length; i++) {
     used.add(existing[i].name.trim().toLowerCase());

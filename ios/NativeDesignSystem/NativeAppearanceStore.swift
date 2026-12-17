@@ -13,9 +13,9 @@ enum NativeAppearanceMode: String, CaseIterable, Identifiable {
 
   var title: String {
     switch self {
-    case .dark: "深色"
-    case .light: "浅色"
-    case .system: "跟随系统"
+    case .dark: L10n.text("深色")
+    case .light: L10n.text("浅色")
+    case .system: L10n.text("跟随系统")
     }
   }
 
@@ -57,12 +57,12 @@ enum NativeBackgroundPreset: String, CaseIterable, Identifiable {
 
   var title: String {
     switch self {
-    case .cinematic: "星夜紫玫"
-    case .ocean: "深海极光"
-    case .forest: "静谧松林"
-    case .amber: "暖阳琥珀"
-    case .graphite: "极简石墨"
-    case .custom: "自定义"
+    case .cinematic: L10n.text("星夜紫玫")
+    case .ocean: L10n.text("深海极光")
+    case .forest: L10n.text("静谧松林")
+    case .amber: L10n.text("暖阳琥珀")
+    case .graphite: L10n.text("极简石墨")
+    case .custom: L10n.text("自定义")
     }
   }
 
@@ -110,12 +110,12 @@ enum NativeAccentPreset: String, CaseIterable, Identifiable {
 
   var title: String {
     switch self {
-    case .violet: "星耀紫"
-    case .azure: "极光蓝"
-    case .emerald: "翡翠绿"
-    case .rose: "珊瑚粉"
-    case .amber: "琥珀金"
-    case .custom: "自定义"
+    case .violet: L10n.text("星耀紫")
+    case .azure: L10n.text("极光蓝")
+    case .emerald: L10n.text("翡翠绿")
+    case .rose: L10n.text("珊瑚粉")
+    case .amber: L10n.text("琥珀金")
+    case .custom: L10n.text("自定义")
     }
   }
 
@@ -276,7 +276,7 @@ final class NativeAppearanceStore: ObservableObject {
   /// 当前外观概要文案，供设置列表副标题展示。
   func summaryText(language: AppLanguage = .current) -> String {
     let modeName = L10n.text(mode.title, language: language)
-    let color = mode != .light && pureBlackDark ? "OLED 纯黑" : backgroundPreset.title
+    let color = mode != .light && pureBlackDark ? L10n.text("OLED 纯黑") : backgroundPreset.title
     return "\(modeName) · \(L10n.text(color, language: language))"
   }
 

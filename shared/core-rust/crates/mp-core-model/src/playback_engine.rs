@@ -52,6 +52,11 @@ impl ResolvedPlaybackEngine {
             (PlatformKind::Harmony, Self::Legacy) => "AVPlayer 原生",
         }
     }
+
+    /// 返回按界面语言本地化的内核名称。
+    pub fn display_label(self, platform: PlatformKind, locale: crate::locale::CoreLocale) -> &'static str {
+        crate::locale::localized(self.display_label_zh(platform), locale)
+    }
 }
 
 /// 解码模式。

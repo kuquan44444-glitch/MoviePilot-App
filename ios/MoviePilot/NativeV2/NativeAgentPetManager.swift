@@ -363,7 +363,7 @@ final class NativeAgentPetStore: ObservableObject {
       }
       return true
     } catch {
-      lastFailureMessage = "保存助手形象失败，请稍后重试。"
+      lastFailureMessage = L10n.text("保存助手形象失败，请稍后重试。")
       return false
     }
   }
@@ -371,7 +371,7 @@ final class NativeAgentPetStore: ObservableObject {
   /// 记录插件助手运行失败并提示已回退到内置助手。
   func markFailed(_ pet: NativeAgentPetDeclaration, reason: String) {
     failedIDs.insert(pet.id)
-    lastFailureMessage = "\(pet.name) 加载失败（\(reason)），已回退内置机器人。"
+    lastFailureMessage = L10n.format("%@ 加载失败（%@），已回退内置机器人。", "\(pet.name)", "\(reason)")
   }
 
   // MARK: - Network
@@ -569,7 +569,7 @@ struct NativeAgentPetPickerSheet: View {
               HStack(spacing: 8) {
                 Image(systemName: "exclamationmark.triangle.fill")
                   .foregroundStyle(NativeTheme.warning)
-                Text(err)
+                Text(L10n.text(err))
                   .font(.footnote)
                   .foregroundStyle(.primary.opacity(0.88))
               }
@@ -580,10 +580,10 @@ struct NativeAgentPetPickerSheet: View {
             }
 
             // 1. 跟随默认 / 内置机器人
-            sectionHeader("基础形象")
+            sectionHeader(L10n.text("基础形象"))
             VStack(spacing: 10) {
               if !petStore.adminDefaultPetID.isEmpty {
-                let defaultName = petStore.adminDefaultDeclaration?.name ?? "内置机器人"
+                let defaultName = petStore.adminDefaultDeclaration?.name ?? L10n.text("内置机器人")
                 petOptionCard(
                   title: L10n.format("跟随默认（%@）", "\(defaultName)"),
                   subtitle: L10n.text("使用管理员配置的默认助手形象"),
@@ -635,7 +635,7 @@ struct NativeAgentPetPickerSheet: View {
 
             // 2. 已安装插件提供的全部形象（如 AgentPets：小映、奶龙、助手、天照、放映猫、自定义素材包等）
             HStack {
-              sectionHeader("插件形象（\(petStore.declarations.count)）")
+              sectionHeader(L10n.format("插件形象（%@）", "\(petStore.declarations.count)"))
               Spacer()
               Button {
                 petStore.refresh(clearFailures: true)
@@ -686,7 +686,7 @@ struct NativeAgentPetPickerSheet: View {
                     title: pet.displayName,
                     subtitle: (pet.displayDescription?.isEmpty == false
                       ? pet.displayDescription! : pet.resolvedPluginName),
-                    badge: isFailed ? "加载异常·保存重试" : (pet.isStageMode ? "全屏舞台" : "悬浮形象"),
+                    badge: isFailed ? L10n.text("加载异常·保存重试") : (pet.isStageMode ? L10n.text("全屏舞台") : L10n.text("悬浮形象")),
                     isSelected: isSelected,
                     leading: {
                       NativeAgentPetThumbnailView(
@@ -726,7 +726,7 @@ struct NativeAgentPetPickerSheet: View {
               }
             }
           } label: {
-            Text(petStore.isSaving ? "保存中…" : "保存")
+            Text(petStore.isSaving ? L10n.text("保存中…") : L10n.text("保存"))
               .fontWeight(.semibold)
           }
           .tint(.primary)
@@ -767,7 +767,7 @@ struct NativeAgentPetPickerSheet: View {
 
   /// 构建助手选择列表中的分组标题。
   private func sectionHeader(_ text: String) -> some View {
-    Text(text)
+    Text(L10n.text(text))
       .font(.footnote.weight(.semibold))
       .foregroundStyle(.secondary)
       .padding(.leading, 4)
@@ -788,11 +788,11 @@ struct NativeAgentPetPickerSheet: View {
         leading()
         VStack(alignment: .leading, spacing: 4) {
           HStack(spacing: 6) {
-            Text(title)
+            Text(L10n.text(title))
               .font(.subheadline.weight(.semibold))
               .foregroundStyle(.primary)
               .lineLimit(1)
-            Text(badge)
+            Text(L10n.text(badge))
               .font(.caption2.weight(.semibold))
               .foregroundStyle(isSelected ? appearance.accentColor : .secondary)
               .padding(.horizontal, 6)
@@ -802,7 +802,7 @@ struct NativeAgentPetPickerSheet: View {
                 in: Capsule()
               )
           }
-          Text(subtitle)
+          Text(L10n.text(subtitle))
             .font(.caption)
             .foregroundStyle(.secondary)
             .lineLimit(2)

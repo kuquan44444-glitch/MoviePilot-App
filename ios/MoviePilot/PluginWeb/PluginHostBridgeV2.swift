@@ -319,7 +319,7 @@ final class PluginHostBridgeV2: NSObject, WKScriptMessageHandler {
 
     case "plugin.error":
       let stage = payload["stage"] as? String ?? "load"
-      let msg = payload["message"] as? String ?? "插件加载失败"
+      let msg = payload["message"] as? String ?? L10n.text("插件加载失败")
       let recoverable = (payload["recoverable"] as? Bool) ?? true
       onPluginError?(stage, msg, recoverable)
 

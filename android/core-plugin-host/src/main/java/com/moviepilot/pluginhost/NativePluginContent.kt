@@ -1,5 +1,6 @@
 package com.moviepilot.pluginhost
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -51,7 +52,7 @@ internal fun mergeNativePluginTextProps(parent: JsonObject, child: JsonObject): 
 
 /** 将受限 HTML 转为文本片段；丢弃执行型子树，显式标明超限/非文本图片，不把 HTML 交给 WebView。 */
 internal fun parseNativePluginHtml(html: String, base: JsonObject = JsonObject(emptyMap())): List<NativePluginTextRun> {
-    if (html.length > 131072) return listOf(NativePluginTextRun("HTML内容超过显示上限，请在网页版查看", base, "span"))
+    if (html.length > 131072) return listOf(NativePluginTextRun(moviePilotCoreText("HTML内容超过显示上限，请在网页版查看"), base, "span"))
     val clean = html.replace(Regex("<(script|style|iframe|object)\\b[^>]*>[\\s\\S]*?</\\1\\s*>", RegexOption.IGNORE_CASE), "")
     val stack = mutableListOf("span" to base)
     val runs = mutableListOf<NativePluginTextRun>()
@@ -69,7 +70,7 @@ internal fun parseNativePluginHtml(html: String, base: JsonObject = JsonObject(e
                 if (tag in setOf("p", "div", "li")) runs += NativePluginTextRun("\n", stack.last().second, "span")
             } else if (tag !in hiddenTags) {
                 if (tag == "br") runs += NativePluginTextRun("\n", stack.last().second, "span")
-                else if (tag == "img") runs += NativePluginTextRun("[HTML图片，请在网页版查看]", stack.last().second, "span")
+                else if (tag == "img") runs += NativePluginTextRun(moviePilotCoreText("[HTML图片，请在网页版查看]"), stack.last().second, "span")
                 else if (!raw.endsWith("/>")) {
                     val values = htmlAttribute.findAll(raw).map { it.groupValues[1].lowercase() to (it.groupValues[2].ifEmpty { it.groupValues[3] }) }.toMap()
                     val extra = when (tag) { "b", "strong" -> "font-weight:700"; "i", "em" -> "font-style:italic"; "u" -> "text-decoration:underline"; "small" -> "font-size:.8em"; else -> "" }
@@ -82,7 +83,7 @@ internal fun parseNativePluginHtml(html: String, base: JsonObject = JsonObject(e
                 }
             }
         }
-        if (runs.size >= 2048) return runs + NativePluginTextRun("\n内容过长，请在网页版查看剩余文字", base, "span")
+        if (runs.size >= 2048) return runs + NativePluginTextRun(moviePilotCoreText("\n内容过长，请在网页版查看剩余文字"), base, "span")
     }
     return runs.filter { it.text.isNotEmpty() }
 }

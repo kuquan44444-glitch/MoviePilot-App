@@ -67,6 +67,12 @@ impl PasskeyErrorCode {
         }
     }
 
+    /// 返回按界面语言本地化的用户提示（取消时为 `None`）。
+    pub fn message(self, locale: crate::locale::CoreLocale) -> Option<&'static str> {
+        self.message_zh()
+            .map(|key| crate::locale::localized(key, locale))
+    }
+
     fn from_callback_error(raw: &str) -> Option<Self> {
         match raw {
             "canceled" => Some(Self::Canceled),

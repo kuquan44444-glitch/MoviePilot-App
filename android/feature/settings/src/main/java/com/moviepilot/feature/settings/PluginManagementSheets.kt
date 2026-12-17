@@ -2,6 +2,7 @@
 
 package com.moviepilot.feature.settings
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import android.content.Intent
 import android.net.Uri
@@ -58,7 +59,7 @@ private fun PluginExternalLink(title: String, rawUrl: String?) {
     val url = safePluginExternalUrl(rawUrl) ?: return
     TextButton(onClick = {
         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
-    }) { Text(title) }
+    }) { Text(moviePilotText(title)) }
 }
 
 /** 原生关于与只读版本历史，详情失败仍保留卡片已有基本信息。 */
@@ -84,11 +85,11 @@ private fun PluginAboutSheet(
         try {
             repository.fetchPluginAbout(plugin.id, plugin.repoUrl, plugin.installed, sourcePluginId = pluginManagementSourceId(plugin))
                 .onSuccess { about = it }
-                .onFailure { error = it.message ?: "插件详情读取失败" }
+                .onFailure { error = it.message ?: moviePilotCoreText("插件详情读取失败") }
             if (historyOnly) {
                 repository.fetchPluginReleases(plugin.id, plugin.repoUrl, force = true)
                     .onSuccess { releases = it }
-                    .onFailure { releaseError = it.message ?: "版本清单读取失败" }
+                    .onFailure { releaseError = it.message ?: moviePilotCoreText("版本清单读取失败") }
             }
         } finally { loading = false }
     }
@@ -106,7 +107,7 @@ private fun PluginAboutSheet(
     NativeGlassSheet(onDismissRequest = onDismiss) {
         LazyColumn(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
-                Text(if (historyOnly) "版本历史 · ${plugin.displayName}" else "关于 · ${plugin.displayName}", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
+                Text(if (historyOnly) moviePilotText("版本历史 · %@", plugin.displayName) else moviePilotText("关于 · %@", plugin.displayName), fontSize = 19.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
             }
             if (!historyOnly) {
                 item {
@@ -125,7 +126,7 @@ private fun PluginAboutSheet(
                         }
                     }
                 }
-                if (plugin.displayLabels.isNotEmpty()) item { Text("标签：${plugin.displayLabels.joinToString(" · ")}", color = colors.textSecondary) }
+                if (plugin.displayLabels.isNotEmpty()) item { Text(moviePilotText("标签：%@", plugin.displayLabels.joinToString) · ")}", color = colors.textSecondary) }
                 item {
                     Column {
                         PluginExternalLink("使用说明", about?.readmeUrl ?: plugin.readmeUrl)
@@ -144,7 +145,7 @@ private fun PluginAboutSheet(
                     SelectionContainer {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(version, fontWeight = FontWeight.Bold, color = colors.accent)
-                            Text(history[version].orEmpty().ifBlank { "此版本未提供更新说明" }, color = colors.textSecondary, fontSize = 13.sp)
+                            Text(history[version].orEmpty().ifBlank { moviePilotText("此版本未提供更新说明") }, color = colors.textSecondary, fontSize = 13.sp)
                         }
                     }
                 }
@@ -170,7 +171,7 @@ private fun PluginCloneSheet(
     val canManage = (session as? SessionState.Authenticated)?.identity?.isSuperuser == true && session === originalSession
     val isClone = plugin.isInstance || (plugin.sourcePluginId.isNotBlank() && !plugin.sourcePluginId.equals(plugin.id, ignoreCase = true))
     var suffix by remember { mutableStateOf("") }
-    var name by remember { mutableStateOf("${plugin.name} 分身") }
+    var name by remember { mutableStateOf(moviePilotCoreText("%@ 分身", plugin.name)) }
     var description by remember { mutableStateOf(plugin.desc) }
     var icon by remember { mutableStateOf("") }
     var restorePrevious by remember { mutableStateOf(true) }
@@ -192,7 +193,7 @@ private fun PluginCloneSheet(
                 icon = ""
                 restorePrevious = true
             } else if (restoredInstanceId != null) {
-                name = "${plugin.name} 分身"
+                name = moviePilotCoreText("%@ 分身", plugin.name)
                 description = plugin.desc
                 icon = ""
                 restorePrevious = true
@@ -207,7 +208,7 @@ private fun PluginCloneSheet(
         try {
             repository.fetchPluginRestorableInstances(plugin.id)
                 .onSuccess { restorable = it }
-                .onFailure { loadError = it.message ?: "可恢复实例读取失败" }
+                .onFailure { loadError = it.message ?: moviePilotCoreText("可恢复实例读取失败") }
         } finally { loading = false }
     }
     LaunchedEffect(plugin.id) { if (!isClone) loadRestorable() }
@@ -219,7 +220,7 @@ private fun PluginCloneSheet(
             } else if (completed != null) {
                 item {
                     val result = completed!!
-                    Text(if (result.partialSuccess) "分身已创建，但运行时补挂未全部完成。请到实例管理检查，不要重复提交。" else "分身操作成功", color = if (result.partialSuccess) colors.warning else colors.success)
+                    Text(if (result.partialSuccess) moviePilotText("分身已创建，但运行时补挂未全部完成。请到实例管理检查，不要重复提交。") else moviePilotText("分身操作成功"), color = if (result.partialSuccess) colors.warning else colors.success)
                     Text(moviePilotText("实例 ID：%@", "${result.instanceId}"), color = colors.textPrimary)
                     if (result.message.isNotBlank()) Text(result.message, color = colors.textSecondary)
                     TextButton(onClick = onDismiss) { Text(moviePilotText("关闭")) }
@@ -310,7 +311,7 @@ private fun PluginCloneSheet(
                                             onChanged()
                                         }.onFailure {
                                             if (repository.session.value !== originalSession) return@onFailure
-                                            error = it.message ?: "分身操作失败"
+                                            error = it.message ?: moviePilotText("分身操作失败")
                                             fieldErrors = (it as? PluginApiException)?.fieldErrors.orEmpty()
                                         }
                                     } finally { busy = false }
@@ -318,7 +319,7 @@ private fun PluginCloneSheet(
                             }
                         },
                     ) {
-                        Text(if (busy) "正在处理…" else if (matched != null) "恢复分身" else "创建分身")
+                        Text(if (busy) moviePilotText("正在处理…") else if (matched != null) moviePilotText("恢复分身") else moviePilotText("创建分身"))
                     }
                 }
             }

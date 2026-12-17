@@ -1,5 +1,6 @@
 package com.moviepilot.media
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Request
 
@@ -31,7 +32,7 @@ internal fun stopEmbyEncodingRequest(activeUrl: String): Request? {
 
 /** 直连视频的输出上限。 */
 internal enum class EmbyQuality(val label: String, val height: Int, val mbps: Int) {
-    ORIGINAL("原画", 0, 0),
+    ORIGINAL(moviePilotCoreText("原画"), 0, 0),
     FULL_HD("1080p · 8 Mbps", 1080, 8),
     HD("720p · 4 Mbps", 720, 4),
     SD("480p · 2 Mbps", 480, 2),

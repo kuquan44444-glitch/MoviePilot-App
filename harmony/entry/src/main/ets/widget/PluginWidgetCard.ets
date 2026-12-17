@@ -502,7 +502,7 @@ struct PluginWidgetCard {
       .width('100%')
 
       if (this.statusText.length > 0) {
-        Text(this.statusText)
+        Text(moviePilotCoreText(this.statusText))
           .fontSize(11)
           .fontColor($r('sys.color.font_secondary'))
           .maxLines(2)

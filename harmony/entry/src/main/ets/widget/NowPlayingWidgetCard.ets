@@ -236,7 +236,7 @@ struct NowPlayingWidgetCard {
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
         if (this.statusText.length > 0) {
-          Text(this.statusText)
+          Text(moviePilotCoreText(this.statusText))
             .fontSize(10)
             .fontColor($r('sys.color.font_secondary'))
             .maxLines(1)
@@ -279,7 +279,7 @@ struct NowPlayingWidgetCard {
               .maxLines(1)
               .textOverflow({ overflow: TextOverflow.Ellipsis })
             if (this.statusText.length > 0) {
-              Text(this.statusText)
+              Text(moviePilotCoreText(this.statusText))
                 .fontSize(10)
                 .fontColor($r('sys.color.font_secondary'))
                 .maxLines(1)
@@ -383,7 +383,7 @@ struct NowPlayingWidgetCard {
             .textOverflow({ overflow: TextOverflow.Ellipsis })
             .width('100%')
           if (this.statusText.length > 0) {
-            Text(this.statusText)
+            Text(moviePilotCoreText(this.statusText))
               .fontSize(10)
               .fontColor($r('sys.color.font_secondary'))
               .maxLines(1)

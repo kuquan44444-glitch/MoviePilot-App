@@ -25,7 +25,7 @@ final class CloudflareAccessAuthManager: NSObject {
       case .cancelled:
         return L10n.text("已取消 Cloudflare Access 认证。")
       case .callbackInvalid(let detail):
-        return detail.isEmpty ? "Cloudflare Access 回调校验失败，请重试。" : detail
+        return detail.isEmpty ? L10n.text("Cloudflare Access 回调校验失败，请重试。") : detail
       case .tokenExchangeFailed:
         return L10n.text("未能换取 Cloudflare Access 访问令牌，请重试。")
       }

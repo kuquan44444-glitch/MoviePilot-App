@@ -1,5 +1,6 @@
 package com.moviepilot.media.subtitle
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.graphics.fonts.FontStyle
 import android.graphics.fonts.SystemFonts
 import android.util.Log
@@ -87,8 +88,8 @@ internal object MpvSubtitleFontFallback {
 
     /** 同目录原子替换；失败保留原文件，不写入系统目录，不改变源字体。 */
     internal fun install(configDir: File, font: File): File {
-        require(isReadable(font)) { "系统字幕字体不可读" }
-        check(configDir.isDirectory || configDir.mkdirs()) { "MPV 字体配置目录不可写" }
+        require(isReadable(font)) { moviePilotCoreText("系统字幕字体不可读") }
+        check(configDir.isDirectory || configDir.mkdirs()) { moviePilotCoreText("MPV 字体配置目录不可写") }
         val target = File(configDir, FALLBACK_NAME).toPath()
         val source = font.toPath().toAbsolutePath()
         if (Files.isSymbolicLink(target) && Files.readSymbolicLink(target) == source) {

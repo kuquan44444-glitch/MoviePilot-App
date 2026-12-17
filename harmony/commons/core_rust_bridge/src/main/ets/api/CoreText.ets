@@ -9,10 +9,22 @@
 export type MoviePilotCoreTextResolver = (key: string, args: (string | number)[]) => string;
 
 let coreTextResolver: MoviePilotCoreTextResolver | null = null;
+let coreLocaleTag: string = 'zh-CN';
 
-/** 注册或替换当前语言的解析器，主窗口重建时由 entry 层再次调用。 */
-export function registerMoviePilotCoreText(resolver: MoviePilotCoreTextResolver): void {
+/** 注册或替换当前语言的解析器，主窗口/卡片 Ability 重建时由 entry 层再次调用。 */
+export function registerMoviePilotCoreText(resolver: MoviePilotCoreTextResolver, localeTag: string = 'zh-CN'): void {
   coreTextResolver = resolver;
+  setMoviePilotLocale(localeTag);
+}
+
+/** 更新当前界面语言标识，供插件宿主、通知与格式化代码共用，避免写死中文。 */
+export function setMoviePilotLocale(localeTag: string): void {
+  coreLocaleTag = localeTag === 'zh-TW' || localeTag === 'en-US' || localeTag === 'vi-VN' ? localeTag : 'zh-CN';
+}
+
+/** 当前界面语言标识（未注册时为简体中文回退）。 */
+export function moviePilotCurrentLocale(): string {
+  return coreLocaleTag;
 }
 
 /** 无资源时的占位符填充：%@ 与 %d 按序消费参数，%% 还原为 %。 */

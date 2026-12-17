@@ -1,5 +1,6 @@
 package com.moviepilot.media
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.app.PendingIntent
 import android.content.ComponentName
 import android.content.Context
@@ -128,7 +129,7 @@ private class CoilMediaBitmapLoader(
             if (bmp != null) {
                 future.set(bmp)
             } else {
-                future.setException(IllegalArgumentException("封面字节解码失败"))
+                future.setException(IllegalArgumentException(moviePilotCoreText("封面字节解码失败")))
             }
         }
         return future
@@ -149,7 +150,7 @@ private class CoilMediaBitmapLoader(
             if (result != null) {
                 future.set(result)
             } else {
-                future.setException(IllegalStateException("无法加载媒体封面: $uri"))
+                future.setException(IllegalStateException(moviePilotCoreText("无法加载媒体封面: %@", uri)))
             }
         }
         return future

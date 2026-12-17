@@ -4,6 +4,7 @@
 pub mod audio_metadata;
 pub mod cloudflare_oauth;
 pub mod danmaku;
+pub mod locale;
 pub mod deep_link;
 pub mod markdown;
 pub mod medals;
@@ -31,6 +32,7 @@ pub use danmaku::{
     normalize_danmaku_query_title, prepare_danmaku_timeline, prepare_danmaku_timeline_json,
 };
 pub use deep_link::{AppDeepLink, PlayableMediaFormat, PlayableMediaKind, StrmStreamSpec};
+pub use locale::{CoreLocale, localized, localized_format};
 pub use markdown::{AgentMarkdownParser, MarkdownBlock, MarkdownBlockKind};
 pub use medals::{CommunityMedalPalette, CommunityMedalsModel};
 pub use passkey::{

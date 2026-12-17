@@ -1,5 +1,6 @@
 package com.moviepilot.media
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import android.app.PendingIntent
@@ -99,7 +100,7 @@ fun ExternalPlayerPicker(
                 null
             }
             if (!ExternalPlayerLauncher.launchChooser(context, url, request.title, request.isAudio, callback)) {
-                onFallback("未找到可用的外部播放器，已回落 App 内播放")
+                onFallback(moviePilotCoreText("未找到可用的外部播放器，已回落 App 内播放"))
                 return
             }
             handedOff = true
@@ -107,7 +108,7 @@ fun ExternalPlayerPicker(
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
-            onFallback("该片源暂无法外部播放，已回落 App 内播放")
+            onFallback(moviePilotCoreText("该片源暂无法外部播放，已回落 App 内播放"))
         } finally {
             if (!handedOff) session?.let { ExternalPlaybackService.stopIfMatching(context, it) }
             isPreparing = false
@@ -137,8 +138,8 @@ fun ExternalPlayerPicker(
                 OutlinedButton(
                     modifier = Modifier.fillMaxWidth(),
                     onClick = { scope.launch { prepareAndLaunch() } },
-                ) { Text(if (prefs.preferredExternalPlayer.isBlank()) "继续到系统选择器" else "重新选择播放器") }
-                TextButton(onClick = { onFallback("已改用 App 内播放") }) { Text(strings.text("改用 App 内播放")) }
+                ) { Text(if (prefs.preferredExternalPlayer.isBlank()) moviePilotText("继续到系统选择器") else moviePilotText("重新选择播放器")) }
+                TextButton(onClick = { onFallback(moviePilotCoreText("已改用 App 内播放")) }) { Text(strings.text("改用 App 内播放")) }
             }
         }
     }

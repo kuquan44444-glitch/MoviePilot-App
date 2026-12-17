@@ -417,6 +417,8 @@ export class HarmonyAppearanceStore {
     snap['animateBg'] = AppStorage.get<boolean>(HarmonyAppearanceStore.KEY_ANIMATE_BG) ?? true;
     snap['showAiMascot'] = AppStorage.get<boolean>(HarmonyAppearanceStore.KEY_SHOW_AI_MASCOT) ?? true;
     snap['instanceLocales'] = AppStorage.get<string>(HarmonyAppearanceStore.KEY_SAVED_LOCALES) ?? '{}';
+    // 有效语言供 FormExtensionAbility 卡片进程读取（无 AppStorage 实例上下文）。
+    snap['effectiveLocale'] = AppStorage.get<string>(HarmonyAppearanceStore.KEY_LOCALE) ?? 'zh-CN';
     const pendingLocale = AppStorage.get<string>(HarmonyAppearanceStore.KEY_PENDING_LOCALE) ?? '';
     if (pendingLocale.length > 0) { snap['pendingLocale'] = pendingLocale; }
     const legacyLocale = AppStorage.get<string>(HarmonyAppearanceStore.KEY_LEGACY_LOCALE) ?? '';

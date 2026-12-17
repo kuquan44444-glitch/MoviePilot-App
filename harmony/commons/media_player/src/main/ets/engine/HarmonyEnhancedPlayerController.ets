@@ -1,3 +1,4 @@
+import { moviePilotCoreText } from '@moviepilot/core_rust_bridge';
 import { PlaybackInformation } from '@moviepilot/design_system';
 import {
   IjkMediaPlayer,
@@ -305,8 +306,8 @@ export class HarmonyEnhancedPlayerController {
       const codecs = player.getMediaInfo() as Record<string, Object>;
       const video = String(codecs['videoDecoder'] ?? '').split(',').pop() ?? '';
       const audio = String(codecs['audioDecoder'] ?? '').split(',').pop() ?? '';
-      info.add('video', '视频编码', video.toUpperCase(), true);
-      info.add('audio', '音频编码', audio.toUpperCase(), true);
+      info.add('video', moviePilotCoreText('视频编码'), video.toUpperCase(), true);
+      info.add('audio', moviePilotCoreText('音频编码'), audio.toUpperCase(), true);
     } catch { /* 部分流没有编码信息。 */ }
     try {
       info.measure('realtime', '输出帧率', player.getVideoOutputFramesPerSecond(), 'fps', 2);

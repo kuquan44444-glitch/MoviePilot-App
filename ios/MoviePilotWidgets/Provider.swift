@@ -171,30 +171,30 @@ enum WidgetSample {
     switch content {
     case .downloads:
       values = [
-        ("downloadSpeed", "下载速度", "2.4 MB/s", "download"),
-        ("uploadSpeed", "上传速度", "680 KB/s", "upload"),
-        ("freeSpace", "剩余空间", "2.8 TB", "storage"),
-        ("count", "数量", "6", "items"),
-        ("statedownloading", "下载中", "4", "download"), ("statepaused", "已暂停", "2", "clock"),
+        ("downloadSpeed", L10n.text("下载速度"), "2.4 MB/s", "download"),
+        ("uploadSpeed", L10n.text("上传速度"), "680 KB/s", "upload"),
+        ("freeSpace", L10n.text("剩余空间"), "2.8 TB", "storage"),
+        ("count", L10n.text("数量"), "6", "items"),
+        ("statedownloading", L10n.text("下载中"), "4", "download"), ("statepaused", L10n.text("已暂停"), "2", "clock"),
       ]
     case .overview:
       values = [
-        ("cpu", "CPU 占用", "24.5%", "cpu"), ("memory", "内存占用", "62.8%", "memory"),
-        ("networkDownload", "网络接收", "2.4 MB/s", "download"),
-        ("networkUpload", "网络发送", "680 KB/s", "upload"),
-        ("memoryUsed", "已用内存", "10.0 GB", "memory"), ("memoryTotal", "总内存", "16.0 GB", "memory"),
+        ("cpu", L10n.text("CPU 占用"), "24.5%", "cpu"), ("memory", L10n.text("内存占用"), "62.8%", "memory"),
+        ("networkDownload", L10n.text("网络接收"), "2.4 MB/s", "download"),
+        ("networkUpload", L10n.text("网络发送"), "680 KB/s", "upload"),
+        ("memoryUsed", L10n.text("已用内存"), "10.0 GB", "memory"), ("memoryTotal", L10n.text("总内存"), "16.0 GB", "memory"),
       ]
     case .imports:
       values = [
-        ("count", "数量", "3,428", "items"), ("typeMOVIE", "电影", "1,280", "movie"),
-        ("typeTV", "电视剧", "2,080", "television"), ("typeMUSIC", "音乐", "68", "music"),
+        ("count", L10n.text("数量"), "3,428", "items"), ("typeMOVIE", L10n.text("电影"), "1,280", "movie"),
+        ("typeTV", L10n.text("电视剧"), "2,080", "television"), ("typeMUSIC", L10n.text("音乐"), "68", "music"),
       ]
     default:
       values = [
-        ("count", "数量", "42", "items"), ("typeMOVIE", "电影", "12", "movie"),
-        ("typeTV", "电视剧", "24", "television"), ("typeMUSIC", "音乐", "6", "music"),
-        ("stateN", "未开始", "6", "clock"), ("stateR", "订阅中", "28", "download"),
-        ("stateS", "已暂停", "6", "clock"), ("stateP", "待定", "2", "clock"),
+        ("count", L10n.text("数量"), "42", "items"), ("typeMOVIE", L10n.text("电影"), "12", "movie"),
+        ("typeTV", L10n.text("电视剧"), "24", "television"), ("typeMUSIC", L10n.text("音乐"), "6", "music"),
+        ("stateN", L10n.text("未开始"), "6", "clock"), ("stateR", L10n.text("订阅中"), "28", "download"),
+        ("stateS", L10n.text("已暂停"), "6", "clock"), ("stateP", L10n.text("待定"), "2", "clock"),
       ]
     }
     return values.map { ["id": $0.0, "title": $0.1, "value": $0.2, "icon": $0.3] }
@@ -203,16 +203,16 @@ enum WidgetSample {
   /// 仅在大卡片展示示例名称和来源进度，概览没有媒体明细。
   private static func items(content: WidgetContent) -> [[String: Any]] {
     guard content != .overview else { return [] }
-    let titles = ["人生切割术", "地球脉动", "星际穿越", "蓝色星球", "流浪地球 2", "随机存取记忆"]
+    let titles = [L10n.text("人生切割术"), L10n.text("地球脉动"), L10n.text("星际穿越"), L10n.text("蓝色星球"), L10n.text("流浪地球 2"), L10n.text("随机存取记忆")]
     return titles.enumerated().map { index, title in
       var item: [String: Any] = ["id": "sample-\(index)", "title": title]
       if content == .downloads {
-        item["subtitle"] = index == 0 ? "S02E07 · 1.2 MB/s · 剩余 14 分钟" : "680 KB/s · 剩余 26 分钟"
+        item["subtitle"] = index == 0 ? L10n.text("S02E07 · 1.2 MB/s · 剩余 14 分钟") : L10n.text("680 KB/s · 剩余 26 分钟")
         item["progress"] = Double(index + 1) / 7
       } else if content == .imports {
-        item["subtitle"] = index == 0 ? "2025 · 电视剧 · S02 · E07 · 今天 09:30" : "电影 · 今天 08:20"
+        item["subtitle"] = index == 0 ? L10n.text("2025 · 电视剧 · S02 · E07 · 今天 09:30") : L10n.text("电影 · 今天 08:20")
       } else {
-        item["subtitle"] = index < 2 ? "电视剧 · S02 · 7/10 集 · WEB-DL · 2160p" : "电影 · 2160p · 订阅中"
+        item["subtitle"] = index < 2 ? L10n.text("电视剧 · S02 · 7/10 集 · WEB-DL · 2160p") : L10n.text("电影 · 2160p · 订阅中")
         if index < 2 { item["progress"] = 0.7 }
       }
       return item
@@ -225,7 +225,7 @@ enum WidgetSample {
     let owner = String(repeating: "a", count: 32)
     let profile = try? WidgetProfile(
       id: UUID(uuidString: "00000000-0000-4000-8000-000000000001") ?? UUID(), instanceId: UUID(),
-      owner: owner, name: "我的 MoviePilot", address: ServerAddress("https://example.invalid/"),
+      owner: owner, name: L10n.text("我的 MoviePilot"), address: ServerAddress("https://example.invalid/"),
       registrationId: UUID(), credentialExpiresAt: now.timeIntervalSince1970 + 86_400)
     let data: [String: Any] = [
       "version": 1, "owner": owner, "generatedAt": now.timeIntervalSince1970,
@@ -311,11 +311,11 @@ enum NowPlayingWidgetSample {
     let snap = NowPlayingWidgetSnapshot(
       active: true,
       pluginId: "MusicPlayer",
-      pluginName: "云音播控",
-      title: "星河漫游指南",
+      pluginName: L10n.text("云音播控"),
+      title: L10n.text("星河漫游指南"),
       artist: "MoviePilot Studio",
       album: "Midnight Odyssey",
-      lyrics: "穿过静谧星海，听见光年的回响\n在夜色尽头点亮下一段航程\n每一帧旋律都与光影同行",
+      lyrics: L10n.text("穿过静谧星海，听见光年的回响\n在夜色尽头点亮下一段航程\n每一帧旋律都与光影同行"),
       artworkFileName: "",
       isPlaying: true,
       liked: true,
@@ -414,31 +414,31 @@ enum PluginWidgetSample {
     let now = Date()
     let snap = PluginWidgetSnapshot(
       pluginId: "SiteStatistic",
-      pluginName: "站点数据统计",
+      pluginName: L10n.text("站点数据统计"),
       widgetKey: "main",
       state: .ready,
       updatedAt: now.timeIntervalSince1970,
       kind: .metrics,
-      title: "今日流量概览",
-      subtitle: "做种活跃 · 自动保种正常",
+      title: L10n.text("今日流量概览"),
+      subtitle: L10n.text("做种活跃 · 自动保种正常"),
       metrics: [
-        PluginWidgetMetricItem(id: "up", label: "今日上传", value: "128.4 GB", tone: "success"),
-        PluginWidgetMetricItem(id: "dl", label: "今日下载", value: "36.2 GB", tone: "accent"),
-        PluginWidgetMetricItem(id: "seed", label: "做种体积", value: "18.6 TB", tone: "default"),
-        PluginWidgetMetricItem(id: "bonus", label: "时魔收益", value: "+1,420", tone: "warning"),
+        PluginWidgetMetricItem(id: "up", label: L10n.text("今日上传"), value: "128.4 GB", tone: "success"),
+        PluginWidgetMetricItem(id: "dl", label: L10n.text("今日下载"), value: "36.2 GB", tone: "accent"),
+        PluginWidgetMetricItem(id: "seed", label: L10n.text("做种体积"), value: "18.6 TB", tone: "default"),
+        PluginWidgetMetricItem(id: "bonus", label: L10n.text("时魔收益"), value: "+1,420", tone: "warning"),
       ],
       items: [
         PluginWidgetListItem(
-          id: "s1", title: "主力站点 A", subtitle: "分享率 6.42 · 做种 186", trailing: "正常",
+          id: "s1", title: L10n.text("主力站点 A"), subtitle: L10n.text("分享率 6.42 · 做种 186"), trailing: L10n.text("正常"),
           progress: 0.88),
         PluginWidgetListItem(
-          id: "s2", title: "高清影院 B", subtitle: "分享率 4.15 · 做种 94", trailing: "正常",
+          id: "s2", title: L10n.text("高清影院 B"), subtitle: L10n.text("分享率 4.15 · 做种 94"), trailing: L10n.text("正常"),
           progress: 0.72),
       ]
     )
     return PluginWidgetEntry(
       date: now,
-      profileName: "我的 MoviePilot",
+      profileName: L10n.text("我的 MoviePilot"),
       pluginId: snap.pluginId,
       widgetKey: snap.widgetKey,
       snapshot: snap,

@@ -367,7 +367,7 @@ fun NativeFormInputRow(
             if (isPassword && enabled) {
                 Icon(
                     imageVector = if (passwordVisible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
-                    contentDescription = if (passwordVisible) "隐藏密码" else "显示密码",
+                    contentDescription = moviePilotText(if (passwordVisible) "隐藏密码" else "显示密码"),
                     tint = colors.textMuted,
                     modifier = Modifier
                         .size(20.dp)

@@ -1,5 +1,6 @@
 package com.moviepilot.feature.settings
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.moviePilotText
 
 import android.content.Intent
@@ -145,7 +146,7 @@ internal class AppUpdateDialogViewModel : ViewModel() {
 
     /** 先登记交接文件再启动系统界面，旋转后仍由同一个 ViewModel 接收安装结果。 */
     internal fun handoffInstaller(apk: File, launch: () -> Unit) {
-        check(installerApk == null) { "上一次安装尚未返回" }
+        check(installerApk == null) { moviePilotCoreText("上一次安装尚未返回") }
         AppUpdateApkCache.retainForInstaller(apk)
         installerApk = apk
         try {
@@ -181,20 +182,20 @@ internal class AppUpdateDialogViewModel : ViewModel() {
                 operation { progress -> mutableState.update { it.copy(progress = progress) } }
                 AppUpdatePromptCoordinator.dismiss(prompt.id)
             } catch (cancelled: CancellationException) {
-                mutableState.update { it.copy(error = "下载已取消，可重试或稍后更新") }
+                mutableState.update { it.copy(error = moviePilotCoreText("下载已取消，可重试或稍后更新")) }
                 throw cancelled
             } catch (failure: AppUpdateVerificationException) {
                 mutableState.update { it.copy(error = failure.message) }
             } catch (_: AppUpdateTimeoutException) {
-                mutableState.update { it.copy(error = "更新操作已超时，请检查更新代理或网络后重试") }
+                mutableState.update { it.copy(error = moviePilotCoreText("更新操作已超时，请检查更新代理或网络后重试")) }
             } catch (_: Exception) {
                 // 网络异常可能包含代理地址；不将原始异常或 URL 展示、记录到界面。
                 val failedAt = mutableState.value.progress?.stage
                 mutableState.update { it.copy(error = if (failedAt == AppUpdateStage.VERIFYING) {
-                    "安装包校验未通过，已停止安装并清理文件；请确认安装包来源和当前客户端签名一致"
+                    moviePilotCoreText("安装包校验未通过，已停止安装并清理文件；请确认安装包来源和当前客户端签名一致")
                 } else if (failedAt == AppUpdateStage.INSTALLER) {
-                    "无法打开系统安装器，请检查安装应用授权及系统安装器是否可用"
-                } else "下载失败，请检查更新代理、网络及存储空间后重试") }
+                    moviePilotCoreText("无法打开系统安装器，请检查安装应用授权及系统安装器是否可用")
+                } else moviePilotCoreText("下载失败，请检查更新代理、网络及存储空间后重试")) }
             } finally {
                 mutableState.update { it.copy(busy = false, cancelling = false, progress = null) }
                 download = null
@@ -248,7 +249,7 @@ fun AppUpdateDialogHost(updateRepository: AppUpdateRepository) {
             if (updateRepository.canRequestPackageInstalls()) {
                 model.start(updateRepository, current, currentVersion)
             } else {
-                model.error("未允许安装应用，授权后可再次点击下载并安装")
+                model.error(moviePilotCoreText("未允许安装应用，授权后可再次点击下载并安装"))
             }
         }
     }
@@ -276,14 +277,14 @@ fun AppUpdateDialogHost(updateRepository: AppUpdateRepository) {
         onDismissRequest = {
             if (!state.busy && state.permissionId == null) AppUpdatePromptCoordinator.dismiss(current.id)
         },
-        title = { Text(release?.let { "发现新版本 v${it.version}" } ?: "客户端更新") },
+        title = { Text(release?.let { moviePilotText("发现新版本 v%@", it.version) } ?: moviePilotText("客户端更新")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (release != null) {
                     Text(moviePilotText("当前版本：v%@", "${currentVersion}"))
                     // 只有更新说明滚动，操作进度及错误始终处于窗口可见区域。
                     Text(
-                        release.notes.ifBlank { "此版本暂无更新说明。" },
+                        release.notes.ifBlank { moviePilotText("此版本暂无更新说明。") },
                         modifier = Modifier.heightIn(max = 180.dp).verticalScroll(rememberScrollState()),
                     )
                 } else Text(current.message.orEmpty())
@@ -312,28 +313,28 @@ fun AppUpdateDialogHost(updateRepository: AppUpdateRepository) {
                         try {
                             permissionLauncher.launch(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}")))
                         } catch (_: Exception) {
-                            model.error("无法打开安装授权设置，请在系统设置中允许本应用安装应用")
+                            model.error(moviePilotCoreText("无法打开安装授权设置，请在系统设置中允许本应用安装应用"))
                         }
                     }
                 },
-            ) { Text(if (state.busy) "更新准备中…" else "下载并安装") }
+            ) { Text(if (state.busy) moviePilotText("更新准备中…") else moviePilotText("下载并安装")) }
             else TextButton(onClick = { AppUpdatePromptCoordinator.dismiss(current.id) }) { Text(moviePilotText("知道了")) }
         },
         dismissButton = {
             if (release != null) TextButton(
                 enabled = !state.cancelling && state.permissionId == null,
                 onClick = { if (state.busy) model.cancel() else AppUpdatePromptCoordinator.dismiss(current.id) },
-            ) { Text(if (state.busy) "取消下载" else "稍后") }
+            ) { Text(if (state.busy) moviePilotText("取消下载") else moviePilotText("稍后")) }
         },
     )
 }
 
 /** 为每个更新阶段提供固定且不泄漏远端地址的状态文案。 */
 private fun AppUpdateProgress.label(): String = when (stage) {
-    AppUpdateStage.CHECKSUM -> "正在获取校验清单…"
-    AppUpdateStage.DOWNLOADING -> "正在下载安装包…"
-    AppUpdateStage.VERIFYING -> "正在校验安装包及签名…"
-    AppUpdateStage.INSTALLER -> "安装包已校验，等待前台交接系统安装器…"
+    AppUpdateStage.CHECKSUM -> moviePilotCoreText("正在获取校验清单…")
+    AppUpdateStage.DOWNLOADING -> moviePilotCoreText("正在下载安装包…")
+    AppUpdateStage.VERIFYING -> moviePilotCoreText("正在校验安装包及签名…")
+    AppUpdateStage.INSTALLER -> moviePilotCoreText("安装包已校验，等待前台交接系统安装器…")
 }
 
 /** 使用一致的 MiB 单位显示下载字节数。 */

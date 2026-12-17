@@ -447,12 +447,12 @@ export class HarmonyWidgetSyncService {
     overview['title'] = '系统概览';
     overview['updatedAt'] = nowTime;
     const overviewMetrics: Record<string, Object>[] = [
-      makeMainMetric('cpu', 'CPU 占用', `${cpuPercent.toFixed(1)}%`, cpuPercent >= 85 ? 'warning' : 'accent'),
-      makeMainMetric('memory', '内存占用', `${stats.memoryPercent.toFixed(1)}%`, stats.memoryPercent >= 85 ? 'warning' : 'default'),
-      makeMainMetric('dl', '下载速度', formatSpeed(stats.downloadSpeed), 'success'),
-      makeMainMetric('ul', '上传速度', formatSpeed(stats.uploadSpeed), 'default'),
-      makeMainMetric('used', '已用存储', formatByteSize(stats.storageUsedBytes), 'default'),
-      makeMainMetric('free', '剩余空间', stats.storageTotalBytes > 0 ? formatByteSize(freeBytes) : '—', 'default')
+      makeMainMetric('cpu', moviePilotCoreText('CPU 占用'), `${cpuPercent.toFixed(1)}%`, cpuPercent >= 85 ? 'warning' : 'accent'),
+      makeMainMetric('memory', moviePilotCoreText('内存占用'), `${stats.memoryPercent.toFixed(1)}%`, stats.memoryPercent >= 85 ? 'warning' : 'default'),
+      makeMainMetric('dl', moviePilotCoreText('下载速度'), formatSpeed(stats.downloadSpeed), 'success'),
+      makeMainMetric('ul', moviePilotCoreText('上传速度'), formatSpeed(stats.uploadSpeed), 'default'),
+      makeMainMetric('used', moviePilotCoreText('已用存储'), formatByteSize(stats.storageUsedBytes), 'default'),
+      makeMainMetric('free', moviePilotCoreText('剩余空间'), stats.storageTotalBytes > 0 ? formatByteSize(freeBytes) : '—', 'default')
     ];
     const emptyItems: Record<string, Object>[] = [];
     overview['metrics'] = overviewMetrics;
@@ -464,7 +464,7 @@ export class HarmonyWidgetSyncService {
       const normProg = Math.max(0, Math.min(1, t.progress > 1 ? t.progress / 100 : t.progress));
       const subParts: string[] = [];
       if (t.dlspeed.length > 0) { subParts.push(t.dlspeed); }
-      if (t.leftTime.length > 0) { subParts.push(`剩余 ${t.leftTime}`); }
+      if (t.leftTime.length > 0) { subParts.push(moviePilotCoreText('剩余 %@', t.leftTime)); }
       dlItems.push({
         'id': t.hash || `dl-${i}`,
         'title': t.name || t.title,
@@ -476,10 +476,10 @@ export class HarmonyWidgetSyncService {
     downloadsSec['title'] = '下载状态';
     downloadsSec['updatedAt'] = nowTime;
     const dlMetrics: Record<string, Object>[] = [
-      makeMainMetric('dlSpeed', '下载速度', formatSpeed(stats.downloadSpeed), 'success'),
-      makeMainMetric('ulSpeed', '上传速度', formatSpeed(stats.uploadSpeed), 'default'),
-      makeMainMetric('freeSpace', '剩余空间', stats.storageTotalBytes > 0 ? formatByteSize(freeBytes) : '—', 'default'),
-      makeMainMetric('count', '活跃任务', `${downloads.length}`, 'accent')
+      makeMainMetric('dlSpeed', moviePilotCoreText('下载速度'), formatSpeed(stats.downloadSpeed), 'success'),
+      makeMainMetric('ulSpeed', moviePilotCoreText('上传速度'), formatSpeed(stats.uploadSpeed), 'default'),
+      makeMainMetric('freeSpace', moviePilotCoreText('剩余空间'), stats.storageTotalBytes > 0 ? formatByteSize(freeBytes) : '—', 'default'),
+      makeMainMetric('count', moviePilotCoreText('活跃任务'), `${downloads.length}`, 'accent')
     ];
     downloadsSec['metrics'] = dlMetrics;
     downloadsSec['items'] = dlItems;
@@ -502,13 +502,13 @@ export class HarmonyWidgetSyncService {
     }
     const totalMedia = stats.movieCount + stats.tvCount + (stats.musicCount ?? 0);
     const importsSec: Record<string, Object> = {};
-    importsSec['title'] = '近期入库';
+    importsSec['title'] = moviePilotCoreText('近期入库');
     importsSec['updatedAt'] = nowTime;
     const importMetrics: Record<string, Object>[] = [
-      makeMainMetric('count', '总入库', `${totalMedia}`, 'accent'),
-      makeMainMetric('movie', '电影', `${stats.movieCount}`, 'default'),
-      makeMainMetric('tv', '电视剧', `${stats.tvCount}`, 'default'),
-      makeMainMetric('music', '音乐', `${stats.musicCount ?? 0}`, 'default')
+      makeMainMetric('count', moviePilotCoreText('总入库'), `${totalMedia}`, 'accent'),
+      makeMainMetric('movie', moviePilotCoreText('电影'), `${stats.movieCount}`, 'default'),
+      makeMainMetric('tv', moviePilotCoreText('电视剧'), `${stats.tvCount}`, 'default'),
+      makeMainMetric('music', moviePilotCoreText('音乐'), `${stats.musicCount ?? 0}`, 'default')
     ];
     importsSec['metrics'] = importMetrics;
     importsSec['items'] = importItems;
@@ -531,7 +531,7 @@ export class HarmonyWidgetSyncService {
       const row: Record<string, Object> = {};
       row['id'] = `sub-${s.id}-${i}`;
       row['title'] = s.name;
-      row['subtitle'] = s.totalEpisode > 0 ? `${s.type || '剧集'} · ${done}/${s.totalEpisode} 集` : (s.type || '电影');
+      row['subtitle'] = s.totalEpisode > 0 ? moviePilotCoreText('%@ · %@/%@ 集', s.type || '剧集', done, s.totalEpisode) : (s.type || '电影');
       if (s.totalEpisode > 0) {
         row['progress'] = Math.max(0, Math.min(1, done / s.totalEpisode));
       }
@@ -541,9 +541,9 @@ export class HarmonyWidgetSyncService {
     subscriptionsSec['title'] = '订阅';
     subscriptionsSec['updatedAt'] = nowTime;
     const subMetrics: Record<string, Object>[] = [
-      makeMainMetric('count', '总订阅', `${subscriptions.length}`, 'accent'),
-      makeMainMetric('movie', '电影', `${movieSubs}`, 'default'),
-      makeMainMetric('tv', '电视剧', `${tvSubs}`, 'default')
+      makeMainMetric('count', moviePilotCoreText('总订阅'), `${subscriptions.length}`, 'accent'),
+      makeMainMetric('movie', moviePilotCoreText('电影'), `${movieSubs}`, 'default'),
+      makeMainMetric('tv', moviePilotCoreText('电视剧'), `${tvSubs}`, 'default')
     ];
     subscriptionsSec['metrics'] = subMetrics;
     subscriptionsSec['items'] = subItems;
@@ -664,14 +664,14 @@ export class HarmonyWidgetSyncService {
           if (!dashObj) { throw new Error(moviePilotCoreText('旧版插件仪表盘响应格式无效')); }
           if (dashObj) {
             const dashMetrics: Record<string, Object>[] = [
-              makePluginMetric('status', '插件状态', '运行中', 'success')
+              makePluginMetric('status', moviePilotCoreText('插件状态'), moviePilotCoreText('运行中'), 'success')
             ];
             const fallbackSnap: Record<string, Object> = {};
             fallbackSnap['pluginId'] = pid;
             fallbackSnap['pluginName'] = pname;
             fallbackSnap['widgetKey'] = wkey;
             fallbackSnap['title'] = strVal(meta, 'name', pname);
-            fallbackSnap['subtitle'] = '已连接插件仪表盘 · 点击直达详情';
+            fallbackSnap['subtitle'] = moviePilotCoreText('已连接插件仪表盘 · 点击直达详情');
             fallbackSnap['kind'] = 'metrics';
             fallbackSnap['metrics'] = dashMetrics;
             snapObj = fallbackSnap;
@@ -730,7 +730,7 @@ export class HarmonyWidgetSyncService {
     entry['accentHex'] = strVal(raw, 'accentHex', strVal(raw, 'accent_hex', '#317AF7'));
     const rawUpdatedAt = raw['updatedAt'];
     entry['updatedAt'] = typeof rawUpdatedAt === 'number'
-      ? new Date(Number(rawUpdatedAt) * (Number(rawUpdatedAt) < 1000000000000 ? 1000 : 1)).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })
+      ? new Date(Number(rawUpdatedAt) * (Number(rawUpdatedAt) < 1000000000000 ? 1000 : 1)).toLocaleTimeString(AppStorage.get<string>('mp_locale') ?? 'zh-CN', { hour: '2-digit', minute: '2-digit' })
       : strVal(raw, 'updatedAt', fallbackTime);
     entry['scope'] = strVal(raw, 'scope', scope);
     entry['generation'] = numVal(raw, 'generation', generation);
@@ -805,10 +805,10 @@ export class HarmonyWidgetSyncService {
         'hasWidget': false,
         'totalWidgets': 0,
         'pluginId': '',
-        'pluginName': 'MoviePilot 插件',
+        'pluginName': moviePilotCoreText('MoviePilot 插件'),
         'widgetKey': '',
-        'title': 'MoviePilot 插件',
-        'subtitle': '打开 MoviePilot 自动同步已启用插件卡片',
+        'title': moviePilotCoreText('MoviePilot 插件'),
+        'subtitle': moviePilotCoreText('打开 MoviePilot 自动同步已启用插件卡片'),
         'kind': 'metrics',
         'accentHex': '#317AF7',
         'updatedAt': '',
@@ -862,8 +862,8 @@ export class HarmonyWidgetSyncService {
       ? 'moviepilot://downloading'
       : (content === 'imports' ? 'moviepilot://history' : (content === 'subscriptions' ? 'moviepilot://subscribe' : 'moviepilot://dashboard'));
     const title = content === 'downloads'
-      ? '下载状态'
-      : (content === 'imports' ? '近期入库' : (content === 'subscriptions' ? '订阅' : '系统概览'));
+      ? moviePilotCoreText('下载状态')
+      : (content === 'imports' ? moviePilotCoreText('近期入库') : (content === 'subscriptions' ? '订阅' : moviePilotCoreText('系统概览')));
 
     const out: Record<string, Object> = {
       'formId': binding.formId,
@@ -903,7 +903,7 @@ export class HarmonyWidgetSyncService {
           if (!r) { continue; }
           const row: Record<string, Object> = {
             'id': strVal(r, 'id', `item-${i}`),
-            'title': binding.showMediaNames ? strVal(r, 'title', `项目 ${i + 1}`) : `项目 ${i + 1}`,
+            'title': binding.showMediaNames ? strVal(r, 'title', moviePilotCoreText('项目 %@', i + 1)) : moviePilotCoreText('项目 %@', i + 1),
             'subtitle': binding.showMediaNames ? strVal(r, 'subtitle', '') : ''
           };
           if (r['progress'] !== undefined && r['progress'] !== null) {

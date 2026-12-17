@@ -1,5 +1,6 @@
 package com.moviepilot.app
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.feature.settings.AppReleaseInfo
 import com.moviepilot.feature.settings.AppUpdateRepository
 import kotlinx.coroutines.CancellationException
@@ -27,14 +28,14 @@ internal class NotificationAppUpdateChecker(
                 if (AppUpdateRepository.isNewerVersion(release.version, currentVersion())) {
                     requestManualPrompt(release)
                 } else {
-                    reportMessage("当前已是最新版本（v${currentVersion()}）")
+                    reportMessage(moviePilotCoreText("当前已是最新版本（v%@）", currentVersion()))
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
                 currentCoroutineContext().ensureActive()
                 // 网络异常可能包含更新代理地址和认证信息，不把原始异常展示到全局界面。
-                reportMessage("检查更新失败，请检查更新代理或网络设置，稍后重试（如遇 GitHub 限流需等待恢复）")
+                reportMessage(moviePilotCoreText("检查更新失败，请检查更新代理或网络设置，稍后重试（如遇 GitHub 限流需等待恢复）"))
             }
         } finally {
             mutex.unlock()

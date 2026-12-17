@@ -1,5 +1,6 @@
 package com.moviepilot.app
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -44,13 +45,13 @@ object AndroidPushProvider {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID_GENERAL, "媒体库与订阅通知", NotificationManager.IMPORTANCE_DEFAULT),
+            NotificationChannel(CHANNEL_ID_GENERAL, moviePilotCoreText("媒体库与订阅通知"), NotificationManager.IMPORTANCE_DEFAULT).apply { description = moviePilotCoreText("媒体入库、订阅更新与整理完成提醒") },
         )
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID_PLUGIN, "插件与系统通知", NotificationManager.IMPORTANCE_DEFAULT),
+            NotificationChannel(CHANNEL_ID_PLUGIN, moviePilotCoreText("插件与系统通知"), NotificationManager.IMPORTANCE_DEFAULT).apply { description = moviePilotCoreText("插件消息与系统状态提醒") },
         )
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID_DOWNLOAD, "下载与整理进度", NotificationManager.IMPORTANCE_LOW),
+            NotificationChannel(CHANNEL_ID_DOWNLOAD, moviePilotCoreText("下载与整理进度"), NotificationManager.IMPORTANCE_LOW).apply { description = moviePilotCoreText("下载与文件整理的进度提醒") },
         )
     }
 

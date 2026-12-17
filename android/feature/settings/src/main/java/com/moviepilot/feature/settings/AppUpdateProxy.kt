@@ -19,13 +19,13 @@ internal object AppUpdateProxy {
             throw IllegalArgumentException(moviePilotCoreText("代理地址格式无效，请使用 http://host:port 或 socks5://host:port"))
         }
         require(uri.rawUserInfo == null && '@' !in (uri.rawAuthority ?: "")) {
-            "更新代理不支持用户名或密码，请移除认证信息"
+            moviePilotCoreText("更新代理不支持用户名或密码，请移除认证信息")
         }
         val scheme = uri.scheme?.lowercase(Locale.ROOT)
-        require(scheme == "http" || scheme == "socks5") { "更新代理仅支持 HTTP 或 SOCKS5" }
-        require(!uri.host.isNullOrBlank() && uri.port in 1..65535) { "代理地址必须包含有效主机和端口（1–65535）" }
+        require(scheme == "http" || scheme == "socks5") { moviePilotCoreText("更新代理仅支持 HTTP 或 SOCKS5") }
+        require(!uri.host.isNullOrBlank() && uri.port in 1..65535) { moviePilotCoreText("代理地址必须包含有效主机和端口（1–65535）") }
         require((uri.rawPath.isNullOrEmpty() || uri.rawPath == "/") && uri.rawQuery == null && uri.rawFragment == null) {
-            "代理地址不能包含路径、查询参数或片段"
+            moviePilotCoreText("代理地址不能包含路径、查询参数或片段")
         }
         return URI(scheme, null, uri.host.lowercase(Locale.ROOT), uri.port, null, null, null).toASCIIString()
     }

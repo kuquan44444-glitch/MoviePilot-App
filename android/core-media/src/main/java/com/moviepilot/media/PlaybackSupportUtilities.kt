@@ -145,7 +145,7 @@ object ExternalPlayerLauncher {
         return runCatching {
             val chooser = Intent.createChooser(
                 playbackIntent(streamUrl, title, isAudio),
-                "选择外部播放器",
+                moviePilotCoreText("选择外部播放器"),
                 selectionCallback?.intentSender,
             ).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
             context.startActivity(chooser)
@@ -312,7 +312,7 @@ object LocalMediaMetadataExtractor {
                 }
             }
         }
-        return uri.lastPathSegment?.substringAfterLast('/')?.takeIf { it.isNotBlank() } ?: "本机媒体文件"
+        return uri.lastPathSegment?.substringAfterLast('/')?.takeIf { it.isNotBlank() } ?: moviePilotCoreText("本机媒体文件")
     }
 
     /** 提取本机音视频完整元数据并构造未绑定会话（`isSessionBound = false`）的 `MediaPlaybackRequest`。 */
@@ -421,7 +421,7 @@ object LocalMediaMetadataExtractor {
         val subtitle = if (subtitleParts.isNotEmpty()) {
             subtitleParts.joinToString(" · ")
         } else {
-            if (isAudio) "本机音乐" else "本机视频"
+            if (isAudio) moviePilotCoreText("本机音乐") else moviePilotCoreText("本机视频")
         }
 
         return MediaPlaybackRequest(

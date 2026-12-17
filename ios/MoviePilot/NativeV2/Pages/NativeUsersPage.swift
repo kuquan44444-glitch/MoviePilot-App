@@ -33,7 +33,7 @@ struct NativeUsersPage: View {
                     ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
                 )
                 .foregroundStyle(feedback.isError ? NativeTheme.warning : NativeTheme.success)
-                Text(feedback.text).font(.caption.weight(.medium))
+                Text(L10n.text(feedback.text)).font(.caption.weight(.medium))
                 Spacer(minLength: 0)
               }
             }
@@ -83,7 +83,7 @@ struct NativeUsersPage: View {
       .modifier(NativeSoftTopScrollEdge())
       .accessibilityIdentifier("native-users-scroll")
     }
-    .navigationTitle(users.isEmpty ? "用户管理" : "用户管理 (\(users.count))")
+    .navigationTitle(users.isEmpty ? L10n.text("用户管理") : L10n.format("用户管理 (%@)", "\(users.count)"))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
     .searchable(text: $searchText, prompt: L10n.text("按用户名或邮箱筛选"))
@@ -158,7 +158,7 @@ struct NativeUsersPage: View {
   /// 按角色分组，保持各行以用户编号标识。
   private func userGroupSection(title: String, list: [NativeUserRecord]) -> some View {
     VStack(alignment: .leading, spacing: 7) {
-      Text(title)
+      Text(L10n.text(title))
         .font(.footnote.weight(.medium))
         .foregroundStyle(.secondary)
         .padding(.horizontal, 6)
@@ -189,11 +189,11 @@ struct NativeUsersPage: View {
         )
         VStack(alignment: .leading, spacing: 3) {
           HStack(spacing: 6) {
-            Text(user.name)
+            Text(L10n.text(user.name))
               .font(.subheadline.weight(.semibold))
               .foregroundStyle(.primary)
             if isCurrent {
-              NativeAdaptiveBadge("当前", tint: NativeTheme.info)
+              NativeAdaptiveBadge(L10n.text("当前"), tint: NativeTheme.info)
             }
             if user.isOTP {
               NativeAdaptiveBadge("2FA", tint: NativeTheme.cyan)
@@ -211,7 +211,7 @@ struct NativeUsersPage: View {
         }
         Spacer(minLength: 6)
         NativeAdaptiveBadge(
-          user.isActive ? "正常" : "已停用",
+          user.isActive ? L10n.text("正常") : L10n.text("已停用"),
           tint: user.isActive ? NativeTheme.success : NativeTheme.warning)
         Image(systemName: "chevron.right")
           .font(.caption2.weight(.semibold))
@@ -302,9 +302,9 @@ struct NativeUsersPage: View {
       users.removeAll { $0.id == user.id }
       NativePageDataCache.shared.remove("users|all", session: session)
       NativePageDataCache.shared.remove("settingsHub|overview.v2", session: session)
-      feedback = (false, "已删除用户「\(user.name)」。")
+      feedback = (false, L10n.format("已删除用户「%@」。", "\(user.name)"))
     } catch {
-      feedback = (true, "删除用户失败，请稍后重试。")
+      feedback = (true, L10n.text("删除用户失败，请稍后重试。"))
     }
   }
 }
@@ -332,12 +332,12 @@ private struct NativeUserRecord: Decodable, Sendable, Identifiable {
 
   /// 按资源搜索开关返回用户分类权限标签列表。
   func permissionLabels(includeSearch: Bool) -> [String] {
-    if isSuperuser { return ["全部管理权限"] }
+    if isSuperuser { return [L10n.text("全部管理权限")] }
     var labels: [String] = []
-    if permissions?.discovery ?? true { labels.append("发现") }
-    if includeSearch, permissions?.search ?? true { labels.append("搜索") }
-    if permissions?.subscribe ?? true { labels.append("订阅") }
-    if permissions?.manage ?? false { labels.append("管理") }
+    if permissions?.discovery ?? true { labels.append(L10n.text("发现")) }
+    if includeSearch, permissions?.search ?? true { labels.append(L10n.text("搜索")) }
+    if permissions?.subscribe ?? true { labels.append(L10n.text("订阅")) }
+    if permissions?.manage ?? false { labels.append(L10n.text("管理")) }
     return labels
   }
 
@@ -413,7 +413,7 @@ private struct NativeUserEditorSheet: View {
           VStack(alignment: .leading, spacing: 18) {
             if let errorMessage {
               CinematicPanel(padding: 11) {
-                Label(errorMessage, systemImage: "exclamationmark.triangle.fill")
+                Label(L10n.text(errorMessage), systemImage: "exclamationmark.triangle.fill")
                   .font(.caption)
                   .foregroundStyle(NativeTheme.danger)
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -451,9 +451,9 @@ private struct NativeUserEditorSheet: View {
                   .padding(.horizontal, 15).padding(.vertical, 12)
                   CinematicFormDivider()
                   HStack(spacing: 12) {
-                    Text(isCreate ? "密码" : "重置密码").font(.subheadline)
+                    Text(isCreate ? L10n.text("密码") : L10n.text("重置密码")).font(.subheadline)
                       .frame(width: 78, alignment: .leading)
-                    SecureField(isCreate ? "输入初始密码" : "留空不修改", text: $password)
+                    SecureField(isCreate ? L10n.text("输入初始密码") : L10n.text("留空不修改"), text: $password)
                       .font(.subheadline)
                       .multilineTextAlignment(.trailing)
                       .accessibilityIdentifier("native-user-editor-password")
@@ -549,7 +549,7 @@ private struct NativeUserEditorSheet: View {
         .disabled(isSubmitting)
       }
       .interactiveDismissDisabled(isSubmitting)
-      .navigationTitle(isCreate ? "新增用户" : "编辑用户")
+      .navigationTitle(isCreate ? L10n.text("新增用户") : L10n.text("编辑用户"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -605,18 +605,18 @@ private struct NativeUserEditorSheet: View {
       $0.key.hasPrefix(key + ".") && ($0.key != "subscribe.music" || policyStore.isMusicEnabled)
     }
     return VStack(alignment: .leading, spacing: 7) {
-      Text(title + "权限").font(.footnote.weight(.medium)).foregroundStyle(.secondary)
+      Text(L10n.format("%@权限", L10n.text(title))).font(.footnote.weight(.medium)).foregroundStyle(.secondary)
         .padding(.horizontal, 6)
       CinematicPanel(padding: 0) {
         VStack(spacing: 0) {
-          Toggle(L10n.text("启用") + title, isOn: category)
+          Toggle(L10n.format("启用%@", L10n.text(title)), isOn: category)
             .padding(.horizontal, 15).padding(.vertical, 10)
             .accessibilityIdentifier("native-user-category-" + key)
           if category.wrappedValue {
             ForEach(features.indices, id: \.self) { index in
               let option = features[index]
               CinematicFormDivider()
-              Toggle(option.title, isOn: featureBinding(for: option.key))
+              Toggle(L10n.text(option.title), isOn: featureBinding(for: option.key))
                 .padding(.horizontal, 15).padding(.vertical, 10)
                 .accessibilityIdentifier("native-user-feature-" + option.key)
             }
@@ -636,7 +636,7 @@ private struct NativeUserEditorSheet: View {
   /// 保留未编辑的原始渠道值，只有显式变更才写入用户设置。
   private func userProfileField(title: String, key: String) -> some View {
     HStack(spacing: 12) {
-      Text(title).font(.subheadline).frame(minWidth: 96, alignment: .leading).layoutPriority(1)
+      Text(L10n.text(title)).font(.subheadline).frame(minWidth: 96, alignment: .leading).layoutPriority(1)
       TextField(
         L10n.text("可选"),
         text: Binding(
@@ -722,7 +722,7 @@ private struct NativeUserEditorSheet: View {
       _ = try await session.request(
         endpoint, as: JSONValue.self, requiring: PermissionRequirement(category: .admin))
       try Task.checkCancellation()
-      onSaved(isCreate ? "已新增用户「\(trimmedName)」。" : "已更新用户「\(trimmedName)」。")
+      onSaved(isCreate ? L10n.format("已新增用户「%@」。", "\(trimmedName)") : L10n.format("已更新用户「%@」。", "\(trimmedName)"))
       dismiss()
     } catch is CancellationError {
       return

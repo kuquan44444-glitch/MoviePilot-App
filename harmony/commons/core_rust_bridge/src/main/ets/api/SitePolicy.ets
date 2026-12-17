@@ -31,7 +31,7 @@ export class SitePolicy {
     const choices = SitePolicy.options(kind).slice();
     const original = this.initial[key];
     if (choices.length && !choices.some((row: string[]) => row[0] === original)) {
-      choices.push([original, original || '默认']);
+      choices.push([original, original || moviePilotCoreText('默认')]);
     }
     return choices;
   }

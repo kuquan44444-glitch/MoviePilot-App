@@ -19,11 +19,11 @@ data class SiteDraft(
 
     /** 在提交前标明需要修正的输入，新增时名称和域名由后端识别。 */
     fun validationError(creating: Boolean): String? = when {
-        url.isBlank() -> "请填写站点地址"
-        !creating && name.isBlank() -> "请填写站点名称"
-        priority.isBlank() || invalid(priority) -> "优先级应为非负整数"
-        invalid(timeout) -> "超时时间应为非负整数"
-        limited && listOf(interval, count, seconds).any(::invalid) -> "访问限制应为非负整数"
+        url.isBlank() -> moviePilotCoreText("请填写站点地址")
+        !creating && name.isBlank() -> moviePilotCoreText("请填写站点名称")
+        priority.isBlank() || invalid(priority) -> moviePilotCoreText("优先级应为非负整数")
+        invalid(timeout) -> moviePilotCoreText("超时时间应为非负整数")
+        limited && listOf(interval, count, seconds).any(::invalid) -> moviePilotCoreText("访问限制应为非负整数")
         else -> null
     }
 
@@ -93,7 +93,7 @@ class SiteEditor internal constructor(internal val owner: Any, val id: Int, inte
                 JsonPrimitive(true), JsonPrimitive(1) -> true
                 JsonPrimitive(false), JsonPrimitive(0) -> false
                 JsonNull -> fallback
-                else -> error("站点标记格式错误")
+                else -> error(moviePilotCoreText("站点标记格式错误"))
             }
             val draft = SiteDraft(name = text("name"), url = text("url"), priority = number("pri", "0"), timeout = number("timeout"),
                 rss = text("rss"), downloader = text("downloader"), cookie = text("cookie"), ua = text("ua"),

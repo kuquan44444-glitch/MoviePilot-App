@@ -278,7 +278,7 @@ final class DanmakuRepository {
     try await performEnvelope(
       method: "GET",
       segments: ["api", "v1", "danmaku", "status"],
-      fallbackError: "查询弹幕状态失败"
+      fallbackError: L10n.text("查询弹幕状态失败")
     )
   }
 
@@ -288,7 +288,7 @@ final class DanmakuRepository {
       method: "POST",
       segments: ["api", "v1", "danmaku", "match"],
       body: body,
-      fallbackError: "匹配弹幕失败"
+      fallbackError: L10n.text("匹配弹幕失败")
     )
   }
 
@@ -301,7 +301,7 @@ final class DanmakuRepository {
       method: "GET",
       segments: ["api", "v1", "danmaku", "search"],
       queryItems: query,
-      fallbackError: "搜索弹幕剧集失败"
+      fallbackError: L10n.text("搜索弹幕剧集失败")
     )
   }
 
@@ -309,7 +309,7 @@ final class DanmakuRepository {
     try await performEnvelope(
       method: "GET",
       segments: ["api", "v1", "danmaku", "bangumi", "\(animeId)"],
-      fallbackError: "获取弹幕分集目录失败"
+      fallbackError: L10n.text("获取弹幕分集目录失败")
     )
   }
 
@@ -370,7 +370,7 @@ final class DanmakuRepository {
       method: "PUT",
       segments: ["api", "v1", "danmaku", "bindings"],
       body: body,
-      fallbackError: "保存弹幕绑定失败"
+      fallbackError: L10n.text("保存弹幕绑定失败")
     )
   }
 
@@ -391,7 +391,7 @@ final class DanmakuRepository {
       method: "DELETE",
       segments: ["api", "v1", "danmaku", "bindings"],
       queryItems: query,
-      fallbackError: "解除弹幕绑定失败"
+      fallbackError: L10n.text("解除弹幕绑定失败")
     )
   }
 
@@ -401,7 +401,7 @@ final class DanmakuRepository {
     try await performEnvelope(
       method: "GET",
       segments: ["api", "v1", "danmaku", "config"],
-      fallbackError: "读取弹幕服务配置失败"
+      fallbackError: L10n.text("读取弹幕服务配置失败")
     )
   }
 
@@ -411,7 +411,7 @@ final class DanmakuRepository {
       method: "PUT",
       segments: ["api", "v1", "danmaku", "config"],
       body: body,
-      fallbackError: "保存弹幕服务配置失败"
+      fallbackError: L10n.text("保存弹幕服务配置失败")
     )
   }
 
@@ -423,7 +423,7 @@ final class DanmakuRepository {
       method: "POST",
       segments: ["api", "v1", "danmaku", "config", "test"],
       body: body,
-      fallbackError: "测试弹幕服务连接失败"
+      fallbackError: L10n.text("测试弹幕服务连接失败")
     )
   }
 
@@ -431,7 +431,7 @@ final class DanmakuRepository {
     try await performEnvelope(
       method: "DELETE",
       segments: ["api", "v1", "danmaku", "cache"],
-      fallbackError: "清空服务端弹幕缓存失败"
+      fallbackError: L10n.text("清空服务端弹幕缓存失败")
     )
   }
 }

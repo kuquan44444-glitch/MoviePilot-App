@@ -175,15 +175,15 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
                         Text(
                             text = when (unavailableReason) {
                                 NativePasskeyUnavailableReason.INSTANCE_URL_NOT_CONFIGURED ->
-                                    "请管理员在此确认当前地址，启用本实例的原生通行密钥。"
+                                    moviePilotText("请管理员在此确认当前地址，启用本实例的原生通行密钥。")
                                 NativePasskeyUnavailableReason.INSTANCE_URL_MISMATCH ->
-                                    "当前地址尚未启用，请管理员确认，或切换到已启用的实例地址。"
+                                    moviePilotText("当前地址尚未启用，请管理员确认，或切换到已启用的实例地址。")
                                 NativePasskeyUnavailableReason.PLATFORM_NOT_CONFIGURED ->
-                                    "当前服务端暂未开启此平台的原生通行密钥支持。"
+                                    moviePilotText("当前服务端暂未开启此平台的原生通行密钥支持。")
                                 NativePasskeyUnavailableReason.BACKEND_OUTDATED ->
-                                    "当前服务端版本暂不支持原生通行密钥，请先将 MoviePilot 升级到最新版本。"
+                                    moviePilotText("当前服务端版本暂不支持原生通行密钥，请先将 MoviePilot 升级到最新版本。")
                                 NativePasskeyUnavailableReason.UNKNOWN, null ->
-                                    "当前实例尚未启用原生通行密钥。"
+                                    moviePilotText("当前实例尚未启用原生通行密钥。")
                             },
                             color = colors.textSecondary,
                             fontSize = 12.5.sp,
@@ -203,7 +203,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(key.name, color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                                    Text(if (key.native) "App 原生密钥" else "网页密钥", color = colors.textSecondary, fontSize = 12.sp)
+                                    Text(if (key.native) moviePilotText("App 原生密钥") else moviePilotText("网页密钥"), color = colors.textSecondary, fontSize = 12.sp)
                                 }
                                 IconButton(enabled = !busy, onClick = { password = ""; deleting = key }) {
                                     Icon(Icons.Outlined.Delete, contentDescription = strings.text("删除通行密钥"), tint = colors.danger)

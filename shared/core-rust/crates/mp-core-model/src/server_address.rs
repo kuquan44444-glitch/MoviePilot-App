@@ -19,6 +19,24 @@ pub enum ServerAddressError {
     InvalidFormat(String),
 }
 
+impl ServerAddressError {
+    /// 返回按界面语言本地化的错误文案。
+    pub fn localized_message(&self, locale: crate::locale::CoreLocale) -> String {
+        use crate::locale::{localized, localized_format};
+        match self {
+            Self::Empty => localized("服务地址不能为空", locale).to_string(),
+            Self::UnsupportedScheme => localized("仅支持 http 或 https 协议", locale).to_string(),
+            Self::MissingHost => localized("服务地址缺少合法主机名", locale).to_string(),
+            Self::ContainsCredentials => {
+                localized("服务地址不允许内嵌用户名或密码", locale).to_string()
+            }
+            Self::InvalidFormat(detail) => {
+                localized_format("服务地址格式无效：%@", locale, &[localized(detail, locale)])
+            }
+        }
+    }
+}
+
 /// 保留 URI 路径分隔语义，只统一有效百分号转义的大小写与末尾斜线。
 fn normalize_encoded_path(path: &str) -> Result<String, ServerAddressError> {
     let mut output = String::new();

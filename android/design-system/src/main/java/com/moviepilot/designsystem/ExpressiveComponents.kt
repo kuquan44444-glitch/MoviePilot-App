@@ -117,7 +117,7 @@ fun ExpressiveHeaderActionButton(
         Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
             Icon(
                 imageVector = icon,
-                contentDescription = contentDescription,
+                contentDescription = moviePilotText(contentDescription),
                 tint = contentColor,
                 modifier = Modifier.size(iconSz),
             )
@@ -200,7 +200,7 @@ fun ExpressiveTintedScaffold(
                         verticalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
                         Text(
-                            text = title,
+                            text = moviePilotText(title),
                             color = colors.headerTitle,
                             style = if (compactHeight) {
                                 MaterialTheme.typography.titleLarge
@@ -213,7 +213,7 @@ fun ExpressiveTintedScaffold(
                         )
                         if (!subtitle.isNullOrBlank() && !compactHeight) {
                             Text(
-                                text = subtitle,
+                                text = moviePilotText(subtitle),
                                 color = colors.headerTitle.copy(alpha = 0.72f),
                                 style = MaterialTheme.typography.bodySmall,
                                 textAlign = TextAlign.Center,
@@ -260,7 +260,7 @@ fun ExpressiveTintedScaffold(
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
                             Text(
-                                text = title,
+                                text = moviePilotText(title),
                                 color = colors.headerTitle,
                                 style = MaterialTheme.typography.titleLarge,
                                 maxLines = 1,
@@ -269,7 +269,7 @@ fun ExpressiveTintedScaffold(
                             )
                             if (!subtitle.isNullOrBlank()) {
                                 Text(
-                                    text = subtitle,
+                                    text = moviePilotText(subtitle),
                                     color = colors.headerTitle.copy(alpha = 0.72f),
                                     style = MaterialTheme.typography.bodySmall,
                                     maxLines = 1,
@@ -281,7 +281,7 @@ fun ExpressiveTintedScaffold(
                     } else {
                         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text(
-                                text = title,
+                                text = moviePilotText(title),
                                 color = colors.headerTitle,
                                 style = if (onBack == null) {
                                     MaterialTheme.typography.headlineLarge
@@ -293,7 +293,7 @@ fun ExpressiveTintedScaffold(
                             )
                             if (!subtitle.isNullOrBlank()) {
                                 Text(
-                                    text = subtitle,
+                                    text = moviePilotText(subtitle),
                                     color = colors.headerTitle.copy(alpha = 0.72f),
                                     style = MaterialTheme.typography.bodySmall,
                                     maxLines = 1,
@@ -415,7 +415,7 @@ fun ExpressivePillTabRow(
                 ) {
                     customIcon?.invoke()
                     Text(
-                        text = label,
+                        text = moviePilotText(label),
                         color = fg,
                         style = MaterialTheme.typography.labelLarge.copy(
                             fontSize = if (compactHeight || denseEqualRow) 13.sp else 14.sp,
@@ -493,7 +493,7 @@ fun ExpressiveActionPill(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Icon(icon, contentDescription = null, tint = contentColor, modifier = Modifier.size(18.dp))
-            Text(label, color = contentColor, style = MaterialTheme.typography.labelLarge)
+            Text(moviePilotText(label), color = contentColor, style = MaterialTheme.typography.labelLarge)
         }
     }
 }
@@ -657,7 +657,7 @@ fun ExpressiveMorphingPlayButton(
         Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
             Icon(
                 imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                contentDescription = if (isPlaying) "暂停" else "播放",
+                contentDescription = moviePilotText(if (isPlaying) "暂停" else "播放"),
                 tint = contentColor,
                 modifier = Modifier.size(iconSize),
             )
@@ -698,7 +698,7 @@ fun ExpressiveSplitIconPair(
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     imageVector = firstIcon,
-                    contentDescription = firstDesc,
+                    contentDescription = moviePilotText(firstDesc),
                     tint = if (firstActive) activeContentColor else contentColor,
                     modifier = Modifier.size(21.dp),
                 )
@@ -713,7 +713,7 @@ fun ExpressiveSplitIconPair(
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     imageVector = secondIcon,
-                    contentDescription = secondDesc,
+                    contentDescription = moviePilotText(secondDesc),
                     tint = if (secondActive) activeContentColor else contentColor,
                     modifier = Modifier.size(21.dp),
                 )
@@ -767,7 +767,7 @@ fun ExpressiveGroupedActionDock(
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = action.icon,
-                        contentDescription = action.contentDescription,
+                        contentDescription = moviePilotText(action.contentDescription),
                         tint = if (action.active) activeIconColor else iconColor,
                         modifier = Modifier.size(22.dp),
                     )
@@ -819,7 +819,7 @@ fun ExpressiveMixCollageHeader(
                 if (!centerUrl.isNullOrBlank()) {
                     AsyncImage(
                         model = centerUrl,
-                        contentDescription = headline,
+                        contentDescription = moviePilotText(headline),
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .requiredSize(centerImgSz)
@@ -891,13 +891,13 @@ fun ExpressiveMixCollageHeader(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    text = headline,
+                    text = moviePilotText(headline),
                     color = colors.textPrimary,
                     style = if (compactHeight) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.headlineLarge,
                     maxLines = 1,
                 )
                 Text(
-                    text = subtitle,
+                    text = moviePilotText(subtitle),
                     color = colors.textSecondary,
                     style = MaterialTheme.typography.bodyMedium,
                     maxLines = 2,
@@ -930,13 +930,13 @@ fun ExpressiveMixCollageHeader(
             ) {
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
-                        text = headline,
+                        text = moviePilotText(headline),
                         color = colors.textPrimary,
                         style = MaterialTheme.typography.displayLarge,
                         maxLines = 2,
                     )
                     Text(
-                        text = subtitle,
+                        text = moviePilotText(subtitle),
                         color = colors.textSecondary,
                         style = MaterialTheme.typography.bodyMedium,
                         maxLines = 1,

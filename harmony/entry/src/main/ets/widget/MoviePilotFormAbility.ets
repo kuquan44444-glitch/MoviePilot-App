@@ -1,7 +1,8 @@
 import { FormExtensionAbility, formBindingData, formProvider } from '@kit.FormKit';
 import { preferences } from '@kit.ArkData';
 import { Want, common } from '@kit.AbilityKit';
-import { NativeWidgetBackground, NativeWidgetReadGuard, WidgetBackgroundResult, nativeWidgetSampleTime, moviePilotCoreText } from '@moviepilot/core_rust_bridge';
+import { NativeWidgetBackground, NativeWidgetReadGuard, WidgetBackgroundResult, nativeWidgetSampleTime, moviePilotCoreText, registerMoviePilotCoreText } from '@moviepilot/core_rust_bridge';
+import { harmonyCoreText, registerHarmonyAbilityContext } from '@moviepilot/design_system';
 
 /** 单张已放置鸿蒙桌面卡片的持久化绑定记录。 */
 interface ActiveFormBindingRecord {
@@ -148,6 +149,29 @@ export default class MoviePilotFormAbility extends FormExtensionAbility {
   private pendingRefresh: Map<string, number> = new Map<string, number>();
   private interactiveRefresh: Set<string> = new Set<string>();
 
+  /**
+   * 卡片进程没有主窗口：从外观快照恢复有效语言并注册核心文案解析器，
+   * 使卡片标题、状态与卡片 struct 内的固定文案按当前界面语言显示。
+   */
+  private registerFormTextResolver(pref: preferences.Preferences | null): void {
+    let locale = 'zh-CN';
+    try {
+      const raw = pref ? String(pref.getSync('mp_appearance_snapshot_v2', '') ?? '') : '';
+      const snap = raw.length > 2 ? asRecord(JSON.parse(raw) as Object) : null;
+      const effective = snap ? strField(snap, 'effectiveLocale', '') : '';
+      const legacy = snap ? strField(snap, 'locale', '') : '';
+      const candidate = effective.length > 0 ? effective : legacy;
+      if (candidate === 'zh-TW' || candidate === 'en-US' || candidate === 'vi-VN' || candidate === 'zh-CN') {
+        locale = candidate;
+      }
+    } catch {
+      // 快照损坏时回退简体中文键。
+    }
+    AppStorage.setOrCreate('mp_locale', locale);
+    registerHarmonyAbilityContext(this.context as Object);
+    registerMoviePilotCoreText((key: string, args: (string | number)[]): string => harmonyCoreText(key, ...args), locale);
+  }
+
   /** 打开卡片共享偏好，读取失败时交由投影层显示安全空态。 */
   private openStore(): preferences.Preferences | null {
     try {
@@ -257,7 +281,7 @@ export default class MoviePilotFormAbility extends FormExtensionAbility {
             const fallbackMetrics: Record<string, Object>[] = [
               { 'id': 'movies', 'title': '电影', 'value': `${movies}`, 'tone': 'default' },
               { 'id': 'tvs', 'title': '电视剧', 'value': `${tvs}`, 'tone': 'default' },
-              { 'id': 'speed', 'title': '下载速度', 'value': speed, 'tone': 'success' }
+              { 'id': 'speed', 'title': moviePilotCoreText('下载速度'), 'value': speed, 'tone': 'success' }
             ];
             out['metricsJson'] = JSON.stringify(fallbackMetrics);
           }
@@ -278,7 +302,7 @@ export default class MoviePilotFormAbility extends FormExtensionAbility {
     for (let i = 0; i < items.length; i++) {
       const item = asRecord(items[i]);
       if (!item) { continue; }
-      const hidden = `项目 ${i + 1}`;
+      const hidden = moviePilotCoreText('项目 %@', i + 1);
       const row: Record<string, Object> = {
         'id': binding.showMediaNames ? strField(item, 'id', `item-${i}`) : `item-${i}`,
         'title': binding.showMediaNames ? strField(item, 'title', hidden) : hidden,
@@ -355,10 +379,10 @@ export default class MoviePilotFormAbility extends FormExtensionAbility {
     out['hasWidget'] = false;
     out['totalWidgets'] = 0;
     out['pluginId'] = '';
-    out['pluginName'] = 'MoviePilot 插件';
+    out['pluginName'] = moviePilotCoreText('MoviePilot 插件');
     out['widgetKey'] = '';
-    out['title'] = 'MoviePilot 插件';
-    out['subtitle'] = '打开 MoviePilot 自动同步已启用插件卡片';
+    out['title'] = moviePilotCoreText('MoviePilot 插件');
+    out['subtitle'] = moviePilotCoreText('打开 MoviePilot 自动同步已启用插件卡片');
     out['kind'] = 'metrics';
     out['accentHex'] = '#317AF7';
     out['updatedAt'] = '';
@@ -441,6 +465,7 @@ export default class MoviePilotFormAbility extends FormExtensionAbility {
 
   /** 添加桌面卡片时登记活跃 `formId` 并按卡片种类与尺寸生成初始绑定数据。 */
   onAddForm(want: Want): formBindingData.FormBindingData {
+    this.registerFormTextResolver(this.openStore());
     const params = want.parameters ?? {};
     const formId = String(params['ohos.extra.param.key.form_identity'] ?? '');
     const formName = String(params['ohos.extra.param.key.form_name'] ?? 'MoviePilotWidget');
@@ -468,6 +493,7 @@ export default class MoviePilotFormAbility extends FormExtensionAbility {
   /** 定时或系统请求更新指定桌面卡片。 */
   onUpdateForm(formId: string): void {
     const pref = this.openStore();
+    this.registerFormTextResolver(pref);
     const map = this.readBindingsMap(pref);
     const record: ActiveFormBindingRecord = map[formId] ?? {
       formId: formId,
@@ -498,7 +524,7 @@ export default class MoviePilotFormAbility extends FormExtensionAbility {
   /** 立即替换旧内容，网络返回后会再次通过授权与绑定检查。 */
   private publishAwaitingRefresh(pref: preferences.Preferences | null, record: ActiveFormBindingRecord): void {
     const payload = this.buildMainCardPayload(pref, record, null, true);
-    payload['statusText'] = '正在读取…';
+    payload['statusText'] = moviePilotCoreText('正在读取…');
     payload['snapshotState'] = 'loading';
     formProvider.updateForm(record.formId, formBindingData.createFormBindingData(payload)).catch(() => {});
   }
@@ -545,6 +571,7 @@ export default class MoviePilotFormAbility extends FormExtensionAbility {
   /** 处理桌面卡片内直接点击事件（主体四视图循环切换、隐私脱敏开关、插件卡片轮换与乐观播控）。 */
   onFormEvent(formId: string, message: string): void {
     const pref = this.openStore();
+    this.registerFormTextResolver(pref);
     const map = this.readBindingsMap(pref);
     const current = map[formId];
     let actionType = '';

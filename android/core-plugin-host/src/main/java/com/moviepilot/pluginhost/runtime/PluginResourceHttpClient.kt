@@ -1,4 +1,5 @@
 package com.moviepilot.pluginhost.runtime
+import com.moviepilot.rustbridge.MoviePilotCoreText
 
 import com.moviepilot.pluginhost.VuePluginSessionPayload
 import okhttp3.OkHttpClient
@@ -38,7 +39,7 @@ internal class PluginResourceHttpClient(
         val request = Request.Builder()
             .url("${session.serverUrl.trimEnd('/')}$validatedApiPath")
             .header("Authorization", "Bearer ${session.authToken}")
-            .header("X-MoviePilot-Locale", "zh-CN")
+            .header("X-MoviePilot-Locale", MoviePilotCoreText.currentLocaleTag())
         val cookies = session.originCookies.mapNotNull {
             it.substringBefore(';').trim().takeIf(String::isNotEmpty)
         }.joinToString("; ")

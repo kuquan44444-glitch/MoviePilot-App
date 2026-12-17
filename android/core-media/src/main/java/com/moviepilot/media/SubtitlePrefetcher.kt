@@ -125,7 +125,7 @@ class SubtitlePrefetcher(
      */
     suspend fun prefetch(sub: SubtitleTrackItem): Result<PrefetchedSubtitle> {
         if (closed.get()) {
-            return Result.failure(IOException("字幕预取器已关闭"))
+            return Result.failure(IOException(moviePilotCoreText("字幕预取器已关闭")))
         }
         getCached(sub)?.let { return Result.success(it) }
 

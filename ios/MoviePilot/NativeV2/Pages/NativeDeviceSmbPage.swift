@@ -144,7 +144,7 @@ struct NativeDeviceSmbPage: View {
         List {
           if let error {
             Section {
-              Text(error).font(.footnote).foregroundStyle(NativeTheme.warning)
+              Text(L10n.text(error)).font(.footnote).foregroundStyle(NativeTheme.warning)
               Button(L10n.text("重试")) { retry() }
             }
           }
@@ -170,7 +170,7 @@ struct NativeDeviceSmbPage: View {
                   play(entry, from: current)
                 }
               } label: {
-                Label(entry.name, systemImage: entry.isDirectory ? "folder" : "play.circle")
+                Label(L10n.text(entry.name), systemImage: entry.isDirectory ? "folder" : "play.circle")
               }
               .accessibilityIdentifier("device-smb-entry-\(entry.name)")
               .disabled(busy || (!entry.isDirectory && !canPlay(entry.name)))
@@ -183,7 +183,7 @@ struct NativeDeviceSmbPage: View {
               Button {
                 browse(source, relativePath: "")
               } label: {
-                Label(source.source.name, systemImage: "externaldrive.connected.to.line.below")
+                Label(L10n.text(source.source.name), systemImage: "externaldrive.connected.to.line.below")
               }
               .swipeActions {
                 Button(L10n.text("删除"), role: .destructive) { removal = source }
@@ -378,20 +378,20 @@ private struct NativeDeviceSmbEditor: View {
         CinematicBackground()
         Form {
           CinematicFormSection {
-            textRow("名称", text: $value.source.name)
+            textRow(L10n.text("名称"), text: $value.source.name)
             CinematicFormDivider()
-            textRow("主机", text: $value.source.host)
+            textRow(L10n.text("主机"), text: $value.source.host)
             CinematicFormDivider()
-            textRow("端口", text: $value.source.port, placeholder: "445", keyboard: .numberPad)
+            textRow(L10n.text("端口"), text: $value.source.port, placeholder: "445", keyboard: .numberPad)
             CinematicFormDivider()
-            textRow("共享名称", text: $value.source.share)
+            textRow(L10n.text("共享名称"), text: $value.source.share)
             CinematicFormDivider()
-            textRow("起始目录", text: $value.source.root)
+            textRow(L10n.text("起始目录"), text: $value.source.root)
           }
           CinematicFormSection {
-            textRow("域", text: $value.source.domain)
+            textRow(L10n.text("域"), text: $value.source.domain)
             CinematicFormDivider()
-            textRow("用户名", text: $value.source.username)
+            textRow(L10n.text("用户名"), text: $value.source.username)
             CinematicFormDivider()
             CinematicFormRow {
               Text(L10n.text("密码"))
@@ -402,7 +402,7 @@ private struct NativeDeviceSmbEditor: View {
                 .accessibilityIdentifier("device-smb-password")
             }
           }
-          if let message { Text(message).foregroundStyle(NativeTheme.warning) }
+          if let message { Text(L10n.text(message)).foregroundStyle(NativeTheme.warning) }
         }
         .scrollContentBackground(.hidden)
       }

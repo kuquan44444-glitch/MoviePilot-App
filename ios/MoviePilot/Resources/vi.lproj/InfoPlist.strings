@@ -1,5 +1,6 @@
-"NSLocalNetworkUsageDescription" = "Kết nối tới máy chủ MoviePilot bạn đã cấu hình trong mạng nội bộ.";
-"NSCameraUsageDescription" = "Dùng máy ảnh khi bạn chọn chụp và tải ảnh lên trong MoviePilot.";
-"NSMicrophoneUsageDescription" = "Dùng micrô để ghi và gửi tin nhắn thoại trong trợ lý.";
-"NSPhotoLibraryUsageDescription" = "Chọn ảnh để tải lên trong MoviePilot.";
-"NSPhotoLibraryAddUsageDescription" = "Lưu ảnh trợ lý bạn chọn vào thư viện ảnh.";
+"NSLocalNetworkUsageDescription" = "Kết nối tới máy chủ MoviePilot hoặc chia sẻ SMB bạn đã cấu hình trong mạng nội bộ.";
+"NSCameraUsageDescription" = "Dùng máy ảnh để chụp ảnh hoặc quét mã QR trong trang web, quét mã và plugin của MoviePilot.";
+"NSMicrophoneUsageDescription" = "Dùng micrô để ghi tin nhắn thoại hoặc âm thanh trong trợ lý và plugin.";
+"NSPhotoLibraryUsageDescription" = "Chọn ảnh hoặc video để tải lên trong trang web và plugin của MoviePilot.";
+"NSPhotoLibraryAddUsageDescription" = "Lưu ảnh trợ lý hoặc plugin bạn chọn vào thư viện ảnh.";
+"NSFaceIDUsageDescription" = "Xác minh danh tính của bạn để cho phép các thao tác nhạy cảm hoặc tính năng bảo mật của plugin.";

@@ -325,7 +325,7 @@ enum MediaServerAccountBindingClient {
     }
     guard (200..<300).contains(http.statusCode) else {
       throw MediaServerAccountBindingError.message(
-        parseErrorMessage(from: data, fallback: "加载媒体服务器账号绑定失败"))
+        parseErrorMessage(from: data, fallback: L10n.text("加载媒体服务器账号绑定失败")))
     }
     let decoder = JSONDecoder()
     if let envelope = try? decoder.decode(
@@ -379,7 +379,7 @@ enum MediaServerAccountBindingClient {
     }
     guard (200..<300).contains(http.statusCode) else {
       throw MediaServerAccountBindingError.message(
-        parseErrorMessage(from: data, fallback: "媒体服务器账号验证失败，请检查凭据"))
+        parseErrorMessage(from: data, fallback: L10n.text("媒体服务器账号验证失败，请检查凭据")))
     }
     let envelope = try JSONDecoder().decode(Envelope<MediaServerAccountBindingDTO>.self, from: data)
     guard envelope.success, let updated = envelope.data else {
@@ -408,7 +408,7 @@ enum MediaServerAccountBindingClient {
     }
     guard (200..<300).contains(http.statusCode) else {
       throw MediaServerAccountBindingError.message(
-        parseErrorMessage(from: data, fallback: "解绑媒体服务器账号失败"))
+        parseErrorMessage(from: data, fallback: L10n.text("解绑媒体服务器账号失败")))
     }
   }
 }

@@ -40,7 +40,7 @@ public struct NativeDownloaderConf: Codable, Sendable, Equatable {
   public let config: [String: JSONValue]
   public let mappings: [DownloaderMapping]
   public var isDefault: Bool { raw["default"] == .bool(true) }
-  public var hostSummary: String { configString("host").isEmpty ? "未配置地址" : configString("host") }
+  public var hostSummary: String { configString("host").isEmpty ? L10n.text("未配置地址") : configString("host") }
   private static let qbKeys = [
     "category", "sequentail", "force_resume", "first_last_piece", "incomplete_files_ext",
   ]

@@ -33,7 +33,7 @@ private struct MediaServerLibrarySummary: Decodable, Identifiable, Hashable, Sen
   }
 
   var libraryID: String { itemIDScalar?.value ?? idScalar?.value ?? "" }
-  var displayName: String { name?.isEmpty == false ? name! : "媒体库" }
+  var displayName: String { name?.isEmpty == false ? name! : L10n.text("媒体库") }
   var id: String { "\(libraryID):\(displayName)" }
 }
 
@@ -220,7 +220,7 @@ struct NativeMediaServerLibraryPage: View {
     }
     .overlay(alignment: .bottom) {
       if let indexStatus {
-        Text(indexStatus)
+        Text(L10n.text(indexStatus))
           .font(.footnote)
           .padding(.horizontal, 12)
           .padding(.vertical, 6)
@@ -359,9 +359,9 @@ struct NativeMediaServerLibraryPage: View {
                 }
               } label: {
                 if client.name == activeServer {
-                  Label(client.name, systemImage: "checkmark")
+                  Label(L10n.text(client.name), systemImage: "checkmark")
                 } else {
-                  Text(client.name)
+                  Text(L10n.text(client.name))
                 }
               }
             }
@@ -420,11 +420,11 @@ struct NativeMediaServerLibraryPage: View {
             } label: {
               if preferences.sort == sort {
                 Label(
-                  "\(sort.title)（\(preferences.order == "asc" ? "升序" : "降序")）",
+                  L10n.format("%@（%@）", "\(sort.title)", "\(preferences.order == "asc" ? L10n.text("升序") : L10n.text("降序"))"),
                   systemImage: "checkmark"
                 )
               } else {
-                Text(sort.title)
+                Text(L10n.text(sort.title))
               }
             }
           }
@@ -444,15 +444,15 @@ struct NativeMediaServerLibraryPage: View {
               applyPreferences()
             } label: {
               if preferences.played == state {
-                Label(state.title, systemImage: "checkmark")
+                Label(L10n.text(state.title), systemImage: "checkmark")
               } else {
-                Text(state.title)
+                Text(L10n.text(state.title))
               }
             }
           }
         } label: {
           filterChipLabel(
-            title: preferences.played == .all ? "状态" : preferences.played.title,
+            title: preferences.played == .all ? L10n.text("状态") : preferences.played.title,
             symbol: "eye",
             isActive: preferences.played != .all
           )
@@ -477,15 +477,15 @@ struct NativeMediaServerLibraryPage: View {
                 applyPreferences()
               } label: {
                 if preferences.genre == genre {
-                  Label(genre, systemImage: "checkmark")
+                  Label(L10n.text(genre), systemImage: "checkmark")
                 } else {
-                  Text(genre)
+                  Text(L10n.text(genre))
                 }
               }
             }
           } label: {
             filterChipLabel(
-              title: preferences.genre.isEmpty ? "风格" : preferences.genre,
+              title: preferences.genre.isEmpty ? L10n.text("风格") : preferences.genre,
               symbol: "tag",
               isActive: !preferences.genre.isEmpty
             )
@@ -519,7 +519,7 @@ struct NativeMediaServerLibraryPage: View {
             }
           } label: {
             filterChipLabel(
-              title: preferences.year.map(String.init) ?? "年份",
+              title: preferences.year.map(String.init) ?? L10n.text("年份"),
               symbol: "calendar",
               isActive: preferences.year != nil
             )
@@ -550,7 +550,7 @@ struct NativeMediaServerLibraryPage: View {
   /// 当前筛选结果数量与来源服务器提示行。
   private var summaryHeader: some View {
     HStack {
-      Text(totalCount > 0 ? "共 \(totalCount) 项 · \(activeServer)" : activeServer)
+      Text(totalCount > 0 ? L10n.format("共 %@ 项 · %@", "\(totalCount)", "\(activeServer)") : activeServer)
         .font(.caption.weight(.medium))
         .foregroundStyle(.primary.opacity(0.62))
       Spacer(minLength: 0)
@@ -602,7 +602,7 @@ struct NativeMediaServerLibraryPage: View {
           Image(systemName: "film.stack")
             .font(.title2)
             .foregroundStyle(.secondary)
-          Text(hasActiveFilter ? "当前筛选条件下没有匹配内容" : "媒体库暂无内容")
+          Text(hasActiveFilter ? L10n.text("当前筛选条件下没有匹配内容") : L10n.text("媒体库暂无内容"))
             .font(.headline)
           if hasActiveFilter {
             Button(L10n.text("清除筛选")) {
@@ -738,14 +738,14 @@ struct NativeMediaServerLibraryPage: View {
         }
         .nativeMediaZoomSource(id: zoomSourceID, in: detailZoomNamespace, cornerRadius: 12)
 
-      Text(item.title)
+      Text(L10n.text(item.title))
         .font(.caption.weight(.semibold))
         .foregroundStyle(.primary)
         .lineLimit(2)
         .multilineTextAlignment(.leading)
 
       if let sub = cardSubtitle(item) {
-        Text(sub)
+        Text(L10n.text(sub))
           .font(.caption2)
           .foregroundStyle(.primary.opacity(0.60))
           .lineLimit(1)
@@ -764,7 +764,7 @@ struct NativeMediaServerLibraryPage: View {
     if let subtitle = item.subtitle, !subtitle.isEmpty, subtitle != item.yearText {
       parts.append(subtitle)
     } else if item.kind == .boxSet, let count = item.childCount, count > 0 {
-      parts.append("共 \(count) 部")
+      parts.append(L10n.format("共 %@ 部", "\(count)"))
     }
     return parts.isEmpty ? nil : parts.joined(separator: " · ")
   }
@@ -776,7 +776,7 @@ struct NativeMediaServerLibraryPage: View {
         Image(systemName: symbol)
           .font(.caption2.weight(.semibold))
       }
-      Text(title)
+      Text(L10n.text(title))
         .font(.caption.weight(.semibold))
         .lineLimit(1)
     }

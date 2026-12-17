@@ -112,7 +112,7 @@ final class PluginScanCameraDriver: @unchecked Sendable {
         } catch { emit(.failure(Self.failure(error))) }
       case .failed(let failure): emit(.failure(failure))
       case .interrupted:
-        emit(.failure(.init("SCAN_INTERRUPTED", 409, "扫码因相机或系统中断而结束")))
+        emit(.failure(.init("SCAN_INTERRUPTED", 409, L10n.text("扫码因相机或系统中断而结束"))))
       }
     }
   }
@@ -131,20 +131,20 @@ final class PluginScanCameraDriver: @unchecked Sendable {
     let native = error as NSError
     if native.domain == AVFoundationErrorDomain {
       if native.code == AVError.Code.applicationIsNotAuthorizedToUseDevice.rawValue {
-        return .init("PERMISSION_DENIED", 403, "未获得相机权限")
+        return .init("PERMISSION_DENIED", 403, L10n.text("未获得相机权限"))
       }
       if [
         AVError.Code.deviceAlreadyUsedByAnotherSession.rawValue,
         AVError.Code.deviceInUseByAnotherApplication.rawValue,
         AVError.Code.deviceLockedForConfigurationByAnotherProcess.rawValue,
       ].contains(native.code) {
-        return .init("SCAN_BUSY", 409, "相机正在被其它程序使用")
+        return .init("SCAN_BUSY", 409, L10n.text("相机正在被其它程序使用"))
       }
       if native.code == AVError.Code.deviceWasDisconnected.rawValue {
-        return .init("SCAN_INTERRUPTED", 409, "扫码相机已断开")
+        return .init("SCAN_INTERRUPTED", 409, L10n.text("扫码相机已断开"))
       }
     }
-    return .init("SCAN_FAILED", 500, "扫码系统启动或运行失败")
+    return .init("SCAN_FAILED", 500, L10n.text("扫码系统启动或运行失败"))
   }
 }
 

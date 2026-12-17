@@ -92,7 +92,7 @@ struct NativeMoreHubPage: View {
         ToolDockItem(
           id: "native-shortcut-系统检查",
           title: L10n.text("系统检查"),
-          accessibilitySummary: "组件健康与运行状态",
+          accessibilitySummary: L10n.text("组件健康与运行状态"),
           symbol: "checkmark.shield.fill",
           tint: NativeTheme.success
         ) { onNavigate(.diagnostics(.health)) }
@@ -101,7 +101,7 @@ struct NativeMoreHubPage: View {
         ToolDockItem(
           id: "native-shortcut-定时服务",
           title: L10n.text("定时服务"),
-          accessibilitySummary: "后台任务查看与触发",
+          accessibilitySummary: L10n.text("后台任务查看与触发"),
           symbol: "clock.fill",
           tint: NativeTheme.info
         ) { onNavigate(.diagnostics(.scheduler)) }
@@ -110,7 +110,7 @@ struct NativeMoreHubPage: View {
         ToolDockItem(
           id: "native-shortcut-实时日志",
           title: L10n.text("实时日志"),
-          accessibilitySummary: "结构化查看与级别过滤",
+          accessibilitySummary: L10n.text("结构化查看与级别过滤"),
           symbol: "terminal.fill",
           tint: NativeTheme.cyan
         ) { onNavigate(.diagnostics(.liveLog)) }
@@ -119,7 +119,7 @@ struct NativeMoreHubPage: View {
         ToolDockItem(
           id: "native-shortcut-词表",
           title: L10n.text("词表管理"),
-          accessibilitySummary: "识别词、屏蔽词与规则",
+          accessibilitySummary: L10n.text("识别词、屏蔽词与规则"),
           symbol: "book.closed.fill",
           tint: NativeTheme.brand
         ) { onNavigate(.diagnostics(.words)) }
@@ -130,7 +130,7 @@ struct NativeMoreHubPage: View {
         ToolDockItem(
           id: "native-shortcut-识别与规则",
           title: L10n.text("识别规则"),
-          accessibilitySummary: "名称识别与规则验证",
+          accessibilitySummary: L10n.text("名称识别与规则验证"),
           symbol: "text.magnifyingglass",
           tint: NativeTheme.info
         ) { onNavigate(.diagnostics(.ruleTest)) }
@@ -141,7 +141,7 @@ struct NativeMoreHubPage: View {
         ToolDockItem(
           id: "native-shortcut-网络测试",
           title: L10n.text("网络测试"),
-          accessibilitySummary: "自动测速与连通检测",
+          accessibilitySummary: L10n.text("自动测速与连通检测"),
           symbol: "network",
           tint: NativeTheme.cyan
         ) { onNavigate(.diagnostics(.nettest)) }
@@ -351,7 +351,7 @@ struct NativeMoreHubPage: View {
     }
     .buttonStyle(.plain)
     .accessibilityElement(children: .combine)
-    .accessibilityLabel("\(t("站点资源"))，\(t("多站检索"))")
+    .accessibilityLabel(L10n.format("%@，%@", "\(t("站点资源"))", "\(t("多站检索"))"))
     .accessibilityIdentifier("native-workspace-resources")
   }
 

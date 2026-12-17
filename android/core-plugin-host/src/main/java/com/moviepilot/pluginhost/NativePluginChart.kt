@@ -1,5 +1,6 @@
 package com.moviepilot.pluginhost
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
@@ -116,7 +117,7 @@ internal fun parseNativePluginChart(props: JsonObject): NativePluginChartSpec {
     val chart = options["chart"].chartObject() ?: JsonObject(emptyMap())
     val plotBar = options["plotOptions"].chartObject()?.get("bar").chartObject() ?: JsonObject(emptyMap())
     val title = options["title"].chartObject()?.get("text").chartString()
-        ?: props["title"].chartString() ?: "数据统计"
+        ?: props["title"].chartString() ?: moviePilotCoreText("数据统计")
     val rawType = (chart["type"].chartString() ?: props["type"].chartString() ?: "donut").lowercase()
     val kind = when (rawType) {
         "pie" -> NativePluginChartKind.PIE
@@ -154,7 +155,7 @@ internal fun parseNativePluginChart(props: JsonObject): NativePluginChartSpec {
         val objectSeries = rawSeries.mapIndexedNotNull { i, item ->
             val obj = item.chartObject() ?: return@mapIndexedNotNull null
             val data = obj["data"].chartArray() ?: return@mapIndexedNotNull null
-            NativePluginChartSeries(obj["name"].chartString() ?: "系列 ${i + 1}", data.mapIndexed { pointIndex, point -> chartPoint(point, pointIndex, categories) })
+            NativePluginChartSeries(obj["name"].chartString() ?: moviePilotCoreText("系列 %@", i + 1), data.mapIndexed { pointIndex, point -> chartPoint(point, pointIndex, categories) })
         }
         if (objectSeries.isNotEmpty()) objectSeries else if (rawSeries.isNotEmpty()) {
             listOf(NativePluginChartSeries(title, rawSeries.mapIndexed { i, point -> chartPoint(point, i, categories) }))
@@ -185,12 +186,12 @@ internal fun parseNativePluginChart(props: JsonObject): NativePluginChartSpec {
     }
     val pointCountExceeded = parsedSeries.sumOf { it.points.size } > NATIVE_PLUGIN_CHART_POINT_LIMIT
     val warnings = buildList {
-        if (kind == NativePluginChartKind.UNSUPPORTED) add("暂不支持“$rawType”图表类型，未绘制近似图表。")
-        if (pointCountExceeded) add("图表总点数超过 $NATIVE_PLUGIN_CHART_POINT_LIMIT，已停止绘图以避免卡顿；完整数值仍可展开查看。")
-        if (chart["stacked"].chartBoolean() == true && kind != NativePluginChartKind.BAR) add("当前原生绘制仅支持 stacked bar，已忽略该选项。")
-        if (configuredColors.isNotEmpty() && parsedColors.isEmpty()) add("colors 格式暂不支持，已使用默认调色板。")
-        if ((kind == NativePluginChartKind.PIE || kind == NativePluginChartKind.DONUT) && values.any { it < 0.0 }) add("pie/donut 不绘制负数扇区；负值仅保留在可展开明细中。")
-        if (kind == NativePluginChartKind.RADIAL_BAR && values.any { it !in 0.0..100.0 }) add("radialBar 绘图范围为 0–100%；超出范围的圆弧按边界显示，明细保留原值。")
+        if (kind == NativePluginChartKind.UNSUPPORTED) add(moviePilotCoreText("暂不支持“%@”图表类型，未绘制近似图表。", rawType))
+        if (pointCountExceeded) add(moviePilotCoreText("图表总点数超过 %@，已停止绘图以避免卡顿；完整数值仍可展开查看。", NATIVE_PLUGIN_CHART_POINT_LIMIT))
+        if (chart["stacked"].chartBoolean() == true && kind != NativePluginChartKind.BAR) add(moviePilotCoreText("当前原生绘制仅支持 stacked bar，已忽略该选项。"))
+        if (configuredColors.isNotEmpty() && parsedColors.isEmpty()) add(moviePilotCoreText("colors 格式暂不支持，已使用默认调色板。"))
+        if ((kind == NativePluginChartKind.PIE || kind == NativePluginChartKind.DONUT) && values.any { it < 0.0 }) add(moviePilotCoreText("pie/donut 不绘制负数扇区；负值仅保留在可展开明细中。"))
+        if (kind == NativePluginChartKind.RADIAL_BAR && values.any { it !in 0.0..100.0 }) add(moviePilotCoreText("radialBar 绘图范围为 0–100%；超出范围的圆弧按边界显示，明细保留原值。"))
     }
     val height = (props["height"].chartDimension() ?: chart["height"].chartDimension() ?: 180.0).toFloat().coerceIn(96f, 640f)
     return NativePluginChartSpec(

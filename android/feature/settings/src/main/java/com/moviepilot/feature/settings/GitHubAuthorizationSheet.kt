@@ -1,5 +1,6 @@
 package com.moviepilot.feature.settings
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.os.SystemClock
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -34,6 +35,7 @@ import com.moviepilot.designsystem.NativeFormDivider
 import com.moviepilot.designsystem.NativeFormInputRow
 import com.moviepilot.designsystem.NativeFormSection
 import com.moviepilot.designsystem.NativeGlassSheet
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import com.moviepilot.rustbridge.GitHubDeviceCode
 import com.moviepilot.rustbridge.GitHubDevicePollState
@@ -104,8 +106,8 @@ internal fun GitHubAuthorizationSheet(repository: MoviePilotRepository, owner: A
                     GitHubDevicePollState.Denied, GitHubDevicePollState.Expired, GitHubDevicePollState.Failed -> {
                         val key = when (result.state) {
                             GitHubDevicePollState.Denied -> "GitHub 授权被拒绝"
-                            GitHubDevicePollState.Expired -> "设备授权码已过期"
-                            else -> "GitHub 授权请求失败，请重试"
+                            GitHubDevicePollState.Expired -> moviePilotCoreText("设备授权码已过期")
+                            else -> moviePilotCoreText("GitHub 授权请求失败，请重试")
                         }
                         error = result.message.ifBlank { strings.text(key) }
                     }
@@ -129,7 +131,7 @@ internal fun GitHubAuthorizationSheet(repository: MoviePilotRepository, owner: A
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(strings.text("GitHub 授权"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-            if (error.isNotEmpty()) Text(error, color = colors.danger)
+            if (error.isNotEmpty()) Text(moviePilotText(error), color = colors.danger)
             if (saving) CircularProgressIndicator(color = colors.accent)
             val snapshot = status
             val code = challenge
@@ -230,7 +232,7 @@ private fun GitHubAuthorizationValue(label: String, value: String) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, modifier = Modifier.weight(1f), color = colors.textPrimary)
+        Text(moviePilotText(label), modifier = Modifier.weight(1f), color = colors.textPrimary)
         Text(value, color = colors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }

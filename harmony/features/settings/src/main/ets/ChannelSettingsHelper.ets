@@ -101,7 +101,7 @@ export const GLOBAL_MISSING_USER_OPTIONS: ChannelLabeledOption[] = [
 /** 格式化渠道绑定命令文本（对标 V3 `绑定账号 <code>`）。 */
 export function formatBindingCommand(code: string): string {
   const clean = code.trim();
-  return clean.length > 0 ? `绑定账号 ${clean}` : '';
+  return clean.length > 0 ? moviePilotCoreText('绑定账号 %@', clean) : '';
 }
 
 /** 构造默认 9 项全局通知开关列表。 */

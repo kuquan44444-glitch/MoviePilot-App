@@ -1,5 +1,6 @@
 package com.moviepilot.feature.download
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.rustbridge.DownloadTaskDto
 import java.util.Locale
 import kotlin.math.abs
@@ -63,7 +64,7 @@ internal fun DownloadTaskDto.cardPresentation(unknownTitle: String = "未知"): 
         // 向下取整，未完成的 99.9% 不能提前显示成 100%。
         progressText = "${floor(value).toInt()}%",
         isDownloading = downloading,
-        stateText = if (downloading) "下载中" else "已暂停",
+        stateText = if (downloading) moviePilotCoreText("下载中") else moviePilotCoreText("已暂停"),
         remainingTime = remaining,
         downloadSpeed = downloadCardSpeed(dlspeed),
         uploadSpeed = downloadCardSpeed(upspeed),

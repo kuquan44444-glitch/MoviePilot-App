@@ -127,7 +127,7 @@ export struct HarmonyMoreHubPage {
       SymbolGlyph($r(symbolName))
         .fontSize(21)
         .fontColor([tintHex])
-      Text(title)
+      Text(harmonyText(this.locale, this.getUIContext(), title))
         .fontSize(15)
         .fontWeight(FontWeight.Medium)
         .fontColor(mpPrimaryText(this.isDark))
@@ -145,7 +145,7 @@ export struct HarmonyMoreHubPage {
     .backgroundColor(this.baseCardBg())
     .border({ width: 0.75, color: this.neutralBorderColor(), radius: 20 })
     .hoverEffect(HoverEffect.Highlight)
-    .accessibilityText(title)
+    .accessibilityText(harmonyText(this.locale, this.getUIContext(), title))
     .onClick(() => this.onSelectRoute(routeId))
   }
 
@@ -211,7 +211,7 @@ export struct HarmonyMoreHubPage {
       })
 
       Column({ space: 2 }) {
-        Text(title)
+        Text(harmonyText(this.locale, this.getUIContext(), title))
           .fontSize(15)
           .fontWeight(FontWeight.Bold)
           .fontColor(mpPrimaryText(this.isDark))
@@ -255,7 +255,7 @@ export struct HarmonyMoreHubPage {
       HarmonyPageHeader({
         title: harmonyText(this.locale, this.getUIContext(), '更多'),
         primarySymbol: 'sys.symbol.gearshape',
-        primaryAccessibility: '系统设置',
+        primaryAccessibility: harmonyText(this.locale, this.getUIContext(), '系统设置'),
         onPrimaryClick: () => this.onSelectRoute('settings')
       })
 
@@ -294,10 +294,10 @@ export struct HarmonyMoreHubPage {
           if (this.canAdmin || this.canManage) {
             Row({ space: 12 }) {
               if (this.canAdmin) {
-                this.featureAccentBentoCard('plugins', '插件中心', '已安装 · 市场', 'sys.symbol.puzzle', this.accentHex)
+                this.featureAccentBentoCard('plugins', harmonyText(this.locale, this.getUIContext(), '插件中心'), harmonyText(this.locale, this.getUIContext(), '已安装 · 市场'), 'sys.symbol.puzzle', this.accentHex)
               }
               if (this.canManage) {
-                this.featureAccentBentoCard('workflows', '工作流', '节点自动化', 'sys.symbol.share', '#6E75F5')
+                this.featureAccentBentoCard('workflows', harmonyText(this.locale, this.getUIContext(), '工作流'), harmonyText(this.locale, this.getUIContext(), '节点自动化'), 'sys.symbol.share', '#6E75F5')
               }
             }
             .width('100%')

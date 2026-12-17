@@ -1,5 +1,7 @@
 package com.moviepilot.media.bluray
 
+import com.moviepilot.rustbridge.moviePilotCoreText
+
 /** 蓝光播放列表中的单条内嵌流描述（音轨或字幕），语言来自 MPLS 的 STN 表。 */
 data class BlurayStreamTrack(
     val pid: Int,
@@ -220,7 +222,7 @@ object BlurayPlaylistParser {
     }
 
     private fun channelLabel(layout: Int): String = when (layout) {
-        1 -> "单声道"
+        1 -> moviePilotCoreText("单声道")
         2, 3 -> "2.0"
         4 -> "3.0"
         5 -> "4.0"
@@ -243,17 +245,17 @@ object BlurayPlaylistParser {
 
 /** ISO-639 语言代码转中文，未知代码原样显示。 */
 private fun languageLabel(code: String): String = when (code.trim().lowercase()) {
-    "jpn", "ja" -> "日语"
+    "jpn", "ja" -> moviePilotCoreText("日语")
     "zho", "chi", "zh", "cmn", "chs", "cht" -> "中文"
-    "eng", "en" -> "英语"
-    "kor", "ko" -> "韩语"
+    "eng", "en" -> moviePilotCoreText("英语")
+    "kor", "ko" -> moviePilotCoreText("韩语")
     "yue" -> "粤语"
     "fra", "fre", "fr" -> "法语"
     "deu", "ger", "de" -> "德语"
-    "spa", "es" -> "西班牙语"
-    "ita", "it" -> "意大利语"
+    "spa", "es" -> moviePilotCoreText("西班牙语")
+    "ita", "it" -> moviePilotCoreText("意大利语")
     "rus", "ru" -> "俄语"
-    "por", "pt" -> "葡萄牙语"
+    "por", "pt" -> moviePilotCoreText("葡萄牙语")
     "tha", "th" -> "泰语"
     "und", "" -> ""
     else -> code.trim().uppercase()

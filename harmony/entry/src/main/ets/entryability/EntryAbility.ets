@@ -10,7 +10,8 @@ import {
 import { display, window, KeyboardAvoidMode } from '@kit.ArkUI';
 import { pushService } from '@kit.PushKit';
 import {
-  HarmonyAdaptiveLayout, HarmonyAppearanceStore, PlaybackPreferencesStore, harmonySystemLanguages
+  HarmonyAdaptiveLayout, HarmonyAppearanceStore, PlaybackPreferencesStore, harmonySystemLanguages,
+  harmonyCoreText, registerHarmonyAbilityContext
 } from '@moviepilot/design_system';
 import {
   RustCoreBridge,
@@ -18,7 +19,8 @@ import {
   HarmonyBusinessNotifications,
   NativeHuksStore,
   CloudflareAccessOAuthManager,
-  PasskeyAuthManager
+  PasskeyAuthManager,
+  registerMoviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import { HarmonyWidgetSyncService } from '../widget/HarmonyWidgetSyncService';
 
@@ -153,6 +155,11 @@ export default class EntryAbility extends UIAbility {
     HarmonyAppearanceStore.initDefaults();
     HarmonyAppearanceStore.ensureAppStorageDefaults();
     HarmonyAppearanceStore.syncSystemLanguage(harmonySystemLanguages(this.context.config.language));
+    // 冷启动/后台先注册核心文案解析器（通知、小组件同步在主窗口出现前也能本地化）；
+    // 根页面挂载后按活动实例语言再次注册校正。
+    registerHarmonyAbilityContext(this.context as Object);
+    registerMoviePilotCoreText((key: string, args: (string | number)[]): string => harmonyCoreText(key, ...args),
+      AppStorage.get<string>(HarmonyAppearanceStore.KEY_LOCALE) ?? 'zh-CN');
     PlaybackPreferencesStore.ensureAppStorageDefaults();
     EntryAbility.appCtx = this.context;
     EntryAbility.windowLoaded = false;

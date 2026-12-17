@@ -271,10 +271,10 @@ object AppDesktopWidgetStore {
 
     /** 内容对应的中文标题。 */
     fun titleForContent(content: String): String = when (content) {
-        "downloads" -> "下载状态"
-        "imports" -> "近期入库"
+        "downloads" -> moviePilotCoreText("下载状态")
+        "imports" -> moviePilotCoreText("近期入库")
         "subscriptions" -> "订阅"
-        else -> "系统概览"
+        else -> moviePilotCoreText("系统概览")
     }
 
     /** 内容对应的精确深链地址。 */
@@ -722,11 +722,11 @@ private fun MoviePilotMainWidgetCard(
         if (section.freshness != "fresh" || section.updatedAt.isNotBlank()) {
             GlanceText(
                 text = when (section.freshness) {
-                    "logged_out" -> "已退出登录 · 登录后查看"
-                    "unavailable" -> "暂无此账号快照 · 打开 App 刷新"
-                    "expired" -> "数据已过期 · 打开 App 刷新"
-                    "stale" -> if (section.hasScopedSnapshot) "刷新失败 · 显示同账号缓存 ${section.updatedAt}" else "刷新失败 · 暂无可用缓存"
-                    else -> "更新于 ${section.updatedAt}"
+                    "logged_out" -> moviePilotCoreText("已退出登录 · 登录后查看")
+                    "unavailable" -> moviePilotCoreText("暂无此账号快照 · 打开 App 刷新")
+                    "expired" -> moviePilotCoreText("数据已过期 · 打开 App 刷新")
+                    "stale" -> if (section.hasScopedSnapshot) moviePilotCoreText("刷新失败 · 显示同账号缓存 %@", section.updatedAt) else moviePilotCoreText("刷新失败 · 暂无可用缓存")
+                    else -> moviePilotCoreText("更新于 %@", section.updatedAt)
                 },
                 maxLines = 1,
                 style = TextStyle(
@@ -812,10 +812,10 @@ private fun AppWidgetConfigureScreen(
 
     val options = remember {
         listOf(
-            Triple("overview", "系统概览", "展示 CPU 占用、内存占用、实时下载/上传速率与存储空间"),
-            Triple("downloads", "下载状态", "展示实时上下行速率、剩余空间与活跃下载任务进度列表"),
-            Triple("imports", "近期入库", "展示总入库与电影/剧集/音乐分类统计及近期整理入库明细"),
-            Triple("subscriptions", "订阅", "展示总订阅计数、分类分布及近期订阅集数完成进度"),
+            Triple("overview", moviePilotCoreText("系统概览"), moviePilotCoreText("展示 CPU 占用、内存占用、实时下载/上传速率与存储空间")),
+            Triple("downloads", moviePilotCoreText("下载状态"), moviePilotCoreText("展示实时上下行速率、剩余空间与活跃下载任务进度列表")),
+            Triple("imports", moviePilotCoreText("近期入库"), moviePilotCoreText("展示总入库与电影/剧集/音乐分类统计及近期整理入库明细")),
+            Triple("subscriptions", "订阅", moviePilotCoreText("展示总订阅计数、分类分布及近期订阅集数完成进度")),
         )
     }
 

@@ -36,7 +36,7 @@ public struct SiteDraft: Sendable, Equatable {
       let text = value.trimmingCharacters(in: .whitespacesAndNewlines)
       if text.isEmpty && label != "优先级" { continue }
       if Int32(text) == nil || !text.utf8.allSatisfy({ (48...57).contains($0) }) {
-        return label + "应为非负整数"
+        return L10n.format("%@应为非负整数", L10n.text(label))
       }
     }
     return nil

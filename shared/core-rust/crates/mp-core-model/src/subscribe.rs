@@ -39,4 +39,15 @@ impl SubscribeProgressModel {
             label,
         }
     }
+
+    /// 计算订阅进度，标签按界面语言本地化（数值标签不变）。
+    pub fn compute_localized(
+        total_episode: i32,
+        lack_episode: i32,
+        locale: crate::locale::CoreLocale,
+    ) -> SubscribeProgress {
+        let mut progress = Self::compute(total_episode, lack_episode);
+        progress.label = crate::locale::localized(&progress.label, locale).to_string();
+        progress
+    }
 }

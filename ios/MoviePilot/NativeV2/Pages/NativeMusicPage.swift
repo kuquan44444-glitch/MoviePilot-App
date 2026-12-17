@@ -132,7 +132,7 @@ struct NativeMusicExploreSection: View {
           Button {
             selectedFeed = feed
           } label: {
-            Text(feed.rawValue)
+            Text(L10n.text(feed.rawValue))
               .font(.caption.weight(active ? .semibold : .medium))
               .foregroundStyle(active ? .white : .primary.opacity(0.75))
               .padding(.horizontal, 12)
@@ -185,7 +185,7 @@ struct NativeMusicExploreSection: View {
                 .padding(6)
             }
           }
-        Text(item.title)
+        Text(L10n.text(item.title))
           .font(.subheadline.weight(.semibold))
           .foregroundStyle(.primary)
           .lineLimit(1)
@@ -337,7 +337,7 @@ struct NativeMusicAlbumDetailPage: View {
               CinematicPanel {
                 VStack(alignment: .leading, spacing: 8) {
                   Text(L10n.text("简介")).font(.headline)
-                  Text(overview)
+                  Text(L10n.text(overview))
                     .font(.subheadline)
                     .foregroundStyle(.primary.opacity(0.82))
                 }
@@ -423,7 +423,7 @@ struct NativeMusicAlbumDetailPage: View {
       .shadow(color: .black.opacity(0.45), radius: 22, y: 10)
 
       VStack(spacing: 6) {
-        Text(resolvedTitle)
+        Text(L10n.text(resolvedTitle))
           .font(.title2.bold())
           .foregroundStyle(.primary)
           .multilineTextAlignment(.center)
@@ -459,7 +459,7 @@ struct NativeMusicAlbumDetailPage: View {
               .nativeSkeletonShimmer()
           }
           if let trackCount = detail?.totalTracks ?? detail?.tracks?.count, trackCount > 0 {
-            metaChip("\(trackCount) 首曲目")
+            metaChip(L10n.format("%@ 首曲目", "\(trackCount)"))
           } else if isLoading && detail == nil {
             NativeSkeletonBlock(width: 72, height: 22, cornerRadius: 11)
               .nativeSkeletonShimmer()
@@ -489,7 +489,7 @@ struct NativeMusicAlbumDetailPage: View {
             } else {
               Image(systemName: isSubscribed ? "checkmark.circle.fill" : "plus.circle.fill")
             }
-            Text(isSubscribed ? "已订阅专辑" : "订阅专辑").font(.headline)
+            Text(isSubscribed ? L10n.text("已订阅专辑") : L10n.text("订阅专辑")).font(.headline)
           }
           .foregroundStyle(.primary)
           .frame(maxWidth: .infinity, minHeight: 48)
@@ -517,7 +517,7 @@ struct NativeMusicAlbumDetailPage: View {
     let musicQueue: [MediaPlaybackQueueItem] = tracks.map { item in
       MediaPlaybackQueueItem(
         itemId: "",
-        title: item.title ?? "未命名曲目",
+        title: item.title ?? L10n.text("未命名曲目"),
         server: nil,
         artworkURL: artworkProxy?.absoluteString,
         artist: item.artist ?? resolvedArtist,
@@ -533,7 +533,7 @@ struct NativeMusicAlbumDetailPage: View {
               Task {
                 let err = await NativeMediaPlaybackLauncher.shared.playMusicTrack(
                   session: session,
-                  title: track.title ?? "未命名曲目",
+                  title: track.title ?? L10n.text("未命名曲目"),
                   artist: track.artist ?? resolvedArtist,
                   album: resolvedTitle,
                   artworkURL: artworkProxy,
@@ -550,7 +550,7 @@ struct NativeMusicAlbumDetailPage: View {
                   .foregroundStyle(.primary.opacity(0.48))
                   .frame(width: 24, alignment: .trailing)
                 VStack(alignment: .leading, spacing: 2) {
-                  Text(track.title ?? "未命名曲目")
+                  Text(track.title ?? L10n.text("未命名曲目"))
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
@@ -581,7 +581,7 @@ struct NativeMusicAlbumDetailPage: View {
                 Task {
                   let err = await NativeMediaPlaybackLauncher.shared.playMusicTrack(
                     session: session,
-                    title: track.title ?? "未命名曲目",
+                    title: track.title ?? L10n.text("未命名曲目"),
                     artist: track.artist ?? resolvedArtist,
                     album: resolvedTitle,
                     artworkURL: artworkProxy,
@@ -606,7 +606,7 @@ struct NativeMusicAlbumDetailPage: View {
 
   /// 元信息胶囊。
   private func metaChip(_ text: String) -> some View {
-    Text(text)
+    Text(L10n.text(text))
       .font(.caption.weight(.medium))
       .foregroundStyle(.primary.opacity(0.82))
       .padding(.horizontal, 9)
@@ -626,7 +626,7 @@ struct NativeMusicAlbumDetailPage: View {
           systemName: feedback.isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
         )
         .foregroundStyle(feedback.isError ? .orange : NativeTheme.success)
-        Text(feedback.message).font(.subheadline).foregroundStyle(.primary.opacity(0.92))
+        Text(L10n.text(feedback.message)).font(.subheadline).foregroundStyle(.primary.opacity(0.92))
         Spacer(minLength: 0)
       }
     }
@@ -803,7 +803,7 @@ struct NativeMusicArtistDetailPage: View {
               CinematicPanel {
                 VStack(alignment: .leading, spacing: 8) {
                   Text(L10n.text("艺人简介")).font(.headline)
-                  Text(overview).font(.subheadline).foregroundStyle(.primary.opacity(0.82))
+                  Text(L10n.text(overview)).font(.subheadline).foregroundStyle(.primary.opacity(0.82))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
               }
@@ -827,7 +827,7 @@ struct NativeMusicArtistDetailPage: View {
                           }
                           .clipped()
                           .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                        Text(item.title)
+                        Text(L10n.text(item.title))
                           .font(.footnote.weight(.semibold))
                           .foregroundStyle(.primary)
                           .lineLimit(1)
@@ -887,7 +887,7 @@ struct NativeMusicArtistDetailPage: View {
       let meta = [artist?.area ?? artist?.country, artist?.lifeSpan]
         .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
       if !meta.isEmpty {
-        Text(meta).font(.caption).foregroundStyle(.primary.opacity(0.68))
+        Text(L10n.text(meta)).font(.caption).foregroundStyle(.primary.opacity(0.68))
       } else if isLoading && artist == nil {
         NativeSkeletonBlock(width: 110, height: 12, cornerRadius: 5)
           .nativeSkeletonShimmer()

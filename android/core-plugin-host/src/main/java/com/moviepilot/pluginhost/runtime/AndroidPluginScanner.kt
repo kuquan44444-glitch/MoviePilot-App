@@ -15,11 +15,11 @@ sealed interface AndroidPluginScanOutcome {
     /** 用户明确按下取消或返回。 */
     data object Cancelled : AndroidPluginScanOutcome
     /** 配置、运行、中断、权限或宿主释放失败。 */
-    data class Failed(val code: String = "SCAN_FAILED", val status: Int = 500, val message: String = "扫码失败") : AndroidPluginScanOutcome
+    data class Failed(val code: String = "SCAN_FAILED", val status: Int = 500, val message: String = moviePilotCoreText("扫码失败")) : AndroidPluginScanOutcome
 }
 
 /** 参数解析与原生界面共用的不可变选项，不静默修改插件提示。 */
-data class AndroidPluginScanOptions(val prompt: String = "将条码放入取景框") {
+data class AndroidPluginScanOptions(val prompt: String = moviePilotCoreText("将条码放入取景框")) {
     /** 固定跨平台格式白名单和请求语法。 */
     companion object {
         val formats = listOf("QR_CODE", "EAN_8", "EAN_13", "CODE_128", "CODE_39", "PDF_417", "AZTEC", "DATA_MATRIX")

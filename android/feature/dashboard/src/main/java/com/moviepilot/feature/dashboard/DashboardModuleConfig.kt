@@ -1,5 +1,6 @@
 package com.moviepilot.feature.dashboard
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.content.Context
 import com.moviepilot.rustbridge.PluginDashboardMetaDto
 import kotlinx.serialization.json.Json
@@ -338,7 +339,7 @@ private fun toPluginDashboardModuleToggle(
 ): DashboardModuleToggle {
     val title = meta.name.ifBlank { meta.id }
     val detail = listOf(meta.id, meta.key).filter(String::isNotBlank).joinToString(" · ")
-    val subtitle = if (detail.isNotBlank() && detail != title) "插件仪表盘 · $detail" else "插件仪表盘"
+    val subtitle = if (detail.isNotBlank() && detail != title) moviePilotCoreText("插件仪表盘 · %@", detail) else moviePilotCoreText("插件仪表盘")
     return DashboardModuleToggle(
         id = pluginDashboardModuleId(meta),
         title = title,

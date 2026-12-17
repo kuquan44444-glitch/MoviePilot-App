@@ -35,18 +35,18 @@ internal class FileWidgetSessionJournal(
         if (exists(pending)) throw IOException(moviePilotCoreText("桌面会话读闸尚未完成提交"))
         if (!exists(file)) return null
         val lines = file.readLines(Charsets.UTF_8)
-        check(lines.firstOrNull() == "MoviePilot widget read gate v1") { "桌面会话读闸损坏" }
+        check(lines.firstOrNull() == "MoviePilot widget read gate v1") { moviePilotCoreText("桌面会话读闸损坏") }
         if (lines == listOf("MoviePilot widget read gate v1", "revoked")) return null
         check(lines.size == 7 && lines[1] == "active" && lines.subList(2, 6).all { it.matches(Regex("[A-Za-z0-9:_-]{1,128}")) } &&
             lines[6].toLongOrNull()?.let { it >= 0 } == true) {
-            "桌面会话读闸记录无效"
+            moviePilotCoreText("桌面会话读闸记录无效")
         }
         return WidgetSessionRecord(lines[2], lines[3], lines[4], lines[5], lines[6].toLong())
     }
 
     /** 两次同步目录分别保护 pending 的存在和最终替换，失败绝不声明撤销成功。 */
     override fun write(record: WidgetSessionRecord?) {
-        check(directory.isDirectory || directory.mkdirs()) { "无法建立桌面会话目录" }
+        check(directory.isDirectory || directory.mkdirs()) { moviePilotCoreText("无法建立桌面会话目录") }
         val lines = if (record == null) listOf("MoviePilot widget read gate v1", "revoked") else {
             listOf(record.owner, record.scope, record.generation, record.authentication).also { values ->
                 check(values.all { it.matches(Regex("[A-Za-z0-9:_-]{1,128}")) })

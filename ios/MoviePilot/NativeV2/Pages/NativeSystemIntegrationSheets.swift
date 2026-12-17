@@ -33,7 +33,7 @@ struct NativeNotificationSettingsSheet: View {
           VStack(alignment: .leading, spacing: 14) {
             if let statusMessage {
               CinematicPanel(padding: 12) {
-                Text(statusMessage)
+                Text(L10n.text(statusMessage))
                   .font(.subheadline)
                   .foregroundStyle(.primary.opacity(0.90))
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -51,7 +51,7 @@ struct NativeNotificationSettingsSheet: View {
                   if isLoading {
                     ProgressView().controlSize(.small).tint(.primary)
                   } else {
-                    Text(isPushReady ? "已开启" : "未开启")
+                    Text(isPushReady ? L10n.text("已开启") : L10n.text("未开启"))
                       .font(.caption.weight(.semibold))
                       .foregroundStyle(
                         isPushReady ? NativeTheme.success : NativeTheme.badgeMutedText
@@ -67,25 +67,25 @@ struct NativeNotificationSettingsSheet: View {
                   .frame(maxWidth: .infinity, alignment: .leading)
                 Divider().overlay(NativeTheme.divider)
                 statusRow(
-                  "系统通知授权",
+                  L10n.text("系统通知授权"),
                   ok: systemAuthorized,
                   okText: L10n.text("已允许"),
-                  pendingText: authorizationStatus == .denied ? "已拒绝" : "未授权"
+                  pendingText: authorizationStatus == .denied ? L10n.text("已拒绝") : L10n.text("未授权")
                 )
                 statusRow(
-                  "后端 AppPush 渠道",
+                  L10n.text("后端 AppPush 渠道"),
                   ok: serverChannelReady,
                   okText: L10n.text("已启用"),
                   pendingText: L10n.text("未启用")
                 )
                 statusRow(
-                  "本机 APNs 设备注册",
+                  L10n.text("本机 APNs 设备注册"),
                   ok: isBound,
                   okText: L10n.text("已注册"),
                   pendingText: L10n.text("未注册")
                 )
                 if let err = NotificationService.shared.registrationError, !err.isEmpty {
-                  Text(err)
+                  Text(L10n.text(err))
                     .font(.caption)
                     .foregroundStyle(.orange)
                 }
@@ -112,8 +112,8 @@ struct NativeNotificationSettingsSheet: View {
                     }
                     Text(
                       isBusy
-                        ? "正在注册 APNs…"
-                        : (isPushReady ? "重新注册本机 APNs" : "开启 APNs 推送")
+                        ? L10n.text("正在注册 APNs…")
+                        : (isPushReady ? L10n.text("重新注册本机 APNs") : L10n.text("开启 APNs 推送"))
                     )
                     .font(.subheadline.weight(.bold))
                   }
@@ -202,7 +202,7 @@ struct NativeNotificationSettingsSheet: View {
   private func statusRow(_ title: String, ok: Bool, okText: String, pendingText: String) -> some View
   {
     HStack(spacing: 8) {
-      Text(title)
+      Text(L10n.text(title))
         .font(.subheadline)
         .foregroundStyle(.primary.opacity(0.80))
       Spacer()
@@ -242,7 +242,7 @@ struct NativeNotificationSettingsSheet: View {
     } catch {
       serverChannelReady = false
       isBound = false
-      statusMessage = "暂无法读取后端推送状态，请确认 MoviePilot 已启用 AppPush 通知渠道。"
+      statusMessage = L10n.text("暂无法读取后端推送状态，请确认 MoviePilot 已启用 AppPush 通知渠道。")
     }
   }
 
@@ -260,11 +260,11 @@ struct NativeNotificationSettingsSheet: View {
     defer { isBusy = false }
     do {
       _ = try await NotificationService.shared.nativeRequest(session: session, action: "test")
-      statusMessage = "已请求后端发送测试通知，请稍候查看系统横幅。"
+      statusMessage = L10n.text("已请求后端发送测试通知，请稍候查看系统横幅。")
     } catch let error as NotificationFailure {
       statusMessage = error.localizedDescription
     } catch {
-      statusMessage = "测试通知发送失败，请检查后端 AppPush 通知渠道配置。"
+      statusMessage = L10n.text("测试通知发送失败，请检查后端 AppPush 通知渠道配置。")
     }
   }
 
@@ -275,7 +275,7 @@ struct NativeNotificationSettingsSheet: View {
     _ = try? await NotificationService.shared.nativeRequest(session: session, action: "unregister")
     NotificationService.shared.disable()
     isBound = false
-    statusMessage = "已关闭当前实例的 APNs 系统推送通知。"
+    statusMessage = L10n.text("已关闭当前实例的 APNs 系统推送通知。")
   }
 }
 
@@ -300,7 +300,7 @@ struct NativeWidgetSettingsSheet: View {
           VStack(alignment: .leading, spacing: 14) {
             if let feedback {
               CinematicPanel(padding: 12) {
-                Text(feedback)
+                Text(L10n.text(feedback))
                   .font(.subheadline)
                   .foregroundStyle(.primary.opacity(0.90))
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -355,7 +355,7 @@ struct NativeWidgetSettingsSheet: View {
                       .font(.headline)
                       .foregroundStyle(.primary)
                     Spacer()
-                    Text(state.profile != nil ? "已启用" : "未启用")
+                    Text(state.profile != nil ? L10n.text("已启用") : L10n.text("未启用"))
                       .font(.caption.weight(.semibold))
                       .foregroundStyle(
                         state.profile != nil
@@ -398,7 +398,7 @@ struct NativeWidgetSettingsSheet: View {
                 Button {
                   Task { await enableOrRenew() }
                 } label: {
-                  Text(state.profile == nil ? "启用桌面小组件" : "轮换并续期只读凭据")
+                  Text(state.profile == nil ? L10n.text("启用桌面小组件") : L10n.text("轮换并续期只读凭据"))
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(Color(red: 0.12, green: 0.10, blue: 0.16))
                     .frame(maxWidth: .infinity, minHeight: 46)
@@ -502,7 +502,7 @@ struct NativeWidgetSettingsSheet: View {
         profileName = loaded.profile?.name ?? session.instance.address.url.host ?? "MoviePilot"
       }
     } catch {
-      feedback = "读取小组件授权状态失败，请确认后端已支持小组件接口。"
+      feedback = L10n.text("读取小组件授权状态失败，请确认后端已支持小组件接口。")
     }
   }
 
@@ -514,10 +514,10 @@ struct NativeWidgetSettingsSheet: View {
     let fallback = session.instance.address.url.host ?? "MoviePilot"
     do {
       try await WidgetService.shared.enable(native: session, name: name.isEmpty ? fallback : name)
-      feedback = "桌面小组件已启用并完成首次快照同步。"
+      feedback = L10n.text("桌面小组件已启用并完成首次快照同步。")
       await load()
     } catch {
-      feedback = "启用桌面小组件失败，请检查账号权限或存储访问状态。"
+      feedback = L10n.text("启用桌面小组件失败，请检查账号权限或存储访问状态。")
     }
   }
 
@@ -527,10 +527,10 @@ struct NativeWidgetSettingsSheet: View {
     defer { isBusy = false }
     do {
       try await WidgetService.shared.rename(native: session, profile: profile, name: profileName)
-      feedback = "小组件名称已更新。"
+      feedback = L10n.text("小组件名称已更新。")
       await load()
     } catch {
-      feedback = "请输入 1 至 80 个有效字符作为名称。"
+      feedback = L10n.text("请输入 1 至 80 个有效字符作为名称。")
     }
   }
 
@@ -540,10 +540,10 @@ struct NativeWidgetSettingsSheet: View {
     defer { isBusy = false }
     do {
       let outcome = try await WidgetService.shared.refresh(native: session, profile: profile)
-      feedback = outcome == .updated ? "小组件快照已刷新。" : "暂未获取到更新的小组件快照。"
+      feedback = outcome == .updated ? L10n.text("小组件快照已刷新。") : L10n.text("暂未获取到更新的小组件快照。")
       await load()
     } catch {
-      feedback = "刷新小组件快照失败。"
+      feedback = L10n.text("刷新小组件快照失败。")
     }
   }
 
@@ -553,10 +553,10 @@ struct NativeWidgetSettingsSheet: View {
     defer { isBusy = false }
     do {
       try await WidgetService.shared.disable(native: session)
-      feedback = "已停用并清理当前实例的小组件资料。"
+      feedback = L10n.text("已停用并清理当前实例的小组件资料。")
       await load()
     } catch {
-      feedback = "停用小组件时遇到本机存储错误，请稍后重试。"
+      feedback = L10n.text("停用小组件时遇到本机存储错误，请稍后重试。")
     }
   }
 }
@@ -619,9 +619,9 @@ struct NativePasskeySettingsSheet: View {
             ForEach(keys) { key in
               CinematicPanel(padding: 16) {
                 HStack {
-                  Label(key.name ?? "通行密钥", systemImage: "key.fill")
+                  Label(key.name ?? L10n.text("通行密钥"), systemImage: "key.fill")
                   Spacer()
-                  Text(key.isNative ? "App" : "网页").font(.caption).foregroundStyle(.secondary)
+                  Text(key.isNative ? "App" : L10n.text("网页")).font(.caption).foregroundStyle(.secondary)
                   Button(role: .destructive) { password = ""; deleting = key } label: {
                     Image(systemName: "trash")
                   }

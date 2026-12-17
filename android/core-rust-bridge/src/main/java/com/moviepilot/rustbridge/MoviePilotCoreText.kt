@@ -17,10 +17,20 @@ object MoviePilotCoreText {
     @Volatile
     private var resolver: Resolver? = null
 
+    @Volatile
+    private var localeTag: String = "zh-CN"
+
     /** 注册或替换当前语言的解析器，切换语言时由界面层再次调用。 */
-    fun register(resolver: Resolver) {
+    fun register(resolver: Resolver, localeTag: String = "zh-CN") {
         this.resolver = resolver
+        this.localeTag = when (localeTag) {
+            "zh-CN", "zh-TW", "en-US", "vi-VN" -> localeTag
+            else -> "zh-CN"
+        }
     }
+
+    /** 当前界面语言标识，供插件宿主、通知与格式化代码共用，避免写死中文。 */
+    fun currentLocaleTag(): String = localeTag
 
     /** 读取固定文案；解析器缺失或异常时回退键本身。 */
     fun text(key: String, vararg arguments: Any): String {

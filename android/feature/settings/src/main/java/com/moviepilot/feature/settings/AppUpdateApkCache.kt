@@ -1,5 +1,6 @@
 package com.moviepilot.feature.settings
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import java.io.File
 import java.io.IOException
 
@@ -14,7 +15,7 @@ internal object AppUpdateApkCache {
     /** 创建独占文件前回收异常退出遗留的过期包；保留新近文件供外部安装器继续读取。 */
     @Synchronized
     fun create(directory: File, nowMs: Long = System.currentTimeMillis()): File {
-        check(directory.isDirectory || directory.mkdirs()) { "无法创建更新缓存目录" }
+        check(directory.isDirectory || directory.mkdirs()) { moviePilotCoreText("无法创建更新缓存目录") }
         prune(directory, nowMs)
         return File.createTempFile(PREFIX, SUFFIX, directory).also { activePaths += it.canonicalPath }
     }
@@ -31,7 +32,7 @@ internal object AppUpdateApkCache {
     @Synchronized
     fun retainForInstaller(file: File) {
         val path = file.canonicalPath
-        check(path in activePaths) { "更新缓存不属于当前操作" }
+        check(path in activePaths) { moviePilotCoreText("更新缓存不属于当前操作") }
         installerPaths += path
     }
 

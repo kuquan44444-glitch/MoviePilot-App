@@ -45,6 +45,11 @@ impl PlaybackRouteKind {
             Self::MpProxy => "后台中转",
         }
     }
+
+    /// 返回按界面语言本地化的路由角标文案。
+    pub fn label(self, locale: crate::locale::CoreLocale) -> &'static str {
+        crate::locale::localized(self.label_zh(), locale)
+    }
 }
 
 /// 后端下发的单条候选播放路由。

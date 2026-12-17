@@ -146,16 +146,16 @@ struct NativePluginLocalRuntimeView: View {
       ),
       presenting: standaloneConfirm
     ) { confirmation in
-      Button(confirmation.cancelText, role: .cancel) {
+      Button(L10n.text(confirmation.cancelText), role: .cancel) {
         standaloneConfirm = nil
         activeSlot?.bridge.sendConfirmResult(id: confirmation.id, confirmed: false)
       }
-      Button(confirmation.confirmText, role: confirmation.destructive ? .destructive : nil) {
+      Button(L10n.text(confirmation.confirmText), role: confirmation.destructive ? .destructive : nil) {
         standaloneConfirm = nil
         activeSlot?.bridge.sendConfirmResult(id: confirmation.id, confirmed: true)
       }
     } message: { confirmation in
-      Text(confirmation.message)
+      Text(L10n.text(confirmation.message))
     }
     .task(id: "\(pluginID)|\(surfaceKey)|\(reloadNonce)") {
       await mountPlugin()
@@ -213,7 +213,7 @@ struct NativePluginLocalRuntimeView: View {
         Text(L10n.text("本地运行时加载插件失败"))
           .font(.headline)
           .foregroundStyle(.primary)
-        Text(message)
+        Text(L10n.text(message))
           .font(.subheadline)
           .foregroundStyle(.secondary)
           .multilineTextAlignment(.center)
@@ -279,7 +279,7 @@ struct NativePluginLocalRuntimeView: View {
       Image(systemName: iconName)
         .font(.body.weight(.semibold))
         .foregroundStyle(tint)
-      Text(toast.message)
+      Text(L10n.text(toast.message))
         .font(.subheadline.weight(.medium))
         .foregroundStyle(.primary)
         .lineLimit(3)
@@ -386,7 +386,7 @@ struct NativePluginLocalRuntimeView: View {
     } catch is CancellationError {
       return
     } catch {
-      let msg = error.localizedDescription.isEmpty ? "无法解析插件联邦入口。" : error.localizedDescription
+      let msg = error.localizedDescription.isEmpty ? L10n.text("无法解析插件联邦入口。") : error.localizedDescription
       errorMessage = msg
       sheetBridge?.failureMessage = nil
       sheetBridge?.isReady = false
@@ -416,7 +416,7 @@ struct NativePluginLocalRuntimeView: View {
       throw NSError(
         domain: "PluginLocalRuntime",
         code: -1,
-        userInfo: [NSLocalizedDescriptionKey: "后端未返回有效的联邦插件入口列表。"]
+        userInfo: [NSLocalizedDescriptionKey: L10n.text("后端未返回有效的联邦插件入口列表。")]
       )
     }
 
@@ -428,7 +428,7 @@ struct NativePluginLocalRuntimeView: View {
     throw NSError(
       domain: "PluginLocalRuntime",
       code: -2,
-      userInfo: [NSLocalizedDescriptionKey: "未在运行态联邦插件列表中找到 \(targetPluginID)。"]
+      userInfo: [NSLocalizedDescriptionKey: L10n.format("未在运行态联邦插件列表中找到 %@。", "\(targetPluginID)")]
     )
   }
 
@@ -869,14 +869,14 @@ struct NativePluginFloatingCapsuleOverlay: View {
           capsuleIcon(session: session, size: 26)
 
           VStack(alignment: .leading, spacing: 1) {
-            Text(snap.displayTitle)
+            Text(L10n.text(snap.displayTitle))
               .font(.system(size: 12, weight: .semibold))
               .foregroundStyle(.primary)
               .lineLimit(1)
               .truncationMode(.tail)
             let secondary = snap.displaySubtitle
             if !secondary.isEmpty {
-              Text(secondary)
+              Text(L10n.text(secondary))
                 .font(.system(size: 10))
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
@@ -971,7 +971,7 @@ struct NativePluginFloatingCapsuleOverlay: View {
         .contentShape(Circle())
     }
     .buttonStyle(.plain)
-    .accessibilityLabel(action.label)
+    .accessibilityLabel(L10n.text(action.label))
   }
 
   @ViewBuilder

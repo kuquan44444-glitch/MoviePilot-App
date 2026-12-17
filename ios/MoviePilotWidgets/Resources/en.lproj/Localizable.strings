@@ -1,6 +1,6 @@
 /* 自动生成自 shared/l10n，请勿手工修改。 */
 "MoviePilot 小组件" = "MoviePilot widgets";
-"MoviePilot 插件" = "MoviePilot Plugin";
+"MoviePilot 插件" = "MoviePilot plugin";
 "MoviePilot 插件小组件" = "MoviePilot Plugin Widget";
 "MoviePilot 正在播放" = "MoviePilot Now Playing";
 "MoviePilot 状态" = "MoviePilot Status";
@@ -10,7 +10,7 @@
 "动作标识" = "Action identifier";
 "向正在运行的音频插件发送播放、切歌或喜欢指令。" = "Send play, skip, or like commands to the running audio plugin.";
 "向目标插件派发桌面小组件自定义按钮动作。" = "Dispatch a custom widget button action to the target plugin.";
-"在桌面展示插件音频封面、同步歌词与播放控制。" = "Show plugin audio artwork, synced lyrics, and playback controls.";
+"在桌面展示插件音频封面、同步歌词与播放控制。" = "Show audio plugin artwork, synced lyrics and playback controls on the Home Screen.";
 "在锁屏查看下载、上传速度及只读状态。" = "View download and upload speeds and read-only status on the Lock Screen.";
 "将已启用插件的实时指标、列表或自定义交互卡片固定到桌面。" = "Pin live metrics, lists, or custom interactive cards from enabled plugins to your Home Screen.";
 "小组件键" = "Widget key";
@@ -31,6 +31,6 @@
 "触发插件小组件动作" = "Trigger Plugin Widget Action";
 "订阅" = "Subscriptions";
 "近期入库" = "Recent imports";
-"选择已在 App 中启用的服务与只读内容。" = "Choose a server enabled in the App and its read-only content.";
-"选择已在 App 中启用的服务与插件桌面小组件。" = "Choose a service and plugin widget enabled in the app.";
+"选择已在 App 中启用的服务与只读内容。" = "Choose a server enabled in the app and its read-only content.";
+"选择已在 App 中启用的服务与插件桌面小组件。" = "Choose a server and plugin widget enabled in the app.";
 "音乐订阅" = "Music subscriptions";

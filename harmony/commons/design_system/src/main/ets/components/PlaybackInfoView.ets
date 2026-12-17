@@ -6,6 +6,7 @@ import { PlaybackPreferencesStore } from '../store/PlaybackPreferencesStore';
 /** 仅在已展示的数值发生变化时着色，重复刷新不会延长高亮。 */
 @Component
 struct PlaybackValue {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @Prop @Watch('valueChanged') sample: PlaybackInformation = new PlaybackInformation();
   @Prop label: string = '';
   @Prop accent: string = '';
@@ -46,7 +47,7 @@ struct PlaybackValue {
   /** 根据密度和可用宽度排版，长文件名可以折行。 */
   build() {
     Row({ space: 6 }) {
-      Text(this.label).fontSize(13 * this.fontScaleFactor).fontColor('#BBFFFFFF')
+      Text(harmonyText(this.locale, this.getUIContext(), this.label)).fontSize(13 * this.fontScaleFactor).fontColor('#BBFFFFFF')
       Text(this.current()).fontSize(13 * this.fontScaleFactor).fontColor(this.highlighted ? this.accent : '#FFFFFF')
         .textAlign(TextAlign.End).layoutWeight(1)
     }.width('100%').padding({ top: 4 * this.fontScaleFactor, bottom: 4 * this.fontScaleFactor })

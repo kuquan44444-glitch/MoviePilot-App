@@ -19,7 +19,7 @@ let package = Package(
     .target(name: "MoviePilotPluginUI"),
     .target(
       name: "MoviePilotPluginForms",
-      dependencies: ["MoviePilotAPI", "MoviePilotSession", "MoviePilotPluginUI"]),
+      dependencies: ["MoviePilotAPI", "MoviePilotCore", "MoviePilotSession", "MoviePilotPluginUI"]),
     .testTarget(
       name: "MoviePilotCoreTests", dependencies: ["MoviePilotCore"],
       resources: [.copy("Fixtures")]),

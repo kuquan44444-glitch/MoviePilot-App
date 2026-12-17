@@ -11,7 +11,7 @@ public struct NativeMediaServerConf: Codable, Sendable, Equatable {
   public let config: [String: JSONValue]
   public let libraries: [String]
   public let interval: String
-  public var hostSummary: String { configString("host").isEmpty ? "未配置地址" : configString("host") }
+  public var hostSummary: String { configString("host").isEmpty ? L10n.text("未配置地址") : configString("host") }
   public static let accounts = ["trimemedia", "ugreen", "navidrome", "zspace"]
   public static let keys = ["emby", "jellyfin", "mediavault"]
   private static let fields = [

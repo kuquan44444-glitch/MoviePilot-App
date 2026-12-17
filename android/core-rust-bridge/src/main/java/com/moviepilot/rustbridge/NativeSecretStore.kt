@@ -216,7 +216,7 @@ class NativeSecretStore internal constructor(
                 check(restored) { "未能还原中断的登录状态" }
                 check(cleanupAuthenticationBackup(record)) { "未能清除认证回滚备份" }
                 authenticationJournal.clear()
-                authenticationRecoveryNotice = "上次登录未完成，已还原原有登录状态，请重新登录。"
+                authenticationRecoveryNotice = moviePilotCoreText("上次登录未完成，已还原原有登录状态，请重新登录。")
             }
             // COMMITTED 是成功状态，残留日志仅作 GC；删除失败不能撤销已耐久提交。
             if (record.phase == AuthenticationJournalPhase.COMMITTED) {
@@ -227,7 +227,7 @@ class NativeSecretStore internal constructor(
             true
         } catch (error: Exception) {
             authenticationRecoveryBlocked = true
-            authenticationRecoveryNotice = "本机登录状态恢复失败，请重试登录；若仍失败，请清除应用数据后重新连接。"
+            authenticationRecoveryNotice = moviePilotCoreText("本机登录状态恢复失败，请重试登录；若仍失败，请清除应用数据后重新连接。")
             false
         }
     }
@@ -286,7 +286,7 @@ class NativeSecretStore internal constructor(
                     @Suppress("UNCHECKED_CAST")
                     editor.putStringSet(key, value as Set<String>)
                 }
-                else -> error("SharedPreferences 类型无法恢复：$key")
+                else -> error(moviePilotCoreText("SharedPreferences 类型无法恢复：%@", key))
             }
         }
         editor.apply()
@@ -310,7 +310,7 @@ class NativeSecretStore internal constructor(
                     error.addSuppressed(restoreError)
                     authenticationRecoveryBlocked = true
                     authenticationRecoveryUncertain = true
-                    authenticationRecoveryNotice = "本机存储状态不确定，请重启应用后重试。"
+                    authenticationRecoveryNotice = moviePilotCoreText("本机存储状态不确定，请重启应用后重试。")
                 }
                 throw error
             }
@@ -326,7 +326,7 @@ class NativeSecretStore internal constructor(
         check(commitWithMemoryRollback(setOf(key)) {
             it.putString(key, cipher.encrypt(payload))
         }) {
-            "安全凭据未能写入本机存储"
+            moviePilotCoreText("安全凭据未能写入本机存储")
         }
     }
 
@@ -382,17 +382,17 @@ class NativeSecretStore internal constructor(
         rememberCredentials: Boolean,
         ensureCurrent: () -> Unit,
     ): Result<Unit> = synchronized(credentialLock) {
-        if (!recoverAuthentication()) return@synchronized Result.failure(IOException("登录状态恢复失败"))
+        if (!recoverAuthentication()) return@synchronized Result.failure(IOException(moviePilotCoreText("登录状态恢复失败")))
         val pendingJournal = try {
             authenticationJournal.read()
         } catch (error: Exception) {
             authenticationRecoveryBlocked = true
             authenticationRecoveryUncertain = true
-            authenticationRecoveryNotice = "本机登录状态恢复失败，请重启应用后重试登录。"
+            authenticationRecoveryNotice = moviePilotCoreText("本机登录状态恢复失败，请重启应用后重试登录。")
             return@synchronized Result.failure(error)
         }
         if (pendingJournal != null) {
-            return@synchronized Result.failure(IOException("认证状态清理仍在重试，请稍后重试登录"))
+            return@synchronized Result.failure(IOException(moviePilotCoreText("认证状态清理仍在重试，请稍后重试登录")))
         }
         val identity = canonicalIdentity(entry.url)
         val tokenKey = scopedKey("tok", identity)
@@ -438,7 +438,7 @@ class NativeSecretStore internal constructor(
                     credentialKey -> encodedCredentials
                     KEY_SERVERS -> json.encodeToString(committedServers)
                     KEY_ACTIVE_SERVER -> identity
-                    else -> error("未知认证键")
+                    else -> error(moviePilotCoreText("未知认证键"))
                 }
                 if (replacement == null) editor.remove(key) else editor.putString(key, replacement)
             }
@@ -467,7 +467,7 @@ class NativeSecretStore internal constructor(
                 journalError.addSuppressed(error)
                 authenticationRecoveryBlocked = true
                 authenticationRecoveryUncertain = true
-                authenticationRecoveryNotice = "本机登录状态恢复失败，请重启应用后重试登录。"
+                authenticationRecoveryNotice = moviePilotCoreText("本机登录状态恢复失败，请重启应用后重试登录。")
                 if (error is java.util.concurrent.CancellationException) throw error
                 return@synchronized Result.failure(journalError)
             }
@@ -491,7 +491,7 @@ class NativeSecretStore internal constructor(
                 authenticationRecoveryBlocked = true
             }
             if (authenticationRecoveryBlocked) {
-                authenticationRecoveryNotice = "本机登录状态恢复失败，请重试登录；若仍失败，请清除应用数据后重新连接。"
+                authenticationRecoveryNotice = moviePilotCoreText("本机登录状态恢复失败，请重试登录；若仍失败，请清除应用数据后重新连接。")
             }
             if (error is java.util.concurrent.CancellationException) throw error
             Result.failure(error)

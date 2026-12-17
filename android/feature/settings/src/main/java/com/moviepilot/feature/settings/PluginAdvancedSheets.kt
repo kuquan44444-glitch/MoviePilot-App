@@ -80,16 +80,16 @@ internal fun PluginRuntimeCapabilitiesSheet(
     ) { capabilities ->
         val actionCount = capabilities.actions.sumOf { it.actions.size }
         if (capabilities.commands.isEmpty() && actionCount == 0 && capabilities.services.isEmpty()) {
-            item { PluginAdvancedNotice("该实例当前没有注册命令、动作或定时服务。") }
+            item { PluginAdvancedNotice(moviePilotCoreText("该实例当前没有注册命令、动作或定时服务。")) }
         }
         if (capabilities.commands.isNotEmpty()) {
-            item { PluginAdvancedSectionTitle("命令", capabilities.commands.size) }
+            item { PluginAdvancedSectionTitle(moviePilotCoreText("命令"), capabilities.commands.size) }
             items(capabilities.commands) { command ->
                 PluginAdvancedMetadata(command.cmd, listOfNotNull(command.desc, command.pluginId).joinToString(" · "))
             }
         }
         if (actionCount > 0) {
-            item { PluginAdvancedSectionTitle("动作", actionCount) }
+            item { PluginAdvancedSectionTitle(moviePilotCoreText("动作"), actionCount) }
             capabilities.actions.forEach { group ->
                 items(group.actions) { action ->
                     PluginAdvancedMetadata(
@@ -100,7 +100,7 @@ internal fun PluginRuntimeCapabilitiesSheet(
             }
         }
         if (capabilities.services.isNotEmpty()) {
-            item { PluginAdvancedSectionTitle("定时服务", capabilities.services.size) }
+            item { PluginAdvancedSectionTitle(moviePilotCoreText("定时服务"), capabilities.services.size) }
             items(capabilities.services) { service ->
                 PluginAdvancedMetadata(
                     service.name?.takeIf { it.isNotBlank() } ?: service.id,
@@ -132,7 +132,7 @@ internal fun PluginDataSummarySheet(
     ) { summary ->
         item {
             PluginAdvancedMetadata(
-                "${summary.count} 项数据 · 共 ${summary.totalChars} 个序列化字符",
+                moviePilotCoreText("%@ 项数据 · 共 %@ 个序列化字符", summary.count, summary.totalChars),
                 listOfNotNull(
                     summary.pluginId,
                     summary.pluginVersion?.let { "版本 $it" },
@@ -141,10 +141,10 @@ internal fun PluginDataSummarySheet(
             )
         }
         if (summary.keysTruncated) {
-            item { PluginAdvancedNotice("键清单已截断，当前仅显示 ${summary.keys.size} 项；以上统计为服务端返回的总计。") }
+            item { PluginAdvancedNotice(moviePilotCoreText("键清单已截断，当前仅显示 %@ 项；以上统计为服务端返回的总计。", summary.keys.size)) }
         }
         if (summary.keys.isEmpty()) {
-            item { PluginAdvancedNotice("该实例没有可展示的持久化键。") }
+            item { PluginAdvancedNotice(moviePilotCoreText("该实例没有可展示的持久化键。")) }
         }
         items(summary.keys) { key ->
             PluginAdvancedMetadata(
@@ -181,28 +181,28 @@ internal fun PluginInstanceManagementSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
-                PluginAdvancedHeader("实例管理", plugin.displayName.ifBlank { plugin.id }, state.busy, state::refresh) {
+                PluginAdvancedHeader(moviePilotCoreText("实例管理"), plugin.displayName.ifBlank { plugin.id }, state.busy, state::refresh) {
                     session.close(); onDismiss()
                 }
                 Text(moviePilotText("源插件：%@", "${sourceId}"), style = MaterialTheme.typography.bodySmall)
                 Text(moviePilotText("本体与在册分身各自独立设置，修改立即生效。注册启停与插件业务配置启用是两件事。"), style = MaterialTheme.typography.bodyMedium)
             }
-            if (!session.canWrite) item { PluginAdvancedNotice("当前账号不是管理员，仅可查看实例信息。") }
+            if (!session.canWrite) item { PluginAdvancedNotice(moviePilotCoreText("当前账号不是管理员，仅可查看实例信息。")) }
             if (state.loading) item { CircularProgressIndicator() }
             state.message?.let { message -> item { PluginAdvancedNotice(message, isError = state.failed) } }
             val overview = state.overview
             if (overview?.overlayFailed == true) item {
-                PluginAdvancedNotice("已安装插件信息读取失败：展示名与默认调用目标尚未确认，已隐藏默认置位并禁用默认目标操作；日志清单仍可查看。", isError = true)
+                PluginAdvancedNotice(moviePilotCoreText("已安装插件信息读取失败：展示名与默认调用目标尚未确认，已隐藏默认置位并禁用默认目标操作；日志清单仍可查看。"), isError = true)
             }
             val rows = state.displayRows
             val registeredClones = pluginAdvancedHasRegisteredClones(rows)
             if (overview != null && !overview.overlayFailed && rows.all { it.enabledStateKnown }) {
                 if (registeredClones && rows.none { it.isEnabled && it.isDefaultTarget }) item {
-                    PluginAdvancedNotice("存在在册分身，但尚未设置默认调用目标。未指定实例的调用会失败，请为本体或一个分身设置默认目标。", isError = true)
+                    PluginAdvancedNotice(moviePilotCoreText("存在在册分身，但尚未设置默认调用目标。未指定实例的调用会失败，请为本体或一个分身设置默认目标。"), isError = true)
                 }
-                if (!registeredClones) item { PluginAdvancedNotice("没有在册分身时，未指定实例的调用直接使用本体。") }
+                if (!registeredClones) item { PluginAdvancedNotice(moviePilotCoreText("没有在册分身时，未指定实例的调用直接使用本体。")) }
             }
-            if (!state.busy && overview != null && rows.isEmpty()) item { PluginAdvancedNotice("当前没有在册实例。") }
+            if (!state.busy && overview != null && rows.isEmpty()) item { PluginAdvancedNotice(moviePilotCoreText("当前没有在册实例。")) }
             items(rows, key = { it.instanceId.lowercase(Locale.ROOT) }) { row ->
                 PluginAdvancedInstanceCard(
                     row = row,
@@ -339,7 +339,7 @@ private fun PluginAdvancedHeader(
         Text(title, style = MaterialTheme.typography.headlineSmall)
         Text(name, style = MaterialTheme.typography.titleMedium)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = onRefresh, enabled = !busy) { Text(if (busy) "处理中…" else "刷新") }
+            OutlinedButton(onClick = onRefresh, enabled = !busy) { Text(if (busy) moviePilotText("处理中…") else moviePilotText("刷新")) }
             TextButton(onClick = onClose) { Text(moviePilotText("关闭")) }
         }
     }
@@ -376,23 +376,23 @@ private fun PluginAdvancedSectionTitle(title: String, count: Int) {
 
 /** 诊断摘要中的 JSON 类型译名，不对数据原值进行解析。 */
 internal fun pluginAdvancedValueTypeLabel(value: String): String = when (value) {
-    "null" -> "空值"
-    "boolean" -> "布尔值"
+    "null" -> moviePilotCoreText("空值")
+    "boolean" -> moviePilotCoreText("布尔值")
     "number" -> "数字"
     "string" -> "文本"
     "array" -> "数组"
     "object" -> "对象"
-    else -> "未知类型"
+    else -> moviePilotCoreText("未知类型")
 }
 
 /** 仅按状态码生成安全错误提示，不显示可能包含插件数据或令牌的异常正文。 */
 private fun pluginAdvancedFailureMessage(error: Throwable): String = when ((error as? PluginApiException)?.status) {
-    404 -> "当前服务端可能尚不支持此接口，或该实例已不再装载（404）。请确认插件仍在册，必要时升级 MoviePilot 后重试。"
-    401 -> "登录状态已失效，请重新登录后打开此面板。"
-    403 -> "当前账号没有此操作权限，请使用管理员账号。"
-    409 -> "实例状态已被其他操作修改，请刷新后重试。"
-    422 -> "提交参数未被服务端接受，请检查日志等级和带时区的失效时间。"
-    else -> "请求失败，请检查网络和服务端状态后刷新重试。"
+    404 -> moviePilotCoreText("当前服务端可能尚不支持此接口，或该实例已不再装载（404）。请确认插件仍在册，必要时升级 MoviePilot 后重试。")
+    401 -> moviePilotCoreText("登录状态已失效，请重新登录后打开此面板。")
+    403 -> moviePilotCoreText("当前账号没有此操作权限，请使用管理员账号。")
+    409 -> moviePilotCoreText("实例状态已被其他操作修改，请刷新后重试。")
+    422 -> moviePilotCoreText("提交参数未被服务端接受，请检查日志等级和带时区的失效时间。")
+    else -> moviePilotCoreText("请求失败，请检查网络和服务端状态后刷新重试。")
 }
 
 /** 实例管理的串行状态机：请求启动即锁定，写入后强制重读，失败清除权威快照。 */
@@ -492,28 +492,28 @@ private class PluginInstanceManagementState(
 
     fun saveLevel(row: PluginInstanceDto) {
         if (busy || !session.canWrite || !isRegistered(row)) return
-        if (level !in pluginAdvancedLogLevels) { formError = "请选择有效的日志等级。"; return }
+        if (level !in pluginAdvancedLogLevels) { formError = moviePilotCoreText("请选择有效的日志等级。"); return }
         val expiresAt = try { pluginAdvancedExpiryToIso(expiry) }
         catch (_: IllegalArgumentException) {
-            formError = "请输入有效的本地时间，如 2026-12-31 23:59；夏令时跳变中不存在或重复的时间请换一个时间。"
+            formError = moviePilotCoreText("请输入有效的本地时间，如 2026-12-31 23:59；夏令时跳变中不存在或重复的时间请换一个时间。")
             return
         }
         val selectedLevel = level
-        mutate("日志等级覆盖已更新。") {
+        mutate(moviePilotCoreText("日志等级覆盖已更新。")) {
             repository.setPluginInstanceLogLevel(sourceId, row.instanceId, selectedLevel, expiresAt).getOrThrow()
         }
     }
 
     fun clearLevel(row: PluginInstanceDto) {
         if (!isRegistered(row)) return
-        mutate("日志等级覆盖已清除，现跟随全局等级。") {
+        mutate(moviePilotCoreText("日志等级覆盖已清除，现跟随全局等级。")) {
             repository.setPluginInstanceLogLevel(sourceId, row.instanceId, null).getOrThrow()
         }
     }
 
     fun disable(row: PluginInstanceDto) {
         if (row.isHost || confirmingId != row.instanceId || !isRegistered(row)) return
-        mutate("分身已停用，参数仍保留，可在本面板重新启用。") {
+        mutate(moviePilotCoreText("分身已停用，参数仍保留，可在本面板重新启用。")) {
             repository.setPluginInstanceEnabled(row.instanceId, false).getOrThrow()
             session.ensureCurrent()
             disabledRows = disabledRows.filterNot { it.instanceId.equals(row.instanceId, ignoreCase = true) } +
@@ -527,7 +527,7 @@ private class PluginInstanceManagementState(
 
     fun enable(row: PluginInstanceDto) {
         if (!canEnable(row)) return
-        mutate("分身已重新启用，业务参数与展示信息保留；默认目标与日志覆盖不会自动恢复。") {
+        mutate(moviePilotCoreText("分身已重新启用，业务参数与展示信息保留；默认目标与日志覆盖不会自动恢复。")) {
             repository.setPluginInstanceEnabled(row.instanceId, true).getOrThrow()
             session.ensureCurrent()
             disabledRows = disabledRows.filterNot { it.instanceId.equals(row.instanceId, ignoreCase = true) }
@@ -555,7 +555,7 @@ private class PluginInstanceManagementState(
                 } catch (error: CancellationException) { throw error }
                 catch (error: Exception) {
                     session.ensureCurrent()
-                    writeFailure = "操作未能确认成功。${pluginAdvancedFailureMessage(error)}"
+                    writeFailure = moviePilotCoreText("操作未能确认成功。%@", pluginAdvancedFailureMessage(error))
                 }
                 closeEditor()
                 confirmingId = null
@@ -619,7 +619,7 @@ internal fun pluginAdvancedExpiryToIso(raw: String, zone: ZoneId = ZoneId.system
     val local = try { LocalDateTime.parse(raw.trim(), pluginAdvancedLocalTimeFormat) }
     catch (error: java.time.DateTimeException) { throw IllegalArgumentException(moviePilotCoreText("无效本地日期时间"), error) }
     val offsets = zone.rules.getValidOffsets(local)
-    require(offsets.size == 1) { "本地时间不存在或存在歧义" }
+    require(offsets.size == 1) { moviePilotCoreText("本地时间不存在或存在歧义") }
     return local.atOffset(offsets.single()).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)
 }
 
@@ -631,9 +631,9 @@ internal fun pluginAdvancedExpiryToLocal(raw: String?, zone: ZoneId = ZoneId.sys
 
 /** 未知启用状态单独显示，不把协议中的保守占位误标成已停用。 */
 internal fun pluginAdvancedEnabledStateLabel(row: PluginInstanceDto): String = when {
-    !row.enabledStateKnown -> "启用状态未知"
-    row.isEnabled -> "已启用"
-    else -> "已停用"
+    !row.enabledStateKnown -> moviePilotCoreText("启用状态未知")
+    row.isEnabled -> moviePilotCoreText("已启用")
+    else -> moviePilotCoreText("已停用")
 }
 
 /** 独立实例卡片按需展开确认或日志编辑器，操作使用换行布局适配窄屏和大字体。 */
@@ -651,10 +651,10 @@ private fun PluginAdvancedInstanceCard(
             Text(row.displayName.ifBlank { row.instanceId }, style = MaterialTheme.typography.titleMedium)
             Text(
                 buildList {
-                    add(if (row.isHost) "本体" else "分身")
-                    if (isCurrent) add("当前打开的实例")
+                    add(if (row.isHost) moviePilotCoreText("本体") else moviePilotCoreText("分身"))
+                    if (isCurrent) add(moviePilotCoreText("当前打开的实例"))
                     add(pluginAdvancedEnabledStateLabel(row))
-                    if (row.enabledStateKnown && row.isEnabled && row.isDefaultTarget && state.overview?.overlayFailed == false) add("默认调用目标")
+                    if (row.enabledStateKnown && row.isEnabled && row.isDefaultTarget && state.overview?.overlayFailed == false) add(moviePilotCoreText("默认调用目标"))
                 }.joinToString(" · "),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
@@ -675,7 +675,7 @@ private fun PluginAdvancedInstanceCard(
                     OutlinedButton(
                         enabled = enabled && state.canEditDefault,
                         onClick = { state.toggleDefault(row) },
-                    ) { Text(if (row.isDefaultTarget) "取消默认调用目标" else "设为默认调用目标") }
+                    ) { Text(if (row.isDefaultTarget) moviePilotText("取消默认调用目标") else moviePilotText("设为默认调用目标")) }
                     OutlinedButton(enabled = enabled, onClick = { state.openEditor(row) }) { Text(moviePilotText("日志等级")) }
                     if (!row.isHost) TextButton(enabled = enabled, onClick = { state.confirmDisable(row) }) { Text(moviePilotText("停用分身")) }
                 }

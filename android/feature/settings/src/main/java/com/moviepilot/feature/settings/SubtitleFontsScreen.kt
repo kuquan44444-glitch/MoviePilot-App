@@ -1,5 +1,6 @@
 package com.moviepilot.feature.settings
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -95,9 +96,9 @@ fun SubtitleFontsScreen(onBack: () -> Unit) {
             fonts = SubtitleFontStore.list(context)
             snackbar?.showSnackbar(
                 if (added.isEmpty()) {
-                    "字体导入失败，请确认是 ttf / otf / ttc 文件"
+                    moviePilotCoreText("字体导入失败，请确认是 ttf / otf / ttc 文件")
                 } else {
-                    "已导入 ${added.size} 个字体，下次播放生效"
+                    moviePilotCoreText("已导入 %@ 个字体，下次播放生效", added.size)
                 },
             )
         }
@@ -171,8 +172,8 @@ fun SubtitleFontsScreen(onBack: () -> Unit) {
                             } else {
                                 Text(
                                     text = when {
-                                        systemMode -> "当前使用系统字体 · ${fonts.size} 个已导入字体未启用"
-                                        else -> "${fonts.size} 个自定义字体 · 第 1 项为原生内核默认字体"
+                                        systemMode -> moviePilotText("当前使用系统字体 · %@ 个已导入字体未启用", fonts.size)
+                                        else -> moviePilotText("%@ 个自定义字体 · 第 1 项为原生内核默认字体", fonts.size)
                                     },
                                     color = if (systemMode) colors.textMuted else colors.accent,
                                     fontSize = 12.sp,
@@ -219,9 +220,9 @@ fun SubtitleFontsScreen(onBack: () -> Unit) {
                             NativeFormToggleRow(
                                 label = moviePilotText("使用自定义字幕字体"),
                                 subtitle = if (systemMode) {
-                                    "当前使用系统字体；已导入字体保留，打开即恢复"
+                                    moviePilotCoreText("当前使用系统字体；已导入字体保留，打开即恢复")
                                 } else {
-                                    "关闭后仅使用系统字体，已导入字体保留"
+                                    moviePilotCoreText("关闭后仅使用系统字体，已导入字体保留")
                                 },
                                 checked = !systemMode,
                                 onCheckedChange = { setCustomFontsEnabled(it) },
@@ -248,7 +249,7 @@ fun SubtitleFontsScreen(onBack: () -> Unit) {
                 } else {
                     item(key = "section") {
                         Text(
-                            text = if (systemMode) "已导入字体（未启用）" else "已导入字体",
+                            text = if (systemMode) moviePilotText("已导入字体（未启用）") else moviePilotText("已导入字体"),
                             color = colors.textMuted,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,

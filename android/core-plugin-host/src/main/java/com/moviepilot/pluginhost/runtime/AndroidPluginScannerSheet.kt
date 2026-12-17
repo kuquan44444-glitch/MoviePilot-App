@@ -1,5 +1,6 @@
 package com.moviepilot.pluginhost.runtime
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.moviePilotText
 
 import androidx.activity.compose.BackHandler
@@ -42,7 +43,7 @@ fun AndroidPluginScannerSheet(session: AndroidPluginScanPresentation, launcher: 
         }
     }
     ModalBottomSheet(
-        onDismissRequest = { launcher.outcome(session, AndroidPluginScanOutcome.Failed("SCAN_INTERRUPTED", 409, "扫码界面已中断")) },
+        onDismissRequest = { launcher.outcome(session, AndroidPluginScanOutcome.Failed("SCAN_INTERRUPTED", 409, moviePilotCoreText("扫码界面已中断"))) },
         sheetState = sheet,
         properties = ModalBottomSheetProperties(shouldDismissOnBackPress = false),
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,

@@ -390,7 +390,7 @@ final class NativeAppModel: ObservableObject {
       form = .login
       fixedUsername = false
       refreshPasskeySupport(for: selected)
-      messageKey = result == .created ? "管理员已创建，请登录。" : "服务已初始化，请登录。"
+      messageKey = result == .created ? L10n.text("管理员已创建，请登录。") : L10n.text("服务已初始化，请登录。")
     }
   }
 

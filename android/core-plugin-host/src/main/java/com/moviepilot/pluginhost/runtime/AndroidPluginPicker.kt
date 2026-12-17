@@ -58,9 +58,9 @@ data class AndroidPluginPickerOptions(
         /** 在打开 UI 前拒绝未知业务参数、错误 JSON 类型和非法范围，保留 wire requestId 元数据。 */
         fun parse(payload: JsonObject, requestId: String, media: Boolean): AndroidPluginPickerOptions {
             val fields = if (media) setOf("source", "mediaType", "multiple", "maxCount", "includeBase64") else setOf("accept", "multiple", "includeBase64")
-            if (payload.keys.any { it !in fields && it != "requestId" }) invalid("存在未知选择器参数")
+            if (payload.keys.any { it !in fields && it != "requestId" }) invalid(moviePilotCoreText("存在未知选择器参数"))
             payload["requestId"]?.let {
-                if (it !is JsonPrimitive || !it.isString || it.content != requestId || !Regex("[!-~]{1,128}").matches(it.content)) invalid("requestId 元数据不匹配")
+                if (it !is JsonPrimitive || !it.isString || it.content != requestId || !Regex("[!-~]{1,128}").matches(it.content)) invalid(moviePilotCoreText("requestId 元数据不匹配"))
             }
             /** 缺省和传错 JSON 类型必须分别处理。 */
             fun string(key: String, default: String): String {
@@ -71,27 +71,27 @@ data class AndroidPluginPickerOptions(
             /** 不将数字或字符串隐式转换为布尔值。 */
             fun bool(key: String, default: Boolean): Boolean {
                 val value = payload[key] ?: return default
-                if (value !is JsonPrimitive || value.isString || value.booleanOrNull == null) invalid("$key 必须是布尔值")
+                if (value !is JsonPrimitive || value.isString || value.booleanOrNull == null) invalid(moviePilotCoreText("%@ 必须是布尔值", key))
                 return value.booleanOrNull!!
             }
             val multiple = bool("multiple", false)
             val source = if (media) string("source", "library") else "library"
             val mediaType = if (media) string("mediaType", "image") else "any"
-            if (source !in setOf("camera", "library") || mediaType !in setOf("image", "video", "any")) invalid("来源或媒体类型无效")
+            if (source !in setOf("camera", "library") || mediaType !in setOf("image", "video", "any")) invalid(moviePilotCoreText("来源或媒体类型无效"))
             val count = if (media) {
                 val raw = payload["maxCount"]
                 if (raw == null) { if (multiple) 9 else 1 } else {
                     val value = (raw as? JsonPrimitive)?.takeUnless { it.isString }?.doubleOrNull
-                    if (value == null || !value.isFinite() || value % 1.0 != 0.0 || value !in 1.0..20.0) invalid("maxCount 必须是 1 到 20 的整数")
+                    if (value == null || !value.isFinite() || value % 1.0 != 0.0 || value !in 1.0..20.0) invalid(moviePilotCoreText("maxCount 必须是 1 到 20 的整数"))
                     value.toInt()
                 }
             } else null
             val accept = payload["accept"]?.let { raw ->
-                if (raw !is JsonArray) invalid("accept 必须是字符串数组")
+                if (raw !is JsonArray) invalid(moviePilotCoreText("accept 必须是字符串数组"))
                 raw.map {
-                    if (it !is JsonPrimitive || !it.isString) invalid("accept 只能包含字符串")
+                    if (it !is JsonPrimitive || !it.isString) invalid(moviePilotCoreText("accept 只能包含字符串"))
                     it.content.trim().lowercase(Locale.ROOT).also { value ->
-                        if (!acceptPattern.matches(value)) invalid("accept 包含无效的 MIME 或扩展名")
+                        if (!acceptPattern.matches(value)) invalid(moviePilotCoreText("accept 包含无效的 MIME 或扩展名"))
                     }
                 }.distinct()
             }.orEmpty()

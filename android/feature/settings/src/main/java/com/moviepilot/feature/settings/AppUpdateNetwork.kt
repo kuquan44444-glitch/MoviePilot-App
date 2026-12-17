@@ -49,7 +49,7 @@ internal object AppUpdateUrls {
     /** 在 URL 解析器可能抹去空 userinfo 前拒绝认证信息；也适用于相对 Location。 */
     fun requireNoCredentials(raw: String) {
         val uri = try { URI(raw) } catch (_: Exception) { throw IllegalArgumentException(moviePilotCoreText("GitHub Release 地址格式无效")) }
-        require(uri.rawUserInfo == null && '@' !in uri.rawAuthority.orEmpty()) { "GitHub Release 地址不能包含认证信息" }
+        require(uri.rawUserInfo == null && '@' !in uri.rawAuthority.orEmpty()) { moviePilotCoreText("GitHub Release 地址不能包含认证信息") }
     }
 
     /** 统一检查协议、主机、端口和凭据信息，防止解析规范化绕过白名单。 */
@@ -58,7 +58,7 @@ internal object AppUpdateUrls {
         val url = raw.toHttpUrlOrNull()
         require(url != null && url.isHttps && url.host in allowed && url.port == 443 &&
             url.username.isEmpty() && url.password.isEmpty() && '@' !in url.toUri().rawAuthority) {
-            "GitHub Release 请求包含非可信 HTTPS 地址"
+            moviePilotCoreText("GitHub Release 请求包含非可信 HTTPS 地址")
         }
         return url
     }
@@ -91,7 +91,7 @@ internal class AppUpdateNetwork(
             transfer(rawUrl, null) { response ->
                 destination.outputStream().use { output ->
                     val count = copyBody(response, output, maxBytes, onProgress)
-                    check(count > 0) { "APK 文件为空" }
+                    check(count > 0) { moviePilotCoreText("APK 文件为空") }
                 }
             }
         } catch (error: Throwable) {
@@ -116,14 +116,14 @@ internal class AppUpdateNetwork(
                 rateLimit?.recordResponse(status, response.header("Retry-After"), response.header("X-RateLimit-Remaining"), response.header("X-RateLimit-Reset"))
                 if (status == 403 || status == 429) rateLimit?.requireAllowed()
                 if (status in REDIRECT_CODES) {
-                    check(redirectCount < MAX_REDIRECTS) { "GitHub Release 重定向次数超限" }
+                    check(redirectCount < MAX_REDIRECTS) { moviePilotCoreText("GitHub Release 重定向次数超限") }
                     val location = response.header("Location")
-                    check(!location.isNullOrBlank()) { "GitHub Release 重定向缺少目标地址" }
+                    check(!location.isNullOrBlank()) { moviePilotCoreText("GitHub Release 重定向缺少目标地址") }
                     AppUpdateUrls.requireNoCredentials(location)
-                    val next = current.resolve(location) ?: error("GitHub Release 重定向地址无效")
+                    val next = current.resolve(location) ?: error(moviePilotCoreText("GitHub Release 重定向地址无效"))
                     TransferResult.Redirect(redirectUrl(next))
                 } else {
-                    check(status == 200) { "GitHub 请求失败（HTTP $status）" }
+                    check(status == 200) { moviePilotCoreText("GitHub 请求失败（HTTP %@）", status) }
                     TransferResult.Value(read(response))
                 }
             }
@@ -132,7 +132,7 @@ internal class AppUpdateNetwork(
                 is TransferResult.Value -> return result.value
             }
         }
-        error("GitHub Release 重定向次数超限")
+        error(moviePilotCoreText("GitHub Release 重定向次数超限"))
     }
 
     /** 将协程取消绑定到专用 Call，确保阻塞读取不会拖延关闭 socket。 */
@@ -164,10 +164,10 @@ internal class AppUpdateNetwork(
         maxBytes: Long,
         onProgress: ((AppUpdateProgress) -> Unit)?,
     ): Long {
-        require(maxBytes > 0) { "响应大小上限无效" }
-        val body = response.body ?: error("GitHub 返回了空响应")
+        require(maxBytes > 0) { moviePilotCoreText("响应大小上限无效") }
+        val body = response.body ?: error(moviePilotCoreText("GitHub 返回了空响应"))
         val length = body.contentLength().takeIf { it >= 0 }
-        check(length == null || length <= maxBytes) { "GitHub 响应超出大小限制" }
+        check(length == null || length <= maxBytes) { moviePilotCoreText("GitHub 响应超出大小限制") }
         val context = currentCoroutineContext()
         onProgress?.invoke(AppUpdateProgress(AppUpdateStage.DOWNLOADING, 0, length))
         return runInterruptible(Dispatchers.IO) {
@@ -178,14 +178,14 @@ internal class AppUpdateNetwork(
                     context.ensureActive()
                     val count = input.read(buffer)
                     if (count < 0) break
-                    check(count.toLong() <= maxBytes - total) { "GitHub 响应超出大小限制" }
+                    check(count.toLong() <= maxBytes - total) { moviePilotCoreText("GitHub 响应超出大小限制") }
                     output.write(buffer, 0, count)
                     total += count
                     onProgress?.invoke(AppUpdateProgress(AppUpdateStage.DOWNLOADING, total, length))
                 }
             }
             context.ensureActive()
-            check(length == null || total == length) { "GitHub 下载不完整" }
+            check(length == null || total == length) { moviePilotCoreText("GitHub 下载不完整") }
             total
         }
     }
@@ -234,20 +234,20 @@ enum class AppUpdateVerificationFailure { CHECKSUM_MANIFEST, CHECKSUM, INVALID_A
 /** 安装前校验失败；消息均为固定安全文案，所有类别都会触发临时 APK 清理。 */
 class AppUpdateVerificationException(val failure: AppUpdateVerificationFailure) : IllegalStateException(
     when (failure) {
-        AppUpdateVerificationFailure.CHECKSUM_MANIFEST -> "SHA256SUMS 中没有唯一的安装包校验值"
-        AppUpdateVerificationFailure.CHECKSUM -> "安装包 SHA256 校验失败，已删除下载文件"
-        AppUpdateVerificationFailure.INVALID_APK -> "下载文件不是有效 APK，已删除下载文件"
-        AppUpdateVerificationFailure.PACKAGE_NAME -> "APK 包名与当前客户端不一致，已删除下载文件"
-        AppUpdateVerificationFailure.VERSION -> "APK 版本与 Release 标签不一致，已删除下载文件"
-        AppUpdateVerificationFailure.SIGNATURE -> "APK 签名与当前安装版本不一致，已删除下载文件"
+        AppUpdateVerificationFailure.CHECKSUM_MANIFEST -> moviePilotCoreText("SHA256SUMS 中没有唯一的安装包校验值")
+        AppUpdateVerificationFailure.CHECKSUM -> moviePilotCoreText("安装包 SHA256 校验失败，已删除下载文件")
+        AppUpdateVerificationFailure.INVALID_APK -> moviePilotCoreText("下载文件不是有效 APK，已删除下载文件")
+        AppUpdateVerificationFailure.PACKAGE_NAME -> moviePilotCoreText("APK 包名与当前客户端不一致，已删除下载文件")
+        AppUpdateVerificationFailure.VERSION -> moviePilotCoreText("APK 版本与 Release 标签不一致，已删除下载文件")
+        AppUpdateVerificationFailure.SIGNATURE -> moviePilotCoreText("APK 签名与当前安装版本不一致，已删除下载文件")
     },
 )
 
 /** 整次更新超过总时限；独立于 CancellationException，UI 可与用户主动取消明确区分。 */
-class AppUpdateTimeoutException : IOException("更新操作超时，请检查网络或更新代理后重试")
+class AppUpdateTimeoutException : IOException(moviePilotCoreText("更新操作超时，请检查网络或更新代理后重试"))
 
 /** 更新网络失败的脱敏异常；不携带代理地址、重定向签名参数或底层异常 cause。 */
-class AppUpdateNetworkException : IOException("更新网络连接失败，请检查网络或更新代理后重试")
+class AppUpdateNetworkException : IOException(moviePilotCoreText("更新网络连接失败，请检查网络或更新代理后重试"))
 
 /** 总时限覆盖排队、所有请求和重定向、校验及安装交接，而非逐次重置请求计时。 */
 internal suspend fun <T> appUpdateWithinDeadline(timeoutMillis: Long, block: suspend () -> T): T {

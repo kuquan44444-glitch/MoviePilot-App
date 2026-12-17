@@ -270,7 +270,7 @@ private struct NativePluginCatalogCardRow: View {
                   : NativeTheme.success
               )
               .frame(width: 7, height: 7)
-            Text(plugin.name)
+            Text(L10n.text(plugin.name))
               .font(.headline.weight(.semibold))
               .foregroundStyle(.primary.opacity(isInactive ? 0.80 : 0.98))
               .lineLimit(1)
@@ -296,7 +296,7 @@ private struct NativePluginCatalogCardRow: View {
               .foregroundStyle(.primary.opacity(0.45))
           }
           HStack(alignment: .center, spacing: 12) {
-            Text(plugin.summary.isEmpty ? "已安装插件" : plugin.summary)
+            Text(plugin.summary.isEmpty ? L10n.text("已安装插件") : plugin.summary)
               .font(.caption)
               .foregroundStyle(.primary.opacity(0.76))
               .lineLimit(2)
