@@ -142,7 +142,7 @@
     },
     {
       "name": "mp_08128200",
-      "value": "Only the enhanced engine supports software video decoding; the system native engine uses hardware video decode"
+      "value": "Only the enhanced engine supports forced software video decoding; the system native engine supports hardware decoding or software audio decoding"
     },
     {
       "name": "mp_082dd865",
@@ -258,7 +258,7 @@
     },
     {
       "name": "mp_0d1553d0",
-      "value": "Weekly episode schedule"
+      "value": "Upcoming episode schedule"
     },
     {
       "name": "mp_0d1d4913",
@@ -662,7 +662,7 @@
     },
     {
       "name": "mp_1e1c4ea8",
-      "value": "You can turn hidden modules back on at any time."
+      "value": "Hidden modules will not appear on Discover. You can turn them back on at any time."
     },
     {
       "name": "mp_1ea226c7",
@@ -1238,7 +1238,7 @@
     },
     {
       "name": "mp_35bb5d18",
-      "value": "See all discovery sources"
+      "value": "See all categories"
     },
     {
       "name": "mp_363fa37e",
@@ -2458,7 +2458,7 @@
     },
     {
       "name": "mp_6d1ef961",
-      "value": "Music entity type"
+      "value": "Music organization mode"
     },
     {
       "name": "mp_6d941b90",
@@ -3670,7 +3670,7 @@
     },
     {
       "name": "mp_ae55450b",
-      "value": "Advanced options"
+      "value": "More advanced options (metadata scraping / category subfolders / history policy)"
     },
     {
       "name": "mp_ae740598",
@@ -3782,7 +3782,7 @@
     },
     {
       "name": "mp_app_d95c0e1d",
-      "value": "Could not add the passkey. Check instance settings and the app domain association."
+      "value": "Could not add. Check the instance settings and the App domain association, then try again."
     },
     {
       "name": "mp_app_domain_passkey_nativ_96754db6",
@@ -3790,7 +3790,7 @@
     },
     {
       "name": "mp_app_domain_passkey_nativ_c00fdf2b",
-      "value": "Current server URL does not match the server APP_DOMAIN or PASSKEY_NATIVE_INSTANCE_URLS allowlist."
+      "value": "The current connection address is not in the server-configured access domain (APP_DOMAIN) or allowlist. Connect using a configured domain, or add the current address to PASSKEY_NATIVE_INSTANCE_URLS."
     },
     {
       "name": "mp_app_e726a7ad",
@@ -4534,7 +4534,7 @@
     },
     {
       "name": "mp_cf79845d",
-      "value": "Could not delete the passkey. Check your sign-in password."
+      "value": "Could not delete. Check your sign-in password and try again."
     },
     {
       "name": "mp_cloudflare_a5b966cd",
@@ -4562,7 +4562,7 @@
     },
     {
       "name": "mp_cloudflare_access_feea4208",
-      "value": "Clear Cloudflare Access"
+      "value": "Clear Cloudflare Access authorization"
     },
     {
       "name": "mp_cloudflare_access_oauth_e04d0fbf",
@@ -5190,7 +5190,7 @@
     },
     {
       "name": "mp_e3d18d12",
-      "value": "Couldn’t load downloads. Tap to retry."
+      "value": "Could not load. Tap to retry."
     },
     {
       "name": "mp_e41d3674",
@@ -5774,7 +5774,7 @@
     },
     {
       "name": "mp_faf3401b",
-      "value": "Browse by source"
+      "value": "Browse by category"
     },
     {
       "name": "mp_fb1c7dc7",
@@ -5894,7 +5894,7 @@
     },
     {
       "name": "mp_fe5633a8",
-      "value": "Show, hide, and reorder Discover modules"
+      "value": "Show, hide, and reorder Home modules"
     },
     {
       "name": "mp_fe84e2eb",
@@ -6002,7 +6002,7 @@
     },
     {
       "name": "mp_http_socks5_bb46e20f",
-      "value": "Enter a valid HTTP or SOCKS5 host and port."
+      "value": "Enter a valid HTTP or SOCKS5 host and port, without a username, password, path, or query parameters."
     },
     {
       "name": "mp_https_20eb3ae5",
@@ -6322,7 +6322,7 @@
     },
     {
       "name": "mp_part_1f38d1df",
-      "value": "Part suffix"
+      "value": "Specify PART"
     },
     {
       "name": "mp_part_457f9cf5",
@@ -6330,7 +6330,7 @@
     },
     {
       "name": "mp_part_9e3bfe69",
-      "value": "Part suffix"
+      "value": "Specify PART segment"
     },
     {
       "name": "mp_play_api_972d0fcb",

@@ -1,0 +1,23 @@
+/* 自动生成自 shared/l10n，请勿手工修改。 */
+"MoviePilot 小组件" = "Widget MoviePilot";
+"MoviePilot 插件" = "Plugin MoviePilot";
+"MoviePilot 正在播放" = "MoviePilot đang phát";
+"MoviePilot 状态" = "Trạng thái MoviePilot";
+"下载状态" = "Trạng thái tải xuống";
+"内容" = "Nội dung";
+"剧集订阅" = "Đăng ký theo dõi phim truyền hình";
+"在桌面展示插件音频封面、同步歌词与播放控制。" = "Hiển thị trên màn hình chính ảnh bìa âm thanh plugin, lời đồng bộ và điều khiển phát.";
+"在锁屏查看下载、上传速度及只读状态。" = "Xem tốc độ tải xuống, tải lên và trạng thái chỉ đọc trên màn hình khóa.";
+"展示已启用插件的自定义数据卡片、仪表盘或快捷入口。" = "Hiển thị thẻ dữ liệu tùy chỉnh, bảng điều khiển hoặc lối vào nhanh của plugin đã bật.";
+"插件卡片" = "Thẻ plugin";
+"显示媒体名称" = "Hiển thị tên media";
+"暂无正在播放的音频" = "Tạm thời chưa có âm thanh đang phát";
+"服务" = "Dịch vụ";
+"查看服务概览、下载、近期入库与订阅。" = "Xem tổng quan dịch vụ, tải xuống, nội dung mới vào thư viện và đăng ký theo dõi.";
+"正在播放" = "Đang phát";
+"电影订阅" = "Đăng ký theo dõi phim điện ảnh";
+"系统概览" = "Tổng quan hệ thống";
+"订阅" = "Đăng ký theo dõi";
+"近期入库" = "Mới vào thư viện gần đây";
+"选择已在 App 中启用的服务与只读内容。" = "Chọn dịch vụ đã bật trong ứng dụng và nội dung chỉ đọc.";
+"音乐订阅" = "Đăng ký theo dõi nhạc";

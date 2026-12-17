@@ -127,7 +127,7 @@ class NativeHttpTransport(
     /** 当前界面语言用于后续同实例 REST 与 SSE 请求的固定提示翻译。 */
     fun setRequestLanguage(tag: String) {
         requestLanguage = when (tag) {
-            "zh-CN", "zh-TW", "en-US" -> tag
+            "zh-CN", "zh-TW", "en-US", "vi-VN" -> tag
             else -> "zh-CN"
         }
     }

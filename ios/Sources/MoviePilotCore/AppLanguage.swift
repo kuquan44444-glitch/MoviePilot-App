@@ -5,6 +5,7 @@ public enum AppLanguage: String, CaseIterable, Codable, Sendable {
   case simplifiedChinese = "zh-CN"
   case traditionalChinese = "zh-TW"
   case english = "en-US"
+  case vietnamese = "vi-VN"
 
   public static let preferenceKey = "moviepilot.language.v1"
 
@@ -13,6 +14,7 @@ public enum AppLanguage: String, CaseIterable, Codable, Sendable {
     for value in languages {
       let parts = value.replacingOccurrences(of: "_", with: "-").lowercased().split(separator: "-")
       if parts.first == "en" { return .english }
+      if parts.first == "vi" { return .vietnamese }
       guard parts.first == "zh" else { continue }
       if parts.contains("hant") { return .traditionalChinese }
       if parts.contains("hans") { return .simplifiedChinese }
@@ -43,6 +45,7 @@ public enum AppLanguage: String, CaseIterable, Codable, Sendable {
     case .simplifiedChinese: "简体中文"
     case .traditionalChinese: "繁體中文"
     case .english: "English"
+    case .vietnamese: "Tiếng Việt"
     }
   }
 
@@ -52,6 +55,7 @@ public enum AppLanguage: String, CaseIterable, Codable, Sendable {
     case .simplifiedChinese: "zh-Hans"
     case .traditionalChinese: "zh-Hant"
     case .english: "en"
+    case .vietnamese: "vi"
     }
   }
 }

@@ -12,7 +12,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
-LANGUAGES = ("zh-Hans", "zh-Hant", "en")
+LANGUAGES = ("zh-Hans", "zh-Hant", "en", "vi")
 FORMAT_TOKEN = re.compile(r"%%|%[@d]")
 
 
@@ -53,7 +53,7 @@ def format_arguments(value: str) -> list[str]:
 
 
 def read_catalog(path: Path) -> dict[str, dict[str, str]]:
-    """每条固定文案都必须有三语译文，格式参数须与文案键一致。"""
+    """每条固定文案都必须有四语译文，格式参数须与文案键一致。"""
     entries = json.loads(path.read_text(encoding="utf-8"))["entries"]
     for key, translations in entries.items():
         if set(translations) != set(LANGUAGES):
@@ -111,6 +111,7 @@ def sync_l10n(root: Path = ROOT, check: bool = False) -> list[str]:
         ("values-zh-rCN", "zh-Hans"),
         ("values-zh-rTW", "zh-Hant"),
         ("values-en", "en"),
+        ("values-vi", "vi"),
     ]
     for folder, lang in android_langs:
         lines = [
@@ -132,12 +133,13 @@ def sync_l10n(root: Path = ROOT, check: bool = False) -> list[str]:
             root,
         )
 
-    # HarmonyOS resources/(base|zh_CN|zh_TW|en_US)/element/string.json
+    # HarmonyOS resources/(base|zh_CN|zh_TW|en_US|vi_VN)/element/string.json
     harmony_langs = [
         ("base", "zh-Hans"),
         ("zh_CN", "zh-Hans"),
         ("zh_TW", "zh-Hant"),
         ("en_US", "en"),
+        ("vi_VN", "vi"),
     ]
     for folder, lang in harmony_langs:
         items = [{"name": "app_name", "value": "MoviePilot"}]

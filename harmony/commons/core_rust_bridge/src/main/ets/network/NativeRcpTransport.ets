@@ -62,7 +62,7 @@ export class NativeRcpTransport {
 
   /** 为当前 MoviePilot 实例的后续原生请求选取固定提示语言。 */
   setRequestLanguage(tag: string): void {
-    this.requestLanguage = tag === 'zh-TW' || tag === 'en-US' ? tag : 'zh-CN';
+    this.requestLanguage = tag === 'zh-TW' || tag === 'en-US' || tag === 'vi-VN' ? tag : 'zh-CN';
   }
 
   /** 绑定当前受信任的 MoviePilot 实例根地址（用于同源凭据守卫）。 */

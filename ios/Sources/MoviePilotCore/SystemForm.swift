@@ -117,8 +117,8 @@ public enum SystemForm {
     SystemField(
       "媒体与元数据", "TMDB_IMAGE_DOMAIN", "TMDB图片域名", "text", 0, 2_147_483_647, [], [], [], []),
     SystemField(
-      "媒体与元数据", "TMDB_LOCALE", "TMDB语言", "text", 0, 2_147_483_647, ["zh", "zh-TW", "en"],
-      ["简体中文", "繁体中文", "英语"], [], []),
+      "媒体与元数据", "TMDB_LOCALE", "TMDB语言", "text", 0, 2_147_483_647, ["zh", "zh-TW", "en", "vi"],
+      ["简体中文", "繁体中文", "英语", "越南语"], [], []),
     SystemField(
       "媒体与元数据", "BANGUMI_PROXY_ENABLE", "启用Bangumi代理", "toggle", 0, 2_147_483_647, [], [], [], []),
     SystemField(
@@ -218,8 +218,8 @@ public enum SystemForm {
       ["true"]),
     SystemField(
       "智能助手", "AI_AGENT_OUTPUT_LANGUAGE", "输出语言", "text", 0, 2_147_483_647,
-      ["zh-CN", "zh-TW", "en-US", "ja-JP", "ko-KR"], ["简体中文", "繁体中文", "英语", "日语", "韩语"],
-      ["AI_AGENT_ENABLE"], ["true"]),
+      ["zh-CN", "zh-TW", "en-US", "ja-JP", "ko-KR", "vi-VN"],
+      ["简体中文", "繁体中文", "英语", "日语", "韩语", "越南语"], ["AI_AGENT_ENABLE"], ["true"]),
     SystemField(
       "智能助手", "AI_AGENT_JOB_INTERVAL", "任务检查周期", "integer", 0, 2_147_483_647,
       ["0", "1", "3", "6", "12", "24", "168", "720"],

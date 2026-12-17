@@ -1,0 +1,5 @@
+"NSLocalNetworkUsageDescription" = "Kết nối tới máy chủ MoviePilot bạn đã cấu hình trong mạng nội bộ.";
+"NSCameraUsageDescription" = "Dùng máy ảnh khi bạn chọn chụp và tải ảnh lên trong MoviePilot.";
+"NSMicrophoneUsageDescription" = "Dùng micrô để ghi và gửi tin nhắn thoại trong trợ lý.";
+"NSPhotoLibraryUsageDescription" = "Chọn ảnh để tải lên trong MoviePilot.";
+"NSPhotoLibraryAddUsageDescription" = "Lưu ảnh trợ lý bạn chọn vào thư viện ảnh.";

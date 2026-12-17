@@ -1579,7 +1579,7 @@ export struct HarmonyDownloadsPage {
       if (!failures) { this.editorNotice = '没有需要保存的修改'; }
       else if (failures.length > 0) {
         this.editorNotice = this.t('未确认：%@。请检查后重试',
-          failures.map((op: string) => this.operationTitle(op)).join(this.locale === 'en-US' ? ', ' : '、'));
+          failures.map((op: string) => this.operationTitle(op)).join(this.locale === 'en-US' || this.locale === 'vi-VN' ? ', ' : '、'));
       } else { complete = true; }
     } catch {
       if (this.editor === editor) { this.editorNotice = '未确认保存结果，请检查输入或重新读取任务'; }

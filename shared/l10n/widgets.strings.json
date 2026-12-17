@@ -4,112 +4,134 @@
     "MoviePilot 小组件": {
       "zh-Hans": "MoviePilot 小组件",
       "zh-Hant": "MoviePilot 小組件",
-      "en": "MoviePilot widgets"
+      "en": "MoviePilot widgets",
+      "vi": "Widget MoviePilot"
     },
     "MoviePilot 状态": {
       "zh-Hans": "MoviePilot 状态",
       "zh-Hant": "MoviePilot 狀態",
-      "en": "MoviePilot Status"
+      "en": "MoviePilot Status",
+      "vi": "Trạng thái MoviePilot"
     },
     "MoviePilot 正在播放": {
       "zh-Hans": "MoviePilot 正在播放",
       "zh-Hant": "MoviePilot 正在播放",
-      "en": "MoviePilot Now Playing"
+      "en": "MoviePilot Now Playing",
+      "vi": "MoviePilot đang phát"
     },
     "MoviePilot 插件": {
       "zh-Hans": "MoviePilot 插件",
       "zh-Hant": "MoviePilot 插件",
-      "en": "MoviePilot Plugin"
+      "en": "MoviePilot Plugin",
+      "vi": "Plugin MoviePilot"
     },
     "在桌面展示插件音频封面、同步歌词与播放控制。": {
       "zh-Hans": "在桌面展示插件音频封面、同步歌词与播放控制。",
       "zh-Hant": "在桌面展示插件音訊封面、同步歌詞與播放控制。",
-      "en": "Show plugin audio artwork, synced lyrics, and playback controls."
+      "en": "Show plugin audio artwork, synced lyrics, and playback controls.",
+      "vi": "Hiển thị trên màn hình chính ảnh bìa âm thanh plugin, lời đồng bộ và điều khiển phát."
     },
     "展示已启用插件的自定义数据卡片、仪表盘或快捷入口。": {
       "zh-Hans": "展示已启用插件的自定义数据卡片、仪表盘或快捷入口。",
       "zh-Hant": "展示已啓用插件的自訂資料卡片、儀表板或捷徑入口。",
-      "en": "Show custom data cards, dashboards, or shortcuts from enabled plugins."
+      "en": "Show custom data cards, dashboards, or shortcuts from enabled plugins.",
+      "vi": "Hiển thị thẻ dữ liệu tùy chỉnh, bảng điều khiển hoặc lối vào nhanh của plugin đã bật."
     },
     "插件卡片": {
       "zh-Hans": "插件卡片",
       "zh-Hant": "插件卡片",
-      "en": "Plugin card"
+      "en": "Plugin card",
+      "vi": "Thẻ plugin"
     },
     "正在播放": {
       "zh-Hans": "正在播放",
       "zh-Hant": "正在播放",
-      "en": "Now playing"
+      "en": "Now playing",
+      "vi": "Đang phát"
     },
     "暂无正在播放的音频": {
       "zh-Hans": "暂无正在播放的音频",
       "zh-Hant": "暫無正在播放的音訊",
-      "en": "No active audio playback"
+      "en": "No active audio playback",
+      "vi": "Tạm thời chưa có âm thanh đang phát"
     },
     "下载状态": {
       "zh-Hans": "下载状态",
       "zh-Hant": "下載狀態",
-      "en": "Download status"
+      "en": "Download status",
+      "vi": "Trạng thái tải xuống"
     },
     "内容": {
       "zh-Hans": "内容",
       "zh-Hant": "內容",
-      "en": "Content"
+      "en": "Content",
+      "vi": "Nội dung"
     },
     "剧集订阅": {
       "zh-Hans": "剧集订阅",
       "zh-Hant": "劇集訂閱",
-      "en": "TV subscriptions"
+      "en": "TV subscriptions",
+      "vi": "Đăng ký theo dõi phim truyền hình"
     },
     "在锁屏查看下载、上传速度及只读状态。": {
       "zh-Hans": "在锁屏查看下载、上传速度及只读状态。",
       "zh-Hant": "在鎖定畫面查看下載、上傳速度及唯讀狀態。",
-      "en": "View download and upload speeds and read-only status on the Lock Screen."
+      "en": "View download and upload speeds and read-only status on the Lock Screen.",
+      "vi": "Xem tốc độ tải xuống, tải lên và trạng thái chỉ đọc trên màn hình khóa."
     },
     "显示媒体名称": {
       "zh-Hans": "显示媒体名称",
       "zh-Hant": "顯示媒體名稱",
-      "en": "Show media names"
+      "en": "Show media names",
+      "vi": "Hiển thị tên media"
     },
     "服务": {
       "zh-Hans": "服务",
       "zh-Hant": "服務",
-      "en": "Server"
+      "en": "Server",
+      "vi": "Dịch vụ"
     },
     "查看服务概览、下载、近期入库与订阅。": {
       "zh-Hans": "查看服务概览、下载、近期入库与订阅。",
       "zh-Hant": "查看服務概覽、下載、近期入庫與訂閱。",
-      "en": "View the server overview, downloads, recent imports and subscriptions."
+      "en": "View the server overview, downloads, recent imports and subscriptions.",
+      "vi": "Xem tổng quan dịch vụ, tải xuống, nội dung mới vào thư viện và đăng ký theo dõi."
     },
     "电影订阅": {
       "zh-Hans": "电影订阅",
       "zh-Hant": "電影訂閱",
-      "en": "Movie subscriptions"
+      "en": "Movie subscriptions",
+      "vi": "Đăng ký theo dõi phim điện ảnh"
     },
     "系统概览": {
       "zh-Hans": "系统概览",
       "zh-Hant": "系統概覽",
-      "en": "System overview"
+      "en": "System overview",
+      "vi": "Tổng quan hệ thống"
     },
     "订阅": {
       "zh-Hans": "订阅",
       "zh-Hant": "訂閱",
-      "en": "Subscriptions"
+      "en": "Subscriptions",
+      "vi": "Đăng ký theo dõi"
     },
     "近期入库": {
       "zh-Hans": "近期入库",
       "zh-Hant": "近期入庫",
-      "en": "Recent imports"
+      "en": "Recent imports",
+      "vi": "Mới vào thư viện gần đây"
     },
     "选择已在 App 中启用的服务与只读内容。": {
       "zh-Hans": "选择已在 App 中启用的服务与只读内容。",
       "zh-Hant": "選擇已在 App 中啓用的服務與只讀內容。",
-      "en": "Choose a server enabled in the App and its read-only content."
+      "en": "Choose a server enabled in the App and its read-only content.",
+      "vi": "Chọn dịch vụ đã bật trong ứng dụng và nội dung chỉ đọc."
     },
     "音乐订阅": {
       "zh-Hans": "音乐订阅",
       "zh-Hant": "音樂訂閱",
-      "en": "Music subscriptions"
+      "en": "Music subscriptions",
+      "vi": "Đăng ký theo dõi nhạc"
     }
   }
 }

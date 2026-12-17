@@ -205,6 +205,7 @@
 		17BA1AD0A6153767FAE766F9 /* PluginRemoteDiskCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginRemoteDiskCache.swift; sourceTree = "<group>"; };
 		18137A11C852F3555A73F283 /* NativeV2SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeV2SceneDelegate.swift; sourceTree = "<group>"; };
 		18D77B462A8A2EDE1AD9ABCC /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1B2C3D42E5F60718293A4B5 /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/Localizable.strings; sourceTree = "<group>"; };
 		195088E6F508B7E308ED437B /* DeviceSmb.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DeviceSmb.h; sourceTree = "<group>"; };
 		1A53F32D403882DC68D3CE17 /* MoviePilotWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = MoviePilotWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		1C14F52952629F4DE2A12E6E /* PasskeyAuthenticator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasskeyAuthenticator.swift; sourceTree = "<group>"; };
@@ -212,6 +213,7 @@
 		1E9ECE9CE03D98A57A2AFB14 /* NativeBluRayPlaybackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeBluRayPlaybackTests.swift; sourceTree = "<group>"; };
 		21EF06A65D16F5E598C992EC /* AetherEngine.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = AetherEngine.txt; sourceTree = "<group>"; };
 		26F7EF16B0F3F0449AC21549 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A1B2C3D42E5F60718293A4B6 /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		274895617146E30E9DDE5876 /* AccountAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountAppearance.swift; sourceTree = "<group>"; };
 		282A1D15F145BF0B4861BFB2 /* NativeAnimatedImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAnimatedImage.swift; sourceTree = "<group>"; };
 		2A663A5F20E9060A67A02499 /* APNs.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = APNs.entitlements; sourceTree = "<group>"; };
@@ -799,6 +801,7 @@
 				en,
 				"zh-Hans",
 				"zh-Hant",
+				vi,
 			);
 			mainGroup = 4DDF86623FD6E2935988CCB0;
 			minimizedProjectReferenceProxies = 1;
@@ -1061,6 +1064,7 @@
 			isa = PBXVariantGroup;
 			children = (
 				26F7EF16B0F3F0449AC21549 /* en */,
+				A1B2C3D42E5F60718293A4B6 /* vi */,
 				D676393768FED12DA28746BD /* zh-Hans */,
 				E93AFCC3E95380CC87531EFD /* zh-Hant */,
 			);
@@ -1071,6 +1075,7 @@
 			isa = PBXVariantGroup;
 			children = (
 				18D77B462A8A2EDE1AD9ABCC /* en */,
+				A1B2C3D42E5F60718293A4B5 /* vi */,
 				4B46855E6AB548E26061B2F7 /* zh-Hans */,
 				C0583F9328402162806C7EB8 /* zh-Hant */,
 			);

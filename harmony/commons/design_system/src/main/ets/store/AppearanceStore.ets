@@ -238,6 +238,7 @@ export class HarmonyAppearanceStore {
     for (const tag of tags) {
       const parts = tag.toLowerCase().replace(/_/g, '-').split('-');
       if (parts[0] === 'en') { return 'en-US'; }
+      if (parts[0] === 'vi') { return 'vi-VN'; }
       if (parts[0] !== 'zh') { continue; }
       if (parts.includes('hant')) { return 'zh-TW'; }
       if (parts.includes('hans')) { return 'zh-CN'; }
@@ -310,9 +311,9 @@ export class HarmonyAppearanceStore {
     return {};
   }
 
-  /** 持久化与资源覆盖只接受受支持的三种语言。 */
+  /** 持久化与资源覆盖只接受受支持的四种语言。 */
   private static isAppLanguage(tag: string): boolean {
-    return tag === 'zh-CN' || tag === 'zh-TW' || tag === 'en-US';
+    return tag === 'zh-CN' || tag === 'zh-TW' || tag === 'en-US' || tag === 'vi-VN';
   }
 
   /** 向界面与插件广播当前已绑定实例的有效语言。 */

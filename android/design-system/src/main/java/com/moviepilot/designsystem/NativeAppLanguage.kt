@@ -29,7 +29,8 @@ import java.util.Locale
 enum class NativeAppLanguage(val tag: String, val title: String) {
     SimplifiedChinese("zh-CN", "简体中文"),
     TraditionalChinese("zh-TW", "繁體中文"),
-    English("en-US", "English");
+    English("en-US", "English"),
+    Vietnamese("vi-VN", "Tiếng Việt");
 
     companion object {
         /** 按系统偏好顺序选择支持的语言，中文显式脚本优先于地区。 */
@@ -38,6 +39,7 @@ enum class NativeAppLanguage(val tag: String, val title: String) {
                 val locale = Locale.forLanguageTag(tag.replace('_', '-'))
                 when (locale.language) {
                     "en" -> return English
+                    "vi" -> return Vietnamese
                     "zh" -> return when (locale.script) {
                         "Hans" -> SimplifiedChinese
                         "Hant" -> TraditionalChinese

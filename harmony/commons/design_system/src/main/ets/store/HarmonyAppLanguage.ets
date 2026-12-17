@@ -11,7 +11,8 @@ export interface HarmonyLocaleOption {
 export const HARMONY_LOCALE_OPTIONS: HarmonyLocaleOption[] = [
   { code: 'zh-CN', label: '简体中文', shortLabel: '简体' },
   { code: 'zh-TW', label: '繁體中文', shortLabel: '繁體' },
-  { code: 'en-US', label: 'English', shortLabel: 'EN' }
+  { code: 'en-US', label: 'English', shortLabel: 'EN' },
+  { code: 'vi-VN', label: 'Tiếng Việt', shortLabel: 'VI' }
 ];
 
 /** 读取系统首选语言顺序，供未设置语言的实例回退。 */

@@ -14,6 +14,8 @@ struct AppLanguageTests {
     #expect(AppLanguage.preferred(in: ["fr-FR", "en-GB"]) == .english)
     #expect(AppLanguage.preferred(in: ["fr-FR", "zh-Hant"]) == .traditionalChinese)
     #expect(AppLanguage.preferred(in: ["de-DE"]) == .simplifiedChinese)
+    #expect(AppLanguage.preferred(in: ["vi-VN"]) == .vietnamese)
+    #expect(AppLanguage.preferred(in: ["fr-FR", "vi"]) == .vietnamese)
   }
 
   /// 恢复实例不会带入旧实例或取消过的连接草稿，首次显式选择只绑定下一次手动连接。
@@ -95,6 +97,8 @@ struct AppLanguageTests {
     #expect(L10n.text("连接与显示", language: .english) == "Connection & Display")
     #expect(L10n.text("连接服务", language: .traditionalChinese) == "連接服務")
     #expect(L10n.text("主导航", language: .english) == "Main navigation")
+    #expect(L10n.text("主导航", language: .vietnamese) == "Điều hướng chính")
+    #expect(L10n.text("语言", language: .vietnamese) == "Ngôn ngữ")
   }
 
   /// 仅比较实际格式参数，普通百分号和标点不影响翻译完整性。

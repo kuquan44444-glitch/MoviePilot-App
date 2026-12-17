@@ -137,7 +137,7 @@
 "五段顺序：分、时、日、月、周。" = "Five fields: minute, hour, day, month, weekday.";
 "人物" = "People";
 "仅 qBittorrent 支持" = "qBittorrent only";
-"仅全能增强内核支持视频强制软解，系统原生内核仅支持硬解或音频软解" = "Only the enhanced engine supports software video decoding; the system native engine uses hardware video decode";
+"仅全能增强内核支持视频强制软解，系统原生内核仅支持硬解或音频软解" = "Only the enhanced engine supports forced software video decoding; the system native engine supports hardware decoding or software audio decoding";
 "仅删除历史记录" = "Delete record only";
 "仅删除记录" = "Delete record only";
 "仅文件" = "Files only";
@@ -224,7 +224,7 @@
 "分享者：%@" = "Shared by %@";
 "分类" = "Category";
 "分类探索" = "Explore Categories";
-"分类浏览" = "Browse by source";
+"分类浏览" = "Browse by category";
 "分类：%@" = "Category: %@";
 "分辨率" = "Resolution";
 "分钟" = "Minute";
@@ -254,7 +254,7 @@
 "删除历史记录及媒体库文件" = "Delete record and library file";
 "删除历史记录及源文件" = "Delete record and source file";
 "删除失败" = "Couldn’t delete";
-"删除失败，请检查登录密码后重试。" = "Could not delete the passkey. Check your sign-in password.";
+"删除失败，请检查登录密码后重试。" = "Could not delete. Check your sign-in password and try again.";
 "删除失败，请稍后重试。" = "Couldn’t delete. Try again later.";
 "删除字幕字体？" = "Delete Subtitle Font?";
 "删除已保存服务" = "Remove saved server";
@@ -579,7 +579,7 @@
 "底层代理、并发与高级系统参数请在 Web 管理台配置。" = "Configure proxy, concurrency and advanced system settings in Web UI.";
 "底部弹幕" = "Bottom Fixed";
 "开关显隐并调整发现页内置与插件推荐模块的展示顺序" = "Show, hide, and reorder built-in and plugin modules";
-"开关显隐并调整首页模块展示顺序" = "Show, hide, and reorder Discover modules";
+"开关显隐并调整首页模块展示顺序" = "Show, hide, and reorder Home modules";
 "开启" = "On";
 "开启或拖动调整模块顺序" = "Enable or drag to reorder modules";
 "开启系统通知" = "Enable system notifications";
@@ -637,7 +637,7 @@
 "当前账号没有可用的小组件内容。" = "No widget content is available for this account.";
 "当前账号没有此操作权限。" = "This account does not have permission for this action.";
 "当前账号还没有绑定通知设备。" = "No notification devices are paired with this account.";
-"当前连接地址不在服务端配置的访问域名（APP_DOMAIN）或允许列表中，请使用已配置的域名连接，或在 PASSKEY_NATIVE_INSTANCE_URLS 中补充当前地址。" = "Current server URL does not match the server APP_DOMAIN or PASSKEY_NATIVE_INSTANCE_URLS allowlist.";
+"当前连接地址不在服务端配置的访问域名（APP_DOMAIN）或允许列表中，请使用已配置的域名连接，或在 PASSKEY_NATIVE_INSTANCE_URLS 中补充当前地址。" = "The current connection address is not in the server-configured access domain (APP_DOMAIN) or allowlist. Connect using a configured domain, or add the current address to PASSKEY_NATIVE_INSTANCE_URLS.";
 "当前连接或系统不支持通行密钥，请使用 HTTPS 地址和支持的系统。" = "Passkeys are unavailable on this connection or system. Use HTTPS and a supported system.";
 "当前页面" = "Current page";
 "当前页面暂不支持，请更新 MoviePilot 后重试。" = "This page is not supported yet. Update MoviePilot and retry.";
@@ -702,8 +702,8 @@
 "拉伸" = "Stretch";
 "拉取中…" = "Fetching…";
 "拍照或录像" = "Take Photo or Video";
-"指定 PART" = "Part suffix";
-"指定 PART 分段" = "Part suffix";
+"指定 PART" = "Specify PART";
+"指定 PART 分段" = "Specify PART segment";
 "指定值" = "Specific values";
 "指定媒体" = "Select media";
 "指定媒体 ID" = "Media ID";
@@ -938,7 +938,7 @@
 "更多播放选项" = "More playback options";
 "更多操作" = "More actions";
 "更多高级参数" = "Advanced options";
-"更多高级参数（刮削 / 分类子目录 / 历史策略）" = "Advanced options";
+"更多高级参数（刮削 / 分类子目录 / 历史策略）" = "More advanced options (metadata scraping / category subfolders / history policy)";
 "更换匹配" = "Change Match";
 "更改地址" = "Change address";
 "更改服务地址" = "Change server address";
@@ -1012,7 +1012,7 @@
 "极光青柠" = "Aurora Lime";
 "极简石墨" = "Graphite";
 "查看全部%@" = "See all %@";
-"查看全部分类探索" = "See all discovery sources";
+"查看全部分类探索" = "See all categories";
 "查看官方发布" = "View official releases";
 "查看影视详情" = "View details";
 "查看更多%@" = "See more %@";
@@ -1113,7 +1113,7 @@
 "添加 SMB" = "Add SMB";
 "添加共享" = "Add Share";
 "添加到整理队列" = "Add to queue";
-"添加失败，请检查实例配置和 App 的域名关联后重试。" = "Could not add the passkey. Check instance settings and the app domain association.";
+"添加失败，请检查实例配置和 App 的域名关联后重试。" = "Could not add. Check the instance settings and the App domain association, then try again.";
 "添加小组件" = "Add widgets";
 "添加文件夹" = "Add folder";
 "添加服务" = "Add server";
@@ -1126,7 +1126,7 @@
 "清空弹幕缓存" = "Clear Danmaku Cache";
 "清空搜索" = "Clear search";
 "清空表达式" = "Clear expression";
-"清除 Cloudflare Access 授权" = "Clear Cloudflare Access";
+"清除 Cloudflare Access 授权" = "Clear Cloudflare Access authorization";
 "清除地址" = "Clear Address";
 "清除指定媒体" = "Clear media selection";
 "清除筛选" = "Clear filters";
@@ -1407,7 +1407,7 @@
 "请输入整数分钟" = "Enter whole minutes.";
 "请输入整数分钟（32 位整数范围）" = "Enter whole minutes within the 32-bit integer range.";
 "请输入有效数字" = "Enter a valid number.";
-"请输入有效的 HTTP 或 SOCKS5 主机及端口，不含账号、密码、路径或参数" = "Enter a valid HTTP or SOCKS5 host and port.";
+"请输入有效的 HTTP 或 SOCKS5 主机及端口，不含账号、密码、路径或参数" = "Enter a valid HTTP or SOCKS5 host and port, without a username, password, path, or query parameters.";
 "请输入有限数字" = "Enter a finite number.";
 "请输入服务根地址，不要包含查询参数或 # 后的页面路径。" = "Enter the server root address without query parameters or a page path after #.";
 "请输入用户名和密码。" = "Enter your username and password.";
@@ -1418,7 +1418,7 @@
 "请选择范围内的值，至少选择一项。" = "Select at least one value within the range.";
 "请重新加载页面后再试。" = "Reload the page and try again.";
 "读取 STRM 播放链接失败，请检查网络连接或存储配置" = "Couldn’t read the STRM playback link. Check your network or storage configuration.";
-"读取失败，点击重试" = "Couldn’t load downloads. Tap to retry.";
+"读取失败，点击重试" = "Could not load. Tap to retry.";
 "读取失败，重试" = "Loading failed, retry";
 "读取通行密钥失败，请稍后重试。" = "Could not load passkeys. Try again later.";
 "豆瓣" = "Douban";
@@ -1455,7 +1455,7 @@
 "输入片名检索 TMDB / 豆瓣 / Bangumi ID…" = "Search titles for a TMDB, Douban, or Bangumi ID…";
 "输入目录名" = "Enter a folder name";
 "近期入库" = "Recent imports";
-"近期剧集播出排期" = "Weekly episode schedule";
+"近期剧集播出排期" = "Upcoming episode schedule";
 "返回" = "Back";
 "返回上一级" = "Back";
 "返回上一级菜单" = "Back to parent menu";
@@ -1581,7 +1581,7 @@
 "限速与做种" = "Limits and seeding";
 "隐藏 API Key" = "Hide API Key";
 "隐藏密码" = "Hide password";
-"隐藏的模块不会在「发现」页中显示，可随时重新开启。" = "You can turn hidden modules back on at any time.";
+"隐藏的模块不会在「发现」页中显示，可随时重新开启。" = "Hidden modules will not appear on Discover. You can turn them back on at any time.";
 "雅川青韵" = "River Teal";
 "集数偏移" = "Episode offset";
 "需在服务端启用 AppPush 渠道。" = "Enable the AppPush channel on your server.";
@@ -1594,7 +1594,7 @@
 "音乐中心" = "Music";
 "音乐实体类型" = "Music entity type";
 "音乐探索" = "Explore music";
-"音乐整理模式" = "Music entity type";
+"音乐整理模式" = "Music organization mode";
 "音乐订阅" = "Music subscriptions";
 "音乐记录" = "Music Scrobble";
 "音乐资源" = "Music torrents";

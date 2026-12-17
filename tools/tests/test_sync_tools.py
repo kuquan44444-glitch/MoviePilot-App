@@ -41,6 +41,10 @@ class SyncToolsTests(unittest.TestCase):
             "harmony/entry/src/main/resources/base/element/string.json",
             "ios/Sources/MoviePilotCore/Resources/en.lproj/Localizable.strings",
             "ios/MoviePilotWidgets/Resources/en.lproj/Localizable.strings",
+            "android/design-system/src/main/res/values-vi/moviepilot_strings.xml",
+            "harmony/entry/src/main/resources/vi_VN/element/string.json",
+            "ios/Sources/MoviePilotCore/Resources/vi.lproj/Localizable.strings",
+            "ios/MoviePilotWidgets/Resources/vi.lproj/Localizable.strings",
         ):
             self.assertTrue((ROOT / path).is_file(), path)
 

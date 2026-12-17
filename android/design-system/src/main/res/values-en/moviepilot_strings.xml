@@ -36,7 +36,7 @@
     <string name="mp_06caf5dc" formatted="false">Web</string>
     <string name="mp_0705816c" formatted="false">Delete task</string>
     <string name="mp_07c1bdfb" formatted="false">Refresh Account</string>
-    <string name="mp_08128200" formatted="false">Only the enhanced engine supports software video decoding; the system native engine uses hardware video decode</string>
+    <string name="mp_08128200" formatted="false">Only the enhanced engine supports forced software video decoding; the system native engine supports hardware decoding or software audio decoding</string>
     <string name="mp_082dd865" formatted="false">Custom Header Token</string>
     <string name="mp_083cf2f6" formatted="false">Normal speed</string>
     <string name="mp_085231bd" formatted="false">Save wasn’t confirmed. Your changes are kept.</string>
@@ -65,7 +65,7 @@
     <string name="mp_0bc1638f" formatted="false">Delete folder</string>
     <string name="mp_0c6fa1b4" formatted="false">Unable to load popular recommendations</string>
     <string name="mp_0ccb156d" formatted="false">Rename folder</string>
-    <string name="mp_0d1553d0" formatted="false">Weekly episode schedule</string>
+    <string name="mp_0d1553d0" formatted="false">Upcoming episode schedule</string>
     <string name="mp_0d1d4913" formatted="false">No data yet</string>
     <string name="mp_0d776c4b" formatted="false">Copy pairing code</string>
     <string name="mp_0d7e9ade" formatted="false">Could not verify this account. Sign in again.</string>
@@ -166,7 +166,7 @@
     <string name="mp_1d08846f" formatted="false">Loading…</string>
     <string name="mp_1dee9a73" formatted="false">Delete download task and files?</string>
     <string name="mp_1e0e129f" formatted="false">Search movies, series, or albums</string>
-    <string name="mp_1e1c4ea8" formatted="false">You can turn hidden modules back on at any time.</string>
+    <string name="mp_1e1c4ea8" formatted="false">Hidden modules will not appear on Discover. You can turn them back on at any time.</string>
     <string name="mp_1ea226c7" formatted="false">Completed “%1$s”</string>
     <string name="mp_1ead6e5d" formatted="false">Change server address</string>
     <string name="mp_1ec79a32" formatted="false">This removes saved sign-in information and cached data for this service on this device.</string>
@@ -310,7 +310,7 @@
     <string name="mp_3505ff21" formatted="false">Mystery</string>
     <string name="mp_35456c55" formatted="false">Too many requests. Please try again later.</string>
     <string name="mp_35888510" formatted="false">Unable to open this widget. Check account permissions or enable the profile again.</string>
-    <string name="mp_35bb5d18" formatted="false">See all discovery sources</string>
+    <string name="mp_35bb5d18" formatted="false">See all categories</string>
     <string name="mp_363fa37e" formatted="false">Add widgets</string>
     <string name="mp_365b0a07" formatted="false">Filtered by: %1$s</string>
     <string name="mp_368edb50" formatted="false">Action &amp; Adventure</string>
@@ -615,7 +615,7 @@
     <string name="mp_6c9e697c" formatted="false">Proxy settings</string>
     <string name="mp_6cbb7335" formatted="false">Port</string>
     <string name="mp_6d09dc34" formatted="false">Plugin Center</string>
-    <string name="mp_6d1ef961" formatted="false">Music entity type</string>
+    <string name="mp_6d1ef961" formatted="false">Music organization mode</string>
     <string name="mp_6d941b90" formatted="false">Leave blank to use %1$s</string>
     <string name="mp_6da021f2" formatted="false">Hard link</string>
     <string name="mp_6db9e6f1" formatted="false">Check for updates on launch and in the background. Downloads are manual.</string>
@@ -918,7 +918,7 @@
     <string name="mp_ae0a7afe" formatted="false">Tags</string>
     <string name="mp_ae1109f3" formatted="false">Apply</string>
     <string name="mp_ae3d026a" formatted="false">%1$s poster</string>
-    <string name="mp_ae55450b" formatted="false">Advanced options</string>
+    <string name="mp_ae55450b" formatted="false">More advanced options (metadata scraping / category subfolders / history policy)</string>
     <string name="mp_ae740598" formatted="false">Built-in Font</string>
     <string name="mp_aeab9521" formatted="false">Select a share or enter a share name</string>
     <string name="mp_aee1d4e2" formatted="false">Health Check</string>
@@ -946,9 +946,9 @@
     <string name="mp_app_ba4a34d9" formatted="false">This instance is not initialized. Create an administrator in a browser, then return to the App and check again.</string>
     <string name="mp_app_be9e79c6" formatted="false">Data has expired. Open the App to refresh</string>
     <string name="mp_app_c23bf8cd" formatted="false">Existing web passkeys stay available. Add an app passkey to sign in directly to this instance.</string>
-    <string name="mp_app_d95c0e1d" formatted="false">Could not add the passkey. Check instance settings and the app domain association.</string>
+    <string name="mp_app_d95c0e1d" formatted="false">Could not add. Check the instance settings and the App domain association, then try again.</string>
     <string name="mp_app_domain_passkey_nativ_96754db6" formatted="false">Configure APP_DOMAIN in server System Settings -&gt; Basic, or add allowed addresses via PASSKEY_NATIVE_INSTANCE_URLS.</string>
-    <string name="mp_app_domain_passkey_nativ_c00fdf2b" formatted="false">Current server URL does not match the server APP_DOMAIN or PASSKEY_NATIVE_INSTANCE_URLS allowlist.</string>
+    <string name="mp_app_domain_passkey_nativ_c00fdf2b" formatted="false">The current connection address is not in the server-configured access domain (APP_DOMAIN) or allowlist. Connect using a configured domain, or add the current address to PASSKEY_NATIVE_INSTANCE_URLS.</string>
     <string name="mp_app_e726a7ad" formatted="false">The App navigation connection was interrupted. Update the instance frontend, then reopen.</string>
     <string name="mp_app_fa2776e2" formatted="false">Update the instance\'s frontend before signing in with a passkey in the App.</string>
     <string name="mp_apple_apns_server_c371983a" formatted="false">Free Apple personal signing does not support APNs. Home Screen notifications use the same private Server and need no developer account.</string>
@@ -1134,14 +1134,14 @@
     <string name="mp_ce7e950b" formatted="false">Harmony Blue</string>
     <string name="mp_ce9fd54c" formatted="false">Processing…</string>
     <string name="mp_cf4f090b" formatted="false">Rename</string>
-    <string name="mp_cf79845d" formatted="false">Could not delete the passkey. Check your sign-in password.</string>
+    <string name="mp_cf79845d" formatted="false">Could not delete. Check your sign-in password and try again.</string>
     <string name="mp_cloudflare_a5b966cd" formatted="false">Cloudflare</string>
     <string name="mp_cloudflare_access_03110be9" formatted="false">Authenticate with Cloudflare Access</string>
     <string name="mp_cloudflare_access_177daf12" formatted="false">Cloudflare Access authorized</string>
     <string name="mp_cloudflare_access_968d4266" formatted="false">Authenticating with Cloudflare Access…</string>
     <string name="mp_cloudflare_access_a264c4e5" formatted="false">Reauthenticate with Cloudflare Access</string>
     <string name="mp_cloudflare_access_e90242be" formatted="false">Cloudflare Access verification required</string>
-    <string name="mp_cloudflare_access_feea4208" formatted="false">Clear Cloudflare Access</string>
+    <string name="mp_cloudflare_access_feea4208" formatted="false">Clear Cloudflare Access authorization</string>
     <string name="mp_cloudflare_access_oauth_e04d0fbf" formatted="false">Complete OAuth first if this server uses Cloudflare Access.</string>
     <string name="mp_d013d4bd" formatted="false">Registration is unavailable. Check the OS version, app signing and domain association.</string>
     <string name="mp_d04f51a0" formatted="false">No matches. You can add the entered value.</string>
@@ -1298,7 +1298,7 @@
     <string name="mp_e396d3e8" formatted="false">Play Blu-ray</string>
     <string name="mp_e39b02ad" formatted="false">Directories &amp; Scraping</string>
     <string name="mp_e3a58614" formatted="false">Blocked Keywords</string>
-    <string name="mp_e3d18d12" formatted="false">Couldn’t load downloads. Tap to retry.</string>
+    <string name="mp_e3d18d12" formatted="false">Could not load. Tap to retry.</string>
     <string name="mp_e41d3674" formatted="false">Fill</string>
     <string name="mp_e46c3100" formatted="false">Search media</string>
     <string name="mp_e487d5ce" formatted="false">Clear Local Cache</string>
@@ -1444,7 +1444,7 @@
     <string name="mp_face982a" formatted="false">Unknown</string>
     <string name="mp_fadf24db" formatted="false">Save</string>
     <string name="mp_faea8c1d" formatted="false">View details</string>
-    <string name="mp_faf3401b" formatted="false">Browse by source</string>
+    <string name="mp_faf3401b" formatted="false">Browse by category</string>
     <string name="mp_fb1c7dc7" formatted="false">Main navigation</string>
     <string name="mp_fb725db7" formatted="false">Update available</string>
     <string name="mp_fb970295" formatted="false">Couldn’t read the selected media file. Check its permissions or format.</string>
@@ -1474,7 +1474,7 @@
     <string name="mp_fe18c805" formatted="false">Upload limit</string>
     <string name="mp_fe20133d" formatted="false">No popular subscriptions</string>
     <string name="mp_fe33307a" formatted="false">Media</string>
-    <string name="mp_fe5633a8" formatted="false">Show, hide, and reorder Discover modules</string>
+    <string name="mp_fe5633a8" formatted="false">Show, hide, and reorder Home modules</string>
     <string name="mp_fe84e2eb" formatted="false">Video</string>
     <string name="mp_fea82dd2" formatted="false">Clear expression</string>
     <string name="mp_ff2340b2" formatted="false">Native notifications require permission</string>
@@ -1501,7 +1501,7 @@
     <string name="mp_http_https_udp_8c8fbc63" formatted="false">One HTTP, HTTPS, or UDP address per line. Existing trackers are kept.</string>
     <string name="mp_http_https_udp_ef769d5b" formatted="false">Enter one HTTP, HTTPS, or UDP address per line.</string>
     <string name="mp_http_socks5_ab95243c" formatted="false">HTTP / SOCKS5 proxy address</string>
-    <string name="mp_http_socks5_bb46e20f" formatted="false">Enter a valid HTTP or SOCKS5 host and port.</string>
+    <string name="mp_http_socks5_bb46e20f" formatted="false">Enter a valid HTTP or SOCKS5 host and port, without a username, password, path, or query parameters.</string>
     <string name="mp_https_20eb3ae5" formatted="false">Allow self-signed HTTPS certificates</string>
     <string name="mp_https_27dd23e2" formatted="false">Passkeys are unavailable on this connection or system. Use HTTPS and a supported system.</string>
     <string name="mp_https_8346b93a" formatted="false">The server\'s HTTPS certificate is untrusted or expired. Fix the certificate and retry.</string>
@@ -1581,9 +1581,9 @@
     <string name="mp_oled_b5cccaba" formatted="false">OLED black</string>
     <string name="mp_part1_07da17d8" formatted="false">e.g. part1 (optional)</string>
     <string name="mp_part1_19837cc7" formatted="false">e.g. part1</string>
-    <string name="mp_part_1f38d1df" formatted="false">Part suffix</string>
+    <string name="mp_part_1f38d1df" formatted="false">Specify PART</string>
     <string name="mp_part_457f9cf5" formatted="false">Part suffix</string>
-    <string name="mp_part_9e3bfe69" formatted="false">Part suffix</string>
+    <string name="mp_part_9e3bfe69" formatted="false">Specify PART segment</string>
     <string name="mp_play_api_972d0fcb" formatted="false">Custom DandanPlay-Compatible API URL</string>
     <string name="mp_play_v2_62532af2" formatted="false">DandanPlay v2 Signature</string>
     <string name="mp_playlist_stream_a92c1418" formatted="false">Incomplete Blu-ray disc: missing PLAYLIST or STREAM</string>

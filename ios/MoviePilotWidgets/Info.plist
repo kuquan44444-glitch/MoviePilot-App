@@ -17,6 +17,7 @@
 		<string>zh-Hans</string>
 		<string>zh-Hant</string>
 		<string>en</string>
+		<string>vi</string>
 	</array>
 	<key>CFBundlePackageType</key>
 	<string>XPC!</string>
