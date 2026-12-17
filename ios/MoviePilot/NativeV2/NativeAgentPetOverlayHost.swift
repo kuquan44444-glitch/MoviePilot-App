@@ -1311,7 +1311,7 @@ private struct NativePluginAgentPetRuntimeOverlay: View {
         interactiveRect: stageActive ? controller.anchorRect : nil,
         forceCaptureAll: stageActive && controller.isInteracting,
         onRuntimeUpdate: { synchronizeRuntime(size: size, safeArea: safeArea) },
-        accessibilityName: pet.name,
+        accessibilityName: pet.displayName,
         onAccessibilityOpen: { onOpenAgent(nil) }
       )
       .frame(width: size.width, height: size.height)
@@ -1384,7 +1384,7 @@ private struct NativePluginAgentPetRuntimeOverlay: View {
         onOpenAgent(nil)
       }
       .accessibilityElement(children: .ignore)
-      .accessibilityLabel(pet.name)
+      .accessibilityLabel(pet.displayName)
       .accessibilityAddTraits(.isButton)
       .accessibilityIdentifier("native-agent-plugin-pet-renderer")
       .contextMenu {

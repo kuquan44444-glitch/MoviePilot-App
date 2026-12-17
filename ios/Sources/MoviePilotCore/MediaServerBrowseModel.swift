@@ -16,7 +16,7 @@ public enum MediaServerBrowseSort: String, CaseIterable, Codable, Identifiable, 
     case .dateCreated: "最近添加"
     case .premiereDate: "发行日期"
     case .rating: "评分最高"
-    case .name: "名称排序"
+    case .name: L10n.text("名称排序")
     case .random: "随机探索"
     }
   }

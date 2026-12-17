@@ -243,7 +243,7 @@ struct NativeCommunityMedalsWidget: View {
         }
 
         VStack(spacing: 3) {
-          Text(spec?.name ?? record.key)
+          Text(spec?.displayName ?? record.key)
             .font(.caption.weight(.semibold))
             .foregroundStyle(.primary)
             .lineLimit(1)
@@ -251,7 +251,7 @@ struct NativeCommunityMedalsWidget: View {
           if let tier = record.normalizedTier {
             NativeMedalTierNameplate(
               tier: tier,
-              text: CommunityMedalCatalog.tierStyle(for: tier).name,
+              text: CommunityMedalCatalog.tierStyle(for: tier).displayName,
               compact: true
             )
           } else {
@@ -267,7 +267,7 @@ struct NativeCommunityMedalsWidget: View {
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
-    .accessibilityLabel(L10n.format("%@勋章，轻点查看动态 3D 勋章", "\(spec?.name ?? record.key)"))
+    .accessibilityLabel(L10n.format("%@勋章，轻点查看动态 3D 勋章", "\(spec?.displayName ?? record.key)"))
     .accessibilityIdentifier("native-community-medal-\(record.key)")
   }
 }
@@ -516,7 +516,7 @@ struct NativeCommunityMedalShowcaseView: View {
                       reducedMotion: reduceMotion
                     )
                     .frame(width: stageSize, height: stageSize)
-                    .accessibilityLabel(L10n.format("%@动态 3D 勋章，轻点翻面，拖动转动", "\(spec?.name ?? record.key)"))
+                    .accessibilityLabel(L10n.format("%@动态 3D 勋章，轻点翻面，拖动转动", "\(spec?.displayName ?? record.key)"))
                     .accessibilityIdentifier("native-medal-3d-stage")
                   }
 
@@ -529,7 +529,7 @@ struct NativeCommunityMedalShowcaseView: View {
                 ScrollView(.vertical, showsIndicators: false) {
                   VStack(alignment: .center, spacing: 10) {
                     if let record {
-                      Text(spec?.name ?? record.key)
+                      Text(spec?.displayName ?? record.key)
                         .font(.title3.weight(.bold))
                         .foregroundStyle(.primary)
                         .multilineTextAlignment(.center)
@@ -544,7 +544,7 @@ struct NativeCommunityMedalShowcaseView: View {
                           .foregroundStyle(.secondary)
                       }
 
-                      if let summary = spec?.summary {
+                      if let summary = spec?.displaySummary {
                         Text(summary)
                           .font(.footnote)
                           .foregroundStyle(.primary.opacity(0.74))
@@ -628,7 +628,7 @@ struct NativeCommunityMedalShowcaseView: View {
                   reducedMotion: reduceMotion
                 )
                 .frame(width: stageSize, height: stageSize)
-                .accessibilityLabel(L10n.format("%@动态 3D 勋章，轻点翻面，拖动转动", "\(spec?.name ?? record.key)"))
+                .accessibilityLabel(L10n.format("%@动态 3D 勋章，轻点翻面，拖动转动", "\(spec?.displayName ?? record.key)"))
                 .accessibilityIdentifier("native-medal-3d-stage")
               }
 
@@ -641,7 +641,7 @@ struct NativeCommunityMedalShowcaseView: View {
               // 标题、金属档位铭牌与致敬文案
               if let record {
                 VStack(spacing: 8) {
-                  Text(spec?.name ?? record.key)
+                  Text(spec?.displayName ?? record.key)
                     .font(.title2.weight(.bold))
                     .foregroundStyle(.primary)
 
@@ -655,7 +655,7 @@ struct NativeCommunityMedalShowcaseView: View {
                       .foregroundStyle(.secondary)
                   }
 
-                  if let summary = spec?.summary {
+                  if let summary = spec?.displaySummary {
                     Text(summary)
                       .font(.footnote)
                       .foregroundStyle(.primary.opacity(0.72))
@@ -736,7 +736,7 @@ struct NativeCommunityMedalShowcaseView: View {
                 .scaledToFit()
                 .frame(width: 19, height: 19)
             }
-            Text(item.spec?.name ?? item.key)
+            Text(item.spec?.displayName ?? item.key)
               .font(.caption.weight(isSelected ? .semibold : .medium))
               .foregroundStyle(.primary.opacity(isSelected ? 0.98 : 0.74))
             if itemUnseen {
@@ -945,7 +945,7 @@ private struct NativeCommunityMedalDetailSheet: View {
               }
               VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 8) {
-                  Text(spec?.name ?? record.key)
+                  Text(spec?.displayName ?? record.key)
                     .font(.headline.weight(.bold))
                   if let tier = record.normalizedTier,
                     let tierLine = CommunityMedalCatalog.tierLine(for: record)
@@ -974,7 +974,7 @@ private struct NativeCommunityMedalDetailSheet: View {
           if let spec {
             detailSection(title: L10n.text("规则")) {
               VStack(alignment: .leading, spacing: 8) {
-                Text(spec.rule)
+                Text(spec.displayRule)
                   .font(.subheadline)
                   .foregroundStyle(.primary.opacity(0.88))
                   .fixedSize(horizontal: false, vertical: true)
@@ -1068,7 +1068,7 @@ private struct NativeCommunityMedalDetailSheet: View {
                   .foregroundStyle(.secondary)
                 if let checked = profile.checkedAt {
                   let date = Date(timeIntervalSince1970: TimeInterval(checked))
-                  Text("更新于 \(date, format: .dateTime.month().day().hour().minute())")
+                  Text(L10n.format("更新于 %@", "\(date.formatted(.dateTime.month().day().hour().minute()))"))
                     .font(.caption2.monospacedDigit())
                     .foregroundStyle(.secondary.opacity(0.85))
                 }
@@ -1181,10 +1181,10 @@ private struct NativeCommunityMedalDetailSheet: View {
         ForEach(1...4, id: \.self) { tier in
           let reached = tier <= progress.currentTier
           let label =
-            spec.thresholdLabels.indices.contains(tier - 1)
-            ? spec.thresholdLabels[tier - 1] : ""
+            spec.displayThresholdLabels.indices.contains(tier - 1)
+            ? spec.displayThresholdLabels[tier - 1] : ""
           VStack(spacing: 2) {
-            Text(CommunityMedalCatalog.tierStyle(for: tier).name)
+            Text(CommunityMedalCatalog.tierStyle(for: tier).displayName)
               .font(.caption.weight(reached ? .semibold : .regular))
               .foregroundStyle(reached ? .primary : .secondary)
             Text(label)

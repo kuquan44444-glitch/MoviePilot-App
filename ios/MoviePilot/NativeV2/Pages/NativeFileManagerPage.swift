@@ -108,7 +108,7 @@ struct NativeFileManagerPage: View {
       ? initialStorage!.trimmingCharacters(in: .whitespacesAndNewlines)
       : "local"
     _activeStorage = State(initialValue: storage)
-    var stack = [NativeFileItem(storage: storage, type: "dir", path: "/", name: "根目录")]
+    var stack = [NativeFileItem(storage: storage, type: "dir", path: "/", name: L10n.text("根目录"))]
     if let rawPath = initialPath?.trimmingCharacters(in: .whitespacesAndNewlines),
       !rawPath.isEmpty, rawPath != "/"
     {
@@ -650,7 +650,7 @@ struct NativeFileManagerPage: View {
   /// 当前处于栈顶的目录节点。
   private var currentDirectory: NativeFileItem {
     pathStack.last
-      ?? NativeFileItem(storage: activeStorage, type: "dir", path: "/", name: "根目录")
+      ?? NativeFileItem(storage: activeStorage, type: "dir", path: "/", name: L10n.text("根目录"))
   }
 
   /// 按当前筛选与排序条件整理目录与文件列表（文件夹始终置前，名称采用自然数字序对比）。
@@ -1160,7 +1160,7 @@ struct NativeFileManagerPage: View {
   private func switchStorage(to storage: String) {
     guard storage != activeStorage else { return }
     activeStorage = storage
-    pathStack = [NativeFileItem(storage: storage, type: "dir", path: "/", name: "根目录")]
+    pathStack = [NativeFileItem(storage: storage, type: "dir", path: "/", name: L10n.text("根目录"))]
     items = []
     feedback = nil
     loadFailed = false

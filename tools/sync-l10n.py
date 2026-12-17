@@ -145,7 +145,7 @@ def sync_l10n(root: Path = ROOT, check: bool = False) -> list[str]:
         items = [{"name": "app_name", "value": "MoviePilot"}]
         for key_id in sorted(merged.keys()):
             items.append({"name": key_id, "value": to_harmony_format(merged[key_id][lang])})
-        payload = json.dumps({"string": items}, ensure_ascii=False, indent=2) + "\n"
+        payload = json.dumps({"string": items}, ensure_ascii=False, separators=(",", ":")) + "\n"
         write_or_check(
             root / f"harmony/entry/src/main/resources/{folder}/element/string.json",
             payload,

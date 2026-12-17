@@ -285,8 +285,20 @@ public struct CommunityMedalSpec: Equatable, Sendable, Identifiable {
 
   public var id: String { key }
 
+  /// 勋章名称按当前界面语言显示，原始名称保留为目录键。
+  public var displayName: String { L10n.text(name) }
+
+  /// 勋章简介按当前界面语言显示。
+  public var displaySummary: String { L10n.text(summary) }
+
+  /// 勋章规则按当前界面语言显示。
+  public var displayRule: String { L10n.text(rule) }
+
+  /// 档位门槛标签按当前界面语言显示。
+  public var displayThresholdLabels: [String] { thresholdLabels.map { L10n.text($0) } }
+
   /// 授予方式标签。
-  public var howLabel: String { isAutomatic ? "自动认定" : "维护团队颁发" }
+  public var howLabel: String { isAutomatic ? L10n.text("自动认定") : L10n.text("维护团队颁发") }
 }
 
 /// 阶梯勋章金属铭牌配色。
@@ -297,6 +309,9 @@ public struct CommunityTierStyle: Equatable, Sendable {
   public let darkInkHex: String
   public let lightInkHex: String
   public let isObsidianGold: Bool
+
+  /// 档位名称按当前界面语言显示，原始名称保留为目录键。
+  public var displayName: String { L10n.text(name) }
 }
 
 /// 阶梯勋章档位进度计算结果。
@@ -525,7 +540,7 @@ public enum CommunityMedalCatalog {
   /// 生成阶梯勋章的等级与称号行（如 `"核心 · 生态共建者"` 或 `"核心"`）。
   public static func tierLine(for record: CommunityMedalRecord) -> String? {
     guard let tier = record.normalizedTier else { return nil }
-    let tierName = tierStyle(for: tier).name
+    let tierName = tierStyle(for: tier).displayName
     if record.key == "code", let specialty = specialtyName(for: record.specialty) {
       return "\(tierName) · \(specialty)"
     }
@@ -553,7 +568,7 @@ public enum CommunityMedalCatalog {
     for record: CommunityMedalRecord,
     login: String?
   ) -> CommunityMedalEngraving {
-    let title = record.spec?.name ?? record.key
+    let title = record.spec?.displayName ?? record.key
     let recipient: String? = {
       guard let login = login?.trimmingCharacters(in: .whitespacesAndNewlines), !login.isEmpty
       else { return nil }
@@ -611,7 +626,7 @@ public enum CommunityMedalCatalog {
     let fraction = min(max(Double(value - fromThreshold) / Double(span), 0), 1)
     let trackFill = min(1, max(0, (Double(tier - 1) + fraction) / 3.0))
     let remaining = max(toThreshold - value, 0)
-    let nextName = tierStyle(for: nextTier).name
+    let nextName = tierStyle(for: nextTier).displayName
     let statusText: String
     if record.key == "code" {
       statusText = L10n.format("距%@还差 %@ 次贡献", "\(nextName)", "\(formatCount(remaining))")

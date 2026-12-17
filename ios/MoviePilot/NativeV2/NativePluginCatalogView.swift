@@ -181,7 +181,9 @@ private struct LossyInstalledPluginRow: Decodable, Sendable {
     case id, installed, state
     case source = "source_plugin_id"
     case name = "plugin_name"
+    case nameI18n = "plugin_name_i18n"
     case summary = "plugin_desc"
+    case summaryI18n = "plugin_desc_i18n"
     case version = "plugin_version"
     case icon = "plugin_icon"
     case author = "plugin_author"
@@ -210,8 +212,13 @@ private struct LossyInstalledPluginRow: Decodable, Sendable {
     }
     plugin = NativeInstalledPlugin(
       target: target,
-      name: (try? fields.decode(String.self, forKey: .name)) ?? rawID,
-      summary: (try? fields.decode(String.self, forKey: .summary)) ?? "",
+      // 展示名与摘要优先后端并行译文字段，缺失时回退原文。
+      name: ((try? fields.decode(String.self, forKey: .nameI18n))?.isEmpty == false
+        ? (try? fields.decode(String.self, forKey: .nameI18n)) : nil)
+        ?? (try? fields.decode(String.self, forKey: .name)) ?? rawID,
+      summary: ((try? fields.decode(String.self, forKey: .summaryI18n))?.isEmpty == false
+        ? (try? fields.decode(String.self, forKey: .summaryI18n)) : nil)
+        ?? (try? fields.decode(String.self, forKey: .summary)) ?? "",
       version: (try? fields.decode(String.self, forKey: .version)) ?? "",
       icon: try? fields.decode(String.self, forKey: .icon),
       author: try? fields.decode(String.self, forKey: .author),

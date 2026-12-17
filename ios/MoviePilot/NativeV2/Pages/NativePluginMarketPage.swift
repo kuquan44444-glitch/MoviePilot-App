@@ -375,6 +375,7 @@ struct NativePluginMarketPage: View {
       return plugin.displayName.lowercased().contains(trimmed)
         || plugin.id.lowercased().contains(trimmed)
         || plugin.summary.lowercased().contains(trimmed)
+        || plugin.originalSearchText.contains(trimmed)
         || plugin.author.lowercased().contains(trimmed)
         || plugin.labels.contains(where: { $0.lowercased().contains(trimmed) })
     }
@@ -1534,6 +1535,7 @@ private struct NativePluginStorePage: View {
       guard plugin.displayName.lowercased().contains(trimmed)
         || plugin.id.lowercased().contains(trimmed)
         || plugin.summary.lowercased().contains(trimmed)
+        || plugin.originalSearchText.contains(trimmed)
         || plugin.author.lowercased().contains(trimmed)
         || plugin.labels.contains(where: { $0.lowercased().contains(trimmed) })
       else { return nil }
@@ -2085,7 +2087,7 @@ private struct NativePluginMarketDetailSheet: View {
                   .foregroundStyle(NativeTheme.brand)
               }
             }
-            Text("作者：\(plugin.author.isEmpty ? "MoviePilot" : plugin.author)")
+            Text(L10n.format("作者：%@", plugin.author.isEmpty ? "MoviePilot" : plugin.author))
               .font(.caption)
               .foregroundStyle(.secondary)
             HStack(spacing: 10) {
@@ -2788,7 +2790,7 @@ private struct NativePluginVersionHistorySheet: View {
   private func loadVersionHistory() async {
     isLoading = true
     defer { isLoading = false }
-    if let dict = plugin.history {
+    if let dict = plugin.displayHistory {
       declaredHistory = dict
     }
     async let releasesTask: Void = loadReleases()
@@ -2819,7 +2821,7 @@ private struct NativePluginVersionHistorySheet: View {
         ep, as: NativeMarketPluginRecord.self,
         requiring: PermissionRequirement(category: .admin)
       ).value,
-      let dict = loaded.history, !dict.isEmpty
+      let dict = loaded.displayHistory, !dict.isEmpty
     else { return }
     declaredHistory = dict
   }
@@ -3483,7 +3485,7 @@ private struct NativePluginInstanceManageSheet: View {
                       }
                     } label: {
                       Label(
-                        "日志：\(levelInfo?.effectiveLevel ?? "默认")",
+                        L10n.format("日志：%@", levelInfo?.effectiveLevel ?? L10n.text("默认")),
                         systemImage: "slider.horizontal.3"
                       )
                       .font(.caption.weight(.medium))
@@ -3645,11 +3647,14 @@ private struct NativeMarketPluginRecord: Codable, Sendable, Identifiable, Equata
   let isInstance: Bool
   let isDefaultTarget: Bool
   let pluginName: String?
+  let pluginNameI18n: String?
   let pluginDesc: String?
+  let pluginDescI18n: String?
   let pluginIcon: String?
   let pluginColor: String?
   let pluginVersion: String?
   let pluginLabel: String?
+  let pluginLabelI18n: String?
   let pluginAuthor: String?
   let authorURL: String?
   var installed: Bool
@@ -3663,21 +3668,39 @@ private struct NativeMarketPluginRecord: Codable, Sendable, Identifiable, Equata
   let averageRating: Double
   let ratingCount: Int
   let history: [String: String]?
+  let historyI18n: [String: String]?
 
   var isVuePlugin: Bool { renderMode?.lowercased() == "vue" }
 
+  /// 展示优先后端并行译文字段，缺失或为空时回退原文；原文保留供检索匹配。
   var displayName: String {
+    if let pluginNameI18n, !pluginNameI18n.isEmpty { return pluginNameI18n }
     if let pluginName, !pluginName.isEmpty { return pluginName }
     return id
   }
 
-  var summary: String { pluginDesc ?? "" }
+  var summary: String {
+    if let pluginDescI18n, !pluginDescI18n.isEmpty { return pluginDescI18n }
+    return pluginDesc ?? ""
+  }
+
+  /// 版本记录展示优先译文表，逐版本缺失时回退原文。
+  var displayHistory: [String: String]? {
+    guard let history else { return historyI18n }
+    guard let historyI18n else { return history }
+    return history.merging(historyI18n) { _, translated in translated }
+  }
+  /// 检索同时匹配原文与译文，切换语言后仍可按原插件名找到。
+  var originalSearchText: String {
+    [pluginName, pluginDesc, pluginLabel].compactMap { $0 }.joined(separator: " ").lowercased()
+  }
+
   var version: String { pluginVersion ?? "" }
   var author: String { pluginAuthor ?? "" }
   var isRunning: Bool { state ?? false }
 
   var labels: [String] {
-    (pluginLabel ?? "")
+    ((pluginLabelI18n?.isEmpty == false ? pluginLabelI18n : pluginLabel) ?? "")
       .split(whereSeparator: { $0 == "," || $0 == "，" })
       .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
       .filter { !$0.isEmpty }
@@ -3718,11 +3741,14 @@ private struct NativeMarketPluginRecord: Codable, Sendable, Identifiable, Equata
     isInstance = (try? container.decodeIfPresent(Bool.self, forKey: .isInstance)) ?? false
     isDefaultTarget = (try? container.decodeIfPresent(Bool.self, forKey: .isDefaultTarget)) ?? false
     pluginName = try? container.decodeIfPresent(String.self, forKey: .pluginName)
+    pluginNameI18n = try? container.decodeIfPresent(String.self, forKey: .pluginNameI18n)
     pluginDesc = try? container.decodeIfPresent(String.self, forKey: .pluginDesc)
+    pluginDescI18n = try? container.decodeIfPresent(String.self, forKey: .pluginDescI18n)
     pluginIcon = try? container.decodeIfPresent(String.self, forKey: .pluginIcon)
     pluginColor = try? container.decodeIfPresent(String.self, forKey: .pluginColor)
     pluginVersion = try? container.decodeIfPresent(String.self, forKey: .pluginVersion)
     pluginLabel = try? container.decodeIfPresent(String.self, forKey: .pluginLabel)
+    pluginLabelI18n = try? container.decodeIfPresent(String.self, forKey: .pluginLabelI18n)
     pluginAuthor = try? container.decodeIfPresent(String.self, forKey: .pluginAuthor)
     authorURL = try? container.decodeIfPresent(String.self, forKey: .authorURL)
     installed = (try? container.decodeIfPresent(Bool.self, forKey: .installed)) ?? false
@@ -3736,6 +3762,7 @@ private struct NativeMarketPluginRecord: Codable, Sendable, Identifiable, Equata
     averageRating = (try? container.decodeIfPresent(Double.self, forKey: .averageRating)) ?? 0
     ratingCount = (try? container.decodeIfPresent(Int.self, forKey: .ratingCount)) ?? 0
     history = try? container.decodeIfPresent([String: String].self, forKey: .history)
+    historyI18n = try? container.decodeIfPresent([String: String].self, forKey: .historyI18n)
   }
 
   private enum CodingKeys: String, CodingKey {
@@ -3744,11 +3771,14 @@ private struct NativeMarketPluginRecord: Codable, Sendable, Identifiable, Equata
     case isInstance = "is_instance"
     case isDefaultTarget = "is_default_target"
     case pluginName = "plugin_name"
+    case pluginNameI18n = "plugin_name_i18n"
     case pluginDesc = "plugin_desc"
+    case pluginDescI18n = "plugin_desc_i18n"
     case pluginIcon = "plugin_icon"
     case pluginColor = "plugin_color"
     case pluginVersion = "plugin_version"
     case pluginLabel = "plugin_label"
+    case pluginLabelI18n = "plugin_label_i18n"
     case pluginAuthor = "plugin_author"
     case authorURL = "author_url"
     case installed
@@ -3762,6 +3792,7 @@ private struct NativeMarketPluginRecord: Codable, Sendable, Identifiable, Equata
     case averageRating = "average_rating"
     case ratingCount = "rating_count"
     case history
+    case historyI18n = "history_i18n"
   }
 }
 

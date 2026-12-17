@@ -10,9 +10,12 @@ struct NativeAgentPetDeclaration: Codable, Identifiable, Equatable, Sendable {
   let pluginID: String
   let sourcePluginID: String?
   let pluginName: String?
+  let pluginNameI18n: String?
   let key: String
   let name: String
+  let nameI18n: String?
   let description: String?
+  let descriptionI18n: String?
   let mode: String
   let component: String?
   let apiVersion: Int?
@@ -27,7 +30,15 @@ struct NativeAgentPetDeclaration: Codable, Identifiable, Equatable, Sendable {
   var resolvedSourcePluginID: String {
     (sourcePluginID?.isEmpty == false ? sourcePluginID : nil) ?? pluginID
   }
-  var resolvedPluginName: String { (pluginName?.isEmpty == false ? pluginName : nil) ?? pluginID }
+  var resolvedPluginName: String {
+    (pluginNameI18n?.isEmpty == false ? pluginNameI18n : nil)
+      ?? (pluginName?.isEmpty == false ? pluginName : nil) ?? pluginID
+  }
+  /// 形象展示名与说明优先后端并行译文字段，缺失时回退原文。
+  var displayName: String { (nameI18n?.isEmpty == false ? nameI18n : nil) ?? name }
+  var displayDescription: String? {
+    (descriptionI18n?.isEmpty == false ? descriptionI18n : nil) ?? description
+  }
   var resolvedComponent: String {
     let raw = (component ?? "AgentPet").trimmingCharacters(in: .whitespacesAndNewlines)
     return raw.hasPrefix("./") ? String(raw.dropFirst(2)) : (raw.isEmpty ? "AgentPet" : raw)
@@ -39,9 +50,12 @@ struct NativeAgentPetDeclaration: Codable, Identifiable, Equatable, Sendable {
     case pluginID = "plugin_id"
     case sourcePluginID = "source_plugin_id"
     case pluginName = "plugin_name"
+    case pluginNameI18n = "plugin_name_i18n"
     case key
     case name
+    case nameI18n = "name_i18n"
     case description
+    case descriptionI18n = "description_i18n"
     case mode
     case component
     case apiVersion = "api_version"
@@ -669,9 +683,9 @@ struct NativeAgentPetPickerSheet: View {
                   let isSelected = draftSelection == candidate
                   let isFailed = petStore.failedIDs.contains(pet.id)
                   petOptionCard(
-                    title: pet.name,
-                    subtitle: (pet.description?.isEmpty == false
-                      ? pet.description! : pet.resolvedPluginName),
+                    title: pet.displayName,
+                    subtitle: (pet.displayDescription?.isEmpty == false
+                      ? pet.displayDescription! : pet.resolvedPluginName),
                     badge: isFailed ? "加载异常·保存重试" : (pet.isStageMode ? "全屏舞台" : "悬浮形象"),
                     isSelected: isSelected,
                     leading: {

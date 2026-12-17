@@ -1602,7 +1602,7 @@ enum CommunityMedalShareRenderer {
       frontImage.draw(in: CGRect(x: 90, y: 110, width: 900, height: 900))
 
       // 标题 60pt Semibold #f2f3f5
-      let title = record.spec?.name ?? record.key
+      let title = record.spec?.displayName ?? record.key
       let titleAttrs: [NSAttributedString.Key: Any] = [
         .font: UIFont.systemFont(ofSize: 60, weight: .semibold),
         .foregroundColor: UIColor(red: 242 / 255, green: 243 / 255, blue: 245 / 255, alpha: 1),

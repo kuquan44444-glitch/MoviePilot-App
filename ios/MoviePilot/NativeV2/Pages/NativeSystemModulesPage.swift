@@ -254,7 +254,7 @@ struct NativeSystemModulesPage: View {
         }
         Button(L10n.text("取消"), role: .cancel) {}
       } message: {
-        Text("确认删除存储「\(pendingDeleteStorage?.name ?? "")」吗？关联该存储的整理目录需重新检查。")
+        Text(L10n.format("确认删除存储「%@」吗？关联该存储的整理目录需重新检查。", pendingDeleteStorage?.name ?? ""))
       }
       .alert(
         L10n.text("重置存储配置"),
@@ -269,7 +269,7 @@ struct NativeSystemModulesPage: View {
         }
         Button(L10n.text("取消"), role: .cancel) {}
       } message: {
-        Text("确认清除存储「\(pendingResetStorage?.name ?? "")」已保存的连接参数或授权信息吗？")
+        Text(L10n.format("确认清除存储「%@」已保存的连接参数或授权信息吗？", pendingResetStorage?.name ?? ""))
       }
       .alert(
         L10n.text("删除整理目录"),

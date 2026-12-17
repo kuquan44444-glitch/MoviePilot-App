@@ -1438,7 +1438,7 @@ struct NativeMediaServerDetailPage: View {
           }
           .accessibilityIdentifier("native-mediaserver-series-season-picker")
         } else {
-          Text("共 \(episodes.count) \(detail.kind == .musicAlbum ? "首" : "集")")
+          Text(L10n.format(detail.kind == .musicAlbum ? "共 %@ 首" : "共 %@ 集", "\(episodes.count)"))
             .font(.caption.weight(.medium))
             .foregroundStyle(.primary.opacity(0.60))
         }

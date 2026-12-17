@@ -1163,7 +1163,7 @@ struct NativeMediaDetailPage: View {
                   if status.subscribed {
                     pendingCancelSeason = NativeSeasonCancelTarget(
                       season: nil,
-                      message: "确认取消《\(detail.title ?? "该作品")》的订阅吗？")
+                      message: L10n.format("确认取消《%@》的订阅吗？", detail.title ?? L10n.text("该作品")))
                   } else {
                     Task { await performSubscribe(season: nil) }
                   }
@@ -1197,7 +1197,7 @@ struct NativeMediaDetailPage: View {
                     Button(role: .destructive) {
                       pendingCancelSeason = NativeSeasonCancelTarget(
                         season: nil,
-                        message: "确认取消《\(detail.title ?? "该作品")》的订阅吗？")
+                        message: L10n.format("确认取消《%@》的订阅吗？", detail.title ?? L10n.text("该作品")))
                     } label: {
                       Label(L10n.text("取消订阅"), systemImage: "trash")
                     }
@@ -1522,7 +1522,7 @@ struct NativeMediaDetailPage: View {
                 if isSubscribed {
                   pendingCancelSeason = NativeSeasonCancelTarget(
                     season: season.seasonNumber,
-                    message: "确认取消《\(detail.title ?? "该剧集")》\(season.displayTitle)的订阅吗？")
+                    message: L10n.format("确认取消《%@》%@的订阅吗？", detail.title ?? L10n.text("该剧集"), season.displayTitle))
                 } else {
                   Task { await performSubscribe(season: season.seasonNumber) }
                 }
@@ -2678,7 +2678,7 @@ struct NativeMediaSeasonDetailPage: View {
       }
       Button(L10n.text("保留"), role: .cancel) {}
     } message: {
-      Text("确认取消《\(seriesDetail.title ?? "该剧集")》\(seasonInfo.displayTitle)的订阅吗？")
+      Text(L10n.format("确认取消《%@》%@的订阅吗？", seriesDetail.title ?? L10n.text("该剧集"), seasonInfo.displayTitle))
     }
   }
 
@@ -2819,7 +2819,7 @@ struct NativeMediaSeasonDetailPage: View {
             } else if let firstNum = playableEpisodeIDs.keys.sorted().first {
               let fallbackEp = NativeSeasonEpisodeDTO(
                 episodeNumber: firstNum,
-                name: "第 \(firstNum) 集",
+                name: L10n.format("第 %@ 集", "\(firstNum)"),
                 overview: nil,
                 airDate: nil,
                 runtime: nil,
@@ -3483,7 +3483,7 @@ struct NativeMediaSeasonDetailPage: View {
         episodes = (1...maxKnown).map { num in
           NativeSeasonEpisodeDTO(
             episodeNumber: num,
-            name: "第 \(num) 集",
+            name: L10n.format("第 %@ 集", "\(num)"),
             overview: nil,
             airDate: nil,
             runtime: nil,

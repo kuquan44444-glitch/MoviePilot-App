@@ -28350,6 +28350,4632 @@
       "zh-Hant": "🎤 語音訊息",
       "en": "🎤 Voice message",
       "vi": "🎤 Tin nhắn thoại"
+    },
+    "43 位加密密钥": {
+      "zh-Hans": "43 位加密密钥",
+      "zh-Hant": "43 位加密金鑰",
+      "en": "43-character encryption key",
+      "vi": "Khóa mã hóa 43 ký tự"
+    },
+    "Agent 会话合同：事件类型不一致": {
+      "zh-Hans": "Agent 会话合同：事件类型不一致",
+      "zh-Hant": "Agent 會話合同：事件型別不一致",
+      "en": "Agent session contract: event type mismatch",
+      "vi": "Hợp đồng phiên Agent: loại sự kiện không nhất quán"
+    },
+    "Agent 会话合同：字符串字段错误 ": {
+      "zh-Hans": "Agent 会话合同：字符串字段错误 ",
+      "zh-Hant": "Agent 會話合同：字串欄位錯誤 ",
+      "en": "Agent session contract: invalid string field ",
+      "vi": "Hợp đồng phiên Agent: trường chuỗi không hợp lệ "
+    },
+    "Agent 会话合同：布尔字段错误 ": {
+      "zh-Hans": "Agent 会话合同：布尔字段错误 ",
+      "zh-Hant": "Agent 會話合同：布林欄位錯誤 ",
+      "en": "Agent session contract: invalid boolean field ",
+      "vi": "Hợp đồng phiên Agent: trường boolean không hợp lệ "
+    },
+    "Agent 会话合同：按钮行需要数组": {
+      "zh-Hans": "Agent 会话合同：按钮行需要数组",
+      "zh-Hant": "Agent 會話合同：按鈕行需要陣列",
+      "en": "Agent session contract: button row must be an array",
+      "vi": "Hợp đồng phiên Agent: hàng nút cần là mảng"
+    },
+    "Agent 会话合同：数字字段错误 ": {
+      "zh-Hans": "Agent 会话合同：数字字段错误 ",
+      "zh-Hant": "Agent 會話合同：數字欄位錯誤 ",
+      "en": "Agent session contract: invalid number field ",
+      "vi": "Hợp đồng phiên Agent: trường số không hợp lệ "
+    },
+    "Agent 会话合同：数组字段错误 ": {
+      "zh-Hans": "Agent 会话合同：数组字段错误 ",
+      "zh-Hant": "Agent 會話合同：陣列欄位錯誤 ",
+      "en": "Agent session contract: invalid array field ",
+      "vi": "Hợp đồng phiên Agent: trường mảng không hợp lệ "
+    },
+    "Agent 会话合同：文本段工具下标必须为 null": {
+      "zh-Hans": "Agent 会话合同：文本段工具下标必须为 null",
+      "zh-Hant": "Agent 會話合同：文字段工具下標必須為 null",
+      "en": "Agent session contract: text segment tool index must be null",
+      "vi": "Hợp đồng phiên Agent: chỉ số công cụ của đoạn văn bản phải là null"
+    },
+    "Agent 会话合同：未知字段 ": {
+      "zh-Hans": "Agent 会话合同：未知字段 ",
+      "zh-Hant": "Agent 會話合同：未知欄位 ",
+      "en": "Agent session contract: unknown field ",
+      "vi": "Hợp đồng phiên Agent: trường không xác định "
+    },
+    "Agent 会话合同：状态字段错误 ": {
+      "zh-Hans": "Agent 会话合同：状态字段错误 ",
+      "zh-Hant": "Agent 會話合同：狀態欄位錯誤 ",
+      "en": "Agent session contract: invalid status field ",
+      "vi": "Hợp đồng phiên Agent: trường trạng thái không hợp lệ "
+    },
+    "Agent 会话合同：缺少已应用补充消息或续答身份": {
+      "zh-Hans": "Agent 会话合同：缺少已应用补充消息或续答身份",
+      "zh-Hant": "Agent 會話合同：缺少已應用補充訊息或續答身份",
+      "en": "Agent session contract: missing applied follow-up message or continuation identity",
+      "vi": "Hợp đồng phiên Agent: thiếu thông tin tin nhắn bổ sung đã áp dụng hoặc danh tính trả lời tiếp"
+    },
+    "Agent 会话合同：缺少必需字段": {
+      "zh-Hans": "Agent 会话合同：缺少必需字段",
+      "zh-Hant": "Agent 會話合同：缺少必需欄位",
+      "en": "Agent session contract: missing required field",
+      "vi": "Hợp đồng phiên Agent: thiếu trường bắt buộc"
+    },
+    "Agent 会话合同：身份字段错误 ": {
+      "zh-Hans": "Agent 会话合同：身份字段错误 ",
+      "zh-Hant": "Agent 會話合同：身份欄位錯誤 ",
+      "en": "Agent session contract: invalid identity field ",
+      "vi": "Hợp đồng phiên Agent: trường danh tính không hợp lệ "
+    },
+    "Agent 会话合同：附件摘要格式错误": {
+      "zh-Hans": "Agent 会话合同：附件摘要格式错误",
+      "zh-Hant": "Agent 會話合同：附件摘要格式錯誤",
+      "en": "Agent session contract: invalid attachment digest format",
+      "vi": "Hợp đồng phiên Agent: định dạng tóm tắt tệp đính kèm không hợp lệ"
+    },
+    "Agent 会话合同：需要对象": {
+      "zh-Hans": "Agent 会话合同：需要对象",
+      "zh-Hant": "Agent 會話合同：需要物件",
+      "en": "Agent session contract: object required",
+      "vi": "Hợp đồng phiên Agent: cần một đối tượng"
+    },
+    "Agent 命令目录的 pid 格式错误": {
+      "zh-Hans": "Agent 命令目录的 pid 格式错误",
+      "zh-Hant": "Agent 命令資料夾的 pid 格式錯誤",
+      "en": "Invalid pid format in Agent command catalog",
+      "vi": "Định dạng pid trong danh mục lệnh Agent không hợp lệ"
+    },
+    "Agent 回执不是有效 JSON": {
+      "zh-Hans": "Agent 回执不是有效 JSON",
+      "zh-Hant": "Agent 回執不是有效 JSON",
+      "en": "Agent receipt is not valid JSON",
+      "vi": "Biên nhận Agent không phải JSON hợp lệ"
+    },
+    "Agent 回执业务信封格式错误": {
+      "zh-Hans": "Agent 回执业务信封格式错误",
+      "zh-Hant": "Agent 回執業務信封格式錯誤",
+      "en": "Invalid Agent receipt envelope format",
+      "vi": "Định dạng phong bì nghiệp vụ của biên nhận Agent không hợp lệ"
+    },
+    "Agent 失败回执不能包含成功数据": {
+      "zh-Hans": "Agent 失败回执不能包含成功数据",
+      "zh-Hant": "Agent 失敗回執不能包含成功資料",
+      "en": "Agent failure receipt must not contain success data",
+      "vi": "Biên nhận lỗi của Agent không được chứa dữ liệu thành công"
+    },
+    "Agent 认证资格已撤销": {
+      "zh-Hans": "Agent 认证资格已撤销",
+      "zh-Hant": "Agent 認證資格已撤銷",
+      "en": "Agent authentication eligibility revoked",
+      "vi": "Quyền xác thực Agent đã bị thu hồi"
+    },
+    "App 推送": {
+      "zh-Hans": "App 推送",
+      "zh-Hant": "App 推送",
+      "en": "App push",
+      "vi": "Thông báo đẩy của ứng dụng"
+    },
+    "CPU 统计响应格式无效": {
+      "zh-Hans": "CPU 统计响应格式无效",
+      "zh-Hant": "CPU 統計響應格式無效",
+      "en": "Invalid CPU stats response format",
+      "vi": "Định dạng phản hồi thống kê CPU không hợp lệ"
+    },
+    "Cloudflare Access 回调校验失败，请重试": {
+      "zh-Hans": "Cloudflare Access 回调校验失败，请重试",
+      "zh-Hant": "Cloudflare Access 回撥校驗失敗，請重試",
+      "en": "Cloudflare Access callback verification failed, please retry",
+      "vi": "Xác minh gọi lại Cloudflare Access thất bại, vui lòng thử lại"
+    },
+    "Cloudflare Access 未提供动态客户端注册端点，请检查 OAuth 应用配置": {
+      "zh-Hans": "Cloudflare Access 未提供动态客户端注册端点，请检查 OAuth 应用配置",
+      "zh-Hant": "Cloudflare Access 未提供動態客戶端註冊端點，請檢查 OAuth 應用配置",
+      "en": "Cloudflare Access did not provide a dynamic client registration endpoint, please check the OAuth app configuration",
+      "vi": "Cloudflare Access không cung cấp điểm cuối đăng ký máy khách động, vui lòng kiểm tra cấu hình ứng dụng OAuth"
+    },
+    "Cloudflare Access 未返回有效 access_token": {
+      "zh-Hans": "Cloudflare Access 未返回有效 access_token",
+      "zh-Hant": "Cloudflare Access 未返回有效 access_token",
+      "en": "Cloudflare Access did not return a valid access_token",
+      "vi": "Cloudflare Access không trả về access_token hợp lệ"
+    },
+    "Cloudflare Access 注册响应缺少 client_id": {
+      "zh-Hans": "Cloudflare Access 注册响应缺少 client_id",
+      "zh-Hant": "Cloudflare Access 註冊響應缺少 client_id",
+      "en": "Cloudflare Access registration response is missing client_id",
+      "vi": "Phản hồi đăng ký Cloudflare Access thiếu client_id"
+    },
+    "Emby 路径": {
+      "zh-Hans": "Emby 路径",
+      "zh-Hant": "Emby 路徑",
+      "en": "Emby path",
+      "vi": "Đường dẫn Emby"
+    },
+    "GitHub Release 地址格式无效": {
+      "zh-Hans": "GitHub Release 地址格式无效",
+      "zh-Hant": "GitHub Release 地址格式無效",
+      "en": "Invalid GitHub Release URL format",
+      "vi": "Định dạng địa chỉ GitHub Release không hợp lệ"
+    },
+    "GitHub 授权请求失败": {
+      "zh-Hans": "GitHub 授权请求失败",
+      "zh-Hant": "GitHub 授權請求失敗",
+      "en": "GitHub authorization request failed",
+      "vi": "Yêu cầu ủy quyền GitHub thất bại"
+    },
+    "HarmonyOS 6 点光源光感（自动适配）": {
+      "zh-Hans": "HarmonyOS 6 点光源光感（自动适配）",
+      "zh-Hant": "HarmonyOS 6 點光源光感（自動適配）",
+      "en": "HarmonyOS 6 point-light material (auto-adapted)",
+      "vi": "Hiệu ứng ánh sáng điểm HarmonyOS 6 (tự thích ứng)"
+    },
+    "MoviePilot 手机通知栏已连接": {
+      "zh-Hans": "MoviePilot 手机通知栏已连接",
+      "zh-Hant": "MoviePilot 手機通知欄已連線",
+      "en": "MoviePilot phone notification bar connected",
+      "vi": "Thanh thông báo điện thoại MoviePilot đã kết nối"
+    },
+    "MoviePilot 插件": {
+      "zh-Hans": "MoviePilot 插件",
+      "zh-Hant": "MoviePilot 外掛",
+      "en": "MoviePilot plugin",
+      "vi": "Plugin MoviePilot"
+    },
+    "MoviePilot 正在播放": {
+      "zh-Hans": "MoviePilot 正在播放",
+      "zh-Hant": "MoviePilot 正在播放",
+      "en": "MoviePilot now playing",
+      "vi": "MoviePilot đang phát"
+    },
+    "NotificationSwitchs 配置不是数组": {
+      "zh-Hans": "NotificationSwitchs 配置不是数组",
+      "zh-Hant": "NotificationSwitchs 配置不是陣列",
+      "en": "NotificationSwitchs configuration is not an array",
+      "vi": "Cấu hình NotificationSwitchs không phải mảng"
+    },
+    "QQ机器人": {
+      "zh-Hans": "QQ机器人",
+      "zh-Hant": "QQ機器人",
+      "en": "QQ bot",
+      "vi": "Bot QQ"
+    },
+    "SSE 响应缺少正文": {
+      "zh-Hans": "SSE 响应缺少正文",
+      "zh-Hant": "SSE 響應缺少正文",
+      "en": "SSE response is missing its body",
+      "vi": "Phản hồi SSE thiếu nội dung"
+    },
+    "SSE 帧上限必须是有限正整数": {
+      "zh-Hans": "SSE 帧上限必须是有限正整数",
+      "zh-Hant": "SSE 幀上限必須是有限正整數",
+      "en": "SSE frame limit must be a finite positive integer",
+      "vi": "Giới hạn khung SSE phải là số nguyên dương hữu hạn"
+    },
+    "SSE 帧超过允许的字符上限": {
+      "zh-Hans": "SSE 帧超过允许的字符上限",
+      "zh-Hant": "SSE 幀超過允許的字元上限",
+      "en": "SSE frame exceeds the allowed character limit",
+      "vi": "Khung SSE vượt giới hạn ký tự cho phép"
+    },
+    "SSE 解析已因超限终止": {
+      "zh-Hans": "SSE 解析已因超限终止",
+      "zh-Hant": "SSE 解析已因超限終止",
+      "en": "SSE parsing stopped due to limit exceeded",
+      "vi": "Phân tích SSE đã dừng do vượt giới hạn"
+    },
+    "SSE 解析已经结束": {
+      "zh-Hans": "SSE 解析已经结束",
+      "zh-Hant": "SSE 解析已經結束",
+      "en": "SSE parsing has already ended",
+      "vi": "Phân tích SSE đã kết thúc"
+    },
+    "STRM 文件内容无效": {
+      "zh-Hans": "STRM 文件内容无效",
+      "zh-Hant": "STRM 檔案內容無效",
+      "en": "Invalid STRM file content",
+      "vi": "Nội dung tệp STRM không hợp lệ"
+    },
+    "Webhook 默认": {
+      "zh-Hans": "Webhook 默认",
+      "zh-Hant": "Webhook 預設",
+      "en": "Webhook default",
+      "vi": "Webhook mặc định"
+    },
+    "accept 必须是字符串数组": {
+      "zh-Hans": "accept 必须是字符串数组",
+      "zh-Hant": "accept 必須是字串陣列",
+      "en": "accept must be an array of strings",
+      "vi": "accept phải là mảng chuỗi"
+    },
+    "accept 项必须为 MIME 或文件扩展名": {
+      "zh-Hans": "accept 项必须为 MIME 或文件扩展名",
+      "zh-Hant": "accept 項必須為 MIME 或副檔名",
+      "en": "accept items must be a MIME type or file extension",
+      "vi": "Mục accept phải là MIME hoặc phần mở rộng tệp"
+    },
+    "accept 项必须为字符串": {
+      "zh-Hans": "accept 项必须为字符串",
+      "zh-Hant": "accept 項必須為字串",
+      "en": "accept items must be strings",
+      "vi": "Mục accept phải là chuỗi"
+    },
+    "maxCount 必须是 1 至 20 的整数": {
+      "zh-Hans": "maxCount 必须是 1 至 20 的整数",
+      "zh-Hant": "maxCount 必須是 1 至 20 的整數",
+      "en": "maxCount must be an integer from 1 to 20",
+      "vi": "maxCount phải là số nguyên từ 1 đến 20"
+    },
+    "上传页面已关闭": {
+      "zh-Hans": "上传页面已关闭",
+      "zh-Hant": "上傳頁面已關閉",
+      "en": "Upload page closed",
+      "vi": "Trang tải lên đã đóng"
+    },
+    "下载任务响应格式无效": {
+      "zh-Hans": "下载任务响应格式无效",
+      "zh-Hant": "下載任務響應格式無效",
+      "en": "Invalid download task response format",
+      "vi": "Định dạng phản hồi tác vụ tải không hợp lệ"
+    },
+    "下载任务已失效或无操作权限": {
+      "zh-Hans": "下载任务已失效或无操作权限",
+      "zh-Hant": "下載任務已失效或無操作許可權",
+      "en": "Download task is no longer valid or you lack permission",
+      "vi": "Tác vụ tải đã hết hiệu lực hoặc không có quyền thao tác"
+    },
+    "下载信息读取失败": {
+      "zh-Hans": "下载信息读取失败",
+      "zh-Hant": "下載資訊讀取失敗",
+      "en": "Failed to read download information",
+      "vi": "Đọc thông tin tải thất bại"
+    },
+    "下载器不支持编辑": {
+      "zh-Hans": "下载器不支持编辑",
+      "zh-Hant": "下載器不支援編輯",
+      "en": "Downloader does not support editing",
+      "vi": "Trình tải không hỗ trợ chỉnh sửa"
+    },
+    "下载器信息不完整": {
+      "zh-Hans": "下载器信息不完整",
+      "zh-Hant": "下載器資訊不完整",
+      "en": "Incomplete downloader information",
+      "vi": "Thông tin trình tải không đầy đủ"
+    },
+    "下载器名称或类型冲突": {
+      "zh-Hans": "下载器名称或类型冲突",
+      "zh-Hant": "下載器名稱或型別衝突",
+      "en": "Downloader name or type conflict",
+      "vi": "Tên hoặc loại trình tải bị trùng"
+    },
+    "下载器未返回类型，无法安全编辑设置": {
+      "zh-Hans": "下载器未返回类型，无法安全编辑设置",
+      "zh-Hant": "下載器未返回型別，無法安全編輯設定",
+      "en": "Downloader did not return its type, settings cannot be edited safely",
+      "vi": "Trình tải không trả về loại, không thể chỉnh sửa cài đặt an toàn"
+    },
+    "下载设置保存响应格式无效": {
+      "zh-Hans": "下载设置保存响应格式无效",
+      "zh-Hant": "下載設定儲存響應格式無效",
+      "en": "Invalid download settings save response format",
+      "vi": "Định dạng phản hồi lưu cài đặt tải không hợp lệ"
+    },
+    "下载设置响应缺少任务或下载器数组，请重试": {
+      "zh-Hans": "下载设置响应缺少任务或下载器数组，请重试",
+      "zh-Hant": "下載設定響應缺少任務或下載器陣列，請重試",
+      "en": "Download settings response is missing the task or downloader array, please retry",
+      "vi": "Phản hồi cài đặt tải thiếu mảng tác vụ hoặc trình tải, vui lòng thử lại"
+    },
+    "下载选项格式无效": {
+      "zh-Hans": "下载选项格式无效",
+      "zh-Hant": "下載選項格式無效",
+      "en": "Invalid download options format",
+      "vi": "Định dạng tùy chọn tải không hợp lệ"
+    },
+    "不支持外部播放的光盘源": {
+      "zh-Hans": "不支持外部播放的光盘源",
+      "zh-Hant": "不支援外部播放的光碟源",
+      "en": "Disc source does not support external playback",
+      "vi": "Nguồn đĩa không hỗ trợ phát bên ngoài"
+    },
+    "不支持的历史能力": {
+      "zh-Hans": "不支持的历史能力",
+      "zh-Hant": "不支援的歷史能力",
+      "en": "Unsupported history capability",
+      "vi": "Năng lực lịch sử không được hỗ trợ"
+    },
+    "不支持的外挂字幕协议": {
+      "zh-Hans": "不支持的外挂字幕协议",
+      "zh-Hant": "不支援的外掛字幕協議",
+      "en": "Unsupported external subtitle protocol",
+      "vi": "Giao thức phụ đề ngoài không được hỗ trợ"
+    },
+    "不支持的媒体类型": {
+      "zh-Hans": "不支持的媒体类型",
+      "zh-Hant": "不支援的媒體型別",
+      "en": "Unsupported media type",
+      "vi": "Loại media không được hỗ trợ"
+    },
+    "不能删除此用户": {
+      "zh-Hans": "不能删除此用户",
+      "zh-Hant": "不能刪除此使用者",
+      "en": "This user cannot be deleted",
+      "vi": "Không thể xóa người dùng này"
+    },
+    "专辑缺少有效媒体标识": {
+      "zh-Hans": "专辑缺少有效媒体标识",
+      "zh-Hant": "專輯缺少有效媒體標識",
+      "en": "Album is missing a valid media identifier",
+      "vi": "Album thiếu định danh media hợp lệ"
+    },
+    "仅操作用户": {
+      "zh-Hans": "仅操作用户",
+      "zh-Hant": "僅操作使用者",
+      "en": "Operator only",
+      "vi": "Chỉ người dùng thao tác"
+    },
+    "仅支持 http 或 https 协议": {
+      "zh-Hans": "仅支持 http 或 https 协议",
+      "zh-Hant": "僅支援 http 或 https 協議",
+      "en": "Only http or https protocols are supported",
+      "vi": "Chỉ hỗ trợ giao thức http hoặc https"
+    },
+    "仅管理员": {
+      "zh-Hans": "仅管理员",
+      "zh-Hant": "僅管理員",
+      "en": "Admins only",
+      "vi": "Chỉ quản trị viên"
+    },
+    "仅规则准入": {
+      "zh-Hans": "仅规则准入",
+      "zh-Hant": "僅規則准入",
+      "en": "Rules-only admission",
+      "vi": "Chỉ cho phép theo quy tắc"
+    },
+    "代理地址格式无效，请使用 http://host:port 或 socks5://host:port": {
+      "zh-Hans": "代理地址格式无效，请使用 http://host:port 或 socks5://host:port",
+      "zh-Hant": "代理地址格式無效，請使用 http://host:port 或 socks5://host:port",
+      "en": "Invalid proxy address format, use http://host:port or socks5://host:port",
+      "vi": "Định dạng địa chỉ proxy không hợp lệ, vui lòng dùng http://host:port hoặc socks5://host:port"
+    },
+    "仪表盘统计响应格式无效": {
+      "zh-Hans": "仪表盘统计响应格式无效",
+      "zh-Hant": "儀表板統計響應格式無效",
+      "en": "Invalid dashboard stats response format",
+      "vi": "Định dạng phản hồi thống kê bảng điều khiển không hợp lệ"
+    },
+    "任务响应格式无效": {
+      "zh-Hans": "任务响应格式无效",
+      "zh-Hant": "任務響應格式無效",
+      "en": "Invalid task response format",
+      "vi": "Định dạng phản hồi tác vụ không hợp lệ"
+    },
+    "任务回执不匹配": {
+      "zh-Hans": "任务回执不匹配",
+      "zh-Hant": "任務回執不匹配",
+      "en": "Task receipt mismatch",
+      "vi": "Biên nhận tác vụ không khớp"
+    },
+    "任务回执冲突": {
+      "zh-Hans": "任务回执冲突",
+      "zh-Hant": "任務回執衝突",
+      "en": "Task receipt conflict",
+      "vi": "Biên nhận tác vụ xung đột"
+    },
+    "任务回执已过期或无效": {
+      "zh-Hans": "任务回执已过期或无效",
+      "zh-Hant": "任務回執已過期或無效",
+      "en": "Task receipt expired or invalid",
+      "vi": "Biên nhận tác vụ đã hết hạn hoặc không hợp lệ"
+    },
+    "任务或下载器信息不完整": {
+      "zh-Hans": "任务或下载器信息不完整",
+      "zh-Hant": "任務或下載器資訊不完整",
+      "en": "Incomplete task or downloader information",
+      "vi": "Thông tin tác vụ hoặc trình tải không đầy đủ"
+    },
+    "任务操作回执无效": {
+      "zh-Hans": "任务操作回执无效",
+      "zh-Hant": "任務操作回執無效",
+      "en": "Invalid task operation receipt",
+      "vi": "Biên nhận thao tác tác vụ không hợp lệ"
+    },
+    "任务更新地址或内容无效": {
+      "zh-Hans": "任务更新地址或内容无效",
+      "zh-Hant": "任務更新地址或內容無效",
+      "en": "Invalid task update address or content",
+      "vi": "Địa chỉ hoặc nội dung cập nhật tác vụ không hợp lệ"
+    },
+    "任务设置格式错误": {
+      "zh-Hans": "任务设置格式错误",
+      "zh-Hant": "任務設定格式錯誤",
+      "en": "Invalid task settings format",
+      "vi": "Định dạng cài đặt tác vụ không hợp lệ"
+    },
+    "任务限额格式错误": {
+      "zh-Hans": "任务限额格式错误",
+      "zh-Hant": "任務限額格式錯誤",
+      "en": "Invalid task limit format",
+      "vi": "Định dạng giới hạn tác vụ không hợp lệ"
+    },
+    "企业 ID (CorpID)": {
+      "zh-Hans": "企业 ID (CorpID)",
+      "zh-Hant": "企業 ID (CorpID)",
+      "en": "Enterprise ID (CorpID)",
+      "vi": "ID doanh nghiệp (CorpID)"
+    },
+    "企业微信智能机器人 ID": {
+      "zh-Hans": "企业微信智能机器人 ID",
+      "zh-Hant": "企業微信智慧機器人 ID",
+      "en": "WeCom smart bot ID",
+      "vi": "ID bot thông minh WeCom"
+    },
+    "企业微信智能机器人密钥": {
+      "zh-Hans": "企业微信智能机器人密钥",
+      "zh-Hant": "企業微信智慧機器人金鑰",
+      "en": "WeCom smart bot secret",
+      "vi": "Khóa bot thông minh WeCom"
+    },
+    "企业微信机器人 Bot ID": {
+      "zh-Hans": "企业微信机器人 Bot ID",
+      "zh-Hant": "企業微信機器人 Bot ID",
+      "en": "WeCom bot Bot ID",
+      "vi": "Bot ID bot WeCom"
+    },
+    "优先级、超时和限流应为非负整数": {
+      "zh-Hans": "优先级、超时和限流应为非负整数",
+      "zh-Hant": "優先順序、超時和限流應為非負整數",
+      "en": "Priority, timeout and rate limit must be non-negative integers",
+      "vi": "Ưu tiên, thời gian chờ và giới hạn tốc độ phải là số nguyên không âm"
+    },
+    "会话已切换": {
+      "zh-Hans": "会话已切换",
+      "zh-Hant": "會話已切換",
+      "en": "Session switched",
+      "vi": "Phiên đã chuyển"
+    },
+    "会话已发生变化或不可访问": {
+      "zh-Hans": "会话已发生变化或不可访问",
+      "zh-Hant": "會話已發生變化或不可訪問",
+      "en": "Session changed or inaccessible",
+      "vi": "Phiên đã thay đổi hoặc không thể truy cập"
+    },
+    "会话已变化": {
+      "zh-Hans": "会话已变化",
+      "zh-Hant": "會話已變化",
+      "en": "Session changed",
+      "vi": "Phiên đã thay đổi"
+    },
+    "会话已变化，请重新操作": {
+      "zh-Hans": "会话已变化，请重新操作",
+      "zh-Hant": "會話已變化，請重新操作",
+      "en": "Session changed, please try again",
+      "vi": "Phiên đã thay đổi, vui lòng thao tác lại"
+    },
+    "会话摘要校验失败": {
+      "zh-Hans": "会话摘要校验失败",
+      "zh-Hant": "會話摘要校驗失敗",
+      "en": "Session digest verification failed",
+      "vi": "Xác minh tóm tắt phiên thất bại"
+    },
+    "会话查询无效": {
+      "zh-Hans": "会话查询无效",
+      "zh-Hant": "會話查詢無效",
+      "en": "Invalid session query",
+      "vi": "Truy vấn phiên không hợp lệ"
+    },
+    "例如：Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.DV.Atmos": {
+      "zh-Hans": "例如：Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.DV.Atmos",
+      "zh-Hant": "例如：Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.DV.Atmos",
+      "en": "Example: Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.DV.Atmos",
+      "vi": "Ví dụ: Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.DV.Atmos"
+    },
+    "例如：第1-12集 全集（可选）": {
+      "zh-Hans": "例如：第1-12集 全集（可选）",
+      "zh-Hant": "例如：第1-12集 全集（可選）",
+      "en": "Example: Episodes 1-12 complete (optional)",
+      "vi": "Ví dụ: Tập 1-12 trọn bộ (tùy chọn)"
+    },
+    "保存刮削策略失败": {
+      "zh-Hans": "保存刮削策略失败",
+      "zh-Hant": "儲存刮削策略失敗",
+      "en": "Failed to save scraping policy",
+      "vi": "Lưu chính sách lấy thông tin phim thất bại"
+    },
+    "保存发送时间失败": {
+      "zh-Hans": "保存发送时间失败",
+      "zh-Hant": "儲存傳送時間失敗",
+      "en": "Failed to save send time",
+      "vi": "Lưu thời gian gửi thất bại"
+    },
+    "保存响应的逐项结果无效": {
+      "zh-Hans": "保存响应的逐项结果无效",
+      "zh-Hant": "儲存響應的逐項結果無效",
+      "en": "Invalid per-item results in save response",
+      "vi": "Kết quả từng mục của phản hồi lưu không hợp lệ"
+    },
+    "保存响应缺少逐项结果，请重新读取设置确认状态": {
+      "zh-Hans": "保存响应缺少逐项结果，请重新读取设置确认状态",
+      "zh-Hant": "儲存響應缺少逐項結果，請重新讀取設定確認狀態",
+      "en": "Save response is missing per-item results, please reload settings to confirm",
+      "vi": "Phản hồi lưu thiếu kết quả từng mục, vui lòng đọc lại cài đặt để xác nhận trạng thái"
+    },
+    "保存失败，请检查登录状态和用户资料": {
+      "zh-Hans": "保存失败，请检查登录状态和用户资料",
+      "zh-Hant": "儲存失敗，請檢查登入狀態和使用者資料",
+      "en": "Save failed, please check login status and user profile",
+      "vi": "Lưu thất bại, vui lòng kiểm tra trạng thái đăng nhập và hồ sơ người dùng"
+    },
+    "保存存储列表失败": {
+      "zh-Hans": "保存存储列表失败",
+      "zh-Hant": "儲存儲存列表失敗",
+      "en": "Failed to save storage list",
+      "vi": "Lưu danh sách lưu trữ thất bại"
+    },
+    "保存弹幕服务配置失败": {
+      "zh-Hans": "保存弹幕服务配置失败",
+      "zh-Hant": "儲存彈幕服務配置失敗",
+      "en": "Failed to save danmaku service configuration",
+      "vi": "Lưu cấu hình dịch vụ danmaku thất bại"
+    },
+    "保存弹幕绑定失败": {
+      "zh-Hans": "保存弹幕绑定失败",
+      "zh-Hant": "儲存彈幕繫結失敗",
+      "en": "Failed to save danmaku binding",
+      "vi": "Lưu liên kết danmaku thất bại"
+    },
+    "保存排序失败": {
+      "zh-Hans": "保存排序失败",
+      "zh-Hant": "儲存排序失敗",
+      "en": "Failed to save ordering",
+      "vi": "Lưu thứ tự sắp xếp thất bại"
+    },
+    "保存结果缺少成功状态": {
+      "zh-Hans": "保存结果缺少成功状态",
+      "zh-Hant": "儲存結果缺少成功狀態",
+      "en": "Save result is missing success status",
+      "vi": "Kết quả lưu thiếu trạng thái thành công"
+    },
+    "保存结果缺少操作名称": {
+      "zh-Hans": "保存结果缺少操作名称",
+      "zh-Hant": "儲存結果缺少操作名稱",
+      "en": "Save result is missing operation name",
+      "vi": "Kết quả lưu thiếu tên thao tác"
+    },
+    "保存通知范围失败": {
+      "zh-Hans": "保存通知范围失败",
+      "zh-Hant": "儲存通知範圍失敗",
+      "en": "Failed to save notification scope",
+      "vi": "Lưu phạm vi thông báo thất bại"
+    },
+    "修改失败，请检查网络与媒体账号权限": {
+      "zh-Hans": "修改失败，请检查网络与媒体账号权限",
+      "zh-Hant": "修改失敗，請檢查網路與媒體帳號許可權",
+      "en": "Edit failed, please check network and media account permissions",
+      "vi": "Chỉnh sửa thất bại, vui lòng kiểm tra mạng và quyền tài khoản media"
+    },
+    "停止会话任务回执格式错误": {
+      "zh-Hans": "停止会话任务回执格式错误",
+      "zh-Hant": "停止會話任務回執格式錯誤",
+      "en": "Invalid stop session task receipt format",
+      "vi": "Định dạng biên nhận dừng tác vụ phiên không hợp lệ"
+    },
+    "停止会话任务失败": {
+      "zh-Hans": "停止会话任务失败",
+      "zh-Hant": "停止會話任務失敗",
+      "en": "Failed to stop session task",
+      "vi": "Dừng tác vụ phiên thất bại"
+    },
+    "全体成员": {
+      "zh-Hans": "全体成员",
+      "zh-Hant": "全體成員",
+      "en": "All members",
+      "vi": "Tất cả thành viên"
+    },
+    "全部分类": {
+      "zh-Hans": "全部分类",
+      "zh-Hant": "全部分類",
+      "en": "All categories",
+      "vi": "Tất cả danh mục"
+    },
+    "全部标签": {
+      "zh-Hans": "全部标签",
+      "zh-Hant": "全部標籤",
+      "en": "All labels",
+      "vi": "Tất cả nhãn"
+    },
+    "全部语言": {
+      "zh-Hans": "全部语言",
+      "zh-Hant": "全部語言",
+      "en": "All languages",
+      "vi": "Tất cả ngôn ngữ"
+    },
+    "共享目录名称存在重复，请去重后保存": {
+      "zh-Hans": "共享目录名称存在重复，请去重后保存",
+      "zh-Hant": "共享資料夾名稱存在重複，請去重後儲存",
+      "en": "Duplicate shared folder names, please deduplicate before saving",
+      "vi": "Tên thư mục chia sẻ bị trùng, vui lòng loại bỏ trùng lặp rồi lưu"
+    },
+    "关闭后大尺寸明细将隐藏影视片名，显示为「项目 1 / 项目 2」": {
+      "zh-Hans": "关闭后大尺寸明细将隐藏影视片名，显示为「项目 1 / 项目 2」",
+      "zh-Hant": "關閉後大尺寸明細將隱藏影視片名，顯示為「專案 1 / 專案 2」",
+      "en": "When off, large details hide titles and show “Item 1 / Item 2”",
+      "vi": "Khi tắt, chi tiết kích thước lớn sẽ ẩn tên phim và hiển thị là “Mục 1 / Mục 2”"
+    },
+    "关闭悬浮胶囊": {
+      "zh-Hans": "关闭悬浮胶囊",
+      "zh-Hant": "關閉懸浮膠囊",
+      "en": "Close floating capsule",
+      "vi": "Đóng viên nang nổi"
+    },
+    "关闭所选文件失败": {
+      "zh-Hans": "关闭所选文件失败",
+      "zh-Hant": "關閉所選檔案失敗",
+      "en": "Failed to close selected file",
+      "vi": "Đóng tệp đã chọn thất bại"
+    },
+    "其他": {
+      "zh-Hans": "其他",
+      "zh-Hant": "其他",
+      "en": "Other",
+      "vi": "Khác"
+    },
+    "内存统计响应格式无效": {
+      "zh-Hans": "内存统计响应格式无效",
+      "zh-Hant": "記憶體統計響應格式無效",
+      "en": "Invalid memory stats response format",
+      "vi": "Định dạng phản hồi thống kê bộ nhớ không hợp lệ"
+    },
+    "准备会话身份不匹配": {
+      "zh-Hans": "准备会话身份不匹配",
+      "zh-Hant": "準備會話身份不匹配",
+      "en": "Prepared session identity mismatch",
+      "vi": "Danh tính phiên chuẩn bị không khớp"
+    },
+    "凭据轮换响应格式无效": {
+      "zh-Hans": "凭据轮换响应格式无效",
+      "zh-Hant": "憑據輪換響應格式無效",
+      "en": "Invalid credential rotation response format",
+      "vi": "Định dạng phản hồi luân chuyển thông tin xác thực không hợp lệ"
+    },
+    "分类字段无效": {
+      "zh-Hans": "分类字段无效",
+      "zh-Hant": "分類欄位無效",
+      "en": "Invalid category field",
+      "vi": "Trường danh mục không hợp lệ"
+    },
+    "分类无效": {
+      "zh-Hans": "分类无效",
+      "zh-Hant": "分類無效",
+      "en": "Invalid category",
+      "vi": "Danh mục không hợp lệ"
+    },
+    "分类策略无效": {
+      "zh-Hans": "分类策略无效",
+      "zh-Hant": "分類策略無效",
+      "en": "Invalid category policy",
+      "vi": "Chính sách danh mục không hợp lệ"
+    },
+    "分类身份或路径无效": {
+      "zh-Hans": "分类身份或路径无效",
+      "zh-Hant": "分類身份或路徑無效",
+      "en": "Invalid category identity or path",
+      "vi": "Danh tính hoặc đường dẫn danh mục không hợp lệ"
+    },
+    "分身回执缺少实例 ID，请刷新插件列表确认结果": {
+      "zh-Hans": "分身回执缺少实例 ID，请刷新插件列表确认结果",
+      "zh-Hant": "分身回執缺少例項 ID，請重新整理外掛列表確認結果",
+      "en": "Clone receipt is missing the instance ID, please refresh the plugin list to confirm",
+      "vi": "Biên nhận bản sao thiếu ID phiên bản, vui lòng làm mới danh sách plugin để xác nhận kết quả"
+    },
+    "分集目录响应异常": {
+      "zh-Hans": "分集目录响应异常",
+      "zh-Hant": "分集資料夾響應異常",
+      "en": "Abnormal episode directory response",
+      "vi": "Phản hồi thư mục tập phim bất thường"
+    },
+    "切换 ⇄": {
+      "zh-Hans": "切换 ⇄",
+      "zh-Hant": "切換 ⇄",
+      "en": "Switch ⇄",
+      "vi": "Chuyển ⇄"
+    },
+    "删除用户失败，请稍后重试": {
+      "zh-Hans": "删除用户失败，请稍后重试",
+      "zh-Hant": "刪除使用者失敗，請稍後重試",
+      "en": "Failed to delete user, please try again later",
+      "vi": "Xóa người dùng thất bại, vui lòng thử lại sau"
+    },
+    "刮削策略值无效": {
+      "zh-Hans": "刮削策略值无效",
+      "zh-Hant": "刮削策略值無效",
+      "en": "Invalid scraping policy value",
+      "vi": "Giá trị chính sách lấy thông tin phim không hợp lệ"
+    },
+    "刮削策略尚未生效": {
+      "zh-Hans": "刮削策略尚未生效",
+      "zh-Hant": "刮削策略尚未生效",
+      "en": "Scraping policy not yet in effect",
+      "vi": "Chính sách lấy thông tin phim chưa có hiệu lực"
+    },
+    "刮削草稿已失效": {
+      "zh-Hans": "刮削草稿已失效",
+      "zh-Hant": "刮削草稿已失效",
+      "en": "Scraping draft expired",
+      "vi": "Bản nháp lấy thông tin phim đã hết hiệu lực"
+    },
+    "刮削路径无效": {
+      "zh-Hans": "刮削路径无效",
+      "zh-Hant": "刮削路徑無效",
+      "en": "Invalid scraping path",
+      "vi": "Đường dẫn lấy thông tin phim không hợp lệ"
+    },
+    "刮削配置格式无效": {
+      "zh-Hans": "刮削配置格式无效",
+      "zh-Hant": "刮削配置格式無效",
+      "en": "Invalid scraping configuration format",
+      "vi": "Định dạng cấu hình lấy thông tin phim không hợp lệ"
+    },
+    "刷新失败，显示上次有效数据": {
+      "zh-Hans": "刷新失败，显示上次有效数据",
+      "zh-Hant": "重新整理失敗，顯示上次有效資料",
+      "en": "Refresh failed, showing last valid data",
+      "vi": "Làm mới thất bại, hiển thị dữ liệu hợp lệ gần nhất"
+    },
+    "刷新站点数据失败": {
+      "zh-Hans": "刷新站点数据失败",
+      "zh-Hant": "重新整理站點資料失敗",
+      "en": "Failed to refresh site data",
+      "vi": "Làm mới dữ liệu trang nguồn thất bại"
+    },
+    "剧场版": {
+      "zh-Hans": "剧场版",
+      "zh-Hant": "劇場版",
+      "en": "Movie version",
+      "vi": "Bản điện ảnh"
+    },
+    "剧集规则": {
+      "zh-Hans": "剧集规则",
+      "zh-Hant": "劇集規則",
+      "en": "Series rules",
+      "vi": "Quy tắc phim bộ"
+    },
+    "副标题 / 描述": {
+      "zh-Hans": "副标题 / 描述",
+      "zh-Hant": "副標題 / 描述",
+      "en": "Subtitle / Description",
+      "vi": "Phụ đề / Mô tả"
+    },
+    "包含未知扫码参数": {
+      "zh-Hans": "包含未知扫码参数",
+      "zh-Hant": "包含未知掃碼引數",
+      "en": "Contains unknown scan parameters",
+      "vi": "Chứa tham số quét mã không xác định"
+    },
+    "匹配弹幕失败": {
+      "zh-Hans": "匹配弹幕失败",
+      "zh-Hant": "匹配彈幕失敗",
+      "en": "Failed to match danmaku",
+      "vi": "Khớp danmaku thất bại"
+    },
+    "华语": {
+      "zh-Hans": "华语",
+      "zh-Hant": "華語",
+      "en": "Chinese",
+      "vi": "Tiếng Hoa"
+    },
+    "占位符": {
+      "zh-Hans": "占位符",
+      "zh-Hant": "佔位符",
+      "en": "Placeholder",
+      "vi": "Phần giữ chỗ"
+    },
+    "卡片安全状态写入不完整": {
+      "zh-Hans": "卡片安全状态写入不完整",
+      "zh-Hant": "卡片安全狀態寫入不完整",
+      "en": "Card security state write incomplete",
+      "vi": "Ghi trạng thái an toàn của thẻ không đầy đủ"
+    },
+    "卡片安全状态存储不可用": {
+      "zh-Hans": "卡片安全状态存储不可用",
+      "zh-Hant": "卡片安全狀態儲存不可用",
+      "en": "Card security state storage unavailable",
+      "vi": "Lưu trữ trạng thái an toàn của thẻ không khả dụng"
+    },
+    "卡片旧授权标记无法撤销": {
+      "zh-Hans": "卡片旧授权标记无法撤销",
+      "zh-Hant": "卡片舊授權標記無法撤銷",
+      "en": "Cannot revoke old card authorization marker",
+      "vi": "Không thể thu hồi dấu ủy quyền cũ của thẻ"
+    },
+    "卡片认证状态已过期": {
+      "zh-Hans": "卡片认证状态已过期",
+      "zh-Hant": "卡片認證狀態已過期",
+      "en": "Card authentication state expired",
+      "vi": "Trạng thái xác thực thẻ đã hết hạn"
+    },
+    "卡片隐私状态未能持久化，请重试退出或清除应用数据": {
+      "zh-Hans": "卡片隐私状态未能持久化，请重试退出或清除应用数据",
+      "zh-Hant": "卡片隱私狀態未能持久化，請重試退出或清除應用資料",
+      "en": "Card privacy state could not be persisted, please retry signing out or clear app data",
+      "vi": "Không thể lưu trạng thái riêng tư của thẻ, vui lòng thử đăng xuất lại hoặc xóa dữ liệu ứng dụng"
+    },
+    "历史对象字段无效": {
+      "zh-Hans": "历史对象字段无效",
+      "zh-Hant": "歷史物件欄位無效",
+      "en": "Invalid history object field",
+      "vi": "Trường đối tượng lịch sử không hợp lệ"
+    },
+    "历史归属无效": {
+      "zh-Hans": "历史归属无效",
+      "zh-Hant": "歷史歸屬無效",
+      "en": "Invalid history ownership",
+      "vi": "Quyền sở hữu lịch sử không hợp lệ"
+    },
+    "历史查询无效": {
+      "zh-Hans": "历史查询无效",
+      "zh-Hant": "歷史查詢無效",
+      "en": "Invalid history query",
+      "vi": "Truy vấn lịch sử không hợp lệ"
+    },
+    "历史消息身份无效": {
+      "zh-Hans": "历史消息身份无效",
+      "zh-Hant": "歷史訊息身份無效",
+      "en": "Invalid history message identity",
+      "vi": "Danh tính tin nhắn lịch sử không hợp lệ"
+    },
+    "历史版本必须是整数 2": {
+      "zh-Hans": "历史版本必须是整数 2",
+      "zh-Hant": "歷史版本必須是整數 2",
+      "en": "History version must be integer 2",
+      "vi": "Phiên bản lịch sử phải là số nguyên 2"
+    },
+    "历史能力版本无效": {
+      "zh-Hans": "历史能力版本无效",
+      "zh-Hant": "歷史能力版本無效",
+      "en": "Invalid history capability version",
+      "vi": "Phiên bản năng lực lịch sử không hợp lệ"
+    },
+    "原操作回执不匹配": {
+      "zh-Hans": "原操作回执不匹配",
+      "zh-Hant": "原操作回執不匹配",
+      "en": "Original operation receipt mismatch",
+      "vi": "Biên nhận thao tác gốc không khớp"
+    },
+    "原操作身份无效": {
+      "zh-Hans": "原操作身份无效",
+      "zh-Hant": "原操作身份無效",
+      "en": "Invalid original operation identity",
+      "vi": "Danh tính thao tác gốc không hợp lệ"
+    },
+    "原续流参数已变化": {
+      "zh-Hans": "原续流参数已变化",
+      "zh-Hant": "原續流引數已變化",
+      "en": "Original continuation parameters changed",
+      "vi": "Tham số tiếp tục luồng gốc đã thay đổi"
+    },
+    "原续流已接收，请重新读取会话记录": {
+      "zh-Hans": "原续流已接收，请重新读取会话记录",
+      "zh-Hant": "原續流已接收，請重新讀取會話記錄",
+      "en": "Original continuation already received, please reload session history",
+      "vi": "Tiếp tục luồng gốc đã được nhận, vui lòng đọc lại lịch sử phiên"
+    },
+    "发布未包含鸿蒙 HAP": {
+      "zh-Hans": "发布未包含鸿蒙 HAP",
+      "zh-Hant": "釋出未包含鴻蒙 HAP",
+      "en": "Release does not contain a HarmonyOS HAP",
+      "vi": "Bản phát hành không chứa HAP HarmonyOS"
+    },
+    "发给管理员": {
+      "zh-Hans": "发给管理员",
+      "zh-Hant": "發給管理員",
+      "en": "Send to admins",
+      "vi": "Gửi cho quản trị viên"
+    },
+    "发送时间回读不一致": {
+      "zh-Hans": "发送时间回读不一致",
+      "zh-Hant": "傳送時間回讀不一致",
+      "en": "Send time read-back mismatch",
+      "vi": "Đọc lại thời gian gửi không nhất quán"
+    },
+    "发送时间已变更，请重新打开核对": {
+      "zh-Hans": "发送时间已变更，请重新打开核对",
+      "zh-Hant": "傳送時間已變更，請重新開啟核對",
+      "en": "Send time changed, please reopen to verify",
+      "vi": "Thời gian gửi đã thay đổi, vui lòng mở lại để kiểm tra"
+    },
+    "发送时间配置无效": {
+      "zh-Hans": "发送时间配置无效",
+      "zh-Hant": "傳送時間配置無效",
+      "en": "Invalid send time configuration",
+      "vi": "Cấu hình thời gian gửi không hợp lệ"
+    },
+    "变更请求已结束，但刷新失败，当前默认目标及日志状态尚未确认，已隐藏旧置位。\\n": {
+      "zh-Hans": "变更请求已结束，但刷新失败，当前默认目标及日志状态尚未确认，已隐藏旧置位。\\n",
+      "zh-Hant": "變更請求已結束，但重新整理失敗，當前預設目標及日誌狀態尚未確認，已隱藏舊置位。\\n",
+      "en": "Change request finished but refresh failed; current default target and log status are unconfirmed, and the old placement has been hidden.\\\n",
+      "vi": "Yêu cầu thay đổi đã kết thúc nhưng làm mới thất bại, mục tiêu mặc định hiện tại và trạng thái nhật ký chưa được xác nhận, vị trí cũ đã bị ẩn.\\\n"
+    },
+    "可切换到「插件直达」页签，将任意已安装插件添加为点击即达的桌面快捷小部件。": {
+      "zh-Hans": "可切换到「插件直达」页签，将任意已安装插件添加为点击即达的桌面快捷小部件。",
+      "zh-Hant": "可切換到「外掛直達」頁籤，將任意已安裝外掛新增為點選即達的桌面快捷小部件。",
+      "en": "Switch to the “Plugin Shortcuts” tab to add any installed plugin as a tap-to-open home screen widget.",
+      "vi": "Bạn có thể chuyển sang thẻ “Truy cập nhanh plugin” để thêm bất kỳ plugin đã cài nào thành widget lối tắt màn hình chính chạm là mở."
+    },
+    "可恢复分身列表响应格式异常": {
+      "zh-Hans": "可恢复分身列表响应格式异常",
+      "zh-Hant": "可恢復分身列表響應格式異常",
+      "en": "Abnormal restorable clone list response format",
+      "vi": "Định dạng phản hồi danh sách bản sao có thể khôi phục bất thường"
+    },
+    "同一策略已被修改": {
+      "zh-Hans": "同一策略已被修改",
+      "zh-Hant": "同一策略已被修改",
+      "en": "The same policy has been modified",
+      "vi": "Cùng một chính sách đã bị sửa"
+    },
+    "名称不能为空，也不能包含路径分隔符": {
+      "zh-Hans": "名称不能为空，也不能包含路径分隔符",
+      "zh-Hant": "名稱不能為空，也不能包含路徑分隔符",
+      "en": "Name must not be empty or contain path separators",
+      "vi": "Tên không được trống và không được chứa dấu phân cách đường dẫn"
+    },
+    "命中以下关键词的目录或文件将在自动/手动整理时直接跳过，避免误入库。": {
+      "zh-Hans": "命中以下关键词的目录或文件将在自动/手动整理时直接跳过，避免误入库。",
+      "zh-Hant": "命中以下關鍵詞的資料夾或檔案將在自動/手動整理時直接跳過，避免誤入庫。",
+      "en": "Folders or files matching these keywords are skipped during automatic/manual transfer to avoid accidental library import.",
+      "vi": "Thư mục hoặc tệp khớp các từ khóa sau sẽ bị bỏ qua trực tiếp khi sắp xếp tự động/thủ công để tránh nhập kho nhầm."
+    },
+    "回执归属冲突": {
+      "zh-Hans": "回执归属冲突",
+      "zh-Hant": "回執歸屬衝突",
+      "en": "Receipt ownership conflict",
+      "vi": "Xung đột quyền sở hữu biên nhận"
+    },
+    "回调令牌": {
+      "zh-Hans": "回调令牌",
+      "zh-Hant": "回撥令牌",
+      "en": "Callback token",
+      "vi": "Token gọi lại"
+    },
+    "回调校验失败，请重试": {
+      "zh-Hans": "回调校验失败，请重试",
+      "zh-Hant": "回撥校驗失敗，請重試",
+      "en": "Callback verification failed, please retry",
+      "vi": "Xác minh gọi lại thất bại, vui lòng thử lại"
+    },
+    "回调验证 Token": {
+      "zh-Hans": "回调验证 Token",
+      "zh-Hant": "回撥驗證 Token",
+      "en": "Callback verification Token",
+      "vi": "Token xác minh gọi lại"
+    },
+    "在桌面实时展示当前实例的电影/剧集入库总量与下载速率，点击进入主界面。": {
+      "zh-Hans": "在桌面实时展示当前实例的电影/剧集入库总量与下载速率，点击进入主界面。",
+      "zh-Hant": "在桌面實時展示當前例項的電影/劇集入庫總量與下載速率，點選進入主介面。",
+      "en": "Show this instance's total imported movies/series and download speed live on the home screen; tap to open the app.",
+      "vi": "Hiển thị trực tiếp trên màn hình chính tổng số phim/phim bộ đã nhập kho và tốc độ tải của phiên bản hiện tại, chạm để vào giao diện chính."
+    },
+    "复查回执与首次选择不符": {
+      "zh-Hans": "复查回执与首次选择不符",
+      "zh-Hant": "複查回執與首次選擇不符",
+      "en": "Re-check receipt does not match the first selection",
+      "vi": "Biên nhận kiểm tra lại không khớp lần chọn đầu tiên"
+    },
+    "外挂字幕体积超出 64MB 安全上限": {
+      "zh-Hans": "外挂字幕体积超出 64MB 安全上限",
+      "zh-Hant": "外掛字幕體積超出 64MB 安全上限",
+      "en": "External subtitle exceeds the 64MB safety limit",
+      "vi": "Phụ đề ngoài vượt giới hạn an toàn 64MB"
+    },
+    "外挂字幕内容为空": {
+      "zh-Hans": "外挂字幕内容为空",
+      "zh-Hant": "外掛字幕內容為空",
+      "en": "External subtitle content is empty",
+      "vi": "Nội dung phụ đề ngoài trống"
+    },
+    "外挂字幕响应体为空": {
+      "zh-Hans": "外挂字幕响应体为空",
+      "zh-Hant": "外掛字幕響應體為空",
+      "en": "External subtitle response body is empty",
+      "vi": "Thân phản hồi phụ đề ngoài trống"
+    },
+    "外挂字幕地址为空": {
+      "zh-Hans": "外挂字幕地址为空",
+      "zh-Hant": "外掛字幕地址為空",
+      "en": "External subtitle URL is empty",
+      "vi": "Địa chỉ phụ đề ngoài trống"
+    },
+    "媒体分片范围不匹配": {
+      "zh-Hans": "媒体分片范围不匹配",
+      "zh-Hant": "媒體分片範圍不匹配",
+      "en": "Media segment range mismatch",
+      "vi": "Phạm vi phân đoạn media không khớp"
+    },
+    "媒体名称与种子元数据识别": {
+      "zh-Hans": "媒体名称与种子元数据识别",
+      "zh-Hant": "媒體名稱與種子後設資料識別",
+      "en": "Media name and torrent metadata recognition",
+      "vi": "Nhận diện tên media và siêu dữ liệu torrent"
+    },
+    "媒体库列表格式错误": {
+      "zh-Hans": "媒体库列表格式错误",
+      "zh-Hant": "媒體庫列表格式錯誤",
+      "en": "Invalid media library list format",
+      "vi": "Định dạng danh sách thư viện media không hợp lệ"
+    },
+    "媒体库标识无效": {
+      "zh-Hans": "媒体库标识无效",
+      "zh-Hant": "媒體庫標識無效",
+      "en": "Invalid media library identifier",
+      "vi": "Định danh thư viện media không hợp lệ"
+    },
+    "媒体库请求未成功": {
+      "zh-Hans": "媒体库请求未成功",
+      "zh-Hant": "媒體庫請求未成功",
+      "en": "Media library request unsuccessful",
+      "vi": "Yêu cầu thư viện media không thành công"
+    },
+    "媒体文件未写完整": {
+      "zh-Hans": "媒体文件未写完整",
+      "zh-Hant": "媒體檔案未寫完整",
+      "en": "Media file not fully written",
+      "vi": "Tệp media chưa ghi đầy đủ"
+    },
+    "媒体文件的实际格式不匹配": {
+      "zh-Hans": "媒体文件的实际格式不匹配",
+      "zh-Hant": "媒體檔案的實際格式不匹配",
+      "en": "Actual media file format mismatch",
+      "vi": "Định dạng thực tế của tệp media không khớp"
+    },
+    "媒体服务器名称或类型冲突": {
+      "zh-Hans": "媒体服务器名称或类型冲突",
+      "zh-Hant": "媒體伺服器名稱或型別衝突",
+      "en": "Media server name or type conflict",
+      "vi": "Tên hoặc loại máy chủ media bị trùng"
+    },
+    "媒体服务器名称无效": {
+      "zh-Hans": "媒体服务器名称无效",
+      "zh-Hant": "媒體伺服器名稱無效",
+      "en": "Invalid media server name",
+      "vi": "Tên máy chủ media không hợp lệ"
+    },
+    "媒体来源或类型无效": {
+      "zh-Hans": "媒体来源或类型无效",
+      "zh-Hant": "媒體來源或型別無效",
+      "en": "Invalid media source or type",
+      "vi": "Nguồn hoặc loại media không hợp lệ"
+    },
+    "字幕预取已取消": {
+      "zh-Hans": "字幕预取已取消",
+      "zh-Hant": "字幕預取已取消",
+      "en": "Subtitle prefetch cancelled",
+      "vi": "Tải trước phụ đề đã bị hủy"
+    },
+    "存储不可用": {
+      "zh-Hans": "存储不可用",
+      "zh-Hant": "儲存不可用",
+      "en": "Storage unavailable",
+      "vi": "Lưu trữ không khả dụng"
+    },
+    "存储操作响应格式无效": {
+      "zh-Hans": "存储操作响应格式无效",
+      "zh-Hant": "儲存操作響應格式無效",
+      "en": "Invalid storage operation response format",
+      "vi": "Định dạng phản hồi thao tác lưu trữ không hợp lệ"
+    },
+    "实例媒体库与下载速览": {
+      "zh-Hans": "实例媒体库与下载速览",
+      "zh-Hant": "例項媒體庫與下載速覽",
+      "en": "Instance library and download overview",
+      "vi": "Tổng quan thư viện media và tốc độ tải của phiên bản"
+    },
+    "实例清单读取失败，旧置位已隐藏。\\n": {
+      "zh-Hans": "实例清单读取失败，旧置位已隐藏。\\n",
+      "zh-Hant": "例項清單讀取失敗，舊置位已隱藏。\\n",
+      "en": "Failed to read instance list; the old placement has been hidden.\\\n",
+      "vi": "Đọc danh sách phiên bản thất bại, vị trí cũ đã bị ẩn.\\\n"
+    },
+    "审批 + 规则": {
+      "zh-Hans": "审批 + 规则",
+      "zh-Hant": "審批 + 規則",
+      "en": "Approval + Rules",
+      "vi": "Phê duyệt + Quy tắc"
+    },
+    "将二维码或条形码放入取景框": {
+      "zh-Hans": "将二维码或条形码放入取景框",
+      "zh-Hant": "將二維碼或條形碼放入取景框",
+      "en": "Place the QR code or barcode in the viewfinder",
+      "vi": "Đưa mã QR hoặc mã vạch vào khung ngắm"
+    },
+    "小组件 layout 子节点必须为对象": {
+      "zh-Hans": "小组件 layout 子节点必须为对象",
+      "zh-Hant": "小組件 layout 子節點必須為物件",
+      "en": "Widget layout child nodes must be objects",
+      "vi": "Nút con layout widget phải là đối tượng"
+    },
+    "小组件会话已切换": {
+      "zh-Hans": "小组件会话已切换",
+      "zh-Hant": "小組件會話已切換",
+      "en": "Widget session switched",
+      "vi": "Phiên widget đã chuyển"
+    },
+    "小组件安全存储不可用": {
+      "zh-Hans": "小组件安全存储不可用",
+      "zh-Hant": "小組件安全儲存不可用",
+      "en": "Widget secure storage unavailable",
+      "vi": "Lưu trữ an toàn của widget không khả dụng"
+    },
+    "小组件文件写入不完整": {
+      "zh-Hans": "小组件文件写入不完整",
+      "zh-Hant": "小組件檔案寫入不完整",
+      "en": "Widget file write incomplete",
+      "vi": "Ghi tệp widget không đầy đủ"
+    },
+    "展开最小化胶囊": {
+      "zh-Hans": "展开最小化胶囊",
+      "zh-Hant": "展開最小化膠囊",
+      "en": "Expand minimized capsule",
+      "vi": "Mở rộng viên nang đã thu nhỏ"
+    },
+    "展示版本无效": {
+      "zh-Hans": "展示版本无效",
+      "zh-Hant": "展示版本無效",
+      "en": "Invalid display version",
+      "vi": "Phiên bản hiển thị không hợp lệ"
+    },
+    "工作流列表响应格式无效": {
+      "zh-Hans": "工作流列表响应格式无效",
+      "zh-Hant": "工作流程列表響應格式無效",
+      "en": "Invalid workflow list response format",
+      "vi": "Định dạng phản hồi danh sách quy trình làm việc không hợp lệ"
+    },
+    "工作流列表条目格式无效": {
+      "zh-Hans": "工作流列表条目格式无效",
+      "zh-Hant": "工作流程列表條目格式無效",
+      "en": "Invalid workflow list item format",
+      "vi": "Định dạng mục danh sách quy trình làm việc không hợp lệ"
+    },
+    "工作流列表读取失败": {
+      "zh-Hans": "工作流列表读取失败",
+      "zh-Hant": "工作流程列表讀取失敗",
+      "en": "Failed to read workflow list",
+      "vi": "Đọc danh sách quy trình làm việc thất bại"
+    },
+    "工作流已被其他操作修改，请重新加载详情后再保存": {
+      "zh-Hans": "工作流已被其他操作修改，请重新加载详情后再保存",
+      "zh-Hant": "工作流程已被其他操作修改，請重新載入詳情後再儲存",
+      "en": "Workflow was modified by another operation, please reload details before saving",
+      "vi": "Quy trình làm việc đã bị thao tác khác sửa, vui lòng tải lại chi tiết rồi lưu"
+    },
+    "工作流节点参数格式无效，草稿已保留": {
+      "zh-Hans": "工作流节点参数格式无效，草稿已保留",
+      "zh-Hant": "工作流程節點引數格式無效，草稿已保留",
+      "en": "Invalid workflow node parameter format, draft kept",
+      "vi": "Định dạng tham số nút quy trình làm việc không hợp lệ, bản nháp đã được giữ"
+    },
+    "工作流详情未完整读取，请重新加载后再保存": {
+      "zh-Hans": "工作流详情未完整读取，请重新加载后再保存",
+      "zh-Hant": "工作流程詳情未完整讀取，請重新載入後再儲存",
+      "en": "Workflow details not fully loaded, please reload before saving",
+      "vi": "Chi tiết quy trình làm việc chưa đọc đầy đủ, vui lòng tải lại rồi lưu"
+    },
+    "已刷新站点数据": {
+      "zh-Hans": "已刷新站点数据",
+      "zh-Hant": "已重新整理站點資料",
+      "en": "Site data refreshed",
+      "vi": "Đã làm mới dữ liệu trang nguồn"
+    },
+    "已填充智能识别名称": {
+      "zh-Hans": "已填充智能识别名称",
+      "zh-Hant": "已填充智慧識別名稱",
+      "en": "Smart recognition name filled",
+      "vi": "Đã điền tên nhận diện thông minh"
+    },
+    "已有设备界面正在使用": {
+      "zh-Hans": "已有设备界面正在使用",
+      "zh-Hant": "已有裝置介面正在使用",
+      "en": "Another device interface is in use",
+      "vi": "Giao diện thiết bị khác đang được sử dụng"
+    },
+    "已有选择器正在使用": {
+      "zh-Hans": "已有选择器正在使用",
+      "zh-Hant": "已有選擇器正在使用",
+      "en": "Another picker is in use",
+      "vi": "Bộ chọn khác đang được sử dụng"
+    },
+    "已绑定成员": {
+      "zh-Hans": "已绑定成员",
+      "zh-Hant": "已繫結成員",
+      "en": "Bound members",
+      "vi": "Thành viên đã liên kết"
+    },
+    "应用 AgentID": {
+      "zh-Hans": "应用 AgentID",
+      "zh-Hant": "應用 AgentID",
+      "en": "App AgentID",
+      "vi": "AgentID ứng dụng"
+    },
+    "应用市场返回未知结果": {
+      "zh-Hans": "应用市场返回未知结果",
+      "zh-Hant": "應用市場返回未知結果",
+      "en": "App store returned an unknown result",
+      "vi": "Cửa hàng ứng dụng trả về kết quả không xác định"
+    },
+    "弹幕配置响应不完整": {
+      "zh-Hans": "弹幕配置响应不完整",
+      "zh-Hant": "彈幕配置響應不完整",
+      "en": "Incomplete danmaku configuration response",
+      "vi": "Phản hồi cấu hình danmaku không đầy đủ"
+    },
+    "归类结果不完整或已失效": {
+      "zh-Hans": "归类结果不完整或已失效",
+      "zh-Hant": "歸類結果不完整或已失效",
+      "en": "Classification result incomplete or expired",
+      "vi": "Kết quả phân loại không đầy đủ hoặc đã hết hiệu lực"
+    },
+    "归类结果与预览不一致": {
+      "zh-Hans": "归类结果与预览不一致",
+      "zh-Hant": "歸類結果與預覽不一致",
+      "en": "Classification result differs from preview",
+      "vi": "Kết quả phân loại không nhất quán với bản xem trước"
+    },
+    "归类路径无效": {
+      "zh-Hans": "归类路径无效",
+      "zh-Hant": "歸類路徑無效",
+      "en": "Invalid classification path",
+      "vi": "Đường dẫn phân loại không hợp lệ"
+    },
+    "当前会话不可操作站点": {
+      "zh-Hans": "当前会话不可操作站点",
+      "zh-Hant": "當前會話不可操作站點",
+      "en": "Current session cannot operate sites",
+      "vi": "Phiên hiện tại không thể thao tác trang nguồn"
+    },
+    "当前会话不可编辑站点": {
+      "zh-Hans": "当前会话不可编辑站点",
+      "zh-Hant": "當前會話不可編輯站點",
+      "en": "Current session cannot edit sites",
+      "vi": "Phiên hiện tại không thể chỉnh sửa trang nguồn"
+    },
+    "当前会话不可读取站点": {
+      "zh-Hans": "当前会话不可读取站点",
+      "zh-Hant": "當前會話不可讀取站點",
+      "en": "Current session cannot read sites",
+      "vi": "Phiên hiện tại không thể đọc trang nguồn"
+    },
+    "当前会话不可配置站点": {
+      "zh-Hans": "当前会话不可配置站点",
+      "zh-Hant": "當前會話不可配置站點",
+      "en": "Current session cannot configure sites",
+      "vi": "Phiên hiện tại không thể cấu hình trang nguồn"
+    },
+    "当前会话已变化": {
+      "zh-Hans": "当前会话已变化",
+      "zh-Hant": "當前會話已變化",
+      "en": "Current session changed",
+      "vi": "Phiên hiện tại đã thay đổi"
+    },
+    "当前后端未提供工作流定义版本，请先升级 MoviePilot 后端": {
+      "zh-Hans": "当前后端未提供工作流定义版本，请先升级 MoviePilot 后端",
+      "zh-Hant": "當前後端未提供工作流程定義版本，請先升級 MoviePilot 後端",
+      "en": "Current backend does not provide workflow definition versions, please upgrade the MoviePilot backend first",
+      "vi": "Backend hiện tại không cung cấp phiên bản định nghĩa quy trình làm việc, vui lòng nâng cấp backend MoviePilot trước"
+    },
+    "当前后端未提供工作流版本校验，请先升级 MoviePilot 后端": {
+      "zh-Hans": "当前后端未提供工作流版本校验，请先升级 MoviePilot 后端",
+      "zh-Hant": "當前後端未提供工作流程版本校驗，請先升級 MoviePilot 後端",
+      "en": "Current backend does not provide workflow version checks, please upgrade the MoviePilot backend first",
+      "vi": "Backend hiện tại không cung cấp kiểm tra phiên bản quy trình làm việc, vui lòng nâng cấp backend MoviePilot trước"
+    },
+    "当前存储暂不支持在线流式播放，请检查存储配置或升级后端": {
+      "zh-Hans": "当前存储暂不支持在线流式播放，请检查存储配置或升级后端",
+      "zh-Hant": "當前儲存暫不支援線上流式播放，請檢查儲存配置或升級後端",
+      "en": "Current storage does not support online streaming yet, please check storage configuration or upgrade the backend",
+      "vi": "Lưu trữ hiện tại tạm thời không hỗ trợ phát trực tuyến, vui lòng kiểm tra cấu hình lưu trữ hoặc nâng cấp backend"
+    },
+    "当前暂无已同步的插件卡片": {
+      "zh-Hans": "当前暂无已同步的插件卡片",
+      "zh-Hant": "當前暫無已同步的外掛卡片",
+      "en": "No synced plugin cards yet",
+      "vi": "Hiện chưa có thẻ plugin đã đồng bộ"
+    },
+    "当前暂无提供桌面数据卡片的已启用插件": {
+      "zh-Hans": "当前暂无提供桌面数据卡片的已启用插件",
+      "zh-Hant": "當前暫無提供桌面資料卡片的已啟用外掛",
+      "en": "No enabled plugins provide home screen data cards yet",
+      "vi": "Hiện chưa có plugin đã bật cung cấp thẻ dữ liệu màn hình chính"
+    },
+    "当前暂无近期记录": {
+      "zh-Hans": "当前暂无近期记录",
+      "zh-Hant": "當前暫無近期記錄",
+      "en": "No recent records yet",
+      "vi": "Hiện chưa có bản ghi gần đây"
+    },
+    "当前服务器已关闭 APP 资源搜索功能": {
+      "zh-Hans": "当前服务器已关闭 APP 资源搜索功能",
+      "zh-Hant": "當前伺服器已關閉 APP 資源搜尋功能",
+      "en": "Current server has disabled APP resource search",
+      "vi": "Máy chủ hiện tại đã tắt tính năng tìm kiếm tài nguyên APP"
+    },
+    "当前版本不可用": {
+      "zh-Hans": "当前版本不可用",
+      "zh-Hant": "當前版本不可用",
+      "en": "Current version unavailable",
+      "vi": "Phiên bản hiện tại không khả dụng"
+    },
+    "当前用户权限尚未完成验证，请稍后重试": {
+      "zh-Hans": "当前用户权限尚未完成验证，请稍后重试",
+      "zh-Hant": "當前使用者許可權尚未完成驗證，請稍後重試",
+      "en": "Current user permissions are not yet verified, please try again later",
+      "vi": "Quyền người dùng hiện tại chưa hoàn tất xác minh, vui lòng thử lại sau"
+    },
+    "当前用户权限读取失败，请登录后重试。": {
+      "zh-Hans": "当前用户权限读取失败，请登录后重试。",
+      "zh-Hant": "當前使用者許可權讀取失敗，請登入後重試。",
+      "en": "Failed to read current user permissions, please sign in and retry.",
+      "vi": "Đọc quyền người dùng hiện tại thất bại, vui lòng đăng nhập rồi thử lại."
+    },
+    "当前用户权限读取失败，请重试。": {
+      "zh-Hans": "当前用户权限读取失败，请重试。",
+      "zh-Hant": "當前使用者許可權讀取失敗，請重試。",
+      "en": "Failed to read current user permissions, please retry.",
+      "vi": "Đọc quyền người dùng hiện tại thất bại, vui lòng thử lại."
+    },
+    "当前界面无法打开选择器": {
+      "zh-Hans": "当前界面无法打开选择器",
+      "zh-Hant": "當前介面無法開啟選擇器",
+      "en": "Current interface cannot open the picker",
+      "vi": "Giao diện hiện tại không thể mở bộ chọn"
+    },
+    "当前界面无法扫码": {
+      "zh-Hans": "当前界面无法扫码",
+      "zh-Hant": "當前介面無法掃碼",
+      "en": "Current interface cannot scan codes",
+      "vi": "Giao diện hiện tại không thể quét mã"
+    },
+    "当前设备不支持原生通行密钥，请使用 HarmonyOS 6.0 及以上系统。": {
+      "zh-Hans": "当前设备不支持原生通行密钥，请使用 HarmonyOS 6.0 及以上系统。",
+      "zh-Hant": "當前裝置不支援原生通行密鑰，請使用 HarmonyOS 6.0 及以上系統。",
+      "en": "This device does not support native passkeys, please use HarmonyOS 6.0 or later.",
+      "vi": "Thiết bị hiện tại không hỗ trợ passkey gốc, vui lòng dùng HarmonyOS 6.0 trở lên."
+    },
+    "当前设备不支持视频格式识别": {
+      "zh-Hans": "当前设备不支持视频格式识别",
+      "zh-Hant": "當前裝置不支援影片格式識別",
+      "en": "This device does not support video format recognition",
+      "vi": "Thiết bị hiện tại không hỗ trợ nhận diện định dạng video"
+    },
+    "当前设备不支持视频格式识别，请选择图片": {
+      "zh-Hans": "当前设备不支持视频格式识别，请选择图片",
+      "zh-Hant": "當前裝置不支援影片格式識別，請選擇圖片",
+      "en": "This device does not support video format recognition, please choose an image",
+      "vi": "Thiết bị hiện tại không hỗ trợ nhận diện định dạng video, vui lòng chọn hình ảnh"
+    },
+    "当前设备无法校验历史摘要": {
+      "zh-Hans": "当前设备无法校验历史摘要",
+      "zh-Hant": "當前裝置無法校驗歷史摘要",
+      "en": "This device cannot verify the history digest",
+      "vi": "Thiết bị hiện tại không thể xác minh tóm tắt lịch sử"
+    },
+    "当前账号无下载与文件整理权限": {
+      "zh-Hans": "当前账号无下载与文件整理权限",
+      "zh-Hant": "當前帳號無下載與檔案整理許可權",
+      "en": "Current account lacks download and file transfer permissions",
+      "vi": "Tài khoản hiện tại không có quyền tải và sắp xếp tệp"
+    },
+    "当前账号无探索与发现权限": {
+      "zh-Hans": "当前账号无探索与发现权限",
+      "zh-Hant": "當前帳號無探索與發現許可權",
+      "en": "Current account lacks discovery permissions",
+      "vi": "Tài khoản hiện tại không có quyền khám phá"
+    },
+    "当前账号无站点资源搜索权限": {
+      "zh-Hans": "当前账号无站点资源搜索权限",
+      "zh-Hant": "當前帳號無站點資源搜尋許可權",
+      "en": "Current account lacks site resource search permissions",
+      "vi": "Tài khoản hiện tại không có quyền tìm kiếm tài nguyên trang nguồn"
+    },
+    "当前账号无管理员权限": {
+      "zh-Hans": "当前账号无管理员权限",
+      "zh-Hant": "當前帳號無管理員許可權",
+      "en": "Current account lacks admin permissions",
+      "vi": "Tài khoản hiện tại không có quyền quản trị viên"
+    },
+    "当前账号无订阅管理权限": {
+      "zh-Hans": "当前账号无订阅管理权限",
+      "zh-Hant": "當前帳號無訂閱管理許可權",
+      "en": "Current account lacks subscription management permissions",
+      "vi": "Tài khoản hiện tại không có quyền quản lý đăng ký theo dõi"
+    },
+    "当前页面无法打开选择器": {
+      "zh-Hans": "当前页面无法打开选择器",
+      "zh-Hant": "當前頁面無法開啟選擇器",
+      "en": "Current page cannot open the picker",
+      "vi": "Trang hiện tại không thể mở bộ chọn"
+    },
+    "待确认": {
+      "zh-Hans": "待确认",
+      "zh-Hant": "待確認",
+      "en": "Pending confirmation",
+      "vi": "Chờ xác nhận"
+    },
+    "微信客服": {
+      "zh-Hans": "微信客服",
+      "zh-Hant": "微信客服",
+      "en": "WeChat customer service",
+      "vi": "Dịch vụ khách hàng WeChat"
+    },
+    "所有用户": {
+      "zh-Hans": "所有用户",
+      "zh-Hant": "所有使用者",
+      "en": "All users",
+      "vi": "Tất cả người dùng"
+    },
+    "所选媒体的系统元数据不完整": {
+      "zh-Hans": "所选媒体的系统元数据不完整",
+      "zh-Hant": "所選媒體的系統後設資料不完整",
+      "en": "Incomplete system metadata for selected media",
+      "vi": "Siêu dữ liệu hệ thống của media đã chọn không đầy đủ"
+    },
+    "所选文件不是请求的媒体类型": {
+      "zh-Hans": "所选文件不是请求的媒体类型",
+      "zh-Hant": "所選檔案不是請求的媒體型別",
+      "en": "Selected file is not the requested media type",
+      "vi": "Tệp đã chọn không phải loại media yêu cầu"
+    },
+    "所选文件不符合 accept 类型": {
+      "zh-Hans": "所选文件不符合 accept 类型",
+      "zh-Hant": "所選檔案不符合 accept 型別",
+      "en": "Selected file does not match accept types",
+      "vi": "Tệp đã chọn không khớp loại accept"
+    },
+    "所选文件类型与请求不符": {
+      "zh-Hans": "所选文件类型与请求不符",
+      "zh-Hant": "所選檔案型別與請求不符",
+      "en": "Selected file type does not match the request",
+      "vi": "Loại tệp đã chọn không khớp yêu cầu"
+    },
+    "所选资源不是普通文件": {
+      "zh-Hans": "所选资源不是普通文件",
+      "zh-Hant": "所選資源不是普通檔案",
+      "en": "Selected resource is not a regular file",
+      "vi": "Tài nguyên đã chọn không phải tệp thường"
+    },
+    "手动中继密钥（选填）": {
+      "zh-Hans": "手动中继密钥（选填）",
+      "zh-Hant": "手動中繼金鑰（選填）",
+      "en": "Manual relay key (optional)",
+      "vi": "Khóa chuyển tiếp thủ công (tùy chọn)"
+    },
+    "打开上传选择器失败": {
+      "zh-Hans": "打开上传选择器失败",
+      "zh-Hant": "開啟上傳選擇器失敗",
+      "en": "Failed to open upload picker",
+      "vi": "Mở bộ chọn tải lên thất bại"
+    },
+    "打开影视详情": {
+      "zh-Hans": "打开影视详情",
+      "zh-Hant": "開啟影視詳情",
+      "en": "Open title details",
+      "vi": "Mở chi tiết phim"
+    },
+    "扫码内容为空": {
+      "zh-Hans": "扫码内容为空",
+      "zh-Hant": "掃碼內容為空",
+      "en": "Scanned content is empty",
+      "vi": "Nội dung quét mã trống"
+    },
+    "扫码参数必须为对象": {
+      "zh-Hans": "扫码参数必须为对象",
+      "zh-Hant": "掃碼引數必須為物件",
+      "en": "Scan parameters must be an object",
+      "vi": "Tham số quét mã phải là đối tượng"
+    },
+    "扫码参数无效": {
+      "zh-Hans": "扫码参数无效",
+      "zh-Hant": "掃碼引數無效",
+      "en": "Invalid scan parameters",
+      "vi": "Tham số quét mã không hợp lệ"
+    },
+    "扫码或选择器正在使用，请稍后重试": {
+      "zh-Hans": "扫码或选择器正在使用，请稍后重试",
+      "zh-Hant": "掃碼或選擇器正在使用，請稍後重試",
+      "en": "Scanning or picker in use, please try again later",
+      "vi": "Quét mã hoặc bộ chọn đang được sử dụng, vui lòng thử lại sau"
+    },
+    "扫码提示必须为字符串": {
+      "zh-Hans": "扫码提示必须为字符串",
+      "zh-Hant": "掃碼提示必須為字串",
+      "en": "Scan prompt must be a string",
+      "vi": "Gợi ý quét mã phải là chuỗi"
+    },
+    "扫码提示须为1至200个字符且不能全为空白": {
+      "zh-Hans": "扫码提示须为1至200个字符且不能全为空白",
+      "zh-Hant": "掃碼提示須為1至200個字元且不能全為空白",
+      "en": "Scan prompt must be 1 to 200 characters and not all whitespace",
+      "vi": "Gợi ý quét mã phải từ 1 đến 200 ký tự và không được toàn khoảng trắng"
+    },
+    "扫码格式无效": {
+      "zh-Hans": "扫码格式无效",
+      "zh-Hant": "掃碼格式無效",
+      "en": "Invalid scan format",
+      "vi": "Định dạng quét mã không hợp lệ"
+    },
+    "扫码结果无效": {
+      "zh-Hans": "扫码结果无效",
+      "zh-Hant": "掃碼結果無效",
+      "en": "Invalid scan result",
+      "vi": "Kết quả quét mã không hợp lệ"
+    },
+    "扫码请求标识不匹配": {
+      "zh-Hans": "扫码请求标识不匹配",
+      "zh-Hant": "掃碼請求標識不匹配",
+      "en": "Scan request identifier mismatch",
+      "vi": "Định danh yêu cầu quét mã không khớp"
+    },
+    "扫码请求标识无效": {
+      "zh-Hans": "扫码请求标识无效",
+      "zh-Hant": "掃碼請求標識無效",
+      "en": "Invalid scan request identifier",
+      "vi": "Định danh yêu cầu quét mã không hợp lệ"
+    },
+    "投递时段无效": {
+      "zh-Hans": "投递时段无效",
+      "zh-Hant": "投遞時段無效",
+      "en": "Invalid delivery time window",
+      "vi": "Khung giờ gửi không hợp lệ"
+    },
+    "指定用户/群组": {
+      "zh-Hans": "指定用户/群组",
+      "zh-Hant": "指定使用者/群組",
+      "en": "Specified users/groups",
+      "vi": "Người dùng/nhóm được chỉ định"
+    },
+    "指定群组": {
+      "zh-Hans": "指定群组",
+      "zh-Hant": "指定群組",
+      "en": "Specified groups",
+      "vi": "Nhóm được chỉ định"
+    },
+    "指定群组/会话": {
+      "zh-Hans": "指定群组/会话",
+      "zh-Hant": "指定群組/會話",
+      "en": "Specified groups/conversations",
+      "vi": "Nhóm/cuộc trò chuyện được chỉ định"
+    },
+    "指定账号": {
+      "zh-Hans": "指定账号",
+      "zh-Hant": "指定帳號",
+      "en": "Specified accounts",
+      "vi": "Tài khoản được chỉ định"
+    },
+    "授权状态已变更，请刷新后重试": {
+      "zh-Hans": "授权状态已变更，请刷新后重试",
+      "zh-Hant": "授權狀態已變更，請重新整理後重試",
+      "en": "Authorization status changed, please refresh and retry",
+      "vi": "Trạng thái ủy quyền đã thay đổi, vui lòng làm mới rồi thử lại"
+    },
+    "排序已被其他端修改，请刷新后重试": {
+      "zh-Hans": "排序已被其他端修改，请刷新后重试",
+      "zh-Hant": "排序已被其他端修改，請重新整理後重試",
+      "en": "Ordering was modified on another device, please refresh and retry",
+      "vi": "Thứ tự sắp xếp đã bị thiết bị khác sửa, vui lòng làm mới rồi thử lại"
+    },
+    "推送中继服务地址": {
+      "zh-Hans": "推送中继服务地址",
+      "zh-Hant": "推送中繼服務地址",
+      "en": "Push relay service address",
+      "vi": "Địa chỉ dịch vụ chuyển tiếp thông báo đẩy"
+    },
+    "提交回执无效": {
+      "zh-Hans": "提交回执无效",
+      "zh-Hant": "提交回執無效",
+      "en": "Invalid submission receipt",
+      "vi": "Biên nhận gửi không hợp lệ"
+    },
+    "提取文件名中的特定关键词，整理重命名时通过 {{customization}} 引用。": {
+      "zh-Hans": "提取文件名中的特定关键词，整理重命名时通过 {{customization}} 引用。",
+      "zh-Hant": "提取檔名中的特定關鍵詞，整理重新命名時透過 {{customization}} 引用。",
+      "en": "Extract specific keywords from file names and reference them via {{customization}} when renaming during transfer.",
+      "vi": "Trích xuất từ khóa cụ thể trong tên tệp, khi sắp xếp đổi tên tham chiếu qua {{customization}}."
+    },
+    "插件分身创建成功": {
+      "zh-Hans": "插件分身创建成功",
+      "zh-Hant": "外掛分身建立成功",
+      "en": "Plugin clone created",
+      "vi": "Tạo bản sao plugin thành công"
+    },
+    "插件卡片": {
+      "zh-Hans": "插件卡片",
+      "zh-Hant": "外掛卡片",
+      "en": "Plugin card",
+      "vi": "Thẻ plugin"
+    },
+    "插件卡片响应格式无效": {
+      "zh-Hans": "插件卡片响应格式无效",
+      "zh-Hant": "外掛卡片響應格式無效",
+      "en": "Invalid plugin card response format",
+      "vi": "Định dạng phản hồi thẻ plugin không hợp lệ"
+    },
+    "插件卡片目录响应格式无效": {
+      "zh-Hans": "插件卡片目录响应格式无效",
+      "zh-Hant": "外掛卡片資料夾響應格式無效",
+      "en": "Invalid plugin card catalog response format",
+      "vi": "Định dạng phản hồi danh mục thẻ plugin không hợp lệ"
+    },
+    "插件宿主已释放": {
+      "zh-Hans": "插件宿主已释放",
+      "zh-Hant": "外掛宿主已釋放",
+      "en": "Plugin host released",
+      "vi": "Máy chủ plugin đã được giải phóng"
+    },
+    "插件接口响应格式异常": {
+      "zh-Hans": "插件接口响应格式异常",
+      "zh-Hant": "外掛介面響應格式異常",
+      "en": "Abnormal plugin API response format",
+      "vi": "Định dạng phản hồi giao diện plugin bất thường"
+    },
+    "插件组件读取失败": {
+      "zh-Hans": "插件组件读取失败",
+      "zh-Hant": "外掛元件讀取失敗",
+      "en": "Failed to read plugin components",
+      "vi": "Đọc thành phần plugin thất bại"
+    },
+    "插件通知与 MoviePilot 系统消息将自动推送至安卓手机状态栏。": {
+      "zh-Hans": "插件通知与 MoviePilot 系统消息将自动推送至安卓手机状态栏。",
+      "zh-Hant": "外掛通知與 MoviePilot 系統訊息將自動推送至安卓手機狀態列。",
+      "en": "Plugin notifications and MoviePilot system messages will be pushed to the Android status bar automatically.",
+      "vi": "Thông báo plugin và tin nhắn hệ thống MoviePilot sẽ tự động đẩy tới thanh trạng thái điện thoại Android."
+    },
+    "插件通知标识存储损坏": {
+      "zh-Hans": "插件通知标识存储损坏",
+      "zh-Hant": "外掛通知標識儲存損壞",
+      "en": "Plugin notification identifier storage corrupted",
+      "vi": "Lưu trữ định danh thông báo plugin bị hỏng"
+    },
+    "插件通知标识存储格式错误": {
+      "zh-Hans": "插件通知标识存储格式错误",
+      "zh-Hant": "外掛通知標識儲存格式錯誤",
+      "en": "Invalid plugin notification identifier storage format",
+      "vi": "Định dạng lưu trữ định danh thông báo plugin không hợp lệ"
+    },
+    "插件通知标识空间已满": {
+      "zh-Hans": "插件通知标识空间已满",
+      "zh-Hant": "外掛通知標識空間已滿",
+      "en": "Plugin notification identifier space full",
+      "vi": "Không gian định danh thông báo plugin đã đầy"
+    },
+    "插件面板会话已结束": {
+      "zh-Hans": "插件面板会话已结束",
+      "zh-Hant": "外掛面板會話已結束",
+      "en": "Plugin panel session ended",
+      "vi": "Phiên bảng plugin đã kết thúc"
+    },
+    "插件页面 / 弹窗": {
+      "zh-Hans": "插件页面 / 弹窗",
+      "zh-Hant": "外掛頁面 / 彈窗",
+      "en": "Plugin page / Popup",
+      "vi": "Trang plugin / Cửa sổ bật lên"
+    },
+    "搜索已安装插件…": {
+      "zh-Hans": "搜索已安装插件…",
+      "zh-Hant": "搜尋已安裝外掛…",
+      "en": "Search installed plugins…",
+      "vi": "Tìm kiếm plugin đã cài…"
+    },
+    "搜索弹幕剧集失败": {
+      "zh-Hans": "搜索弹幕剧集失败",
+      "zh-Hant": "搜尋彈幕劇集失敗",
+      "en": "Failed to search danmaku series",
+      "vi": "Tìm kiếm phim bộ danmaku thất bại"
+    },
+    "播放器未接收分片": {
+      "zh-Hans": "播放器未接收分片",
+      "zh-Hant": "播放器未接收分片",
+      "en": "Player did not receive segments",
+      "vi": "Trình phát chưa nhận phân đoạn"
+    },
+    "播放请求已替换": {
+      "zh-Hans": "播放请求已替换",
+      "zh-Hant": "播放請求已替換",
+      "en": "Playback request replaced",
+      "vi": "Yêu cầu phát đã bị thay thế"
+    },
+    "操作用户": {
+      "zh-Hans": "操作用户",
+      "zh-Hant": "操作使用者",
+      "en": "Operator",
+      "vi": "Người dùng thao tác"
+    },
+    "支持插件专属卡片、声明式自定义布局、运行态实时组件与快捷入口": {
+      "zh-Hans": "支持插件专属卡片、声明式自定义布局、运行态实时组件与快捷入口",
+      "zh-Hant": "支援外掛專屬卡片、宣告式自定義佈局、執行態實時元件與快捷入口",
+      "en": "Supports plugin-specific cards, declarative custom layouts, live runtime components and quick entries",
+      "vi": "Hỗ trợ thẻ riêng của plugin, bố cục tùy chỉnh khai báo, thành phần thời gian chạy trực tiếp và lối vào nhanh"
+    },
+    "放送日期": {
+      "zh-Hans": "放送日期",
+      "zh-Hant": "放送日期",
+      "en": "Air date",
+      "vi": "Ngày phát sóng"
+    },
+    "数据已过期，请打开应用刷新": {
+      "zh-Hans": "数据已过期，请打开应用刷新",
+      "zh-Hant": "資料已過期，請開啟應用重新整理",
+      "en": "Data expired, please open the app to refresh",
+      "vi": "Dữ liệu đã hết hạn, vui lòng mở ứng dụng để làm mới"
+    },
+    "整理历史响应格式无效": {
+      "zh-Hans": "整理历史响应格式无效",
+      "zh-Hant": "整理歷史響應格式無效",
+      "en": "Invalid transfer history response format",
+      "vi": "Định dạng phản hồi lịch sử sắp xếp không hợp lệ"
+    },
+    "整理历史响应格式无效或会话已切换": {
+      "zh-Hans": "整理历史响应格式无效或会话已切换",
+      "zh-Hant": "整理歷史響應格式無效或會話已切換",
+      "en": "Invalid transfer history response format or session switched",
+      "vi": "Định dạng phản hồi lịch sử sắp xếp không hợp lệ hoặc phiên đã chuyển"
+    },
+    "整理屏蔽词": {
+      "zh-Hans": "整理屏蔽词",
+      "zh-Hant": "整理遮蔽詞",
+      "en": "Transfer block words",
+      "vi": "Từ chặn sắp xếp"
+    },
+    "整理方式无效": {
+      "zh-Hans": "整理方式无效",
+      "zh-Hant": "整理方式無效",
+      "en": "Invalid transfer method",
+      "vi": "Cách sắp xếp không hợp lệ"
+    },
+    "整理方式读取失败": {
+      "zh-Hans": "整理方式读取失败",
+      "zh-Hant": "整理方式讀取失敗",
+      "en": "Failed to read transfer method",
+      "vi": "Đọc cách sắp xếp thất bại"
+    },
+    "文件名称与提供者媒体类型冲突": {
+      "zh-Hans": "文件名称与提供者媒体类型冲突",
+      "zh-Hant": "檔名稱與提供者媒體型別衝突",
+      "en": "File name conflicts with provider media type",
+      "vi": "Tên tệp xung đột với loại media của nhà cung cấp"
+    },
+    "文件在完整读取前结束": {
+      "zh-Hans": "文件在完整读取前结束",
+      "zh-Hant": "檔案在完整讀取前結束",
+      "en": "File ended before being fully read",
+      "vi": "Tệp kết thúc trước khi đọc đầy đủ"
+    },
+    "文件大小在读取时发生变化": {
+      "zh-Hans": "文件大小在读取时发生变化",
+      "zh-Hant": "檔案大小在讀取時發生變化",
+      "en": "File size changed while reading",
+      "vi": "Kích thước tệp thay đổi khi đọc"
+    },
+    "文件格式与名称扩展名不一致": {
+      "zh-Hans": "文件格式与名称扩展名不一致",
+      "zh-Hant": "檔案格式與名稱副檔名不一致",
+      "en": "File format does not match name extension",
+      "vi": "Định dạng tệp không nhất quán với phần mở rộng tên"
+    },
+    "文件类型过滤超出系统范围": {
+      "zh-Hans": "文件类型过滤超出系统范围",
+      "zh-Hant": "檔案型別過濾超出系統範圍",
+      "en": "File type filter exceeds system scope",
+      "vi": "Lọc loại tệp vượt phạm vi hệ thống"
+    },
+    "文件读取没有进展": {
+      "zh-Hans": "文件读取没有进展",
+      "zh-Hant": "檔案讀取沒有進展",
+      "en": "File reading made no progress",
+      "vi": "Đọc tệp không tiến triển"
+    },
+    "文件超过 15 MiB 字节上限": {
+      "zh-Hans": "文件超过 15 MiB 字节上限",
+      "zh-Hant": "檔案超過 15 MiB 位元組上限",
+      "en": "File exceeds the 15 MiB limit",
+      "vi": "Tệp vượt giới hạn 15 MiB"
+    },
+    "文件路径为空": {
+      "zh-Hans": "文件路径为空",
+      "zh-Hant": "檔案路徑為空",
+      "en": "File path is empty",
+      "vi": "Đường dẫn tệp trống"
+    },
+    "文件长度在读取时发生变化": {
+      "zh-Hans": "文件长度在读取时发生变化",
+      "zh-Hant": "檔案長度在讀取時發生變化",
+      "en": "File length changed while reading",
+      "vi": "Độ dài tệp thay đổi khi đọc"
+    },
+    "文件长度无效": {
+      "zh-Hans": "文件长度无效",
+      "zh-Hant": "檔案長度無效",
+      "en": "Invalid file length",
+      "vi": "Độ dài tệp không hợp lệ"
+    },
+    "文件长度校验失败": {
+      "zh-Hans": "文件长度校验失败",
+      "zh-Hant": "檔案長度校驗失敗",
+      "en": "File length verification failed",
+      "vi": "Xác minh độ dài tệp thất bại"
+    },
+    "无效列表": {
+      "zh-Hans": "无效列表",
+      "zh-Hant": "無效列表",
+      "en": "Invalid list",
+      "vi": "Danh sách không hợp lệ"
+    },
+    "无效开关": {
+      "zh-Hans": "无效开关",
+      "zh-Hant": "無效開關",
+      "en": "Invalid switch",
+      "vi": "Công tắc không hợp lệ"
+    },
+    "无效整数": {
+      "zh-Hans": "无效整数",
+      "zh-Hant": "無效整數",
+      "en": "Invalid integer",
+      "vi": "Số nguyên không hợp lệ"
+    },
+    "无效本地日期时间": {
+      "zh-Hans": "无效本地日期时间",
+      "zh-Hant": "無效本地日期時間",
+      "en": "Invalid local date/time",
+      "vi": "Ngày giờ địa phương không hợp lệ"
+    },
+    "无效模块配置": {
+      "zh-Hans": "无效模块配置",
+      "zh-Hant": "無效模組配置",
+      "en": "Invalid module configuration",
+      "vi": "Cấu hình mô-đun không hợp lệ"
+    },
+    "无效的 GitHub 令牌长度": {
+      "zh-Hans": "无效的 GitHub 令牌长度",
+      "zh-Hant": "無效的 GitHub 令牌長度",
+      "en": "Invalid GitHub token length",
+      "vi": "Độ dài token GitHub không hợp lệ"
+    },
+    "无效的 GitHub 授权会话": {
+      "zh-Hans": "无效的 GitHub 授权会话",
+      "zh-Hant": "無效的 GitHub 授權會話",
+      "en": "Invalid GitHub authorization session",
+      "vi": "Phiên ủy quyền GitHub không hợp lệ"
+    },
+    "无效的 GitHub 授权回执": {
+      "zh-Hans": "无效的 GitHub 授权回执",
+      "zh-Hant": "無效的 GitHub 授權回執",
+      "en": "Invalid GitHub authorization receipt",
+      "vi": "Biên nhận ủy quyền GitHub không hợp lệ"
+    },
+    "无效的 GitHub 授权状态": {
+      "zh-Hans": "无效的 GitHub 授权状态",
+      "zh-Hant": "無效的 GitHub 授權狀態",
+      "en": "Invalid GitHub authorization status",
+      "vi": "Trạng thái ủy quyền GitHub không hợp lệ"
+    },
+    "无效的 GitHub 设备授权信息": {
+      "zh-Hans": "无效的 GitHub 设备授权信息",
+      "zh-Hant": "無效的 GitHub 裝置授權資訊",
+      "en": "Invalid GitHub device authorization information",
+      "vi": "Thông tin ủy quyền thiết bị GitHub không hợp lệ"
+    },
+    "无效的本地字幕路径": {
+      "zh-Hans": "无效的本地字幕路径",
+      "zh-Hant": "無效的本地字幕路徑",
+      "en": "Invalid local subtitle path",
+      "vi": "Đường dẫn phụ đề cục bộ không hợp lệ"
+    },
+    "无效策略": {
+      "zh-Hans": "无效策略",
+      "zh-Hant": "無效策略",
+      "en": "Invalid policy",
+      "vi": "Chính sách không hợp lệ"
+    },
+    "无效设置": {
+      "zh-Hans": "无效设置",
+      "zh-Hant": "無效設定",
+      "en": "Invalid settings",
+      "vi": "Cài đặt không hợp lệ"
+    },
+    "无效选项": {
+      "zh-Hans": "无效选项",
+      "zh-Hant": "無效選項",
+      "en": "Invalid option",
+      "vi": "Tùy chọn không hợp lệ"
+    },
+    "无效页数": {
+      "zh-Hans": "无效页数",
+      "zh-Hant": "無效頁數",
+      "en": "Invalid page count",
+      "vi": "Số trang không hợp lệ"
+    },
+    "无法保存登录状态，请重试": {
+      "zh-Hans": "无法保存登录状态，请重试",
+      "zh-Hant": "無法儲存登入狀態，請重試",
+      "en": "Cannot save login state, please retry",
+      "vi": "Không thể lưu trạng thái đăng nhập, vui lòng thử lại"
+    },
+    "无法创建外挂字幕缓存目录": {
+      "zh-Hans": "无法创建外挂字幕缓存目录",
+      "zh-Hant": "無法建立外掛字幕快取資料夾",
+      "en": "Cannot create external subtitle cache folder",
+      "vi": "Không thể tạo thư mục bộ nhớ đệm phụ đề ngoài"
+    },
+    "无法启动扫码": {
+      "zh-Hans": "无法启动扫码",
+      "zh-Hant": "無法啟動掃碼",
+      "en": "Cannot start scanning",
+      "vi": "Không thể khởi động quét mã"
+    },
+    "无法处理扫码图像": {
+      "zh-Hans": "无法处理扫码图像",
+      "zh-Hant": "無法處理掃碼影象",
+      "en": "Cannot process scanned image",
+      "vi": "Không thể xử lý hình ảnh quét mã"
+    },
+    "无法恢复该按钮操作": {
+      "zh-Hans": "无法恢复该按钮操作",
+      "zh-Hant": "無法恢復該按鈕操作",
+      "en": "Cannot restore this button action",
+      "vi": "Không thể khôi phục thao tác nút này"
+    },
+    "无法打开所选文件": {
+      "zh-Hans": "无法打开所选文件",
+      "zh-Hant": "無法開啟所選檔案",
+      "en": "Cannot open selected file",
+      "vi": "Không thể mở tệp đã chọn"
+    },
+    "无法激活系统媒体会话": {
+      "zh-Hans": "无法激活系统媒体会话",
+      "zh-Hant": "無法啟用系統媒體會話",
+      "en": "Cannot activate system media session",
+      "vi": "Không thể kích hoạt phiên media hệ thống"
+    },
+    "无法申请相机权限": {
+      "zh-Hans": "无法申请相机权限",
+      "zh-Hant": "無法申請相機許可權",
+      "en": "Cannot request camera permission",
+      "vi": "Không thể xin quyền máy ảnh"
+    },
+    "无法获取准确的文件大小": {
+      "zh-Hans": "无法获取准确的文件大小",
+      "zh-Hant": "無法獲取準確的檔案大小",
+      "en": "Cannot get exact file size",
+      "vi": "Không thể lấy kích thước tệp chính xác"
+    },
+    "无法获取所选媒体的准确元数据": {
+      "zh-Hans": "无法获取所选媒体的准确元数据",
+      "zh-Hant": "無法獲取所選媒體的準確後設資料",
+      "en": "Cannot get exact metadata of selected media",
+      "vi": "Không thể lấy siêu dữ liệu chính xác của media đã chọn"
+    },
+    "无法获取拍摄格式扩展名": {
+      "zh-Hans": "无法获取拍摄格式扩展名",
+      "zh-Hant": "無法獲取拍攝格式副檔名",
+      "en": "Cannot get capture format extension",
+      "vi": "Không thể lấy phần mở rộng định dạng chụp"
+    },
+    "无法获取播放缓存目录": {
+      "zh-Hans": "无法获取播放缓存目录",
+      "zh-Hant": "無法獲取播放快取資料夾",
+      "en": "Cannot get playback cache folder",
+      "vi": "Không thể lấy thư mục bộ nhớ đệm phát"
+    },
+    "无法获取文件名称": {
+      "zh-Hans": "无法获取文件名称",
+      "zh-Hant": "無法獲取檔名稱",
+      "en": "Cannot get file name",
+      "vi": "Không thể lấy tên tệp"
+    },
+    "无法读取会话能力": {
+      "zh-Hans": "无法读取会话能力",
+      "zh-Hant": "無法讀取會話能力",
+      "en": "Cannot read session capabilities",
+      "vi": "Không thể đọc năng lực phiên"
+    },
+    "无法读取会话记录": {
+      "zh-Hans": "无法读取会话记录",
+      "zh-Hant": "無法讀取會話記錄",
+      "en": "Cannot read session history",
+      "vi": "Không thể đọc lịch sử phiên"
+    },
+    "无法读取发布信息": {
+      "zh-Hans": "无法读取发布信息",
+      "zh-Hant": "無法讀取釋出資訊",
+      "en": "Cannot read release information",
+      "vi": "Không thể đọc thông tin phát hành"
+    },
+    "无法读取媒体图片格式": {
+      "zh-Hans": "无法读取媒体图片格式",
+      "zh-Hant": "無法讀取媒體圖片格式",
+      "en": "Cannot read media image format",
+      "vi": "Không thể đọc định dạng hình ảnh media"
+    },
+    "无法读取媒体视频格式": {
+      "zh-Hans": "无法读取媒体视频格式",
+      "zh-Hant": "無法讀取媒體影片格式",
+      "en": "Cannot read media video format",
+      "vi": "Không thể đọc định dạng video media"
+    },
+    "无法读取所选文件": {
+      "zh-Hans": "无法读取所选文件",
+      "zh-Hant": "無法讀取所選檔案",
+      "en": "Cannot read selected file",
+      "vi": "Không thể đọc tệp đã chọn"
+    },
+    "无法读取认证事务标记，请重试清理": {
+      "zh-Hans": "无法读取认证事务标记，请重试清理",
+      "zh-Hant": "無法讀取認證事務標記，請重試清理",
+      "en": "Cannot read authentication transaction marker, please retry cleanup",
+      "vi": "Không thể đọc dấu giao dịch xác thực, vui lòng thử dọn dẹp lại"
+    },
+    "无法配置扫码相机": {
+      "zh-Hans": "无法配置扫码相机",
+      "zh-Hant": "無法配置掃碼相機",
+      "en": "Cannot configure scanning camera",
+      "vi": "Không thể cấu hình máy ảnh quét mã"
+    },
+    "日历响应格式无效": {
+      "zh-Hans": "日历响应格式无效",
+      "zh-Hant": "日曆響應格式無效",
+      "en": "Invalid calendar response format",
+      "vi": "Định dạng phản hồi lịch không hợp lệ"
+    },
+    "日历所属会话已变更": {
+      "zh-Hans": "日历所属会话已变更",
+      "zh-Hant": "日曆所屬會話已變更",
+      "en": "Calendar session changed",
+      "vi": "Phiên của lịch đã thay đổi"
+    },
+    "日本": {
+      "zh-Hans": "日本",
+      "zh-Hant": "日本",
+      "en": "Japan",
+      "vi": "Nhật Bản"
+    },
+    "旧版插件仪表盘响应格式无效": {
+      "zh-Hans": "旧版插件仪表盘响应格式无效",
+      "zh-Hant": "舊版外掛儀表板響應格式無效",
+      "en": "Invalid legacy plugin dashboard response format",
+      "vi": "Định dạng phản hồi bảng điều khiển plugin cũ không hợp lệ"
+    },
+    "智能助手历史版本确认无效，请重新打开会话记录。": {
+      "zh-Hans": "智能助手历史版本确认无效，请重新打开会话记录。",
+      "zh-Hant": "智慧助手歷史版本確認無效，請重新開啟會話記錄。",
+      "en": "AI assistant history version confirmation invalid, please reopen session history.",
+      "vi": "Xác nhận phiên bản lịch sử trợ lý AI không hợp lệ, vui lòng mở lại lịch sử phiên."
+    },
+    "智能助手响应格式无效，已停止接收本次回复。": {
+      "zh-Hans": "智能助手响应格式无效，已停止接收本次回复。",
+      "zh-Hant": "智慧助手響應格式無效，已停止接收本次回覆。",
+      "en": "AI assistant response format invalid, stopped receiving this reply.",
+      "vi": "Định dạng phản hồi trợ lý AI không hợp lệ, đã dừng nhận trả lời này."
+    },
+    "智能助手请求中断，请检查网络或服务端状态。": {
+      "zh-Hans": "智能助手请求中断，请检查网络或服务端状态。",
+      "zh-Hant": "智慧助手請求中斷，請檢查網路或服務端狀態。",
+      "en": "AI assistant request interrupted, please check network or server status.",
+      "vi": "Yêu cầu trợ lý AI bị gián đoạn, vui lòng kiểm tra mạng hoặc trạng thái máy chủ."
+    },
+    "智能助手请求未能启动，请重试。": {
+      "zh-Hans": "智能助手请求未能启动，请重试。",
+      "zh-Hant": "智慧助手請求未能啟動，請重試。",
+      "en": "AI assistant request failed to start, please retry.",
+      "vi": "Yêu cầu trợ lý AI không khởi động được, vui lòng thử lại."
+    },
+    "智能助手返回了非流式响应，请重新打开会话记录。": {
+      "zh-Hans": "智能助手返回了非流式响应，请重新打开会话记录。",
+      "zh-Hant": "智慧助手返回了非流式響應，請重新開啟會話記錄。",
+      "en": "AI assistant returned a non-streaming response, please reopen session history.",
+      "vi": "Trợ lý AI trả về phản hồi không phát trực tiếp, vui lòng mở lại lịch sử phiên."
+    },
+    "暂无已注册的后台定时服务": {
+      "zh-Hans": "暂无已注册的后台定时服务",
+      "zh-Hant": "暫無已註冊的後臺定時服務",
+      "en": "No registered background scheduled services yet",
+      "vi": "Hiện chưa có dịch vụ định kỳ nền đã đăng ký"
+    },
+    "暂时无法读取当前账号的小组件数据，请打开应用刷新": {
+      "zh-Hans": "暂时无法读取当前账号的小组件数据，请打开应用刷新",
+      "zh-Hant": "暫時無法讀取當前帳號的小組件資料，請開啟應用重新整理",
+      "en": "Cannot read current account widget data for now, please open the app to refresh",
+      "vi": "Tạm thời không thể đọc dữ liệu widget của tài khoản hiện tại, vui lòng mở ứng dụng để làm mới"
+    },
+    "最新上线": {
+      "zh-Hans": "最新上线",
+      "zh-Hant": "最新上線",
+      "en": "New releases",
+      "vi": "Mới ra mắt"
+    },
+    "服务器未返回可验证的用户权限。": {
+      "zh-Hans": "服务器未返回可验证的用户权限。",
+      "zh-Hant": "伺服器未返回可驗證的使用者許可權。",
+      "en": "Server did not return verifiable user permissions.",
+      "vi": "Máy chủ không trả về quyền người dùng có thể xác minh."
+    },
+    "服务器未返回可验证的用户权限，请重试。": {
+      "zh-Hans": "服务器未返回可验证的用户权限，请重试。",
+      "zh-Hant": "伺服器未返回可驗證的使用者許可權，請重試。",
+      "en": "Server did not return verifiable user permissions, please retry.",
+      "vi": "Máy chủ không trả về quyền người dùng có thể xác minh, vui lòng thử lại."
+    },
+    "服务器未返回有效访问令牌": {
+      "zh-Hans": "服务器未返回有效访问令牌",
+      "zh-Hant": "伺服器未返回有效訪問令牌",
+      "en": "Server did not return a valid access token",
+      "vi": "Máy chủ không trả về token truy cập hợp lệ"
+    },
+    "服务器返回的用户功能权限格式无效。": {
+      "zh-Hans": "服务器返回的用户功能权限格式无效。",
+      "zh-Hant": "伺服器返回的使用者功能許可權格式無效。",
+      "en": "Invalid user feature permission format returned by server.",
+      "vi": "Định dạng quyền tính năng người dùng máy chủ trả về không hợp lệ."
+    },
+    "服务器返回的用户权限格式无效。": {
+      "zh-Hans": "服务器返回的用户权限格式无效。",
+      "zh-Hant": "伺服器返回的使用者許可權格式無效。",
+      "en": "Invalid user permission format returned by server.",
+      "vi": "Định dạng quyền người dùng máy chủ trả về không hợp lệ."
+    },
+    "服务器返回的用户权限格式无效，请重试。": {
+      "zh-Hans": "服务器返回的用户权限格式无效，请重试。",
+      "zh-Hant": "伺服器返回的使用者許可權格式無效，請重試。",
+      "en": "Invalid user permission format returned by server, please retry.",
+      "vi": "Định dạng quyền người dùng máy chủ trả về không hợp lệ, vui lòng thử lại."
+    },
+    "服务地址不允许内嵌用户名或密码": {
+      "zh-Hans": "服务地址不允许内嵌用户名或密码",
+      "zh-Hant": "服務地址不允許內嵌使用者名稱或密碼",
+      "en": "Service address must not embed username or password",
+      "vi": "Địa chỉ dịch vụ không được nhúng tên người dùng hoặc mật khẩu"
+    },
+    "服务地址不能为空": {
+      "zh-Hans": "服务地址不能为空",
+      "zh-Hant": "服務地址不能為空",
+      "en": "Service address must not be empty",
+      "vi": "Địa chỉ dịch vụ không được trống"
+    },
+    "服务地址无效": {
+      "zh-Hans": "服务地址无效",
+      "zh-Hant": "服務地址無效",
+      "en": "Invalid service address",
+      "vi": "Địa chỉ dịch vụ không hợp lệ"
+    },
+    "服务地址格式无效，请检查后重试。": {
+      "zh-Hans": "服务地址格式无效，请检查后重试。",
+      "zh-Hant": "服務地址格式無效，請檢查後重試。",
+      "en": "Invalid service address format, please check and retry.",
+      "vi": "Định dạng địa chỉ dịch vụ không hợp lệ, vui lòng kiểm tra rồi thử lại."
+    },
+    "服务快照损坏": {
+      "zh-Hans": "服务快照损坏",
+      "zh-Hant": "服務快照損壞",
+      "en": "Service snapshot corrupted",
+      "vi": "Ảnh chụp dịch vụ bị hỏng"
+    },
+    "服务未确认会话版本": {
+      "zh-Hans": "服务未确认会话版本",
+      "zh-Hant": "服務未確認會話版本",
+      "en": "Service did not confirm session version",
+      "vi": "Dịch vụ chưa xác nhận phiên bản phiên"
+    },
+    "未收到任务操作回执": {
+      "zh-Hans": "未收到任务操作回执",
+      "zh-Hant": "未收到任務操作回執",
+      "en": "Task operation receipt not received",
+      "vi": "Chưa nhận biên nhận thao tác tác vụ"
+    },
+    "未能保存全部设置，请重试": {
+      "zh-Hans": "未能保存全部设置，请重试",
+      "zh-Hant": "未能儲存全部設定，請重試",
+      "en": "Could not save all settings, please retry",
+      "vi": "Chưa lưu được toàn bộ cài đặt, vui lòng thử lại"
+    },
+    "未能保存设置": {
+      "zh-Hans": "未能保存设置",
+      "zh-Hant": "未能儲存設定",
+      "en": "Could not save settings",
+      "vi": "Chưa lưu được cài đặt"
+    },
+    "未能发现 Cloudflare Access OAuth 元数据，请确认服务已开启 Cloudflare Access OAuth": {
+      "zh-Hans": "未能发现 Cloudflare Access OAuth 元数据，请确认服务已开启 Cloudflare Access OAuth",
+      "zh-Hant": "未能發現 Cloudflare Access OAuth 後設資料，請確認服務已開啟 Cloudflare Access OAuth",
+      "en": "Could not discover Cloudflare Access OAuth metadata, please confirm the service has Cloudflare Access OAuth enabled",
+      "vi": "Chưa tìm thấy siêu dữ liệu Cloudflare Access OAuth, vui lòng xác nhận dịch vụ đã bật Cloudflare Access OAuth"
+    },
+    "未能确认会话版本，消息未发送。": {
+      "zh-Hans": "未能确认会话版本，消息未发送。",
+      "zh-Hant": "未能確認會話版本，訊息未傳送。",
+      "en": "Could not confirm session version, message not sent.",
+      "vi": "Chưa xác nhận được phiên bản phiên, tin nhắn chưa gửi."
+    },
+    "未获取到系统模块列表": {
+      "zh-Hans": "未获取到系统模块列表",
+      "zh-Hant": "未獲取到系統模組列表",
+      "en": "System module list not obtained",
+      "vi": "Chưa lấy được danh sách mô-đun hệ thống"
+    },
+    "未识别到可用推荐名称": {
+      "zh-Hans": "未识别到可用推荐名称",
+      "zh-Hant": "未識別到可用推薦名稱",
+      "en": "No usable recommended name recognized",
+      "vi": "Chưa nhận diện được tên đề xuất khả dụng"
+    },
+    "未读取到高级设置": {
+      "zh-Hans": "未读取到高级设置",
+      "zh-Hant": "未讀取到高階設定",
+      "en": "Advanced settings not read",
+      "vi": "Chưa đọc được cài đặt nâng cao"
+    },
+    "未读取发送时间": {
+      "zh-Hans": "未读取发送时间",
+      "zh-Hant": "未讀取傳送時間",
+      "en": "Send time not read",
+      "vi": "Chưa đọc thời gian gửi"
+    },
+    "未读取通知范围": {
+      "zh-Hans": "未读取通知范围",
+      "zh-Hant": "未讀取通知範圍",
+      "en": "Notification scope not read",
+      "vi": "Chưa đọc phạm vi thông báo"
+    },
+    "本地外挂字幕文件不存在或为空": {
+      "zh-Hans": "本地外挂字幕文件不存在或为空",
+      "zh-Hant": "本地外掛字幕檔案不存在或為空",
+      "en": "Local external subtitle file missing or empty",
+      "vi": "Tệp phụ đề ngoài cục bộ không tồn tại hoặc trống"
+    },
+    "本地外挂字幕超出 64MB 上限": {
+      "zh-Hans": "本地外挂字幕超出 64MB 上限",
+      "zh-Hant": "本地外掛字幕超出 64MB 上限",
+      "en": "Local external subtitle exceeds the 64MB limit",
+      "vi": "Phụ đề ngoài cục bộ vượt giới hạn 64MB"
+    },
+    "本地插件": {
+      "zh-Hans": "本地插件",
+      "zh-Hant": "本地外掛",
+      "en": "Local plugin",
+      "vi": "Plugin cục bộ"
+    },
+    "机器人 API Key": {
+      "zh-Hans": "机器人 API Key",
+      "zh-Hant": "機器人 API Key",
+      "en": "Bot API Key",
+      "vi": "API Key bot"
+    },
+    "机器人 Secret": {
+      "zh-Hans": "机器人 Secret",
+      "zh-Hant": "機器人 Secret",
+      "en": "Bot Secret",
+      "vi": "Secret bot"
+    },
+    "桌面会话读闸尚未完成提交": {
+      "zh-Hans": "桌面会话读闸尚未完成提交",
+      "zh-Hant": "桌面會話讀閘尚未完成提交",
+      "en": "Home screen session read gate has not finished committing",
+      "vi": "Cổng đọc phiên màn hình chính chưa hoàn tất gửi"
+    },
+    "检测到 Cloudflare Access 网关拦截，请先完成 Cloudflare Access 认证。": {
+      "zh-Hans": "检测到 Cloudflare Access 网关拦截，请先完成 Cloudflare Access 认证。",
+      "zh-Hant": "檢測到 Cloudflare Access 閘道器攔截，請先完成 Cloudflare Access 認證。",
+      "en": "Cloudflare Access gateway interception detected, please complete Cloudflare Access authentication first.",
+      "vi": "Phát hiện cổng Cloudflare Access chặn, vui lòng hoàn tất xác thực Cloudflare Access trước."
+    },
+    "检测到 Cloudflare Access 网关拦截，请先点击下方「通过 Cloudflare Access 认证」": {
+      "zh-Hans": "检测到 Cloudflare Access 网关拦截，请先点击下方「通过 Cloudflare Access 认证」",
+      "zh-Hant": "檢測到 Cloudflare Access 閘道器攔截，請先點選下方「透過 Cloudflare Access 認證」",
+      "en": "Cloudflare Access gateway interception detected, please tap “Authenticate via Cloudflare Access” below first",
+      "vi": "Phát hiện cổng Cloudflare Access chặn, vui lòng chạm “Xác thực qua Cloudflare Access” bên dưới trước"
+    },
+    "模块检测响应解析失败": {
+      "zh-Hans": "模块检测响应解析失败",
+      "zh-Hant": "模組檢測響應解析失敗",
+      "en": "Failed to parse module test response",
+      "vi": "Phân tích phản hồi kiểm tra mô-đun thất bại"
+    },
+    "模块目录已变化": {
+      "zh-Hans": "模块目录已变化",
+      "zh-Hant": "模組資料夾已變化",
+      "en": "Module catalog changed",
+      "vi": "Danh mục mô-đun đã thay đổi"
+    },
+    "模块配置异常": {
+      "zh-Hans": "模块配置异常",
+      "zh-Hant": "模組配置異常",
+      "en": "Abnormal module configuration",
+      "vi": "Cấu hình mô-đun bất thường"
+    },
+    "欧美": {
+      "zh-Hans": "欧美",
+      "zh-Hant": "歐美",
+      "en": "Western",
+      "vi": "Âu Mỹ"
+    },
+    "正在加载服务端网络测试目标…": {
+      "zh-Hans": "正在加载服务端网络测试目标…",
+      "zh-Hant": "正在載入服務端網路測試目標…",
+      "en": "Loading server network test targets…",
+      "vi": "Đang tải mục tiêu kiểm tra mạng phía máy chủ…"
+    },
+    "此上传入口不支持选择目录或保存文件": {
+      "zh-Hans": "此上传入口不支持选择目录或保存文件",
+      "zh-Hant": "此上傳入口不支援選擇資料夾或儲存檔案",
+      "en": "This upload entry does not support choosing folders or saving files",
+      "vi": "Cổng tải lên này không hỗ trợ chọn thư mục hoặc lưu tệp"
+    },
+    "每行输入一个屏蔽关键词或正则": {
+      "zh-Hans": "每行输入一个屏蔽关键词或正则",
+      "zh-Hant": "每行輸入一個遮蔽關鍵詞或正則",
+      "en": "Enter one block keyword or regex per line",
+      "vi": "Mỗi dòng nhập một từ khóa chặn hoặc biểu thức chính quy"
+    },
+    "每行输入一个待提取占位符关键词或正则": {
+      "zh-Hans": "每行输入一个待提取占位符关键词或正则",
+      "zh-Hant": "每行輸入一個待提取佔位符關鍵詞或正則",
+      "en": "Enter one placeholder keyword or regex to extract per line",
+      "vi": "Mỗi dòng nhập một từ khóa phần giữ chỗ cần trích xuất hoặc biểu thức chính quy"
+    },
+    "每行输入一条剧集识别正则（含命名分组）": {
+      "zh-Hans": "每行输入一条剧集识别正则（含命名分组）",
+      "zh-Hant": "每行輸入一條劇集識別正則（含命名分組）",
+      "en": "Enter one series recognition regex per line (with named groups)",
+      "vi": "Mỗi dòng nhập một biểu thức chính quy nhận diện phim bộ (gồm nhóm đặt tên)"
+    },
+    "没有可交接的外部播放流": {
+      "zh-Hans": "没有可交接的外部播放流",
+      "zh-Hant": "沒有可交接的外部播放流",
+      "en": "No external playback stream to hand off",
+      "vi": "Không có luồng phát bên ngoài để bàn giao"
+    },
+    "流式轮次无效": {
+      "zh-Hans": "流式轮次无效",
+      "zh-Hant": "流式輪次無效",
+      "en": "Invalid streaming turn",
+      "vi": "Lượt phát trực tiếp không hợp lệ"
+    },
+    "流量或计划任务统计响应格式无效": {
+      "zh-Hans": "流量或计划任务统计响应格式无效",
+      "zh-Hant": "流量或計劃任務統計響應格式無效",
+      "en": "Invalid traffic or scheduled task stats response format",
+      "vi": "Định dạng phản hồi thống kê lưu lượng hoặc tác vụ kế hoạch không hợp lệ"
+    },
+    "测试响应格式异常": {
+      "zh-Hans": "测试响应格式异常",
+      "zh-Hant": "測試響應格式異常",
+      "en": "Abnormal test response format",
+      "vi": "Định dạng phản hồi kiểm tra bất thường"
+    },
+    "测试弹幕服务连接失败": {
+      "zh-Hans": "测试弹幕服务连接失败",
+      "zh-Hant": "測試彈幕服務連線失敗",
+      "en": "Failed to test danmaku service connection",
+      "vi": "Kiểm tra kết nối dịch vụ danmaku thất bại"
+    },
+    "浏览器推送": {
+      "zh-Hans": "浏览器推送",
+      "zh-Hant": "瀏覽器推送",
+      "en": "Browser push",
+      "vi": "Thông báo đẩy trình duyệt"
+    },
+    "消息映射无效": {
+      "zh-Hans": "消息映射无效",
+      "zh-Hant": "訊息對映無效",
+      "en": "Invalid message mapping",
+      "vi": "Ánh xạ tin nhắn không hợp lệ"
+    },
+    "消息附带详情链接": {
+      "zh-Hans": "消息附带详情链接",
+      "zh-Hant": "訊息附帶詳情連結",
+      "en": "Message includes detail link",
+      "vi": "Tin nhắn kèm liên kết chi tiết"
+    },
+    "清空弹幕缓存回执格式异常": {
+      "zh-Hans": "清空弹幕缓存回执格式异常",
+      "zh-Hant": "清空彈幕快取回執格式異常",
+      "en": "Abnormal danmaku cache clear receipt format",
+      "vi": "Định dạng biên nhận xóa bộ nhớ đệm danmaku bất thường"
+    },
+    "清空弹幕缓存失败": {
+      "zh-Hans": "清空弹幕缓存失败",
+      "zh-Hant": "清空彈幕快取失敗",
+      "en": "Failed to clear danmaku cache",
+      "vi": "Xóa bộ nhớ đệm danmaku thất bại"
+    },
+    "渠道修订号无效": {
+      "zh-Hans": "渠道修订号无效",
+      "zh-Hant": "頻道修訂號無效",
+      "en": "Invalid channel revision",
+      "vi": "Số sửa đổi kênh không hợp lệ"
+    },
+    "渠道可编辑字段无效": {
+      "zh-Hans": "渠道可编辑字段无效",
+      "zh-Hant": "頻道可編輯欄位無效",
+      "en": "Invalid editable channel field",
+      "vi": "Trường kênh có thể chỉnh sửa không hợp lệ"
+    },
+    "渠道标识或状态无效": {
+      "zh-Hans": "渠道标识或状态无效",
+      "zh-Hant": "頻道標識或狀態無效",
+      "en": "Invalid channel identifier or status",
+      "vi": "Định danh hoặc trạng thái kênh không hợp lệ"
+    },
+    "渠道标识重复或与连接不匹配": {
+      "zh-Hans": "渠道标识重复或与连接不匹配",
+      "zh-Hant": "頻道標識重複或與連線不匹配",
+      "en": "Channel identifier duplicated or does not match connection",
+      "vi": "Định danh kênh bị trùng hoặc không khớp kết nối"
+    },
+    "渠道管理响应格式无效": {
+      "zh-Hans": "渠道管理响应格式无效",
+      "zh-Hant": "頻道管理響應格式無效",
+      "en": "Invalid channel management response format",
+      "vi": "Định dạng phản hồi quản lý kênh không hợp lệ"
+    },
+    "渠道规则类型无效": {
+      "zh-Hans": "渠道规则类型无效",
+      "zh-Hant": "頻道規則型別無效",
+      "en": "Invalid channel rule type",
+      "vi": "Loại quy tắc kênh không hợp lệ"
+    },
+    "渠道设置列表无效": {
+      "zh-Hans": "渠道设置列表无效",
+      "zh-Hant": "頻道設定列表無效",
+      "en": "Invalid channel settings list",
+      "vi": "Danh sách cài đặt kênh không hợp lệ"
+    },
+    "渠道设置项无效": {
+      "zh-Hans": "渠道设置项无效",
+      "zh-Hant": "頻道設定項無效",
+      "en": "Invalid channel setting item",
+      "vi": "Mục cài đặt kênh không hợp lệ"
+    },
+    "渠道选项格式无效": {
+      "zh-Hans": "渠道选项格式无效",
+      "zh-Hant": "頻道選項格式無效",
+      "en": "Invalid channel option format",
+      "vi": "Định dạng tùy chọn kênh không hợp lệ"
+    },
+    "温度超出范围": {
+      "zh-Hans": "温度超出范围",
+      "zh-Hant": "溫度超出範圍",
+      "en": "Temperature out of range",
+      "vi": "Nhiệt độ vượt phạm vi"
+    },
+    "点击右上角「全部自检」或单项「检测」调用服务端 moduletest": {
+      "zh-Hans": "点击右上角「全部自检」或单项「检测」调用服务端 moduletest",
+      "zh-Hant": "點選右上角「全部自檢」或單項「檢測」呼叫服務端 moduletest",
+      "en": "Tap “Check All” at top right or “Test” on an item to call the server moduletest",
+      "vi": "Chạm “Tự kiểm tra toàn bộ” ở góc trên bên phải hoặc “Kiểm tra” từng mục để gọi moduletest phía máy chủ"
+    },
+    "点击小部件打开：": {
+      "zh-Hans": "点击小部件打开：",
+      "zh-Hant": "點選小部件開啟：",
+      "en": "Tap widget to open:",
+      "vi": "Chạm widget để mở:"
+    },
+    "点击打开插件查看完整实时面板": {
+      "zh-Hans": "点击打开插件查看完整实时面板",
+      "zh-Hant": "點選開啟外掛檢視完整實時面板",
+      "en": "Tap to open the plugin for the full live panel",
+      "vi": "Chạm để mở plugin xem bảng trực tiếp đầy đủ"
+    },
+    "点击选择要固定到桌面的插件卡片、自定义布局或插件直达入口": {
+      "zh-Hans": "点击选择要固定到桌面的插件卡片、自定义布局或插件直达入口",
+      "zh-Hant": "點選選擇要固定到桌面的外掛卡片、自定義佈局或外掛直達入口",
+      "en": "Tap to choose a plugin card, custom layout or plugin shortcut to pin to the home screen",
+      "vi": "Chạm để chọn thẻ plugin, bố cục tùy chỉnh hoặc lối vào truy cập nhanh plugin ghim lên màn hình chính"
+    },
+    "热门": {
+      "zh-Hans": "热门",
+      "zh-Hant": "熱門",
+      "en": "Popular",
+      "vi": "Thịnh hành"
+    },
+    "版本信息无效": {
+      "zh-Hans": "版本信息无效",
+      "zh-Hant": "版本資訊無效",
+      "en": "Invalid version information",
+      "vi": "Thông tin phiên bản không hợp lệ"
+    },
+    "版本或回执数量不符": {
+      "zh-Hans": "版本或回执数量不符",
+      "zh-Hant": "版本或回執數量不符",
+      "en": "Version or receipt count mismatch",
+      "vi": "Số phiên bản hoặc biên nhận không khớp"
+    },
+    "用户与管理员": {
+      "zh-Hans": "用户与管理员",
+      "zh-Hant": "使用者與管理員",
+      "en": "Users and admins",
+      "vi": "Người dùng và quản trị viên"
+    },
+    "用户列表读取失败": {
+      "zh-Hans": "用户列表读取失败",
+      "zh-Hant": "使用者列表讀取失敗",
+      "en": "Failed to read user list",
+      "vi": "Đọc danh sách người dùng thất bại"
+    },
+    "用户权限格式错误": {
+      "zh-Hans": "用户权限格式错误",
+      "zh-Hant": "使用者許可權格式錯誤",
+      "en": "Invalid user permission format",
+      "vi": "Định dạng quyền người dùng không hợp lệ"
+    },
+    "用户资料不完整": {
+      "zh-Hans": "用户资料不完整",
+      "zh-Hant": "使用者資料不完整",
+      "en": "Incomplete user profile",
+      "vi": "Hồ sơ người dùng không đầy đủ"
+    },
+    "用户输入归属无效": {
+      "zh-Hans": "用户输入归属无效",
+      "zh-Hant": "使用者輸入歸屬無效",
+      "en": "Invalid user input ownership",
+      "vi": "Quyền sở hữu đầu vào người dùng không hợp lệ"
+    },
+    "留空使用官方推送服务": {
+      "zh-Hans": "留空使用官方推送服务",
+      "zh-Hant": "留空使用官方推送服務",
+      "en": "Leave empty to use the official push service",
+      "vi": "Để trống dùng dịch vụ thông báo đẩy chính thức"
+    },
+    "留空使用官方默认中继": {
+      "zh-Hans": "留空使用官方默认中继",
+      "zh-Hant": "留空使用官方預設中繼",
+      "en": "Leave empty to use the official default relay",
+      "vi": "Để trống dùng chuyển tiếp mặc định chính thức"
+    },
+    "登录信息清理失败，已停止自动恢复；请重试清理，持续失败请清除应用数据": {
+      "zh-Hans": "登录信息清理失败，已停止自动恢复；请重试清理，持续失败请清除应用数据",
+      "zh-Hant": "登入資訊清理失敗，已停止自動恢復；請重試清理，持續失敗請清除應用資料",
+      "en": "Login information cleanup failed and auto-restore stopped; please retry cleanup, or clear app data if it keeps failing",
+      "vi": "Dọn dẹp thông tin đăng nhập thất bại, đã dừng khôi phục tự động; vui lòng thử dọn dẹp lại, nếu tiếp tục thất bại hãy xóa dữ liệu ứng dụng"
+    },
+    "登录后即可将任意已安装插件的数据卡片、自定义组件或快捷入口固定到桌面。": {
+      "zh-Hans": "登录后即可将任意已安装插件的数据卡片、自定义组件或快捷入口固定到桌面。",
+      "zh-Hant": "登入後即可將任意已安裝外掛的資料卡片、自定義元件或快捷入口固定到桌面。",
+      "en": "After signing in, pin data cards, custom components or shortcuts from any installed plugin to the home screen.",
+      "vi": "Sau khi đăng nhập, bạn có thể ghim thẻ dữ liệu, thành phần tùy chỉnh hoặc lối vào nhanh của bất kỳ plugin đã cài nào lên màn hình chính."
+    },
+    "登录后显示私有数据": {
+      "zh-Hans": "登录后显示私有数据",
+      "zh-Hant": "登入後顯示私有資料",
+      "en": "Sign in to show private data",
+      "vi": "Đăng nhập để hiển thị dữ liệu riêng tư"
+    },
+    "登录已保存，但无法切换界面，请重试": {
+      "zh-Hans": "登录已保存，但无法切换界面，请重试",
+      "zh-Hant": "登入已儲存，但無法切換介面，請重試",
+      "en": "Login saved but the interface could not switch, please retry",
+      "vi": "Đăng nhập đã lưu nhưng không thể chuyển giao diện, vui lòng thử lại"
+    },
+    "登录已切换": {
+      "zh-Hans": "登录已切换",
+      "zh-Hant": "登入已切換",
+      "en": "Login switched",
+      "vi": "Đăng nhập đã chuyển"
+    },
+    "目录分类缺少变更状态": {
+      "zh-Hans": "目录分类缺少变更状态",
+      "zh-Hant": "資料夾分類缺少變更狀態",
+      "en": "Folder category missing change status",
+      "vi": "Phân loại thư mục thiếu trạng thái thay đổi"
+    },
+    "目录分类缺少当前保存路径": {
+      "zh-Hans": "目录分类缺少当前保存路径",
+      "zh-Hant": "資料夾分類缺少當前儲存路徑",
+      "en": "Folder category missing current save path",
+      "vi": "Phân loại thư mục thiếu đường dẫn lưu hiện tại"
+    },
+    "目录分类缺少执行状态": {
+      "zh-Hans": "目录分类缺少执行状态",
+      "zh-Hant": "資料夾分類缺少執行狀態",
+      "en": "Folder category missing execution status",
+      "vi": "Phân loại thư mục thiếu trạng thái thực thi"
+    },
+    "目录分类缺少目标保存路径": {
+      "zh-Hans": "目录分类缺少目标保存路径",
+      "zh-Hant": "資料夾分類缺少目標儲存路徑",
+      "en": "Folder category missing target save path",
+      "vi": "Phân loại thư mục thiếu đường dẫn lưu đích"
+    },
+    "目录名称为空或重复": {
+      "zh-Hans": "目录名称为空或重复",
+      "zh-Hant": "資料夾名稱為空或重複",
+      "en": "Folder name empty or duplicated",
+      "vi": "Tên thư mục trống hoặc bị trùng"
+    },
+    "相机上传只支持拍摄一个文件": {
+      "zh-Hans": "相机上传只支持拍摄一个文件",
+      "zh-Hant": "相機上傳只支援拍攝一個檔案",
+      "en": "Camera upload supports capturing one file only",
+      "vi": "Tải lên bằng máy ảnh chỉ hỗ trợ chụp một tệp"
+    },
+    "相机上传需要明确的图片或视频类型": {
+      "zh-Hans": "相机上传需要明确的图片或视频类型",
+      "zh-Hant": "相機上傳需要明確的圖片或影片型別",
+      "en": "Camera upload requires an explicit image or video type",
+      "vi": "Tải lên bằng máy ảnh cần loại hình ảnh hoặc video rõ ràng"
+    },
+    "相机关闭尚未确认": {
+      "zh-Hans": "相机关闭尚未确认",
+      "zh-Hant": "相機關閉尚未確認",
+      "en": "Camera close not yet confirmed",
+      "vi": "Đóng máy ảnh chưa được xác nhận"
+    },
+    "相机授权上下文已失效": {
+      "zh-Hans": "相机授权上下文已失效",
+      "zh-Hant": "相機授權上下文已失效",
+      "en": "Camera authorization context expired",
+      "vi": "Ngữ cảnh ủy quyền máy ảnh đã hết hiệu lực"
+    },
+    "相机授权没有返回有效状态": {
+      "zh-Hans": "相机授权没有返回有效状态",
+      "zh-Hant": "相機授權沒有返回有效狀態",
+      "en": "Camera authorization did not return a valid status",
+      "vi": "Ủy quyền máy ảnh không trả về trạng thái hợp lệ"
+    },
+    "相机无法继续扫码": {
+      "zh-Hans": "相机无法继续扫码",
+      "zh-Hant": "相機無法繼續掃碼",
+      "en": "Camera cannot continue scanning",
+      "vi": "Máy ảnh không thể tiếp tục quét mã"
+    },
+    "相机未返回明确的成功结果": {
+      "zh-Hans": "相机未返回明确的成功结果",
+      "zh-Hant": "相機未返回明確的成功結果",
+      "en": "Camera did not return a clear success result",
+      "vi": "Máy ảnh chưa trả về kết quả thành công rõ ràng"
+    },
+    "相机权限被系统拒绝": {
+      "zh-Hans": "相机权限被系统拒绝",
+      "zh-Hant": "相機許可權被系統拒絕",
+      "en": "Camera permission denied by system",
+      "vi": "Quyền máy ảnh bị hệ thống từ chối"
+    },
+    "相机返回的媒体类型不匹配": {
+      "zh-Hans": "相机返回的媒体类型不匹配",
+      "zh-Hant": "相機返回的媒體型別不匹配",
+      "en": "Media type returned by camera mismatch",
+      "vi": "Loại media máy ảnh trả về không khớp"
+    },
+    "社区工作流条目格式错误": {
+      "zh-Hans": "社区工作流条目格式错误",
+      "zh-Hant": "社群工作流程條目格式錯誤",
+      "en": "Invalid community workflow item format",
+      "vi": "Định dạng mục quy trình làm việc cộng đồng không hợp lệ"
+    },
+    "种子标题 / 文件名": {
+      "zh-Hans": "种子标题 / 文件名",
+      "zh-Hant": "種子標題 / 檔名",
+      "en": "Torrent title / File name",
+      "vi": "Tiêu đề torrent / Tên tệp"
+    },
+    "站点保存失败，请检查配置后重试": {
+      "zh-Hans": "站点保存失败，请检查配置后重试",
+      "zh-Hant": "站點儲存失敗，請檢查配置後重試",
+      "en": "Failed to save site, please check configuration and retry",
+      "vi": "Lưu trang nguồn thất bại, vui lòng kiểm tra cấu hình rồi thử lại"
+    },
+    "站点信息不完整": {
+      "zh-Hans": "站点信息不完整",
+      "zh-Hant": "站點資訊不完整",
+      "en": "Incomplete site information",
+      "vi": "Thông tin trang nguồn không đầy đủ"
+    },
+    "站点列表包含无效或重复记录": {
+      "zh-Hans": "站点列表包含无效或重复记录",
+      "zh-Hant": "站點列表包含無效或重複記錄",
+      "en": "Site list contains invalid or duplicate records",
+      "vi": "Danh sách trang nguồn chứa bản ghi không hợp lệ hoặc trùng lặp"
+    },
+    "站点字段异常": {
+      "zh-Hans": "站点字段异常",
+      "zh-Hant": "站點欄位異常",
+      "en": "Abnormal site field",
+      "vi": "Trường trang nguồn bất thường"
+    },
+    "站点开关异常": {
+      "zh-Hans": "站点开关异常",
+      "zh-Hant": "站點開關異常",
+      "en": "Abnormal site switch",
+      "vi": "Công tắc trang nguồn bất thường"
+    },
+    "站点数字异常": {
+      "zh-Hans": "站点数字异常",
+      "zh-Hant": "站點數字異常",
+      "en": "Abnormal site number",
+      "vi": "Số trang nguồn bất thường"
+    },
+    "站点统计无效": {
+      "zh-Hans": "站点统计无效",
+      "zh-Hant": "站點統計無效",
+      "en": "Invalid site statistics",
+      "vi": "Thống kê trang nguồn không hợp lệ"
+    },
+    "站点统计格式异常": {
+      "zh-Hans": "站点统计格式异常",
+      "zh-Hant": "站點統計格式異常",
+      "en": "Abnormal site statistics format",
+      "vi": "Định dạng thống kê trang nguồn bất thường"
+    },
+    "站点统计记录异常": {
+      "zh-Hans": "站点统计记录异常",
+      "zh-Hant": "站點統計記錄異常",
+      "en": "Abnormal site statistics record",
+      "vi": "Bản ghi thống kê trang nguồn bất thường"
+    },
+    "站点设置已保存": {
+      "zh-Hans": "站点设置已保存",
+      "zh-Hant": "站點設定已儲存",
+      "en": "Site settings saved",
+      "vi": "Cài đặt trang nguồn đã lưu"
+    },
+    "站点设置已变化，请重新打开": {
+      "zh-Hans": "站点设置已变化，请重新打开",
+      "zh-Hant": "站點設定已變化，請重新開啟",
+      "en": "Site settings changed, please reopen",
+      "vi": "Cài đặt trang nguồn đã thay đổi, vui lòng mở lại"
+    },
+    "站点设置缺失": {
+      "zh-Hans": "站点设置缺失",
+      "zh-Hant": "站點設定缺失",
+      "en": "Site settings missing",
+      "vi": "Thiếu cài đặt trang nguồn"
+    },
+    "站点详情不可用": {
+      "zh-Hans": "站点详情不可用",
+      "zh-Hant": "站點詳情不可用",
+      "en": "Site details unavailable",
+      "vi": "Chi tiết trang nguồn không khả dụng"
+    },
+    "站点详情不完整": {
+      "zh-Hans": "站点详情不完整",
+      "zh-Hant": "站點詳情不完整",
+      "en": "Incomplete site details",
+      "vi": "Chi tiết trang nguồn không đầy đủ"
+    },
+    "站点输入无效": {
+      "zh-Hans": "站点输入无效",
+      "zh-Hant": "站點輸入無效",
+      "en": "Invalid site input",
+      "vi": "Đầu vào trang nguồn không hợp lệ"
+    },
+    "站点配置已变化，请重新打开": {
+      "zh-Hans": "站点配置已变化，请重新打开",
+      "zh-Hant": "站點配置已變化，請重新開啟",
+      "en": "Site configuration changed, please reopen",
+      "vi": "Cấu hình trang nguồn đã thay đổi, vui lòng mở lại"
+    },
+    "站点配置缺失": {
+      "zh-Hans": "站点配置缺失",
+      "zh-Hant": "站點配置缺失",
+      "en": "Site configuration missing",
+      "vi": "Thiếu cấu hình trang nguồn"
+    },
+    "第 1 季": {
+      "zh-Hans": "第 1 季",
+      "zh-Hant": "第 1 季",
+      "en": "Season 1",
+      "vi": "Phần 1"
+    },
+    "简体中文": {
+      "zh-Hans": "简体中文",
+      "zh-Hant": "簡體中文",
+      "en": "简体中文",
+      "vi": "简体中文"
+    },
+    "系统加密随机源不可用": {
+      "zh-Hans": "系统加密随机源不可用",
+      "zh-Hant": "系統加密隨機源不可用",
+      "en": "System cryptographic random source unavailable",
+      "vi": "Nguồn ngẫu nhiên mã hóa hệ thống không khả dụng"
+    },
+    "系统无法映射该文件类型": {
+      "zh-Hans": "系统无法映射该文件类型",
+      "zh-Hant": "系統無法對映該檔案型別",
+      "en": "System cannot map this file type",
+      "vi": "Hệ thống không thể ánh xạ loại tệp này"
+    },
+    "系统更新接口不可用": {
+      "zh-Hans": "系统更新接口不可用",
+      "zh-Hant": "系統更新介面不可用",
+      "en": "System update API unavailable",
+      "vi": "Giao diện cập nhật hệ thống không khả dụng"
+    },
+    "系统环境配置格式无效": {
+      "zh-Hans": "系统环境配置格式无效",
+      "zh-Hant": "系統環境配置格式無效",
+      "en": "Invalid system environment configuration format",
+      "vi": "Định dạng cấu hình môi trường hệ thống không hợp lệ"
+    },
+    "系统返回无效读取长度": {
+      "zh-Hans": "系统返回无效读取长度",
+      "zh-Hant": "系統返回無效讀取長度",
+      "en": "System returned invalid read length",
+      "vi": "Hệ thống trả về độ dài đọc không hợp lệ"
+    },
+    "系统通知权限已关闭": {
+      "zh-Hans": "系统通知权限已关闭",
+      "zh-Hant": "系統通知許可權已關閉",
+      "en": "System notification permission is off",
+      "vi": "Quyền thông báo hệ thống đã tắt"
+    },
+    "系统通行密钥验证失败，请检查 App 域名关联和系统密码管理器后重试。": {
+      "zh-Hans": "系统通行密钥验证失败，请检查 App 域名关联和系统密码管理器后重试。",
+      "zh-Hant": "系統通行密鑰驗證失敗，請檢查 App 域名關聯和系統密碼管理器後重試。",
+      "en": "System passkey verification failed, please check app domain association and the system password manager, then retry.",
+      "vi": "Xác minh passkey hệ thống thất bại, vui lòng kiểm tra liên kết miền ứng dụng và trình quản lý mật khẩu hệ thống rồi thử lại."
+    },
+    "繁體中文": {
+      "zh-Hans": "繁體中文",
+      "zh-Hant": "繁體中文",
+      "en": "繁體中文",
+      "vi": "繁體中文"
+    },
+    "综合": {
+      "zh-Hans": "综合",
+      "zh-Hant": "綜合",
+      "en": "General",
+      "vi": "Tổng hợp"
+    },
+    "编辑渠道": {
+      "zh-Hans": "编辑渠道",
+      "zh-Hant": "編輯頻道",
+      "en": "Edit channel",
+      "vi": "Chỉnh sửa kênh"
+    },
+    "缺少会话实例": {
+      "zh-Hans": "缺少会话实例",
+      "zh-Hant": "缺少會話例項",
+      "en": "Missing session instance",
+      "vi": "Thiếu phiên bản phiên"
+    },
+    "缺少可用媒体标识，暂不能添加订阅": {
+      "zh-Hans": "缺少可用媒体标识，暂不能添加订阅",
+      "zh-Hant": "缺少可用媒體標識，暫不能新增訂閱",
+      "en": "Missing usable media identifier, cannot add subscription yet",
+      "vi": "Thiếu định danh media khả dụng, tạm thời không thể thêm đăng ký theo dõi"
+    },
+    "缺少后端版本": {
+      "zh-Hans": "缺少后端版本",
+      "zh-Hant": "缺少後端版本",
+      "en": "Missing backend version",
+      "vi": "Thiếu phiên bản backend"
+    },
+    "缺少配置": {
+      "zh-Hans": "缺少配置",
+      "zh-Hant": "缺少配置",
+      "en": "Missing configuration",
+      "vi": "Thiếu cấu hình"
+    },
+    "缺少音频来源": {
+      "zh-Hans": "缺少音频来源",
+      "zh-Hant": "缺少音訊來源",
+      "en": "Missing audio source",
+      "vi": "Thiếu nguồn âm thanh"
+    },
+    "网络连接失败，请稍后重试": {
+      "zh-Hans": "网络连接失败，请稍后重试",
+      "zh-Hant": "網路連線失敗，請稍後重試",
+      "en": "Network connection failed, please try again later",
+      "vi": "Kết nối mạng thất bại, vui lòng thử lại sau"
+    },
+    "自定义中继密钥": {
+      "zh-Hans": "自定义中继密钥",
+      "zh-Hant": "自定義中繼金鑰",
+      "en": "Custom relay key",
+      "vi": "Khóa chuyển tiếp tùy chỉnh"
+    },
+    "自建推送中继时填写": {
+      "zh-Hans": "自建推送中继时填写",
+      "zh-Hant": "自建推送中繼時填寫",
+      "en": "Fill in when self-hosting the push relay",
+      "vi": "Điền khi tự dựng chuyển tiếp thông báo đẩy"
+    },
+    "草稿不匹配": {
+      "zh-Hans": "草稿不匹配",
+      "zh-Hant": "草稿不匹配",
+      "en": "Draft mismatch",
+      "vi": "Bản nháp không khớp"
+    },
+    "获取分集列表失败": {
+      "zh-Hans": "获取分集列表失败",
+      "zh-Hant": "獲取分集列表失敗",
+      "en": "Failed to get episode list",
+      "vi": "Lấy danh sách tập phim thất bại"
+    },
+    "补充指令身份不匹配": {
+      "zh-Hans": "补充指令身份不匹配",
+      "zh-Hant": "補充指令身份不匹配",
+      "en": "Follow-up instruction identity mismatch",
+      "vi": "Danh tính chỉ thị bổ sung không khớp"
+    },
+    "规则内容": {
+      "zh-Hans": "规则内容",
+      "zh-Hant": "規則內容",
+      "en": "Rule content",
+      "vi": "Nội dung quy tắc"
+    },
+    "解除弹幕绑定失败": {
+      "zh-Hans": "解除弹幕绑定失败",
+      "zh-Hant": "解除彈幕繫結失敗",
+      "en": "Failed to unbind danmaku",
+      "vi": "Hủy liên kết danmaku thất bại"
+    },
+    "订阅分享条目格式错误": {
+      "zh-Hans": "订阅分享条目格式错误",
+      "zh-Hant": "訂閱分享條目格式錯誤",
+      "en": "Invalid subscription share item format",
+      "vi": "Định dạng mục chia sẻ đăng ký theo dõi không hợp lệ"
+    },
+    "订阅列表响应格式无效": {
+      "zh-Hans": "订阅列表响应格式无效",
+      "zh-Hant": "訂閱列表響應格式無效",
+      "en": "Invalid subscription list response format",
+      "vi": "Định dạng phản hồi danh sách đăng ký theo dõi không hợp lệ"
+    },
+    "订阅周期格式无效": {
+      "zh-Hans": "订阅周期格式无效",
+      "zh-Hant": "訂閱週期格式無效",
+      "en": "Invalid subscription cycle format",
+      "vi": "Định dạng chu kỳ đăng ký theo dõi không hợp lệ"
+    },
+    "订阅开关格式无效": {
+      "zh-Hans": "订阅开关格式无效",
+      "zh-Hant": "訂閱開關格式無效",
+      "en": "Invalid subscription switch format",
+      "vi": "Định dạng công tắc đăng ký theo dõi không hợp lệ"
+    },
+    "订阅配置格式无效": {
+      "zh-Hans": "订阅配置格式无效",
+      "zh-Hant": "訂閱配置格式無效",
+      "en": "Invalid subscription configuration format",
+      "vi": "Định dạng cấu hình đăng ký theo dõi không hợp lệ"
+    },
+    "认证事务标记写入不完整": {
+      "zh-Hans": "认证事务标记写入不完整",
+      "zh-Hant": "認證事務標記寫入不完整",
+      "en": "Authentication transaction marker write incomplete",
+      "vi": "Ghi dấu giao dịch xác thực không đầy đủ"
+    },
+    "认证存储恢复失败，已停止自动恢复；请重试清理，持续失败请清除应用数据": {
+      "zh-Hans": "认证存储恢复失败，已停止自动恢复；请重试清理，持续失败请清除应用数据",
+      "zh-Hant": "認證儲存恢復失敗，已停止自動恢復；請重試清理，持續失敗請清除應用資料",
+      "en": "Authentication storage recovery failed and auto-restore stopped; please retry cleanup, or clear app data if it keeps failing",
+      "vi": "Khôi phục lưu trữ xác thực thất bại, đã dừng khôi phục tự động; vui lòng thử dọn dẹp lại, nếu tiếp tục thất bại hãy xóa dữ liệu ứng dụng"
+    },
+    "认证存储未初始化": {
+      "zh-Hans": "认证存储未初始化",
+      "zh-Hant": "認證儲存未初始化",
+      "en": "Authentication storage not initialized",
+      "vi": "Lưu trữ xác thực chưa khởi tạo"
+    },
+    "认证存储标记无效": {
+      "zh-Hans": "认证存储标记无效",
+      "zh-Hant": "認證儲存標記無效",
+      "en": "Invalid authentication storage marker",
+      "vi": "Dấu lưu trữ xác thực không hợp lệ"
+    },
+    "认证存储标记无效，请清除应用数据": {
+      "zh-Hans": "认证存储标记无效，请清除应用数据",
+      "zh-Hant": "認證儲存標記無效，請清除應用資料",
+      "en": "Invalid authentication storage marker, please clear app data",
+      "vi": "Dấu lưu trữ xác thực không hợp lệ, vui lòng xóa dữ liệu ứng dụng"
+    },
+    "认证提交状态需重启后恢复": {
+      "zh-Hans": "认证提交状态需重启后恢复",
+      "zh-Hant": "認證提交狀態需重啟後恢復",
+      "en": "Authentication submission state requires restart to recover",
+      "vi": "Trạng thái gửi xác thực cần khởi động lại để khôi phục"
+    },
+    "设备共享安全存储不可用": {
+      "zh-Hans": "设备共享安全存储不可用",
+      "zh-Hant": "裝置共享安全儲存不可用",
+      "en": "Device shared secure storage unavailable",
+      "vi": "Lưu trữ an toàn chia sẻ thiết bị không khả dụng"
+    },
+    "设备共享记录无效": {
+      "zh-Hans": "设备共享记录无效",
+      "zh-Hant": "裝置共享記錄無效",
+      "en": "Invalid device shared record",
+      "vi": "Bản ghi chia sẻ thiết bị không hợp lệ"
+    },
+    "访问码格式无效": {
+      "zh-Hans": "访问码格式无效",
+      "zh-Hant": "訪問碼格式無效",
+      "en": "Invalid access code format",
+      "vi": "Định dạng mã truy cập không hợp lệ"
+    },
+    "证书验证选项无效": {
+      "zh-Hans": "证书验证选项无效",
+      "zh-Hant": "證書驗證選項無效",
+      "en": "Invalid certificate verification option",
+      "vi": "Tùy chọn xác minh chứng chỉ không hợp lệ"
+    },
+    "评分排行": {
+      "zh-Hans": "评分排行",
+      "zh-Hant": "評分排行",
+      "en": "Rating ranking",
+      "vi": "Xếp hạng điểm"
+    },
+    "识别词": {
+      "zh-Hans": "识别词",
+      "zh-Hant": "識別詞",
+      "en": "Recognition words",
+      "vi": "Từ nhận diện"
+    },
+    "请先保存路径或重新预览": {
+      "zh-Hans": "请先保存路径或重新预览",
+      "zh-Hant": "請先儲存路徑或重新預覽",
+      "en": "Please save the path first or preview again",
+      "vi": "Vui lòng lưu đường dẫn trước hoặc xem trước lại"
+    },
+    "请先在 MoviePilot App 中登录实例": {
+      "zh-Hans": "请先在 MoviePilot App 中登录实例",
+      "zh-Hant": "請先在 MoviePilot App 中登入例項",
+      "en": "Please sign in to an instance in the MoviePilot App first",
+      "vi": "Vui lòng đăng nhập phiên bản trong MoviePilot App trước"
+    },
+    "请在本人渠道私聊中发送：绑定账号 ": {
+      "zh-Hans": "请在本人渠道私聊中发送：绑定账号 ",
+      "zh-Hant": "請在本人頻道私聊中傳送：繫結帳號 ",
+      "en": "Please send in your own channel private chat: 绑定账号 ",
+      "vi": "Vui lòng gửi trong trò chuyện riêng của kênh của bạn: 绑定账号 "
+    },
+    "请检查当前账号是否具备管理员权限，或点击下方重新拉取。": {
+      "zh-Hans": "请检查当前账号是否具备管理员权限，或点击下方重新拉取。",
+      "zh-Hant": "請檢查當前帳號是否具備管理員許可權，或點選下方重新拉取。",
+      "en": "Please check whether the current account has admin permissions, or tap below to fetch again.",
+      "vi": "Vui lòng kiểm tra tài khoản hiện tại có quyền quản trị viên hay không, hoặc chạm bên dưới để lấy lại."
+    },
+    "请检查必填项": {
+      "zh-Hans": "请检查必填项",
+      "zh-Hant": "請檢查必填項",
+      "en": "Please check required fields",
+      "vi": "Vui lòng kiểm tra mục bắt buộc"
+    },
+    "请检查时间或稍后重试": {
+      "zh-Hans": "请检查时间或稍后重试",
+      "zh-Hant": "請檢查時間或稍後重試",
+      "en": "Please check the time or try again later",
+      "vi": "Vui lòng kiểm tra thời gian hoặc thử lại sau"
+    },
+    "请求所属会话已切换": {
+      "zh-Hans": "请求所属会话已切换",
+      "zh-Hant": "請求所屬會話已切換",
+      "en": "Request session switched",
+      "vi": "Phiên của yêu cầu đã chuyển"
+    },
+    "请求超时或网络不可达": {
+      "zh-Hans": "请求超时或网络不可达",
+      "zh-Hant": "請求超時或網路不可達",
+      "en": "Request timed out or network unreachable",
+      "vi": "Yêu cầu hết thời gian chờ hoặc mạng không thể truy cập"
+    },
+    "请至少保留一个时段": {
+      "zh-Hans": "请至少保留一个时段",
+      "zh-Hant": "請至少保留一個時段",
+      "en": "Please keep at least one time window",
+      "vi": "Vui lòng giữ ít nhất một khung giờ"
+    },
+    "请至少填写一个共享名称（每行一个）": {
+      "zh-Hans": "请至少填写一个共享名称（每行一个）",
+      "zh-Hant": "請至少填寫一個共享名稱（每行一個）",
+      "en": "Please enter at least one share name (one per line)",
+      "vi": "Vui lòng điền ít nhất một tên chia sẻ (mỗi dòng một tên)"
+    },
+    "请至少填写一个共享目录名称（每行一个）": {
+      "zh-Hans": "请至少填写一个共享目录名称（每行一个）",
+      "zh-Hant": "請至少填寫一個共享資料夾名稱（每行一個）",
+      "en": "Please enter at least one shared folder name (one per line)",
+      "vi": "Vui lòng điền ít nhất một tên thư mục chia sẻ (mỗi dòng một tên)"
+    },
+    "请重新读取用户资料": {
+      "zh-Hans": "请重新读取用户资料",
+      "zh-Hant": "請重新讀取使用者資料",
+      "en": "Please reload the user profile",
+      "vi": "Vui lòng đọc lại hồ sơ người dùng"
+    },
+    "读取会话记录失败": {
+      "zh-Hans": "读取会话记录失败",
+      "zh-Hant": "讀取會話記錄失敗",
+      "en": "Failed to read session history",
+      "vi": "Đọc lịch sử phiên thất bại"
+    },
+    "读取所选文件失败": {
+      "zh-Hans": "读取所选文件失败",
+      "zh-Hant": "讀取所選檔案失敗",
+      "en": "Failed to read selected file",
+      "vi": "Đọc tệp đã chọn thất bại"
+    },
+    "读取热门订阅失败": {
+      "zh-Hans": "读取热门订阅失败",
+      "zh-Hant": "讀取熱門訂閱失敗",
+      "en": "Failed to read popular subscriptions",
+      "vi": "Đọc đăng ký theo dõi thịnh hành thất bại"
+    },
+    "读取目录失败": {
+      "zh-Hans": "读取目录失败",
+      "zh-Hant": "讀取資料夾失敗",
+      "en": "Failed to read folder",
+      "vi": "Đọc thư mục thất bại"
+    },
+    "读取社区工作流失败": {
+      "zh-Hans": "读取社区工作流失败",
+      "zh-Hant": "讀取社群工作流程失敗",
+      "en": "Failed to read community workflows",
+      "vi": "Đọc quy trình làm việc cộng đồng thất bại"
+    },
+    "读取站点列表失败": {
+      "zh-Hans": "读取站点列表失败",
+      "zh-Hant": "讀取站點列表失敗",
+      "en": "Failed to read site list",
+      "vi": "Đọc danh sách trang nguồn thất bại"
+    },
+    "读取站点统计失败": {
+      "zh-Hans": "读取站点统计失败",
+      "zh-Hant": "讀取站點統計失敗",
+      "en": "Failed to read site statistics",
+      "vi": "Đọc thống kê trang nguồn thất bại"
+    },
+    "读取站点详情失败": {
+      "zh-Hans": "读取站点详情失败",
+      "zh-Hant": "讀取站點詳情失敗",
+      "en": "Failed to read site details",
+      "vi": "Đọc chi tiết trang nguồn thất bại"
+    },
+    "读取订阅分享失败": {
+      "zh-Hans": "读取订阅分享失败",
+      "zh-Hant": "讀取訂閱分享失敗",
+      "en": "Failed to read subscription shares",
+      "vi": "Đọc chia sẻ đăng ký theo dõi thất bại"
+    },
+    "调用服务端 /api/v1/media/recognize 实时验证识别词、剧集季集号与 TMDB 匹配结果。": {
+      "zh-Hans": "调用服务端 /api/v1/media/recognize 实时验证识别词、剧集季集号与 TMDB 匹配结果。",
+      "zh-Hant": "呼叫服務端 /api/v1/media/recognize 實時驗證識別詞、劇集季集號與 TMDB 匹配結果。",
+      "en": "Call the server /api/v1/media/recognize to verify recognition words, series season/episode numbers and TMDB matches live.",
+      "vi": "Gọi /api/v1/media/recognize phía máy chủ để xác minh trực tiếp từ nhận diện, số mùa/tập phim bộ và kết quả khớp TMDB."
+    },
+    "调用相机授权服务失败": {
+      "zh-Hans": "调用相机授权服务失败",
+      "zh-Hant": "呼叫相機授權服務失敗",
+      "en": "Failed to call camera authorization service",
+      "vi": "Gọi dịch vụ ủy quyền máy ảnh thất bại"
+    },
+    "豆瓣 剧集": {
+      "zh-Hans": "豆瓣 剧集",
+      "zh-Hant": "豆瓣 劇集",
+      "en": "Douban Series",
+      "vi": "Douban Phim bộ"
+    },
+    "豆瓣 电影": {
+      "zh-Hans": "豆瓣 电影",
+      "zh-Hant": "豆瓣 電影",
+      "en": "Douban Movies",
+      "vi": "Douban Phim"
+    },
+    "资源搜索失败": {
+      "zh-Hans": "资源搜索失败",
+      "zh-Hant": "資源搜尋失敗",
+      "en": "Resource search failed",
+      "vi": "Tìm kiếm tài nguyên thất bại"
+    },
+    "资源搜索所属会话已变更": {
+      "zh-Hans": "资源搜索所属会话已变更",
+      "zh-Hant": "資源搜尋所屬會話已變更",
+      "en": "Resource search session changed",
+      "vi": "Phiên của tìm kiếm tài nguyên đã thay đổi"
+    },
+    "资源目录分类响应格式无效": {
+      "zh-Hans": "资源目录分类响应格式无效",
+      "zh-Hant": "資源資料夾分類響應格式無效",
+      "en": "Invalid resource folder category response format",
+      "vi": "Định dạng phản hồi phân loại thư mục tài nguyên không hợp lệ"
+    },
+    "跟随全局": {
+      "zh-Hans": "跟随全局",
+      "zh-Hant": "跟隨全域性",
+      "en": "Follow global",
+      "vi": "Theo toàn cục"
+    },
+    "路径映射格式无效": {
+      "zh-Hans": "路径映射格式无效",
+      "zh-Hant": "路徑對映格式無效",
+      "en": "Invalid path mapping format",
+      "vi": "Định dạng ánh xạ đường dẫn không hợp lệ"
+    },
+    "路径映射行无效": {
+      "zh-Hans": "路径映射行无效",
+      "zh-Hant": "路徑對映行無效",
+      "en": "Invalid path mapping row",
+      "vi": "Hàng ánh xạ đường dẫn không hợp lệ"
+    },
+    "轮换实例凭据响应格式无效": {
+      "zh-Hans": "轮换实例凭据响应格式无效",
+      "zh-Hant": "輪換例項憑據響應格式無效",
+      "en": "Invalid instance credential rotation response format",
+      "vi": "Định dạng phản hồi luân chuyển thông tin xác thực phiên bản không hợp lệ"
+    },
+    "轮次归属无效": {
+      "zh-Hans": "轮次归属无效",
+      "zh-Hant": "輪次歸屬無效",
+      "en": "Invalid turn ownership",
+      "vi": "Quyền sở hữu lượt không hợp lệ"
+    },
+    "轮次身份无效": {
+      "zh-Hans": "轮次身份无效",
+      "zh-Hant": "輪次身份無效",
+      "en": "Invalid turn identity",
+      "vi": "Danh tính lượt không hợp lệ"
+    },
+    "轮询超时（秒）": {
+      "zh-Hans": "轮询超时（秒）",
+      "zh-Hant": "輪詢超時（秒）",
+      "en": "Polling timeout (seconds)",
+      "vi": "Thời gian chờ thăm dò (giây)"
+    },
+    "输入 Bot API Key": {
+      "zh-Hans": "输入 Bot API Key",
+      "zh-Hant": "輸入 Bot API Key",
+      "en": "Enter Bot API Key",
+      "vi": "Nhập Bot API Key"
+    },
+    "输入 Discord Bot Token": {
+      "zh-Hans": "输入 Discord Bot Token",
+      "zh-Hant": "輸入 Discord Bot Token",
+      "en": "Enter Discord Bot Token",
+      "vi": "Nhập Discord Bot Token"
+    },
+    "输入 QQ 开放平台 AppID": {
+      "zh-Hans": "输入 QQ 开放平台 AppID",
+      "zh-Hant": "輸入 QQ 開放平臺 AppID",
+      "en": "Enter QQ Open Platform AppID",
+      "vi": "Nhập AppID nền tảng mở QQ"
+    },
+    "输入密钥": {
+      "zh-Hans": "输入密钥",
+      "zh-Hant": "輸入金鑰",
+      "en": "Enter secret",
+      "vi": "Nhập khóa"
+    },
+    "输入应用 Secret": {
+      "zh-Hans": "输入应用 Secret",
+      "zh-Hant": "輸入應用 Secret",
+      "en": "Enter app Secret",
+      "vi": "Nhập Secret ứng dụng"
+    },
+    "输入机器人密钥": {
+      "zh-Hans": "输入机器人密钥",
+      "zh-Hant": "輸入機器人金鑰",
+      "en": "Enter bot secret",
+      "vi": "Nhập khóa bot"
+    },
+    "输入身份重复": {
+      "zh-Hans": "输入身份重复",
+      "zh-Hant": "輸入身份重複",
+      "en": "Duplicate input identity",
+      "vi": "Danh tính đầu vào bị trùng"
+    },
+    "输入钉钉机器人 Webhook 或 AppKey": {
+      "zh-Hans": "输入钉钉机器人 Webhook 或 AppKey",
+      "zh-Hant": "輸入釘釘機器人 Webhook 或 AppKey",
+      "en": "Enter DingTalk bot Webhook or AppKey",
+      "vi": "Nhập Webhook hoặc AppKey bot DingTalk"
+    },
+    "输入飞书 App Secret": {
+      "zh-Hans": "输入飞书 App Secret",
+      "zh-Hant": "輸入飛書 App Secret",
+      "en": "Enter Feishu App Secret",
+      "vi": "Nhập App Secret Feishu"
+    },
+    "输入验证令牌": {
+      "zh-Hans": "输入验证令牌",
+      "zh-Hant": "輸入驗證令牌",
+      "en": "Enter verification token",
+      "vi": "Nhập token xác minh"
+    },
+    "过滤日志关键字（模块名 / 异常信息）": {
+      "zh-Hans": "过滤日志关键字（模块名 / 异常信息）",
+      "zh-Hant": "過濾日誌關鍵字（模組名 / 異常資訊）",
+      "en": "Filter log keywords (module name / exception info)",
+      "vi": "Lọc từ khóa nhật ký (tên mô-đun / thông tin ngoại lệ)"
+    },
+    "近期热门": {
+      "zh-Hans": "近期热门",
+      "zh-Hant": "近期熱門",
+      "en": "Recently popular",
+      "vi": "Thịnh hành gần đây"
+    },
+    "连接失败或超时": {
+      "zh-Hans": "连接失败或超时",
+      "zh-Hant": "連線失敗或超時",
+      "en": "Connection failed or timed out",
+      "vi": "Kết nối thất bại hoặc hết thời gian chờ"
+    },
+    "连接配置已被修改，请刷新后重试": {
+      "zh-Hans": "连接配置已被修改，请刷新后重试",
+      "zh-Hant": "連線配置已被修改，請重新整理後重試",
+      "en": "Connection configuration was modified, please refresh and retry",
+      "vi": "Cấu hình kết nối đã bị sửa, vui lòng làm mới rồi thử lại"
+    },
+    "选填，交互回调 Token": {
+      "zh-Hans": "选填，交互回调 Token",
+      "zh-Hant": "選填，互動回撥 Token",
+      "en": "Optional, interaction callback Token",
+      "vi": "Tùy chọn, Token gọi lại tương tác"
+    },
+    "选填，交互验证令牌": {
+      "zh-Hans": "选填，交互验证令牌",
+      "zh-Hant": "選填，互動驗證令牌",
+      "en": "Optional, interaction verification token",
+      "vi": "Tùy chọn, token xác minh tương tác"
+    },
+    "选填，回调加密密钥": {
+      "zh-Hans": "选填，回调加密密钥",
+      "zh-Hant": "選填，回撥加密金鑰",
+      "en": "Optional, callback encryption key",
+      "vi": "Tùy chọn, khóa mã hóa gọi lại"
+    },
+    "选填，默认 https://api.telegram.org": {
+      "zh-Hans": "选填，默认 https://api.telegram.org",
+      "zh-Hant": "選填，預設 https://api.telegram.org",
+      "en": "Optional, default https://api.telegram.org",
+      "vi": "Tùy chọn, mặc định https://api.telegram.org"
+    },
+    "选择会话实例缺失": {
+      "zh-Hans": "选择会话实例缺失",
+      "zh-Hant": "選擇會話例項缺失",
+      "en": "Missing selected session instance",
+      "vi": "Thiếu phiên bản phiên đã chọn"
+    },
+    "选择器所属插件已关闭": {
+      "zh-Hans": "选择器所属插件已关闭",
+      "zh-Hant": "選擇器所屬外掛已關閉",
+      "en": "Picker's plugin closed",
+      "vi": "Plugin của bộ chọn đã đóng"
+    },
+    "选择器未返回已选择的文件": {
+      "zh-Hans": "选择器未返回已选择的文件",
+      "zh-Hant": "選擇器未返回已選擇的檔案",
+      "en": "Picker did not return selected files",
+      "vi": "Bộ chọn chưa trả về tệp đã chọn"
+    },
+    "选择回执归属不符": {
+      "zh-Hans": "选择回执归属不符",
+      "zh-Hant": "選擇回執歸屬不符",
+      "en": "Selection receipt ownership mismatch",
+      "vi": "Quyền sở hữu biên nhận chọn không khớp"
+    },
+    "选择失败回执无效": {
+      "zh-Hans": "选择失败回执无效",
+      "zh-Hant": "選擇失敗回執無效",
+      "en": "Invalid selection failure receipt",
+      "vi": "Biên nhận chọn thất bại không hợp lệ"
+    },
+    "选择桌面卡片展示的核心模块与媒体名称隐私偏好": {
+      "zh-Hans": "选择桌面卡片展示的核心模块与媒体名称隐私偏好",
+      "zh-Hant": "選擇桌面卡片展示的核心模組與媒體名稱隱私偏好",
+      "en": "Choose core modules for the home screen card and media title privacy preferences",
+      "vi": "Chọn mô-đun cốt lõi hiển thị trên thẻ màn hình chính và tùy chọn riêng tư tên media"
+    },
+    "选择请求所属宿主已失效": {
+      "zh-Hans": "选择请求所属宿主已失效",
+      "zh-Hant": "選擇請求所屬宿主已失效",
+      "en": "Selection request host expired",
+      "vi": "Máy chủ của yêu cầu chọn đã hết hiệu lực"
+    },
+    "选择请求标识不匹配": {
+      "zh-Hans": "选择请求标识不匹配",
+      "zh-Hant": "選擇請求標識不匹配",
+      "en": "Selection request identifier mismatch",
+      "vi": "Định danh yêu cầu chọn không khớp"
+    },
+    "通知范围回读不一致": {
+      "zh-Hans": "通知范围回读不一致",
+      "zh-Hant": "通知範圍回讀不一致",
+      "en": "Notification scope read-back mismatch",
+      "vi": "Đọc lại phạm vi thông báo không nhất quán"
+    },
+    "通知范围已保存，发送时间未确认，请核对后重试": {
+      "zh-Hans": "通知范围已保存，发送时间未确认，请核对后重试",
+      "zh-Hant": "通知範圍已儲存，傳送時間未確認，請核對後重試",
+      "en": "Notification scope saved, send time unconfirmed, please verify and retry",
+      "vi": "Phạm vi thông báo đã lưu, thời gian gửi chưa xác nhận, vui lòng kiểm tra rồi thử lại"
+    },
+    "通知范围已变更，请重新打开核对": {
+      "zh-Hans": "通知范围已变更，请重新打开核对",
+      "zh-Hant": "通知範圍已變更，請重新開啟核對",
+      "en": "Notification scope changed, please reopen to verify",
+      "vi": "Phạm vi thông báo đã thay đổi, vui lòng mở lại để kiểm tra"
+    },
+    "通知范围配置无效": {
+      "zh-Hans": "通知范围配置无效",
+      "zh-Hant": "通知範圍配置無效",
+      "en": "Invalid notification scope configuration",
+      "vi": "Cấu hình phạm vi thông báo không hợp lệ"
+    },
+    "部分配置未生效": {
+      "zh-Hans": "部分配置未生效",
+      "zh-Hant": "部分配置未生效",
+      "en": "Some configuration not yet in effect",
+      "vi": "Một phần cấu hình chưa có hiệu lực"
+    },
+    "配置 MoviePilot 小组件": {
+      "zh-Hans": "配置 MoviePilot 小组件",
+      "zh-Hant": "配置 MoviePilot 小組件",
+      "en": "Configure MoviePilot widget",
+      "vi": "Cấu hình widget MoviePilot"
+    },
+    "配置 MoviePilot 插件小组件": {
+      "zh-Hans": "配置 MoviePilot 插件小组件",
+      "zh-Hant": "配置 MoviePilot 外掛小組件",
+      "en": "Configure MoviePilot plugin widget",
+      "vi": "Cấu hình widget plugin MoviePilot"
+    },
+    "配置已变化，请重新打开": {
+      "zh-Hans": "配置已变化，请重新打开",
+      "zh-Hant": "配置已變化，請重新開啟",
+      "en": "Configuration changed, please reopen",
+      "vi": "Cấu hình đã thay đổi, vui lòng mở lại"
+    },
+    "配置已被其他操作修改，请刷新后重试": {
+      "zh-Hans": "配置已被其他操作修改，请刷新后重试",
+      "zh-Hant": "配置已被其他操作修改，請重新整理後重試",
+      "en": "Configuration was modified by another operation, please refresh and retry",
+      "vi": "Cấu hình đã bị thao tác khác sửa, vui lòng làm mới rồi thử lại"
+    },
+    "配置已被其他端修改，请刷新后重试": {
+      "zh-Hans": "配置已被其他端修改，请刷新后重试",
+      "zh-Hant": "配置已被其他端修改，請重新整理後重試",
+      "en": "Configuration was modified on another device, please refresh and retry",
+      "vi": "Cấu hình đã bị thiết bị khác sửa, vui lòng làm mới rồi thử lại"
+    },
+    "配置类型不正确": {
+      "zh-Hans": "配置类型不正确",
+      "zh-Hant": "配置型別不正確",
+      "en": "Incorrect configuration type",
+      "vi": "Loại cấu hình không đúng"
+    },
+    "重新加载模块": {
+      "zh-Hans": "重新加载模块",
+      "zh-Hant": "重新載入模組",
+      "en": "Reload modules",
+      "vi": "Tải lại mô-đun"
+    },
+    "针对非标准命名的剧集补充季集提取规则，提升连载动画与综艺识别准确率。": {
+      "zh-Hans": "针对非标准命名的剧集补充季集提取规则，提升连载动画与综艺识别准确率。",
+      "zh-Hant": "針對非標準命名的劇集補充季集提取規則，提升連載動畫與綜藝識別準確率。",
+      "en": "Add season/episode extraction rules for non-standard series naming to improve recognition of ongoing anime and variety shows.",
+      "vi": "Bổ sung quy tắc trích xuất mùa/tập cho phim bộ đặt tên không chuẩn, nâng cao độ chính xác nhận diện anime đang phát và chương trình tạp kỹ."
+    },
+    "钉钉": {
+      "zh-Hans": "钉钉",
+      "zh-Hant": "釘釘",
+      "en": "DingTalk",
+      "vi": "DingTalk"
+    },
+    "锁屏或后台期间持续同步消息的常驻通知，可在设置中关闭锁屏后台保活后移除": {
+      "zh-Hans": "锁屏或后台期间持续同步消息的常驻通知，可在设置中关闭锁屏后台保活后移除",
+      "zh-Hant": "鎖屏或後臺期間持續同步訊息的常駐通知，可在設定中關閉鎖屏後臺保活後移除",
+      "en": "Persistent notification syncing messages during lock screen or background; remove it by turning off lock-screen background keep-alive in settings",
+      "vi": "Thông báo thường trú đồng bộ tin nhắn liên tục khi khóa màn hình hoặc chạy nền, có thể tắt giữ nền khóa màn hình trong cài đặt để loại bỏ"
+    },
+    "锁屏或后台期间持续同步消息，可在设置中关闭": {
+      "zh-Hans": "锁屏或后台期间持续同步消息，可在设置中关闭",
+      "zh-Hant": "鎖屏或後臺期間持續同步訊息，可在設定中關閉",
+      "en": "Sync messages continuously during lock screen or background; can be turned off in settings",
+      "vi": "Đồng bộ tin nhắn liên tục khi khóa màn hình hoặc chạy nền, có thể tắt trong cài đặt"
+    },
+    "需要管理员权限": {
+      "zh-Hans": "需要管理员权限",
+      "zh-Hant": "需要管理員許可權",
+      "en": "Admin permission required",
+      "vi": "Cần quyền quản trị viên"
+    },
+    "非法或未认证的 API 路径": {
+      "zh-Hans": "非法或未认证的 API 路径",
+      "zh-Hant": "非法或未認證的 API 路徑",
+      "en": "Invalid or unauthenticated API path",
+      "vi": "Đường dẫn API không hợp lệ hoặc chưa xác thực"
+    },
+    "韩国": {
+      "zh-Hans": "韩国",
+      "zh-Hant": "韓國",
+      "en": "Korea",
+      "vi": "Hàn Quốc"
+    },
+    "音乐站点信息无效": {
+      "zh-Hans": "音乐站点信息无效",
+      "zh-Hant": "音樂站點資訊無效",
+      "en": "Invalid music site information",
+      "vi": "Thông tin trang nguồn nhạc không hợp lệ"
+    },
+    "音乐站点编号无效": {
+      "zh-Hans": "音乐站点编号无效",
+      "zh-Hant": "音樂站點編號無效",
+      "en": "Invalid music site number",
+      "vi": "Số trang nguồn nhạc không hợp lệ"
+    },
+    "音乐站点读取失败": {
+      "zh-Hans": "音乐站点读取失败",
+      "zh-Hant": "音樂站點讀取失敗",
+      "en": "Failed to read music sites",
+      "vi": "Đọc trang nguồn nhạc thất bại"
+    },
+    "音频文件写入不完整": {
+      "zh-Hans": "音频文件写入不完整",
+      "zh-Hant": "音訊檔案寫入不完整",
+      "en": "Audio file write incomplete",
+      "vi": "Ghi tệp âm thanh không đầy đủ"
+    },
+    "飞书": {
+      "zh-Hans": "飞书",
+      "zh-Hant": "飛書",
+      "en": "Feishu",
+      "vi": "Feishu"
+    },
+    "飞书应用密钥": {
+      "zh-Hans": "飞书应用密钥",
+      "zh-Hant": "飛書應用金鑰",
+      "en": "Feishu app secret",
+      "vi": "Khóa ứng dụng Feishu"
+    },
+    "高分": {
+      "zh-Hans": "高分",
+      "zh-Hant": "高分",
+      "en": "High rated",
+      "vi": "Điểm cao"
+    },
+    "默认订阅规则响应缺少配置值": {
+      "zh-Hans": "默认订阅规则响应缺少配置值",
+      "zh-Hant": "預設訂閱規則響應缺少配置值",
+      "en": "Default subscription rule response is missing configuration values",
+      "vi": "Phản hồi quy tắc đăng ký theo dõi mặc định thiếu giá trị cấu hình"
+    },
+    "默认订阅规则配置格式无效": {
+      "zh-Hans": "默认订阅规则配置格式无效",
+      "zh-Hant": "預設訂閱規則配置格式無效",
+      "en": "Invalid default subscription rule configuration format",
+      "vi": "Định dạng cấu hình quy tắc đăng ký theo dõi mặc định không hợp lệ"
+    },
+    "%@ (未启用)": {
+      "zh-Hans": "%@ (未启用)",
+      "zh-Hant": "%@ (未啟用)",
+      "en": "%@ (not enabled)",
+      "vi": "%@ (chưa bật)"
+    },
+    "%@ · %@ · %@ 项显示": {
+      "zh-Hans": "%@ · %@ · %@ 项显示",
+      "zh-Hant": "%@ · %@ · %@ 項顯示",
+      "en": "%@ · %@ · %@ items shown",
+      "vi": "%@ · %@ · hiển thị %@ mục"
+    },
+    "%@ · %@ 集": {
+      "zh-Hans": "%@ · %@ 集",
+      "zh-Hant": "%@ · %@ 集",
+      "en": "%@ · %@ episodes",
+      "vi": "%@ · %@ tập"
+    },
+    "%@ · 下次：%@": {
+      "zh-Hans": "%@ · 下次：%@",
+      "zh-Hant": "%@ · 下次：%@",
+      "en": "%@ · Next: %@",
+      "vi": "%@ · Lần tới: %@"
+    },
+    "%@ · 第 %@ 段": {
+      "zh-Hans": "%@ · 第 %@ 段",
+      "zh-Hant": "%@ · 第 %@ 段",
+      "en": "%@ · Part %@",
+      "vi": "%@ · Phần %@"
+    },
+    "%@ 包含无效站点编号": {
+      "zh-Hans": "%@ 包含无效站点编号",
+      "zh-Hant": "%@ 包含無效站點編號",
+      "en": "%@ contains an invalid site number",
+      "vi": "%@ chứa số trang nguồn không hợp lệ"
+    },
+    "%@ 年": {
+      "zh-Hans": "%@ 年",
+      "zh-Hant": "%@ 年",
+      "en": "%@",
+      "vi": "Năm %@"
+    },
+    "%@ 开关配置格式无效": {
+      "zh-Hans": "%@ 开关配置格式无效",
+      "zh-Hant": "%@ 開關配置格式無效",
+      "en": "Invalid format for the %@ switch configuration",
+      "vi": "Định dạng cấu hình công tắc %@ không hợp lệ"
+    },
+    "%@ 配置不是字符串": {
+      "zh-Hans": "%@ 配置不是字符串",
+      "zh-Hant": "%@ 配置不是字串",
+      "en": "The %@ configuration is not a string",
+      "vi": "Cấu hình %@ không phải chuỗi"
+    },
+    "%@ 配置不是布尔值": {
+      "zh-Hans": "%@ 配置不是布尔值",
+      "zh-Hant": "%@ 配置不是布林值",
+      "en": "The %@ configuration is not a boolean",
+      "vi": "Cấu hình %@ không phải giá trị boolean"
+    },
+    "%@ 配置不是数组": {
+      "zh-Hans": "%@ 配置不是数组",
+      "zh-Hant": "%@ 配置不是陣列",
+      "en": "The %@ configuration is not an array",
+      "vi": "Cấu hình %@ không phải mảng"
+    },
+    "%@ 配置包含无效成员": {
+      "zh-Hans": "%@ 配置包含无效成员",
+      "zh-Hant": "%@ 配置包含無效成員",
+      "en": "The %@ configuration contains an invalid member",
+      "vi": "Cấu hình %@ chứa thành viên không hợp lệ"
+    },
+    "%@ 配置参数格式无效": {
+      "zh-Hans": "%@ 配置参数格式无效",
+      "zh-Hant": "%@ 配置引數格式無效",
+      "en": "Invalid format for the %@ configuration parameter",
+      "vi": "Định dạng tham số cấu hình %@ không hợp lệ"
+    },
+    "%@ 配置名称格式无效": {
+      "zh-Hans": "%@ 配置名称格式无效",
+      "zh-Hant": "%@ 配置名稱格式無效",
+      "en": "Invalid format for the %@ configuration name",
+      "vi": "Định dạng tên cấu hình %@ không hợp lệ"
+    },
+    "%@ 配置启用状态格式无效": {
+      "zh-Hans": "%@ 配置启用状态格式无效",
+      "zh-Hant": "%@ 配置啟用狀態格式無效",
+      "en": "Invalid format for the %@ configuration enabled state",
+      "vi": "Định dạng trạng thái bật của cấu hình %@ không hợp lệ"
+    },
+    "%@ 配置格式无效": {
+      "zh-Hans": "%@ 配置格式无效",
+      "zh-Hant": "%@ 配置格式無效",
+      "en": "Invalid format for the %@ configuration",
+      "vi": "Định dạng cấu hình %@ không hợp lệ"
+    },
+    "%@ 配置类型格式无效": {
+      "zh-Hans": "%@ 配置类型格式无效",
+      "zh-Hant": "%@ 配置型別格式無效",
+      "en": "Invalid format for the %@ configuration type",
+      "vi": "Định dạng loại cấu hình %@ không hợp lệ"
+    },
+    "%@ 配置缺少值": {
+      "zh-Hans": "%@ 配置缺少值",
+      "zh-Hant": "%@ 配置缺少值",
+      "en": "The %@ configuration is missing a value",
+      "vi": "Cấu hình %@ thiếu giá trị"
+    },
+    "%@ 配置默认状态格式无效": {
+      "zh-Hans": "%@ 配置默认状态格式无效",
+      "zh-Hant": "%@ 配置預設狀態格式無效",
+      "en": "Invalid format for the %@ configuration default state",
+      "vi": "Định dạng trạng thái mặc định của cấu hình %@ không hợp lệ"
+    },
+    "%@读取失败": {
+      "zh-Hans": "%@读取失败",
+      "zh-Hant": "%@讀取失敗",
+      "en": "Failed to read %@",
+      "vi": "Đọc %@ thất bại"
+    },
+    "%@读取失败（HTTP %@）": {
+      "zh-Hans": "%@读取失败（HTTP %@）",
+      "zh-Hant": "%@讀取失敗（HTTP %@）",
+      "en": "Failed to read %@ (HTTP %@)",
+      "vi": "Đọc %@ thất bại (HTTP %@)"
+    },
+    "1站": {
+      "zh-Hans": "1站",
+      "zh-Hant": "1站",
+      "en": "Site 1",
+      "vi": "Trang 1"
+    },
+    "Agent %@需要数组": {
+      "zh-Hans": "Agent %@需要数组",
+      "zh-Hant": "Agent %@需要陣列",
+      "en": "Agent %@ requires an array",
+      "vi": "Agent %@ cần một mảng"
+    },
+    "Agent 会话合同：%@": {
+      "zh-Hans": "Agent 会话合同：%@",
+      "zh-Hant": "Agent 會話合同：%@",
+      "en": "Agent session contract: %@",
+      "vi": "Hợp đồng phiên Agent: %@"
+    },
+    "Agent 目录的 %@ 格式错误": {
+      "zh-Hans": "Agent 目录的 %@ 格式错误",
+      "zh-Hant": "Agent 資料夾的 %@ 格式錯誤",
+      "en": "Invalid format for %@ in the Agent directory",
+      "vi": "Định dạng %@ trong thư mục Agent không đúng"
+    },
+    "Agent 请求失败（HTTP %@）": {
+      "zh-Hans": "Agent 请求失败（HTTP %@）",
+      "zh-Hant": "Agent 請求失敗（HTTP %@）",
+      "en": "Agent request failed (HTTP %@)",
+      "vi": "Yêu cầu Agent thất bại (HTTP %@)"
+    },
+    "CPU 统计读取失败（HTTP %@）": {
+      "zh-Hans": "CPU 统计读取失败（HTTP %@）",
+      "zh-Hant": "CPU 統計讀取失敗（HTTP %@）",
+      "en": "Failed to read CPU statistics (HTTP %@)",
+      "vi": "Đọc thống kê CPU thất bại (HTTP %@)"
+    },
+    "Cloudflare Access 客户端注册失败（HTTP %@）": {
+      "zh-Hans": "Cloudflare Access 客户端注册失败（HTTP %@）",
+      "zh-Hant": "Cloudflare Access 客戶端註冊失敗（HTTP %@）",
+      "en": "Cloudflare Access client registration failed (HTTP %@)",
+      "vi": "Đăng ký client Cloudflare Access thất bại (HTTP %@)"
+    },
+    "HarmonyOS 7 动态光感 · %@": {
+      "zh-Hans": "HarmonyOS 7 动态光感 · %@",
+      "zh-Hant": "HarmonyOS 7 動態光感 · %@",
+      "en": "HarmonyOS 7 dynamic light · %@",
+      "vi": "Ánh sáng động HarmonyOS 7 · %@"
+    },
+    "下拉刷新": {
+      "zh-Hans": "下拉刷新",
+      "zh-Hant": "下拉重新整理",
+      "en": "pull down to refresh",
+      "vi": "kéo xuống để làm mới"
+    },
+    "任务设置字段 %@ 格式无效，请重试": {
+      "zh-Hans": "任务设置字段 %@ 格式无效，请重试",
+      "zh-Hant": "任務設定欄位 %@ 格式無效，請重試",
+      "en": "Invalid format for task setting field %@, please retry",
+      "vi": "Định dạng trường cài đặt tác vụ %@ không hợp lệ, vui lòng thử lại"
+    },
+    "作品": {
+      "zh-Hans": "作品",
+      "zh-Hant": "作品",
+      "en": "Title",
+      "vi": "Tác phẩm"
+    },
+    "保存存储列表失败（HTTP %@）": {
+      "zh-Hans": "保存存储列表失败（HTTP %@）",
+      "zh-Hant": "儲存儲存列表失敗（HTTP %@）",
+      "en": "Failed to save the storage list (HTTP %@)",
+      "vi": "Lưu danh sách lưu trữ thất bại (HTTP %@)"
+    },
+    "保存排序失败（HTTP %@）": {
+      "zh-Hans": "保存排序失败（HTTP %@）",
+      "zh-Hant": "儲存排序失敗（HTTP %@）",
+      "en": "Failed to save the sort order (HTTP %@)",
+      "vi": "Lưu thứ tự sắp xếp thất bại (HTTP %@)"
+    },
+    "全局消息通知范围（共 %@ 类）": {
+      "zh-Hans": "全局消息通知范围（共 %@ 类）",
+      "zh-Hant": "全域性訊息通知範圍（共 %@ 類）",
+      "en": "Global message notification scope (%@ types in total)",
+      "vi": "Phạm vi thông báo tin nhắn toàn cục (tổng %@ loại)"
+    },
+    "共 %@ 个系统组件": {
+      "zh-Hans": "共 %@ 个系统组件",
+      "zh-Hant": "共 %@ 個系統元件",
+      "en": "%@ system components in total",
+      "vi": "Tổng %@ thành phần hệ thống"
+    },
+    "共享「%@」不在当前 NAS 配置中": {
+      "zh-Hans": "共享「%@」不在当前 NAS 配置中",
+      "zh-Hant": "共享「%@」不在當前 NAS 配置中",
+      "en": "Share “%@” is not in the current NAS configuration",
+      "vi": "Chia sẻ “%@” không nằm trong cấu hình NAS hiện tại"
+    },
+    "共享名称「%@」包含非法路径字符": {
+      "zh-Hans": "共享名称「%@」包含非法路径字符",
+      "zh-Hant": "共享名稱「%@」包含非法路徑字元",
+      "en": "Share name “%@” contains invalid path characters",
+      "vi": "Tên chia sẻ “%@” chứa ký tự đường dẫn không hợp lệ"
+    },
+    "共享名称「%@」重复，请去重后保存": {
+      "zh-Hans": "共享名称「%@」重复，请去重后保存",
+      "zh-Hant": "共享名稱「%@」重複，請去重後儲存",
+      "en": "Share name “%@” is duplicated; remove duplicates before saving",
+      "vi": "Tên chia sẻ “%@” bị trùng, vui lòng loại bỏ trùng lặp rồi lưu"
+    },
+    "共享路径无效：%@": {
+      "zh-Hans": "共享路径无效：%@",
+      "zh-Hant": "共享路徑無效：%@",
+      "en": "Invalid share path: %@",
+      "vi": "Đường dẫn chia sẻ không hợp lệ: %@"
+    },
+    "内封 · %@": {
+      "zh-Hans": "内封 · %@",
+      "zh-Hant": "內封 · %@",
+      "en": "Embedded · %@",
+      "vi": "Tích hợp sẵn · %@"
+    },
+    "凭据轮换失败（HTTP %@）": {
+      "zh-Hans": "凭据轮换失败（HTTP %@）",
+      "zh-Hant": "憑據輪換失敗（HTTP %@）",
+      "en": "Credential rotation failed (HTTP %@)",
+      "vi": "Luân chuyển thông tin xác thực thất bại (HTTP %@)"
+    },
+    "出品：%@": {
+      "zh-Hans": "出品：%@",
+      "zh-Hant": "出品：%@",
+      "en": "Studios: %@",
+      "vi": "Sản xuất: %@"
+    },
+    "删除渠道授权失败（HTTP %@）": {
+      "zh-Hans": "删除渠道授权失败（HTTP %@）",
+      "zh-Hant": "刪除頻道授權失敗（HTTP %@）",
+      "en": "Failed to delete channel authorization (HTTP %@)",
+      "vi": "Xóa ủy quyền kênh thất bại (HTTP %@)"
+    },
+    "加载日历失败（HTTP %@）": {
+      "zh-Hans": "加载日历失败（HTTP %@）",
+      "zh-Hant": "載入日曆失敗（HTTP %@）",
+      "en": "Failed to load the calendar (HTTP %@)",
+      "vi": "Tải lịch thất bại (HTTP %@)"
+    },
+    "加载渠道授权失败（HTTP %@）": {
+      "zh-Hans": "加载渠道授权失败（HTTP %@）",
+      "zh-Hant": "載入頻道授權失敗（HTTP %@）",
+      "en": "Failed to load channel authorization (HTTP %@)",
+      "vi": "Tải ủy quyền kênh thất bại (HTTP %@)"
+    },
+    "启动下载失败（HTTP %@）": {
+      "zh-Hans": "启动下载失败（HTTP %@）",
+      "zh-Hant": "啟動下載失敗（HTTP %@）",
+      "en": "Failed to start the download (HTTP %@)",
+      "vi": "Bắt đầu tải xuống thất bại (HTTP %@)"
+    },
+    "在 %@ 打开": {
+      "zh-Hans": "在 %@ 打开",
+      "zh-Hant": "在 %@ 開啟",
+      "en": "Open in %@",
+      "vi": "Mở trong %@"
+    },
+    "外挂字幕响应异常 (%@)": {
+      "zh-Hans": "外挂字幕响应异常 (%@)",
+      "zh-Hant": "外掛字幕響應異常 (%@)",
+      "en": "Abnormal external subtitle response (%@)",
+      "vi": "Phản hồi phụ đề rời bất thường (%@)"
+    },
+    "媒体客户端": {
+      "zh-Hans": "媒体客户端",
+      "zh-Hant": "媒體客戶端",
+      "en": "Media client",
+      "vi": "Ứng dụng khách media"
+    },
+    "媒体库加载失败（HTTP %@）": {
+      "zh-Hans": "媒体库加载失败（HTTP %@）",
+      "zh-Hant": "媒體庫載入失敗（HTTP %@）",
+      "en": "Failed to load the media library (HTTP %@)",
+      "vi": "Tải thư viện media thất bại (HTTP %@)"
+    },
+    "媒体详情 #%@": {
+      "zh-Hans": "媒体详情 #%@",
+      "zh-Hant": "媒體詳情 #%@",
+      "en": "Media details #%@",
+      "vi": "Chi tiết media #%@"
+    },
+    "存储操作失败（HTTP %@）": {
+      "zh-Hans": "存储操作失败（HTTP %@）",
+      "zh-Hant": "儲存操作失敗（HTTP %@）",
+      "en": "Storage operation failed (HTTP %@)",
+      "vi": "Thao tác lưu trữ thất bại (HTTP %@)"
+    },
+    "安装失败（HTTP %@）": {
+      "zh-Hans": "安装失败（HTTP %@）",
+      "zh-Hant": "安裝失敗（HTTP %@）",
+      "en": "Installation failed (HTTP %@)",
+      "vi": "Cài đặt thất bại (HTTP %@)"
+    },
+    "实时下载 %@": {
+      "zh-Hans": "实时下载 %@",
+      "zh-Hant": "實時下載 %@",
+      "en": "Downloading in real time %@",
+      "vi": "Tải xuống theo thời gian thực %@"
+    },
+    "客户端": {
+      "zh-Hans": "客户端",
+      "zh-Hant": "客戶端",
+      "en": "Client",
+      "vi": "Ứng dụng khách"
+    },
+    "小组件 layout 嵌套深度不能超过 %@ 层": {
+      "zh-Hans": "小组件 layout 嵌套深度不能超过 %@ 层",
+      "zh-Hant": "小組件 layout 巢狀深度不能超過 %@ 層",
+      "en": "Widget layout nesting depth must not exceed %@ levels",
+      "vi": "Độ sâu lồng nhau của layout widget không được vượt quá %@ lớp"
+    },
+    "小组件 layout 节点总数不能超过 %@ 个": {
+      "zh-Hans": "小组件 layout 节点总数不能超过 %@ 个",
+      "zh-Hant": "小組件 layout 節點總數不能超過 %@ 個",
+      "en": "Total widget layout nodes must not exceed %@",
+      "vi": "Tổng số nút layout của widget không được vượt quá %@"
+    },
+    "已选 %@ 站": {
+      "zh-Hans": "已选 %@ 站",
+      "zh-Hant": "已選 %@ 站",
+      "en": "%@ sites selected",
+      "vi": "Đã chọn %@ trang nguồn"
+    },
+    "换取 Cloudflare Access 令牌失败（HTTP %@）": {
+      "zh-Hans": "换取 Cloudflare Access 令牌失败（HTTP %@）",
+      "zh-Hant": "換取 Cloudflare Access 令牌失敗（HTTP %@）",
+      "en": "Failed to exchange the Cloudflare Access token (HTTP %@)",
+      "vi": "Đổi token Cloudflare Access thất bại (HTTP %@)"
+    },
+    "插件卡片目录读取失败（HTTP %@）": {
+      "zh-Hans": "插件卡片目录读取失败（HTTP %@）",
+      "zh-Hant": "外掛卡片資料夾讀取失敗（HTTP %@）",
+      "en": "Failed to read the plugin card catalog (HTTP %@)",
+      "vi": "Đọc danh mục thẻ plugin thất bại (HTTP %@)"
+    },
+    "插件卡片读取失败（HTTP %@）": {
+      "zh-Hans": "插件卡片读取失败（HTTP %@）",
+      "zh-Hant": "外掛卡片讀取失敗（HTTP %@）",
+      "en": "Failed to read the plugin card (HTTP %@)",
+      "vi": "Đọc thẻ plugin thất bại (HTTP %@)"
+    },
+    "搜索站点范围（%@）": {
+      "zh-Hans": "搜索站点范围（%@）",
+      "zh-Hant": "搜尋站點範圍（%@）",
+      "en": "Search site scope (%@)",
+      "vi": "Phạm vi trang nguồn tìm kiếm (%@)"
+    },
+    "播放器初始化失败": {
+      "zh-Hans": "播放器初始化失败",
+      "zh-Hant": "播放器初始化失敗",
+      "en": "Player initialization failed",
+      "vi": "Khởi tạo trình phát thất bại"
+    },
+    "文件路径无效：%@": {
+      "zh-Hans": "文件路径无效：%@",
+      "zh-Hant": "檔案路徑無效：%@",
+      "en": "Invalid file path: %@",
+      "vi": "Đường dẫn tệp không hợp lệ: %@"
+    },
+    "无法启动播放「%@」：%@": {
+      "zh-Hans": "无法启动播放「%@」：%@",
+      "zh-Hant": "無法啟動播放「%@」：%@",
+      "en": "Could not start playback of “%@”: %@",
+      "vi": "Không thể bắt đầu phát “%@”: %@"
+    },
+    "日志：%@": {
+      "zh-Hans": "日志：%@",
+      "zh-Hant": "日誌：%@",
+      "en": "Log: %@",
+      "vi": "Nhật ký: %@"
+    },
+    "旧版插件仪表盘读取失败（HTTP %@）": {
+      "zh-Hans": "旧版插件仪表盘读取失败（HTTP %@）",
+      "zh-Hant": "舊版外掛儀表板讀取失敗（HTTP %@）",
+      "en": "Failed to read the legacy plugin dashboard (HTTP %@)",
+      "vi": "Đọc bảng điều khiển plugin phiên bản cũ thất bại (HTTP %@)"
+    },
+    "暂无匹配的音乐专辑，可切换上方榜单或%@。": {
+      "zh-Hans": "暂无匹配的音乐专辑，可切换上方榜单或%@。",
+      "zh-Hant": "暫無匹配的音樂專輯，可切換上方榜單或%@。",
+      "en": "No matching music albums yet; switch the chart above or %@.",
+      "vi": "Chưa có album nhạc phù hợp, bạn có thể chuyển bảng xếp hạng ở trên hoặc %@."
+    },
+    "更新于 %@": {
+      "zh-Hans": "更新于 %@",
+      "zh-Hant": "更新於 %@",
+      "en": "Updated %@",
+      "vi": "Cập nhật lúc %@"
+    },
+    "未知选择参数：%@": {
+      "zh-Hans": "未知选择参数：%@",
+      "zh-Hant": "未知選擇引數：%@",
+      "en": "Unknown picker parameter: %@",
+      "vi": "Tham số lựa chọn không xác định: %@"
+    },
+    "未选类型": {
+      "zh-Hans": "未选类型",
+      "zh-Hant": "未選型別",
+      "en": "No type selected",
+      "vi": "Chưa chọn loại"
+    },
+    "标准分层质感（API %@ 自动回退）": {
+      "zh-Hans": "标准分层质感（API %@ 自动回退）",
+      "zh-Hant": "標準分層質感（API %@ 自動回退）",
+      "en": "Standard layered material (API %@ automatic fallback)",
+      "vi": "Chất liệu phân lớp tiêu chuẩn (API %@ tự động dự phòng)"
+    },
+    "检查更新失败（HTTP %@）": {
+      "zh-Hans": "检查更新失败（HTTP %@）",
+      "zh-Hant": "檢查更新失敗（HTTP %@）",
+      "en": "Failed to check for updates (HTTP %@)",
+      "vi": "Kiểm tra cập nhật thất bại (HTTP %@)"
+    },
+    "模块检测请求失败 (HTTP %@)": {
+      "zh-Hans": "模块检测请求失败 (HTTP %@)",
+      "zh-Hant": "模組檢測請求失敗 (HTTP %@)",
+      "en": "Module check request failed (HTTP %@)",
+      "vi": "Yêu cầu kiểm tra mô-đun thất bại (HTTP %@)"
+    },
+    "渠道管理操作失败（HTTP %@）": {
+      "zh-Hans": "渠道管理操作失败（HTTP %@）",
+      "zh-Hant": "頻道管理操作失敗（HTTP %@）",
+      "en": "Channel management operation failed (HTTP %@)",
+      "vi": "Thao tác quản lý kênh thất bại (HTTP %@)"
+    },
+    "点击刷新按钮": {
+      "zh-Hans": "点击刷新按钮",
+      "zh-Hant": "點選重新整理按鈕",
+      "en": "tap the refresh button",
+      "vi": "nhấn nút làm mới"
+    },
+    "点击打开「%@」查看详情": {
+      "zh-Hans": "点击打开「%@」查看详情",
+      "zh-Hant": "點選開啟「%@」檢視詳情",
+      "en": "Tap to open “%@” for details",
+      "vi": "Nhấn để mở “%@” xem chi tiết"
+    },
+    "版本 %@": {
+      "zh-Hans": "版本 %@",
+      "zh-Hant": "版本 %@",
+      "en": "Version %@",
+      "vi": "Phiên bản %@"
+    },
+    "生成渠道关联码失败（HTTP %@）": {
+      "zh-Hans": "生成渠道关联码失败（HTTP %@）",
+      "zh-Hant": "生成頻道關聯碼失敗（HTTP %@）",
+      "en": "Failed to generate the channel linking code (HTTP %@)",
+      "vi": "Tạo mã liên kết kênh thất bại (HTTP %@)"
+    },
+    "登录失败（HTTP %@）": {
+      "zh-Hans": "登录失败（HTTP %@）",
+      "zh-Hant": "登入失敗（HTTP %@）",
+      "en": "Sign-in failed (HTTP %@)",
+      "vi": "Đăng nhập thất bại (HTTP %@)"
+    },
+    "确认删除存储「%@」吗？关联该存储的整理目录需重新检查。": {
+      "zh-Hans": "确认删除存储「%@」吗？关联该存储的整理目录需重新检查。",
+      "zh-Hant": "確認刪除儲存「%@」嗎？關聯該儲存的整理資料夾需重新檢查。",
+      "en": "Delete storage “%@”? Transfer folders linked to this storage will need to be checked again.",
+      "vi": "Xác nhận xóa lưu trữ “%@”? Thư mục sắp xếp liên quan đến lưu trữ này cần được kiểm tra lại."
+    },
+    "确认取消《%@》的订阅吗？": {
+      "zh-Hans": "确认取消《%@》的订阅吗？",
+      "zh-Hant": "確認取消《%@》的訂閱嗎？",
+      "en": "Cancel the subscription to “%@”?",
+      "vi": "Xác nhận hủy đăng ký theo dõi “%@”?"
+    },
+    "确认清除存储「%@」已保存的连接参数或授权信息吗？": {
+      "zh-Hans": "确认清除存储「%@」已保存的连接参数或授权信息吗？",
+      "zh-Hant": "確認清除儲存「%@」已儲存的連線引數或授權資訊嗎？",
+      "en": "Clear the saved connection parameters or authorization information for storage “%@”?",
+      "vi": "Xác nhận xóa các tham số kết nối hoặc thông tin ủy quyền đã lưu của lưu trữ “%@”?"
+    },
+    "社区用户": {
+      "zh-Hans": "社区用户",
+      "zh-Hant": "社群使用者",
+      "en": "Community user",
+      "vi": "Người dùng cộng đồng"
+    },
+    "等待扫码": {
+      "zh-Hans": "等待扫码",
+      "zh-Hant": "等待掃碼",
+      "en": "Waiting for scan",
+      "vi": "Đang chờ quét mã"
+    },
+    "订阅站点范围（%@）": {
+      "zh-Hans": "订阅站点范围（%@）",
+      "zh-Hant": "訂閱站點範圍（%@）",
+      "en": "Subscription site scope (%@)",
+      "vi": "Phạm vi trang nguồn đăng ký theo dõi (%@)"
+    },
+    "该作品": {
+      "zh-Hans": "该作品",
+      "zh-Hant": "該作品",
+      "en": "this title",
+      "vi": "Tác phẩm này"
+    },
+    "该剧集": {
+      "zh-Hans": "该剧集",
+      "zh-Hant": "該劇集",
+      "en": "this series",
+      "vi": "Bộ phim này"
+    },
+    "请打开下方微信授权链接或复制后在微信中确认登录（状态：%@）。": {
+      "zh-Hans": "请打开下方微信授权链接或复制后在微信中确认登录（状态：%@）。",
+      "zh-Hant": "請開啟下方微信授權連結或複製後在微信中確認登入（狀態：%@）。",
+      "en": "Open the WeChat authorization link below, or copy it and confirm sign-in in WeChat (status: %@).",
+      "vi": "Vui lòng mở liên kết ủy quyền WeChat bên dưới hoặc sao chép rồi xác nhận đăng nhập trong WeChat (trạng thái: %@)."
+    },
+    "读取可选账号失败（HTTP %@）": {
+      "zh-Hans": "读取可选账号失败（HTTP %@）",
+      "zh-Hant": "讀取可選帳號失敗（HTTP %@）",
+      "en": "Failed to read selectable accounts (HTTP %@)",
+      "vi": "Đọc tài khoản có thể chọn thất bại (HTTP %@)"
+    },
+    "读取更新状态失败（HTTP %@）": {
+      "zh-Hans": "读取更新状态失败（HTTP %@）",
+      "zh-Hant": "讀取更新狀態失敗（HTTP %@）",
+      "en": "Failed to read the update status (HTTP %@)",
+      "vi": "Đọc trạng thái cập nhật thất bại (HTTP %@)"
+    },
+    "轮换实例凭据失败（HTTP %@）": {
+      "zh-Hans": "轮换实例凭据失败（HTTP %@）",
+      "zh-Hant": "輪換例項憑據失敗（HTTP %@）",
+      "en": "Failed to rotate instance credentials (HTTP %@)",
+      "vi": "Luân chuyển thông tin xác thực của phiên bản thất bại (HTTP %@)"
+    },
+    "连通正常 · %@ ms": {
+      "zh-Hans": "连通正常 · %@ ms",
+      "zh-Hant": "連通正常 · %@ ms",
+      "en": "Connected normally · %@ ms",
+      "vi": "Kết nối bình thường · %@ ms"
+    },
+    "项目 %@": {
+      "zh-Hans": "项目 %@",
+      "zh-Hant": "專案 %@",
+      "en": "Item %@",
+      "vi": "Mục %@"
+    },
+    "%@ ▾": {
+      "zh-Hans": "%@ ▾",
+      "zh-Hant": "%@ ▾",
+      "en": "%@ ▾",
+      "vi": "%@ ▾"
+    },
+    "%@ · %@ (%@)": {
+      "zh-Hans": "%@ · %@ (%@)",
+      "zh-Hant": "%@ · %@ (%@)",
+      "en": "%@ · %@ (%@)",
+      "vi": "%@ · %@ (%@)"
+    },
+    "新增%@": {
+      "zh-Hans": "新增%@",
+      "zh-Hant": "新增%@",
+      "en": "Add %@",
+      "vi": "Thêm %@"
+    },
+    "编辑%@": {
+      "zh-Hans": "编辑%@",
+      "zh-Hant": "編輯%@",
+      "en": "Edit %@",
+      "vi": "Sửa %@"
+    },
+    "%@ S%@": {
+      "zh-Hans": "%@ S%@",
+      "zh-Hant": "%@ S%@",
+      "en": "%@ S%@",
+      "vi": "%@ S%@"
+    },
+    "开启代理": {
+      "zh-Hans": "开启代理",
+      "zh-Hant": "開啟代理",
+      "en": "Proxy on",
+      "vi": "Bật proxy"
+    },
+    "直连": {
+      "zh-Hans": "直连",
+      "zh-Hant": "直連",
+      "en": "Direct",
+      "vi": "Kết nối trực tiếp"
+    },
+    "仿真渲染": {
+      "zh-Hans": "仿真渲染",
+      "zh-Hant": "模擬渲染",
+      "en": "Simulated rendering",
+      "vi": "Kết xuất mô phỏng"
+    },
+    "标准请求": {
+      "zh-Hans": "标准请求",
+      "zh-Hant": "標準請求",
+      "en": "Standard request",
+      "vi": "Yêu cầu tiêu chuẩn"
+    },
+    "编剧": {
+      "zh-Hans": "编剧",
+      "zh-Hant": "編劇",
+      "en": "Screenwriter",
+      "vi": "Biên kịch"
+    },
+    "布景": {
+      "zh-Hans": "布景",
+      "zh-Hant": "佈景",
+      "en": "Set Design",
+      "vi": "Thiết kế bối cảnh"
+    },
+    "主创": {
+      "zh-Hans": "主创",
+      "zh-Hant": "主創",
+      "en": "Core Creator",
+      "vi": "Đội ngũ sáng tạo chính"
+    },
+    "掌灯": {
+      "zh-Hans": "掌灯",
+      "zh-Hant": "掌燈",
+      "en": "Lantern Keeper",
+      "vi": "Người cầm đèn"
+    },
+    "守夜": {
+      "zh-Hans": "守夜",
+      "zh-Hant": "守夜",
+      "en": "Night Watch",
+      "vi": "Người gác đêm"
+    },
+    "试映": {
+      "zh-Hans": "试映",
+      "zh-Hant": "試映",
+      "en": "Preview Screening",
+      "vi": "Chiếu thử"
+    },
+    "启幕": {
+      "zh-Hans": "启幕",
+      "zh-Hant": "啟幕",
+      "en": "Opening Act",
+      "vi": "Khai màn"
+    },
+    "初光": {
+      "zh-Hans": "初光",
+      "zh-Hant": "初光",
+      "en": "First Light",
+      "vi": "Ánh sáng đầu tiên"
+    },
+    "共建": {
+      "zh-Hans": "共建",
+      "zh-Hant": "共建",
+      "en": "Co-builder",
+      "vi": "Cùng xây dựng"
+    },
+    "卓越": {
+      "zh-Hans": "卓越",
+      "zh-Hant": "卓越",
+      "en": "Excellence",
+      "vi": "Xuất sắc"
+    },
+    "核心": {
+      "zh-Hans": "核心",
+      "zh-Hant": "核心",
+      "en": "Core",
+      "vi": "Cốt lõi"
+    },
+    "自动认定": {
+      "zh-Hans": "自动认定",
+      "zh-Hant": "自動認定",
+      "en": "Automatically recognized",
+      "vi": "Tự động công nhận"
+    },
+    "维护团队颁发": {
+      "zh-Hans": "维护团队颁发",
+      "zh-Hant": "維護團隊頒發",
+      "en": "Awarded by the maintenance team",
+      "vi": "Đội ngũ bảo trì trao tặng"
+    },
+    "致敬为 MoviePilot 写下代码与文档的贡献者。": {
+      "zh-Hans": "致敬为 MoviePilot 写下代码与文档的贡献者。",
+      "zh-Hant": "致敬為 MoviePilot 寫下程式碼與文件的貢獻者。",
+      "en": "Honoring contributors who write code and documentation for MoviePilot.",
+      "vi": "Tôn vinh những người đóng góp đã viết mã và tài liệu cho MoviePilot."
+    },
+    "向 MoviePilot 官方仓库提交并被采纳的贡献累计满 1、10、50、200 次，依次获得初光、共建、卓越、核心。": {
+      "zh-Hans": "向 MoviePilot 官方仓库提交并被采纳的贡献累计满 1、10、50、200 次，依次获得初光、共建、卓越、核心。",
+      "zh-Hant": "向 MoviePilot 官方倉庫提交併被採納的貢獻累計滿 1、10、50、200 次，依次獲得初光、共建、卓越、核心。",
+      "en": "Accepted contributions to official MoviePilot repositories reaching 1, 10, 50, and 200 in total earn First Light, Co-builder, Excellence, and Core in turn.",
+      "vi": "Đóng góp được chấp nhận vào các kho chính thức của MoviePilot đạt tổng cộng 1, 10, 50, 200 lần sẽ lần lượt nhận Ánh sáng đầu tiên, Cùng xây dựng, Xuất sắc, Cốt lõi."
+    },
+    "1 次": {
+      "zh-Hans": "1 次",
+      "zh-Hant": "1 次",
+      "en": "1 time",
+      "vi": "1 lần"
+    },
+    "10 次": {
+      "zh-Hans": "10 次",
+      "zh-Hant": "10 次",
+      "en": "10 times",
+      "vi": "10 lần"
+    },
+    "50 次": {
+      "zh-Hans": "50 次",
+      "zh-Hant": "50 次",
+      "en": "50 times",
+      "vi": "50 lần"
+    },
+    "200 次": {
+      "zh-Hans": "200 次",
+      "zh-Hant": "200 次",
+      "en": "200 times",
+      "vi": "200 lần"
+    },
+    "致敬为 MoviePilot 开发插件的作者。": {
+      "zh-Hans": "致敬为 MoviePilot 开发插件的作者。",
+      "zh-Hant": "致敬為 MoviePilot 開發外掛的作者。",
+      "en": "Honoring authors who develop plugins for MoviePilot.",
+      "vi": "Tôn vinh các tác giả phát triển plugin cho MoviePilot."
+    },
+    "发布首个插件即获得初光；插件累计安装满 1 万、10 万、100 万次，依次获得共建、卓越、核心。": {
+      "zh-Hans": "发布首个插件即获得初光；插件累计安装满 1 万、10 万、100 万次，依次获得共建、卓越、核心。",
+      "zh-Hant": "釋出首個外掛即獲得初光；外掛累計安裝滿 1 萬、10 萬、100 萬次，依次獲得共建、卓越、核心。",
+      "en": "Publishing your first plugin earns First Light; reaching 10k, 100k, and 1M total plugin installs earns Co-builder, Excellence, and Core in turn.",
+      "vi": "Phát hành plugin đầu tiên sẽ nhận Ánh sáng đầu tiên; plugin đạt tổng cộng 10 nghìn, 100 nghìn, 1 triệu lượt cài đặt sẽ lần lượt nhận Cùng xây dựng, Xuất sắc, Cốt lõi."
+    },
+    "首个上架": {
+      "zh-Hans": "首个上架",
+      "zh-Hant": "首個上架",
+      "en": "First published",
+      "vi": "Đầu tiên lên kệ"
+    },
+    "1 万次": {
+      "zh-Hans": "1 万次",
+      "zh-Hant": "1 萬次",
+      "en": "10k times",
+      "vi": "10 nghìn lần"
+    },
+    "10 万次": {
+      "zh-Hans": "10 万次",
+      "zh-Hant": "10 萬次",
+      "en": "100k times",
+      "vi": "100 nghìn lần"
+    },
+    "100 万次": {
+      "zh-Hans": "100 万次",
+      "zh-Hant": "100 萬次",
+      "en": "1M times",
+      "vi": "1 triệu lần"
+    },
+    "致敬 MoviePilot 的维护者与核心团队。": {
+      "zh-Hans": "致敬 MoviePilot 的维护者与核心团队。",
+      "zh-Hant": "致敬 MoviePilot 的維護者與核心團隊。",
+      "en": "Honoring the maintainers and core team of MoviePilot.",
+      "vi": "Tôn vinh những người bảo trì và đội ngũ cốt lõi của MoviePilot."
+    },
+    "由维护团队颁发给项目的维护者与核心成员。": {
+      "zh-Hans": "由维护团队颁发给项目的维护者与核心成员。",
+      "zh-Hant": "由維護團隊頒發給專案的維護者與核心成員。",
+      "en": "Awarded by the maintenance team to project maintainers and core members.",
+      "vi": "Đội ngũ bảo trì trao tặng cho những người bảo trì và thành viên cốt lõi của dự án."
+    },
+    "致敬在社群里为他人答疑解惑的热心人。": {
+      "zh-Hans": "致敬在社群里为他人答疑解惑的热心人。",
+      "zh-Hant": "致敬在社群裡為他人答疑解惑的熱心人。",
+      "en": "Honoring helpful people who answer questions for others in the community.",
+      "vi": "Tôn vinh những người nhiệt tình giải đáp thắc mắc cho người khác trong cộng đồng."
+    },
+    "由维护团队颁发给长期在社群中帮助他人的用户。": {
+      "zh-Hans": "由维护团队颁发给长期在社群中帮助他人的用户。",
+      "zh-Hant": "由維護團隊頒發給長期在社群中幫助他人的使用者。",
+      "en": "Awarded by the maintenance team to users who help others in the community over the long term.",
+      "vi": "Đội ngũ bảo trì trao tặng cho những người dùng lâu dài giúp đỡ người khác trong cộng đồng."
+    },
+    "致敬守护 MoviePilot 安全的人。": {
+      "zh-Hans": "致敬守护 MoviePilot 安全的人。",
+      "zh-Hant": "致敬守護 MoviePilot 安全的人。",
+      "en": "Honoring those who safeguard MoviePilot security.",
+      "vi": "Tôn vinh những người bảo vệ an toàn cho MoviePilot."
+    },
+    "由维护团队颁发给负责任地报告安全问题，并协助完成修复的用户。": {
+      "zh-Hans": "由维护团队颁发给负责任地报告安全问题，并协助完成修复的用户。",
+      "zh-Hant": "由維護團隊頒發給負責任地報告安全問題，並協助完成修復的使用者。",
+      "en": "Awarded by the maintenance team to users who responsibly report security issues and help complete fixes.",
+      "vi": "Đội ngũ bảo trì trao tặng cho những người dùng báo cáo vấn đề bảo mật một cách có trách nhiệm và hỗ trợ hoàn thành việc sửa chữa."
+    },
+    "致敬抢先体验并帮助打磨新版本的测试者。": {
+      "zh-Hans": "致敬抢先体验并帮助打磨新版本的测试者。",
+      "zh-Hant": "致敬搶先體驗並幫助打磨新版本的測試者。",
+      "en": "Honoring testers who try new versions early and help polish them.",
+      "vi": "Tôn vinh những người kiểm thử trải nghiệm sớm và giúp hoàn thiện phiên bản mới."
+    },
+    "由维护团队颁发给参与测试版本，并提交有效问题反馈的用户。": {
+      "zh-Hans": "由维护团队颁发给参与测试版本，并提交有效问题反馈的用户。",
+      "zh-Hant": "由維護團隊頒發給參與測試版本，並提交有效問題反饋的使用者。",
+      "en": "Awarded by the maintenance team to users who join version testing and submit valid issue feedback.",
+      "vi": "Đội ngũ bảo trì trao tặng cho những người dùng tham gia kiểm thử phiên bản và gửi phản hồi vấn đề hợp lệ."
+    },
+    "致敬在 MoviePilot 早期给予支持的人。": {
+      "zh-Hans": "致敬在 MoviePilot 早期给予支持的人。",
+      "zh-Hant": "致敬在 MoviePilot 早期給予支援的人。",
+      "en": "Honoring those who supported MoviePilot in its early days.",
+      "vi": "Tôn vinh những người đã hỗ trợ MoviePilot từ giai đoạn đầu."
+    },
+    "由维护团队颁发给项目早期的赞助者与贡献者。": {
+      "zh-Hans": "由维护团队颁发给项目早期的赞助者与贡献者。",
+      "zh-Hant": "由維護團隊頒發給專案早期的贊助者與貢獻者。",
+      "en": "Awarded by the maintenance team to early sponsors and contributors of the project.",
+      "vi": "Đội ngũ bảo trì trao tặng cho các nhà tài trợ và người đóng góp từ giai đoạn đầu của dự án."
+    },
+    "核心代码贡献": {
+      "zh-Hans": "核心代码贡献",
+      "zh-Hant": "核心程式碼貢獻",
+      "en": "Core code contribution",
+      "vi": "Đóng góp mã cốt lõi"
+    },
+    "插件生态构建": {
+      "zh-Hans": "插件生态构建",
+      "zh-Hant": "外掛生態構建",
+      "en": "Plugin ecosystem building",
+      "vi": "Xây dựng hệ sinh thái plugin"
+    },
+    "社区维护者": {
+      "zh-Hans": "社区维护者",
+      "zh-Hant": "社群維護者",
+      "en": "Community maintainer",
+      "vi": "Người bảo trì cộng đồng"
+    },
+    "热心答疑": {
+      "zh-Hans": "热心答疑",
+      "zh-Hant": "熱心答疑",
+      "en": "Helpful answers",
+      "vi": "Nhiệt tình giải đáp"
+    },
+    "安全守护": {
+      "zh-Hans": "安全守护",
+      "zh-Hant": "安全守護",
+      "en": "Security guardian",
+      "vi": "Bảo vệ an toàn"
+    },
+    "先锋测试": {
+      "zh-Hans": "先锋测试",
+      "zh-Hant": "先鋒測試",
+      "en": "Pioneer testing",
+      "vi": "Kiểm thử tiên phong"
+    },
+    "社区先驱": {
+      "zh-Hans": "社区先驱",
+      "zh-Hant": "社群先驅",
+      "en": "Community pioneer",
+      "vi": "Người tiên phong cộng đồng"
+    },
+    "生态创作者": {
+      "zh-Hans": "生态创作者",
+      "zh-Hant": "生態創作者",
+      "en": "Ecosystem creator",
+      "vi": "Người sáng tạo hệ sinh thái"
+    },
+    "向 MoviePilot 官方仓库提交并合入核心代码 PR，按累计合并贡献晋升 Tier 1–4。": {
+      "zh-Hans": "向 MoviePilot 官方仓库提交并合入核心代码 PR，按累计合并贡献晋升 Tier 1–4。",
+      "zh-Hant": "向 MoviePilot 官方倉庫提交併合入核心程式碼 PR，按累計合併貢獻晉升 Tier 1–4。",
+      "en": "Submit and merge core code PRs into official MoviePilot repositories; advance through Tiers 1–4 by total merged contributions.",
+      "vi": "Gửi và hợp nhất PR mã cốt lõi vào kho chính thức của MoviePilot, thăng Tier 1–4 theo tổng đóng góp đã hợp nhất."
+    },
+    "开发并维护 MoviePilot 官方或社区高质量插件，按生态影响力晋升 Tier 1–4。": {
+      "zh-Hans": "开发并维护 MoviePilot 官方或社区高质量插件，按生态影响力晋升 Tier 1–4。",
+      "zh-Hant": "開發並維護 MoviePilot 官方或社群高質量外掛，按生態影響力晉升 Tier 1–4。",
+      "en": "Develop and maintain high-quality official or community MoviePilot plugins; advance through Tiers 1–4 by ecosystem impact.",
+      "vi": "Phát triển và bảo trì plugin chất lượng cao chính thức hoặc cộng đồng của MoviePilot, thăng Tier 1–4 theo ảnh hưởng hệ sinh thái."
+    },
+    "长期参与代码评审、版本发布与仓库治理的核心维护成员。": {
+      "zh-Hans": "长期参与代码评审、版本发布与仓库治理的核心维护成员。",
+      "zh-Hant": "長期參與程式碼評審、版本釋出與倉庫治理的核心維護成員。",
+      "en": "Core maintenance members who take part long-term in code review, releases, and repository governance.",
+      "vi": "Thành viên bảo trì cốt lõi lâu dài tham gia đánh giá mã, phát hành phiên bản và quản trị kho."
+    },
+    "在 GitHub Issues / Discussions 积极协助社区用户排查问题与解答疑问。": {
+      "zh-Hans": "在 GitHub Issues / Discussions 积极协助社区用户排查问题与解答疑问。",
+      "zh-Hant": "在 GitHub Issues / Discussions 積極協助社群使用者排查問題與解答疑問。",
+      "en": "Actively help community users troubleshoot and answer questions in GitHub Issues / Discussions.",
+      "vi": "Tích cực hỗ trợ người dùng cộng đồng khắc phục sự cố và giải đáp thắc mắc trên GitHub Issues / Discussions."
+    },
+    "负责任地报告安全漏洞或加固认证、网络与沙盒边界。": {
+      "zh-Hans": "负责任地报告安全漏洞或加固认证、网络与沙盒边界。",
+      "zh-Hant": "負責任地報告安全漏洞或加固認證、網路與沙盒邊界。",
+      "en": "Responsibly report security vulnerabilities or harden authentication, network, and sandbox boundaries.",
+      "vi": "Báo cáo lỗ hổng bảo mật một cách có trách nhiệm hoặc tăng cường ranh giới xác thực, mạng và hộp cát."
+    },
+    "深度参与新版本内测反馈、回归验证与跨平台兼容性测试。": {
+      "zh-Hans": "深度参与新版本内测反馈、回归验证与跨平台兼容性测试。",
+      "zh-Hant": "深度參與新版本內測反饋、迴歸驗證與跨平臺相容性測試。",
+      "en": "Take part deeply in new-version beta feedback, regression verification, and cross-platform compatibility testing.",
+      "vi": "Tham gia sâu vào phản hồi kiểm thử nội bộ phiên bản mới, xác minh hồi quy và kiểm thử tương thích đa nền tảng."
+    },
+    "早期参与生态共建、文档完善或重要里程碑探索的社区先驱。": {
+      "zh-Hans": "早期参与生态共建、文档完善或重要里程碑探索的社区先驱。",
+      "zh-Hant": "早期參與生態共建、文件完善或重要里程碑探索的社群先驅。",
+      "en": "Community pioneers who joined early in ecosystem building, documentation, or major milestone exploration.",
+      "vi": "Người tiên phong cộng đồng tham gia từ sớm vào việc cùng xây dựng hệ sinh thái, hoàn thiện tài liệu hoặc khám phá các cột mốc quan trọng."
+    },
+    "MoviePilot 创始与核心架构缔造者荣誉勋章。": {
+      "zh-Hans": "MoviePilot 创始与核心架构缔造者荣誉勋章。",
+      "zh-Hant": "MoviePilot 創始與核心架構締造者榮譽勳章。",
+      "en": "Honor medal for the founder and core architect of MoviePilot.",
+      "vi": "Huy chương danh dự dành cho người sáng lập và kiến trúc sư cốt lõi của MoviePilot."
+    },
+    "荣耀勋章": {
+      "zh-Hans": "荣耀勋章",
+      "zh-Hant": "榮耀勳章",
+      "en": "Honor medal",
+      "vi": "Huy chương danh dự"
+    },
+    "%@ · %@ 次安装": {
+      "zh-Hans": "%@ · %@ 次安装",
+      "zh-Hant": "%@ · %@ 次安裝",
+      "en": "%@ · %@ installs",
+      "vi": "%@ · %@ lượt cài đặt"
+    },
+    "当前进度：%@": {
+      "zh-Hans": "当前进度：%@",
+      "zh-Hant": "當前進度：%@",
+      "en": "Current progress: %@",
+      "vi": "Tiến độ hiện tại: %@"
+    },
+    "解锁时间：%@": {
+      "zh-Hans": "解锁时间：%@",
+      "zh-Hant": "解鎖時間：%@",
+      "en": "Unlocked: %@",
+      "vi": "Thời gian mở khóa: %@"
+    },
+    "当前等级：Tier %@": {
+      "zh-Hans": "当前等级：Tier %@",
+      "zh-Hant": "當前等級：Tier %@",
+      "en": "Current level: Tier %@",
+      "vi": "Cấp hiện tại: Tier %@"
+    },
+    "已获得": {
+      "zh-Hans": "已获得",
+      "zh-Hant": "已獲得",
+      "en": "Earned",
+      "vi": "Đã nhận"
+    },
+    "已达 Tier %@": {
+      "zh-Hans": "已达 Tier %@",
+      "zh-Hant": "已達 Tier %@",
+      "en": "Reached Tier %@",
+      "vi": "Đã đạt Tier %@"
+    },
+    "已取消佩戴「%@」": {
+      "zh-Hans": "已取消佩戴「%@」",
+      "zh-Hant": "已取消佩戴「%@」",
+      "en": "Removed “%@”",
+      "vi": "Đã hủy đeo “%@”"
+    },
+    "已佩戴「%@」": {
+      "zh-Hans": "已佩戴「%@」",
+      "zh-Hant": "已佩戴「%@」",
+      "en": "Wearing “%@”",
+      "vi": "Đã đeo “%@”"
+    },
+    "更新佩戴状态失败，请确认已关联 GitHub 账号": {
+      "zh-Hans": "更新佩戴状态失败，请确认已关联 GitHub 账号",
+      "zh-Hant": "更新佩戴狀態失敗，請確認已關聯 GitHub 帳號",
+      "en": "Failed to update wearing status; please confirm a GitHub account is linked",
+      "vi": "Cập nhật trạng thái đeo thất bại, vui lòng xác nhận đã liên kết tài khoản GitHub"
+    },
+    "已同步最新社区勋章数据": {
+      "zh-Hans": "已同步最新社区勋章数据",
+      "zh-Hant": "已同步最新社群勳章資料",
+      "en": "Synced the latest community medal data",
+      "vi": "Đã đồng bộ dữ liệu huy chương cộng đồng mới nhất"
+    },
+    "已取消佩戴勋章": {
+      "zh-Hans": "已取消佩戴勋章",
+      "zh-Hant": "已取消佩戴勳章",
+      "en": "Medal removed",
+      "vi": "Đã hủy đeo huy chương"
+    },
+    "已佩戴「%@」勋章": {
+      "zh-Hans": "已佩戴「%@」勋章",
+      "zh-Hant": "已佩戴「%@」勳章",
+      "en": "Wearing the “%@” medal",
+      "vi": "Đã đeo huy chương “%@”"
+    },
+    "我在 MoviePilot 获得了「%@」社区勋章！": {
+      "zh-Hans": "我在 MoviePilot 获得了「%@」社区勋章！",
+      "zh-Hant": "我在 MoviePilot 獲得了「%@」社群勳章！",
+      "en": "I earned the “%@” community medal in MoviePilot!",
+      "vi": "Tôi đã nhận huy chương cộng đồng “%@” trong MoviePilot!"
     }
   }
 }

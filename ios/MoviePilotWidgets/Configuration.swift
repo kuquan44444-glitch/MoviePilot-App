@@ -5,7 +5,7 @@ import WidgetKit
 
 /// 组件配置只保存本机资料 UUID 和用户别名，不能把地址、owner 或凭据交给系统配置。
 struct WidgetAccountEntity: AppEntity {
-  static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "服务")
+  static let typeDisplayRepresentation = TypeDisplayRepresentation(name: L10n.text("服务"))
   static let defaultQuery = WidgetAccountQuery()
   let id: String
   let name: String
@@ -37,7 +37,7 @@ enum WidgetSelectionContent: String, AppEnum {
   case overview, downloads, imports, subscriptions, movieSubscriptions, tvSubscriptions,
     musicSubscriptions
 
-  static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "内容")
+  static let typeDisplayRepresentation = TypeDisplayRepresentation(name: L10n.text("内容"))
   static let caseDisplayRepresentations: [Self: DisplayRepresentation] = [
     .overview: "系统概览", .downloads: "下载状态", .imports: "近期入库", .subscriptions: "订阅",
     .movieSubscriptions: "电影订阅", .tvSubscriptions: "剧集订阅", .musicSubscriptions: "音乐订阅",
@@ -82,7 +82,7 @@ struct MoviePilotConfiguration: WidgetConfigurationIntent {
 
 /// 插件桌面小组件可选择的单个卡片条目，仅携带插件标识与子键，不含服务器地址或凭据。
 struct PluginWidgetSelectionEntity: AppEntity {
-  static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "插件卡片")
+  static let typeDisplayRepresentation = TypeDisplayRepresentation(name: L10n.text("插件卡片"))
   static let defaultQuery = PluginWidgetSelectionQuery()
   let id: String
   let pluginId: String

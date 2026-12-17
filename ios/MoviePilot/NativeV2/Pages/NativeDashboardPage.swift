@@ -1393,9 +1393,9 @@ struct NativeDashboardPage: View {
           payload.elements ?? [], depth: 0, budget: &budget)
         guard !nodes.isEmpty else { continue }
         let title =
-          if let name = payload.name, !name.isEmpty {
+          if let name = payload.displayName, !name.isEmpty {
             name
-          } else if let metaName = meta.name, !metaName.isEmpty {
+          } else if let metaName = meta.displayName, !metaName.isEmpty {
             metaName
           } else {
             meta.id
@@ -1405,8 +1405,8 @@ struct NativeDashboardPage: View {
             id: "\(meta.id)-\(meta.key ?? "")",
             pluginID: meta.id,
             title: title,
-            attrTitle: payload.attrs?.title,
-            subtitle: payload.attrs?.subtitle,
+            attrTitle: payload.attrs?.displayTitle,
+            subtitle: payload.attrs?.displaySubtitle,
             showBorder: payload.attrs?.border ?? true,
             nodes: nodes
           ))
@@ -2235,7 +2235,18 @@ struct NativeDashboardSchedule: Decodable, Sendable {
 private struct NativeDashboardPluginMeta: Decodable, Sendable {
   let id: String
   let name: String?
+  let nameI18n: String?
   let key: String?
+
+  private enum CodingKeys: String, CodingKey {
+    case id, name, key
+    case nameI18n = "name_i18n"
+  }
+
+  /// 展示名优先后端并行译文字段，缺失时回退原文。
+  var displayName: String? {
+    (nameI18n?.isEmpty == false ? nameI18n : nil) ?? name
+  }
 }
 
 /// 仪表板详情，旧版服务可省略渲染模式。
@@ -2244,19 +2255,36 @@ private struct NativeDashboardPluginPayload: Decodable, Sendable {
   struct Attrs: Decodable, Sendable {
     let border: Bool?
     let title: String?
+    let titleI18n: String?
     let subtitle: String?
+    let subtitleI18n: String?
     let refresh: Int?
+
+    private enum CodingKeys: String, CodingKey {
+      case border, title, subtitle, refresh
+      case titleI18n = "title_i18n"
+      case subtitleI18n = "subtitle_i18n"
+    }
+
+    var displayTitle: String? { (titleI18n?.isEmpty == false ? titleI18n : nil) ?? title }
+    var displaySubtitle: String? {
+      (subtitleI18n?.isEmpty == false ? subtitleI18n : nil) ?? subtitle
+    }
   }
 
   let name: String?
+  let nameI18n: String?
   let renderMode: String?
   let attrs: Attrs?
   let elements: [JSONValue]?
 
   private enum CodingKeys: String, CodingKey {
     case name, attrs, elements
+    case nameI18n = "name_i18n"
     case renderMode = "render_mode"
   }
+
+  var displayName: String? { (nameI18n?.isEmpty == false ? nameI18n : nil) ?? name }
 }
 
 /// 仅缓存可在「我的」和组件编排页使用的原生仪表板。
