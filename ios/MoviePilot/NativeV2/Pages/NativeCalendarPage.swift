@@ -471,15 +471,16 @@ struct NativeCalendarPage: View {
 
   /// 中文单字星期标签，适配单行 7 日 + 左右周切换按钮布局。
   private static func weekdayShort(_ weekday: Int) -> String {
-    switch weekday {
-    case 1: "日"
-    case 2: "一"
-    case 3: "二"
-    case 4: "三"
-    case 5: "四"
-    case 6: "五"
-    default: "六"
-    }
+    L10n.text(
+      switch weekday {
+      case 1: "日"
+      case 2: "一"
+      case 3: "二"
+      case 4: "三"
+      case 5: "四"
+      case 6: "五"
+      default: "六"
+      })
   }
 }
 
@@ -567,7 +568,7 @@ private struct NativeCalendarEntry: Decodable, Sendable, Identifiable {
   /// 解析可跳转详情页的媒体身份（兼容 media_source/media_id、tmdbid 与 doubanid）。
   var detailIdentity: NativeMediaIdentity? {
     guard let sub = subscribe else { return nil }
-    let mediaType = sub.type ?? L10n.text("电视剧")
+    let mediaType = sub.type ?? "电视剧"
     if let src = sub.mediaSource, !src.isEmpty, let mid = sub.mediaID, !mid.isEmpty {
       return NativeMediaIdentity(source: src, mediaID: mid, type: mediaType)
     }
@@ -605,10 +606,10 @@ private struct NativeCalendarEntry: Decodable, Sendable, Identifiable {
     var parts: [String] = []
     if let total = subscribe?.totalEpisode, total > 0 {
       let done = subscribe?.completedEpisode ?? 0
-      parts.append("已更新 \(done)/\(total) 集")
+      parts.append(L10n.format("已更新 %@/%@ 集", "\(done)", "\(total)"))
     }
     if let runtime, runtime > 0 {
-      parts.append("\(runtime) 分钟")
+      parts.append(L10n.format("%@ 分钟", "\(runtime)"))
     }
     return parts.isEmpty ? nil : parts.joined(separator: " · ")
   }

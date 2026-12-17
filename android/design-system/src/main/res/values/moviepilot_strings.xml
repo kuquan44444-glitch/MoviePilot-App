@@ -119,6 +119,7 @@
     <string name="mp_07020d94" formatted="false">切换自动下载模式</string>
     <string name="mp_0705816c" formatted="false">删除任务</string>
     <string name="mp_070ab406" formatted="false">自定义强调前景色</string>
+    <string name="mp_07257870" formatted="false">中国大陆</string>
     <string name="mp_072af34e" formatted="false">高亮时长</string>
     <string name="mp_072c1d40" formatted="false">重命名存储失败，请稍后重试。</string>
     <string name="mp_072efaae" formatted="false">两次密码不一致</string>
@@ -161,6 +162,7 @@
     <string name="mp_08aea787" formatted="false">暂时无法读取%1$s</string>
     <string name="mp_08c1782b" formatted="false">主机吞吐</string>
     <string name="mp_08dce40f" formatted="false">请输入整数分钟</string>
+    <string name="mp_08dddc03" formatted="false">未命名作品</string>
     <string name="mp_08eb3ce5" formatted="false">留空自动分配</string>
     <string name="mp_08f059ce" formatted="false">排列顺序</string>
     <string name="mp_09034417" formatted="false">已更新 %1$s</string>
@@ -170,6 +172,7 @@
     <string name="mp_0933cd7f" formatted="false">打开通知网页</string>
     <string name="mp_094774b4" formatted="false">退出登录</string>
     <string name="mp_097f8476" formatted="false">当前构建未启用小组件扩展</string>
+    <string name="mp_09804fe3" formatted="false">已更新 %1$s/%2$s 集</string>
     <string name="mp_099e57e3" formatted="false">重试读取默认订阅规则</string>
     <string name="mp_09_00_47206933" formatted="false">每天 09:00</string>
     <string name="mp_09_00_89cf167e" formatted="false">工作日 09:00</string>
@@ -209,6 +212,7 @@
     <string name="mp_0a22b6eb" formatted="false">清除全部筛选</string>
     <string name="mp_0a302015" formatted="false">已选中</string>
     <string name="mp_0a59686e" formatted="false">待整理媒体</string>
+    <string name="mp_0a6e4b17" formatted="false">导演</string>
     <string name="mp_0a7bcf13" formatted="false">请填写站点名称</string>
     <string name="mp_0a7c0047" formatted="false">复制目标路径</string>
     <string name="mp_0a8315ee" formatted="false">扫码提示必须为字符串</string>
@@ -258,6 +262,7 @@
     <string name="mp_0e1842f5" formatted="false">专辑详情</string>
     <string name="mp_0e1fd9cb" formatted="false">选择回执归属不符</string>
     <string name="mp_0e24755d" formatted="false">请在系统设置中允许安装应用；返回后继续。</string>
+    <string name="mp_0e4cd337" formatted="false">计划中</string>
     <string name="mp_0e4d447d" formatted="false">提示：存储类型仅在创建时可编辑，后续只能修改显示名称。</string>
     <string name="mp_0e8b96b7" formatted="false">当前分类暂无订阅条目</string>
     <string name="mp_0ea262ca" formatted="false">卡片圆角尺度</string>
@@ -274,6 +279,7 @@
     <string name="mp_0f06da24" formatted="false">全局消息通知范围（共 %1$s 类）</string>
     <string name="mp_0f2745a5" formatted="false">已删除「%1$s」。</string>
     <string name="mp_0f27fb22" formatted="false">按下载器筛选</string>
+    <string name="mp_0f3b145f" formatted="false">浅色主题文字颜色</string>
     <string name="mp_0f4083ff" formatted="false">认证凭据（可选）</string>
     <string name="mp_0f4ce5a7" formatted="false">输入密钥</string>
     <string name="mp_0f86554d" formatted="false">重置插件失败</string>
@@ -291,9 +297,11 @@
     <string name="mp_100_eb5fd3c2" formatted="false">投递规则（%1$s / 100）</string>
     <string name="mp_100b3263" formatted="false">回执归属冲突</string>
     <string name="mp_100f9964" formatted="false">指定用户</string>
+    <string name="mp_101806f5" formatted="false">中国</string>
     <string name="mp_102d692a" formatted="false">显示内容</string>
     <string name="mp_1032833c" formatted="false">若该后缀留有已停用的历史配置，创建分身时自动恢复原配置。</string>
     <string name="mp_1066a52e" formatted="false">服务器未确认部分消息，已保留本地内容。</string>
+    <string name="mp_1071f65a" formatted="false">自动追踪追剧与媒体订阅状态</string>
     <string name="mp_10791394" formatted="false">开启轻量动态范围压缩，抬升人物对白并压低爆炸尖峰音量</string>
     <string name="mp_1080_1350_0ca01be7" formatted="false">保存荣誉海报 (1080×1350)</string>
     <string name="mp_1080_1350_ca7d3d1e" formatted="false">已保存 1080×1350 荣誉海报至相册</string>
@@ -357,6 +365,7 @@
     <string name="mp_12907e94" formatted="false">访问限制</string>
     <string name="mp_12_293a341e" formatted="false">12小时</string>
     <string name="mp_12_58607709" formatted="false">每 12 小时</string>
+    <string name="mp_12b575f7" formatted="false">待更新 · 共 %1$s 集</string>
     <string name="mp_12b5f3a7" formatted="false">正在安装</string>
     <string name="mp_12c5b3de" formatted="false">订阅请求失败，请稍后重试。</string>
     <string name="mp_12d1ae78" formatted="false">选择已变化，请核对会话记录。</string>
@@ -373,11 +382,13 @@
     <string name="mp_135f634f" formatted="false">动画</string>
     <string name="mp_13680202" formatted="false">接入方式</string>
     <string name="mp_13794d21" formatted="false">编辑规则</string>
+    <string name="mp_137c7bbf" formatted="false">订阅搜索</string>
     <string name="mp_1386553d" formatted="false">全站</string>
     <string name="mp_13a0b222" formatted="false">已订阅，规则读取失败，请到我的订阅中编辑</string>
     <string name="mp_13a1e043" formatted="false">纪录</string>
     <string name="mp_13cd50df" formatted="false">新增屏蔽词</string>
     <string name="mp_13d037bc" formatted="false">通知范围已保存，发送时间未确认，请核对后重试</string>
+    <string name="mp_13d4f703" formatted="false">越南</string>
     <string name="mp_13f09381" formatted="false">任务回执冲突</string>
     <string name="mp_13f7e563" formatted="false">测试通知已发送到手机通知栏</string>
     <string name="mp_14067ad7" formatted="false">合集内容</string>
@@ -390,6 +401,7 @@
     <string name="mp_144f9dee" formatted="false">项目主页</string>
     <string name="mp_14538931" formatted="false">指定账号、用户或会话必须填写接收对象</string>
     <string name="mp_145a9300" formatted="false">暂时无法载入用户列表</string>
+    <string name="mp_148f4703" formatted="false">深色主题文字颜色</string>
     <string name="mp_14a39384" formatted="false">服务未确认会话版本</string>
     <string name="mp_14b1137c" formatted="false">体积从大到小</string>
     <string name="mp_14d0ff73" formatted="false">自定义 / 插件存储</string>
@@ -407,6 +419,7 @@
     <string name="mp_152d07be" formatted="false">设备授权码已过期</string>
     <string name="mp_155fd94c" formatted="false">徽章样式</string>
     <string name="mp_157c855c" formatted="false">暂时无法载入订阅列表</string>
+    <string name="mp_15917f3b" formatted="false">日</string>
     <string name="mp_15983b7e" formatted="false">尚未安装任何插件</string>
     <string name="mp_15_2af8d33a" formatted="false">每15分</string>
     <string name="mp_15_3e0c2a0a" formatted="false">每 15 分钟</string>
@@ -480,6 +493,7 @@
     <string name="mp_18d9bc60" formatted="false">正在更新仪表盘…</string>
     <string name="mp_18df1a67" formatted="false">下载管理</string>
     <string name="mp_18eddcec" formatted="false">无损及以上</string>
+    <string name="mp_18f1fd9e" formatted="false">周四</string>
     <string name="mp_18f9661a" formatted="false">进程 %1$s</string>
     <string name="mp_18fdc240" formatted="false">排序 · %1$s</string>
     <string name="mp_1911c530" formatted="false">媒体数据源</string>
@@ -543,6 +557,7 @@
     <string name="mp_1a26edf9" formatted="false">其他</string>
     <string name="mp_1a317b13" formatted="false">登录密码</string>
     <string name="mp_1a362c1a" formatted="false">默认画面模式</string>
+    <string name="mp_1a4c26d9" formatted="false">全部状态</string>
     <string name="mp_1a57a075" formatted="false">开始集数</string>
     <string name="mp_1a5c2087" formatted="false">正在整理…</string>
     <string name="mp_1a60ea94" formatted="false">下载设置响应缺少任务或下载器数组，请重试</string>
@@ -562,6 +577,7 @@
     <string name="mp_1b215fb9" formatted="false">为防止空数据覆盖服务端真实配置，系统不会生成虚拟表单。您可点击刷新重试或切换网页视图查看。</string>
     <string name="mp_1b268bf6" formatted="false">分季</string>
     <string name="mp_1b2b9a44" formatted="false">无法加载存储选项，请刷新后重试</string>
+    <string name="mp_1b314113" formatted="false">仅启用</string>
     <string name="mp_1b7abf96" formatted="false">新对话</string>
     <string name="mp_1b7b00f5" formatted="false">识别</string>
     <string name="mp_1b8b748d" formatted="false">提示：自定义存储类型不可更改，高级参数请由对应存储插件配置。</string>
@@ -595,6 +611,7 @@
     <string name="mp_1d07b912" formatted="false">其他页面已更新交互策略，草稿已保留，请返回后重新打开核对。</string>
     <string name="mp_1d08846f" formatted="false">正在加载…</string>
     <string name="mp_1d2dc91f" formatted="false">重新获取</string>
+    <string name="mp_1d5639f7" formatted="false">二</string>
     <string name="mp_1d59b62e" formatted="false">草稿不匹配</string>
     <string name="mp_1d6a35c7" formatted="false">季 / 集</string>
     <string name="mp_1d704c14" formatted="false">总是覆盖</string>
@@ -661,6 +678,7 @@
     <string name="mp_204b74c1" formatted="false">将重启服务并一次性安装主程序与站点资源更新，重启期间会短暂断连。</string>
     <string name="mp_2054d3a5" formatted="false">请重新加载页面后再试。</string>
     <string name="mp_2061df73" formatted="false">下载器列表暂不可用</string>
+    <string name="mp_206f740f" formatted="false">订阅文件</string>
     <string name="mp_209b9652" formatted="false">分类字段无效</string>
     <string name="mp_20_54a6f425" formatted="false">后缀仅支持英文字母或数字，最多 20 个字符；图标留空时使用源插件图标。</string>
     <string name="mp_20_794046f7" formatted="false">后缀最长 20 个字符</string>
@@ -670,6 +688,7 @@
     <string name="mp_20c0de41" formatted="false">总字符估算</string>
     <string name="mp_20c6283a" formatted="false">登录后即可将任意已安装插件的数据卡片、自定义组件或快捷入口固定到桌面。</string>
     <string name="mp_20edd038" formatted="false">无法加载存储选项，请稍后重试</string>
+    <string name="mp_20f30ffb" formatted="false">中国台湾</string>
     <string name="mp_20f9f84a" formatted="false">评分最高</string>
     <string name="mp_21005540" formatted="false">新增连接</string>
     <string name="mp_21055c3a" formatted="false">提交结果</string>
@@ -711,6 +730,7 @@
     <string name="mp_23165c3f" formatted="false">未知大小</string>
     <string name="mp_231e1844" formatted="false">生态共建者</string>
     <string name="mp_233061d4" formatted="false">同一策略已被修改</string>
+    <string name="mp_2336e99f" formatted="false">制作中</string>
     <string name="mp_23410bf2" formatted="false">搜索插件名称、作者或标签…</string>
     <string name="mp_234f8ce8" formatted="false">删除历史记录及源文件</string>
     <string name="mp_235e3308" formatted="false">%1$s 集</string>
@@ -746,6 +766,7 @@
     <string name="mp_252720cc" formatted="false">删除字幕字体？</string>
     <string name="mp_25385cde" formatted="false">待触发</string>
     <string name="mp_25397b07" formatted="false">目标存储不存在，请下拉刷新。</string>
+    <string name="mp_25455673" formatted="false">周三</string>
     <string name="mp_255c8255" formatted="false">阿里云盘授权 · %1$s</string>
     <string name="mp_256783b7" formatted="false">开启</string>
     <string name="mp_25a52f10" formatted="false">正在检查连接引用…</string>
@@ -904,6 +925,7 @@
     <string name="mp_2cf1503c" formatted="false">事件通知开关</string>
     <string name="mp_2d003c0a" formatted="false">发送时间回读不一致</string>
     <string name="mp_2d0c6bfa" formatted="false">同身份凭据核验与轮换</string>
+    <string name="mp_2d109355" formatted="false">美国</string>
     <string name="mp_2d2a4c22" formatted="false">%1$s 条消息</string>
     <string name="mp_2d4d5953" formatted="false">系统返回无效读取长度</string>
     <string name="mp_2d526151" formatted="false">下载未完成</string>
@@ -927,6 +949,7 @@
     <string name="mp_2eb291f6" formatted="false">服务器地址</string>
     <string name="mp_2ebe495e" formatted="false">暂未配置通知渠道连接</string>
     <string name="mp_2ec3a409" formatted="false">订阅站点范围（%1$s）</string>
+    <string name="mp_2ecbc116" formatted="false">日历</string>
     <string name="mp_2eff3c70" formatted="false">弹幕服务配置已保存</string>
     <string name="mp_2f116b7d" formatted="false">切换</string>
     <string name="mp_2f17ec14" formatted="false">搜索结果</string>
@@ -957,6 +980,7 @@
     <string name="mp_307ac59f" formatted="false">日志级别</string>
     <string name="mp_3088756e" formatted="false">本地播放</string>
     <string name="mp_3098703b" formatted="false">已删除工作流「%1$s」。</string>
+    <string name="mp_30988195" formatted="false">第%1$s集，</string>
     <string name="mp_309d4f17" formatted="false">已登录账号：%1$s</string>
     <string name="mp_30_9a905fe4" formatted="false">小组件使用独立 30 天只读凭据，不接触主登录令牌，退出登录时自动撤销。</string>
     <string name="mp_30_app_ios_21c19d2f" formatted="false">每个服务使用当前账号的只读资料。有效期为 30 天，届时需在 App 内续期；退出账号会移除资料。更新频率由 iOS 决定。</string>
@@ -994,6 +1018,7 @@
     <string name="mp_31a98593" formatted="false">跳过</string>
     <string name="mp_31aa8066" formatted="false">无法打开该目录</string>
     <string name="mp_31b1adfe" formatted="false">投递时段无效</string>
+    <string name="mp_31b9b6d7" formatted="false">已上映，%1$s</string>
     <string name="mp_31c99e35" formatted="false">保存弹幕绑定失败</string>
     <string name="mp_31d1bb9b" formatted="false">安装失败</string>
     <string name="mp_32026b8d" formatted="false">规则备注</string>
@@ -1022,12 +1047,14 @@
     <string name="mp_32b3721c" formatted="false">深度参与新版本内测反馈、回归验证与跨平台兼容性测试。</string>
     <string name="mp_32b754b9" formatted="false">确认删除「%1$s」吗？此操作无法撤销。</string>
     <string name="mp_32bc332f" formatted="false">局域网直连</string>
+    <string name="mp_32c808cb" formatted="false">认证</string>
     <string name="mp_32d17e92" formatted="false">搜索本季</string>
     <string name="mp_32e38637" formatted="false">起播时自动优先匹配简繁中文字幕轨道</string>
     <string name="mp_32eeb186" formatted="false">更新至最新版本</string>
     <string name="mp_32f35a70" formatted="false">钉钉</string>
     <string name="mp_32ff7845" formatted="false">所选文件类型与请求不符</string>
     <string name="mp_32ffba73" formatted="false">删除整理目录</string>
+    <string name="mp_3314ee2d" formatted="false">%1$s天后</string>
     <string name="mp_3315b152" formatted="false">输入节点名称</string>
     <string name="mp_33214531" formatted="false">%1$s 个动作</string>
     <string name="mp_33236a45" formatted="false">留空不修改</string>
@@ -1058,6 +1085,7 @@
     <string name="mp_344890e4" formatted="false">进入蓝光菜单</string>
     <string name="mp_344d0525" formatted="false">无法连接服务，请重试或更改地址。</string>
     <string name="mp_34667b20" formatted="false">市场筛选与排序</string>
+    <string name="mp_3488ded2" formatted="false">正在运行</string>
     <string name="mp_348e7686" formatted="false">剩余 %1$s</string>
     <string name="mp_349320b0" formatted="false">已填充智能识别名称</string>
     <string name="mp_34ae376b" formatted="false">选择播放版本</string>
@@ -1140,6 +1168,7 @@
     <string name="mp_38ca9538" formatted="false">适用于全能增强内核，下次播放生效。</string>
     <string name="mp_38d7f0fe" formatted="false">内存统计响应格式无效</string>
     <string name="mp_38da7eb7" formatted="false">音乐实体类型</string>
+    <string name="mp_38e0525a" formatted="false">星耀紫</string>
     <string name="mp_38ee074b" formatted="false">扫码系统没有返回有效结果</string>
     <string name="mp_3902cc6a" formatted="false">配置路径</string>
     <string name="mp_390606b0" formatted="false">后缀：%1$s · %2$s</string>
@@ -1149,6 +1178,7 @@
     <string name="mp_393d29a5" formatted="false">持久化键总数</string>
     <string name="mp_394d4c33" formatted="false">请输入身份验证器验证码。</string>
     <string name="mp_395b985a" formatted="false">面板尺寸</string>
+    <string name="mp_396bf560" formatted="false">插件组件</string>
     <string name="mp_398aa996" formatted="false">归类未确认，请重新预览</string>
     <string name="mp_39ac7fcd" formatted="false">已复用</string>
     <string name="mp_39bcda04" formatted="false">使用管理员配置的默认助手形象</string>
@@ -1163,6 +1193,7 @@
     <string name="mp_3a01b589" formatted="false">确认删除会话「%1$s」吗？</string>
     <string name="mp_3a0fab49" formatted="false">加载更多</string>
     <string name="mp_3a105015" formatted="false">已授</string>
+    <string name="mp_3a1af243" formatted="false">已收 %1$s / %2$s 首</string>
     <string name="mp_3a24246f" formatted="false">已删除媒体服务器</string>
     <string name="mp_3a2f84ec" formatted="false">同步歌词</string>
     <string name="mp_3a3b1428" formatted="false">启用站点</string>
@@ -1217,6 +1248,7 @@
     <string name="mp_3cc7a5af" formatted="false">已锁定</string>
     <string name="mp_3ce422a5" formatted="false">可点击底栏「搜索」添加影视剧，或点击左上角「订阅广场」发现热门分享。</string>
     <string name="mp_3cea3ffb" formatted="false">小组件文件写入不完整</string>
+    <string name="mp_3cf78cca" formatted="false">已添加第 %1$s 季订阅。</string>
     <string name="mp_3d014f36" formatted="false">当前整理队列空闲，新下载完成将自动入队识别刮削。</string>
     <string name="mp_3d15dcdd" formatted="false">文件名称与系统报告的类型不一致</string>
     <string name="mp_3d20ab8c" formatted="false">查看服务概览、下载、近期入库与订阅。</string>
@@ -1227,7 +1259,9 @@
     <string name="mp_3d437f4a" formatted="false">端口（可选）</string>
     <string name="mp_3d6244a1" formatted="false">站点资源 · %1$s</string>
     <string name="mp_3d63bc3c" formatted="false">编辑投递规则</string>
+    <string name="mp_3d72c724" formatted="false">六</string>
     <string name="mp_3d813453" formatted="false">重置</string>
+    <string name="mp_3d833755" formatted="false">未上映</string>
     <string name="mp_3d8d2b5f" formatted="false">不自动</string>
     <string name="mp_3d_79bdb8d9" formatted="false">%1$s动态 3D 勋章，轻点翻面，拖动转动</string>
     <string name="mp_3d_a8e735fd" formatted="false">%1$s勋章，轻点查看动态 3D 勋章</string>
@@ -1241,6 +1275,7 @@
     <string name="mp_3e13268b" formatted="false">规则信息</string>
     <string name="mp_3e14ba36" formatted="false">打开应用市场</string>
     <string name="mp_3e25cdcf" formatted="false">默认官方接口（可选）</string>
+    <string name="mp_3e354519" formatted="false">洗版 %1$s 部</string>
     <string name="mp_3e357999" formatted="false">正在读取完整工作流…</string>
     <string name="mp_3e3c8068" formatted="false">失败</string>
     <string name="mp_3e44b2a9" formatted="false">全选</string>
@@ -1249,6 +1284,7 @@
     <string name="mp_3e8b76c8" formatted="false">删除此订阅</string>
     <string name="mp_3ec95a91" formatted="false">下限 %1$s</string>
     <string name="mp_3ed4150b" formatted="false">已断开</string>
+    <string name="mp_3ef484d9" formatted="false">%1$s 季</string>
     <string name="mp_3f00601d" formatted="false">填写便于区分服务的名称。</string>
     <string name="mp_3f03d07f" formatted="false">分享者：%1$s</string>
     <string name="mp_3f2244c9" formatted="false">文件管理</string>
@@ -1295,6 +1331,7 @@
     <string name="mp_412f54dc" formatted="false">描述</string>
     <string name="mp_41325273" formatted="false">下载器信息不完整</string>
     <string name="mp_414099c3" formatted="false">清空弹幕缓存</string>
+    <string name="mp_4162c989" formatted="false">已保存 %1$s 项，其余设置保存失败，修改已保留，请再次保存。</string>
     <string name="mp_41654e02" formatted="false">基础信息</string>
     <string name="mp_417b9c1f" formatted="false">刷新周期</string>
     <string name="mp_4194bc8b" formatted="false">使用代理访问</string>
@@ -1324,6 +1361,7 @@
     <string name="mp_42945c6d" formatted="false">智能助手历史版本确认无效，请重新打开会话记录。</string>
     <string name="mp_429d02d3" formatted="false">发行文字优先级</string>
     <string name="mp_429e2e37" formatted="false">本地存储</string>
+    <string name="mp_42ab490a" formatted="false">琥珀金</string>
     <string name="mp_42aef63f" formatted="false">番剧与动画索引</string>
     <string name="mp_42afb389" formatted="false">更新插件</string>
     <string name="mp_42b9441e" formatted="false">渠道标识或状态无效</string>
@@ -1335,6 +1373,7 @@
     <string name="mp_4304c8d4" formatted="false">执行时间以服务器和插件的时区为准。</string>
     <string name="mp_43354cb2" formatted="false">删除连接</string>
     <string name="mp_43401e73" formatted="false">至</string>
+    <string name="mp_4344fc13" formatted="false">周五</string>
     <string name="mp_435b2d89" formatted="false">底部</string>
     <string name="mp_435c5259" formatted="false">分类</string>
     <string name="mp_435c93ad" formatted="false">媒体搜索数据源与优先级（可多选排序）</string>
@@ -1342,6 +1381,7 @@
     <string name="mp_436b96c6" formatted="false">事件配置</string>
     <string name="mp_43864ea3" formatted="false">添加自定义参数</string>
     <string name="mp_4390fcc0" formatted="false">自动化流程与节点画布</string>
+    <string name="mp_43984586" formatted="false">%1$s 项 · 更新失败，显示缓存</string>
     <string name="mp_439a485d" formatted="false">按类型分类子目录</string>
     <string name="mp_439cb86c" formatted="false">生态创作者</string>
     <string name="mp_43_62738936" formatted="false">43 位加密密钥</string>
@@ -1349,6 +1389,7 @@
     <string name="mp_43ae4dbe" formatted="false">先锋测试</string>
     <string name="mp_43b28c69" formatted="false">站点字段异常</string>
     <string name="mp_43d7f8ce" formatted="false">下载速度</string>
+    <string name="mp_43e67c69" formatted="false">仅暂停</string>
     <string name="mp_43f2271c" formatted="false">未识别到可用推荐名称。</string>
     <string name="mp_43f6c2de" formatted="false">启用后可在系统小组件中选择此服务。</string>
     <string name="mp_4406151d" formatted="false">请检查当前账号是否具备管理员权限，或点击下方重新拉取。</string>
@@ -1420,6 +1461,7 @@
     <string name="mp_4824985f" formatted="false">服务器返回的用户权限格式无效。</string>
     <string name="mp_48316b8e" formatted="false">识别数据源</string>
     <string name="mp_483f2e6e" formatted="false">常用计划</string>
+    <string name="mp_4866e189" formatted="false">印度</string>
     <string name="mp_48843921" formatted="false">暂无准入规则，点击「新增规则」按用户、群组或私聊授予权限。</string>
     <string name="mp_489c2aaf" formatted="false">从上到下依次匹配，第一个匹配的则使用该规则。</string>
     <string name="mp_48afa072" formatted="false">无法打开安装来源，请稍后重试</string>
@@ -1433,12 +1475,14 @@
     <string name="mp_4969d677" formatted="false">新的待整理任务将自动显示在此处。</string>
     <string name="mp_496edf12" formatted="false">单站搜索「%1$s」· %2$s</string>
     <string name="mp_497ecf5e" formatted="false">自建推送中继时填写</string>
+    <string name="mp_4980b74b" formatted="false">已入库 %1$s / 共 %2$s 集</string>
     <string name="mp_4989b5cf" formatted="false">管理</string>
     <string name="mp_498d97a4" formatted="false">已保存智能助手设置</string>
     <string name="mp_498dc598" formatted="false">社区勋章</string>
     <string name="mp_498ddf2b" formatted="false">搜索优先级顺序</string>
     <string name="mp_49a29836" formatted="false">输入关键词，留空可浏览站点</string>
     <string name="mp_49c9780b" formatted="false">无法确认任务设置，请刷新后重试</string>
+    <string name="mp_49ddb069" formatted="false">三</string>
     <string name="mp_49deaf7d" formatted="false">文件</string>
     <string name="mp_49e316f4" formatted="false">艺人规范名</string>
     <string name="mp_49f9339a" formatted="false">无法创建拍摄文件</string>
@@ -1450,6 +1494,7 @@
     <string name="mp_4a488486" formatted="false">网页样式查看</string>
     <string name="mp_4a5f9cc7" formatted="false">无法创建外挂字幕缓存目录</string>
     <string name="mp_4a761802" formatted="false">艺人别名回退</string>
+    <string name="mp_4a8195c3" formatted="false">榜单与专辑</string>
     <string name="mp_4a8bb8ab" formatted="false">显示模式</string>
     <string name="mp_4a9676ba" formatted="false">导入字体</string>
     <string name="mp_4aae38e0" formatted="false">智能推荐</string>
@@ -1527,6 +1572,7 @@
     <string name="mp_4dcbbcfa" formatted="false">排队中</string>
     <string name="mp_4ddf08a3" formatted="false">可下拉刷新或切换其他存储目录浏览。</string>
     <string name="mp_4e1c1beb" formatted="false">重命名存储</string>
+    <string name="mp_4e1c71cc" formatted="false">%1$s 已经在搜索中，请稍候</string>
     <string name="mp_4e2f1163" formatted="false">最早优先</string>
     <string name="mp_4e3dcc2b" formatted="false">在主界面展示可自由拖拽的智能助手悬浮入口</string>
     <string name="mp_4e5f70fb" formatted="false">解绑后将清除 %1$s 的个人同步令牌，恢复为服务器默认进度同步模式。</string>
@@ -1555,7 +1601,9 @@
     <string name="mp_4f5ab6b7" formatted="false">登录后显示私有数据</string>
     <string name="mp_4f616058" formatted="false">勋章详情</string>
     <string name="mp_4f829d70" formatted="false">跳过发送</string>
+    <string name="mp_4f88740b" formatted="false">四</string>
     <string name="mp_4f92dd99" formatted="false">默认图标</string>
+    <string name="mp_4f9ba235" formatted="false">暂无记录</string>
     <string name="mp_4fa54fe8" formatted="false">尚未配置优先级规则组，请先在服务端设置中创建</string>
     <string name="mp_4fab9865" formatted="false">重新检查</string>
     <string name="mp_4fbcac89" formatted="false">无效设置</string>
@@ -1573,11 +1621,13 @@
     <string name="mp_500caa74" formatted="false">投屏与隔空播放</string>
     <string name="mp_5020d33a" formatted="false">重新识别</string>
     <string name="mp_50228a73" formatted="false">媒体分片范围不匹配</string>
+    <string name="mp_503a462f" formatted="false">德国</string>
     <string name="mp_504ebc36" formatted="false">刷新文件详情</string>
     <string name="mp_5051de1f" formatted="false">联邦插件入口路径不符合安全规范。</string>
     <string name="mp_5053e7a8" formatted="false">未找到匹配的媒体结果，请简化关键词重试。</string>
     <string name="mp_505ef6cf" formatted="false">配置恢复</string>
     <string name="mp_5063d35d" formatted="false">更换助手形象</string>
+    <string name="mp_50789daf" formatted="false">读取媒体数据源失败，当前修改已保留，请重试。</string>
     <string name="mp_507ec270" formatted="false">识别失败：%1$s</string>
     <string name="mp_5083abba" formatted="false">画中画关闭</string>
     <string name="mp_50894b66" formatted="false">已佩戴「%1$s」</string>
@@ -1603,6 +1653,7 @@
     <string name="mp_517e1b9a" formatted="false">取消选中</string>
     <string name="mp_51833e3c" formatted="false">上传速度</string>
     <string name="mp_51985206" formatted="false">%1$s分钟</string>
+    <string name="mp_5198b7c7" formatted="false">%1$s上映</string>
     <string name="mp_51991a5d" formatted="false">成功</string>
     <string name="mp_519acb1a" formatted="false">节点参数配置</string>
     <string name="mp_51a2e19a" formatted="false">距%1$s还差 %2$s 次安装</string>
@@ -1622,6 +1673,7 @@
     <string name="mp_523e40a0" formatted="false">发现</string>
     <string name="mp_5244e2cb" formatted="false">智能识别失败</string>
     <string name="mp_525e2251" formatted="false">已删除下载器「%1$s」</string>
+    <string name="mp_529131db" formatted="false">已暂停订阅。</string>
     <string name="mp_529c3e87" formatted="false">关闭悬浮胶囊</string>
     <string name="mp_52a140d5" formatted="false">授予能力范围</string>
     <string name="mp_52bc5284" formatted="false">专辑曲目</string>
@@ -1639,6 +1691,7 @@
     <string name="mp_53a67e0c" formatted="false">任务设置字段 %1$s 格式无效，请重试</string>
     <string name="mp_53a6a9dd" formatted="false">没有符合所选筛选条件的插件</string>
     <string name="mp_53ae8958" formatted="false">重新获取链接</string>
+    <string name="mp_53c9724b" formatted="false">已上映 · %1$s</string>
     <string name="mp_53d248e4" formatted="false">删除通行密钥</string>
     <string name="mp_53d6a402" formatted="false">🎤 语音消息</string>
     <string name="mp_53e0027b" formatted="false">查看影视元数据页</string>
@@ -1652,6 +1705,7 @@
     <string name="mp_54627841" formatted="false">%1$s小时前</string>
     <string name="mp_54a45c1f" formatted="false">下载器「%1$s」暂无活动种子，可右上角切换为全部下载器。</string>
     <string name="mp_54aa2654" formatted="false">发送命令</string>
+    <string name="mp_54e33283" formatted="false">已上映</string>
     <string name="mp_55197f68" formatted="false">移动数据网络播放提醒</string>
     <string name="mp_556555ca" formatted="false">音乐站点信息无效</string>
     <string name="mp_55664cab" formatted="false">跟踪开发版本</string>
@@ -1739,6 +1793,7 @@
     <string name="mp_5995b612" formatted="false">系统信息</string>
     <string name="mp_59a9eb4e" formatted="false">待处理</string>
     <string name="mp_59c3eda1" formatted="false">已解锁</string>
+    <string name="mp_59c4fcb0" formatted="false">昨天</string>
     <string name="mp_59d109c7" formatted="false">正在匹配弹幕…</string>
     <string name="mp_59d67892" formatted="false">检测更新</string>
     <string name="mp_59f6f57b" formatted="false">底部导航栏形态</string>
@@ -1779,6 +1834,7 @@
     <string name="mp_5bb7bceb" formatted="false">保存后将清除已存储密钥</string>
     <string name="mp_5bbbc834" formatted="false">%1$s 枚勋章</string>
     <string name="mp_5bd47767" formatted="false">目录读取失败，重新加载</string>
+    <string name="mp_5bdcf826" formatted="false">俄罗斯</string>
     <string name="mp_5be32678" formatted="false">%1$s · 有可用更新</string>
     <string name="mp_5becac4a" formatted="false">在桌面实时展示当前实例的电影/剧集入库总量与下载速率，点击进入主界面。</string>
     <string name="mp_5beeacb5" formatted="false">已复制绑定码 %1$s</string>
@@ -1897,6 +1953,7 @@
     <string name="mp_62c2b3fd" formatted="false">选择请求所属宿主已失效</string>
     <string name="mp_62c396b8" formatted="false">暂时无法读取小组件配置</string>
     <string name="mp_62e26d21" formatted="false">批准</string>
+    <string name="mp_62e951a6" formatted="false">状态</string>
     <string name="mp_62fb7fbb" formatted="false">读取失败，重试</string>
     <string name="mp_6303e522" formatted="false">搜索「%1$s」</string>
     <string name="mp_631388af" formatted="false">手机通知栏提醒</string>
@@ -1928,12 +1985,14 @@
     <string name="mp_64b9a5e8" formatted="false">输入作品名搜索弹幕</string>
     <string name="mp_64cb8804" formatted="false">订阅历史</string>
     <string name="mp_64ddae31" formatted="false">自动 · %1$s</string>
+    <string name="mp_64edd632" formatted="false">展开全部</string>
     <string name="mp_64f2b4a7" formatted="false">字幕读取失败，请选择其他字幕或检查后台连接。</string>
     <string name="mp_64f6b155" formatted="false">识别失败</string>
     <string name="mp_64fc3a81" formatted="false">关闭后密码只在本次运行内有效</string>
     <string name="mp_64mb_707550fb" formatted="false">外挂字幕体积超出 64MB 安全上限</string>
     <string name="mp_64mb_c5903345" formatted="false">本地外挂字幕超出 64MB 上限</string>
     <string name="mp_651956b3" formatted="false">暂时无法读取当前账号的小组件数据，请打开应用刷新</string>
+    <string name="mp_651aa80b" formatted="false">番剧</string>
     <string name="mp_6520ec20" formatted="false">直流播放 · 局域网直连</string>
     <string name="mp_65216c68" formatted="false">昵称与渠道标识</string>
     <string name="mp_6526e4ae" formatted="false">确认授予渠道管理员权限</string>
@@ -1961,6 +2020,7 @@
     <string name="mp_664276c7" formatted="false">每行一个地址</string>
     <string name="mp_6644f061" formatted="false">保存中…</string>
     <string name="mp_66450abd" formatted="false">智能识别推荐命名</string>
+    <string name="mp_665645ba" formatted="false">更新失败，显示缓存</string>
     <string name="mp_665ea633" formatted="false">循环模式</string>
     <string name="mp_6661a5ba" formatted="false">当前账号没有访问搜索页的权限。</string>
     <string name="mp_666fee7a" formatted="false">后缀（可留空）</string>
@@ -1989,6 +2049,7 @@
     <string name="mp_67a24dda" formatted="false">当前会话已变化</string>
     <string name="mp_67af5707" formatted="false">删除会话失败。</string>
     <string name="mp_67c5f3a4" formatted="false">插件卡片响应格式无效</string>
+    <string name="mp_67cae5fe" formatted="false">%1$s播出</string>
     <string name="mp_67d2d797" formatted="false">地址</string>
     <string name="mp_680682b2" formatted="false">每行输入一个屏蔽词</string>
     <string name="mp_680cdaee" formatted="false">搜索优先级规则</string>
@@ -2200,6 +2261,8 @@
     <string name="mp_7212066e" formatted="false">检索站点资源失败，请稍后重试。</string>
     <string name="mp_72250c59" formatted="false">删除失败</string>
     <string name="mp_722a3e83" formatted="false">未读取发送时间</string>
+    <string name="mp_722d50c7" formatted="false">完成进度</string>
+    <string name="mp_7231114e" formatted="false">已保存媒体数据源设置。</string>
     <string name="mp_72356059" formatted="false">限定发送时间窗口</string>
     <string name="mp_72442cf1" formatted="false">未获取到系统模块列表</string>
     <string name="mp_724fd423" formatted="false">%1$s 分钟 · 片段 %2$s</string>
@@ -2333,6 +2396,7 @@
     <string name="mp_78fe5b03" formatted="false">取消全选</string>
     <string name="mp_7916e083" formatted="false">归类结果与预览不一致</string>
     <string name="mp_7923d38d" formatted="false">无法忘记服务，本机登录状态未能安全保存，请重试</string>
+    <string name="mp_792c34e7" formatted="false">周一</string>
     <string name="mp_79325684" formatted="false">播放失败：%1$s</string>
     <string name="mp_793d2641" formatted="false">移出整理队列失败，请稍后重试。</string>
     <string name="mp_79481ddf" formatted="false">豆瓣 剧集</string>
@@ -2374,6 +2438,7 @@
     <string name="mp_7b15e5e8" formatted="false">清除</string>
     <string name="mp_7b189487" formatted="false">暂停下载任务</string>
     <string name="mp_7b1a92f8" formatted="false">暂不支持打开文件夹，请选择具体的音视频文件。</string>
+    <string name="mp_7b1bc301" formatted="false">待洗版 · 共 %1$s 集</string>
     <string name="mp_7b1f146d" formatted="false">媒体服务器登录密码</string>
     <string name="mp_7b217e11" formatted="false">下载源存储</string>
     <string name="mp_7b27d2de" formatted="false">透明标志</string>
@@ -2393,6 +2458,7 @@
     <string name="mp_7c088669" formatted="false">复用中…</string>
     <string name="mp_7c11c1b2" formatted="false">智能助手</string>
     <string name="mp_7c1722e6" formatted="false">无法启动播放「%1$s」：%2$s</string>
+    <string name="mp_7c30099b" formatted="false">操作系统</string>
     <string name="mp_7c32b88f" formatted="false">暂无匹配的整理记录</string>
     <string name="mp_7c6286bb" formatted="false">输入新名称</string>
     <string name="mp_7c69757e" formatted="false">连接已变化，请重新打开</string>
@@ -2446,6 +2512,7 @@
     <string name="mp_7ea6ff3e" formatted="false">无法读取播放信息，请确认影片仍在媒体库中并检查后台连接。</string>
     <string name="mp_7eb5b9d4" formatted="false">日志：%1$s</string>
     <string name="mp_7ecf97b1" formatted="false">无法获取所选文件大小</string>
+    <string name="mp_7ed4de49" formatted="false">插件任务</string>
     <string name="mp_7edb8cf7" formatted="false">仅管理员可访问系统设置。</string>
     <string name="mp_7edffc58" formatted="false">删除存储实例</string>
     <string name="mp_7eeb26ae" formatted="false">已保存媒体服务器</string>
@@ -2458,6 +2525,7 @@
     <string name="mp_7f5dfd20" formatted="false">接收对象类型</string>
     <string name="mp_7f7ff784" formatted="false">留空按目录规则自动匹配</string>
     <string name="mp_7f8e999e" formatted="false">点击小部件打开：</string>
+    <string name="mp_7f9701de" formatted="false">持续匹配更优洗版资源</string>
     <string name="mp_7faf415a" formatted="false">确定要重置工作流「%1$s」的运行状态和上下文进度吗？</string>
     <string name="mp_7fe40c57" formatted="false">音轨匹配策略</string>
     <string name="mp_7fefa4a7" formatted="false">目录、存储与刮削</string>
@@ -2467,6 +2535,8 @@
     <string name="mp_804d4c15" formatted="false">切换到所选在线源</string>
     <string name="mp_806e6b70" formatted="false">过滤模块或日志关键字</string>
     <string name="mp_806f429a" formatted="false">搜索动作名称或类名</string>
+    <string name="mp_80885ec8" formatted="false">保存媒体数据源失败，修改已保留，请再次保存。</string>
+    <string name="mp_80920cd6" formatted="false">最近更新</string>
     <string name="mp_80_bded889c" formatted="false">规则名称不能超过 80 个字符</string>
     <string name="mp_80b171cd" formatted="false">规则参数</string>
     <string name="mp_80ccbe80" formatted="false">查看更多%1$s</string>
@@ -2499,6 +2569,7 @@
     <string name="mp_81fcd361" formatted="false">每行输入一个制作组/字幕组</string>
     <string name="mp_820759cb" formatted="false">正在播放 · 交互预览</string>
     <string name="mp_821b73a0" formatted="false">快捷提问</string>
+    <string name="mp_82399015" formatted="false">主机名称</string>
     <string name="mp_823f4d1e" formatted="false">追剧日历</string>
     <string name="mp_8246b4b7" formatted="false">原盘路径不可访问，将直接播放正片。</string>
     <string name="mp_8270f634" formatted="false">查看刮削元数据详情</string>
@@ -2570,6 +2641,7 @@
     <string name="mp_858dbd2d" formatted="false">暂无站点历史统计数据，可点击上方「刷新数据」立即抓取。</string>
     <string name="mp_85a963b3" formatted="false">测试弹幕服务连接失败</string>
     <string name="mp_85aa66fd" formatted="false">待安装</string>
+    <string name="mp_85bc5593" formatted="false">总量暂未获取，本月新增 %1$s</string>
     <string name="mp_85c0ff38" formatted="false">全体</string>
     <string name="mp_85c5ec7c" formatted="false">暂无投递规则，点击右上角「添加规则」配置接收对象与消息类型。</string>
     <string name="mp_85dc1bc4" formatted="false">删除后将停止自动追更该媒体，已下载到媒体库的文件不会受影响。</string>
@@ -2614,6 +2686,7 @@
     <string name="mp_87cc49a6" formatted="false">轮次归属无效</string>
     <string name="mp_87d0554f" formatted="false">音乐专辑与曲目</string>
     <string name="mp_87f1d513" formatted="false">%1$s  优先级 %2$s</string>
+    <string name="mp_88173e68" formatted="false">壁纸</string>
     <string name="mp_8821fa3d" formatted="false">订阅文件播放</string>
     <string name="mp_8835508d" formatted="false">创建插件分身失败。</string>
     <string name="mp_885ce039" formatted="false">例如：入库通知</string>
@@ -2624,6 +2697,7 @@
     <string name="mp_88a5351e" formatted="false">节点说明</string>
     <string name="mp_88c20e65" formatted="false">还没有正在追踪的订阅</string>
     <string name="mp_88c34452" formatted="false">位置</string>
+    <string name="mp_88da374c" formatted="false">今天播出</string>
     <string name="mp_88f1fef7" formatted="false">做种时间上限</string>
     <string name="mp_88f4626a" formatted="false">已清除「%1$s」的保存密码</string>
     <string name="mp_88f71575" formatted="false">目录分类缺少变更状态</string>
@@ -2660,12 +2734,14 @@
     <string name="mp_8a878371" formatted="false">订阅站点</string>
     <string name="mp_8a891bc9" formatted="false">无法配置扫码相机</string>
     <string name="mp_8a895958" formatted="false">尝试修改搜索关键词或下拉刷新。</string>
+    <string name="mp_8a98d1b1" formatted="false">已保存订阅与搜索设置。</string>
     <string name="mp_8aa511a7" formatted="false">原有范围 </string>
     <string name="mp_8aa8476a" formatted="false">保留原名</string>
     <string name="mp_8ac6a482" formatted="false">本季简介</string>
     <string name="mp_8ac75bab" formatted="false">拉伸</string>
     <string name="mp_8acbe429" formatted="false">默认播放倍速</string>
     <string name="mp_8afda7e6" formatted="false">查看数据</string>
+    <string name="mp_8b16a1fc" formatted="false">运行时间</string>
     <string name="mp_8b1c4cb4" formatted="false">名称与其他存储重复</string>
     <string name="mp_8b524374" formatted="false">已执行 %1$s 次</string>
     <string name="mp_8b554c08" formatted="false">上次看到 %1$s，是否继续播放？</string>
@@ -2714,12 +2790,16 @@
     <string name="mp_8e7afc22" formatted="false">配置类型不正确</string>
     <string name="mp_8ed2cebd" formatted="false">渠道设置列表无效</string>
     <string name="mp_8edb1267" formatted="false">指令</string>
+    <string name="mp_8ee05be6" formatted="false">中国香港</string>
     <string name="mp_8eefafd2" formatted="false">消息映射无效</string>
     <string name="mp_8ef48860" formatted="false">颜色</string>
+    <string name="mp_8f03441d" formatted="false">周二</string>
     <string name="mp_8f076927" formatted="false">渠道成员与审批记录</string>
+    <string name="mp_8f07f53d" formatted="false">五</string>
     <string name="mp_8f085bab" formatted="false">已保存的服务</string>
     <string name="mp_8f15e72d" formatted="false">自定义占位符</string>
     <string name="mp_8f22c990" formatted="false">删除记录</string>
+    <string name="mp_8f3b7d57" formatted="false">上映</string>
     <string name="mp_8f3ea228" formatted="false">移除附件</string>
     <string name="mp_8f468b9f" formatted="false">复制任务名称</string>
     <string name="mp_8f46da7d" formatted="false">%1$s 更多操作</string>
@@ -2734,6 +2814,8 @@
     <string name="mp_8fad33ae" formatted="false">添加下载任务</string>
     <string name="mp_8fb84063" formatted="false">删除用户失败，请稍后重试</string>
     <string name="mp_8fbd63c1" formatted="false">当前工作流还没有节点</string>
+    <string name="mp_8fcd5a38" formatted="false">未获取</string>
+    <string name="mp_8fdb0d9d" formatted="false">插件源</string>
     <string name="mp_8fe7d8ab" formatted="false">仅展示后端已启用的媒体数据源模块；关闭或启用内置模块请在高级设置中调整。</string>
     <string name="mp_8fea4b1d" formatted="false">累计上传 %1$s</string>
     <string name="mp_8feb9308" formatted="false">科幻奇幻</string>
@@ -2742,6 +2824,7 @@
     <string name="mp_8ff32caf" formatted="false">分类无效</string>
     <string name="mp_8ff8cd71" formatted="false">豆瓣剧集</string>
     <string name="mp_901ea0e2" formatted="false">使用默认服务中心</string>
+    <string name="mp_903ad441" formatted="false">已订阅全部季</string>
     <string name="mp_903f8d36" formatted="false">代理地址</string>
     <string name="mp_904008d9" formatted="false">安装量最高</string>
     <string name="mp_9069f353" formatted="false">删除工作流失败。</string>
@@ -2781,6 +2864,7 @@
     <string name="mp_926b0525" formatted="false">正在读取媒体数据源…</string>
     <string name="mp_926bbca1" formatted="false">原盘路径不可访问，已直接继续播放</string>
     <string name="mp_926cff0c" formatted="false">默认目标</string>
+    <string name="mp_92c6f96e" formatted="false">已取消第 %1$s 季订阅。</string>
     <string name="mp_92d0cfd9" formatted="false">高级系统设置</string>
     <string name="mp_92d25e70" formatted="false">外挂字幕地址为空</string>
     <string name="mp_92de9b27" formatted="false">外网直连</string>
@@ -2808,6 +2892,7 @@
     <string name="mp_9416a0b4" formatted="false">输入消息或 / 命令…</string>
     <string name="mp_94191ce2" formatted="false">添加</string>
     <string name="mp_942134a3" formatted="false">直接播放正片</string>
+    <string name="mp_942e9cf6" formatted="false">保存失败，修改已保留，请再次保存。</string>
     <string name="mp_942fb54a" formatted="false">关闭播放信息</string>
     <string name="mp_94306b2f" formatted="false">发送消息</string>
     <string name="mp_945c08e4" formatted="false">新增规则</string>
@@ -2855,6 +2940,7 @@
     <string name="mp_96a5c7dc" formatted="false">获取分集列表失败</string>
     <string name="mp_96b1bbf0" formatted="false">刷新媒体服务器绑定状态</string>
     <string name="mp_96b769c5" formatted="false">严格匹配</string>
+    <string name="mp_96c4ad3d" formatted="false">%1$s 已播出</string>
     <string name="mp_96c95bac" formatted="false">留空注册全局命令，填写则仅指定服务器即时生效</string>
     <string name="mp_96e646e3" formatted="false">弹幕服务配置</string>
     <string name="mp_97355260" formatted="false">确认移除通知渠道连接「%1$s」吗？</string>
@@ -2899,6 +2985,7 @@
     <string name="mp_999d7122" formatted="false">快捷工具</string>
     <string name="mp_99b3f658" formatted="false">解除弹幕绑定失败</string>
     <string name="mp_99bc7cef" formatted="false">确认批量批准所选 %1$s 位成员为普通成员角色吗？</string>
+    <string name="mp_99c9645a" formatted="false">系统任务</string>
     <string name="mp_99f6904f" formatted="false">小时</string>
     <string name="mp_99f6fe6c" formatted="false">附件</string>
     <string name="mp_9_461e1334" formatted="false">评分 ≥ 9</string>
@@ -2911,6 +2998,8 @@
     <string name="mp_9a2c87cb" formatted="false">上传页面已关闭</string>
     <string name="mp_9a316693" formatted="false">%1$s天前</string>
     <string name="mp_9a5374da" formatted="false">演职员</string>
+    <string name="mp_9a688594" formatted="false">后端版本</string>
+    <string name="mp_9a85aead" formatted="false">播出</string>
     <string name="mp_9a86cf2b" formatted="false">认证事务标记写入不完整</string>
     <string name="mp_9a8ec8bb" formatted="false">查看 %1$s 条结果</string>
     <string name="mp_9aba7b5e" formatted="false">未知文件</string>
@@ -2934,6 +3023,7 @@
     <string name="mp_9ba763ea" formatted="false">用户</string>
     <string name="mp_9bb1a0fc" formatted="false">已有系统权限请求正在使用</string>
     <string name="mp_9bc7d84c" formatted="false">至：%1$s</string>
+    <string name="mp_9bcf436e" formatted="false">外观主题</string>
     <string name="mp_9bd44b79" formatted="false">蓝光字幕层</string>
     <string name="mp_9bd719d7" formatted="false">关闭后播放器不展示弹幕按钮，也不发起任何上游请求</string>
     <string name="mp_9bd7da40" formatted="false">添加附件或命令</string>
@@ -2971,6 +3061,7 @@
     <string name="mp_9d6444b2" formatted="false">未确认：%1$s。请检查后重试</string>
     <string name="mp_9d745525" formatted="false">页面暂时无法恢复，请检查连接后重新打开。未确认的操作不会自动重试。</string>
     <string name="mp_9d9ec9f0" formatted="false">自定义接口</string>
+    <string name="mp_9db0348a" formatted="false">立即播放%1$s</string>
     <string name="mp_9db92869" formatted="false">刷新站点数据失败</string>
     <string name="mp_9dc8a454" formatted="false">每行输入一组识别规则</string>
     <string name="mp_9ddee32f" formatted="false">开启或拖动调整模块顺序</string>
@@ -2997,6 +3088,7 @@
     <string name="mp_9f4c1c2c" formatted="false">暂未接入媒体服务器</string>
     <string name="mp_9f50c69a" formatted="false">复查回执与首次选择不符</string>
     <string name="mp_9f7ff8ca" formatted="false">当前设备架构不支持蓝光菜单，可直接播放正片</string>
+    <string name="mp_9f8fd1ae" formatted="false">请先保存当前修改，再刷新设置。</string>
     <string name="mp_9faa73bd" formatted="false">旧版插件仪表盘响应格式无效</string>
     <string name="mp_9fcefd8d" formatted="false">撤销</string>
     <string name="mp_9fd8f87a" formatted="false">智能助手请求未能启动，请重试。</string>
@@ -3058,6 +3150,7 @@
     <string name="mp_a33738a8" formatted="false">选项来自完整插件市场快照，刷新后会自动同步。</string>
     <string name="mp_a339fefd" formatted="false">目标地址</string>
     <string name="mp_a352332e" formatted="false">暂停下载</string>
+    <string name="mp_a35dd3f1" formatted="false">上映/首播</string>
     <string name="mp_a368e87b" formatted="false">用兼容网页容器打开</string>
     <string name="mp_a38e3cbf" formatted="false">全局搜索</string>
     <string name="mp_a399bb05" formatted="false">音乐站点读取失败</string>
@@ -3091,6 +3184,7 @@
     <string name="mp_a4beee9b" formatted="false">令牌前缀</string>
     <string name="mp_a4c38f3c" formatted="false">降序</string>
     <string name="mp_a4c66164" formatted="false">目录映射与多网盘挂载</string>
+    <string name="mp_a4cc6dcf" formatted="false">待更新 · 共 %1$s 首</string>
     <string name="mp_a4d3fcf5" formatted="false">读取相册图片失败。</string>
     <string name="mp_a4d7e920" formatted="false">预览来源归类</string>
     <string name="mp_a4eceb6a" formatted="false">请输入主机、有效端口和共享名称。</string>
@@ -3099,8 +3193,10 @@
     <string name="mp_a4fe5926" formatted="false">适应</string>
     <string name="mp_a50b5407" formatted="false">新建渠道连接</string>
     <string name="mp_a5205f23" formatted="false">系统通知权限未开启，可在系统设置中允许通知</string>
+    <string name="mp_a52aa2dc" formatted="false">作品资源</string>
     <string name="mp_a5327be6" formatted="false">机器人密钥</string>
     <string name="mp_a537f609" formatted="false">%1$s · 令牌已失效，请重新绑定以恢复实时播放会话</string>
+    <string name="mp_a5424227" formatted="false">缓存 %1$s</string>
     <string name="mp_a5462cf0" formatted="false">删除下载任务失败，请稍后重试。</string>
     <string name="mp_a54d1159" formatted="false">自动测速与连通检测</string>
     <string name="mp_a56a26d8" formatted="false">下载目录路径</string>
@@ -3122,12 +3218,14 @@
     <string name="mp_a661761b" formatted="false">播放全部</string>
     <string name="mp_a68a7138" formatted="false">做种中</string>
     <string name="mp_a690898d" formatted="false">当前签名使用主屏幕通知</string>
+    <string name="mp_a6bc3ab9" formatted="false">确认取消《%1$s》第 %2$s 季的订阅吗？</string>
     <string name="mp_a6df3858" formatted="false">检查更新</string>
     <string name="mp_a6e4cf57" formatted="false">开关显隐并调整发现页内置与插件推荐模块的展示顺序</string>
     <string name="mp_a6e50a8b" formatted="false">自定义识别词</string>
     <string name="mp_a6e8a206" formatted="false">重试读取详情</string>
     <string name="mp_a6ea6403" formatted="false">占位符</string>
     <string name="mp_a6ee263f" formatted="false">首次使用准入策略</string>
+    <string name="mp_a6effb8b" formatted="false">读取订阅与搜索设置失败，当前修改已保留，请重试。</string>
     <string name="mp_a6f8e6bd" formatted="false">仅在消息无已绑定地址时生效</string>
     <string name="mp_a708baea" formatted="false">需要重新授权</string>
     <string name="mp_a7150bcd" formatted="false">确认删除「%1$s」及其下载文件吗？此操作无法撤销。</string>
@@ -3141,6 +3239,7 @@
     <string name="mp_a77b0873" formatted="false">新建工作流</string>
     <string name="mp_a77c8625" formatted="false">已暂停订阅「%1$s」</string>
     <string name="mp_a79cfe2d" formatted="false">体积</string>
+    <string name="mp_a7a912ad" formatted="false">洗版完成 %1$s / %2$s 集</string>
     <string name="mp_a7ae09d8" formatted="false">缺少配置</string>
     <string name="mp_a7d00168" formatted="false">解析服务器</string>
     <string name="mp_a7d28b80" formatted="false">请确认</string>
@@ -3159,6 +3258,7 @@
     <string name="mp_a858e8aa" formatted="false">放弃未保存的修改？</string>
     <string name="mp_a85b0e89" formatted="false">选中</string>
     <string name="mp_a85bc4cb" formatted="false">手动输入路径…</string>
+    <string name="mp_a866fa5d" formatted="false">翡翠绿</string>
     <string name="mp_a8816e47" formatted="false">未入库</string>
     <string name="mp_a8876163" formatted="false">当前设备无法校验历史摘要</string>
     <string name="mp_a898151d" formatted="false">媒体服务器进度同步</string>
@@ -3203,6 +3303,7 @@
     <string name="mp_aaeeb327" formatted="false">渠道实例名称</string>
     <string name="mp_aaf6dcdc" formatted="false">安装此版</string>
     <string name="mp_ab107fd4" formatted="false">此操作无法撤销。</string>
+    <string name="mp_ab21eff2" formatted="false">已收 %1$s / %2$s 集</string>
     <string name="mp_ab272519" formatted="false">安装插件失败。</string>
     <string name="mp_ab324996" formatted="false">无法开启系统通知，请检查通知服务与系统设置。</string>
     <string name="mp_ab3a2778" formatted="false">已安装 · 市场</string>
@@ -3246,6 +3347,8 @@
     <string name="mp_acf014bf" formatted="false">进度</string>
     <string name="mp_acfee250" formatted="false">已自动匹配目录：%1$s</string>
     <string name="mp_acoustid_712ab159" formatted="false">AcoustID密钥</string>
+    <string name="mp_action_97c89a4d" formatted="false">Action</string>
+    <string name="mp_action_adventure_2f59bf9e" formatted="false">Action &amp; Adventure</string>
     <string name="mp_ad061c9f" formatted="false">暂无版本历史</string>
     <string name="mp_ad1a84c1" formatted="false">类似作品</string>
     <string name="mp_ad373178" formatted="false">实例媒体库与下载速览</string>
@@ -3256,12 +3359,15 @@
     <string name="mp_ad9839ee" formatted="false">今日热门榜单与无损专辑推荐</string>
     <string name="mp_adab61b7" formatted="false">下载任务响应格式无效</string>
     <string name="mp_adad9984" formatted="false">扫码相机受到系统中断</string>
+    <string name="mp_adb03f27" formatted="false">上映时间待定</string>
     <string name="mp_adcdf02a" formatted="false">拉丁文字优先</string>
     <string name="mp_add4548c" formatted="false">搜索站点范围（%1$s）</string>
     <string name="mp_ade21dc6" formatted="false">图片代理私网范围（逗号分隔）</string>
     <string name="mp_adeba347" formatted="false">暂未读取到插件运行能力</string>
     <string name="mp_adf03240" formatted="false">尚未启用</string>
+    <string name="mp_adf17fa5" formatted="false">已完结</string>
     <string name="mp_adf2845f" formatted="false">启用此通知渠道</string>
+    <string name="mp_adventure_db56e2e1" formatted="false">Adventure</string>
     <string name="mp_ae0a7afe" formatted="false">标签</string>
     <string name="mp_ae0d38e0" formatted="false">扫码结果无效</string>
     <string name="mp_ae1109f3" formatted="false">确认执行</string>
@@ -3291,6 +3397,7 @@
     <string name="mp_af23ffae" formatted="false">下载任务已失效或无操作权限</string>
     <string name="mp_af2609c3" formatted="false">停止会话任务失败</string>
     <string name="mp_af2f1c9c" formatted="false">确定要删除订阅「%1$s」吗？此操作无法撤销。</string>
+    <string name="mp_af38757e" formatted="false">已添加订阅。</string>
     <string name="mp_af396a31" formatted="false">重置插件失败，请稍后重试。</string>
     <string name="mp_af6e64c1" formatted="false">当前无活跃会话</string>
     <string name="mp_af77b98a" formatted="false">%1$s 分</string>
@@ -3340,6 +3447,7 @@
     <string name="mp_album_30062d00" formatted="false">专辑 (album)</string>
     <string name="mp_amll_168baa72" formatted="false">AMLL地址</string>
     <string name="mp_amoled_1afdf173" formatted="false">AMOLED 纯黑模式</string>
+    <string name="mp_animation_62afd21e" formatted="false">Animation</string>
     <string name="mp_api_16_cc618d97" formatted="false">API令牌（至少16字符）</string>
     <string name="mp_api_2b3719c6" formatted="false">自定义 API 地址</string>
     <string name="mp_api_3f1defb0" formatted="false">标准分层质感（API %1$s 自动回退）</string>
@@ -3407,6 +3515,7 @@
     <string name="mp_ass_43d9c16b" formatted="false">忽略 ASS 字幕特效样式</string>
     <string name="mp_ass_ssa_1dc2fb16" formatted="false">剥离 ASS/SSA 字幕花字与定位特效，统一按简洁样式显示</string>
     <string name="mp_atmos_dts_x_8d46ac4e" formatted="false">编码、声道、Atmos/DTS:X、采样率、语言与布局图</string>
+    <string name="mp_australia_ceafb51e" formatted="false">Australia</string>
     <string name="mp_avplayer_16c69f6b" formatted="false">系统原生 AVPlayer，起播最快、省电且支持画中画小窗。</string>
     <string name="mp_avplayer_4191578b" formatted="false">AVPlayer 原生内核</string>
     <string name="mp_avplayer_acd36c1d" formatted="false">AVPlayer 原生</string>
@@ -3469,6 +3578,7 @@
     <string name="mp_b3011fd1" formatted="false">播放器初始化失败</string>
     <string name="mp_b30a6fdf" formatted="false">添加服务</string>
     <string name="mp_b3131a75" formatted="false">当前偏移</string>
+    <string name="mp_b332b9e3" formatted="false">西班牙</string>
     <string name="mp_b3542290" formatted="false">制作组</string>
     <string name="mp_b36a738e" formatted="false">暂时无法载入订阅分享</string>
     <string name="mp_b395b96b" formatted="false">本季更多剧集</string>
@@ -3505,6 +3615,7 @@
     <string name="mp_b525211e" formatted="false">平台用户身份</string>
     <string name="mp_b52ce5fc" formatted="false">名称 ↓</string>
     <string name="mp_b542686e" formatted="false">下载设置保存响应格式无效</string>
+    <string name="mp_b55db8ea" formatted="false">连载中</string>
     <string name="mp_b56af86f" formatted="false">用于来源分类预览；预览后还需再次点击执行才会移动目录</string>
     <string name="mp_b56d9ac6" formatted="false">确认</string>
     <string name="mp_b56dd9d8" formatted="false">暂无网络测试目标</string>
@@ -3542,6 +3653,7 @@
     <string name="mp_b75bb3df" formatted="false">选择播放倍速</string>
     <string name="mp_b7694cf6" formatted="false">确认停用“%1$s”？</string>
     <string name="mp_b76afb94" formatted="false">弹幕服务（管理员）</string>
+    <string name="mp_b76ce230" formatted="false">明天</string>
     <string name="mp_b76dfd97" formatted="false">频道</string>
     <string name="mp_b784cbfa" formatted="false">智能助手已接收你的实时补充指令。</string>
     <string name="mp_b78d0a3e" formatted="false">添加附件与命令</string>
@@ -3615,6 +3727,7 @@
     <string name="mp_bb13af1a" formatted="false">性能模式</string>
     <string name="mp_bb192037" formatted="false">轮换实例凭据响应格式无效</string>
     <string name="mp_bb240ef4" formatted="false">媒体库统计</string>
+    <string name="mp_bb2c6ade" formatted="false">意大利</string>
     <string name="mp_bb370d56" formatted="false">无法读取本地歌词。</string>
     <string name="mp_bb598406" formatted="false">发送文件</string>
     <string name="mp_bb642034" formatted="false">当前：%1$s</string>
@@ -3691,6 +3804,7 @@
     <string name="mp_bed172ef" formatted="false">关于</string>
     <string name="mp_bed33227" formatted="false">音频输入</string>
     <string name="mp_beed51d4" formatted="false">输入验证令牌</string>
+    <string name="mp_bf02ec25" formatted="false">收起简介</string>
     <string name="mp_bf03cc95" formatted="false">同时清理下载目录中的源文件</string>
     <string name="mp_bf474ba5" formatted="false">选择同规格站点源（已选 %1$s/%2$s）</string>
     <string name="mp_bf5faf0b" formatted="false">自定义剧集识别格式</string>
@@ -3702,6 +3816,7 @@
     <string name="mp_bfc04721" formatted="false">密码仅用于一次性换取访问令牌，不会保存明文密码。</string>
     <string name="mp_bfc2d3fd" formatted="false">同时移除目标媒体库已整理文件</string>
     <string name="mp_bfcdeda0" formatted="false">%1$s · 已绑定账号 %2$s</string>
+    <string name="mp_bfd67eb2" formatted="false">洗版 %1$s / %2$s 集</string>
     <string name="mp_bff1a407" formatted="false">多名称搜索</string>
     <string name="mp_bff3cac8" formatted="false">凭据轮换响应格式无效</string>
     <string name="mp_bffaf31d" formatted="false">插件形象（%1$s）</string>
@@ -3735,11 +3850,13 @@
     <string name="mp_c1983c6d" formatted="false">企业微信</string>
     <string name="mp_c1c0ec5c" formatted="false">删除记录和媒体库文件</string>
     <string name="mp_c1d6e0b6" formatted="false">尚未入库媒体库</string>
+    <string name="mp_c1e08cc7" formatted="false">自动追踪站点更新并匹配最佳资源</string>
     <string name="mp_c1ebb0d1" formatted="false">暂时无法载入订阅广场</string>
     <string name="mp_c1f0f76d" formatted="false">订阅日历</string>
     <string name="mp_c1f18f4e" formatted="false">下载更新</string>
     <string name="mp_c20721bc" formatted="false">%1$s (未启用)</string>
     <string name="mp_c22d7e76" formatted="false">点数过多，已停止绘图；请展开查看完整数据明细。</string>
+    <string name="mp_c235d8f3" formatted="false">已收齐 %1$s / %2$s 集</string>
     <string name="mp_c249473f" formatted="false">请求地址超出当前实例范围</string>
     <string name="mp_c2570e7d" formatted="false">配置已变化，请重新打开</string>
     <string name="mp_c25b533b" formatted="false">日志等级覆盖</string>
@@ -3757,6 +3874,7 @@
     <string name="mp_c3256183" formatted="false">重置配置失败，请稍后重试。</string>
     <string name="mp_c32979a5" formatted="false">壁纸接口</string>
     <string name="mp_c3329cf5" formatted="false">确认绑定</string>
+    <string name="mp_c3405710" formatted="false">周日</string>
     <string name="mp_c352e4df" formatted="false">全部项目</string>
     <string name="mp_c365cb4e" formatted="false">社区工作流条目格式错误</string>
     <string name="mp_c366be11" formatted="false">检查服务端版本与更新</string>
@@ -3764,6 +3882,7 @@
     <string name="mp_c3ca6848" formatted="false">合成密钥</string>
     <string name="mp_c3cc35ab" formatted="false">平台连接参数（受保护身份字段已锁定）</string>
     <string name="mp_c3d37cb8" formatted="false">系统推送通知</string>
+    <string name="mp_c3dc1410" formatted="false">准备播放…</string>
     <string name="mp_c3ec9ec1" formatted="false">配置存储</string>
     <string name="mp_c40df455" formatted="false">参数与展示信息仍保留；默认目标和日志覆盖已清除。</string>
     <string name="mp_c40e5f82" formatted="false">无法获取播放缓存目录</string>
@@ -3908,6 +4027,9 @@
     <string name="mp_caf23426" formatted="false">已删除订阅「%1$s」</string>
     <string name="mp_cam_1bab86bd" formatted="false">关键词或正则，如 枪版|CAM</string>
     <string name="mp_cam_cb0091a3" formatted="false">支持正则，如 国语|CAM</string>
+    <string name="mp_canada_cd6a7b87" formatted="false">Canada</string>
+    <string name="mp_canceled_f840ac65" formatted="false">Canceled</string>
+    <string name="mp_cancelled_a1bf92ef" formatted="false">Cancelled</string>
     <string name="mp_cast_74273266" formatted="false">无线投屏（Cast+ / 智慧屏镜像）</string>
     <string name="mp_cast_a69e7718" formatted="false">通过鸿蒙无线投屏（Cast+）或播控中心流转，可将音视频输出至智慧屏、电视或无线音箱。</string>
     <string name="mp_cb0423a5" formatted="false">重新订阅中…</string>
@@ -3960,6 +4082,7 @@
     <string name="mp_ccb87016" formatted="false">确认永久删除所选 %1$s 条授权记录吗？</string>
     <string name="mp_ccbfc86e" formatted="false">%1$s 部</string>
     <string name="mp_ccc3a7ae" formatted="false">正在查找蓝光主文件…</string>
+    <string name="mp_ccc78906" formatted="false">泰国</string>
     <string name="mp_ccde88e4" formatted="false">+ 新对话</string>
     <string name="mp_cce95be4" formatted="false">共享名称「%1$s」包含非法路径字符</string>
     <string name="mp_cd0be069" formatted="false">站点输入无效</string>
@@ -4011,6 +4134,7 @@
     <string name="mp_channel_token_b10fcc21" formatted="false">留空将保留现有令牌；设置后需在平台回调地址附带 channel_token 参数。</string>
     <string name="mp_chat_id_922b4385" formatted="false">接收群组 Chat ID</string>
     <string name="mp_chat_incoming_webhook_e91926ff" formatted="false">群晖 Chat Incoming Webhook</string>
+    <string name="mp_china_d2eaf2aa" formatted="false">China</string>
     <string name="mp_clawbot_3e43f6c4" formatted="false">微信 ClawBot</string>
     <string name="mp_cloudflare_a5b966cd" formatted="false">Cloudflare</string>
     <string name="mp_cloudflare_access_03110be9" formatted="false">通过 Cloudflare Access 认证</string>
@@ -4038,12 +4162,14 @@
     <string name="mp_cloudflare_access_oauth__b7b12608" formatted="false">未能发现 Cloudflare Access OAuth 元数据，请确认服务已开启 Cloudflare Access OAuth</string>
     <string name="mp_cloudflare_access_oauth__decb5bc8" formatted="false">若服务部署在 Cloudflare Access 网关后，可先完成 OAuth 授权；不影响 MoviePilot 账号令牌。</string>
     <string name="mp_cloudflare_access_oauth_e04d0fbf" formatted="false">若服务部署在 Cloudflare Access 后可先完成 OAuth 授权</string>
+    <string name="mp_comedy_11381a19" formatted="false">Comedy</string>
     <string name="mp_cookie_897cbb3c" formatted="false">实时刷新失败，请检查站点 Cookie 或代理状态。</string>
     <string name="mp_cookiecloud_3a94082e" formatted="false">将清空站点数据及影视、音乐的订阅和搜索站点范围，随后重新同步 CookieCloud。此操作无法撤销。</string>
     <string name="mp_cookiecloud_960b4b4a" formatted="false">立即同步 CookieCloud</string>
     <string name="mp_cpu_2a677fd7" formatted="false">CPU 统计响应格式无效</string>
     <string name="mp_cpu_89f8a08e" formatted="false">CPU 占用</string>
     <string name="mp_cpu_http_0c16596d" formatted="false">CPU 统计读取失败（HTTP %1$s）</string>
+    <string name="mp_crime_1b5a20a8" formatted="false">Crime</string>
     <string name="mp_cron_3879aaf0" formatted="false">备份周期（Cron）</string>
     <string name="mp_cron_6859f82a" formatted="false">Cron 表达式</string>
     <string name="mp_cue_6bca7643" formatted="false">读取CUE</string>
@@ -4058,12 +4184,14 @@
     <string name="mp_d046ac70" formatted="false">保留</string>
     <string name="mp_d04f51a0" formatted="false">没有匹配项，可直接添加输入值。</string>
     <string name="mp_d05300ba" formatted="false">用户资料不完整</string>
+    <string name="mp_d07c1765" formatted="false">澳大利亚</string>
     <string name="mp_d07e30d7" formatted="false">热门搜索</string>
     <string name="mp_d083bc7a" formatted="false">当前接入或自动下载模式将清空 %1$s 条已配置规则，确定继续保存吗？</string>
     <string name="mp_d085e83e" formatted="false">中文名</string>
     <string name="mp_d0a726da" formatted="false">通知与个性化</string>
     <string name="mp_d0a9c9cd" formatted="false">有更新</string>
     <string name="mp_d0c2c4b8" formatted="false">当前宿主无法呈现扫码器</string>
+    <string name="mp_d0c3c70d" formatted="false">等待高优先级资源命中</string>
     <string name="mp_d0ca85c3" formatted="false">铺满屏幕</string>
     <string name="mp_d0d5ee00" formatted="false">存储类型标识（创建后不可修改）</string>
     <string name="mp_d0d89915" formatted="false">强制软件解码</string>
@@ -4094,6 +4222,7 @@
     <string name="mp_d212f2e4" formatted="false">作者：%1$s</string>
     <string name="mp_d21ed803" formatted="false">确定要重置「%1$s」的配置与缓存数据吗？此操作不可撤销。</string>
     <string name="mp_d26509c6" formatted="false">关于与源管理</string>
+    <string name="mp_d274eee8" formatted="false">一</string>
     <string name="mp_d280381c" formatted="false">支持插件专属卡片、声明式自定义布局、运行态实时组件与快捷入口</string>
     <string name="mp_d284473c" formatted="false">重新订阅 %1$s</string>
     <string name="mp_d285886c" formatted="false">预览失败</string>
@@ -4132,6 +4261,8 @@
     <string name="mp_d4768190" formatted="false">所选文件不是请求的媒体类型</string>
     <string name="mp_d4880c8f" formatted="false">可直接从 %1$s%% 继续播放正片，也可以进入完整蓝光菜单。</string>
     <string name="mp_d48cc3b1" formatted="false">市场筛选</string>
+    <string name="mp_d499d6f5" formatted="false">%1$s 个任务</string>
+    <string name="mp_d4ac6048" formatted="false">法国</string>
     <string name="mp_d4b6c162" formatted="false">暂无下载种子文件记录</string>
     <string name="mp_d4ca35d0" formatted="false">智能、插件与自动化</string>
     <string name="mp_d4cb2e28" formatted="false">更改地址</string>
@@ -4211,6 +4342,7 @@
     <string name="mp_d8752ba8" formatted="false">文件大小在读取时发生变化</string>
     <string name="mp_d87ffc36" formatted="false">确认允许通过以下地址使用通行密钥登录当前实例：\n</string>
     <string name="mp_d8958a37" formatted="false">%1$s范围</string>
+    <string name="mp_d8a2b457" formatted="false">加拿大</string>
     <string name="mp_d8adf909" formatted="false">当前会话不可操作站点</string>
     <string name="mp_d8be3d37" formatted="false">已删除整理记录、源文件及媒体库文件。</string>
     <string name="mp_d8c140ed" formatted="false">强制刷新弹幕</string>
@@ -4219,6 +4351,7 @@
     <string name="mp_d8e542e9" formatted="false">暂无匹配的社区工作流</string>
     <string name="mp_d905d2d1" formatted="false">选择桌面卡片展示的核心模块与媒体名称隐私偏好</string>
     <string name="mp_d910b2ae" formatted="false">系统环境配置格式无效</string>
+    <string name="mp_d9121104" formatted="false">%1$s 已安排搜索，很快开始</string>
     <string name="mp_d9185108" formatted="false">存储选项加载失败，请关闭后重试。</string>
     <string name="mp_d91aaa3c" formatted="false">暂时无法载入人物资料</string>
     <string name="mp_d91f9f56" formatted="false">选中项过多</string>
@@ -4323,12 +4456,14 @@
     <string name="mp_db1dab7b" formatted="false">留空使用默认</string>
     <string name="mp_db1e1c1d" formatted="false">单曲循环</string>
     <string name="mp_db3fa564" formatted="false">立即刷新快照</string>
+    <string name="mp_db4158b2" formatted="false">展开全部 %1$s 项</string>
     <string name="mp_db43a7b2" formatted="false">移除「%1$s」会同时删除连接、通知路由和交互策略，且无法撤销。</string>
     <string name="mp_db63e48e" formatted="false">当前设备不支持相机拍摄</string>
     <string name="mp_db66c715" formatted="false">限速不能为负数</string>
     <string name="mp_db6de0d4" formatted="false">媒体库按分类建子目录</string>
     <string name="mp_db79a222" formatted="false">当前存储</string>
     <string name="mp_db823f21" formatted="false">从不覆盖</string>
+    <string name="mp_db8c3a31" formatted="false">等待下次运行</string>
     <string name="mp_db8dd246" formatted="false">预览数据</string>
     <string name="mp_db9ec328" formatted="false">下载限速</string>
     <string name="mp_dbb525d7" formatted="false">确认删除订阅</string>
@@ -4337,6 +4472,7 @@
     <string name="mp_dbf074ef" formatted="false">确定要卸载插件「%1$s」吗？卸载后插件配置与运行任务将被移除。</string>
     <string name="mp_dbf1d1be" formatted="false">无法加载存储选项，请下拉刷新重试</string>
     <string name="mp_dc09ab8b" formatted="false">加载失败 · 点击重试</string>
+    <string name="mp_dc0cc446" formatted="false">已恢复订阅。</string>
     <string name="mp_dc35af8d" formatted="false">排序</string>
     <string name="mp_dc366956" formatted="false">未成功</string>
     <string name="mp_dc3c024c" formatted="false">暂时无法载入工作流</string>
@@ -4401,8 +4537,10 @@
     <string name="mp_discord_bot_token_bdf7bde7" formatted="false">输入 Discord Bot Token</string>
     <string name="mp_discord_fb02a9f3" formatted="false">留空按 Discord 默认全局范围注册</string>
     <string name="mp_dns_daec2d0d" formatted="false">无法解析服务地址，请检查主机名及当前网络的 DNS 设置。</string>
+    <string name="mp_documentary_018ff75d" formatted="false">Documentary</string>
     <string name="mp_doh_fda20763" formatted="false">启用DoH解析</string>
     <string name="mp_dp_cffe40a8" formatted="false">%1$dp 加载失败，已切回原画</string>
+    <string name="mp_drama_553745b0" formatted="false">Drama</string>
     <string name="mp_dune_part_two_2024_2160p_37df4fb1" formatted="false">如 Dune.Part.Two.2024.2160p</string>
     <string name="mp_dune_part_two_2024_2160p_dc174e6a" formatted="false">例如：Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.DV.Atmos</string>
     <string name="mp_e0498999" formatted="false">复制源路径</string>
@@ -4477,6 +4615,7 @@
     <string name="mp_e37c64ba" formatted="false">暂时无法载入音乐榜单</string>
     <string name="mp_e383a349" formatted="false">本地存储无需额外连接配置</string>
     <string name="mp_e3857094" formatted="false">电影正片</string>
+    <string name="mp_e38f981d" formatted="false">播放第 %1$s 集%2$s</string>
     <string name="mp_e396d3e8" formatted="false">播放蓝光</string>
     <string name="mp_e39b02ad" formatted="false">目录映射与刮削</string>
     <string name="mp_e39b3320" formatted="false">搜索模块、关键词或错误栈…</string>
@@ -4554,8 +4693,10 @@
     <string name="mp_e8666c37" formatted="false">本地</string>
     <string name="mp_e86bbc37" formatted="false">当前服务端未提供可用的使用说明链接。</string>
     <string name="mp_e86c7cc3" formatted="false">更新内容</string>
+    <string name="mp_e87af301" formatted="false">地区</string>
     <string name="mp_e8868af6" formatted="false">开始时间</string>
     <string name="mp_e89bf9aa" formatted="false">更新于 %1$s</string>
+    <string name="mp_e8bd079b" formatted="false">已暂停 %1$s</string>
     <string name="mp_e8c7745c" formatted="false">最近快照：%1$s</string>
     <string name="mp_e8c7918e" formatted="false">补充缺失</string>
     <string name="mp_e8dc6746" formatted="false">将在同一事务中对已选中的 %1$s 条渠道记录执行「%2$s」操作。</string>
@@ -4591,6 +4732,7 @@
     <string name="mp_ea09a58c" formatted="false">移除本机资料</string>
     <string name="mp_ea0ab149" formatted="false">刷新中…</string>
     <string name="mp_ea0d5394" formatted="false">未命名结果</string>
+    <string name="mp_ea15327f" formatted="false">极光蓝</string>
     <string name="mp_ea246af2" formatted="false">下载配置</string>
     <string name="mp_ea3281a4" formatted="false">页面尚未恢复绘制，请重新打开。未确认的操作不会自动重试。</string>
     <string name="mp_ea3574d3" formatted="false">图片别名</string>
@@ -4604,6 +4746,7 @@
     <string name="mp_eaa1de79" formatted="false">记录版本已变更，已刷新列表，请重新确认</string>
     <string name="mp_eac44165" formatted="false">未获得相机权限</string>
     <string name="mp_eac82e66" formatted="false">插件通知标识存储损坏</string>
+    <string name="mp_eaf04411" formatted="false">背景过渡颜色</string>
     <string name="mp_eb1924df" formatted="false">客户端更新</string>
     <string name="mp_eb22e57b" formatted="false">下载站点字幕</string>
     <string name="mp_eb377f62" formatted="false">已选 %1$s 站</string>
@@ -4634,6 +4777,7 @@
     <string name="mp_ec5cbd6c" formatted="false">本机小组件显示名称</string>
     <string name="mp_ec7d9afe" formatted="false">无法读取任务设置，请确认下载器支持并刷新后重试</string>
     <string name="mp_ec86bf74" formatted="false">最新入库</string>
+    <string name="mp_ec90e84c" formatted="false">英国</string>
     <string name="mp_ec99551e" formatted="false">无法读取媒体详情</string>
     <string name="mp_ec9e1681" formatted="false">下载与媒体库整理目录</string>
     <string name="mp_eca2a518" formatted="false">随机播放</string>
@@ -4730,6 +4874,7 @@
     <string name="mp_emby_jellyfin_plex_c541dec6" formatted="false">绑定 Emby、Jellyfin 或 Plex 个人账号后，播放进度将实时显示在媒体服务器「正在播放」仪表盘中；密码仅用于一次性换取令牌，绝不保存在本地。</string>
     <string name="mp_emby_jellyfin_plex_e2951fb0" formatted="false">已绑定个人账号的 Emby / Jellyfin / Plex 在直连可达时优先直连播放，不可达或失败时自动回退后台中转</string>
     <string name="mp_emby_jellyfin_plex_f8e2d4df" formatted="false">Emby · Jellyfin · Plex 个人同步</string>
+    <string name="mp_ended_90303d8d" formatted="false">Ended</string>
     <string name="mp_ep_12_262b5466" formatted="false">如 EP-12</string>
     <string name="mp_ep_12_4fdc676d" formatted="false">如 EP+12</string>
     <string name="mp_ep_7220264f" formatted="false">如 {ep}（可选）</string>
@@ -4752,6 +4897,7 @@
     <string name="mp_f082afa3" formatted="false">目录无需调整</string>
     <string name="mp_f096fff5" formatted="false">站点设置已保存</string>
     <string name="mp_f0b10e79" formatted="false">可选失效时间</string>
+    <string name="mp_f0c6199a" formatted="false">周六</string>
     <string name="mp_f1145038" formatted="false">提交至服务端队列运行，无需等待完成</string>
     <string name="mp_f1147858" formatted="false">暂未配置下载器，点击右上角「新增」添加</string>
     <string name="mp_f1163bae" formatted="false">站点范围</string>
@@ -4843,7 +4989,9 @@
     <string name="mp_f5235e6c" formatted="false">选段</string>
     <string name="mp_f526c899" formatted="false">确定</string>
     <string name="mp_f54e16b8" formatted="false">自动检查更新</string>
+    <string name="mp_f557cb03" formatted="false">共 %1$s，本月新增 %2$s</string>
     <string name="mp_f56443eb" formatted="false">未能保存设置</string>
+    <string name="mp_f566e342" formatted="false">今天上映</string>
     <string name="mp_f567539b" formatted="false">未知艺人</string>
     <string name="mp_f57bc7e0" formatted="false">确认安装「%1$s」的 %2$s 版本吗？</string>
     <string name="mp_f5970b35" formatted="false">订阅本季</string>
@@ -4888,6 +5036,7 @@
     <string name="mp_f7b2a6ee" formatted="false">个</string>
     <string name="mp_f7be9de6" formatted="false">当剧集命名特殊导致季/集号识别失败时，通过正则捕获组显式提取季号与集号。</string>
     <string name="mp_f7c1f57d" formatted="false">浏览站点资源</string>
+    <string name="mp_f7caefb0" formatted="false">珊瑚粉</string>
     <string name="mp_f7cef9cf" formatted="false">当前插件暂无输出日志记录</string>
     <string name="mp_f7e92045" formatted="false">自动按目录规则匹配</string>
     <string name="mp_f804b484" formatted="false">留空使用官方默认中继</string>
@@ -4904,10 +5053,13 @@
     <string name="mp_f872cec5" formatted="false">自定义类别</string>
     <string name="mp_f87d24fe" formatted="false">还没有可展示的内容</string>
     <string name="mp_f898a624" formatted="false">任务设置</string>
+    <string name="mp_f899aa7f" formatted="false">播出时间待定</string>
+    <string name="mp_f8a86066" formatted="false">本季已订阅</string>
     <string name="mp_f8a910d6" formatted="false">顺序下载</string>
     <string name="mp_f8b322e8" formatted="false">选择下载器</string>
     <string name="mp_f8d2d907" formatted="false">类型过滤</string>
     <string name="mp_f8dede89" formatted="false">服务返回了重定向，请检查完整服务地址。</string>
+    <string name="mp_f8ea1269" formatted="false">已收齐 %1$s / %2$s 首</string>
     <string name="mp_f8ef7f2a" formatted="false">播放速度</string>
     <string name="mp_f8fee58e" formatted="false">单页</string>
     <string name="mp_f901e0d3" formatted="false">渠道设置项无效</string>
@@ -4951,12 +5103,15 @@
     <string name="mp_fab30e86" formatted="false">备份目录</string>
     <string name="mp_fabb6e98" formatted="false">媒体库目录路径</string>
     <string name="mp_fabc141f" formatted="false">搜索社区分享…</string>
+    <string name="mp_fabf2342" formatted="false">前景色</string>
     <string name="mp_face982a" formatted="false">未识别</string>
     <string name="mp_fadf24db" formatted="false">保存</string>
     <string name="mp_fae3b97e" formatted="false">流式轮次无效</string>
     <string name="mp_faea8c1d" formatted="false">查看详情</string>
     <string name="mp_faf3401b" formatted="false">分类浏览</string>
+    <string name="mp_family_4efb6cb7" formatted="false">Family</string>
     <string name="mp_fanart_2cff9237" formatted="false">启用Fanart</string>
+    <string name="mp_fantasy_b5f1592a" formatted="false">Fantasy</string>
     <string name="mp_fb031bc6" formatted="false">体积 %1$s</string>
     <string name="mp_fb1c7dc7" formatted="false">主导航</string>
     <string name="mp_fb2492ef" formatted="false">触发运行失败，请稍后重试。</string>
@@ -5067,8 +5222,10 @@
     <string name="mp_ffe90a96" formatted="false">已同步最新社区勋章数据</string>
     <string name="mp_ffee45ca" formatted="false">回到今天</string>
     <string name="mp_flaresolverr_56a2967b" formatted="false">FlareSolverr 地址</string>
+    <string name="mp_france_e3772ac4" formatted="false">France</string>
     <string name="mp_gb_79aa7034" formatted="false">最近 %1$s 条 · GB</string>
     <string name="mp_gb_cf956f74" formatted="false">最近 %1$s 天 · GB</string>
+    <string name="mp_germany_17d53e0e" formatted="false">Germany</string>
     <string name="mp_github_09419830" formatted="false">断开当前 GitHub 授权？</string>
     <string name="mp_github_0f76a994" formatted="false">开始 GitHub 授权</string>
     <string name="mp_github_1b495118" formatted="false">无效的 GitHub 授权会话</string>
@@ -5112,6 +5269,9 @@
     <string name="mp_hh_mm_24_08_00_23_00_3b0fa681" formatted="false">请填写有效的 HH:MM 24 小时制时间（如 08:00 至 23:00）。</string>
     <string name="mp_hh_mm_26520337" formatted="false">结束时间 (HH:MM)</string>
     <string name="mp_hh_mm_3e34ad46" formatted="false">开始时间 (HH:MM)</string>
+    <string name="mp_history_90ccd649" formatted="false">History</string>
+    <string name="mp_hong_kong_2f488ffc" formatted="false">Hong Kong</string>
+    <string name="mp_horror_cf80dcfc" formatted="false">Horror</string>
     <string name="mp_http_00b4ca95" formatted="false">插件卡片目录读取失败（HTTP %1$s）</string>
     <string name="mp_http_0896747b" formatted="false">加载渠道授权失败（HTTP %1$s）</string>
     <string name="mp_http_0af75789" formatted="false">媒体库加载失败（HTTP %1$s）</string>
@@ -5164,6 +5324,7 @@
     <string name="mp_id_3fbfb143" formatted="false">输入目标 ID 或地址</string>
     <string name="mp_id_501f715a" formatted="false">输入平台原始 ID</string>
     <string name="mp_id_50487489" formatted="false">插件 ID：%1$s</string>
+    <string name="mp_id_536ad8cb" formatted="false">豆瓣 ID</string>
     <string name="mp_id_58463f5d" formatted="false">剧集组 ID</string>
     <string name="mp_id_5bc9fc44" formatted="false">存储类型：%1$s · ID：%2$s</string>
     <string name="mp_id_5e58d8ba" formatted="false">输入精确平台 ID</string>
@@ -5197,7 +5358,9 @@
     <string name="mp_ijk_ffmpeg_37349b17" formatted="false">IJK 增强内核（FFmpeg）</string>
     <string name="mp_ijk_ffmpeg_mkv_ts_flv_dt_6d16edfd" formatted="false">全能增强内核（IJK FFmpeg），原生补齐 MKV / TS / FLV 与 DTS / TrueHD / AC3 / EAC3 音轨及软解。</string>
     <string name="mp_imdb_id_9ff3ebee" formatted="false">使用 IMDB ID 精确搜索</string>
+    <string name="mp_in_production_03f18111" formatted="false">In Production</string>
     <string name="mp_inbound_token_a8d66774" formatted="false">专用回调令牌（Inbound Token）</string>
+    <string name="mp_india_967ce367" formatted="false">India</string>
     <string name="mp_ini_7b092bf0" formatted="false">配置文件内容（INI）</string>
     <string name="mp_ini_a8864e1b" formatted="false">配置内容（INI）</string>
     <string name="mp_ios_17_app_group_a4310210" formatted="false">需在 iOS 17+ 且开启 App Group 共享容器的构建中使用桌面小组件。</string>
@@ -5207,6 +5370,8 @@
     <string name="mp_iso_2c7fa429" formatted="false">当前设备架构无法读取 ISO 镜像</string>
     <string name="mp_iso_b3c60905" formatted="false">蓝光 ISO 镜像</string>
     <string name="mp_iso_b651dfde" formatted="false">当前存储不支持 ISO 随机读取</string>
+    <string name="mp_italy_ad79ef0f" formatted="false">Italy</string>
+    <string name="mp_japan_fcf29f6c" formatted="false">Japan</string>
     <string name="mp_json_f0688029" formatted="false">小组件数据不是有效 JSON</string>
     <string name="mp_k_aeb5bc80" formatted="false">最大上下文（K）</string>
     <string name="mp_kb_s_0_33fbe8cb" formatted="false">KB/s（0 表示不限速）</string>
@@ -5214,6 +5379,8 @@
     <string name="mp_kb_s_ef08fd4c" formatted="false">上传限速 (KB/s)</string>
     <string name="mp_key_99607e32" formatted="false">例如：key</string>
     <string name="mp_key_c4a932fe" formatted="false">用户 Key</string>
+    <string name="mp_kids_5b108801" formatted="false">Kids</string>
+    <string name="mp_korea_4e8bd047" formatted="false">Korea</string>
     <string name="mp_layout_28ca4623" formatted="false">小组件 layout 节点总数不能超过 %1$s 个</string>
     <string name="mp_layout_6184df4a" formatted="false">小组件 layout 子节点必须为对象</string>
     <string name="mp_layout_f18c3a11" formatted="false">小组件 layout 嵌套深度不能超过 %1$s 层</string>
@@ -5305,6 +5472,8 @@
     <string name="mp_mpv_a645353c" formatted="false">遇到异常片源花屏或黑屏时可切换强制软件解码，自动模式下将优先交由 MPV 软解。</string>
     <string name="mp_mpv_deb2f442" formatted="false">MPV 与原生内核共用的字幕字体</string>
     <string name="mp_ms_1b97fb56" formatted="false">连通正常 · %1$s ms</string>
+    <string name="mp_music_131260cb" formatted="false">Music</string>
+    <string name="mp_mystery_2c8ffcac" formatted="false">Mystery</string>
     <string name="mp_n_88e48d7b" formatted="false">变更请求已结束，但刷新失败，当前默认目标及日志状态尚未确认，已隐藏旧置位。\n</string>
     <string name="mp_n_c1a554fb" formatted="false">实例清单读取失败，旧置位已隐藏。\n</string>
     <string name="mp_nas_23c593cb" formatted="false">NAS 为只读来源</string>
@@ -5324,6 +5493,7 @@
     <string name="mp_nas_d84204ae" formatted="false">将删除「%1$s」的地址、凭据和本机缓存；NAS 上的文件不会被删除。</string>
     <string name="mp_nas_ff8dc56d" formatted="false">共享「%1$s」不在当前 NAS 配置中</string>
     <string name="mp_nas_ip_473607b8" formatted="false">请填写 NAS 地址（内网 IP 或设备名）</string>
+    <string name="mp_news_34c808d0" formatted="false">News</string>
     <string name="mp_nfo_065eaa72" formatted="false">生成本地 NFO 与海报背景图时优先采用的数据源：</string>
     <string name="mp_nfo_7c259f27" formatted="false">NFO 元数据</string>
     <string name="mp_notificationswitchs_160c52bb" formatted="false">NotificationSwitchs 配置不是数组</string>
@@ -5340,15 +5510,18 @@
     <string name="mp_part_457f9cf5" formatted="false">Part 分段</string>
     <string name="mp_part_9e3bfe69" formatted="false">指定 PART 分段</string>
     <string name="mp_part_ddebc199" formatted="false">未完成文件添加 .part</string>
+    <string name="mp_pilot_3c769675" formatted="false">Pilot</string>
     <string name="mp_pip_78814ee7" formatted="false">PIP镜像源</string>
     <string name="mp_pip_b91c7c56" formatted="false">切后台自动画中画（PiP）</string>
     <string name="mp_pixel_9_e700dcc0" formatted="false">如：Pixel 9 / 手机主设备</string>
+    <string name="mp_planned_9cbe42aa" formatted="false">Planned</string>
     <string name="mp_play_api_32323a11" formatted="false">管理员配置自定义弹弹play 兼容 API、鉴权与服务端弹幕缓存</string>
     <string name="mp_play_api_972d0fcb" formatted="false">自定义弹弹play 兼容 API 地址</string>
     <string name="mp_play_v2_62532af2" formatted="false">弹弹play v2 签名</string>
     <string name="mp_playlist_stream_a92c1418" formatted="false">蓝光结构不完整：缺少 PLAYLIST 或 STREAM</string>
     <string name="mp_plex_9c4c2479" formatted="false">粘贴个人 Plex 访问令牌</string>
     <string name="mp_plex_x_plex_token_4678f466" formatted="false">Plex 访问令牌 (X-Plex-Token)</string>
+    <string name="mp_post_production_e542527b" formatted="false">Post Production</string>
     <string name="mp_pr_4290197e" formatted="false">PR %1$s · 提交 %2$s</string>
     <string name="mp_pr_4eeb7e63" formatted="false">已合并 PR %1$s</string>
     <string name="mp_pr_8b1378e2" formatted="false">仅列出有贡献的仓库。同一仓库的 PR 与提交，只按其中较多的一项计算。</string>
@@ -5375,9 +5548,15 @@
     <string name="mp_rclone_fa93c063" formatted="false">RClone 配置</string>
     <string name="mp_rclone_ini_03a8ec21" formatted="false">RClone INI 配置内容</string>
     <string name="mp_readme_4f2e894d" formatted="false">使用说明与 README</string>
+    <string name="mp_reality_5acdba8f" formatted="false">Reality</string>
     <string name="mp_recording_82623f93" formatted="false">单曲 (recording)</string>
+    <string name="mp_released_35d9bc51" formatted="false">Released</string>
+    <string name="mp_returning_series_f4c6d346" formatted="false">Returning Series</string>
+    <string name="mp_romance_c6c0500d" formatted="false">Romance</string>
     <string name="mp_rss_280d8d17" formatted="false">RSS 刷新</string>
     <string name="mp_rss_f344255c" formatted="false">RSS 订阅</string>
+    <string name="mp_rumored_ed319d5e" formatted="false">Rumored</string>
+    <string name="mp_russia_6754fe3c" formatted="false">Russia</string>
     <string name="mp_rust_77d4cc09" formatted="false">Rust 扩展</string>
     <string name="mp_rust_ab71bb49" formatted="false">Rust加速</string>
     <string name="mp_s_09329117" formatted="false">🎙 正在录音 %1$ss（点击麦克风停止上传）</string>
@@ -5385,6 +5564,8 @@
     <string name="mp_s_e02755dc" formatted="false">%1$s S%2$s</string>
     <string name="mp_s_ffec19d6" formatted="false">时间偏移：%1$s%2$ss</string>
     <string name="mp_safari_app_24c9c662" formatted="false">在 Safari 打开通知网页，添加到主屏幕，再从主屏幕打开并输入绑定码。通知由主屏幕网页接收，点击后可返回 App。</string>
+    <string name="mp_sci_fi_fantasy_060f418e" formatted="false">Sci-Fi &amp; Fantasy</string>
+    <string name="mp_science_fiction_2c4ec0dc" formatted="false">Science Fiction</string>
     <string name="mp_sec_d530784d" formatted="false">SEC...（可选）</string>
     <string name="mp_secret_3878c53e" formatted="false">机器人 Secret</string>
     <string name="mp_secret_4223b814" formatted="false">输入应用 Secret</string>
@@ -5403,6 +5584,9 @@
     <string name="mp_smb_f4f996db" formatted="false">在同一台 SMB 服务器下同时挂载多个共享根目录</string>
     <string name="mp_smb_f8bd68cb" formatted="false">SMB网络共享</string>
     <string name="mp_smb_fec3fa9b" formatted="false">编辑 SMB</string>
+    <string name="mp_soap_d28624e3" formatted="false">Soap</string>
+    <string name="mp_south_korea_04653e65" formatted="false">South Korea</string>
+    <string name="mp_spain_20a8df9b" formatted="false">Spain</string>
     <string name="mp_sqlitewal_688249de" formatted="false">SQLiteWAL模式</string>
     <string name="mp_srt_ass_ssa_vtt_ca02eec5" formatted="false">无法读取部分字幕，请选择 SRT、ASS、SSA 或 VTT 文件。</string>
     <string name="mp_sse_07206bbb" formatted="false">SSE 解析已经结束</string>
@@ -5421,15 +5605,19 @@
     <string name="mp_strm_http_https_8b05db36" formatted="false">无法解析 STRM 文件中的有效 HTTP/HTTPS 播放直链。</string>
     <string name="mp_strm_http_s_973531c1" formatted="false">开启后遇到 .strm 条目直接连接源站 HTTP(S) 直链，不可达时自动回退代理</string>
     <string name="mp_surfaceview_hdr_texturev_e7ff9f97" formatted="false">SurfaceView 功耗更低且支持 HDR 直通；折叠屏切换动画黑闪时可改用 TextureView。</string>
+    <string name="mp_taiwan_094d515b" formatted="false">Taiwan</string>
+    <string name="mp_talk_4e6a710d" formatted="false">Talk</string>
     <string name="mp_telegram_discord_8d1d986c" formatted="false">点击右上角「新增连接」添加微信、Telegram、飞书、Discord 等渠道。</string>
     <string name="mp_telegram_fe404434" formatted="false">例如：家庭 Telegram</string>
     <string name="mp_telegram_id_ecc10115" formatted="false">Telegram/企微用户 ID</string>
     <string name="mp_telegram_moviepilot_5_cb7dc9a8" formatted="false">在 Telegram、企业微信等机器人私聊中发送完整绑定指令，将渠道身份与当前 MoviePilot 账号安全关联（请勿发至群聊，5 分钟内有效）。</string>
     <string name="mp_telegram_slack_discord_q_9c7ed799" formatted="false">点击右上角「+」即可新增企业微信、微信、Telegram、飞书、Slack、Discord、钉钉、QQ 机器人、App 推送等渠道。</string>
+    <string name="mp_thailand_a2b7c120" formatted="false">Thailand</string>
     <string name="mp_the_matrix_1999_2160p_74384449" formatted="false">如 The.Matrix.1999.2160p</string>
     <string name="mp_theaudiodb_68c92134" formatted="false">TheAudioDB密钥</string>
     <string name="mp_themoviedb_57342832" formatted="false">TheMovieDB 剧集</string>
     <string name="mp_themoviedb_95d6828b" formatted="false">TheMovieDB 电影</string>
+    <string name="mp_thriller_4edf2d91" formatted="false">Thriller</string>
     <string name="mp_tier_34769bbd" formatted="false">已达 Tier %1$s</string>
     <string name="mp_tier_cfc61e49" formatted="false">当前等级：Tier %1$s</string>
     <string name="mp_timeout_b67e6d87" formatted="false">例如：timeout</string>
@@ -5464,6 +5652,10 @@
     <string name="mp_tracker_http_https_udp_882663fc" formatted="false">Tracker 必须是有效的 HTTP、HTTPS 或 UDP 地址，每行一个</string>
     <string name="mp_transfer_complete_081440b9" formatted="false">如 transfer.complete</string>
     <string name="mp_transfer_complete_c3ca41a9" formatted="false">例如：transfer.complete</string>
+    <string name="mp_tv_movie_cdd9f227" formatted="false">TV Movie</string>
+    <string name="mp_united_kingdom_9769121f" formatted="false">United Kingdom</string>
+    <string name="mp_united_states_768685ca" formatted="false">United States</string>
+    <string name="mp_united_states_of_america_166f6d3f" formatted="false">United States of America</string>
     <string name="mp_url_0a088157" formatted="false">服务器 URL</string>
     <string name="mp_url_base64_apipath_stora_19a0eb4f" formatted="false">请提供 url、base64、apiPath 或 storage+path 音频源</string>
     <string name="mp_url_d8340907" formatted="false">外部播放器 URL 模板</string>
@@ -5474,6 +5666,7 @@
     <string name="mp_v_53aab0be" formatted="false">当前版本：v%1$s</string>
     <string name="mp_v_5b38dadf" formatted="false">v%1$s · 作者 %2$s</string>
     <string name="mp_v_8bf03728" formatted="false">当前已是最新版本（v%1$s）</string>
+    <string name="mp_vietnam_681101d8" formatted="false">Vietnam</string>
     <string name="mp_vlckit_42693cc8" formatted="false">VLCKit 兼容</string>
     <string name="mp_vlckit_b044dd97" formatted="false">兼容内核（VLCKit）</string>
     <string name="mp_vpn_6a653a1a" formatted="false">跟随系统网络 / VPN</string>
@@ -5483,6 +5676,8 @@
     <string name="mp_vue_89421e63" formatted="false">已清理 Vue 插件本地缓存</string>
     <string name="mp_vue_agentpets_app_c4c09780" formatted="false">安装并启用支持助手形象的 Vue 插件（如「助手形象 / AgentPets」）后，即可在 APP 全界面直接运行。</string>
     <string name="mp_vue_e5116a4f" formatted="false">清理 Vue 插件本地缓存</string>
+    <string name="mp_war_f3c59920" formatted="false">War</string>
+    <string name="mp_war_politics_c3b65e56" formatted="false">War &amp; Politics</string>
     <string name="mp_web_27f4e3fa" formatted="false">仅展示后端已支持的媒体数据源模块；关闭或启用底层插件模块可在插件中心与 Web 高级设置中调整。</string>
     <string name="mp_web_7f1d362a" formatted="false">此插件使用 Web 界面，兼容入口正在迁移。</string>
     <string name="mp_web_aaedd1fc" formatted="false">底层代理、并发与高级系统参数请在 Web 管理台配置。</string>
@@ -5494,6 +5689,7 @@
     <string name="mp_webhook_d84118f6" formatted="false">Webhook 默认</string>
     <string name="mp_webpush_e68d0d97" formatted="false">WebPush 无需额外连接参数，创建后即可在「通知管理」中配置事件投递规则。</string>
     <string name="mp_websocket_0d32d879" formatted="false">WebSocket 地址</string>
+    <string name="mp_western_78b150d5" formatted="false">Western</string>
     <string name="mp_widget_08b226b6" formatted="false">向目标插件派发桌面小组件自定义按钮动作。</string>
     <string name="mp_widget_163aec91" formatted="false">内容</string>
     <string name="mp_widget_273926ce" formatted="false">显示媒体名称</string>

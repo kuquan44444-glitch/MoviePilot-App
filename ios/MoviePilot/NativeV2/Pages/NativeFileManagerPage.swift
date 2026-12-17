@@ -418,12 +418,12 @@ struct NativeFileManagerPage: View {
   fileprivate static func mediaTypeKey(_ raw: String) -> String? {
     let value = raw.trimmingCharacters(in: .whitespacesAndNewlines)
     switch value.lowercased() {
-    case "movie", "film", L10n.text("电影"): return L10n.text("电影")
-    case "tv", "series", L10n.text("电视剧"), L10n.text("剧集"): return L10n.text("电视剧")
-    case "anime", "animation", L10n.text("动漫"), L10n.text("动画"): return L10n.text("动漫")
-    case "music", L10n.text("音乐"): return L10n.text("音乐")
-    case "variety", L10n.text("综艺"): return L10n.text("综艺")
-    case "documentary", L10n.text("纪录片"): return L10n.text("纪录片")
+    case "movie", "film", "电影": return "电影"
+    case "tv", "series", "电视剧", "剧集": return "电视剧"
+    case "anime", "animation", "动漫", "动画": return "动漫"
+    case "music", "音乐": return "音乐"
+    case "variety", "综艺": return "综艺"
+    case "documentary", "纪录片": return "纪录片"
     default: return nil
     }
   }

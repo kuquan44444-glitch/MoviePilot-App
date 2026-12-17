@@ -188,13 +188,13 @@ public struct SubscribeProgressProjection: Equatable, Sendable {
       let summary: String
       let detail: String?
       if completed >= total {
-        summary = "洗版完成 \(total) / \(total) 集"
+        summary = L10n.format("洗版完成 %@ / %@ 集", "\(total)", "\(total)")
         detail = nil
       } else if completed == 0 && acquired == 0 {
-        summary = "待洗版 · 共 \(total) 集"
+        summary = L10n.format("待洗版 · 共 %@ 集", "\(total)")
         detail = nil
       } else {
-        summary = "洗版 \(completed) / \(total) 集"
+        summary = L10n.format("洗版 %@ / %@ 集", "\(completed)", "\(total)")
         if acquired > completed {
           detail = L10n.format("已有 %@ 集", "\(acquired)")
         } else {
@@ -235,13 +235,13 @@ public struct SubscribeProgressProjection: Equatable, Sendable {
     let summary: String
     let detail: String?
     if completed == 0 {
-      summary = "待更新 · 共 \(total) 集"
+      summary = L10n.format("待更新 · 共 %@ 集", "\(total)")
       detail = nil
     } else if completed >= total {
-      summary = "已收齐 \(total) / \(total) 集"
+      summary = L10n.format("已收齐 %@ / %@ 集", "\(total)", "\(total)")
       detail = nil
     } else {
-      summary = "已收 \(completed) / \(total) 集"
+      summary = L10n.format("已收 %@ / %@ 集", "\(completed)", "\(total)")
       detail = formatMissingDetail(
         missingCount: total - completed,
         missingNumbers: missingNumbers,
@@ -276,13 +276,13 @@ public struct SubscribeProgressProjection: Equatable, Sendable {
     let summary: String
     let detail: String?
     if completed == 0 {
-      summary = "待更新 · 共 \(total) 首"
+      summary = L10n.format("待更新 · 共 %@ 首", "\(total)")
       detail = nil
     } else if completed >= total {
-      summary = "已收齐 \(total) / \(total) 首"
+      summary = L10n.format("已收齐 %@ / %@ 首", "\(total)", "\(total)")
       detail = nil
     } else {
-      summary = "已收 \(completed) / \(total) 首"
+      summary = L10n.format("已收 %@ / %@ 首", "\(completed)", "\(total)")
       detail = L10n.format("缺 %@ 首", "\(total - completed)")
     }
     return SubscribeProgressProjection(
