@@ -2243,7 +2243,7 @@ final class MediaPlaybackViewController: UIViewController, UIGestureRecognizerDe
           : (isFailed ? L10n.text("加载失败，点击重试") : nil)
         items.append(
           UIAction(
-            title: "\(subtitle.language ?? L10n.text("外挂")) · \(subtitle.title)",
+            title: L10n.format("%@ · %@", "\(subtitle.language ?? L10n.text("外挂"))", "\(subtitle.title)"),
             subtitle: statusHint,
             state: selected ? .on : .off
           ) { [weak self] _ in
@@ -2359,7 +2359,7 @@ final class MediaPlaybackViewController: UIViewController, UIGestureRecognizerDe
           : (isFailed ? L10n.text("加载失败，点击重试") : nil)
         subtitleItems.append(
           UIAction(
-            title: "\(subtitle.language ?? L10n.text("外挂")) · \(subtitle.title)",
+            title: L10n.format("%@ · %@", "\(subtitle.language ?? L10n.text("外挂"))", "\(subtitle.title)"),
             subtitle: statusHint,
             state: selected ? .on : .off
           ) { [weak self] _ in
@@ -3949,14 +3949,14 @@ final class MediaPlaybackViewController: UIViewController, UIGestureRecognizerDe
       info[.speed] = String(format: "%.3g×", currentPlaybackRate)
       if options.enabled("system") {
         switch ProcessInfo.processInfo.thermalState {
-        case .nominal: info[.heat] = "正常"
-        case .fair: info[.heat] = "温热"
-        case .serious: info[.heat] = "较热"
-        case .critical: info[.heat] = "过热"
+        case .nominal: info[.heat] = L10n.text("正常")
+        case .fair: info[.heat] = L10n.text("温热")
+        case .serious: info[.heat] = L10n.text("较热")
+        case .critical: info[.heat] = L10n.text("过热")
         @unknown default: break
         }
         if let screen = view.window?.windowScene?.screen {
-          info[.display] = screen.potentialEDRHeadroom > 1 ? "支持" : "标准动态范围"
+          info[.display] = screen.potentialEDRHeadroom > 1 ? L10n.text("支持") : L10n.text("标准动态范围")
         }
         var memory = mach_task_basic_info()
         var count = mach_msg_type_number_t(
@@ -4232,8 +4232,8 @@ final class MediaPlaybackViewController: UIViewController, UIGestureRecognizerDe
     if presentedViewController == nil {
       let message =
         manifest.bluRayPlaylistID == nil
-        ? "无法加载当前媒体流，请检查网络连接后重试。"
-        : "无法播放此蓝光列表，请重试或选择其他列表。"
+        ? L10n.text("无法加载当前媒体流，请检查网络连接后重试。")
+        : L10n.text("无法播放此蓝光列表，请重试或选择其他列表。")
       showError(L10n.text(message))
     }
   }
@@ -5440,7 +5440,7 @@ final class MediaPlaybackViewController: UIViewController, UIGestureRecognizerDe
     lastObservedPositionMs = target
     reportPlaybackEvent(.seek, positionOverrideMs: target)
     if showHud && !isAudioPlayback {
-      presentSeekHud(seconds < 0 ? "« \(abs(seconds)) 秒" : "\(seconds) 秒 »")
+      presentSeekHud(seconds < 0 ? L10n.format("« %@ 秒", "\(abs(seconds))") : L10n.format("%@ 秒 »", "\(seconds)"))
     }
     if !isAudioPlayback && !isLocked { showControls() }
   }
@@ -5454,7 +5454,7 @@ final class MediaPlaybackViewController: UIViewController, UIGestureRecognizerDe
       try? await Task.sleep(for: .milliseconds(holdMilliseconds))
       guard !Task.isCancelled, let self else { return }
       if self.loadingExternalSubtitleID != nil && !self.isAudioPlayback {
-        self.seekHudLabel.text = "  \(L10n.text("正在加载外挂字幕…"))  "
+        self.seekHudLabel.text = L10n.format("  %@  ", "\(L10n.text("正在加载外挂字幕…"))")
         UIView.animate(withDuration: 0.14) { self.seekHudLabel.alpha = 1 }
       } else {
         UIView.animate(withDuration: 0.25) { self.seekHudLabel.alpha = 0 }
@@ -5467,7 +5467,7 @@ final class MediaPlaybackViewController: UIViewController, UIGestureRecognizerDe
     guard !isAudioPlayback else { return }
     seekHudTask?.cancel()
     seekHudTask = nil
-    seekHudLabel.text = "  \(L10n.text("正在加载外挂字幕…"))  "
+    seekHudLabel.text = L10n.format("  %@  ", "\(L10n.text("正在加载外挂字幕…"))")
     UIView.animate(withDuration: 0.14) { self.seekHudLabel.alpha = 1 }
   }
 
@@ -6560,7 +6560,7 @@ final class MediaPlaybackViewController: UIViewController, UIGestureRecognizerDe
       reprocessCurrentDanmakuTimeline()
       if showToast && danmakuPrefs.enabled && danmakuMatchedCount > 0 {
         let epTitle = episode.episodeTitle.isEmpty ? episode.animeTitle : episode.episodeTitle
-        presentSeekHud("已加载弹幕：\(epTitle)（\(danmakuMatchedCount) 条）")
+        presentSeekHud(L10n.format("已加载弹幕：%@（%@ 条）", "\(epTitle)", "\(danmakuMatchedCount)"))
       }
     } catch {
       // 静默降级
@@ -6745,7 +6745,7 @@ struct PlaybackChapterSheetView: View {
           .font(.headline)
         Text(
           currentIndex.map {
-            "\(L10n.format("共 %d 个", chapters.count)) · \(L10n.format("当前第 %d 个", $0 + 1))"
+            L10n.format("%@ · %@", "\(L10n.format("共 %d 个", chapters.count))", "\(L10n.format("当前第 %d 个", $0 + 1))")
           } ?? L10n.format("共 %d 个", chapters.count)
         )
         .font(.caption)

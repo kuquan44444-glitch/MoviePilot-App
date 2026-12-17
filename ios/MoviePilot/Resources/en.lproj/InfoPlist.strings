@@ -1,5 +1,6 @@
-"NSLocalNetworkUsageDescription" = "Connect to the MoviePilot server you configured on your local network.";
-"NSCameraUsageDescription" = "Use the camera when you choose to take and upload a photo in MoviePilot.";
-"NSMicrophoneUsageDescription" = "Use the microphone to record and send voice messages in the assistant.";
-"NSPhotoLibraryUsageDescription" = "Choose photos to upload in MoviePilot.";
-"NSPhotoLibraryAddUsageDescription" = "Save assistant images you select to your photo library.";
+"NSLocalNetworkUsageDescription" = "Connect to the MoviePilot server or SMB share you configured on your local network.";
+"NSCameraUsageDescription" = "Use the camera to take photos or scan QR codes in MoviePilot web pages, scanning and plugins.";
+"NSMicrophoneUsageDescription" = "Use the microphone to record voice messages or audio in the assistant and plugins.";
+"NSPhotoLibraryUsageDescription" = "Choose photos or videos to upload in MoviePilot web pages and plugins.";
+"NSPhotoLibraryAddUsageDescription" = "Save assistant or plugin images you select to your photo library.";
+"NSFaceIDUsageDescription" = "Verify your identity to authorize sensitive actions or plugin security features.";

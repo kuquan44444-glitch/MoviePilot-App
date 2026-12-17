@@ -37,8 +37,8 @@ private enum NativeSystemSettingsScope: Equatable {
   /// 设置页标题与设置首页入口保持一致。
   var navigationTitle: String {
     switch self {
-    case .advanced: "高级系统设置"
-    case .assistant: "智能助手"
+    case .advanced: L10n.text("高级系统设置")
+    case .assistant: L10n.text("智能助手")
     }
   }
 
@@ -58,8 +58,8 @@ private enum NativeSystemSettingsScope: Equatable {
   /// 保存后显示当前设置页对应的反馈。
   var savedFeedbackMessage: String {
     switch self {
-    case .advanced: "系统设置已保存"
-    case .assistant: "智能助手设置已保存"
+    case .advanced: L10n.text("系统设置已保存")
+    case .assistant: L10n.text("智能助手设置已保存")
     }
   }
 
@@ -242,19 +242,19 @@ private struct NativeSystemEnvSettingsView: View {
     let sections: [(title: String, fieldRows: Int, toggleRows: Int)] =
       scope == .assistant
       ? [
-        ("智能助手", 2, 4),
-        ("模型与音频", 4, 2),
+        (L10n.text("智能助手"), 2, 4),
+        (L10n.text("模型与音频"), 4, 2),
       ]
       : [
-        ("网络与代理", 4, 1),
-        ("媒体与元数据", 3, 1),
-        ("性能与订阅", 2, 2),
-        ("更新与日志", 2, 2),
+        (L10n.text("网络与代理"), 4, 1),
+        (L10n.text("媒体与元数据"), 3, 1),
+        (L10n.text("性能与订阅"), 2, 2),
+        (L10n.text("更新与日志"), 2, 2),
       ]
     return VStack(alignment: .leading, spacing: 20) {
       ForEach(Array(sections.enumerated()), id: \.offset) { _, section in
         VStack(alignment: .leading, spacing: 8) {
-          mutedSectionHeader(section.title)
+          mutedSectionHeader(L10n.text(section.title))
           CinematicPanel {
             VStack(spacing: 14) {
               ForEach(0..<section.fieldRows, id: \.self) { idx in
@@ -448,7 +448,7 @@ private struct NativeSystemEnvSettingsView: View {
           systemName: feedback.isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
         )
         .foregroundStyle(feedback.isError ? .orange : NativeTheme.success)
-        Text(feedback.message).font(.subheadline).foregroundStyle(.primary.opacity(0.92))
+        Text(L10n.text(feedback.message)).font(.subheadline).foregroundStyle(.primary.opacity(0.92))
         Spacer(minLength: 0)
         Button {
           self.feedback = nil
@@ -678,12 +678,12 @@ struct NativeSystemUpdateStatus: Decodable, Sendable {
     let ver = Self.formattedVersion(plan.currentVersion)
     switch plan.state {
     case "available":
-      return "\(ver) · \(L10n.text("有可用更新", language: language))"
+      return L10n.format("%@ · %@", "\(ver)", "\(L10n.text("有可用更新", language: language))")
     case "downloading":
-      return "\(L10n.text("正在下载更新", language: language)) \(plan.progress)%"
+      return L10n.format("%@ %@%%", "\(L10n.text("正在下载更新", language: language))", "\(plan.progress)")
     case "ready":
       if let targetVersion = plan.targetVersion, !targetVersion.isEmpty {
-        return "\(L10n.text("待安装", language: language)) · \(Self.formattedVersion(targetVersion))"
+        return L10n.format("%@ · %@", "\(L10n.text("待安装", language: language))", "\(Self.formattedVersion(targetVersion))")
       }
       return L10n.text("更新包已就绪 · 待安装", language: language)
     case "installing":
@@ -691,7 +691,7 @@ struct NativeSystemUpdateStatus: Decodable, Sendable {
     case "failed":
       return L10n.text("更新失败 · 点击查看", language: language)
     default:
-      return "\(ver) · \(L10n.text("已是最新", language: language))"
+      return L10n.format("%@ · %@", "\(ver)", "\(L10n.text("已是最新", language: language))")
     }
   }
 }
@@ -805,7 +805,7 @@ struct NativeServerUpdatePlan: Sendable {
       .trimmingCharacters(in: .whitespacesAndNewlines)
     let releaseNotes: String?
     if !appNotes.isEmpty && !resNotes.isEmpty {
-      releaseNotes = "【主程序】\n\(appNotes)\n\n【站点资源】\n\(resNotes)"
+      releaseNotes = L10n.format("【主程序】\n%@\n\n【站点资源】\n%@", "\(appNotes)", "\(resNotes)")
     } else if !appNotes.isEmpty {
       releaseNotes = appNotes
     } else if !resNotes.isEmpty {
@@ -1079,25 +1079,25 @@ struct NativeServerUpdateSheet: View {
               (app?.currentVersion?.isEmpty == false)
               ? app?.currentVersion : status.currentVersion
             versionRow(
-              "主程序后端",
+              L10n.text("主程序后端"),
               versionText(current: appCurrent, target: app?.version),
               highlighted: hasVersionUpgrade(current: appCurrent, target: app?.version)
             )
             versionRow(
-              "配套前端",
+              L10n.text("配套前端"),
               frontendText(app),
               highlighted: !(app?.frontendVersion ?? "").isEmpty
             )
             if policyStore.isResourceSearchEnabled {
               versionRow(
-                "认证资源",
+                L10n.text("认证资源"),
                 versionText(current: resources?.currentAuthVersion, target: resources?.authVersion),
                 highlighted: hasVersionUpgrade(
                   current: resources?.currentAuthVersion, target: resources?.authVersion
                 )
               )
               versionRow(
-                "索引资源",
+                L10n.text("索引资源"),
                 versionText(
                   current: resources?.currentIndexerVersion, target: resources?.indexerVersion
                 ),
@@ -1167,7 +1167,7 @@ struct NativeServerUpdateSheet: View {
             Spacer(minLength: 0)
             statusBadge("failed")
           }
-          Text(errorMessage).font(.caption).foregroundStyle(NativeTheme.danger)
+          Text(L10n.text(errorMessage)).font(.caption).foregroundStyle(NativeTheme.danger)
           Button {
             Task { await reload(showLoading: true) }
           } label: {
@@ -1234,7 +1234,7 @@ struct NativeServerUpdateSheet: View {
         Button {
           Task { await check() }
         } label: {
-          Text(busyLabel == "检测更新" ? L10n.text("正在检测…") : "检测更新")
+          Text(busyLabel == "检测更新" ? L10n.text("正在检测…") : L10n.text("检测更新"))
             .frame(maxWidth: .infinity)
         }
         .buttonStyle(.bordered)
@@ -1271,9 +1271,9 @@ struct NativeServerUpdateSheet: View {
     _ label: String, _ value: String, highlighted: Bool = false
   ) -> some View {
     HStack {
-      Text(label).font(.caption).foregroundStyle(.secondary)
+      Text(L10n.text(label)).font(.caption).foregroundStyle(.secondary)
       Spacer(minLength: 0)
-      Text(value)
+      Text(L10n.text(value))
         .font(.caption.monospacedDigit().weight(highlighted ? .medium : .regular))
         .foregroundStyle(highlighted ? Color.accentColor : .primary)
     }
@@ -1283,7 +1283,7 @@ struct NativeServerUpdateSheet: View {
     HStack(spacing: 8) {
       Image(systemName: isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
         .foregroundStyle(isError ? NativeTheme.danger : NativeTheme.success)
-      Text(message).font(.caption).foregroundStyle(.primary.opacity(0.9))
+      Text(L10n.text(message)).font(.caption).foregroundStyle(.primary.opacity(0.9))
       Spacer(minLength: 0)
     }
     .padding(10)

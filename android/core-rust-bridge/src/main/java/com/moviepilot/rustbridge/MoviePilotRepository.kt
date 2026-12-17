@@ -100,7 +100,7 @@ class LoginAttemptSnapshot internal constructor(
 )
 
 /** 旧尝试的正常终止，不将离页或重试误报为网络错误。 */
-private class LoginAttemptExpiredException : CancellationException("认证尝试已撤销")
+private class LoginAttemptExpiredException : CancellationException(moviePilotCoreText("认证尝试已撤销"))
 
 /**
  * MoviePilot V3 全业务仓库：
@@ -494,7 +494,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         val generation = sessionGeneration
         val handler: () -> Unit = {
             synchronized(sessionLock) {
-                if (generation == sessionGeneration) logout("登录状态已过期，请重新登录")
+                if (generation == sessionGeneration) logout(moviePilotCoreText("登录状态已过期，请重新登录"))
             }
         }
         handler
@@ -552,7 +552,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             }
         }
         val notice = secretStore.authenticationRecoveryNotice ?: if (secretStore.discardedLegacySecrets) {
-            "安全存储已升级，请重新登录；如需记住账号密码，请确认该实例的记忆选项。"
+            moviePilotCoreText("安全存储已升级，请重新登录；如需记住账号密码，请确认该实例的记忆选项。")
         } else null
         setSession(SessionState.NeedsLogin(activeUrl, notice))
     }
@@ -613,7 +613,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                 .getOrElse { return Result.failure(it) }
             val hostTitle = normalized.substringAfter("://").substringBefore("/").substringBefore(":")
             if (!NativeWidgetSessionStore.deactivateSession(appContext)) {
-                return Result.failure(IOException("桌面私有数据未能安全撤销，请重试"))
+                return Result.failure(IOException(moviePilotCoreText("桌面私有数据未能安全撤销，请重试")))
             }
             val saved = secretStore.saveAndActivateServer(
                 SavedServerEntry(
@@ -624,7 +624,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                 ),
             )
             if (!saved) {
-                return Result.failure(IOException(secretStore.authenticationRecoveryNotice ?: "本机服务配置未能保存，请重试"))
+                return Result.failure(IOException(secretStore.authenticationRecoveryNotice ?: moviePilotCoreText("本机服务配置未能保存，请重试")))
             }
             beforeActivate()
             NativeWidgetSessionStore.clearPrivateData(appContext)
@@ -710,12 +710,12 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         return runLoginAttempt(attempt, serverUrl) {
             val url = runCatching {
                 RustCoreBridge.buildEndpointUrl(serverUrl, listOf("login", "access-token"))
-            }.getOrElse { return LoginOutcome.Failure("服务地址无效：${it.message}") }
+            }.getOrElse { return LoginOutcome.Failure(moviePilotCoreText("服务地址无效：%@", it.message)) }
 
             // 验证器可能复制为「012 345」或使用不换行空格；保留前导零，不截断或丢弃非空白字符。
             val otp = otpPassword.filterNot { it.isWhitespace() }
             if (otp.isNotEmpty() && (otp.length != 6 || otp.any { it !in '0'..'9' })) {
-                return LoginOutcome.Failure("请输入 6 位数字动态验证码")
+                return LoginOutcome.Failure(moviePilotCoreText("请输入 6 位数字动态验证码"))
             }
             val form = buildString {
                 append("username=").append(URLEncoder.encode(username.trim(), "UTF-8"))
@@ -732,33 +732,33 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                     contentType = "application/x-www-form-urlencoded",
                     cookieRequest = captureLoginCookies(attempt, url),
                 )
-            }.getOrElse { return LoginOutcome.Failure("无法连接到服务：${it.message ?: "网络异常"}") }
+            }.getOrElse { return LoginOutcome.Failure(moviePilotCoreText("无法连接到服务：%@", it.message ?:)网络异常"}") }
 
             val cfChallenge = RustCoreBridge.detectCloudflareChallenge(resp.status, resp.headers, resp.body, url)
             if (cfChallenge.isChallenge) {
-                return LoginOutcome.Failure("检测到 Cloudflare Access 网关拦截，请先点击下方「通过 Cloudflare Access 认证」")
+                return LoginOutcome.Failure(moviePilotCoreText("检测到 Cloudflare Access 网关拦截，请先点击下方「通过 Cloudflare Access 认证」"))
             }
 
             val root = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
             if (resp.status == 401) {
                 val mfa = root?.get("data").asObj()?.get("mfa_methods").asArr()
                 if (mfa != null && mfa.isNotEmpty()) {
-                    return LoginOutcome.OtpRequired("该账号已启用动态口令（OTP），请输入 6 位验证码")
+                    return LoginOutcome.OtpRequired(moviePilotCoreText("该账号已启用动态口令（OTP），请输入 6 位验证码"))
                 }
-                val msg = root?.str("detail") ?: root?.str("message") ?: "用户名、密码或验证码错误"
+                val msg = root?.str("detail") ?: root?.str("message") ?: moviePilotCoreText("用户名、密码或验证码错误")
                 // 后端也用密码错误表示 OTP 校验失败，不能让已提交口令的用户误以为只需修改密码。
                 if (otp.isNotEmpty() && msg == "用户名或密码错误") {
-                    return LoginOutcome.Failure("用户名、密码或动态验证码错误，请使用最新验证码重试")
+                    return LoginOutcome.Failure(moviePilotCoreText("用户名、密码或动态验证码错误，请使用最新验证码重试"))
                 }
                 return LoginOutcome.Failure(msg)
             }
             if (resp.status !in 200..299 || root == null) {
-                return LoginOutcome.Failure("登录失败（HTTP ${resp.status}）")
+                return LoginOutcome.Failure(moviePilotCoreText("登录失败（HTTP %@）", resp.status))
             }
 
             val token = root.str("access_token") ?: root["data"].asObj()?.str("access_token")
             if (token.isNullOrBlank()) {
-                return LoginOutcome.Failure("服务端未返回有效访问令牌")
+                return LoginOutcome.Failure(moviePilotCoreText("服务端未返回有效访问令牌"))
             }
 
             val superUser = root.bool("super_user") ?: false
@@ -774,7 +774,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             }.getOrNull()
 
             if (identityResp != null && RustCoreBridge.classifyAuthStatus(identityResp.status, identityResp.body) == "logout") {
-                return LoginOutcome.Failure("无法确认当前实例账号身份，请重新登录。")
+                return LoginOutcome.Failure(moviePilotCoreText("无法确认当前实例账号身份，请重新登录。"))
             }
 
             var identity = UserIdentity(name = userName, isSuperuser = superUser, level = userLevel, avatar = avatar,
@@ -809,7 +809,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                 commitContext.ensureActive()
                 if (!isLoginAttemptCurrent(attempt)) return LoginOutcome.Failure("", canceled = true)
                 if (!persistLoginSecretsLocked(attempt, token, identity, username.trim() to password) { commitContext.ensureActive() }) {
-                    return LoginOutcome.Failure(secretStore.authenticationRecoveryNotice ?: "保存登录状态失败，请重试")
+                    return LoginOutcome.Failure(secretStore.authenticationRecoveryNotice ?: moviePilotCoreText("保存登录状态失败，请重试"))
                 }
                 commitLoginSessionLocked(serverUrl, token, identity, permissions, attempt.cookies)
             }
@@ -871,10 +871,10 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     ): LoginOutcome {
         return runLoginAttempt(attempt, serverUrl) {
             val cleanUrl = RustCoreBridge.normalizeAddress(serverUrl).getOrElse {
-                return LoginOutcome.Failure("服务地址无效：${it.message}")
+                return LoginOutcome.Failure(moviePilotCoreText("服务地址无效：%@", it.message))
             }
             if (!RustCoreBridge.isPasskeySecureOrigin(cleanUrl)) {
-                return LoginOutcome.Failure("当前连接或系统不支持通行密钥，请使用 HTTPS 地址和支持的系统。")
+                return LoginOutcome.Failure(moviePilotCoreText("当前连接或系统不支持通行密钥，请使用 HTTPS 地址和支持的系统。"))
             }
             loginStep(attempt) { cloudflareOAuth.refreshIfNeeded(cleanUrl) }.getOrThrow()
 
@@ -883,19 +883,19 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                 transport.execute(cancellable = true, url = markerUrl, method = "GET", token = null,
                     cookieRequest = captureLoginCookies(attempt, markerUrl))
             }.getOrElse {
-                return LoginOutcome.Failure("无法连接到服务：${it.message ?: "网络异常"}")
+                return LoginOutcome.Failure(moviePilotCoreText("无法连接到服务：%@", it.message ?:)网络异常"}")
             }
             if (RustCoreBridge.detectCloudflareChallenge(markerResp.status, markerResp.headers, markerResp.body, markerUrl).isChallenge) {
-                return LoginOutcome.Failure("检测到 Cloudflare Access 网关拦截，请先完成 Cloudflare Access 认证")
+                return LoginOutcome.Failure(moviePilotCoreText("检测到 Cloudflare Access 网关拦截，请先完成 Cloudflare Access 认证"))
             }
             if (markerResp.status != 200 || !RustCoreBridge.supportsPasskeyFrontendMarker(markerResp.body)) {
-                return LoginOutcome.Failure("请更新实例的前端资源后，再使用 App 通行密钥登录。")
+                return LoginOutcome.Failure(moviePilotCoreText("请更新实例的前端资源后，再使用 App 通行密钥登录。"))
             }
 
             val startUrl = runCatching {
                 RustCoreBridge.buildEndpointUrl(cleanUrl, listOf("mfa", "passkey", "authenticate", "start"))
             }.getOrElse {
-                return LoginOutcome.Failure("未能完成通行密钥验证，请重新尝试。")
+                return LoginOutcome.Failure(moviePilotCoreText("未能完成通行密钥验证，请重新尝试。"))
             }
             val trimmedUser = username.trim()
             val startBodyJson = if (trimmedUser.isNotEmpty()) {
@@ -913,21 +913,21 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                     cookieRequest = captureLoginCookies(attempt, startUrl),
                 )
             }.getOrElse {
-                return LoginOutcome.Failure("无法连接到服务：${it.message ?: "网络异常"}")
+                return LoginOutcome.Failure(moviePilotCoreText("无法连接到服务：%@", it.message ?:)网络异常"}")
             }
             if (RustCoreBridge.detectCloudflareChallenge(startResp.status, startResp.headers, startResp.body, startUrl).isChallenge) {
-                return LoginOutcome.Failure("检测到 Cloudflare Access 网关拦截，请先完成 Cloudflare Access 认证")
+                return LoginOutcome.Failure(moviePilotCoreText("检测到 Cloudflare Access 网关拦截，请先完成 Cloudflare Access 认证"))
             }
             if (startResp.status !in 200..299) {
-                return LoginOutcome.Failure("未能完成通行密钥验证，请重新尝试。")
+                return LoginOutcome.Failure(moviePilotCoreText("未能完成通行密钥验证，请重新尝试。"))
             }
 
             val stateHex = PasskeyAuthManager.generateStateHex32()
             val prepared = RustCoreBridge.preparePasskeyRequest(startResp.body, cleanUrl, stateHex).getOrElse { err ->
                 val msg = when (err.message) {
-                    "unsupported" -> "当前连接或系统不支持通行密钥，请使用 HTTPS 地址和支持的系统。"
-                    "invalid" -> "通行密钥验证结果无效，请重新尝试。"
-                    else -> "未能完成通行密钥验证，请重新尝试。"
+                    "unsupported" -> moviePilotCoreText("当前连接或系统不支持通行密钥，请使用 HTTPS 地址和支持的系统。")
+                    "invalid" -> moviePilotCoreText("通行密钥验证结果无效，请重新尝试。")
+                    else -> moviePilotCoreText("未能完成通行密钥验证，请重新尝试。")
                 }
                 return LoginOutcome.Failure(msg)
             }
@@ -942,11 +942,11 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                     return LoginOutcome.Failure("", canceled = true)
                 }
                 val msg = when (err) {
-                    is PasskeyBrowserUnavailableException -> "当前设备没有可用的应用内认证浏览器，请安装或启用支持的浏览器后重试。"
+                    is PasskeyBrowserUnavailableException -> moviePilotCoreText("当前设备没有可用的应用内认证浏览器，请安装或启用支持的浏览器后重试。")
                     else -> if (err.message == "expired") {
-                        "通行密钥验证已过期，请重新尝试。"
+                        moviePilotCoreText("通行密钥验证已过期，请重新尝试。")
                     } else {
-                        "未能完成通行密钥验证，请重新尝试。"
+                        moviePilotCoreText("未能完成通行密钥验证，请重新尝试。")
                     }
                 }
                 return LoginOutcome.Failure(msg)
@@ -963,13 +963,13 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                 if (verified.errorCode == "canceled") {
                     return LoginOutcome.Failure("", canceled = true)
                 }
-                return LoginOutcome.Failure(verified.errorMessageZh ?: "未能完成通行密钥验证，请重新尝试。")
+                return LoginOutcome.Failure(verified.errorMessageZh ?: moviePilotCoreText("未能完成通行密钥验证，请重新尝试。"))
             }
 
             val finishUrl = runCatching {
                 RustCoreBridge.buildEndpointUrl(cleanUrl, listOf("mfa", "passkey", "authenticate", "finish"))
             }.getOrElse {
-                return LoginOutcome.Failure("未能完成通行密钥验证，请重新尝试。")
+                return LoginOutcome.Failure(moviePilotCoreText("未能完成通行密钥验证，请重新尝试。"))
             }
             val finishResp = loginStep(attempt) {
                 transport.execute(
@@ -981,10 +981,10 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                     cookieRequest = captureLoginCookies(attempt, finishUrl),
                 )
             }.getOrElse {
-                return LoginOutcome.Failure("无法连接到服务：${it.message ?: "网络异常"}")
+                return LoginOutcome.Failure(moviePilotCoreText("无法连接到服务：%@", it.message ?:)网络异常"}")
             }
             if (finishResp.status !in 200..299) {
-                return LoginOutcome.Failure("未能完成通行密钥验证，请重新尝试。")
+                return LoginOutcome.Failure(moviePilotCoreText("未能完成通行密钥验证，请重新尝试。"))
             }
 
             return activatePasskeyLogin(cleanUrl, finishResp, trimmedUser, attempt)
@@ -1000,14 +1000,14 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     ): LoginOutcome {
         return runLoginAttempt(attempt, serverUrl) {
             val cleanUrl = RustCoreBridge.normalizeAddress(serverUrl).getOrElse {
-                return LoginOutcome.Failure("服务地址无效：${it.message}")
+                return LoginOutcome.Failure(moviePilotCoreText("服务地址无效：%@", it.message))
             }
             loginStep(attempt) { cloudflareOAuth.refreshIfNeeded(cleanUrl) }.getOrThrow()
             val startUrl = runCatching {
                 RustCoreBridge.buildEndpointUrl(
                     cleanUrl, listOf("mfa", "passkey", "native", "authenticate", "start"),
                 )
-            }.getOrElse { return LoginOutcome.Failure("未能完成通行密钥验证，请重新尝试。") }
+            }.getOrElse { return LoginOutcome.Failure(moviePilotCoreText("未能完成通行密钥验证，请重新尝试。")) }
             val trimmedUser = username.trim()
             val startBody = buildJsonObject {
                 put("platform", "android")
@@ -1020,16 +1020,16 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                     url = startUrl, method = "POST", body = startBody, contentType = "application/json",
                     cookieRequest = captureLoginCookies(attempt, startUrl),
                 )
-            }.getOrElse { return LoginOutcome.Failure("无法连接到服务：${it.message ?: "网络异常"}") }
+            }.getOrElse { return LoginOutcome.Failure(moviePilotCoreText("无法连接到服务：%@", it.message ?:)网络异常"}") }
             if (RustCoreBridge.detectCloudflareChallenge(startResp.status, startResp.headers, startResp.body, startUrl).isChallenge) {
-                return LoginOutcome.Failure("检测到 Cloudflare Access 网关拦截，请先完成 Cloudflare Access 认证")
+                return LoginOutcome.Failure(moviePilotCoreText("检测到 Cloudflare Access 网关拦截，请先完成 Cloudflare Access 认证"))
             }
             ensureLoginAttempt(attempt)
-            if (startResp.status !in 200..299) return LoginOutcome.Failure("未能完成通行密钥验证，请重新尝试。")
+            if (startResp.status !in 200..299) return LoginOutcome.Failure(moviePilotCoreText("未能完成通行密钥验证，请重新尝试。"))
 
             currentCoroutineContext().ensureActive()
             val nativeRequest = runCatching { NativePasskeyProtocol.parse(startResp.body, cleanUrl) }.getOrElse {
-                return LoginOutcome.Failure("实例认证选项无效，请检查实例入口配置。")
+                return LoginOutcome.Failure(moviePilotCoreText("实例认证选项无效，请检查实例入口配置。"))
             }
             val credentialJson = try {
                 loginStep(attempt) { authenticate(nativeRequest.optionsJson) }.getOrThrow()
@@ -1040,17 +1040,17 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             } catch (error: NativePasskeyException) {
                 return LoginOutcome.Failure(error.message.orEmpty())
             } catch (error: Exception) {
-                return LoginOutcome.Failure("未能完成通行密钥验证，请重新尝试。")
+                return LoginOutcome.Failure(moviePilotCoreText("未能完成通行密钥验证，请重新尝试。"))
             }
             ensureLoginAttempt(attempt)
-            if (credentialJson.length > 65536) return LoginOutcome.Failure("通行密钥验证结果无效，请重新尝试。")
+            if (credentialJson.length > 65536) return LoginOutcome.Failure(moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
             val credential = runCatching { json.parseToJsonElement(credentialJson).asObj() }.getOrNull()
-                ?: return LoginOutcome.Failure("通行密钥验证结果无效，请重新尝试。")
+                ?: return LoginOutcome.Failure(moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
             val finishUrl = runCatching {
                 RustCoreBridge.buildEndpointUrl(
                     cleanUrl, listOf("mfa", "passkey", "native", "authenticate", "finish"),
                 )
-            }.getOrElse { return LoginOutcome.Failure("未能完成通行密钥验证，请重新尝试。") }
+            }.getOrElse { return LoginOutcome.Failure(moviePilotCoreText("未能完成通行密钥验证，请重新尝试。")) }
             val finishBody = buildJsonObject {
                 put("credential", credential)
                 put("transaction_token", nativeRequest.transactionToken)
@@ -1061,9 +1061,9 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                     url = finishUrl, method = "POST", body = finishBody, contentType = "application/json",
                     cookieRequest = captureLoginCookies(attempt, finishUrl),
                 )
-            }.getOrElse { return LoginOutcome.Failure("无法连接到服务：${it.message ?: "网络异常"}") }
+            }.getOrElse { return LoginOutcome.Failure(moviePilotCoreText("无法连接到服务：%@", it.message ?:)网络异常"}") }
             ensureLoginAttempt(attempt)
-            if (finishResp.status !in 200..299) return LoginOutcome.Failure("未能完成通行密钥验证，请重新尝试。")
+            if (finishResp.status !in 200..299) return LoginOutcome.Failure(moviePilotCoreText("未能完成通行密钥验证，请重新尝试。"))
             return activatePasskeyLogin(cleanUrl, finishResp, trimmedUser, attempt, requireNativeIdentity = true)
         }
     }
@@ -1077,10 +1077,10 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         requireNativeIdentity: Boolean = false,
     ): LoginOutcome {
         val root = runCatching { json.parseToJsonElement(finishResp.body).asObj() }.getOrNull()
-            ?: return LoginOutcome.Failure("未能完成通行密钥验证，请重新尝试。")
+            ?: return LoginOutcome.Failure(moviePilotCoreText("未能完成通行密钥验证，请重新尝试。"))
         val payloadObj = root["data"].asObj() ?: root
         val token = payloadObj.str("access_token") ?: root.str("access_token")
-        if (token.isNullOrBlank()) return LoginOutcome.Failure("未能完成通行密钥验证，请重新尝试。")
+        if (token.isNullOrBlank()) return LoginOutcome.Failure(moviePilotCoreText("未能完成通行密钥验证，请重新尝试。"))
 
         val superUser = payloadObj.bool("super_user") ?: root.bool("super_user") ?: false
         val userName = payloadObj.str("user_name") ?: root.str("user_name") ?: fallbackUsername
@@ -1095,7 +1095,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         }.getOrNull()
 
         if (identityResp != null && RustCoreBridge.classifyAuthStatus(identityResp.status, identityResp.body) == "logout") {
-            return LoginOutcome.Failure("无法确认当前实例账号身份，请重新登录。")
+            return LoginOutcome.Failure(moviePilotCoreText("无法确认当前实例账号身份，请重新登录。"))
         }
 
         var nativeIdentityConfirmed = false
@@ -1124,7 +1124,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         }
 
         if (requireNativeIdentity && !nativeIdentityConfirmed) {
-            return LoginOutcome.Failure("无法确认当前实例账号身份，请重新登录。")
+            return LoginOutcome.Failure(moviePilotCoreText("无法确认当前实例账号身份，请重新登录。"))
         }
         ensureLoginAttempt(attempt)
         val commitContext = currentCoroutineContext()
@@ -1132,7 +1132,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             commitContext.ensureActive()
             if (!isLoginAttemptCurrent(attempt)) return LoginOutcome.Failure("", canceled = true)
             if (!persistLoginSecretsLocked(attempt, token, identity) { commitContext.ensureActive() }) {
-                return LoginOutcome.Failure(secretStore.authenticationRecoveryNotice ?: "保存登录状态失败，请重试")
+                return LoginOutcome.Failure(secretStore.authenticationRecoveryNotice ?: moviePilotCoreText("保存登录状态失败，请重试"))
             }
             commitLoginSessionLocked(cleanUrl, token, identity, permissions, attempt.cookies)
         }
@@ -1254,13 +1254,13 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                         !allowsMediaSource(payload.str("media_source").orEmpty()))
                 } == true
             )) {
-            return Result.failure(IllegalStateException("当前服务器已关闭音乐功能"))
+            return Result.failure(IllegalStateException(moviePilotCoreText("当前服务器已关闭音乐功能")))
         }
         val current = _session.value as? SessionState.Authenticated
-            ?: return Result.failure(IllegalStateException("未登录"))
+            ?: return Result.failure(IllegalStateException(moviePilotCoreText("未登录")))
         val auth = expectedSession ?: current
         if (current.serverUrl != auth.serverUrl || current.token != auth.token) {
-            return Result.failure(IllegalStateException("请求所属会话已切换"))
+            return Result.failure(IllegalStateException(moviePilotCoreText("请求所属会话已切换")))
         }
         val url = if (segments.any { seg -> seg.any { it.code > 127 || it == ' ' } }) {
             // 含中文或空格路径段（如 `/tmdb/credits/{id}/电视剧` 或 `/account-bindings/My Emby`）直接单次 UTF-8 百分号编码
@@ -1278,29 +1278,29 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             }.getOrElse { return Result.failure(it) }
         }
         val (onAuthFailure, cookieRequest) = synchronized(sessionLock) {
-            if (_session.value !== current) return Result.failure(IllegalStateException("请求所属会话已切换"))
+            if (_session.value !== current) return Result.failure(IllegalStateException(moviePilotCoreText("请求所属会话已切换")))
             if (expectedSettingsOwner != null && expectedSettingsOwner !== _globalSearchSession.value) {
-                return Result.failure(IllegalStateException("设置所属会话已切换"))
+                return Result.failure(IllegalStateException(moviePilotCoreText("设置所属会话已切换")))
             }
             val onAuthFailure = if (expectedResourceSession != null) {
                 val expectedAuth = dashboardResourceAuth(expectedResourceSession)
                 if (expectedAuth == null || expectedAuth.serverUrl != auth.serverUrl || expectedAuth.token != auth.token) {
-                    return Result.failure(IllegalStateException("请求所属会话已切换"))
+                    return Result.failure(IllegalStateException(moviePilotCoreText("请求所属会话已切换")))
                 }
                 val handler: () -> Unit = {
                     synchronized(sessionLock) {
-                        if (dashboardResourceAuth(expectedResourceSession) != null) logout("登录状态已过期，请重新登录")
+                        if (dashboardResourceAuth(expectedResourceSession) != null) logout(moviePilotCoreText("登录状态已过期，请重新登录"))
                     }
                 }
                 handler
             } else if (expectedNotificationSession != null) {
                 val expectedAuth = notificationSyncAuth(expectedNotificationSession)
                 if (expectedAuth == null || expectedAuth.serverUrl != auth.serverUrl || expectedAuth.token != auth.token) {
-                    return Result.failure(IllegalStateException("请求所属会话已切换"))
+                    return Result.failure(IllegalStateException(moviePilotCoreText("请求所属会话已切换")))
                 }
                 val handler: () -> Unit = {
                     synchronized(sessionLock) {
-                        if (notificationSyncAuth(expectedNotificationSession) != null) logout("登录状态已过期，请重新登录")
+                        if (notificationSyncAuth(expectedNotificationSession) != null) logout(moviePilotCoreText("登录状态已过期，请重新登录"))
                     }
                 }
                 handler
@@ -1328,7 +1328,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
 
         if (RustCoreBridge.classifyAuthStatus(resp.status, resp.body) == "logout") {
             onAuthFailure?.invoke()
-            return Result.failure(IllegalStateException("登录状态已过期"))
+            return Result.failure(IllegalStateException(moviePilotCoreText("登录状态已过期")))
         }
         return Result.success(resp)
     }
@@ -2030,7 +2030,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             val obj = el.asObj() ?: return@mapNotNull null
             val num = obj.int("season_number") ?: return@mapNotNull null
             if (num < 0) return@mapNotNull null
-            val defaultName = if (num == 0) "特别篇" else "第 $num 季"
+            val defaultName = if (num == 0) moviePilotCoreText("特别篇") else moviePilotCoreText("第 %@ 季", num)
             MediaSeasonDto(
                 seasonNumber = num,
                 name = obj.str("name")?.takeIf { it.isNotBlank() } ?: defaultName,
@@ -2414,7 +2414,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     /** 查询指定音乐专辑是否处于已订阅状态（`POST /api/v1/media/status`）。 */
     suspend fun checkMusicAlbumSubscribed(mediaSource: String, mediaId: String): Boolean {
         if (mediaId.isBlank()) return false
-        val body = """[{"media_source":"${esc(mediaSource.ifBlank { "musicbrainz" })}","media_id":"${esc(mediaId)}","mtype":"音乐"}]"""
+        val body = "[{\"media_source\":\"${esc(mediaSource.ifBlank { "musicbrainz" })}\",\"media_id\":\"${esc(mediaId)}\",\"mtype\":\"音乐\"}]"
         val resp = authedRequest(listOf("media", "status"), method = "POST", body = body).getOrNull() ?: return false
         if (resp.status !in 200..299) return false
         val first = extractArray(resp.body).firstOrNull()?.asObj() ?: return false
@@ -2429,7 +2429,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         year: String = "",
         totalTracks: Int = 0,
     ): Triple<Boolean, String, Int?> {
-        if (mediaId.isBlank()) return Triple(false, "专辑缺少有效媒体标识", null)
+        if (mediaId.isBlank()) return Triple(false, moviePilotCoreText("专辑缺少有效媒体标识"), null)
         val body = buildJsonObject {
             put("name", title)
             put("type", "音乐")
@@ -2456,7 +2456,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
 
     /** 取消音乐专辑订阅（`DELETE /api/v1/subscribe/media/{mediaId}`）。 */
     suspend fun unsubscribeMusicAlbum(mediaSource: String, mediaId: String): Pair<Boolean, String> {
-        if (mediaId.isBlank()) return false to "专辑缺少有效媒体标识"
+        if (mediaId.isBlank()) return false to moviePilotCoreText("专辑缺少有效媒体标识")
         val resp = authedRequest(
             segments = listOf("subscribe", "media", mediaId),
             method = "DELETE",
@@ -2464,9 +2464,9 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                 "media_source" to mediaSource.ifBlank { "musicbrainz" },
                 "mtype" to "音乐",
             ),
-        ).getOrNull() ?: return false to "网络请求失败"
+        ).getOrNull() ?: return false to moviePilotCoreText("网络请求失败")
         val msg = extractObject(resp.body)?.str("message")
-            ?: if (resp.status in 200..299) "已取消专辑订阅" else "取消音乐订阅失败 (HTTP ${resp.status})"
+            ?: if (resp.status in 200..299) moviePilotCoreText("已取消专辑订阅") else moviePilotCoreText("取消音乐订阅失败 (HTTP %@)", resp.status)
         return (resp.status in 200..299) to msg
     }
 
@@ -2706,7 +2706,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     suspend fun fetchSubscriptions(forceRefresh: Boolean = true, strictWidget: Boolean = false): List<SubscribeItemDto> {
         if (strictWidget) {
             val resp = widgetResponseOrThrow(listOf("subscribe"), trailingSlash = true)
-            require(hasArrayPayload(resp.body)) { "订阅响应格式无效" }
+            require(hasArrayPayload(resp.body)) { moviePilotCoreText("订阅响应格式无效") }
             val parsed = extractArray(resp.body).mapNotNull { el -> el.asObj()?.let(::parseSubscribeItem) }
             cachedSubscriptions = parsed
             cachedSubscriptionsAtMs = System.currentTimeMillis()
@@ -2747,7 +2747,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             val name = group.str("name")?.takeIf { it.isNotBlank() } ?: key
             val seasons = group.int("group_count") ?: 0
             val episodes = group.int("episode_count") ?: 0
-            key to (name + "（" + seasons + " 季 · " + episodes + " 集）")
+            key to moviePilotCoreText("%@（%@ 季 · %@ 集）", name, seasons, episodes)
         }.distinctBy { it.first }
     }
 
@@ -2776,7 +2776,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         val canonical = canonicalMediaType(mediaType)
         val key = defaultSubscribeConfigKey(canonical) ?: return Result.failure(IllegalArgumentException("不支持的媒体类型"))
         val value = fetchEditableSettingValue(key, public = true).getOrElse { return Result.failure(it) }
-        if (value != JsonNull && value !is JsonObject) return Result.failure(IllegalStateException("默认订阅规则格式错误"))
+        if (value != JsonNull && value !is JsonObject) return Result.failure(IllegalStateException(moviePilotCoreText("默认订阅规则格式错误")))
         val defaults = value.asObj().orEmpty().toMutableMap()
         val listsValid = listOf("sites", "filter_groups").all { field ->
             val entry = defaults[field]
@@ -2787,10 +2787,10 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         val primitiveFields = listOf("quality", "resolution", "effect", "audio_quality", "audio_format", "downloader", "save_path", "include", "exclude",
             "search_interval", "min_bitrate", "min_bit_depth", "min_sample_rate", "best_version", "best_version_full", "search_imdbid", "show_edit_dialog")
         if (!listsValid || primitiveFields.any { defaults[it] != null && defaults[it] !is JsonPrimitive }) {
-            return Result.failure(IllegalStateException("默认订阅规则字段格式错误，请重试"))
+            return Result.failure(IllegalStateException(moviePilotCoreText("默认订阅规则字段格式错误，请重试")))
         }
         defaults["name"] = JsonPrimitive(canonical)
-        val parsed = parseSubscribeItem(JsonObject(defaults)) ?: return Result.failure(IllegalStateException("默认订阅规则格式错误"))
+        val parsed = parseSubscribeItem(JsonObject(defaults)) ?: return Result.failure(IllegalStateException(moviePilotCoreText("默认订阅规则格式错误")))
         return Result.success(parsed.copy(id = 0, name = canonical, type = canonical, rawJson = value.asObj()?.toString() ?: "{}"))
     }
 
@@ -2830,19 +2830,19 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         val key = defaultSubscribeConfigKey(canonical) ?: return false to "不支持的媒体类型"
         if (item.rawJson.isBlank()) return false to "请先成功读取默认订阅规则"
         val original = runCatching { json.parseToJsonElement(item.rawJson).asObj() }.getOrNull()
-            ?: return false to "默认订阅规则原值无效，请重新读取"
+            ?: return false to moviePilotCoreText("默认订阅规则原值无效，请重新读取")
         val baseline = parseSubscribeItem(JsonObject(original + ("name" to JsonPrimitive(canonical))))
-            ?: return false to "默认订阅规则原值无效，请重新读取"
+            ?: return false to moviePilotCoreText("默认订阅规则原值无效，请重新读取")
         val previousValues = defaultSubscribeEditableValues(canonical, baseline)
         val changed = defaultSubscribeEditableValues(canonical, item).filter { (field, value) -> previousValues[field] != value }
-        if (changed.isEmpty()) return true to "没有需要保存的修改"
+        if (changed.isEmpty()) return true to moviePilotCoreText("没有需要保存的修改")
         val body = JsonObject(original + changed).toString()
         val resp = authedRequest(listOf("system", "setting", key), method = "POST", body = body)
-            .getOrNull() ?: return false to "网络请求失败，草稿已保留"
+            .getOrNull() ?: return false to moviePilotCoreText("网络请求失败，草稿已保留")
         val rootObj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = resp.status in 200..299 && rootObj?.get("success") == JsonPrimitive(true)
         val msg = rootObj?.str("message")?.takeIf { it.isNotBlank() }
-            ?: if (ok) "${canonical}默认订阅规则已保存" else "保存默认订阅规则失败（HTTP ${resp.status}），草稿已保留"
+            ?: if (ok) moviePilotCoreText("%@默认订阅规则已保存", canonical) else moviePilotCoreText("保存默认订阅规则失败（HTTP %@），草稿已保留", resp.status)
         return ok to msg
     }
 
@@ -2908,11 +2908,11 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             listOf("subscribe", "popular"), query = query, expectedSession = owner, cancellable = true,
         ).getOrElse { return Result.failure(it) }
         return runCatching {
-            check(response.status in 200..299) { "热门订阅读取失败（HTTP ${response.status}）" }
+            check(response.status in 200..299) { moviePilotCoreText("热门订阅读取失败（HTTP %@）", response.status) }
             val root = json.parseToJsonElement(response.body)
             val success = root.asObj()?.get("success")
             check(success == null || success == JsonPrimitive(true)) { "热门订阅读取失败" }
-            val rows = extractArrayPayload(root) ?: error("热门订阅响应格式错误")
+            val rows = extractArrayPayload(root) ?: error(moviePilotCoreText("热门订阅响应格式错误"))
             val items = rows.mapNotNull { row ->
                 val card = parseMediaCard(row) ?: return@mapNotNull null
                 val popularity = row.asObj()?.dbl("popularity")?.toInt() ?: card.popularityCount
@@ -2942,10 +2942,10 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         ).getOrElse { return Result.failure(it) }
         return runCatching {
             check(received.status in 200..299) { "HTTP ${received.status}" }
-            val values = extractArrayOrNull(received.body) ?: error("订阅分享响应格式错误")
+            val values = extractArrayOrNull(received.body) ?: error(moviePilotCoreText("订阅分享响应格式错误"))
             values.map { value ->
-                val obj = value.asObj() ?: error("订阅分享条目格式错误")
-                val media = parseMediaCard(value) ?: error("订阅分享缺少标题")
+                val obj = value.asObj() ?: error(moviePilotCoreText("订阅分享条目格式错误"))
+                val media = parseMediaCard(value) ?: error(moviePilotCoreText("订阅分享缺少标题"))
                 val shareTitle = obj.str("share_title")?.takeIf { it.isNotBlank() }
                 val card = if (shareTitle == null) media else media.copy(title = shareTitle)
                 val id = obj.str("id")?.takeIf { it.isNotBlank() }
@@ -3042,12 +3042,12 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             method = "POST",
             body = JsonObject(baseMap).toString(),
             trailingSlash = true,
-        ).getOrNull() ?: return false to "网络请求失败"
+        ).getOrNull() ?: return false to moviePilotCoreText("网络请求失败")
         val rootObj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = resp.status in 200..299 && rootObj?.bool("success") == true
         if (ok) invalidateSubscriptionCache()
         val msg = rootObj?.str("message")?.takeIf { it.isNotBlank() }
-            ?: if (ok) "已重新订阅「${item.name}」" else "重新订阅失败（HTTP ${resp.status}）"
+            ?: if (ok) moviePilotCoreText("已重新订阅「%@」", item.name) else moviePilotCoreText("重新订阅失败（HTTP %@）", resp.status)
         return ok to msg
     }
 
@@ -3056,7 +3056,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         start: java.time.LocalDate = java.time.LocalDate.now(),
         end: java.time.LocalDate = start.plusDays(31),
     ): List<CalendarEntryDto> {
-        require(java.time.temporal.ChronoUnit.DAYS.between(start, end) in 1..93) { "日历窗口须为 1–93 天" }
+        require(java.time.temporal.ChronoUnit.DAYS.between(start, end) in 1..93) { moviePilotCoreText("日历窗口须为 1–93 天") }
         val subscriptions = fetchSubscriptions(forceRefresh = false).associateBy { it.id }
         val result = mutableListOf<CalendarEntryDto>()
         var page = 1
@@ -3065,9 +3065,9 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             val resp = authedRequest(listOf("subscribe", "calendar"), query = listOf(
                 "start" to start.toString(), "end" to end.toString(), "page" to page.toString(), "count" to "200",
             )).getOrThrow()
-            check(resp.status in 200..299) { "加载日历失败（HTTP ${resp.status}）" }
-            val root = extractObject(resp.body) ?: error("日历响应格式无效")
-            val events = root["items"].asArr() ?: error("日历响应缺少 items")
+            check(resp.status in 200..299) { moviePilotCoreText("加载日历失败（HTTP %@）", resp.status) }
+            val root = extractObject(resp.body) ?: error(moviePilotCoreText("日历响应格式无效"))
+            val events = root["items"].asArr() ?: error(moviePilotCoreText("日历响应缺少 items"))
             for (value in events) {
                 val event = value.asObj() ?: continue
                 val sub = event["subscribe"].asObj() ?: continue
@@ -3095,7 +3095,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             }
             consumed += events.size
             page++
-            val total = root.int("total") ?: error("日历响应缺少 total")
+            val total = root.int("total") ?: error(moviePilotCoreText("日历响应缺少 total"))
         } while (events.isNotEmpty() && consumed < total)
         return result
     }
@@ -3119,11 +3119,11 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             segments = listOf("subscribe", "fork"),
             method = "POST",
             body = bodyJson,
-        ).getOrNull() ?: return false to "网络请求失败"
+        ).getOrNull() ?: return false to moviePilotCoreText("网络请求失败")
         val obj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = obj?.bool("success") ?: (resp.status in 200..299)
         if (ok) invalidateSubscriptionCache()
-        val msg = obj?.str("message") ?: if (ok) "已复用订阅《${share.title}》" else "复用订阅失败（HTTP ${resp.status}）"
+        val msg = obj?.str("message") ?: if (ok) moviePilotCoreText("已复用订阅《%@》", share.title) else moviePilotCoreText("复用订阅失败（HTTP %@）", resp.status)
         return ok to msg
     }
 
@@ -3375,12 +3375,12 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         val resp = authedRequest(
             segments = listOf("subscribe", "search", id.toString()),
             method = "POST",
-        ).getOrNull() ?: return false to "触发订阅搜索失败，请稍后重试"
+        ).getOrNull() ?: return false to moviePilotCoreText("触发订阅搜索失败，请稍后重试")
         val obj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         if (resp.status !in 200..299 || obj?.bool("success") == false) {
             val errMsg = obj?.str("message")?.takeIf { it.isNotBlank() }
                 ?: obj?.str("detail")?.takeIf { it.isNotBlank() }
-                ?: "触发订阅搜索失败，请稍后重试"
+                ?: moviePilotCoreText("触发订阅搜索失败，请稍后重试")
             return false to errMsg
         }
         val dataObj = obj?.get("data")?.asObj()
@@ -3388,11 +3388,11 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         val ongoingCount = dataObj?.int("ongoing_count") ?: 0
         val alreadyRunning = queuedCount == 0 && ongoingCount > 0
         invalidateSubscriptionCache()
-        val displayName = name.ifBlank { "订阅 #$id" }
+        val displayName = name.ifBlank { moviePilotCoreText("订阅 #%@", id) }
         val message = if (alreadyRunning) {
-            "$displayName 已经在搜索中，请稍候"
+            moviePilotCoreText("%@ 已经在搜索中，请稍候", displayName)
         } else {
-            "$displayName 已安排搜索，很快开始"
+            moviePilotCoreText("%@ 已安排搜索，很快开始", displayName)
         }
         return true to message
     }
@@ -3541,13 +3541,13 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             method = if (isUpdate) "PUT" else "POST",
             body = body.toString(),
             trailingSlash = true,
-        ).getOrNull() ?: return Triple(false, "网络请求失败", null)
+        ).getOrNull() ?: return Triple(false, moviePilotCoreText("网络请求失败"), null)
         val rootObj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = resp.status in 200..299 && rootObj?.strictBoolean("success") == true
         val createdId = if (ok) rootObj?.get("data").asObj()?.int("id") ?: existingId.takeIf { it > 0 } else null
         if (ok) invalidateSubscriptionCache()
         val msg = rootObj?.str("message")?.takeIf { it.isNotBlank() }
-            ?: if (ok) (if (isUpdate) "订阅已保存" else "已添加到我的订阅") else "订阅操作失败（HTTP ${resp.status}）"
+            ?: if (ok) (if (isUpdate) moviePilotCoreText("订阅已保存") else moviePilotCoreText("已添加到我的订阅")) else moviePilotCoreText("订阅操作失败（HTTP %@）", resp.status)
         return Triple(ok, msg, createdId)
     }
 
@@ -3582,12 +3582,12 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                 segments = listOf("subscribe", "media", identity.second),
                 method = "DELETE",
                 query = q,
-            ).getOrNull() ?: return false to "网络请求失败"
+            ).getOrNull() ?: return false to moviePilotCoreText("网络请求失败")
             val rootObj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
             val ok = resp.status in 200..299 && rootObj?.bool("success") == true
             if (ok) invalidateSubscriptionCache()
             val msg = rootObj?.str("message")?.takeIf { it.isNotBlank() }
-                ?: if (ok) "已取消订阅" else "取消订阅失败（HTTP ${resp.status}）"
+                ?: if (ok) moviePilotCoreText("已取消订阅") else moviePilotCoreText("取消订阅失败（HTTP %@）", resp.status)
             return ok to msg
         }
         // 无外部数据源身份时按标题与季号从订阅列表回退定位主键删除
@@ -3595,9 +3595,9 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             sub.name == item.title &&
                 (item.year.isBlank() || sub.year.isBlank() || sub.year == item.year) &&
                 (!isTv || season == null || sub.season == season)
-        } ?: return false to "未找到匹配的订阅记录"
+        } ?: return false to moviePilotCoreText("未找到匹配的订阅记录")
         val ok = deleteSubscription(target.id)
-        return ok to (if (ok) "已取消订阅" else "取消订阅失败")
+        return ok to (if (ok) moviePilotCoreText("已取消订阅") else moviePilotCoreText("取消订阅失败"))
     }
 
     /** 删除订阅成功后使列表缓存失效。 */
@@ -3662,15 +3662,15 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             ).getOrThrow()
             synchronized(sessionLock) {
                 if (_globalSearchSession.value !== owner) throw CancellationException(moviePilotCoreText("资源搜索所属会话已变更"))
-                check(response.status in 200..299) { "资源搜索失败（HTTP ${response.status}）" }
+                check(response.status in 200..299) { moviePilotCoreText("资源搜索失败（HTTP %@）", response.status) }
                 val payload = json.parseToJsonElement(response.body)
                 val envelope = payload.asObj()
                 // 后端用这一业务回执表示搜索已正常结束，只是没有匹配资源。
                 if (envelope?.bool("success") == false) {
                     if (envelope.str("message") == "未搜索到任何资源") return emptyList()
-                    error("资源搜索失败")
+                    error(moviePilotCoreText("资源搜索失败"))
                 }
-                return parseItems(extractArrayPayload(payload) ?: error("资源搜索响应格式错误"))
+                return parseItems(extractArrayPayload(payload) ?: error(moviePilotCoreText("资源搜索响应格式错误")))
             }
         }
         return when {
@@ -3753,10 +3753,10 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                 body = JsonObject(flatMap).toString(),
             ).getOrNull()
         }
-        if (resp == null) return false to "下载请求发送失败，请检查网络连接"
+        if (resp == null) return false to moviePilotCoreText("下载请求发送失败，请检查网络连接")
         val obj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = obj?.bool("success") ?: (resp.status in 200..299)
-        val msg = obj?.str("message") ?: if (ok) "已添加下载任务：${item.title}" else "添加下载失败（HTTP ${resp.status}）"
+        val msg = obj?.str("message") ?: if (ok) moviePilotCoreText("已添加下载任务：%@", item.title) else moviePilotCoreText("添加下载失败（HTTP %@）", resp.status)
         return ok to msg
     }
 
@@ -3765,7 +3765,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         val query = if (!downloaderName.isNullOrBlank()) listOf("name" to downloaderName) else emptyList()
         val resp = if (strictWidget) widgetResponseOrThrow(listOf("download"), query = query, trailingSlash = true)
         else authedRequest(listOf("download"), query = query, trailingSlash = true).getOrNull() ?: return emptyList()
-        if (strictWidget) require(hasArrayPayload(resp.body)) { "下载任务响应格式无效" }
+        if (strictWidget) require(hasArrayPayload(resp.body)) { moviePilotCoreText("下载任务响应格式无效") }
         return extractArray(resp.body).mapNotNull { el ->
             val obj = el.asObj() ?: return@mapNotNull null
             val media = obj["media"].asObj()
@@ -3792,35 +3792,35 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
 
     /** 恢复指定下载任务（`GET /api/v1/download/start/{hash}?name=...`）。 */
     suspend fun startDownload(hash: String, downloaderName: String? = null): Pair<Boolean, String> {
-        if (hash.isBlank()) return false to "任务缺少 Hash 标识"
+        if (hash.isBlank()) return false to moviePilotCoreText("任务缺少 Hash 标识")
         val q = if (!downloaderName.isNullOrBlank()) listOf("name" to downloaderName) else emptyList()
         val resp = authedRequest(listOf("download", "start", hash), method = "GET", query = q).getOrNull()
-            ?: return false to "网络请求失败"
+            ?: return false to moviePilotCoreText("网络请求失败")
         val obj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = obj?.bool("success") ?: (resp.status in 200..299)
-        return ok to (obj?.str("message") ?: if (ok) "已恢复下载任务" else "恢复失败（HTTP ${resp.status}）")
+        return ok to (obj?.str("message") ?: if (ok) moviePilotCoreText("已恢复下载任务") else moviePilotCoreText("恢复失败（HTTP %@）", resp.status))
     }
 
     /** 暂停指定下载任务（`GET /api/v1/download/stop/{hash}?name=...`）。 */
     suspend fun stopDownload(hash: String, downloaderName: String? = null): Pair<Boolean, String> {
-        if (hash.isBlank()) return false to "任务缺少 Hash 标识"
+        if (hash.isBlank()) return false to moviePilotCoreText("任务缺少 Hash 标识")
         val q = if (!downloaderName.isNullOrBlank()) listOf("name" to downloaderName) else emptyList()
         val resp = authedRequest(listOf("download", "stop", hash), method = "GET", query = q).getOrNull()
-            ?: return false to "网络请求失败"
+            ?: return false to moviePilotCoreText("网络请求失败")
         val obj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = obj?.bool("success") ?: (resp.status in 200..299)
-        return ok to (obj?.str("message") ?: if (ok) "已暂停下载任务" else "暂停失败（HTTP ${resp.status}）")
+        return ok to (obj?.str("message") ?: if (ok) moviePilotCoreText("已暂停下载任务") else moviePilotCoreText("暂停失败（HTTP %@）", resp.status))
     }
 
     /** 删除指定下载任务（`DELETE /api/v1/download/{hash}?name=...`）。 */
     suspend fun removeDownload(hash: String, downloaderName: String? = null): Pair<Boolean, String> {
-        if (hash.isBlank()) return false to "任务缺少 Hash 标识"
+        if (hash.isBlank()) return false to moviePilotCoreText("任务缺少 Hash 标识")
         val q = if (!downloaderName.isNullOrBlank()) listOf("name" to downloaderName) else emptyList()
         val resp = authedRequest(listOf("download", hash), method = "DELETE", query = q).getOrNull()
-            ?: return false to "网络请求失败"
+            ?: return false to moviePilotCoreText("网络请求失败")
         val obj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = obj?.bool("success") ?: (resp.status in 200..299)
-        return ok to (obj?.str("message") ?: if (ok) "已移除下载任务" else "移除失败（HTTP ${resp.status}）")
+        return ok to (obj?.str("message") ?: if (ok) moviePilotCoreText("已移除下载任务") else moviePilotCoreText("移除失败（HTTP %@）", resp.status))
     }
 
     // ==================== 文件 / 整理历史 / 队列 ====================
@@ -3864,8 +3864,8 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         recursive: Boolean = false,
     ): Pair<Boolean, String> {
         val clean = newName.trim()
-        if (clean.isEmpty()) return false to "新名称不能为空"
-        if (clean.contains('/') || clean.contains('\\')) return false to "名称不能包含路径分隔符"
+        if (clean.isEmpty()) return false to moviePilotCoreText("新名称不能为空")
+        if (clean.contains('/') || clean.contains('\\')) return false to moviePilotCoreText("名称不能包含路径分隔符")
         val query = buildList {
             add("new_name" to clean)
             if (recursive) add("recursive" to "true")
@@ -3876,29 +3876,29 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             query = query,
             body = file.requestPayload().toString(),
             readTimeoutSeconds = if (recursive) 180L else null,
-        ).getOrNull() ?: return false to "网络请求失败，请检查连接"
+        ).getOrNull() ?: return false to moviePilotCoreText("网络请求失败，请检查连接")
         val root = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = root?.bool("success") ?: (resp.status in 200..299)
         val msg = root?.str("message")?.takeIf { it.isNotBlank() }
-            ?: if (ok) "已重命名为「$clean」" else "重命名失败（HTTP ${resp.status}）"
+            ?: if (ok) moviePilotCoreText("已重命名为「%@」", clean) else moviePilotCoreText("重命名失败（HTTP %@）", resp.status)
         return ok to msg
     }
 
     /** 在指定目录创建子文件夹（`POST /api/v1/storage/mkdir`）。 */
     suspend fun createStorageFolder(directory: StorageFileDto, name: String): Pair<Boolean, String> {
         val clean = name.trim()
-        if (clean.isEmpty()) return false to "文件夹名称不能为空"
-        if (clean.contains('/') || clean.contains('\\')) return false to "名称不能包含路径分隔符"
+        if (clean.isEmpty()) return false to moviePilotCoreText("文件夹名称不能为空")
+        if (clean.contains('/') || clean.contains('\\')) return false to moviePilotCoreText("名称不能包含路径分隔符")
         val resp = authedRequest(
             segments = listOf("storage", "mkdir"),
             method = "POST",
             query = listOf("name" to clean),
             body = directory.requestPayload().toString(),
-        ).getOrNull() ?: return false to "网络请求失败，请检查连接"
+        ).getOrNull() ?: return false to moviePilotCoreText("网络请求失败，请检查连接")
         val root = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = root?.bool("success") ?: (resp.status in 200..299)
         val msg = root?.str("message")?.takeIf { it.isNotBlank() }
-            ?: if (ok) "已创建文件夹「$clean」" else "创建文件夹失败（HTTP ${resp.status}）"
+            ?: if (ok) moviePilotCoreText("已创建文件夹「%@」", clean) else moviePilotCoreText("创建文件夹失败（HTTP %@）", resp.status)
         return ok to msg
     }
 
@@ -3908,17 +3908,17 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             segments = listOf("storage", "delete"),
             method = "POST",
             body = file.requestPayload().toString(),
-        ).getOrNull() ?: return false to "网络请求失败，请检查连接"
+        ).getOrNull() ?: return false to moviePilotCoreText("网络请求失败，请检查连接")
         val root = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = root?.bool("success") ?: (resp.status in 200..299)
         val msg = root?.str("message")?.takeIf { it.isNotBlank() }
-            ?: if (ok) "已删除「${file.name}」" else "删除失败（HTTP ${resp.status}）"
+            ?: if (ok) moviePilotCoreText("已删除「%@」", file.name) else moviePilotCoreText("删除失败（HTTP %@）", resp.status)
         return ok to msg
     }
 
     /** 查询媒体整理推荐名称（`GET /api/v1/transfer/name`）。 */
     suspend fun recommendStorageName(path: String, isDirectory: Boolean): Pair<String?, String> {
-        if (path.isBlank()) return null to "文件路径为空"
+        if (path.isBlank()) return null to moviePilotCoreText("文件路径为空")
         val resp = authedRequest(
             segments = listOf("transfer", "name"),
             query = listOf(
@@ -3926,16 +3926,16 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                 "filetype" to if (isDirectory) "dir" else "file",
             ),
             readTimeoutSeconds = 60L,
-        ).getOrNull() ?: return null to "网络请求失败，请检查连接"
+        ).getOrNull() ?: return null to moviePilotCoreText("网络请求失败，请检查连接")
         Log.d("MoviePilotStorageName", "transfer/name path=$path status=${resp.status} body=${resp.body.take(500)}")
         val root = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = root?.bool("success") ?: (resp.status in 200..299)
         val name = root?.get("data").asObj()?.str("name")?.trim()
         val message = root?.str("message")?.takeIf { it.isNotBlank() }
         if (!ok || name.isNullOrBlank()) {
-            return null to (message ?: "未识别到可用推荐名称")
+            return null to (message ?: moviePilotCoreText("未识别到可用推荐名称"))
         }
-        return name to (message ?: "已填充智能识别名称")
+        return name to (message ?: moviePilotCoreText("已填充智能识别名称"))
     }
 
     /** 识别存储文件或目录路径对应的媒体身份（`GET /api/v1/media/recognize_file`）。 */
@@ -4012,17 +4012,17 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
      * 目录由后端递归处理；字幕与歌词等项目由调用方在入口处过滤。
      */
     suspend fun scrapeStorageItem(file: StorageFileDto): Pair<Boolean, String> {
-        if (file.path.isBlank()) return false to "刮削路径无效"
+        if (file.path.isBlank()) return false to moviePilotCoreText("刮削路径无效")
         val resp = authedRequest(
             segments = listOf("media", "scrape", file.storage),
             method = "POST",
             body = file.requestPayload().toString(),
             readTimeoutSeconds = 300L,
-        ).getOrNull() ?: return false to "网络请求失败，请检查连接"
+        ).getOrNull() ?: return false to moviePilotCoreText("网络请求失败，请检查连接")
         val root = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = root?.bool("success") ?: (resp.status in 200..299)
         val msg = root?.str("message")?.takeIf { it.isNotBlank() }
-            ?: if (ok) "「${file.name}」刮削完成" else "刮削失败（HTTP ${resp.status}）"
+            ?: if (ok) moviePilotCoreText("「%@」刮削完成", file.name) else moviePilotCoreText("刮削失败（HTTP %@）", resp.status)
         return ok to msg
     }
 
@@ -4059,11 +4059,11 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         }
         val dataObj = extractObject(resp.body)
         if (expectedSession != null) {
-            check(_session.value === expectedSession) { "请求所属会话已切换" }
+            check(_session.value === expectedSession) { moviePilotCoreText("请求所属会话已切换") }
             check(resp.status in 200..299 && json.parseToJsonElement(resp.body).asObj()?.bool("success") == true &&
-                dataObj != null && dataObj.int("total")?.let { it >= 0 } == true && dataObj["list"] is JsonArray) { "整理历史读取失败" }
+                dataObj != null && dataObj.int("total")?.let { it >= 0 } == true && dataObj["list"] is JsonArray) { moviePilotCoreText("整理历史读取失败") }
         } else if (strictWidget) {
-            require(dataObj != null && hasArrayPayload(resp.body)) { "整理历史响应格式无效" }
+            require(dataObj != null && hasArrayPayload(resp.body)) { moviePilotCoreText("整理历史响应格式无效") }
         }
         val total = dataObj?.int("total") ?: 0
         val list = extractArray(resp.body).mapNotNull { el ->
@@ -4127,10 +4127,10 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                 "deletedest" to deleteDest.toString(),
             ),
             body = bodyJson,
-        ).getOrNull() ?: return false to "删除请求失败，请检查网络连接"
+        ).getOrNull() ?: return false to moviePilotCoreText("删除请求失败，请检查网络连接")
         val obj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = obj?.bool("success") ?: (resp.status in 200..299)
-        val msg = obj?.str("message") ?: if (ok) "整理记录已移除" else "删除失败（HTTP ${resp.status}）"
+        val msg = obj?.str("message") ?: if (ok) moviePilotCoreText("整理记录已移除") else moviePilotCoreText("删除失败（HTTP %@）", resp.status)
         return ok to msg
     }
 
@@ -4140,10 +4140,10 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             listOf("transfer", "queue"), expectedSession = expectedSession, cancellable = true,
         ).getOrThrow()
         currentCoroutineContext().ensureActive()
-        check(_session.value === expectedSession) { "请求所属会话已切换" }
+        check(_session.value === expectedSession) { moviePilotCoreText("请求所属会话已切换") }
         val root = json.parseToJsonElement(response.body)
-        check(response.status in 200..299 && root.asObj()?.bool("success") != false) { "整理队列读取失败" }
-        val jobs = requireNotNull(extractArrayPayload(root)) { "整理队列响应格式无效" }
+        check(response.status in 200..299 && root.asObj()?.bool("success") != false) { moviePilotCoreText("整理队列读取失败") }
+        val jobs = requireNotNull(extractArrayPayload(root)) { moviePilotCoreText("整理队列响应格式无效") }
         return jobs.flatMap { item ->
             val job = item.asObj() ?: return@flatMap emptyList()
             val media = job["media"].asObj()
@@ -4238,28 +4238,28 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             else authedRequest(listOf("dashboard", "storage")).getOrNull()
         val statObj = extractObject(statisticResponse?.body)
         val storageObj = extractObject(storageResponse?.body)
-        if (strictWidget) require(statObj != null && storageObj != null) { "仪表盘统计响应格式无效" }
+        if (strictWidget) require(statObj != null && storageObj != null) { moviePilotCoreText("仪表盘统计响应格式无效") }
         val downloaderResponse = if (includeDownloader) {
             if (strictWidget) widgetResponseOrThrow(listOf("dashboard", "downloader"))
                 else authedRequest(listOf("dashboard", "downloader")).getOrNull()
         } else null
         val dlObj = extractObject(downloaderResponse?.body)
-        if (strictWidget && includeDownloader) require(dlObj != null) { "下载器统计响应格式无效" }
+        if (strictWidget && includeDownloader) require(dlObj != null) { moviePilotCoreText("下载器统计响应格式无效") }
         val transferResponse = if (strictWidget) widgetResponseOrThrow(listOf("dashboard", "transfer"))
             else authedRequest(listOf("dashboard", "transfer")).getOrNull()
         val transferArr = extractArray(transferResponse?.body)
-        if (strictWidget) require(hasArrayPayload(transferResponse?.body)) { "流量统计响应格式无效" }
+        if (strictWidget) require(hasArrayPayload(transferResponse?.body)) { moviePilotCoreText("流量统计响应格式无效") }
         val cpuResponse = if (strictWidget) widgetResponseOrThrow(listOf("dashboard", "cpu"))
             else authedRequest(listOf("dashboard", "cpu")).getOrNull()
         val cpuResp = cpuResponse?.body
         if (strictWidget) {
             val cpuRoot = runCatching { json.parseToJsonElement(cpuResp.orEmpty()) }.getOrNull()
-            require(cpuRoot is JsonPrimitive || (cpuRoot as? JsonObject)?.get("data") is JsonPrimitive) { "CPU 统计响应格式无效" }
+            require(cpuRoot is JsonPrimitive || (cpuRoot as? JsonObject)?.get("data") is JsonPrimitive) { moviePilotCoreText("CPU 统计响应格式无效") }
         }
         val memoryResponse = if (strictWidget) widgetResponseOrThrow(listOf("dashboard", "memory"))
             else authedRequest(listOf("dashboard", "memory")).getOrNull()
         val memObj = extractObject(memoryResponse?.body)
-        if (strictWidget) require(memObj != null) { "内存统计响应格式无效" }
+        if (strictWidget) require(memObj != null) { moviePilotCoreText("内存统计响应格式无效") }
 
         val cpuVal = runCatching {
             val root = json.parseToJsonElement(cpuResp ?: "{}")
@@ -4327,7 +4327,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         trailingSlash: Boolean = false,
     ): NativeHttpResponse {
         val response = authedRequest(segments, query = query, trailingSlash = trailingSlash).getOrThrow()
-        check(response.status in 200..299) { "小组件数据请求失败（HTTP ${response.status}）" }
+        check(response.status in 200..299) { moviePilotCoreText("小组件数据请求失败（HTTP %@）", response.status) }
         return response
     }
 
@@ -4633,9 +4633,9 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                             val doneEp = (sub.totalEpisode - sub.lackEpisode).coerceAtLeast(0)
                             val prog = if (sub.totalEpisode > 0) (doneEp.toDouble() / sub.totalEpisode.toDouble()).coerceIn(0.0, 1.0) else null
                             val subParts = buildList {
-                                add(if (isTvType(sub.type)) "电视剧" else sub.type.ifBlank { "电影" })
+                                add(if (isTvType(sub.type)) moviePilotCoreText("电视剧") else sub.type.ifBlank { moviePilotCoreText("电影") })
                                 if (isTvType(sub.type) && (sub.season ?: 0) > 0) add("S%02d".format(sub.season))
-                                if (sub.totalEpisode > 0) add("$doneEp/${sub.totalEpisode} 集")
+                                if (sub.totalEpisode > 0) add(moviePilotCoreText("%@/%@ 集", doneEp, sub.totalEpisode))
                                 if (sub.resolution.isNotBlank()) add(sub.resolution)
                             }
                             buildJsonObject {
@@ -4691,7 +4691,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             runCatching { authedRequest(listOf("system", "module-catalog")).getOrNull() }.getOrNull()
         }
         val resp = listDef.await()
-        check(resp.status in 200..299) { "加载系统模块失败（HTTP ${resp.status}）" }
+        check(resp.status in 200..299) { moviePilotCoreText("加载系统模块失败（HTTP %@）", resp.status) }
 
         val catalogMap = mutableMapOf<String, Pair<String, String>>()
         val catBody = catalogDef.await()?.takeIf { it.status in 200..299 }?.body
@@ -4725,11 +4725,11 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     /** 对单个系统模块执行真实连通/健康自检（`GET /api/v1/system/moduletest/{id}`）。 */
     suspend fun testSystemModule(moduleId: String): Pair<Boolean, String> {
         val resp = authedRequest(listOf("system", "moduletest", moduleId)).getOrNull()
-            ?: return false to "请求失败"
+            ?: return false to moviePilotCoreText("请求失败")
         val obj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = obj?.bool("success") ?: (resp.status in 200..299)
         val msg = obj?.str("message")?.takeIf { it.isNotBlank() }
-            ?: if (ok) "模块运行正常" else "检测未通过（HTTP ${resp.status}）"
+            ?: if (ok) moviePilotCoreText("模块运行正常") else moviePilotCoreText("检测未通过（HTTP %@）", resp.status)
         return ok to msg
     }
 
@@ -4817,7 +4817,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         val ms = dataObj?.dbl("time")?.let { kotlin.math.round(it).toLong() }?.coerceAtLeast(0L)
             ?: dataObj?.lng("latency")?.coerceAtLeast(0L)
             ?: if (ok) elapsed else null
-        val errMsg = obj?.str("message")?.trim().takeUnless { it.isNullOrEmpty() } ?: "连接失败或超时"
+        val errMsg = obj?.str("message")?.trim().takeUnless { it.isNullOrEmpty() } ?: moviePilotCoreText("连接失败或超时")
         return NetTestResultDto(
             targetId = target.id,
             name = target.name,
@@ -4853,7 +4853,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         val serverTimeMs = dataObj?.dbl("time")?.let {
             if (it < 30.0) (it * 1000.0).toLong() else it.toLong()
         } ?: dataObj?.lng("latency") ?: if (ok) elapsed else null
-        val msg = obj?.str("message") ?: if (ok) "连通正常" else "连接失败（HTTP ${resp.status}）"
+        val msg = obj?.str("message") ?: if (ok) moviePilotCoreText("连通正常") else moviePilotCoreText("连接失败（HTTP %@）", resp.status)
         return NetTestResultDto(
             name = name.ifBlank { targetUrl },
             url = targetUrl,
@@ -5185,17 +5185,17 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
 
     /** 仅提交有变化的字段，部分成功时允许用原草稿重试。 */
     suspend fun saveSitePolicy(policy: SitePolicy, draft: Map<String, String>): Pair<Boolean, String> {
-        val latest = readSitePolicy(policy.owner).getOrNull() ?: return false to "无法核对当前站点设置"
+        val latest = readSitePolicy(policy.owner).getOrNull() ?: return false to moviePilotCoreText("无法核对当前站点设置")
         val patch = try { policy.patch(draft, latest) } catch (_: IllegalStateException) {
-            return false to "站点设置已变化，请重新打开"
-        } catch (_: IllegalArgumentException) { return false to "请检查站点设置" }
-        if (!canConfigureSites(policy.owner)) return false to "当前会话不可配置站点"
+            return false to moviePilotCoreText("站点设置已变化，请重新打开")
+        } catch (_: IllegalArgumentException) { return false to moviePilotCoreText("请检查站点设置") }
+        if (!canConfigureSites(policy.owner)) return false to moviePilotCoreText("当前会话不可配置站点")
         if (patch.isNotEmpty()) {
             val reply = authedRequest(listOf("system", "env"), method = "POST", body = patch.toString(),
                 expectedSettingsOwner = policy.owner).getOrNull()
-            if (!canConfigureSites(policy.owner) || !siteOperationSucceeded(reply)) return false to "未能保存全部设置，请重试"
+            if (!canConfigureSites(policy.owner) || !siteOperationSucceeded(reply)) return false to moviePilotCoreText("未能保存全部设置，请重试")
         }
-        return true to "站点设置已保存"
+        return true to moviePilotCoreText("站点设置已保存")
     }
 
     /** 显式执行已保存配置的同步或经用户确认的重置，禁止失败后自动重发。 */
@@ -5229,7 +5229,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         require(response.status in 200..299 && canManageSites(owner))
         val root = json.parseToJsonElement(response.body)
         val rows = root.asArr() ?: root.asObj()?.takeIf { it.strictBoolean("success") == true }?.get("data").asArr()
-            ?: error("下载器列表格式错误")
+            ?: error(moviePilotCoreText("下载器列表格式错误"))
         rows.associate { row ->
             val obj = requireNotNull(row.asObj())
             requireNotNull(obj.str("name")?.takeIf { it.isNotBlank() }) to obj.str("type").orEmpty()
@@ -5239,18 +5239,18 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     /** 详情在编辑期间变化时停止写入，避免整行更新覆盖其它客户端的修改。 */
     suspend fun saveSite(editor: SiteEditor, draft: SiteDraft): Pair<Boolean, String> {
         val owner = editor.owner
-        if (!canManageSites(owner)) return false to "当前会话不可编辑站点"
+        if (!canManageSites(owner)) return false to moviePilotCoreText("当前会话不可编辑站点")
         val create = editor.source == null
         draft.validationError(create)?.let { return false to it }
         if (!create) {
-            val latest = openSiteEditor(owner, editor.id).getOrNull() ?: return false to "无法核对站点详情，请重试"
-            if (latest.source != editor.source) return false to "站点配置已变化，请重新打开"
+            val latest = openSiteEditor(owner, editor.id).getOrNull() ?: return false to moviePilotCoreText("无法核对站点详情，请重试")
+            if (latest.source != editor.source) return false to moviePilotCoreText("站点配置已变化，请重新打开")
         }
-        if (!canManageSites(owner)) return false to "当前会话不可编辑站点"
+        if (!canManageSites(owner)) return false to moviePilotCoreText("当前会话不可编辑站点")
         val response = authedRequest(listOf("site"), method = if (create) "POST" else "PUT",
             body = editor.payload(draft).toString(), trailingSlash = true, expectedSettingsOwner = owner).getOrNull()
-        if (!canManageSites(owner) || !siteOperationSucceeded(response)) return false to "站点保存失败，请检查配置后重试"
-        return true to if (create) "已新增站点" else "已保存站点配置"
+        if (!canManageSites(owner) || !siteOperationSucceeded(response)) return false to moviePilotCoreText("站点保存失败，请检查配置后重试")
+        return true to if (create) moviePilotCoreText("已新增站点") else moviePilotCoreText("已保存站点配置")
     }
 
     /** 站点的写操作与连接检查必须同时满足 HTTP 和业务成功。 */
@@ -5297,10 +5297,10 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
 
     /** 检查站点连接并返回测试结果。 */
     suspend fun testSiteConnection(siteId: Int, owner: Any = captureGlobalSearchSession()): Pair<Boolean, String> {
-        if (!canManageSites(owner) || siteId <= 0) return false to "当前会话不可操作站点"
+        if (!canManageSites(owner) || siteId <= 0) return false to moviePilotCoreText("当前会话不可操作站点")
         val response = authedRequest(listOf("site", "test", siteId.toString()), expectedSettingsOwner = owner).getOrNull()
         val ok = canManageSites(owner) && siteOperationSucceeded(response)
-        return ok to if (ok) "连通正常" else "连接失败"
+        return ok to if (ok) moviePilotCoreText("连通正常") else moviePilotCoreText("连接失败")
     }
 
     /** 解析站点用户数据的单个采样点。 */
@@ -5345,7 +5345,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         require(response.status in 200..299 && isGlobalSearchSessionCurrent(owner))
         val root = json.parseToJsonElement(response.body)
         val rows = root.asArr() ?: root.asObj()?.takeIf { it.strictBoolean("success") == true }?.get("data").asArr()
-            ?: error("用户列表格式错误")
+            ?: error(moviePilotCoreText("用户列表格式错误"))
         val ids = mutableSetOf<Int>()
         rows.map { row ->
             val obj = requireNotNull(row.asObj())
@@ -5371,34 +5371,34 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     /** 用户变更必须收到明确业务成功回执，过期结果不刷新当前实例。 */
     private suspend fun writeManagedUser(owner: Any, path: List<String>, method: String, body: String?, message: String): Pair<Boolean, String> {
         val response = authedRequest(path, method = method, body = body, trailingSlash = path.size == 1,
-            expectedSettingsOwner = owner).getOrNull() ?: return false to "用户操作失败，请重试"
-        if (!isGlobalSearchSessionCurrent(owner)) return false to "登录已切换"
+            expectedSettingsOwner = owner).getOrNull() ?: return false to moviePilotCoreText("用户操作失败，请重试")
+        if (!isGlobalSearchSessionCurrent(owner)) return false to moviePilotCoreText("登录已切换")
         val result = runCatching { json.parseToJsonElement(response.body).asObj() }.getOrNull()
         if (response.status in 200..299 && result?.strictBoolean("success") == true) return true to message
-        return false to (result?.str("message")?.takeIf { it.isNotBlank() } ?: "用户操作失败，请检查后重试")
+        return false to (result?.str("message")?.takeIf { it.isNotBlank() } ?: moviePilotCoreText("用户操作失败，请检查后重试"))
     }
 
     /** 新增和编辑按原始快照区分，即使用户名变化也只更新原编号。 */
     suspend fun saveManagedUser(owner: Any, form: UserForm, password: String): Pair<Boolean, String> {
         val creating = form.original == null
-        if (form.name.isBlank() || creating && password.isBlank()) return false to "请填写用户名和初始密码"
-        if (!creating && form.original?.owner !== owner) return false to "请重新读取用户资料"
-        val current = (_session.value as? SessionState.Authenticated)?.identity ?: return false to "未登录"
+        if (form.name.isBlank() || creating && password.isBlank()) return false to moviePilotCoreText("请填写用户名和初始密码")
+        if (!creating && form.original?.owner !== owner) return false to moviePilotCoreText("请重新读取用户资料")
+        val current = (_session.value as? SessionState.Authenticated)?.identity ?: return false to moviePilotCoreText("未登录")
         val target = form.original
         if (target != null && target.isCurrent(current.id, current.name) &&
             (form.active != target.identity.isActive || form.superuser != target.identity.isSuperuser || form.permissions.isNotEmpty())) {
-            return false to "不能修改当前账号的状态或权限"
+            return false to moviePilotCoreText("不能修改当前账号的状态或权限")
         }
         val payload = form.payload(password, musicEnabled.value, resourceSearchEnabled.value)
         return writeManagedUser(owner, listOf("user"), if (creating) "POST" else "PUT", payload.toString(),
-            if (creating) "已新增用户" else "已更新用户")
+            if (creating) moviePilotCoreText("已新增用户") else moviePilotCoreText("已更新用户"))
     }
 
     /** 仅允许删除本次登录读取的其他普通成员。 */
     suspend fun deleteManagedUser(target: ManagedUser): Pair<Boolean, String> {
-        val current = (_session.value as? SessionState.Authenticated)?.identity ?: return false to "未登录"
-        if (target.identity.isSuperuser || target.isCurrent(current.id, current.name)) return false to "不能删除此用户"
-        return writeManagedUser(target.owner, listOf("user", "id", target.identity.id.toString()), "DELETE", null, "已删除该用户")
+        val current = (_session.value as? SessionState.Authenticated)?.identity ?: return false to moviePilotCoreText("未登录")
+        if (target.identity.isSuperuser || target.isCurrent(current.id, current.name)) return false to moviePilotCoreText("不能删除此用户")
+        return writeManagedUser(target.owner, listOf("user", "id", target.identity.id.toString()), "DELETE", null, moviePilotCoreText("已删除该用户"))
     }
 
     // ==================== 服务器更新 ====================
@@ -5406,8 +5406,8 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     /** 读取服务端后台更新状态；状态由服务端自动检查维护，客户端只做展示。 */
     suspend fun fetchSystemUpdateStatus(): Result<SystemUpdateStatusDto> = runCatching {
         val resp = authedRequest(listOf("system", "update", "status")).getOrThrow()
-        if (resp.status !in 200..299) error("读取更新状态失败（HTTP ${resp.status}）")
-        parseSystemUpdateStatus(extractObject(resp.body) ?: error("更新状态为空"))
+        if (resp.status !in 200..299) error(moviePilotCoreText("读取更新状态失败（HTTP %@）", resp.status))
+        parseSystemUpdateStatus(extractObject(resp.body) ?: error(moviePilotCoreText("更新状态为空")))
     }
 
     /** 请求服务端立即检查更新，客户端不直接访问 GitHub。 */
@@ -5417,8 +5417,8 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             method = "POST",
             body = "{}",
         ).getOrThrow()
-        if (resp.status !in 200..299) error("检查更新失败（HTTP ${resp.status}）")
-        parseSystemUpdateStatus(extractObject(resp.body) ?: error("更新状态为空"))
+        if (resp.status !in 200..299) error(moviePilotCoreText("检查更新失败（HTTP %@）", resp.status))
+        parseSystemUpdateStatus(extractObject(resp.body) ?: error(moviePilotCoreText("更新状态为空")))
     }
 
     /** 请求服务端后台下载指定类型更新，返回最新状态快照。 */
@@ -5431,9 +5431,9 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         ).getOrThrow()
         val obj = extractObject(resp.body)
         if (resp.status !in 200..299) {
-            error(obj?.str("message")?.takeIf { it.isNotBlank() } ?: "启动下载失败（HTTP ${resp.status}）")
+            error(obj?.str("message")?.takeIf { it.isNotBlank() } ?: moviePilotCoreText("启动下载失败（HTTP %@）", resp.status))
         }
-        parseSystemUpdateStatus(obj ?: error("更新状态为空"))
+        parseSystemUpdateStatus(obj ?: error(moviePilotCoreText("更新状态为空")))
     }
 
     /** 确认安装并触发服务端重启；返回服务端提示文案。 */
@@ -5447,8 +5447,8 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         val obj = extractObject(resp.body)
         val ok = resp.status in 200..299 && obj?.bool("success") != false
         val message = obj?.str("message")?.takeIf { it.isNotBlank() }
-        if (!ok) error(message ?: "安装失败（HTTP ${resp.status}）")
-        message ?: "已触发重启安装"
+        if (!ok) error(message ?: moviePilotCoreText("安装失败（HTTP %@）", resp.status))
+        message ?: moviePilotCoreText("已触发重启安装")
     }
 
     /** 宽松解析服务端更新聚合状态，字段缺失时保留安全默认值。 */
@@ -5520,11 +5520,11 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             segments, trailingSlash = trailingSlash, query = query, expectedSession = expectedSession,
             cancellable = expectedSession != null,
         ).getOrElse { return Result.failure(it) }
-        if (response.status !in 200..299) return Result.failure(IllegalStateException("读取失败（HTTP ${response.status}），请重试"))
+        if (response.status !in 200..299) return Result.failure(IllegalStateException(moviePilotCoreText("读取失败（HTTP %@），请重试", response.status)))
         val root = runCatching { json.parseToJsonElement(response.body) }.getOrNull()
-            ?: return Result.failure(IllegalStateException("响应格式错误，请重试"))
+            ?: return Result.failure(IllegalStateException(moviePilotCoreText("响应格式错误，请重试")))
         val receipt = root.asObj()?.get("success")
-        if (receipt != null && receipt != JsonPrimitive(true)) return Result.failure(IllegalStateException("读取失败，请重试"))
+        if (receipt != null && receipt != JsonPrimitive(true)) return Result.failure(IllegalStateException(moviePilotCoreText("读取失败，请重试")))
         return Result.success(root.asObj()?.get("data") ?: root)
     }
 
@@ -5532,9 +5532,9 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     private suspend fun fetchEditableSettingValue(key: String, public: Boolean = false): Result<JsonElement> {
         val path = if (public) listOf("system", "setting", "public", key) else listOf("system", "setting", key)
         val obj = readEditableResource(path).getOrElse { return Result.failure(it) }.asObj()
-            ?: return Result.failure(IllegalStateException("设置格式错误，请重试"))
+            ?: return Result.failure(IllegalStateException(moviePilotCoreText("设置格式错误，请重试")))
         return obj["value"]?.let { Result.success(it) }
-            ?: Result.failure(IllegalStateException("设置缺少 value，请重试"))
+            ?: Result.failure(IllegalStateException(moviePilotCoreText("设置缺少 value，请重试")))
     }
 
     /** 按系统设置原始 JSON 合同写入，并刷新受影响的图片配置。 */
@@ -5655,7 +5655,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         }
         val origin = catalog(source)
         val destination = if (source == target) origin else catalog(target)
-        mapOf("" to "不整理") + origin.filterKeys { mode ->
+        mapOf("" to moviePilotCoreText("不整理")) + origin.filterKeys { mode ->
             mode in destination && (source == target || mode !in setOf("link", "softlink", "reflink"))
         }
     }
@@ -5689,7 +5689,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
 
     /** 原始记录用于写前比对和保留未识别的扩展字段。 */
     private fun parseDirectory(obj: JsonObject) = DirectoryConfigDto(
-        name = obj.str("name") ?: "默认目录",
+        name = obj.str("name") ?: moviePilotCoreText("默认目录"),
         priority = obj.int("priority") ?: 1,
         storage = obj.str("storage") ?: "local",
         downloadPath = obj.str("download_path").orEmpty(),
@@ -5789,7 +5789,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     suspend fun fetchAdminStorages(): Result<List<AdminStorageConfigDto>> = runCatching {
         val value = fetchEditableSettingValue("Storages").getOrThrow()
         val arr = if (value == JsonNull) JsonArray(emptyList()) else value.asArr()
-            ?: error("存储配置格式错误")
+            ?: error(moviePilotCoreText("存储配置格式错误"))
         arr.mapNotNull { el ->
             val obj = el.asObj() ?: return@mapNotNull null
             val type = obj.str("type")?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
@@ -5845,7 +5845,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             method = "POST",
             body = payload,
         ).getOrThrow()
-        val root = parseChannelApiEnvelope(resp, "保存存储实例失败")
+        val root = parseChannelApiEnvelope(resp, moviePilotCoreText("保存存储实例失败"))
         root["data"].asArr().orEmpty().mapNotNull { el ->
             val obj = el.asObj() ?: return@mapNotNull null
             StorageConfigDto(
@@ -5876,11 +5876,11 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         ).getOrThrow()
         if (resp.status !in 200..299) {
             val errObj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
-            val detail = errObj?.str("detail") ?: errObj?.str("message") ?: "存储管理操作失败（HTTP ${resp.status}）"
+            val detail = errObj?.str("detail") ?: errObj?.str("message") ?: moviePilotCoreText("存储管理操作失败（HTTP %@）", resp.status)
             error(detail)
         }
         val root = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
-            ?: error("存储管理响应格式错误")
+            ?: error(moviePilotCoreText("存储管理响应格式错误"))
         StorageManageResultDto(
             success = root.strictBoolean("success") ?: false,
             message = root.str("message").orEmpty(),
@@ -5968,7 +5968,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         if (resp.status !in 200..299) {
             error(serverMsg ?: "$defaultError（HTTP ${resp.status}）")
         }
-        if (root == null) error("服务端返回格式无效")
+        if (root == null) error(moviePilotCoreText("服务端返回格式无效"))
         if (!allowFalseSuccess && root["success"] == JsonPrimitive(false)) {
             error(serverMsg ?: defaultError)
         }
@@ -6110,8 +6110,8 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     /** 读取新版聚合通知与机器人交互设置（`GET /api/v1/notification/channels`）。 */
     suspend fun fetchChannelSettings(): Result<ChannelSettingsDto> = runCatching {
         val resp = authedRequest(listOf("notification", "channels")).getOrThrow()
-        val root = parseChannelApiEnvelope(resp, "读取通知渠道设置失败")
-        val data = root["data"].asObj() ?: error("通知渠道设置为空")
+        val root = parseChannelApiEnvelope(resp, moviePilotCoreText("读取通知渠道设置失败"))
+        val data = root["data"].asObj() ?: error(moviePilotCoreText("通知渠道设置为空"))
         require(root.flag("success"))
         val connections = data.rows("connections").map(::parseChannelConnectionInfo)
         val notifications = data.rows("notifications").map(::parseNotificationRoute)
@@ -6152,7 +6152,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     /** 读取投递规则可选本地账号目录（`GET /api/v1/notification/channels/notification-accounts`）。 */
     suspend fun fetchNotificationRuleAccounts(): Result<List<NotificationRuleAccountDto>> = runCatching {
         val resp = authedRequest(listOf("notification", "channels", "notification-accounts")).getOrThrow()
-        val root = parseChannelApiEnvelope(resp, "读取本地账号列表失败")
+        val root = parseChannelApiEnvelope(resp, moviePilotCoreText("读取本地账号列表失败"))
         root["data"].asArr().orEmpty().mapNotNull { el ->
             val obj = el.asObj() ?: return@mapNotNull null
             val identity = obj.str("identity")?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
@@ -6179,8 +6179,8 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             method = "POST",
             body = body,
         ).getOrThrow()
-        val root = parseChannelApiEnvelope(resp, "创建渠道连接失败")
-        val data = root["data"].asObj() ?: error("创建连接返回数据为空")
+        val root = parseChannelApiEnvelope(resp, moviePilotCoreText("创建渠道连接失败"))
+        val data = root["data"].asObj() ?: error(moviePilotCoreText("创建连接返回数据为空"))
         parseChannelConnectionInfo(data)
     }
 
@@ -6188,8 +6188,8 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     suspend fun fetchChannelConnectionForm(connectionId: String, owner: Any = captureGlobalSearchSession()): Result<ChannelConnectionFormDto> = runCatching {
         val resp = authedRequest(listOf("notification", "channels", connectionId, "connection"), expectedSettingsOwner = owner).getOrThrow()
         require(canConfigureSystem(owner))
-        val root = parseChannelApiEnvelope(resp, "读取连接表单失败")
-        val data = root["data"].asObj() ?: error("连接表单为空")
+        val root = parseChannelApiEnvelope(resp, moviePilotCoreText("读取连接表单失败"))
+        val data = root["data"].asObj() ?: error(moviePilotCoreText("连接表单为空"))
         require(root.flag("success"))
         ChannelConnectionFormDto(
             revision = data.integer("revision").also { require(it > 0) },
@@ -6222,8 +6222,8 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             method = "PUT", expectedSettingsOwner = owner,
             body = body,
         ).getOrThrow()
-        val root = parseChannelApiEnvelope(resp, "更新渠道连接失败")
-        val data = root["data"].asObj() ?: error("更新连接返回数据为空")
+        val root = parseChannelApiEnvelope(resp, moviePilotCoreText("更新渠道连接失败"))
+        val data = root["data"].asObj() ?: error(moviePilotCoreText("更新连接返回数据为空"))
         require(canConfigureSystem(owner) && root.flag("success"))
         require(data.text("id") == connectionId && data.integer("revision") >= expectedRevision)
         require(identity == null || data.text("identity_namespace") == identity)
@@ -6248,10 +6248,10 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             method = "PUT", expectedSettingsOwner = owner,
             body = body,
         ).getOrThrow()
-        val root = parseChannelApiEnvelope(resp, "轮换连接凭据失败", allowFalseSuccess = true)
-        val data = root["data"].asObj() ?: error("轮换凭据返回数据为空")
+        val root = parseChannelApiEnvelope(resp, moviePilotCoreText("轮换连接凭据失败"), allowFalseSuccess = true)
+        val data = root["data"].asObj() ?: error(moviePilotCoreText("轮换凭据返回数据为空"))
         if (root["success"] == JsonPrimitive(false)) {
-            val msg = root.str("message")?.takeIf { it.isNotBlank() } ?: "平台身份待核验，连接已暂停"
+            val msg = root.str("message")?.takeIf { it.isNotBlank() } ?: moviePilotCoreText("平台身份待核验，连接已暂停")
             error(msg)
         }
         require(canConfigureSystem(owner) && root.flag("success"))
@@ -6263,8 +6263,8 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     /** 读取共享连接删除前的成员与任务关联计数（`GET /api/v1/notification/channels/{id}/references`）。 */
     suspend fun fetchChannelConnectionReferences(connectionId: String): Result<ChannelConnectionReferencesDto> = runCatching {
         val resp = authedRequest(listOf("notification", "channels", connectionId, "references")).getOrThrow()
-        val root = parseChannelApiEnvelope(resp, "读取连接引用信息失败")
-        val data = root["data"].asObj() ?: error("引用信息为空")
+        val root = parseChannelApiEnvelope(resp, moviePilotCoreText("读取连接引用信息失败"))
+        val data = root["data"].asObj() ?: error(moviePilotCoreText("引用信息为空"))
         ChannelConnectionReferencesDto(
             memberCount = data.int("member_count") ?: 0,
             taskCount = data.int("task_count") ?: 0,
@@ -6288,8 +6288,8 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             method = "DELETE",
             body = body,
         ).getOrThrow()
-        val root = parseChannelApiEnvelope(resp, "删除渠道连接失败")
-        val data = root["data"].asObj() ?: error("删除连接返回数据为空")
+        val root = parseChannelApiEnvelope(resp, moviePilotCoreText("删除渠道连接失败"))
+        val data = root["data"].asObj() ?: error(moviePilotCoreText("删除连接返回数据为空"))
         parseChannelConnectionInfo(data)
     }
 
@@ -6318,8 +6318,8 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             method = "PUT", expectedSettingsOwner = owner,
             body = body,
         ).getOrThrow()
-        val root = parseChannelApiEnvelope(resp, "保存通知路由失败")
-        val data = root["data"].asObj() ?: error("保存通知路由返回数据为空")
+        val root = parseChannelApiEnvelope(resp, moviePilotCoreText("保存通知路由失败"))
+        val data = root["data"].asObj() ?: error(moviePilotCoreText("保存通知路由返回数据为空"))
         require(canConfigureSystem(owner) && root.flag("success"))
         require(data.text("connection_id") == connectionId && data.integer("revision") >= expectedRevision)
         require(identity == null || data.text("identity_namespace") == identity)
@@ -6385,8 +6385,8 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             method = "PUT", expectedSettingsOwner = owner,
             body = body,
         ).getOrThrow()
-        val root = parseChannelApiEnvelope(resp, "保存机器人交互策略失败")
-        val data = root["data"].asObj() ?: error("保存交互策略返回数据为空")
+        val root = parseChannelApiEnvelope(resp, moviePilotCoreText("保存机器人交互策略失败"))
+        val data = root["data"].asObj() ?: error(moviePilotCoreText("保存交互策略返回数据为空"))
         require(canConfigureSystem(owner) && root.flag("success"))
         require(data.text("connection_id") == connectionId && data.integer("revision") >= expectedRevision)
         require(identity == null || data.text("identity_namespace") == identity)
@@ -6408,7 +6408,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             method = "PUT",
             body = body,
         ).getOrThrow()
-        val root = parseChannelApiEnvelope(resp, "保存渠道排序失败")
+        val root = parseChannelApiEnvelope(resp, moviePilotCoreText("保存渠道排序失败"))
         root["data"].asArr().orEmpty().mapNotNull { it.asPrim()?.content }
     }
 
@@ -6430,11 +6430,11 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         ).getOrThrow()
         if (resp.status !in 200..299) {
             val errObj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
-            val detail = errObj?.str("detail") ?: errObj?.str("message") ?: "渠道管理操作失败（HTTP ${resp.status}）"
+            val detail = errObj?.str("detail") ?: errObj?.str("message") ?: moviePilotCoreText("渠道管理操作失败（HTTP %@）", resp.status)
             error(detail)
         }
         val root = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
-            ?: error("渠道管理响应格式无效")
+            ?: error(moviePilotCoreText("渠道管理响应格式无效"))
         ChannelManageResultDto(
             success = root.bool("success") ?: false,
             message = root.str("message").orEmpty(),
@@ -6451,9 +6451,9 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             method = "POST", expectedSettingsOwner = owner,
             body = body,
         ).getOrThrow()
-        val root = parseChannelApiEnvelope(resp, "轮换 AppPush 实例凭据失败")
+        val root = parseChannelApiEnvelope(resp, moviePilotCoreText("轮换 AppPush 实例凭据失败"))
         require(canConfigureSystem(owner) && root.flag("success"))
-        root.str("message")?.takeIf { it.isNotBlank() } ?: "AppPush 实例凭据已轮换"
+        root.str("message")?.takeIf { it.isNotBlank() } ?: moviePilotCoreText("AppPush 实例凭据已轮换")
     }
 
     /** 使用打开设置时捕获的管理员身份提交，拒绝失败信封和跨实例结果。 */
@@ -6561,7 +6561,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     /** 读取当前后端成员列表，尾斜杠避免被禁止跟随的 307 重定向。 */
     private suspend fun channelAuthorizationMembers(expectedSession: SessionState.Authenticated? = null): List<JsonObject> {
         val resp = authedRequest(listOf("authorization"), trailingSlash = true, expectedSession = expectedSession).getOrThrow()
-        check(resp.status in 200..299) { "加载渠道授权失败（HTTP ${resp.status}）" }
+        check(resp.status in 200..299) { moviePilotCoreText("加载渠道授权失败（HTTP %@）", resp.status) }
         return extractObject(resp.body)?.get("members").asArr().orEmpty().mapNotNull { it.asObj() }
     }
 
@@ -6572,8 +6572,8 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     /** 读取完整渠道授权快照（成员记录 + 可选交互实例列表）。 */
     suspend fun fetchChannelAuthorizationSnapshot(): Result<ChannelAuthorizationSnapshotDto> = runCatching {
         val resp = authedRequest(listOf("authorization"), trailingSlash = true).getOrThrow()
-        val root = parseChannelApiEnvelope(resp, "加载渠道授权失败")
-        val data = root["data"].asObj() ?: error("渠道授权数据为空")
+        val root = parseChannelApiEnvelope(resp, moviePilotCoreText("加载渠道授权失败"))
+        val data = root["data"].asObj() ?: error(moviePilotCoreText("渠道授权数据为空"))
         val members = data["members"].asArr().orEmpty().mapNotNull { it.asObj()?.let(::parseChannelMemberObject) }
         val channels = data["channels"].asArr().orEmpty().mapNotNull { el ->
             val obj = el.asObj() ?: return@mapNotNull null
@@ -6592,9 +6592,9 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         val resp = authedRequest(listOf("authorization", "binding"), method = "POST", body = "{}").getOrThrow()
         val data = extractObject(resp.body)
         val code = data?.str("code").orEmpty()
-        check(resp.status in 200..299 && code.isNotBlank()) { "生成关联码失败（HTTP ${resp.status}）" }
+        check(resp.status in 200..299 && code.isNotBlank()) { moviePilotCoreText("生成关联码失败（HTTP %@）", resp.status) }
         val now = System.currentTimeMillis()
-        val expires = data?.dbl("expires_at") ?: error("关联码缺少到期时间")
+        val expires = data?.dbl("expires_at") ?: error(moviePilotCoreText("关联码缺少到期时间"))
         ChannelBindingCodeDto(
             code = code,
             expiresInSeconds = ((expires * 1000 - now) / 1000).toInt().coerceAtLeast(0),
@@ -6605,10 +6605,10 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
 
     /** 保留成员角色和能力集合，仅修改管理员要求的状态。 */
     private suspend fun updateChannelAuthorizationStatus(id: String, status: String): Pair<Boolean, String> {
-        val auth = _session.value as? SessionState.Authenticated ?: return false to "未登录"
+        val auth = _session.value as? SessionState.Authenticated ?: return false to moviePilotCoreText("未登录")
         return runCatching {
             val member = channelAuthorizationMembers(auth).firstOrNull { it.str("id") == id }
-                ?: return false to "渠道成员不存在，请刷新列表"
+                ?: return false to moviePilotCoreText("渠道成员不存在，请刷新列表")
             val body = buildJsonObject {
                 put("status", status)
                 put("role", member["role"] ?: error("成员缺少角色"))
@@ -6617,8 +6617,8 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             val resp = authedRequest(listOf("authorization", id), method = "PUT", body = body, expectedSession = auth).getOrThrow()
             val root = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
             val ok = resp.status in 200..299 && root?.bool("success") == true
-            ok to (root?.str("message")?.takeIf { it.isNotBlank() } ?: if (ok) "渠道授权已更新" else "更新失败（HTTP ${resp.status}）")
-        }.getOrElse { false to (it.message ?: "更新渠道授权失败") }
+            ok to (root?.str("message")?.takeIf { it.isNotBlank() } ?: if (ok) moviePilotCoreText("渠道授权已更新") else moviePilotCoreText("更新失败（HTTP %@）", resp.status))
+        }.getOrElse { false to (it.message ?: moviePilotCoreText("更新渠道授权失败")) }
     }
 
     /** 通过成员状态更新接口批准申请，并保留既有角色和能力。 */
@@ -6652,8 +6652,8 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             body = body,
             trailingSlash = true,
         ).getOrThrow()
-        val root = parseChannelApiEnvelope(resp, "添加渠道授权失败")
-        val data = root["data"].asObj() ?: error("返回授权记录为空")
+        val root = parseChannelApiEnvelope(resp, moviePilotCoreText("添加渠道授权失败"))
+        val data = root["data"].asObj() ?: error(moviePilotCoreText("返回授权记录为空"))
         parseChannelMemberObject(data)
     }
 
@@ -6674,8 +6674,8 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             method = "PUT",
             body = body,
         ).getOrThrow()
-        val root = parseChannelApiEnvelope(resp, "更新渠道授权失败")
-        val data = root["data"].asObj() ?: error("返回授权记录为空")
+        val root = parseChannelApiEnvelope(resp, moviePilotCoreText("更新渠道授权失败"))
+        val data = root["data"].asObj() ?: error(moviePilotCoreText("返回授权记录为空"))
         parseChannelMemberObject(data)
     }
 
@@ -6694,7 +6694,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             method = "DELETE",
             body = body,
         ).getOrThrow()
-        parseChannelApiEnvelope(resp, "删除渠道授权记录失败")
+        parseChannelApiEnvelope(resp, moviePilotCoreText("删除渠道授权记录失败"))
         Unit
     }
 
@@ -6728,8 +6728,8 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             method = "POST",
             body = body,
         ).getOrThrow()
-        val root = parseChannelApiEnvelope(resp, "批量更新渠道授权失败")
-        val data = root["data"].asObj() ?: error("批量更新返回数据为空")
+        val root = parseChannelApiEnvelope(resp, moviePilotCoreText("批量更新渠道授权失败"))
+        val data = root["data"].asObj() ?: error(moviePilotCoreText("批量更新返回数据为空"))
         ChannelMemberBatchResultDto(
             members = data["members"].asArr().orEmpty().mapNotNull { it.asObj()?.let(::parseChannelMemberObject) },
             deletedIds = data["deleted_ids"].asArr().orEmpty().mapNotNull { it.asPrim()?.content },
@@ -6743,7 +6743,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             value == JsonNull -> setOf("themoviedb")
             value is JsonPrimitive && value.isString -> value.content.split(",").map { it.trim().lowercase() }.filter { it.isNotBlank() }.toSet()
             value is JsonArray && value.all { it.asPrim()?.isString == true } -> value.map { it.asPrim()!!.content.trim().lowercase() }.filter { it.isNotBlank() }.toSet()
-            else -> return Result.failure(IllegalStateException("媒体来源格式错误，请重试"))
+            else -> return Result.failure(IllegalStateException(moviePilotCoreText("媒体来源格式错误，请重试")))
         }
         return Result.success(sources)
     }
@@ -6752,16 +6752,16 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     suspend fun fetchSettingSiteOptions(music: Boolean = false): Result<List<SiteItemDto>> {
         val path = if (music) listOf("site", "media", "music") else listOf("site")
         val root = readEditableResource(path, trailingSlash = !music).getOrElse { return Result.failure(it) }
-        val rows = root.asArr() ?: return Result.failure(IllegalStateException("站点目录格式错误，请重试"))
+        val rows = root.asArr() ?: return Result.failure(IllegalStateException(moviePilotCoreText("站点目录格式错误，请重试")))
         val sites = rows.map { row ->
-            val item = row.asObj() ?: return Result.failure(IllegalStateException("站点目录不完整，请重试"))
+            val item = row.asObj() ?: return Result.failure(IllegalStateException(moviePilotCoreText("站点目录不完整，请重试")))
             val id = item["id"].asPrim()?.takeUnless { it.isString }?.intOrNull?.takeIf { it > 0 }
                 ?: return Result.failure(IllegalStateException("站点目录缺少有效 ID，请重试"))
             val name = item["name"].asPrim()?.takeIf { it.isString }?.content
-                ?: return Result.failure(IllegalStateException("站点目录缺少名称，请重试"))
+                ?: return Result.failure(IllegalStateException(moviePilotCoreText("站点目录缺少名称，请重试")))
             SiteItemDto(id = id, name = name, pri = item.int("pri") ?: 0, iconUrl = siteIconCache[id])
         }
-        if (sites.map { it.id }.toSet().size != sites.size) return Result.failure(IllegalStateException("站点目录包含重复 ID，请重试"))
+        if (sites.map { it.id }.toSet().size != sites.size) return Result.failure(IllegalStateException(moviePilotCoreText("站点目录包含重复 ID，请重试")))
         return Result.success(sites.sortedBy { it.pri })
     }
 
@@ -6895,7 +6895,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             WorkflowActionDto(
                 id = ao.str("id") ?: "act-$idx",
                 type = ao.str("type") ?: "Action",
-                name = ao.str("name") ?: "动作节点",
+                name = ao.str("name") ?: moviePilotCoreText("动作节点"),
                 description = ao.str("description") ?: "",
                 x = pos?.dbl("x")?.toFloat() ?: (idx * 240f + 40f),
                 y = pos?.dbl("y")?.toFloat() ?: (idx * 120f + 60f),
@@ -7013,9 +7013,9 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     suspend fun fetchWorkflows(): Result<List<WorkflowItemDto>> {
         val root = readEditableResource(listOf("workflow"), trailingSlash = true).getOrElse { return Result.failure(it) }
         val rows = root.asArr() ?: root.asObj()?.get("items").asArr() ?: root.asObj()?.get("list").asArr()
-            ?: return Result.failure(IllegalStateException("工作流列表格式错误，请重试"))
+            ?: return Result.failure(IllegalStateException(moviePilotCoreText("工作流列表格式错误，请重试")))
         val workflows = rows.map { it.asObj()?.let(::parseWorkflowObject) }
-        if (workflows.any { it == null }) return Result.failure(IllegalStateException("工作流列表不完整，请重试"))
+        if (workflows.any { it == null }) return Result.failure(IllegalStateException(moviePilotCoreText("工作流列表不完整，请重试")))
         return Result.success(workflows.filterNotNull())
     }
 
@@ -7045,7 +7045,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     /** 取得完整且可编辑的工作流详情；坏类型、重复身份及悬空连线均不可归一化后整体覆盖。 */
     suspend fun fetchWorkflowDetail(workflowId: Int): Result<WorkflowItemDto> {
         val root = readEditableResource(listOf("workflow", workflowId.toString())).getOrElse { return Result.failure(it) }
-        val obj = root.asObj() ?: return Result.failure(IllegalStateException("工作流详情格式错误，请重试"))
+        val obj = root.asObj() ?: return Result.failure(IllegalStateException(moviePilotCoreText("工作流详情格式错误，请重试")))
         val actions = if (obj["actions"] == JsonNull) JsonArray(emptyList()) else obj["actions"].asArr()
         val flows = if (obj["flows"] == JsonNull) JsonArray(emptyList()) else obj["flows"].asArr()
         val actionsValid = actions != null && actions.all { node ->
@@ -7075,7 +7075,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         val parsed = parseWorkflowObject(obj)
         if (!actionsValid || !flowsValid || !knownFieldsValid || nodeIds.toSet().size != nodeIds.size ||
             edgeIds.toSet().size != edgeIds.size || parsed == null || parsed.name.isBlank()) {
-            return Result.failure(IllegalStateException("工作流详情不完整，请重试"))
+            return Result.failure(IllegalStateException(moviePilotCoreText("工作流详情不完整，请重试")))
         }
         return Result.success(parsed.copy(definitionLoaded = true))
     }
@@ -7084,11 +7084,11 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     suspend fun fetchWorkflowActionCatalog(): Result<List<WorkflowActionCatalogDto>> {
         val root = readEditableResource(listOf("workflow", "actions")).getOrElse { return Result.failure(it) }
         val rows = root.asArr() ?: root.asObj()?.get("actions").asArr()
-            ?: return Result.failure(IllegalStateException("动作目录格式错误，请重试"))
+            ?: return Result.failure(IllegalStateException(moviePilotCoreText("动作目录格式错误，请重试")))
         val catalog = rows.map { element ->
-            val obj = element.asObj() ?: return Result.failure(IllegalStateException("动作目录不完整，请重试"))
+            val obj = element.asObj() ?: return Result.failure(IllegalStateException(moviePilotCoreText("动作目录不完整，请重试")))
             val type = obj.str("type")?.takeIf { it.isNotBlank() } ?: return Result.failure(IllegalStateException("动作目录不完整，请重试"))
-            if (obj["data"] != null && obj["data"] != JsonNull && obj["data"] !is JsonObject) return Result.failure(IllegalStateException("动作参数格式错误，请重试"))
+            if (obj["data"] != null && obj["data"] != JsonNull && obj["data"] !is JsonObject) return Result.failure(IllegalStateException(moviePilotCoreText("动作参数格式错误，请重试")))
             WorkflowActionCatalogDto(type, obj.str("name") ?: type, obj.str("description") ?: "", obj["data"].asObj()?.toString() ?: "{}")
         }
         return Result.success(catalog)
@@ -7119,10 +7119,10 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             method = "POST",
             body = body,
             trailingSlash = true,
-        ).getOrNull() ?: return false to "请求失败"
+        ).getOrNull() ?: return false to moviePilotCoreText("请求失败")
         val obj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = resp.status in 200..299 && obj?.get("success") == JsonPrimitive(true)
-        return ok to (obj?.str("message") ?: if (ok) "已创建工作流「${name.trim()}」" else "创建失败（HTTP ${resp.status}）")
+        return ok to (obj?.str("message") ?: if (ok) moviePilotCoreText("已创建工作流「%@」", name.trim()) else moviePilotCoreText("创建失败（HTTP %@）", resp.status))
     }
 
     /** 比较可编辑定义，排除运行状态、次数和执行时间，避免运行态变化造成假冲突。 */
@@ -7144,24 +7144,24 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
 
     /** 保存前复读完整详情并携带定义版本，服务端 CAS 负责阻止 GET 到 PUT 间的丢更新。 */
     suspend fun updateWorkflow(workflow: WorkflowItemDto, baseline: WorkflowItemDto): WorkflowUpdateResult {
-        if (!baseline.definitionLoaded || workflow.id != baseline.id || workflow.id <= 0) return WorkflowUpdateResult(false, "请先成功加载完整工作流详情")
+        if (!baseline.definitionLoaded || workflow.id != baseline.id || workflow.id <= 0) return WorkflowUpdateResult(false, moviePilotCoreText("请先成功加载完整工作流详情"))
         val expectedRevision = baseline.definitionRevision
-            ?: return WorkflowUpdateResult(false, "工作流详情缺少版本信息，草稿已保留；请升级后端后重试")
-        val latest = fetchWorkflowDetail(workflow.id).getOrElse { return WorkflowUpdateResult(false, "无法确认最新工作流，草稿已保留，请重试") }
-        if (latest.definitionRevision == null) return WorkflowUpdateResult(false, "后端暂不支持工作流版本保护，请升级后端后重试；草稿已保留")
+            ?: return WorkflowUpdateResult(false, moviePilotCoreText("工作流详情缺少版本信息，草稿已保留；请升级后端后重试"))
+        val latest = fetchWorkflowDetail(workflow.id).getOrElse { return WorkflowUpdateResult(false, moviePilotCoreText("无法确认最新工作流，草稿已保留，请重试")) }
+        if (latest.definitionRevision == null) return WorkflowUpdateResult(false, moviePilotCoreText("后端暂不支持工作流版本保护，请升级后端后重试；草稿已保留"))
         if (latest.definitionRevision != expectedRevision || workflowDefinition(latest) != workflowDefinition(baseline)) {
-            return WorkflowUpdateResult(false, "工作流已被其他操作修改，草稿已保留，请重新打开后核对")
+            return WorkflowUpdateResult(false, moviePilotCoreText("工作流已被其他操作修改，草稿已保留，请重新打开后核对"))
         }
-        if (workflowDefinition(workflow) == workflowDefinition(baseline)) return WorkflowUpdateResult(true, "没有需要保存的修改", expectedRevision)
+        if (workflowDefinition(workflow) == workflowDefinition(baseline)) return WorkflowUpdateResult(true, moviePilotCoreText("没有需要保存的修改"), expectedRevision)
         val body = serializeWorkflowBody(workflow.copy(definitionRevision = expectedRevision, rawJson = latest.rawJson))
         val resp = authedRequest(listOf("workflow", workflow.id.toString()), method = "PUT", body = body)
-            .getOrNull() ?: return WorkflowUpdateResult(false, "请求失败，草稿已保留")
+            .getOrNull() ?: return WorkflowUpdateResult(false, moviePilotCoreText("请求失败，草稿已保留"))
         val obj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
-        if (resp.status == 409) return WorkflowUpdateResult(false, "工作流已被其他操作修改，草稿已保留，请重新打开后核对")
+        if (resp.status == 409) return WorkflowUpdateResult(false, moviePilotCoreText("工作流已被其他操作修改，草稿已保留，请重新打开后核对"))
         val ok = resp.status in 200..299 && obj?.get("success") == JsonPrimitive(true)
         return WorkflowUpdateResult(
             ok,
-            obj?.str("message") ?: if (ok) "已保存工作流「${workflow.name.trim()}」" else "保存失败（HTTP ${resp.status}），草稿已保留",
+            obj?.str("message") ?: if (ok) moviePilotCoreText("已保存工作流「%@」", workflow.name.trim()) else moviePilotCoreText("保存失败（HTTP %@），草稿已保留", resp.status),
             if (ok) expectedRevision + 1 else null,
         )
     }
@@ -7185,7 +7185,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         val root = readEditableResource(listOf("workflow", "shares"), query = query, expectedSession = owner)
             .getOrElse { return Result.failure(it) }
         val rows = root.asArr() ?: root.asObj()?.get("items").asArr() ?: root.asObj()?.get("list").asArr()
-            ?: return Result.failure(IllegalStateException("社区工作流列表格式错误，请重试"))
+            ?: return Result.failure(IllegalStateException(moviePilotCoreText("社区工作流列表格式错误，请重试")))
         val items = rows.mapNotNull { el ->
             val obj = el.asObj() ?: return@mapNotNull null
             WorkflowShareDto(
@@ -7209,20 +7209,20 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             segments = listOf("workflow", workflowId.toString(), "run"),
             method = "POST",
             query = listOf("from_begin" to fromBegin.toString()),
-        ).getOrNull() ?: return false to "请求失败"
+        ).getOrNull() ?: return false to moviePilotCoreText("请求失败")
         val obj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = obj?.bool("success") ?: (resp.status in 200..299)
-        val fallback = if (fromBegin) "已开始从头执行工作流" else "已开始继续执行工作流"
-        return ok to (obj?.str("message") ?: if (ok) fallback else "触发失败（HTTP ${resp.status}）")
+        val fallback = if (fromBegin) moviePilotCoreText("已开始从头执行工作流") else moviePilotCoreText("已开始继续执行工作流")
+        return ok to (obj?.str("message") ?: if (ok) fallback else moviePilotCoreText("触发失败（HTTP %@）", resp.status))
     }
 
     /** 重置指定工作流执行状态（`POST /api/v1/workflow/{id}/reset`）。 */
     suspend fun resetWorkflow(workflowId: Int): Pair<Boolean, String> {
         val resp = authedRequest(listOf("workflow", workflowId.toString(), "reset"), method = "POST").getOrNull()
-            ?: return false to "请求失败"
+            ?: return false to moviePilotCoreText("请求失败")
         val obj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = obj?.bool("success") ?: (resp.status in 200..299)
-        return ok to (obj?.str("message") ?: if (ok) "工作流状态已重置" else "重置失败（HTTP ${resp.status}）")
+        return ok to (obj?.str("message") ?: if (ok) moviePilotCoreText("工作流状态已重置") else moviePilotCoreText("重置失败（HTTP %@）", resp.status))
     }
 
     /** 分享工作流到社区广场（`POST /api/v1/workflow/share`）。 */
@@ -7238,37 +7238,37 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             segments = listOf("workflow", "share"),
             method = "POST",
             body = body,
-        ).getOrNull() ?: return false to "请求失败"
+        ).getOrNull() ?: return false to moviePilotCoreText("请求失败")
         val obj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = obj?.bool("success") ?: (resp.status in 200..299)
-        return ok to (obj?.str("message") ?: if (ok) "已分享工作流「${workflow.name}」到社区" else "分享失败（HTTP ${resp.status}）")
+        return ok to (obj?.str("message") ?: if (ok) moviePilotCoreText("已分享工作流「%@」到社区", workflow.name) else moviePilotCoreText("分享失败（HTTP %@）", resp.status))
     }
 
     /** 启用指定工作流调度（`POST /api/v1/workflow/{id}/start`）。 */
     suspend fun startWorkflow(workflowId: Int): Pair<Boolean, String> {
         val resp = authedRequest(listOf("workflow", workflowId.toString(), "start"), method = "POST").getOrNull()
-            ?: return false to "请求失败"
+            ?: return false to moviePilotCoreText("请求失败")
         val obj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = obj?.bool("success") ?: (resp.status in 200..299)
-        return ok to (obj?.str("message") ?: if (ok) "工作流已启用" else "启用失败（HTTP ${resp.status}）")
+        return ok to (obj?.str("message") ?: if (ok) moviePilotCoreText("工作流已启用") else moviePilotCoreText("启用失败（HTTP %@）", resp.status))
     }
 
     /** 暂停指定工作流调度（`POST /api/v1/workflow/{id}/pause`）。 */
     suspend fun pauseWorkflow(workflowId: Int): Pair<Boolean, String> {
         val resp = authedRequest(listOf("workflow", workflowId.toString(), "pause"), method = "POST").getOrNull()
-            ?: return false to "请求失败"
+            ?: return false to moviePilotCoreText("请求失败")
         val obj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = obj?.bool("success") ?: (resp.status in 200..299)
-        return ok to (obj?.str("message") ?: if (ok) "工作流已暂停" else "暂停失败（HTTP ${resp.status}）")
+        return ok to (obj?.str("message") ?: if (ok) moviePilotCoreText("工作流已暂停") else moviePilotCoreText("暂停失败（HTTP %@）", resp.status))
     }
 
     /** 删除指定工作流（`DELETE /api/v1/workflow/{id}`）。 */
     suspend fun deleteWorkflow(workflowId: Int): Pair<Boolean, String> {
         val resp = authedRequest(listOf("workflow", workflowId.toString()), method = "DELETE").getOrNull()
-            ?: return false to "删除请求失败"
+            ?: return false to moviePilotCoreText("删除请求失败")
         val obj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = obj?.bool("success") ?: (resp.status in 200..299)
-        return ok to (obj?.str("message") ?: if (ok) "工作流已删除" else "删除失败（HTTP ${resp.status}）")
+        return ok to (obj?.str("message") ?: if (ok) moviePilotCoreText("工作流已删除") else moviePilotCoreText("删除失败（HTTP %@）", resp.status))
     }
 
     /** 复用社区分享工作流（`POST /api/v1/workflow/fork`）。 */
@@ -7291,10 +7291,10 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             method = "POST",
             body = bodyJson,
             expectedSession = owner,
-        ).getOrNull() ?: return false to "网络请求失败"
+        ).getOrNull() ?: return false to moviePilotCoreText("网络请求失败")
         val obj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
         val ok = obj?.bool("success") ?: (resp.status in 200..299)
-        return ok to (obj?.str("message") ?: if (ok) "已复用工作流「${share.shareTitle.ifBlank { share.name }}」" else "复用失败（HTTP ${resp.status}）")
+        return ok to (obj?.str("message") ?: if (ok) moviePilotCoreText("已复用工作流「%@」", share.shareTitle.ifBlank { share.name }) else moviePilotCoreText("复用失败（HTTP %@）", resp.status))
     }
 
     /** 查询运行时安全命令、动作及服务；pluginId 是运行实例 ID。 */
@@ -7544,7 +7544,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
 
     /** 从市场安装或更新插件（`GET /api/v1/plugin/install/{plugin_id}?repo_url=...&force=...`）。 */
     suspend fun installPlugin(pluginId: String, repoUrl: String = "", force: Boolean = false): Pair<Boolean, String> {
-        val auth = _session.value as? SessionState.Authenticated ?: return false to "未登录"
+        val auth = _session.value as? SessionState.Authenticated ?: return false to moviePilotCoreText("未登录")
         val q = buildList {
             if (repoUrl.isNotBlank()) add("repo_url" to repoUrl)
             add("force" to force.toString())
@@ -7556,17 +7556,17 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             throw error
         } catch (error: Exception) {
             currentCoroutineContext().ensureActive()
-            return false to (error.message ?: "安装请求失败，请检查网络连接")
+            return false to (error.message ?: moviePilotCoreText("安装请求失败，请检查网络连接"))
         }
         currentCoroutineContext().ensureActive()
-        if (_session.value !== auth) return false to "请求所属会话已切换"
+        if (_session.value !== auth) return false to moviePilotCoreText("请求所属会话已切换")
         try {
             PluginMenuProtocol.checked(resp.status, resp.body, envelope = true)
         } catch (error: PluginApiException) {
-            return false to (error.message ?: "插件安装失败")
+            return false to (error.message ?: moviePilotCoreText("插件安装失败"))
         }
         return synchronized(sessionLock) {
-            if (_session.value !== auth) return@synchronized false to "请求所属会话已切换"
+            if (_session.value !== auth) return@synchronized false to moviePilotCoreText("请求所属会话已切换")
             // 保持现有无版本参数更新与标记收敛行为，不扩展来源或版本安装语义。
             cachedInstalledPlugins = cachedInstalledPlugins?.let { PluginUpdateReconciler.markPluginUpdated(it, pluginId) }
             cachedMarketPlugins = cachedMarketPlugins?.let { PluginUpdateReconciler.markPluginUpdated(it, pluginId) }
@@ -7575,20 +7575,20 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             }
             invalidateInstalledPluginListForAuthLocked(auth)
             val obj = PluginMenuProtocol.root(resp.body).asObj()
-            true to (obj?.let { PluginMenuProtocol.text(it, "message") } ?: if (force) "插件更新成功" else "插件安装成功")
+            true to (obj?.let { PluginMenuProtocol.text(it, "message") } ?: if (force) moviePilotCoreText("插件更新成功") else moviePilotCoreText("插件安装成功"))
         }
     }
 
     /** 卸载指定插件；成功通知列表重拉，迟到的旧会话回执不能清除当前快照。 */
     suspend fun uninstallPlugin(pluginId: String): Pair<Boolean, String> = pluginListMutation(
         segments = listOf("plugin", pluginId), method = "DELETE",
-        successMessage = "插件已卸载", failureMessage = "卸载失败", invalidatesMarket = true,
+        successMessage = moviePilotCoreText("插件已卸载"), failureMessage = moviePilotCoreText("卸载失败"), invalidatesMarket = true,
     )
 
     /** 重置指定插件配置与运行数据；与保存/动作共用已安装列表失效水位。 */
     suspend fun resetPlugin(pluginId: String): Pair<Boolean, String> = pluginListMutation(
         segments = listOf("plugin", "reset", pluginId), method = "GET",
-        successMessage = "插件已重置", failureMessage = "重置失败",
+        successMessage = moviePilotCoreText("插件已重置"), failureMessage = moviePilotCoreText("重置失败"),
     )
 
     /** 执行插件变更并按影响范围使列表缓存失效。 */
@@ -7598,12 +7598,12 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     ): Pair<Boolean, String> {
         currentCoroutineContext().ensureActive()
         val expectedSession = capturePluginFormSession()
-        val auth = synchronized(sessionLock) { pluginFormAuth(expectedSession) } ?: return false to "未登录"
+        val auth = synchronized(sessionLock) { pluginFormAuth(expectedSession) } ?: return false to moviePilotCoreText("未登录")
         val resp = authedRequest(segments, method = method, expectedSession = auth).getOrNull()
         currentCoroutineContext().ensureActive()
         return synchronized(sessionLock) {
-            if (pluginFormAuth(expectedSession) == null) return@synchronized false to "请求所属会话已切换"
-            if (resp == null) return@synchronized false to "${failureMessage}，请检查网络连接"
+            if (pluginFormAuth(expectedSession) == null) return@synchronized false to moviePilotCoreText("请求所属会话已切换")
+            if (resp == null) return@synchronized false to moviePilotCoreText("%@，请检查网络连接", failureMessage)
             val obj = PluginMenuProtocol.root(resp.body) as? JsonObject
             try {
                 PluginMenuProtocol.checked(resp.status, resp.body, envelope = true)
@@ -7620,7 +7620,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     suspend fun reloadPlugin(pluginId: String): Pair<Boolean, String> =
         PluginMenuApi(this).reload(pluginId).fold(
             onSuccess = { true to it },
-            onFailure = { false to (it.message ?: "重新加载请求失败") },
+            onFailure = { false to (it.message ?: moviePilotCoreText("重新加载请求失败")) },
         )
 
     /** 读取插件日志快照；用 `length=-1` 避免等待 SSE 结束，本地截取倒序文本中的最新行。 */
@@ -7820,7 +7820,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                 ?: obj.str("poster")?.takeIf { it.isNotBlank() }
             SystemMessageDto(
                 id = obj.str("id") ?: obj.str("reg_time") ?: "${obj.str("title")}_${obj.str("date")}",
-                title = obj.str("title_i18n") ?: obj.str("title") ?: "系统消息",
+                title = obj.str("title_i18n") ?: obj.str("title") ?: moviePilotCoreText("系统消息"),
                 text = obj.str("text_i18n") ?: obj.str("text") ?: obj.str("content") ?: "",
                 date = obj.str("reg_time") ?: obj.str("date") ?: "",
                 category = obj.str("mtype") ?: "系统",
@@ -7891,7 +7891,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                 numericId = numId,
                 stableKey = stableKey,
                 // 展示优先译文字段，稳定键仍用原文避免语言切换后重复通知。
-                title = (obj.str("title_i18n") ?: title).ifBlank { "MoviePilot 通知" },
+                title = (obj.str("title_i18n") ?: title).ifBlank { moviePilotCoreText("MoviePilot 通知") },
                 text = obj.str("text_i18n") ?: text,
                 category = obj.str("mtype")?.takeIf { it.isNotBlank() } ?: "系统",
                 source = obj.str("source").orEmpty(),
@@ -8034,7 +8034,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         val fallbackImg = resolveImageUrl(obj.str("image"), maxWidth = 480, useCookies = useCookies)
         return MediaServerBrowseItemDto(
             itemId = itemId,
-            title = obj.str("title") ?: obj.str("name") ?: "未命名条目",
+            title = obj.str("title") ?: obj.str("name") ?: moviePilotCoreText("未命名条目"),
             originalTitle = obj.str("original_title").orEmpty(),
             subtitle = obj.str("subtitle") ?: obj.str("artist") ?: obj.str("album").orEmpty(),
             overview = obj.str("overview").orEmpty(),
@@ -8072,7 +8072,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     /** 使用当前绑定账号标记或取消已播放，严格核验回执，失败时不广播刷新。 */
     suspend fun setMediaServerPlayed(server: String, itemId: String, played: Boolean): Result<Unit> {
         val auth = _session.value as? SessionState.Authenticated
-            ?: return Result.failure(IllegalStateException("未登录"))
+            ?: return Result.failure(IllegalStateException(moviePilotCoreText("未登录")))
         val payload = buildJsonObject {
             put("server", server)
             put("item_id", itemId)
@@ -8080,10 +8080,10 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         }
         val response = authedRequest(listOf("mediaserver", "played"), method = "POST",
             body = payload.toString(), expectedSession = auth).getOrElse { return Result.failure(it) }
-        if (_session.value != auth) return Result.failure(IllegalStateException("请求所属会话已切换"))
+        if (_session.value != auth) return Result.failure(IllegalStateException(moviePilotCoreText("请求所属会话已切换")))
         val receipt = runCatching { json.parseToJsonElement(response.body).asObj() }.getOrNull()
         if (response.status !in 200..299 || receipt?.strictBoolean("success") != true || receipt.strictBoolean("data") != played) {
-            return Result.failure(IllegalStateException(parseApiErrorDetail(response.body) ?: "服务器未确认修改已播放状态"))
+            return Result.failure(IllegalStateException(parseApiErrorDetail(response.body) ?: moviePilotCoreText("服务器未确认修改已播放状态")))
         }
         _watchStateChanges.tryEmit(server to itemId)
         return Result.success(Unit)
@@ -8609,7 +8609,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             val su = so.str("url")?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
             MediaStreamSubtitleDto(
                 subtitleId = so.str("subtitle_id") ?: so.str("id").orEmpty(),
-                title = so.str("title") ?: so.str("display_title") ?: so.str("language") ?: "外挂字幕",
+                title = so.str("title") ?: so.str("display_title") ?: so.str("language") ?: moviePilotCoreText("外挂字幕"),
                 language = so.str("language").orEmpty(),
                 url = resolveSameOriginUrl(auth.serverUrl, su),
             )
@@ -8929,7 +8929,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             return Result.failure(it)
         }
         if (resp.status !in 200..299) {
-            val err = parseApiErrorDetail(resp.body) ?: "加载媒体服务器绑定状态失败 (HTTP ${resp.status})"
+            val err = parseApiErrorDetail(resp.body) ?: moviePilotCoreText("加载媒体服务器绑定状态失败 (HTTP %@)", resp.status)
             return Result.failure(IllegalStateException(err))
         }
         val arr = extractArray(resp.body)
@@ -8961,13 +8961,13 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             body = "{${fields.joinToString(",")}}",
         ).getOrElse { return Result.failure(it) }
         if (resp.status !in 200..299) {
-            val err = parseApiErrorDetail(resp.body) ?: "媒体服务器账号验证失败，请检查凭据"
+            val err = parseApiErrorDetail(resp.body) ?: moviePilotCoreText("媒体服务器账号验证失败，请检查凭据")
             return Result.failure(IllegalStateException(err))
         }
         val obj = extractObject(resp.body)
-            ?: return Result.failure(IllegalStateException("绑定响应格式异常"))
+            ?: return Result.failure(IllegalStateException(moviePilotCoreText("绑定响应格式异常")))
         val dto = parseMediaServerAccountBinding(obj)
-            ?: return Result.failure(IllegalStateException("绑定响应缺少服务器标识"))
+            ?: return Result.failure(IllegalStateException(moviePilotCoreText("绑定响应缺少服务器标识")))
         return Result.success(dto)
     }
 
@@ -8975,18 +8975,18 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     suspend fun unbindMediaServerAccount(server: String): Result<String> {
         val clean = server.trim()
         if (clean.isEmpty() || clean == "." || clean == ".." || '/' in clean || '\\' in clean) {
-            return Result.failure(IllegalArgumentException("媒体服务器名称格式无效"))
+            return Result.failure(IllegalArgumentException(moviePilotCoreText("媒体服务器名称格式无效")))
         }
         val resp = authedRequest(
             segments = listOf("mediaserver", "account-bindings", clean),
             method = "DELETE",
         ).getOrElse { return Result.failure(it) }
         if (resp.status !in 200..299) {
-            val err = parseApiErrorDetail(resp.body) ?: "解绑媒体服务器账号失败"
+            val err = parseApiErrorDetail(resp.body) ?: moviePilotCoreText("解绑媒体服务器账号失败")
             return Result.failure(IllegalStateException(err))
         }
         val msg = runCatching { json.parseToJsonElement(resp.body).asObj()?.str("message") }.getOrNull()
-            ?: "已解除账号绑定"
+            ?: moviePilotCoreText("已解除账号绑定")
         return Result.success(msg)
     }
 
@@ -9022,7 +9022,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         expectedSession: PluginFormSessionSnapshot? = capturePluginFormSession(),
     ): Pair<Boolean, String> {
         currentCoroutineContext().ensureActive()
-        val auth = synchronized(sessionLock) { pluginFormAuth(expectedSession) } ?: return false to "页面会话已失效，请重新打开插件"
+        val auth = synchronized(sessionLock) { pluginFormAuth(expectedSession) } ?: return false to moviePilotCoreText("页面会话已失效，请重新打开插件")
         val cleanApi = api.trim()
         val targetUrl = when {
             cleanApi.startsWith("http://") || cleanApi.startsWith("https://") -> {
@@ -9045,11 +9045,11 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             throw cancelled
         } catch (_: Exception) {
             currentCoroutineContext().ensureActive()
-            return false to "请求失败"
+            return false to moviePilotCoreText("请求失败")
         }
         currentCoroutineContext().ensureActive()
         return synchronized(sessionLock) {
-            if (pluginFormAuth(expectedSession) == null) return@synchronized false to "页面会话已失效，请重新打开插件"
+            if (pluginFormAuth(expectedSession) == null) return@synchronized false to moviePilotCoreText("页面会话已失效，请重新打开插件")
             val receipt = pluginActionReceipt(resp.status, resp.body)
             if (receipt.first) invalidateInstalledPluginListLocked(expectedSession)
             receipt
@@ -9256,10 +9256,10 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             override suspend fun stop(sessionId: String): Boolean {
                 val data = agentConversationData(
                     agentConversationRequest(snapshot, listOf("sessions", sessionId, "stop"), "POST"),
-                ) as? JsonObject ?: error("停止结果格式无效")
-                val stopped = data["stopped"] as? JsonPrimitive ?: error("停止结果格式无效")
-                if (stopped.isString) error("停止结果格式无效")
-                return stopped.booleanOrNull ?: error("停止结果格式无效")
+                ) as? JsonObject ?: error(moviePilotCoreText("停止结果格式无效"))
+                val stopped = data["stopped"] as? JsonPrimitive ?: error(moviePilotCoreText("停止结果格式无效"))
+                if (stopped.isString) error(moviePilotCoreText("停止结果格式无效"))
+                return stopped.booleanOrNull ?: error(moviePilotCoreText("停止结果格式无效"))
             }
 
             /** 首次发送前固定凭据和认证回调，帧交付前拒绝跨认证代次结果。 */
@@ -9308,7 +9308,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         val auth = agentConversationAuth(snapshot) ?: throw CancellationException(moviePilotCoreText("Agent 认证资格已撤销"))
         val onAuthFailure: () -> Unit = {
             synchronized(sessionLock) {
-                if (agentConversationAuth(snapshot) != null) logout("登录状态已过期，请重新登录")
+                if (agentConversationAuth(snapshot) != null) logout(moviePilotCoreText("登录状态已过期，请重新登录"))
             }
         }
         Triple(auth, onAuthFailure, transport.captureCookieRequest(auth.serverUrl, auth.token))
@@ -9337,7 +9337,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         if (!isAgentConversationSessionCurrent(snapshot)) throw CancellationException(moviePilotCoreText("Agent 认证资格已撤销"))
         if (versioned && response.headers.entries.singleOrNull {
                 it.key.equals("X-MoviePilot-Agent-History", ignoreCase = true)
-            }?.value != "2") error("智能助手历史版本确认无效")
+            }?.value != "2") error(moviePilotCoreText("智能助手历史版本确认无效"))
         if (response.status !in 200..299 && !(allowNotFound && response.status == 404)) {
             throw AgentConversationHttpFailure(response.status)
         }
@@ -9346,10 +9346,10 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
 
     /** 标准信封必须明确业务成功；错误体不直接展示，避免泄漏服务地址或内部信息。 */
     private fun agentConversationData(response: NativeHttpResponse): JsonElement {
-        val envelope = Json.parseToJsonElement(response.body) as? JsonObject ?: error("智能助手结果格式无效")
-        val success = envelope["success"] as? JsonPrimitive ?: error("智能助手结果格式无效")
-        if (success.isString || success.booleanOrNull != true) error("智能助手请求未成功，请重试")
-        return envelope["data"]?.takeUnless { it == JsonNull } ?: error("智能助手结果缺少数据")
+        val envelope = Json.parseToJsonElement(response.body) as? JsonObject ?: error(moviePilotCoreText("智能助手结果格式无效"))
+        val success = envelope["success"] as? JsonPrimitive ?: error(moviePilotCoreText("智能助手结果格式无效"))
+        if (success.isString || success.booleanOrNull != true) error(moviePilotCoreText("智能助手请求未成功，请重试"))
+        return envelope["data"]?.takeUnless { it == JsonNull } ?: error(moviePilotCoreText("智能助手结果缺少数据"))
     }
 
     /** 读取当前认证可用指令；请求失败明确抛出，页面保留原目录并提示重试。 */
@@ -9358,10 +9358,10 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     ): List<AgentCommandDto> {
         val pinned = snapshot ?: throw CancellationException(moviePilotCoreText("Agent 认证资格已撤销"))
         val data = agentConversationData(agentConversationRequest(pinned, listOf("commands"))) as? JsonArray
-            ?: error("智能助手指令格式无效")
+            ?: error(moviePilotCoreText("智能助手指令格式无效"))
         return data.map { el ->
-            val o = el.asObj() ?: error("智能助手指令格式无效")
-            val cmd = o.str("command") ?: o.str("name") ?: error("智能助手指令格式无效")
+            val o = el.asObj() ?: error(moviePilotCoreText("智能助手指令格式无效"))
+            val cmd = o.str("command") ?: o.str("name") ?: error(moviePilotCoreText("智能助手指令格式无效"))
             AgentCommandDto(command = cmd, description = o.str("description") ?: "")
         }
     }
@@ -9375,13 +9375,13 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         val pinned = snapshot ?: throw CancellationException(moviePilotCoreText("Agent 认证资格已撤销"))
         val data = agentConversationData(agentConversationRequest(
             pinned, listOf("sessions"), query = listOf("page" to page.toString(), "count" to count.toString()),
-        )) as? JsonArray ?: error("会话目录格式无效")
+        )) as? JsonArray ?: error(moviePilotCoreText("会话目录格式无效"))
         return data.map { el ->
-            val o = el.asObj() ?: error("会话目录格式无效")
+            val o = el.asObj() ?: error(moviePilotCoreText("会话目录格式无效"))
             val sid = o.str("session_id") ?: o.str("id") ?: error("会话目录格式无效")
             AgentSessionSummaryDto(
                 sessionId = sid,
-                title = o.str("title")?.takeIf { it.isNotBlank() } ?: "新对话",
+                title = o.str("title")?.takeIf { it.isNotBlank() } ?: moviePilotCoreText("新对话"),
                 updatedAt = o.str("updated_at") ?: o.str("created_at") ?: "",
                 messageCount = o.int("message_count") ?: 0,
                 isProcessing = o.bool("is_processing") ?: false,
@@ -9724,12 +9724,12 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     suspend fun fetchDanmakuConfig(): Result<DanmakuConfigDto> {
         val resp = authedRequest(segments = listOf("danmaku", "config")).getOrElse { return Result.failure(it) }
         if (resp.status == 404) {
-            return Result.failure(IllegalStateException("当前后端版本暂不支持弹幕服务，请先升级 MoviePilot 后端"))
+            return Result.failure(IllegalStateException(moviePilotCoreText("当前后端版本暂不支持弹幕服务，请先升级 MoviePilot 后端")))
         }
         if (resp.status !in 200..299) {
-            return Result.failure(IllegalStateException(extractErrorMessage(resp.body, "读取弹幕服务配置失败")))
+            return Result.failure(IllegalStateException(extractErrorMessage(resp.body, moviePilotCoreText("读取弹幕服务配置失败"))))
         }
-        val obj = extractObject(resp.body) ?: return Result.failure(IllegalStateException("弹幕配置响应格式异常"))
+        val obj = extractObject(resp.body) ?: return Result.failure(IllegalStateException(moviePilotCoreText("弹幕配置响应格式异常")))
         return runCatching { json.decodeFromJsonElement(DanmakuConfigDto.serializer(), obj) }
     }
 
@@ -9741,9 +9741,9 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             body = payloadJson,
         ).getOrElse { return Result.failure(it) }
         if (resp.status !in 200..299) {
-            return Result.failure(IllegalStateException(extractErrorMessage(resp.body, "保存弹幕服务配置失败")))
+            return Result.failure(IllegalStateException(extractErrorMessage(resp.body, moviePilotCoreText("保存弹幕服务配置失败"))))
         }
-        val obj = extractObject(resp.body) ?: return Result.failure(IllegalStateException("弹幕配置响应格式异常"))
+        val obj = extractObject(resp.body) ?: return Result.failure(IllegalStateException(moviePilotCoreText("弹幕配置响应格式异常")))
         return runCatching { json.decodeFromJsonElement(DanmakuConfigDto.serializer(), obj) }
     }
 
@@ -9755,9 +9755,9 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             body = payloadJson,
         ).getOrElse { return Result.failure(it) }
         if (resp.status !in 200..299) {
-            return Result.failure(IllegalStateException(extractErrorMessage(resp.body, "测试弹幕服务连接失败")))
+            return Result.failure(IllegalStateException(extractErrorMessage(resp.body, moviePilotCoreText("测试弹幕服务连接失败"))))
         }
-        val obj = extractObject(resp.body) ?: return Result.failure(IllegalStateException("测试结果格式异常"))
+        val obj = extractObject(resp.body) ?: return Result.failure(IllegalStateException(moviePilotCoreText("测试结果格式异常")))
         return runCatching { json.decodeFromJsonElement(DanmakuConfigTestResultDto.serializer(), obj) }
     }
 
@@ -9768,7 +9768,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             method = "DELETE",
         ).getOrElse { return Result.failure(it) }
         if (resp.status !in 200..299) {
-            return Result.failure(IllegalStateException(extractErrorMessage(resp.body, "清空弹幕缓存失败")))
+            return Result.failure(IllegalStateException(extractErrorMessage(resp.body, moviePilotCoreText("清空弹幕缓存失败"))))
         }
         danmakuCommentsCache.clear()
         val obj = extractObject(resp.body) ?: return Result.success(DanmakuCacheClearResultDto())
@@ -9808,7 +9808,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             body = body,
         ).getOrElse { return Result.failure(it) }
         if (resp.status !in 200..299) {
-            return Result.failure(IllegalStateException(extractErrorMessage(resp.body, "匹配弹幕失败")))
+            return Result.failure(IllegalStateException(extractErrorMessage(resp.body, moviePilotCoreText("匹配弹幕失败"))))
         }
         val obj = extractObject(resp.body) ?: return Result.success(DanmakuMatchResponseDto())
         return runCatching { json.decodeFromJsonElement(DanmakuMatchResponseDto.serializer(), obj) }
@@ -9823,7 +9823,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         val resp = authedRequest(segments = listOf("danmaku", "search"), query = q)
             .getOrElse { return Result.failure(it) }
         if (resp.status !in 200..299) {
-            return Result.failure(IllegalStateException(extractErrorMessage(resp.body, "搜索弹幕剧集失败")))
+            return Result.failure(IllegalStateException(extractErrorMessage(resp.body, moviePilotCoreText("搜索弹幕剧集失败"))))
         }
         val arr = extractArray(resp.body) ?: return Result.success(emptyList())
         return runCatching {
@@ -9838,9 +9838,9 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         val resp = authedRequest(segments = listOf("danmaku", "bangumi", animeId.toString()))
             .getOrElse { return Result.failure(it) }
         if (resp.status !in 200..299) {
-            return Result.failure(IllegalStateException(extractErrorMessage(resp.body, "获取分集列表失败")))
+            return Result.failure(IllegalStateException(extractErrorMessage(resp.body, moviePilotCoreText("获取分集列表失败"))))
         }
-        val obj = extractObject(resp.body) ?: return Result.failure(IllegalStateException("分集目录响应异常"))
+        val obj = extractObject(resp.body) ?: return Result.failure(IllegalStateException(moviePilotCoreText("分集目录响应异常")))
         return runCatching { json.decodeFromJsonElement(DanmakuBangumiDto.serializer(), obj) }
     }
 
@@ -9858,7 +9858,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             return Result.success(DanmakuCommentsRawDto(rawJson = cached.second, etag = cached.first, fromCache = true))
         }
         if (resp.status !in 200..299) {
-            return Result.failure(IllegalStateException(extractErrorMessage(resp.body, "拉取弹幕失败")))
+            return Result.failure(IllegalStateException(extractErrorMessage(resp.body, moviePilotCoreText("拉取弹幕失败"))))
         }
         val etag = resp.headers.entries.firstOrNull { it.key.equals("ETag", ignoreCase = true) }?.value
         if (!etag.isNullOrBlank()) {
@@ -9899,7 +9899,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             body = body,
         ).getOrElse { return Result.failure(it) }
         if (resp.status !in 200..299) {
-            return Result.failure(IllegalStateException(extractErrorMessage(resp.body, "保存弹幕绑定失败")))
+            return Result.failure(IllegalStateException(extractErrorMessage(resp.body, moviePilotCoreText("保存弹幕绑定失败"))))
         }
         val obj = extractObject(resp.body) ?: return Result.success(
             DanmakuEpisodeCandidateDto(episodeId = episodeId, animeId = animeId, animeTitle = animeTitle, episodeTitle = episodeTitle, shiftMs = shiftMs),
@@ -9928,7 +9928,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             query = q,
         ).getOrElse { return Result.failure(it) }
         if (resp.status !in 200..299) {
-            return Result.failure(IllegalStateException(extractErrorMessage(resp.body, "解除弹幕绑定失败")))
+            return Result.failure(IllegalStateException(extractErrorMessage(resp.body, moviePilotCoreText("解除弹幕绑定失败"))))
         }
         return Result.success(true)
     }
@@ -10000,12 +10000,12 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         }
 
         private val TMDB_GENRE_ID_TO_ZH = mapOf(
-            28 to "动作", 12 to "冒险", 16 to "动画", 35 to "喜剧", 80 to "犯罪",
-            99 to "纪录", 18 to "剧情", 10751 to "家庭", 14 to "奇幻", 36 to "历史",
-            27 to "恐怖", 10402 to "音乐", 9648 to "悬疑", 10749 to "爱情", 878 to "科幻",
-            10770 to "电视电影", 53 to "惊悚", 10752 to "战争", 37 to "西部",
-            10759 to "动作冒险", 10762 to "儿童", 10763 to "新闻", 10764 to "真人秀",
-            10765 to "科幻奇幻", 10766 to "肥皂剧", 10767 to "脱口秀", 10768 to "战争政治",
+            28 to "动作", 12 to moviePilotCoreText("冒险"), 16 to "动画", 35 to "喜剧", 80 to "犯罪",
+            99 to moviePilotCoreText("纪录"), 18 to "剧情", 10751 to moviePilotCoreText("家庭"), 14 to "奇幻", 36 to moviePilotCoreText("历史"),
+            27 to moviePilotCoreText("恐怖"), 10402 to "音乐", 9648 to "悬疑", 10749 to moviePilotCoreText("爱情"), 878 to "科幻",
+            10770 to moviePilotCoreText("电视电影"), 53 to moviePilotCoreText("惊悚"), 10752 to moviePilotCoreText("战争"), 37 to moviePilotCoreText("西部"),
+            10759 to moviePilotCoreText("动作冒险"), 10762 to moviePilotCoreText("儿童"), 10763 to moviePilotCoreText("新闻"), 10764 to moviePilotCoreText("真人秀"),
+            10765 to moviePilotCoreText("科幻奇幻"), 10766 to moviePilotCoreText("肥皂剧"), 10767 to moviePilotCoreText("脱口秀"), 10768 to moviePilotCoreText("战争政治"),
         )
 
         /** 各分区只提供 TMDB 对应该媒体类别的类型，并沿用已有中文名称。 */
