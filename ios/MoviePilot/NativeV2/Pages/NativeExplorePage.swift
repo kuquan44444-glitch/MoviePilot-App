@@ -899,11 +899,13 @@ private struct NativeExtraDiscoverSource: Decodable, Sendable, Identifiable {
   init(from decoder: Decoder) throws {
     let container = try decoder.container(keyedBy: CodingKeys.self)
     name = try container.decode(String.self, forKey: .name)
-    nameLabel =
-      ((try? container.decodeIfPresent(String.self, forKey: .label)) ?? nil)
-      ?? ((try? container.decodeIfPresent(String.self, forKey: .nameI18n)) ?? nil)
-    prefix = ((try? container.decodeIfPresent(String.self, forKey: .prefix)) ?? nil) ?? ""
-    apiPath = ((try? container.decodeIfPresent(String.self, forKey: .apiPath)) ?? nil) ?? ""
+    let labelValue: String? = try? container.decodeIfPresent(String.self, forKey: .label)
+    let nameI18nValue: String? = try? container.decodeIfPresent(String.self, forKey: .nameI18n)
+    nameLabel = labelValue ?? nameI18nValue
+    let prefixValue: String? = try? container.decodeIfPresent(String.self, forKey: .prefix)
+    prefix = prefixValue ?? ""
+    let apiPathValue: String? = try? container.decodeIfPresent(String.self, forKey: .apiPath)
+    apiPath = apiPathValue ?? ""
     type = try? container.decodeIfPresent(String.self, forKey: .type)
   }
 }

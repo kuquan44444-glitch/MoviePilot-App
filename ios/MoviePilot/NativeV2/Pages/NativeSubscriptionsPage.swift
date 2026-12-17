@@ -3055,23 +3055,23 @@ private struct NativeSubscribeHistoryItem: Decodable, Sendable, Identifiable {
     name = (try? c.decode(String.self, forKey: .name)) ?? ""
     year = try? c.decodeIfPresent(String.self, forKey: .year)
     type = try? c.decodeIfPresent(String.self, forKey: .type)
-    typeLabel =
-      ((try? c.decodeIfPresent(String.self, forKey: .typeLabel)) ?? nil)
-      ?? ((try? c.decodeIfPresent(String.self, forKey: .mediaTypeLabel)) ?? nil)
-      ?? ((try? c.decodeIfPresent(String.self, forKey: .typeI18n)) ?? nil)
-      ?? ((try? c.decodeIfPresent(String.self, forKey: .mediaTypeI18n)) ?? nil)
-    stateLabel =
-      ((try? c.decodeIfPresent(String.self, forKey: .stateLabel)) ?? nil)
-      ?? ((try? c.decodeIfPresent(String.self, forKey: .stateI18n)) ?? nil)
-    statusNoteLabel =
-      ((try? c.decodeIfPresent(String.self, forKey: .statusNoteLabel)) ?? nil)
-      ?? ((try? c.decodeIfPresent(String.self, forKey: .statusNoteI18n)) ?? nil)
-    progressLabel =
-      ((try? c.decodeIfPresent(String.self, forKey: .progressLabel)) ?? nil)
-      ?? ((try? c.decodeIfPresent(String.self, forKey: .progressI18n)) ?? nil)
-    releaseDateLabel =
-      ((try? c.decodeIfPresent(String.self, forKey: .releaseDateLabel)) ?? nil)
-      ?? ((try? c.decodeIfPresent(String.self, forKey: .releaseDateI18n)) ?? nil)
+    let typeLabelValue: String? = try? c.decodeIfPresent(String.self, forKey: .typeLabel)
+    let mediaTypeLabelValue: String? = try? c.decodeIfPresent(String.self, forKey: .mediaTypeLabel)
+    let typeI18nValue: String? = try? c.decodeIfPresent(String.self, forKey: .typeI18n)
+    let mediaTypeI18nValue: String? = try? c.decodeIfPresent(String.self, forKey: .mediaTypeI18n)
+    typeLabel = typeLabelValue ?? mediaTypeLabelValue ?? typeI18nValue ?? mediaTypeI18nValue
+    let stateLabelValue: String? = try? c.decodeIfPresent(String.self, forKey: .stateLabel)
+    let stateI18nValue: String? = try? c.decodeIfPresent(String.self, forKey: .stateI18n)
+    stateLabel = stateLabelValue ?? stateI18nValue
+    let statusNoteLabelValue: String? = try? c.decodeIfPresent(String.self, forKey: .statusNoteLabel)
+    let statusNoteI18nValue: String? = try? c.decodeIfPresent(String.self, forKey: .statusNoteI18n)
+    statusNoteLabel = statusNoteLabelValue ?? statusNoteI18nValue
+    let progressLabelValue: String? = try? c.decodeIfPresent(String.self, forKey: .progressLabel)
+    let progressI18nValue: String? = try? c.decodeIfPresent(String.self, forKey: .progressI18n)
+    progressLabel = progressLabelValue ?? progressI18nValue
+    let releaseDateLabelValue: String? = try? c.decodeIfPresent(String.self, forKey: .releaseDateLabel)
+    let releaseDateI18nValue: String? = try? c.decodeIfPresent(String.self, forKey: .releaseDateI18n)
+    releaseDateLabel = releaseDateLabelValue ?? releaseDateI18nValue
     musicType = try? c.decodeIfPresent(String.self, forKey: .musicType)
     totalTracks = try? c.decodeIfPresent(Int.self, forKey: .totalTracks)
     season = try? c.decodeIfPresent(Int.self, forKey: .season)

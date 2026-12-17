@@ -132,10 +132,10 @@ public struct MediaNamedTag: Decodable, Equatable, Sendable {
     }
     let container = try decoder.container(keyedBy: CodingKeys.self)
     self.name = try container.decodeIfPresent(String.self, forKey: .name)
-    self.label =
-      ((try? container.decodeIfPresent(String.self, forKey: .label)) ?? nil)
-      ?? ((try? container.decodeIfPresent(String.self, forKey: .nameI18n)) ?? nil)
-      ?? ((try? container.decodeIfPresent(String.self, forKey: .labelI18n)) ?? nil)
+    let labelValue: String? = try? container.decodeIfPresent(String.self, forKey: .label)
+    let nameI18nValue: String? = try? container.decodeIfPresent(String.self, forKey: .nameI18n)
+    let labelI18nValue: String? = try? container.decodeIfPresent(String.self, forKey: .labelI18n)
+    self.label = labelValue ?? nameI18nValue ?? labelI18nValue
   }
 
   private enum CodingKeys: String, CodingKey {
