@@ -171,7 +171,7 @@ struct MoviePilotPluginConfiguration: WidgetConfigurationIntent {
   static let description = IntentDescription("选择已在 App 中启用的服务与插件桌面小组件。")
 
   @Parameter(title: L10n.text("服务")) var account: WidgetAccountEntity?
-  @Parameter(title: "插件小组件", optionsProvider: PluginWidgetOptionsProvider())
+  @Parameter(title: L10n.text("插件小组件"), optionsProvider: PluginWidgetOptionsProvider())
   var widget: PluginWidgetSelectionEntity?
 }
 
@@ -180,7 +180,7 @@ struct NowPlayingControlIntent: AppIntent {
   static let title: LocalizedStringResource = "控制插件音频播放"
   static let description = IntentDescription("向正在运行的音频插件发送播放、切歌或喜欢指令。")
 
-  @Parameter(title: "指令") var command: String
+  @Parameter(title: L10n.text("指令")) var command: String
   @Parameter(title: L10n.text("插件标识")) var pluginId: String
 
   /// 供系统序列化的默认空构造器。
@@ -214,8 +214,8 @@ struct PluginWidgetActionIntent: AppIntent {
   static let description = IntentDescription("向目标插件派发桌面小组件自定义按钮动作。")
 
   @Parameter(title: L10n.text("插件标识")) var pluginId: String
-  @Parameter(title: "小组件键") var widgetKey: String
-  @Parameter(title: "动作标识") var actionId: String
+  @Parameter(title: L10n.text("小组件键")) var widgetKey: String
+  @Parameter(title: L10n.text("动作标识")) var actionId: String
 
   /// 供系统序列化的默认构造器。
   init() {

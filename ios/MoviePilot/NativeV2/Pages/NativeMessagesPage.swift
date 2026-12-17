@@ -249,7 +249,7 @@ struct NativeMessagesPage: View {
   private var failureCard: some View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
-        Label("暂时无法载入消息中心", systemImage: "exclamationmark.triangle").font(.headline)
+        Label(L10n.text("暂时无法载入消息中心"), systemImage: "exclamationmark.triangle").font(.headline)
         Button(L10n.text("重试")) { attempt += 1 }
           .frame(minHeight: 44)
           .accessibilityIdentifier("native-messages-retry")

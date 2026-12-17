@@ -106,7 +106,7 @@ final class PluginScanCameraDriver: @unchecked Sendable {
       case .completed(let value, let nativeFormat):
         do {
           guard let format = PluginAVCaptureScanBackend.format(nativeFormat) else {
-            throw PluginDeviceScanFailure("SCAN_FAILED", 500, "扫码系统返回未知格式")
+            throw PluginDeviceScanFailure("SCAN_FAILED", 500, L10n.text("扫码系统返回未知格式"))
           }
           emit(.result(try .completed(value: value, format: format.rawValue)))
         } catch { emit(.failure(Self.failure(error))) }
@@ -207,16 +207,16 @@ final class PluginAVCaptureScanBackend: NSObject, PluginScanCaptureBackend,
     defer { session.commitConfiguration() }
     let input = try makeInput()
     guard session.canAddInput(input) else {
-      throw PluginDeviceScanFailure("SCAN_FAILED", 500, "无法配置扫码相机输入")
+      throw PluginDeviceScanFailure("SCAN_FAILED", 500, L10n.text("无法配置扫码相机输入"))
     }
     session.addInput(input)
     guard session.canAddOutput(output) else {
-      throw PluginDeviceScanFailure("SCAN_FAILED", 500, "无法配置扫码识别输出")
+      throw PluginDeviceScanFailure("SCAN_FAILED", 500, L10n.text("无法配置扫码识别输出"))
     }
     session.addOutput(output)
     let enabled = Self.enabledTypes(output.availableMetadataObjectTypes)
     guard !enabled.isEmpty else {
-      throw PluginDeviceScanFailure("UNSUPPORTED", 501, "相机没有可用扫码格式")
+      throw PluginDeviceScanFailure("UNSUPPORTED", 501, L10n.text("相机没有可用扫码格式"))
     }
     output.setMetadataObjectsDelegate(self, queue: queue)
     output.metadataObjectTypes = enabled
@@ -231,10 +231,10 @@ final class PluginAVCaptureScanBackend: NSObject, PluginScanCaptureBackend,
   func start() throws {
     session.startRunning()
     guard !session.isInterrupted else {
-      throw PluginDeviceScanFailure("SCAN_INTERRUPTED", 409, "扫码相机受到系统中断")
+      throw PluginDeviceScanFailure("SCAN_INTERRUPTED", 409, L10n.text("扫码相机受到系统中断"))
     }
     guard session.isRunning else {
-      throw PluginDeviceScanFailure("SCAN_FAILED", 500, "无法启动扫码相机")
+      throw PluginDeviceScanFailure("SCAN_FAILED", 500, L10n.text("无法启动扫码相机"))
     }
   }
 
