@@ -5494,28 +5494,41 @@
     <string name="mp_webhook_d84118f6" formatted="false">Webhook mặc định</string>
     <string name="mp_webpush_e68d0d97" formatted="false">WebPush không cần tham số kết nối bổ sung, sau khi tạo có thể cấu hình quy tắc gửi sự kiện trong “Quản lý thông báo”.</string>
     <string name="mp_websocket_0d32d879" formatted="false">Địa chỉ WebSocket</string>
+    <string name="mp_widget_08b226b6" formatted="false">Gửi hành động nút tùy chỉnh của widget tới plugin đích.</string>
     <string name="mp_widget_163aec91" formatted="false">Nội dung</string>
     <string name="mp_widget_273926ce" formatted="false">Hiển thị tên media</string>
     <string name="mp_widget_30a71d31" formatted="false">Xem tốc độ tải xuống, tải lên và trạng thái chỉ đọc trên màn hình khóa.</string>
+    <string name="mp_widget_322ca384" formatted="false">Điều khiển phát âm thanh plugin</string>
     <string name="mp_widget_3d20ab8c" formatted="false">Xem tổng quan dịch vụ, tải xuống, nội dung mới vào thư viện và đăng ký theo dõi.</string>
     <string name="mp_widget_4b81846f" formatted="false">Dịch vụ</string>
     <string name="mp_widget_5319af76" formatted="false">Đăng ký theo dõi</string>
     <string name="mp_widget_55ab70bb" formatted="false">Thẻ plugin</string>
     <string name="mp_widget_5fc9c548" formatted="false">Tạm thời chưa có âm thanh đang phát</string>
+    <string name="mp_widget_659245a2" formatted="false">Xem âm thanh plugin đang phát, ảnh bìa album và lời bài hát, kèm điều khiển phát nhanh.</string>
     <string name="mp_widget_66c5aa72" formatted="false">Đăng ký theo dõi phim truyền hình</string>
+    <string name="mp_widget_7b5c6c04" formatted="false">Ghim chỉ số trực tiếp, danh sách hoặc thẻ tương tác tùy chỉnh của plugin đã bật lên màn hình chính.</string>
     <string name="mp_widget_83dc943e" formatted="false">Tổng quan hệ thống</string>
     <string name="mp_widget_84c5f125" formatted="false">Đăng ký theo dõi nhạc</string>
+    <string name="mp_widget_89848aa7" formatted="false">Gửi lệnh phát, chuyển bài hoặc thích tới plugin âm thanh đang chạy.</string>
+    <string name="mp_widget_8edb1267" formatted="false">Lệnh</string>
+    <string name="mp_widget_8f534407" formatted="false">Widget plugin</string>
     <string name="mp_widget_9203b76d" formatted="false">Đăng ký theo dõi phim điện ảnh</string>
+    <string name="mp_widget_93ac3fd0" formatted="false">Khóa widget</string>
     <string name="mp_widget_943d096c" formatted="false">Hiển thị trên màn hình chính ảnh bìa âm thanh plugin, lời đồng bộ và điều khiển phát.</string>
+    <string name="mp_widget_9679d904" formatted="false">Định danh hành động</string>
+    <string name="mp_widget_976b1bb2" formatted="false">Kích hoạt hành động widget plugin</string>
     <string name="mp_widget_99854c7c" formatted="false">Đang phát</string>
+    <string name="mp_widget_app_5adc650b" formatted="false">Chọn dịch vụ và widget plugin đã bật trong ứng dụng.</string>
     <string name="mp_widget_app_667ee75e" formatted="false">Chọn dịch vụ đã bật trong ứng dụng và nội dung chỉ đọc.</string>
     <string name="mp_widget_c007cc5a" formatted="false">Hiển thị thẻ dữ liệu tùy chỉnh, bảng điều khiển hoặc lối vào nhanh của plugin đã bật.</string>
     <string name="mp_widget_ce52b3cf" formatted="false">Mới vào thư viện gần đây</string>
+    <string name="mp_widget_d63b3ab2" formatted="false">Mã định danh plugin</string>
     <string name="mp_widget_efd9aa2e" formatted="false">Trạng thái tải xuống</string>
     <string name="mp_widget_moviepilot_00c24418" formatted="false">Widget MoviePilot</string>
     <string name="mp_widget_moviepilot_51eb4e44" formatted="false">MoviePilot đang phát</string>
     <string name="mp_widget_moviepilot_a0cfe3e6" formatted="false">Trạng thái MoviePilot</string>
     <string name="mp_widget_moviepilot_c6f24b55" formatted="false">Plugin MoviePilot</string>
+    <string name="mp_widget_moviepilot_c7736dac" formatted="false">Widget plugin MoviePilot</string>
     <string name="mp_withrelated_true_fa786ccb" formatted="false">Thêm withRelated=true khi tải bình luận chạy</string>
     <string name="mp_workmanager_c578a828" formatted="false">Sau khi chuyển xuống nền sẽ không còn thông báo thường trực; đồng bộ tin nhắn do WorkManager dự phòng tần suất thấp</string>
     <string name="mp_x_plex_token_70c2bbd2" formatted="false">Dán X-Plex-Token</string>

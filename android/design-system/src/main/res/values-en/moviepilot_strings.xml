@@ -5494,28 +5494,41 @@
     <string name="mp_webhook_d84118f6" formatted="false">Webhook default</string>
     <string name="mp_webpush_e68d0d97" formatted="false">WebPush needs no extra connection parameters; after creating it, configure event delivery rules in Notification Management.</string>
     <string name="mp_websocket_0d32d879" formatted="false">WebSocket address</string>
+    <string name="mp_widget_08b226b6" formatted="false">Dispatch a custom widget button action to the target plugin.</string>
     <string name="mp_widget_163aec91" formatted="false">Content</string>
     <string name="mp_widget_273926ce" formatted="false">Show media names</string>
     <string name="mp_widget_30a71d31" formatted="false">View download and upload speeds and read-only status on the Lock Screen.</string>
+    <string name="mp_widget_322ca384" formatted="false">Control Plugin Audio Playback</string>
     <string name="mp_widget_3d20ab8c" formatted="false">View the server overview, downloads, recent imports and subscriptions.</string>
     <string name="mp_widget_4b81846f" formatted="false">Server</string>
     <string name="mp_widget_5319af76" formatted="false">Subscriptions</string>
     <string name="mp_widget_55ab70bb" formatted="false">Plugin card</string>
     <string name="mp_widget_5fc9c548" formatted="false">No active audio playback</string>
+    <string name="mp_widget_659245a2" formatted="false">View the playing plugin audio, album cover, and lyrics, with quick playback controls.</string>
     <string name="mp_widget_66c5aa72" formatted="false">TV subscriptions</string>
+    <string name="mp_widget_7b5c6c04" formatted="false">Pin live metrics, lists, or custom interactive cards from enabled plugins to your Home Screen.</string>
     <string name="mp_widget_83dc943e" formatted="false">System overview</string>
     <string name="mp_widget_84c5f125" formatted="false">Music subscriptions</string>
+    <string name="mp_widget_89848aa7" formatted="false">Send play, skip, or like commands to the running audio plugin.</string>
+    <string name="mp_widget_8edb1267" formatted="false">Command</string>
+    <string name="mp_widget_8f534407" formatted="false">Plugin widget</string>
     <string name="mp_widget_9203b76d" formatted="false">Movie subscriptions</string>
+    <string name="mp_widget_93ac3fd0" formatted="false">Widget key</string>
     <string name="mp_widget_943d096c" formatted="false">Show plugin audio artwork, synced lyrics, and playback controls.</string>
+    <string name="mp_widget_9679d904" formatted="false">Action identifier</string>
+    <string name="mp_widget_976b1bb2" formatted="false">Trigger Plugin Widget Action</string>
     <string name="mp_widget_99854c7c" formatted="false">Now playing</string>
+    <string name="mp_widget_app_5adc650b" formatted="false">Choose a service and plugin widget enabled in the app.</string>
     <string name="mp_widget_app_667ee75e" formatted="false">Choose a server enabled in the App and its read-only content.</string>
     <string name="mp_widget_c007cc5a" formatted="false">Show custom data cards, dashboards, or shortcuts from enabled plugins.</string>
     <string name="mp_widget_ce52b3cf" formatted="false">Recent imports</string>
+    <string name="mp_widget_d63b3ab2" formatted="false">Plugin ID</string>
     <string name="mp_widget_efd9aa2e" formatted="false">Download status</string>
     <string name="mp_widget_moviepilot_00c24418" formatted="false">MoviePilot widgets</string>
     <string name="mp_widget_moviepilot_51eb4e44" formatted="false">MoviePilot Now Playing</string>
     <string name="mp_widget_moviepilot_a0cfe3e6" formatted="false">MoviePilot Status</string>
     <string name="mp_widget_moviepilot_c6f24b55" formatted="false">MoviePilot Plugin</string>
+    <string name="mp_widget_moviepilot_c7736dac" formatted="false">MoviePilot Plugin Widget</string>
     <string name="mp_withrelated_true_fa786ccb" formatted="false">Append withRelated=true when fetching danmaku</string>
     <string name="mp_workmanager_c578a828" formatted="false">WorkManager syncs messages periodically in the background.</string>
     <string name="mp_x_plex_token_70c2bbd2" formatted="false">Paste X-Plex-Token</string>
