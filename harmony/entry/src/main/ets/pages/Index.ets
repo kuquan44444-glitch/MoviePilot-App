@@ -15,7 +15,8 @@ import {
   HarmonyMediaZoomStore,
   PlaybackPreferencesStore,
   mpPrimaryText,
-  clearEntityLogoCache
+  clearEntityLogoCache,
+  harmonyText
 } from '@moviepilot/design_system';
 import {
   AudioStateListener,
@@ -204,7 +205,7 @@ struct Index {
         this.getUIContext().showAlertDialog({
           title: '卡片隐私状态清理失败',
           message: '卡片隐私状态清理未全部确认。请重试退出；持续失败时请移除桌面卡片并清除应用数据。',
-          primaryButton: { value: '知道了', action: () => {} }
+          primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '知道了'), action: () => {} }
         });
       });
     }
@@ -971,11 +972,11 @@ struct Index {
           message: '当前正使用移动数据网络，在线播放音视频可能消耗较多流量，是否继续播放？',
           autoCancel: true,
           primaryButton: {
-            value: '取消',
+            value: harmonyText(this.locale, this.getUIContext(), '取消'),
             action: () => {}
           },
           secondaryButton: {
-            value: '继续播放',
+            value: harmonyText(this.locale, this.getUIContext(), '继续播放'),
             fontColor: this.accentHex,
             action: () => {
               this.commitPlayMedia(req);

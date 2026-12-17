@@ -1893,6 +1893,8 @@ if(!window.MoviePilotNative&&window.__mpHarmonyChromeHost){
  */
 @Component
 export struct NativePluginHostView {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
+
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @Prop pluginName: string = '';
@@ -2143,7 +2145,7 @@ export struct NativePluginHostView {
                       onTap: () => this.setDraftValue(field.modelKey, '*/15 * * * *')
                     })
                     NativeAdaptivePill({
-                      title: '每小时',
+                      title: harmonyText(this.locale, this.getUIContext(), '每小时'),
                       selected: String(this.draftModel[field.modelKey ?? ''] ?? '') === '0 * * * *',
                       onTap: () => this.setDraftValue(field.modelKey, '0 * * * *')
                     })

@@ -2,7 +2,9 @@ import { webview } from '@kit.ArkWeb';
 import { http } from '@kit.NetworkKit';
 import { common } from '@kit.AbilityKit';
 import { RustCoreBridge } from '@moviepilot/core_rust_bridge';
-import { HarmonyAppearanceStore, HarmonyThemeColors, mpPrimaryText, mpSecondaryText } from '@moviepilot/design_system';
+import { HarmonyAppearanceStore, HarmonyThemeColors, mpPrimaryText, mpSecondaryText,
+  harmonyText
+} from '@moviepilot/design_system';
 import {
   HarmonyPluginBridgeJsProxy,
   HarmonyPluginConfirmSpec,
@@ -665,7 +667,7 @@ export struct HarmonyLocalPluginShellView {
 
       if (this.errorMessage.length > 0) {
         Column({ space: 12 }) {
-          Text('本地运行时加载插件失败')
+          Text(harmonyText(this.locale, this.getUIContext(), '本地运行时加载插件失败'))
             .fontSize(16)
             .fontWeight(FontWeight.Bold)
             .fontColor(mpPrimaryText(this.isDark))
@@ -674,7 +676,7 @@ export struct HarmonyLocalPluginShellView {
             .fontColor(mpSecondaryText(this.isDark))
             .textAlign(TextAlign.Center)
           Row({ space: 12 }) {
-            Button('重新加载')
+            Button(harmonyText(this.locale, this.getUIContext(), '重新加载'))
               .backgroundColor(this.accentHex)
               .fontColor('#FFFFFF')
               .onClick(() => {
@@ -686,14 +688,14 @@ export struct HarmonyLocalPluginShellView {
                   // ignore
                 }
               })
-            Button('用兼容网页容器打开')
+            Button(harmonyText(this.locale, this.getUIContext(), '用兼容网页容器打开'))
               .backgroundColor(HarmonyThemeColors.card(this.isDark, this.paletteId))
               .fontColor(mpPrimaryText(this.isDark))
               .onClick(() => {
                 this.onFallbackToLegacy();
               })
           }
-          Button('返回上一页')
+          Button(harmonyText(this.locale, this.getUIContext(), '返回上一页'))
             .backgroundColor(Color.Transparent)
             .fontColor(mpSecondaryText(this.isDark))
             .fontSize(13)
@@ -713,7 +715,7 @@ export struct HarmonyLocalPluginShellView {
             .width(32)
             .height(32)
             .color(this.accentHex)
-          Text('正在启动本地插件运行时…')
+          Text(harmonyText(this.locale, this.getUIContext(), '正在启动本地插件运行时…'))
             .fontSize(13)
             .fontColor(mpSecondaryText(this.isDark))
         }

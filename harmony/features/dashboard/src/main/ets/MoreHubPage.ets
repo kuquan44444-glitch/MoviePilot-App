@@ -84,7 +84,7 @@ export struct HarmonyMoreHubPage {
             .fontWeight(FontWeight.Bold)
             .fontColor(mpPrimaryText(this.isDark))
             .maxLines(1)
-          Text('多站检索')
+          Text(harmonyText(this.locale, this.getUIContext(), '多站检索'))
             .fontSize(12)
             .fontWeight(FontWeight.Medium)
             .fontColor(HarmonyAppearanceStore.withAlpha(this.accentHex, 'EB'))
@@ -253,7 +253,7 @@ export struct HarmonyMoreHubPage {
   build() {
     Column() {
       HarmonyPageHeader({
-        title: '更多',
+        title: harmonyText(this.locale, this.getUIContext(), '更多'),
         primarySymbol: 'sys.symbol.gearshape',
         primaryAccessibility: '系统设置',
         onPrimaryClick: () => this.onSelectRoute('settings')
@@ -306,7 +306,7 @@ export struct HarmonyMoreHubPage {
           // 3. 底部 3×2 系统工具极简图标坞
           if (this.canAdmin) {
             Column({ space: 10 }) {
-            Text('系统工具')
+            Text(harmonyText(this.locale, this.getUIContext(), '系统工具'))
               .fontSize(13.5)
               .fontWeight(FontWeight.Medium)
               .fontColor(mpSecondaryText(this.isDark))

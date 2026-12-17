@@ -587,12 +587,12 @@ export struct HarmonyDashboardPage {
 
   private transferModeLabel(mode: string): string {
     switch (mode) {
-      case 'link': return '硬链接';
-      case 'softlink': return '软链接';
-      case 'copy': return '复制';
-      case 'move': return '移动';
-      case 'rclone_copy': return 'Rclone 复制';
-      case 'rclone_move': return 'Rclone 移动';
+      case 'link': return harmonyText(this.locale, this.getUIContext(), '硬链接');
+      case 'softlink': return harmonyText(this.locale, this.getUIContext(), '软链接');
+      case 'copy': return harmonyText(this.locale, this.getUIContext(), '复制');
+      case 'move': return harmonyText(this.locale, this.getUIContext(), '移动');
+      case 'rclone_copy': return harmonyText(this.locale, this.getUIContext(), 'Rclone 复制');
+      case 'rclone_move': return harmonyText(this.locale, this.getUIContext(), 'Rclone 移动');
       case 'reflink': return 'Reflink';
       default: return mode;
     }
@@ -648,8 +648,8 @@ export struct HarmonyDashboardPage {
   private schedulerCategoryTint(item: MpSchedulerItem): string {
     if (item.isRunning) { return '#34C759'; }
     const p = item.provider.toLowerCase();
-    if (p.includes('agent') || p.includes('智能')) { return '#AF52DE'; }
-    if (p.includes('workflow') || p.includes('工作流')) { return '#FF9500'; }
+    if (p.includes('agent') || p.includes(harmonyText(this.locale, this.getUIContext(), '智能'))) { return '#AF52DE'; }
+    if (p.includes('workflow') || p.includes(harmonyText(this.locale, this.getUIContext(), '工作流'))) { return '#FF9500'; }
     if (p === '系统' || p === 'system' || p.length === 0) { return this.accentHex; }
     return '#32ADE6';
   }
@@ -865,8 +865,8 @@ export struct HarmonyDashboardPage {
   messagesSheetBuilder() {
     Column({ space: 10 }) {
       HarmonySheetHeader({
-        title: '消息中心',
-        cancelText: '关闭',
+        title: harmonyText(this.locale, this.getUIContext(), '消息中心'),
+        cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
         actionText: this.loadingMessages ? '加载中' : '刷新',
         actionEnabled: !this.loadingMessages,
         onCancel: () => { this.showMessagesSheet = false; },
@@ -980,7 +980,7 @@ export struct HarmonyDashboardPage {
           tintHex: medal.earned ? '#34C759' : '#9AA4B2'
         })
         if (medal.worn || this.community.wornMedalId === medal.id) {
-          NativeAdaptiveBadge({ text: '当前佩戴', tintHex: this.accentHex, filled: true })
+          NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '当前佩戴'), tintHex: this.accentHex, filled: true })
         }
       }.width('100%')
 
@@ -988,7 +988,7 @@ export struct HarmonyDashboardPage {
         CinematicPanel({ panelPadding: 14, cornerRadius: 16 }) {
           Column({ space: 10 }) {
             Row() {
-              Text('晋升里程碑').fontSize(13.5).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
+              Text(harmonyText(this.locale, this.getUIContext(), '晋升里程碑')).fontSize(13.5).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
               Blank()
               Text(medal.earned ? `已达 Tier ${medal.tier}` : '待解锁').fontSize(12).fontColor('#F5C451').fontWeight(FontWeight.Medium)
             }.width('100%')
@@ -1016,7 +1016,7 @@ export struct HarmonyDashboardPage {
 
       CinematicPanel({ panelPadding: 14, cornerRadius: 16 }) {
         Column({ space: 6 }) {
-          Text('解锁条件与贡献记录')
+          Text(harmonyText(this.locale, this.getUIContext(), '解锁条件与贡献记录'))
             .fontSize(13.5).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).width('100%')
           Text(medal.criteria || medal.subtitle)
             .fontSize(12.5).fontColor(mpSecondaryText(this.isDark)).lineHeight(18).width('100%')
@@ -1064,7 +1064,7 @@ export struct HarmonyDashboardPage {
       if (this.selectedMedal) {
         HarmonySheetHeader({
           title: this.selectedMedal.title,
-          cancelText: '关闭',
+          cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
           actionText: this.medalBusy ? '刷新中' : '刷新勋章',
           actionEnabled: !this.medalBusy,
           onCancel: () => { this.showMedalSheet = false; },
@@ -1229,7 +1229,7 @@ export struct HarmonyDashboardPage {
                   .width(30).height(30).borderRadius(10)
                   .backgroundColor(HarmonyAppearanceStore.withAlpha(this.accentHex, this.isDark ? '26' : '18'))
                 }.width('100%')
-                Text('剧集').fontSize(12).fontColor(mpSecondaryText(this.isDark))
+                Text(harmonyText(this.locale, this.getUIContext(), '剧集')).fontSize(12).fontColor(mpSecondaryText(this.isDark))
                 NativeAdaptiveBadge({ text: this.monthlyBadgeText(this.stats.tvMonthly, '自动追更'), tintHex: this.accentHex })
               }.alignItems(HorizontalAlign.Start)
             }
@@ -1245,7 +1245,7 @@ export struct HarmonyDashboardPage {
                   .width(30).height(30).borderRadius(10)
                   .backgroundColor(HarmonyAppearanceStore.withAlpha('#26B8A8', this.isDark ? '26' : '18'))
                 }.width('100%')
-                Text('剧集单集').fontSize(12).fontColor(mpSecondaryText(this.isDark))
+                Text(harmonyText(this.locale, this.getUIContext(), '剧集单集')).fontSize(12).fontColor(mpSecondaryText(this.isDark))
                 NativeAdaptiveBadge({ text: this.monthlyBadgeText(this.stats.episodeMonthly, '已刮削'), tintHex: '#26B8A8' })
               }.alignItems(HorizontalAlign.Start)
             }
@@ -1348,7 +1348,7 @@ export struct HarmonyDashboardPage {
     } else if (modId === 'recent') {
       Column({ space: 10 }) {
         Row() {
-          Text('最近入库').fontSize(18).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
+          Text(harmonyText(this.locale, this.getUIContext(), '最近入库')).fontSize(18).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
           Blank()
           Text(this.visibleRecentImports().length === 0 ? '暂无记录' : `${this.visibleRecentImports().length} 条`)
             .fontSize(12.5)
@@ -1359,7 +1359,7 @@ export struct HarmonyDashboardPage {
           CinematicPanel({ panelPadding: 14, cornerRadius: 18 }) {
             Row({ space: 8 }) {
               SymbolGlyph($r('sys.symbol.folder')).fontSize(16).fontColor([mpSecondaryText(this.isDark)])
-              Text('近期暂无整理入库记录').fontSize(13).fontColor(mpSecondaryText(this.isDark))
+              Text(harmonyText(this.locale, this.getUIContext(), '近期暂无整理入库记录')).fontSize(13).fontColor(mpSecondaryText(this.isDark))
             }.width('100%')
           }
         } else {
@@ -1467,7 +1467,7 @@ export struct HarmonyDashboardPage {
     } else if (modId === 'schedules') {
       Column({ space: 10 }) {
         Row() {
-          Text('后台服务').fontSize(18).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
+          Text(harmonyText(this.locale, this.getUIContext(), '后台服务')).fontSize(18).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
           Blank()
           Text(`${this.schedulers.length > 0 ? this.schedulers.length : this.stats.scheduleCount} 项`)
             .fontSize(12.5)
@@ -1734,6 +1734,8 @@ const HEALTH_STATUS_FILTERS: string[] = ['全部', '异常', '正常', '未启�
  */
 @Component
 export struct HarmonyDiagnosticsPage {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
+
   @StorageProp(MoviePilotRepository.KEY_MUSIC_ENABLE) musicEnabled: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
@@ -1820,11 +1822,11 @@ export struct HarmonyDiagnosticsPage {
   }
 
   private pageTitle(): string {
-    if (this.initialSection === 'check') { return '系统检查'; }
-    if (this.initialSection === 'logs') { return '实时日志'; }
-    if (this.initialSection === 'words') { return '词表'; }
+    if (this.initialSection === 'check') { return harmonyText(this.locale, this.getUIContext(), '系统检查'); }
+    if (this.initialSection === 'logs') { return harmonyText(this.locale, this.getUIContext(), '实时日志'); }
+    if (this.initialSection === 'words') { return harmonyText(this.locale, this.getUIContext(), '词表'); }
     if (this.initialSection === 'recognize') { return '识别和规则'; }
-    if (this.initialSection === 'network') { return '网络测试'; }
+    if (this.initialSection === 'network') { return harmonyText(this.locale, this.getUIContext(), '网络测试'); }
     return (this.loading && this.schedulers.length === 0) ? '定时服务' : `定时服务 (${this.schedulers.length})`;
   }
 
@@ -2240,7 +2242,7 @@ export struct HarmonyDiagnosticsPage {
                 Column({ space: 3 }) {
                   Text(`${this.healthModules.length}`)
                     .fontSize(20).fontWeight(FontWeight.Bold).fontColor(this.accentHex)
-                  Text('总计').fontSize(11).fontWeight(FontWeight.Medium).fontColor(mpSecondaryText(this.isDark))
+                  Text(harmonyText(this.locale, this.getUIContext(), '总计')).fontSize(11).fontWeight(FontWeight.Medium).fontColor(mpSecondaryText(this.isDark))
                 }
                 .layoutWeight(1)
                 .padding({ top: 10, bottom: 10, left: 6, right: 6 })
@@ -2262,7 +2264,7 @@ export struct HarmonyDiagnosticsPage {
                 Column({ space: 3 }) {
                   Text(`${this.healthCountByState('ok')}`)
                     .fontSize(20).fontWeight(FontWeight.Bold).fontColor('#34C759')
-                  Text('正常').fontSize(11).fontWeight(FontWeight.Medium).fontColor(mpSecondaryText(this.isDark))
+                  Text(harmonyText(this.locale, this.getUIContext(), '正常')).fontSize(11).fontWeight(FontWeight.Medium).fontColor(mpSecondaryText(this.isDark))
                 }
                 .layoutWeight(1)
                 .padding({ top: 10, bottom: 10, left: 6, right: 6 })
@@ -2284,7 +2286,7 @@ export struct HarmonyDiagnosticsPage {
                 Column({ space: 3 }) {
                   Text(`${this.healthCountByState('failed')}`)
                     .fontSize(20).fontWeight(FontWeight.Bold).fontColor('#E84855')
-                  Text('异常').fontSize(11).fontWeight(FontWeight.Medium).fontColor(mpSecondaryText(this.isDark))
+                  Text(harmonyText(this.locale, this.getUIContext(), '异常')).fontSize(11).fontWeight(FontWeight.Medium).fontColor(mpSecondaryText(this.isDark))
                 }
                 .layoutWeight(1)
                 .padding({ top: 10, bottom: 10, left: 6, right: 6 })
@@ -2306,7 +2308,7 @@ export struct HarmonyDiagnosticsPage {
                 Column({ space: 3 }) {
                   Text(`${this.healthCountByState('disabled')}`)
                     .fontSize(20).fontWeight(FontWeight.Bold).fontColor('#8E99A8')
-                  Text('未启用').fontSize(11).fontWeight(FontWeight.Medium).fontColor(mpSecondaryText(this.isDark))
+                  Text(harmonyText(this.locale, this.getUIContext(), '未启用')).fontSize(11).fontWeight(FontWeight.Medium).fontColor(mpSecondaryText(this.isDark))
                 }
                 .layoutWeight(1)
                 .padding({ top: 10, bottom: 10, left: 6, right: 6 })
@@ -2670,7 +2672,7 @@ export struct HarmonyDiagnosticsPage {
               HarmonyFormInputRow({
                 label: '副标题',
                 value: this.recSubtitle,
-                placeholder: '可选',
+                placeholder: harmonyText(this.locale, this.getUIContext(), '可选'),
                 onChange: (v: string) => { this.recSubtitle = v; }
               })
 
@@ -2678,13 +2680,13 @@ export struct HarmonyDiagnosticsPage {
                 if (this.mediaSources.length > 0) {
                   HarmonyFormDivider()
                   Column({ space: 6 }) {
-                    Text('识别数据源')
+                    Text(harmonyText(this.locale, this.getUIContext(), '识别数据源'))
                       .fontSize(12.5)
                       .fontColor(mpSecondaryText(this.isDark))
                       .width('100%')
                     Scroll() {
                       Row({ space: 6 }) {
-                        Text('自动')
+                        Text(harmonyText(this.locale, this.getUIContext(), '自动'))
                           .fontSize(12)
                           .fontWeight(this.selectedMediaSource.length === 0 ? FontWeight.Bold : FontWeight.Medium)
                           .fontColor(this.selectedMediaSource.length === 0 ? Color.White : mpPrimaryText(this.isDark))
@@ -2742,7 +2744,7 @@ export struct HarmonyDiagnosticsPage {
               } else {
                 HarmonyFormDivider()
                 Column({ space: 8 }) {
-                  Text('优先级规则组')
+                  Text(harmonyText(this.locale, this.getUIContext(), '优先级规则组'))
                     .fontSize(12.5)
                     .fontColor(mpSecondaryText(this.isDark))
                     .width('100%')
@@ -2908,7 +2910,7 @@ export struct HarmonyDiagnosticsPage {
 
             if (((result.mediaId ?? result.tmdbId ?? '').trim().length > 0) && result.type !== '音乐') {
               Row({ space: 4 }) {
-                Text('查看媒体详情')
+                Text(harmonyText(this.locale, this.getUIContext(), '查看媒体详情'))
                   .fontSize(12.5)
                   .fontWeight(FontWeight.Medium)
                   .fontColor(this.accentHex)
@@ -2928,7 +2930,7 @@ export struct HarmonyDiagnosticsPage {
 
         if ((result.metaFields ?? []).length > 0) {
           Divider().color(HarmonyThemeColors.divider(this.isDark))
-          Text('元信息解析链路')
+          Text(harmonyText(this.locale, this.getUIContext(), '元信息解析链路'))
             .fontSize(12)
             .fontWeight(FontWeight.Medium)
             .fontColor(mpSecondaryText(this.isDark))
@@ -3047,7 +3049,7 @@ export struct HarmonyDiagnosticsPage {
     Column({ space: 10 }) {
       if (this.initialSection === 'words') {
         NativeBackHeader({
-          title: '词表',
+          title: harmonyText(this.locale, this.getUIContext(), '词表'),
           trailingText: this.savingWords ? '保存中' : '保存',
           trailingPrimary: true,
           onBack: () => this.onBack(),
@@ -3231,7 +3233,7 @@ export struct HarmonyDiagnosticsPage {
                           .fontSize(12)
                           .fontColor([mpPrimaryText(this.isDark)])
                       }
-                      Text('测速')
+                      Text(harmonyText(this.locale, this.getUIContext(), '测速'))
                         .fontSize(12)
                         .fontWeight(FontWeight.Medium)
                         .fontColor(mpPrimaryText(this.isDark))
@@ -3287,7 +3289,7 @@ export struct HarmonyDiagnosticsPage {
                       Text(s.name).fontSize(14.5).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
                       Text(`${s.provider} · 下次 ${s.nextRun || '等待调度'}`).fontSize(11.5).fontColor(mpSecondaryText(this.isDark))
                     }.alignItems(HorizontalAlign.Start).layoutWeight(1)
-                    Button('运行')
+                    Button(harmonyText(this.locale, this.getUIContext(), '运行'))
                       .height(32).padding({ left: 12, right: 12 }).borderRadius(16)
                       .fontSize(12).fontWeight(FontWeight.Medium)
                       .backgroundColor(HarmonyAppearanceStore.withAlpha(this.accentHex, this.isDark ? '2C' : '1A'))

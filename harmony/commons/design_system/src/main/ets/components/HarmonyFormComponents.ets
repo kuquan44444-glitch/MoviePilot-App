@@ -1,3 +1,4 @@
+import { harmonyText } from '../store/HarmonyAppLanguage';
 import { HarmonyAppearanceStore } from '../store/AppearanceStore';
 import { HarmonyThemeColors } from './HarmonyDynamicLight';
 import { mpMutedText, mpPrimaryText, mpSecondaryText } from './CinematicSurfaces';
@@ -19,12 +20,13 @@ export struct HarmonyFormDivider {
 /** 分组表单外部小号标题（对齐 iOS 设置页分组标题）。 */
 @Component
 export struct HarmonyFormSectionHeader {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @Prop title: string = '';
 
   build() {
     if (this.title.length > 0) {
-      Text(this.title)
+      Text(harmonyText(this.locale, this.getUIContext(), this.title))
         .fontSize(13)
         .fontWeight(FontWeight.Medium)
         .fontColor(mpSecondaryText(this.isDark))
@@ -37,12 +39,13 @@ export struct HarmonyFormSectionHeader {
 /** 分组表单底部辅助说明文案。 */
 @Component
 export struct HarmonyFormSectionFooter {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @Prop text: string = '';
 
   build() {
     if (this.text.length > 0) {
-      Text(this.text)
+      Text(harmonyText(this.locale, this.getUIContext(), this.text))
         .fontSize(12)
         .lineHeight(17)
         .fontColor(mpMutedText(this.isDark))
@@ -59,6 +62,7 @@ export struct HarmonyFormSectionFooter {
  */
 @Component
 export struct HarmonyFormInputRow {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @Prop label: string = '';
@@ -78,13 +82,13 @@ export struct HarmonyFormInputRow {
     Column({ space: 4 }) {
       Row({ space: 10 }) {
         Column({ space: 2 }) {
-          Text(this.label)
+          Text(harmonyText(this.locale, this.getUIContext(), this.label))
             .fontSize(15)
             .fontColor(this.errorText.length > 0 ? '#FF453A' : mpPrimaryText(this.isDark))
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
           if (this.subtitle.length > 0) {
-            Text(this.subtitle)
+            Text(harmonyText(this.locale, this.getUIContext(), this.subtitle))
               .fontSize(11.5)
               .fontColor(mpMutedText(this.isDark))
               .maxLines(1)
@@ -94,7 +98,7 @@ export struct HarmonyFormInputRow {
         .alignItems(HorizontalAlign.Start)
         .flexShrink(0)
 
-        TextInput({ text: this.value, placeholder: this.placeholder })
+        TextInput({ text: this.value, placeholder: harmonyText(this.locale, this.getUIContext(), this.placeholder) })
           .type(this.isPassword ? (this.passwordVisible ? InputType.Normal : InputType.Password) : this.inputType)
           .showPasswordIcon(false)
           .enabled(this.enabledInput)
@@ -140,7 +144,7 @@ export struct HarmonyFormInputRow {
       .alignItems(VerticalAlign.Center)
 
       if (this.errorText.length > 0) {
-        Text(this.errorText)
+        Text(harmonyText(this.locale, this.getUIContext(), this.errorText))
           .fontSize(12)
           .fontColor('#FF453A')
           .width('100%')
@@ -159,6 +163,7 @@ export struct HarmonyFormInputRow {
  */
 @Component
 export struct HarmonyFormMultilineRow {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @Prop label: string = '';
@@ -174,11 +179,11 @@ export struct HarmonyFormMultilineRow {
     Column({ space: 6 }) {
       Row() {
         Column({ space: 2 }) {
-          Text(this.label)
+          Text(harmonyText(this.locale, this.getUIContext(), this.label))
             .fontSize(15)
             .fontColor(mpPrimaryText(this.isDark))
           if (this.subtitle.length > 0) {
-            Text(this.subtitle)
+            Text(harmonyText(this.locale, this.getUIContext(), this.subtitle))
               .fontSize(11.5)
               .fontColor(mpMutedText(this.isDark))
           }
@@ -201,7 +206,7 @@ export struct HarmonyFormMultilineRow {
       }
       .width('100%')
 
-      TextArea({ text: this.value, placeholder: this.placeholder })
+      TextArea({ text: this.value, placeholder: harmonyText(this.locale, this.getUIContext(), this.placeholder) })
         .enabled(this.enabledInput)
         .fontSize(13.5)
         .fontColor(this.enabledInput ? mpPrimaryText(this.isDark) : mpMutedText(this.isDark))
@@ -222,6 +227,7 @@ export struct HarmonyFormMultilineRow {
 /** iOS 设置风格开关行（适用于分组表单卡片内）。 */
 @Component
 export struct HarmonyFormToggleRow {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @Prop label: string = '';
@@ -233,11 +239,11 @@ export struct HarmonyFormToggleRow {
   build() {
     Row({ space: 12 }) {
       Column({ space: 2 }) {
-        Text(this.label)
+        Text(harmonyText(this.locale, this.getUIContext(), this.label))
           .fontSize(15)
           .fontColor(mpPrimaryText(this.isDark))
         if (this.subtitle.length > 0) {
-          Text(this.subtitle)
+          Text(harmonyText(this.locale, this.getUIContext(), this.subtitle))
             .fontSize(12)
             .fontColor(mpSecondaryText(this.isDark))
         }
@@ -259,6 +265,7 @@ export struct HarmonyFormToggleRow {
 /** iOS 设置风格单行值/选择器行（左 Label，右 Value + 下拉/前进箭头，可选清除按钮）。 */
 @Component
 export struct HarmonyFormValueRow {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @Prop label: string = '';
   @Prop value: string = '';
@@ -272,13 +279,13 @@ export struct HarmonyFormValueRow {
 
   build() {
     Row({ space: 10 }) {
-      Text(this.label)
+      Text(harmonyText(this.locale, this.getUIContext(), this.label))
         .fontSize(15)
         .fontColor(mpPrimaryText(this.isDark))
         .maxLines(1)
         .flexShrink(0)
 
-      Text(this.value.length > 0 ? this.value : this.placeholder)
+      Text(harmonyText(this.locale, this.getUIContext(), this.value.length > 0 ? this.value : this.placeholder))
         .fontSize(14)
         .fontColor(this.valueColor.length > 0 ? this.valueColor : (this.value.length > 0 ? mpSecondaryText(this.isDark) : mpMutedText(this.isDark)))
         .maxLines(1)
@@ -315,6 +322,7 @@ export struct HarmonyFormValueRow {
 /** 统一无边框圆角搜索栏（用于列表页与弹窗内的搜索过滤）。 */
 @Component
 export struct HarmonyFormSearchBar {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @Prop value: string = '';
@@ -328,7 +336,7 @@ export struct HarmonyFormSearchBar {
         .fontSize(16)
         .fontColor([mpMutedText(this.isDark)])
 
-      TextInput({ text: this.value, placeholder: this.placeholder })
+      TextInput({ text: this.value, placeholder: harmonyText(this.locale, this.getUIContext(), this.placeholder) })
         .fontSize(14)
         .fontColor(mpPrimaryText(this.isDark))
         .placeholderColor(mpMutedText(this.isDark))

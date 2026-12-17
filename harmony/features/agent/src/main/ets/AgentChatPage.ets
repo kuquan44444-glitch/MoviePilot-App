@@ -36,7 +36,8 @@ import {
   HarmonyCardGridSkeleton,
   HarmonyAgentChatSkeleton,
   mpPrimaryText,
-  mpSecondaryText
+  mpSecondaryText,
+  harmonyText
 } from '@moviepilot/design_system';
 
 /** 普通正文的只读 Markdown 展示片段，不用于保护通道。 */
@@ -186,6 +187,8 @@ interface AgentPageTicket {
 /** 普通消息行按规范片段渲染，仅向父页面发出动作。 */
 @Component
 struct AgentMessageItemView {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
+
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @ObjectLink msg: ObservableAgentMessage;
@@ -249,7 +252,7 @@ struct AgentMessageItemView {
               Text(blk.lang || 'code').fontSize(11).fontColor(mpSecondaryText(this.isDark)).layoutWeight(1)
               Row({ space: 4 }) {
                 SymbolGlyph($r('sys.symbol.doc')).fontSize(12).fontColor([this.accentHex])
-                Text('复制').fontSize(11.5).fontColor(this.accentHex).fontWeight(FontWeight.Medium)
+                Text(harmonyText(this.locale, this.getUIContext(), '复制')).fontSize(11.5).fontColor(this.accentHex).fontWeight(FontWeight.Medium)
               }.onClick(() => this.copyCodeToClipboard(blk.text))
             }.width('100%')
             Scroll() {
@@ -405,7 +408,7 @@ struct AgentMessageItemView {
   @Builder
   recoveryMarker() {
     if (this.unconfirmedStart === this.msg.uiId) {
-      Text('以下消息尚未确认保存').fontSize(12).fontColor(mpSecondaryText(this.isDark)).width('100%')
+      Text(harmonyText(this.locale, this.getUIContext(), '以下消息尚未确认保存')).fontSize(12).fontColor(mpSecondaryText(this.isDark)).width('100%')
     }
   }
 
@@ -483,6 +486,8 @@ struct AgentMessageItemView {
 /** 鸿蒙智能助手页只订阅会话 Controller；系统文件选择、录音和原生渲染留在页面。 */
 @Component
 export struct HarmonyAgentChatPage {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
+
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @StorageLink(HarmonyAppearanceStore.KEY_DYNAMIC_LIGHT) dynamicLight: boolean = true;
@@ -1167,12 +1172,12 @@ export struct HarmonyAgentChatPage {
     const ticket = this.pageTicket();
     if (!ticket || this.deletePending) { return; }
     this.getUIContext().showAlertDialog({
-      title: '删除会话',
+      title: harmonyText(this.locale, this.getUIContext(), '删除会话'),
       message: '确定删除「' + session.title + '」？',
       autoCancel: true,
-      primaryButton: { value: '取消', action: () => {} },
+      primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '取消'), action: () => {} },
       secondaryButton: {
-        value: '删除', fontColor: '#E84855',
+        value: harmonyText(this.locale, this.getUIContext(), '删除'), fontColor: '#E84855',
         action: () => {
           if (this.isTicketCurrent(ticket) && !this.deletePending &&
             this.sessions.some((row: MpAgentSessionSummary) => row.sessionId === session.sessionId)) {
@@ -1215,8 +1220,8 @@ export struct HarmonyAgentChatPage {
   historySheetBuilder() {
     Column({ space: 12 }) {
       HarmonySheetHeader({
-        title: '历史会话',
-        cancelText: '关闭',
+        title: harmonyText(this.locale, this.getUIContext(), '历史会话'),
+        cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
         actionText: '+ 新对话',
         onCancel: () => { this.showHistorySheet = false; },
         onAction: () => this.createNewSession()
@@ -1232,9 +1237,9 @@ export struct HarmonyAgentChatPage {
             Row({ space: 10 }) {
               Text(this.sessionsError).fontSize(13).fontColor('#E84855').layoutWeight(1)
               if (this.loadingSessions) {
-                Text('正在重试…').fontSize(12).fontColor(mpSecondaryText(this.isDark))
+                Text(harmonyText(this.locale, this.getUIContext(), '正在重试…')).fontSize(12).fontColor(mpSecondaryText(this.isDark))
               } else {
-                NativeAdaptivePill({ title: '重试', onTap: () => this.refreshSessions() })
+                NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '重试'), onTap: () => this.refreshSessions() })
               }
             }.width('100%')
           }
@@ -1258,7 +1263,7 @@ export struct HarmonyAgentChatPage {
                         Text(s.title).fontSize(14.5).fontWeight(FontWeight.Bold)
                           .fontColor(mpPrimaryText(this.isDark)).maxLines(1).layoutWeight(1)
                         if (s.sessionId === this.activeSessionId) {
-                          NativeAdaptiveBadge({ text: '当前', tintHex: this.accentHex })
+                          NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '当前'), tintHex: this.accentHex })
                         }
                       }.width('100%')
                       Text(`${s.messageCount} 条消息${s.updatedAt ? ' · ' + s.updatedAt : ''}`)
@@ -1298,7 +1303,7 @@ export struct HarmonyAgentChatPage {
     Column({ space: 12 }) {
       HarmonySheetHeader({
         title: this.replyImageName,
-        cancelText: '关闭',
+        cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
         onCancel: () => this.stopReplyAction()
       })
       if (this.replyImage) {
@@ -1314,7 +1319,7 @@ export struct HarmonyAgentChatPage {
     Column({ space: 12 }) {
       HarmonySheetHeader({
         title: '添加附件与命令',
-        cancelText: '关闭',
+        cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
         onCancel: () => { this.showAttachSheet = false; }
       })
       Scroll() {
@@ -1345,9 +1350,9 @@ export struct HarmonyAgentChatPage {
             Row({ space: 10 }) {
               Text(this.commandsError).fontSize(13).fontColor('#E84855').layoutWeight(1)
               if (this.loadingCommands) {
-                Text('正在重试…').fontSize(12).fontColor(mpSecondaryText(this.isDark))
+                Text(harmonyText(this.locale, this.getUIContext(), '正在重试…')).fontSize(12).fontColor(mpSecondaryText(this.isDark))
               } else {
-                NativeAdaptivePill({ title: '重试', onTap: () => this.refreshCommands() })
+                NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '重试'), onTap: () => this.refreshCommands() })
               }
             }.width('100%')
           } else if (this.loadingCommands && this.commands.length === 0) {
@@ -1439,13 +1444,13 @@ export struct HarmonyAgentChatPage {
         !this.loadingMessages && !this.sending) {
         Column({ space: 4 }) {
           if (this.unconfirmedStart.length > 0 || this.pendingReceipts) {
-            Text('服务器未确认部分消息，已保留本地内容。').fontSize(12).fontColor(mpSecondaryText(this.isDark))
+            Text(harmonyText(this.locale, this.getUIContext(), '服务器未确认部分消息，已保留本地内容。')).fontSize(12).fontColor(mpSecondaryText(this.isDark))
           }
           Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Center,
             space: { main: { value: 8, unit: 1 }, cross: { value: 4, unit: 1 } } }) {
-            NativeAdaptivePill({ title: '重新读取', onTap: () => this.reloadHistory(false) })
+            NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '重新读取'), onTap: () => this.reloadHistory(false) })
             if (this.unconfirmedStart.length > 0 || this.pendingReceipts) {
-              NativeAdaptivePill({ title: '放弃未确认内容，仅看服务器记录', onTap: () => this.reloadHistory(true) })
+              NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '放弃未确认内容，仅看服务器记录'), onTap: () => this.reloadHistory(true) })
             }
           }
         }.width('100%').constraintSize({ maxWidth: 780 }).padding({ left: 12, right: 12, bottom: 6 })
@@ -1465,7 +1470,7 @@ export struct HarmonyAgentChatPage {
                     .shadow({ radius: 18, color: HarmonyAppearanceStore.withAlpha(this.accentHex, '66'), offsetY: 6 })
                   SymbolGlyph($r('sys.symbol.ai_edit')).fontSize(28).fontColor([Color.White])
                 }
-                Text('MoviePilot 智能助手')
+                Text(harmonyText(this.locale, this.getUIContext(), 'MoviePilot 智能助手'))
                   .fontSize(20).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
                 Text(
                   this.resourceSearchEnable

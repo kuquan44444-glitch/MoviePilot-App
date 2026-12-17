@@ -493,7 +493,7 @@ export struct HarmonyLibraryPage {
     try {
       const sts = await MoviePilotRepository.shared().fetchStorages();
       if (!this.pageActive || generation !== this.metadataGeneration) { return; }
-      if (sts.length === 0) { throw new Error('无法加载存储选项'); }
+      if (sts.length === 0) { throw new Error(harmonyText(this.locale, this.getUIContext(), '无法加载存储选项')); }
       this.storages = sts;
       this.activeStorage = resolveStorage(sts, this.activeStorage);
       this.storageOptionsReady = true;
@@ -1881,7 +1881,7 @@ export struct HarmonyLibraryPage {
     try {
       const catalog = this.storageOptionsReady ? this.storages : await repo.fetchStorages();
       if (!this.ownsTransfer(generation)) { return; }
-      if (catalog.length === 0) { throw new Error('无法加载存储选项'); }
+      if (catalog.length === 0) { throw new Error(harmonyText(this.locale, this.getUIContext(), '无法加载存储选项')); }
       this.storages = catalog;
       const primaryStorage = files.length > 0 ? files[0].storage : (file ? file.storage : '');
       this.mtSrcStorage = resolveStorage(catalog, primaryStorage || srcStorage || 'local');

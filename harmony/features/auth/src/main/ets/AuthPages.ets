@@ -597,7 +597,7 @@ export struct HarmonyLoginPage {
     } catch (error) {
       if (!valid()) { return; }
       const message = (error as Error).message || '';
-      this.notice = message.includes('保存') || message.includes('存储') ? message : '未能完成通行密钥验证，请重新尝试。';
+      this.notice = message.includes('保存') || message.includes('存储') ? message : harmonyText(this.locale, this.getUIContext(), '未能完成通行密钥验证，请重新尝试。');
       this.isError = true;
     } finally { if (valid()) { this.passkeyLoading = false; } }
   }

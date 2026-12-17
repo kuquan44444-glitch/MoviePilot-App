@@ -151,7 +151,7 @@ export struct HarmonyMediaDetailPage {
     if (this.isTvMedia() && this.seasons.length > 0 && this.subscribedSeasons.includes(this.activeSeasonNumber)) {
       return `第 ${this.activeSeasonNumber} 季已订阅`;
     }
-    return '已订阅';
+    return harmonyText(this.locale, this.getUIContext(), '已订阅');
   }
 
   private showToastSafe(msg: string): void {
@@ -478,15 +478,15 @@ export struct HarmonyMediaDetailPage {
     const seasonLabel = seasonToCancel !== undefined ? `第 ${seasonToCancel} 季` : '';
 
     this.getUIContext().showAlertDialog({
-      title: '取消订阅',
+      title: harmonyText(this.locale, this.getUIContext(), '取消订阅'),
       message: `确定要取消订阅「${media.title}${seasonLabel ? ' · ' + seasonLabel : ''}」吗？`,
       autoCancel: true,
       primaryButton: {
-        value: '保留订阅',
+        value: harmonyText(this.locale, this.getUIContext(), '保留订阅'),
         action: () => {}
       },
       secondaryButton: {
-        value: '取消订阅',
+        value: harmonyText(this.locale, this.getUIContext(), '取消订阅'),
         fontColor: '#E84855',
         action: () => {
           this.executeCancelSubscribe(seasonToCancel);
@@ -528,7 +528,7 @@ export struct HarmonyMediaDetailPage {
 
   private sourceDisplayLabel(src: string): string {
     const lower = (src ?? '').toLowerCase();
-    if (lower.includes('douban')) { return '豆瓣'; }
+    if (lower.includes('douban')) { return harmonyText(this.locale, this.getUIContext(), '豆瓣'); }
     if (lower.includes('bangumi')) { return 'Bangumi'; }
     if (lower.includes('anilist')) { return 'AniList'; }
     if (lower.includes('music')) { return 'MusicBrainz'; }
@@ -1724,12 +1724,12 @@ export struct HarmonyMediaSeasonDetailPage {
     const sNum = this.seasonInfo.seasonNumber;
     if (this.isSubscribed) {
       this.getUIContext().showAlertDialog({
-        title: '取消订阅',
+        title: harmonyText(this.locale, this.getUIContext(), '取消订阅'),
         message: `确认取消《${this.seriesItem.title}》${this.seasonDisplayTitle()}的订阅吗？`,
         autoCancel: true,
-        primaryButton: { value: '保留', action: () => {} },
+        primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '保留'), action: () => {} },
         secondaryButton: {
-          value: '取消订阅',
+          value: harmonyText(this.locale, this.getUIContext(), '取消订阅'),
           fontColor: '#E84855',
           action: async () => {
             this.mutatingSubscribe = true;
@@ -1851,7 +1851,7 @@ export struct HarmonyMediaSeasonDetailPage {
                       : '#34C759'
                   })
                 } else if (!this.loading) {
-                  NativeAdaptiveBadge({ text: '未入库', tintHex: '#8E8E93' })
+                  NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '未入库'), tintHex: '#8E8E93' })
                 }
               }
               .alignItems(HorizontalAlign.Start)
@@ -2080,11 +2080,11 @@ export struct HarmonyMediaSeasonDetailPage {
                                 .layoutWeight(1)
 
                               if (this.isEpisodeInLib(ep.episodeNumber)) {
-                                NativeAdaptiveBadge({ text: '已入库', tintHex: '#34C759' })
+                                NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '已入库'), tintHex: '#34C759' })
                               } else if (this.isUpcomingAirDate(ep.airDate)) {
                                 NativeAdaptiveBadge({ text: '未开播', tintHex: '#64A2FF' })
                               } else {
-                                NativeAdaptiveBadge({ text: '未入库', tintHex: '#8E8E93' })
+                                NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '未入库'), tintHex: '#8E8E93' })
                               }
                             }
                             .width('100%')

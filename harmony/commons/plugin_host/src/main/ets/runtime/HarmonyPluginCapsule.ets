@@ -5,7 +5,8 @@ import {
   HarmonyAppearanceStore,
   HarmonyThemeColors,
   mpPrimaryText,
-  mpSecondaryText
+  mpSecondaryText,
+  harmonyText
 } from '@moviepilot/design_system';
 import { HarmonyLocalPluginShellView } from './HarmonyLocalPluginShellView';
 import { HarmonyPluginHeaderAction } from './HarmonyPluginHostBridgeV2';
@@ -502,6 +503,8 @@ export struct HarmonyGlobalVuePluginOverlay {
  */
 @Component
 export struct HarmonyPluginFloatingCapsule {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
+
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_PALETTE_ID) paletteId: string = 'harmony_blue';
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
@@ -820,7 +823,7 @@ export struct HarmonyPluginFloatingCapsule {
           .width(25)
           .height(25)
           .backgroundColor(Color.Transparent)
-          .accessibilityText('关闭插件胶囊')
+          .accessibilityText(harmonyText(this.locale, this.getUIContext(), '关闭插件胶囊'))
           .onClick(() => {
             this.tapHaptic();
             HarmonyPluginCapsuleManager.shared().closeAndDestroy();

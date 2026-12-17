@@ -8,7 +8,8 @@ import {
   mpPrimaryText,
   mpSecondaryText,
   HarmonyAppearanceStore,
-  HarmonyThemeColors
+  HarmonyThemeColors,
+  harmonyText
 } from '@moviepilot/design_system';
 
 interface MedalDialRect {
@@ -752,6 +753,8 @@ export struct CommunityMedal3DComponent {
 /** 仪表盘嵌入式自适应列社区勋章矩阵组件（对齐 iOS 氛围光晕、等级铭牌与佩戴印记）。 */
 @Component
 export struct NativeCommunityMedalsWidget {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
+
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @StorageLink(HarmonyAppearanceStore.KEY_WINDOW_WIDTH_VP) windowWidthVp: number = 412;
@@ -788,7 +791,7 @@ export struct NativeCommunityMedalsWidget {
       Column({ space: 12 }) {
         Row() {
           Column({ space: 2 }) {
-            Text('社区勋章')
+            Text(harmonyText(this.locale, this.getUIContext(), '社区勋章'))
               .fontSize(16)
               .fontWeight(FontWeight.Bold)
               .fontColor(mpPrimaryText(this.isDark))

@@ -16,7 +16,8 @@ import {
   HarmonyThemeColors,
   NativeAdaptiveBadge,
   mpPrimaryText,
-  mpSecondaryText
+  mpSecondaryText,
+  harmonyText
 } from '@moviepilot/design_system';
 import {
   HarmonyPluginBridgeJsProxy,
@@ -1002,6 +1003,8 @@ export struct HarmonyAgentPetOverlayHost {
 /** 鸿蒙原生「更换助手形象」底部弹窗（选中后点击右上角「保存」持久化并自动关闭，与 Web/iOS/Android 实时互通）。 */
 @Component
 export struct HarmonyAgentPetPickerSheet {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
+
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @StorageProp(HarmonyAgentPetManager.KEY_REV) petRev: number = 0;
@@ -1056,8 +1059,8 @@ export struct HarmonyAgentPetPickerSheet {
   build() {
     Column({ space: 12 }) {
       HarmonySheetHeader({
-        title: '更换助手形象',
-        cancelText: '取消',
+        title: harmonyText(this.locale, this.getUIContext(), '更换助手形象'),
+        cancelText: harmonyText(this.locale, this.getUIContext(), '取消'),
         actionText: this.mgr().isSaving() ? '保存中…' : '保存',
         actionEnabled: !this.mgr().isSaving() && this.mgr().canShowFloatingAssistant(),
         onCancel: () => this.onClose(),
@@ -1084,9 +1087,9 @@ export struct HarmonyAgentPetPickerSheet {
                     Row({ space: 6 }) {
                       Text(`跟随默认（${this.mgr().getAdminDefaultDeclaration()?.name ?? '内置机器人'}）`)
                         .fontSize(14).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
-                      NativeAdaptiveBadge({ text: '系统默认', tintHex: this.accentHex })
+                      NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '系统默认'), tintHex: this.accentHex })
                     }
-                    Text('使用管理员配置的默认助手形象')
+                    Text(harmonyText(this.locale, this.getUIContext(), '使用管理员配置的默认助手形象'))
                       .fontSize(12).fontColor(mpSecondaryText(this.isDark))
                   }.alignItems(HorizontalAlign.Start).layoutWeight(1)
                   if (this.draftKind === 'default') {
@@ -1109,7 +1112,7 @@ export struct HarmonyAgentPetPickerSheet {
               Row({ space: 10 }) {
                 Column({ space: 3 }) {
                   Row({ space: 6 }) {
-                    Text('内置机器人').fontSize(14).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
+                    Text(harmonyText(this.locale, this.getUIContext(), '内置机器人')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
                     NativeAdaptiveBadge({ text: '原生', tintHex: this.accentHex })
                   }
                   Text('原生矢量绘制，支持贴边探头、呼吸眨眼与 16 种动作，零额外内存')
@@ -1136,7 +1139,7 @@ export struct HarmonyAgentPetPickerSheet {
               .fontWeight(FontWeight.Medium)
               .fontColor(mpSecondaryText(this.isDark))
               .layoutWeight(1)
-            Text('刷新列表')
+            Text(harmonyText(this.locale, this.getUIContext(), '刷新列表'))
               .fontSize(12)
               .fontColor(this.accentHex)
               .onClick(() => { HarmonyAgentPetManager.shared().refresh(true); })

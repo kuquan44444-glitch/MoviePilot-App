@@ -90,7 +90,7 @@ export struct HarmonyDeviceSmbSheet {
       this.sources = this.parseSources(raw);
       this.loaded = true;
     } catch {
-      if (generation === this.generation) { this.message = '无法读取设备共享'; }
+      if (generation === this.generation) { this.message = harmonyText(this.locale, this.getUIContext(), '无法读取设备共享'); }
     } finally {
       if (generation === this.generation) { this.busy = false; }
     }
@@ -143,7 +143,7 @@ export struct HarmonyDeviceSmbSheet {
     const share = d.share.trim();
     const host = d.host.trim();
     if (!host || !share || !/^\d+$/.test(portValue) || !Number.isInteger(port) || port < 1 || port > 65535) {
-      this.message = '请输入主机、有效端口和共享名称。';
+      this.message = harmonyText(this.locale, this.getUIContext(), '请输入主机、有效端口和共享名称。');
       return;
     }
     const next: DeviceSmbSource = {
@@ -176,7 +176,7 @@ export struct HarmonyDeviceSmbSheet {
       this.sources = this.parseSources(raw);
       return true;
     } catch {
-      if (generation === this.generation) { this.message = '无法保存设备共享'; }
+      if (generation === this.generation) { this.message = harmonyText(this.locale, this.getUIContext(), '无法保存设备共享'); }
       return false;
     } finally {
       if (generation === this.generation) { this.busy = false; }
@@ -231,11 +231,11 @@ export struct HarmonyDeviceSmbSheet {
   /** 将只读连接故障呈现为明确的当前操作错误。 */
   private readError(code: string | undefined): string {
     switch (code) {
-      case 'authentication': return '无法登录共享，请检查账号、密码及共享权限。';
-      case 'not_found': return '共享名称或目录不存在。';
+      case 'authentication': return harmonyText(this.locale, this.getUIContext(), '无法登录共享，请检查账号、密码及共享权限。');
+      case 'not_found': return harmonyText(this.locale, this.getUIContext(), '共享名称或目录不存在。');
       case 'invalid_source':
-      case 'invalid_path': return '请检查主机、端口、共享名和目录。';
-      default: return '无法读取设备共享，请检查网络连接后重试。';
+      case 'invalid_path': return harmonyText(this.locale, this.getUIContext(), '请检查主机、端口、共享名和目录。');
+      default: return harmonyText(this.locale, this.getUIContext(), '无法读取设备共享，请检查网络连接后重试。');
     }
   }
 

@@ -538,12 +538,12 @@ export struct NativeMediaPlayerView {
   /** 当前画面比例中文说明。 */
   private scaleModeLabel(): string {
     if (this.scaleMode === 'fill') {
-      return '铺满裁剪';
+      return harmonyText(this.locale, this.getUIContext(), '铺满裁剪');
     }
     if (this.scaleMode === 'stretch') {
       return '拉伸填充';
     }
-    return '自适应';
+    return harmonyText(this.locale, this.getUIContext(), '自适应');
   }
 
   /** 循环切换自适应 / 铺满裁剪 / 拉伸填充，不请求屏幕旋转。 */
@@ -971,7 +971,7 @@ export struct NativeMediaPlayerView {
 
   /** 根据当前实际播放方式显示路由说明。 */
   private routeSummaryLabel(): string {
-    if (this.streamLoader) { return 'Emby 转码 · HLS'; }
+    if (this.streamLoader) { return harmonyText(this.locale, this.getUIContext(), 'Emby 转码 · HLS'); }
     if (this.activeRouteKind === 'server_lan') { return '直流播放 · 局域网直连'; }
     if (this.activeRouteKind === 'server_wan') { return '直流播放 · 外网直连'; }
     if (this.activeRouteKind === 'strm_direct') { return '直流播放 · STRM 直链'; }
@@ -2569,7 +2569,7 @@ export struct NativeMediaPlayerView {
       return '列表循环';
     }
     if (this.audioRepeatMode === 'shuffle') {
-      return '随机播放';
+      return harmonyText(this.locale, this.getUIContext(), '随机播放');
     }
     return '顺序播放';
   }
@@ -2750,7 +2750,7 @@ export struct NativeMediaPlayerView {
           .height(38)
           .borderRadius(19)
           .backgroundColor('#33FFFFFF')
-          .accessibilityText('收起至迷你音乐条')
+          .accessibilityText(harmonyText(this.locale, this.getUIContext(), '收起至迷你音乐条'))
           .onClick(() => this.onMinimizeToMiniBar())
 
           Column({ space: 2 }) {
@@ -2804,7 +2804,7 @@ export struct NativeMediaPlayerView {
             .height(38)
             .borderRadius(19)
             .backgroundColor('#33FFFFFF')
-            .accessibilityText('投屏与音频流转')
+            .accessibilityText(harmonyText(this.locale, this.getUIContext(), '投屏与音频流转'))
             .onClick(() => this.openSheet('cast'))
 
             Stack() {
@@ -2816,7 +2816,7 @@ export struct NativeMediaPlayerView {
             .height(38)
             .borderRadius(19)
             .backgroundColor('#33FFFFFF')
-            .accessibilityText('更多音乐选项')
+            .accessibilityText(harmonyText(this.locale, this.getUIContext(), '更多音乐选项'))
             .bindMenu(this.musicOptionsMenuBuilder())
           }
         }
@@ -2955,7 +2955,7 @@ export struct NativeMediaPlayerView {
             .width(48)
             .height(48)
             .borderRadius(24)
-            .accessibilityText('上一曲')
+            .accessibilityText(harmonyText(this.locale, this.getUIContext(), '上一曲'))
             .onClick(() => {
               HarmonyAudioSession.shared().playPrevious().catch(() => {});
             })
@@ -2994,7 +2994,7 @@ export struct NativeMediaPlayerView {
             .width(48)
             .height(48)
             .borderRadius(24)
-            .accessibilityText('下一曲')
+            .accessibilityText(harmonyText(this.locale, this.getUIContext(), '下一曲'))
             .onClick(() => {
               HarmonyAudioSession.shared().playNext(false).catch(() => {});
             })
@@ -3012,7 +3012,7 @@ export struct NativeMediaPlayerView {
               .height(42)
               .borderRadius(21)
               .backgroundColor('#22FFFFFF')
-              .accessibilityText('播放列表')
+              .accessibilityText(harmonyText(this.locale, this.getUIContext(), '播放列表'))
               .onClick(() => this.openSheet('queue'))
             } else {
               Row()
@@ -4010,7 +4010,7 @@ export struct NativeMediaPlayerView {
             SymbolGlyph($r('sys.symbol.magnifyingglass'))
               .fontSize(15)
               .fontColor(['#99FFFFFF'])
-            TextInput({ text: this.danmakuSearchQuery, placeholder: '输入作品名搜索弹幕' })
+            TextInput({ text: this.danmakuSearchQuery, placeholder: harmonyText(this.locale, this.getUIContext(), '输入作品名搜索弹幕') })
               .layoutWeight(1)
               .fontSize(13.5)
               .fontColor(Color.White)
@@ -4733,7 +4733,7 @@ export struct FloatingMiniMusicBar {
           .width(32)
           .height(32)
           .backgroundColor('#1EFFFFFF')
-          .accessibilityText('下一首')
+          .accessibilityText(harmonyText(this.locale, this.getUIContext(), '下一首'))
           .onClick(() => {
             HarmonyAudioSession.shared().playNext(false).catch(() => {});
           })
@@ -4747,7 +4747,7 @@ export struct FloatingMiniMusicBar {
         .width(30)
         .height(30)
         .backgroundColor(Color.Transparent)
-        .accessibilityText('关闭音乐播放')
+        .accessibilityText(harmonyText(this.locale, this.getUIContext(), '关闭音乐播放'))
         .onClick(() => this.onClose())
       }
       .width('100%')

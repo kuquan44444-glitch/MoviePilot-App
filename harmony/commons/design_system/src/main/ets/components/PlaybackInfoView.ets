@@ -1,3 +1,4 @@
+import { harmonyText } from '../store/HarmonyAppLanguage';
 import { PlaybackInfoOptions, PlaybackInformation, PlaybackInfoRow } from '../store/PlaybackInformation';
 import { HarmonyAppearanceStore } from '../store/AppearanceStore';
 import { PlaybackPreferencesStore } from '../store/PlaybackPreferencesStore';
@@ -63,6 +64,8 @@ interface PlaybackBadgeGroup {
 /** 预览、开播徽章和播放中面板复用的原生组件。 */
 @Component
 export struct PlaybackInfoView {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
+
   @StorageLink(PlaybackPreferencesStore.KEY_INFO) settings: string = '';
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accent: string = '#317AF7';
   @Prop sample: PlaybackInformation = new PlaybackInformation();
@@ -210,15 +213,15 @@ export struct PlaybackInfoView {
         }
         Column({ space: 4 }) {
           Row() {
-            Text('播放信息').fontSize(16 * this.unit()).fontWeight(FontWeight.Bold).fontColor(Color.White).layoutWeight(1)
+            Text(harmonyText(this.locale, this.getUIContext(), '播放信息')).fontSize(16 * this.unit()).fontWeight(FontWeight.Bold).fontColor(Color.White).layoutWeight(1)
             if (!this.preview) {
-              Button('关闭').fontSize(14).height(40).backgroundColor('#22FFFFFF').fontColor(Color.White)
+              Button(harmonyText(this.locale, this.getUIContext(), '关闭')).fontSize(14).height(40).backgroundColor('#22FFFFFF').fontColor(Color.White)
                 .onClick(() => this.onClose())
             }
           }.width('100%')
           if (this.sample.visible(this.options(), true).length > 0) { this.badges() }
           if (this.sample.visible(this.options()).length === 0) {
-            Text('暂无可显示的信息').fontSize(13 * this.unit()).fontColor('#BBFFFFFF')
+            Text(harmonyText(this.locale, this.getUIContext(), '暂无可显示的信息')).fontSize(13 * this.unit()).fontColor('#BBFFFFFF')
           }
           Scroll() {
             Column() {

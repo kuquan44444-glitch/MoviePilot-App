@@ -617,7 +617,7 @@ export struct HarmonyMediaServerDetailPage {
 
   private primaryPlayButtonLabel(): string {
     if (this.isMusicAlbum(this.detail)) {
-      return '播放全部';
+      return harmonyText(this.locale, this.getUIContext(), '播放全部');
     }
     if (this.detail && this.isSeriesOrSeason(this.detail) && this.episodes.length > 0) {
       const targetEp = this.episodes.find((e: MpMediaServerEpisode) => e.itemId === this.selectedEpisodeId)
@@ -629,9 +629,9 @@ export struct HarmonyMediaServerDetailPage {
       return `播放${epTag}`;
     }
     if (this.detail && this.detail.resumePositionMs > 30000) {
-      return '继续播放';
+      return harmonyText(this.locale, this.getUIContext(), '继续播放');
     }
-    return '立即播放';
+    return harmonyText(this.locale, this.getUIContext(), '立即播放');
   }
 
   private activeMediaSources(): MpMediaServerSource[] {
@@ -800,12 +800,12 @@ export struct HarmonyMediaServerDetailPage {
 
     if (this.isPrimarySubscribed()) {
       this.getUIContext().showAlertDialog({
-        title: '取消订阅',
+        title: harmonyText(this.locale, this.getUIContext(), '取消订阅'),
         message: `确定要取消订阅「${proxy.title}${sn !== undefined && this.seasons.length > 0 ? ' · 第 ' + sn + ' 季' : ''}」吗？`,
         autoCancel: true,
-        primaryButton: { value: '保留订阅', action: () => {} },
+        primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '保留订阅'), action: () => {} },
         secondaryButton: {
-          value: '取消订阅',
+          value: harmonyText(this.locale, this.getUIContext(), '取消订阅'),
           fontColor: '#E84855',
           action: async () => {
             this.mutatingSubscribe = true;
@@ -893,7 +893,7 @@ export struct HarmonyMediaServerDetailPage {
     if (d.doubanId.length > 0) {
       links.push({
         id: 'douban',
-        label: '豆瓣',
+        label: harmonyText(this.locale, this.getUIContext(), '豆瓣'),
         url: `https://movie.douban.com/subject/${encodeURIComponent(d.doubanId)}/`
       });
     }
@@ -943,10 +943,10 @@ export struct HarmonyMediaServerDetailPage {
         uri: url
       };
       ctx.startAbility(want).catch(() => {
-        this.showToastSafe('当前设备无法打开外部浏览器');
+        this.showToastSafe(harmonyText(this.locale, this.getUIContext(), '当前设备无法打开外部浏览器'));
       });
     } catch {
-      this.showToastSafe('当前设备无法打开外部浏览器');
+      this.showToastSafe(harmonyText(this.locale, this.getUIContext(), '当前设备无法打开外部浏览器'));
     }
   }
 
@@ -1034,7 +1034,7 @@ export struct HarmonyMediaServerDetailPage {
   versionPickerSheetBuilder() {
     Column({ space: 14 }) {
       HarmonySheetHeader({
-        title: '选择播放版本',
+        title: harmonyText(this.locale, this.getUIContext(), '选择播放版本'),
         actionText: '',
         actionEnabled: false,
         onCancel: () => {
@@ -1098,7 +1098,7 @@ export struct HarmonyMediaServerDetailPage {
     Column({ space: 12 }) {
       HarmonySheetHeader({
         title: this.subscribeMode > 0 ? '洗版订阅' : '添加订阅',
-        cancelText: '取消',
+        cancelText: harmonyText(this.locale, this.getUIContext(), '取消'),
         actionText: this.mutatingSubscribe ? '提交中…' : '确认添加',
         actionEnabled: !this.mutatingSubscribe,
         onCancel: () => { if (!this.mutatingSubscribe) { this.showSubscribeOptions = false; } },
@@ -1121,7 +1121,7 @@ export struct HarmonyMediaServerDetailPage {
               }
               Row({ space: 8 }) {
                 NativeAdaptivePill({ title: '普通订阅', selected: this.subscribeMode === 0, onTap: () => { this.subscribeMode = 0; } })
-                NativeAdaptivePill({ title: '自动洗版', selected: this.subscribeMode === 1, onTap: () => { this.subscribeMode = 1; } })
+                NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '自动洗版'), selected: this.subscribeMode === 1, onTap: () => { this.subscribeMode = 1; } })
                 if (this.subscribeSeason !== undefined) {
                   NativeAdaptivePill({ title: '全集洗版', selected: this.subscribeMode === 2, onTap: () => { this.subscribeMode = 2; } })
                 }
@@ -1138,7 +1138,7 @@ export struct HarmonyMediaServerDetailPage {
             Column() {
               if (this.resourceSearchEnable) {
                 HarmonyFormInputRow({
-                  label: '搜索关键词',
+                  label: harmonyText(this.locale, this.getUIContext(), '搜索关键词'),
                   value: this.subscribeKeyword,
                   placeholder: '留空跟随默认规则',
                   onChange: (value: string) => { this.subscribeKeyword = value; }
@@ -1153,7 +1153,7 @@ export struct HarmonyMediaServerDetailPage {
               })
               HarmonyFormDivider()
               HarmonyFormInputRow({
-                label: '分辨率',
+                label: harmonyText(this.locale, this.getUIContext(), '分辨率'),
                 value: this.subscribeResolution,
                 placeholder: '如 4K、1080p 或正则',
                 onChange: (value: string) => { this.subscribeResolution = value; }
@@ -1895,7 +1895,7 @@ export struct HarmonyMediaServerDetailPage {
                     .fontWeight(FontWeight.Medium)
                     .fontColor(mpSecondaryText(this.isDark))
                   NativeAdaptivePill({
-                    title: '关闭字幕',
+                    title: harmonyText(this.locale, this.getUIContext(), '关闭字幕'),
                     selected: this.selectedSubKey === 'off',
                     onTap: () => {
                       this.prePlayState.selectSubKey('off', PlaybackPreferencesStore.getPreferZhSub());

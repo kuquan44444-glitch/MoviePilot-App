@@ -1,4 +1,6 @@
-import { HarmonyAppearanceStore } from '@moviepilot/design_system';
+import { HarmonyAppearanceStore,
+  harmonyText
+} from '@moviepilot/design_system';
 import { HarmonyPluginScanManager, HarmonyPluginScanPresentation } from './HarmonyPluginScanService';
 
 /** API12 Surface 回调，不依赖只供 native library 场景使用的 onLoad。 */
@@ -19,6 +21,8 @@ class HarmonyPluginScanSurfaceController extends XComponentController {
 /** 一次扫码实际内容，页面消失与 Surface 销毁各自提供关闭确认。 */
 @Component
 struct HarmonyPluginScannerContent {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
+
   @Prop presentation: HarmonyPluginScanPresentation = { token: 0, prompt: '', phase: '' };
   @StorageLink(HarmonyAppearanceStore.KEY_SAFE_TOP_VP) safeTop: number = 38;
   @StorageLink(HarmonyAppearanceStore.KEY_SAFE_BOTTOM_VP) safeBottom: number = 28;
@@ -54,7 +58,7 @@ struct HarmonyPluginScannerContent {
   build() {
     Column() {
       Row() {
-        Button('关闭')
+        Button(harmonyText(this.locale, this.getUIContext(), '关闭'))
           .accessibilityText('关闭扫码')
           .enabled(this.presentation.phase !== 'closing')
           .onClick(() => { HarmonyPluginScanManager.shared().cancelByUser(this.presentation.token); })

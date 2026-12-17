@@ -777,36 +777,36 @@ export struct HarmonyDiscoverPage {
   private categoryEntries(): CategoryEntryDef[] {
     const entries: CategoryEntryDef[] = [
       {
-        title: 'TMDB 电影',
+        title: harmonyText(this.locale, this.getUIContext(), 'TMDB 电影'),
         sourceKey: 'tmdb_movies',
         posterUrl: this.popularMovies.length > 0 ? this.popularMovies[0].posterUrl : ''
       },
       {
-        title: 'TMDB 剧集',
+        title: harmonyText(this.locale, this.getUIContext(), 'TMDB 剧集'),
         sourceKey: 'tmdb_tvs',
         posterUrl: this.popularTvs.length > 0 ? this.popularTvs[0].posterUrl : ''
       },
       {
-        title: '豆瓣电影',
+        title: harmonyText(this.locale, this.getUIContext(), '豆瓣电影'),
         sourceKey: 'douban_movies',
         posterUrl: this.doubanShowing.length > 0
           ? this.doubanShowing[0].posterUrl
           : (this.popularMovies.length > 1 ? this.popularMovies[1].posterUrl : '')
       },
       {
-        title: '豆瓣剧集',
+        title: harmonyText(this.locale, this.getUIContext(), '豆瓣剧集'),
         sourceKey: 'douban_tvs',
         posterUrl: this.popularTvs.length > 1 ? this.popularTvs[1].posterUrl : ''
       },
       {
-        title: 'Bangumi 番剧',
+        title: harmonyText(this.locale, this.getUIContext(), 'Bangumi 番剧'),
         sourceKey: 'bangumi',
         posterUrl: this.popularTvs.length > 2
           ? this.popularTvs[2].posterUrl
           : (this.popularTvs.length > 0 ? this.popularTvs[0].posterUrl : '')
       },
       {
-        title: '音乐探索',
+        title: harmonyText(this.locale, this.getUIContext(), '音乐探索'),
         sourceKey: 'music',
         posterUrl: this.musicAlbums.length > 0 ? this.musicAlbums[0].coverUrl : ''
       }
@@ -2335,13 +2335,13 @@ export struct HarmonyExplorePage {
   }
 
   private pluginRecommendTitle(): string {
-    if (!this.isPluginRecommendMode()) { return '分类探索'; }
+    if (!this.isPluginRecommendMode()) { return harmonyText(this.locale, this.getUIContext(), '分类探索'); }
     const barIdx = this.activeSource.indexOf('|');
     if (barIdx >= 0) {
       const t = this.activeSource.substring(barIdx + 1).trim();
       if (t.length > 0) { return t; }
     }
-    return '推荐榜单';
+    return harmonyText(this.locale, this.getUIContext(), '推荐榜单');
   }
 
   private async fetchCurrent(): Promise<void> {
@@ -2998,7 +2998,7 @@ export struct HarmonyGlobalSearchPage {
 
   build() {
     Column({ space: 12 }) {
-      NativeBackHeader({ title: '全局搜索', onBack: () => this.onBack() })
+      NativeBackHeader({ title: harmonyText(this.locale, this.getUIContext(), '全局搜索'), onBack: () => this.onBack() })
 
       HarmonyPillTabBar({
         tabs: SEARCH_SCOPES.filter((t: string) => this.musicEnabled || t !== '音乐'),

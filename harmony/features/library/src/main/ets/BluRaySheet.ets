@@ -112,9 +112,9 @@ export struct HarmonyBluRaySheet {
       if (generation !== this.generation) { return; }
       if (!reply.playlists?.length) {
         switch (reply.code) {
-          case 'protected': this.message = '此光盘受保护，无法播放。'; break;
-          case 'no_titles': this.message = '此光盘没有可播放的列表。'; break;
-          default: this.message = '无法读取蓝光光盘，请检查文件或文件夹。';
+          case 'protected': this.message = harmonyText(this.locale, this.getUIContext(), '此光盘受保护，无法播放。'); break;
+          case 'no_titles': this.message = harmonyText(this.locale, this.getUIContext(), '此光盘没有可播放的列表。'); break;
+          default: this.message = harmonyText(this.locale, this.getUIContext(), '无法读取蓝光光盘，请检查文件或文件夹。');
         }
         return;
       }
@@ -123,7 +123,7 @@ export struct HarmonyBluRaySheet {
       this.playlists = reply.playlists;
       this.discoveredSubtitles = this.decodeSidecarSubtitles(reply.subtitles ?? []);
     } catch {
-      if (generation === this.generation) { this.message = '无法读取蓝光光盘，请检查文件或文件夹。'; }
+      if (generation === this.generation) { this.message = harmonyText(this.locale, this.getUIContext(), '无法读取蓝光光盘，请检查文件或文件夹。'); }
     } finally {
       if (generation === this.generation) { this.busy = false; }
     }
@@ -150,14 +150,14 @@ export struct HarmonyBluRaySheet {
     try {
       const stat = await fileIo.stat(file.fd);
       if (!stat.isFile() || stat.size <= 0 || stat.size > Math.min(MAX_SUBTITLE_BYTES, remaining)) {
-        throw new Error('无法读取字幕文件');
+        throw new Error(harmonyText(this.locale, this.getUIContext(), '无法读取字幕文件'));
       }
       const bytes = new Uint8Array(stat.size);
       let offset = 0;
       while (offset < bytes.length) {
         const buffer = new ArrayBuffer(Math.min(65536, bytes.length - offset));
         const count = await fileIo.read(file.fd, buffer);
-        if (count <= 0 || count > buffer.byteLength) { throw new Error('无法读取字幕文件'); }
+        if (count <= 0 || count > buffer.byteLength) { throw new Error(harmonyText(this.locale, this.getUIContext(), '无法读取字幕文件')); }
         bytes.set(new Uint8Array(buffer, 0, count), offset);
         offset += count;
       }
@@ -213,7 +213,7 @@ export struct HarmonyBluRaySheet {
 
   /** 将选取和读取失败显示在原有表单错误行。 */
   private showSubtitleReadError(): void {
-    this.message = '无法读取部分字幕，请选择 SRT、ASS、SSA 或 VTT 文件。';
+    this.message = harmonyText(this.locale, this.getUIContext(), '无法读取部分字幕，请选择 SRT、ASS、SSA 或 VTT 文件。');
   }
 
   /** 同一内容已被明确选取时只显示一次，优先保留手选文件。 */
@@ -248,7 +248,7 @@ export struct HarmonyBluRaySheet {
       const token = reply.token;
       if (generation !== this.generation || !reply.url || !token) {
         if (token) { await RustCoreBridge.deviceSmbJson(JSON.stringify({ operation: 'close', token })); }
-        if (generation === this.generation) { this.message = '无法播放此蓝光列表，请重试或选择其他列表。'; }
+        if (generation === this.generation) { this.message = harmonyText(this.locale, this.getUIContext(), '无法播放此蓝光列表，请重试或选择其他列表。'); }
         return;
       }
       const chapters: MpPlaybackChapter[] = playlist.chapterPositionsMs.map(
@@ -262,7 +262,7 @@ export struct HarmonyBluRaySheet {
         chapters, subtitles, preferredSubLang
       });
     } catch {
-      if (generation === this.generation) { this.message = '无法播放此蓝光列表，请重试或选择其他列表。'; }
+      if (generation === this.generation) { this.message = harmonyText(this.locale, this.getUIContext(), '无法播放此蓝光列表，请重试或选择其他列表。'); }
     } finally {
       if (generation === this.generation) { this.busy = false; }
     }
