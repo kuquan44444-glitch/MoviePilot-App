@@ -9,7 +9,8 @@ import {
   NativeAdaptiveBadge,
   NativeAdaptivePill,
   mpPrimaryText,
-  mpSecondaryText
+  mpSecondaryText,
+  harmonyText
 } from '@moviepilot/design_system';
 
 import { calendarDateAfter, calendarDateKey, SubscribeCalendarDay, subscribeCalendarWeek } from './SubscribeCalendarDates';
@@ -17,6 +18,7 @@ import { calendarDateAfter, calendarDateKey, SubscribeCalendarDay, subscribeCale
 /** 追剧日历按可见周读取排期，选中某天后只展示该日的电影与分集。 */
 @Component
 export struct HarmonySubscribeCalendar {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @StorageLink(HarmonyAppearanceStore.KEY_WINDOW_WIDTH_VP) windowWidthVp: number = 412;
@@ -152,11 +154,11 @@ export struct HarmonySubscribeCalendar {
       }.width('100%')
 
       Row({ space: 3 }) {
-        this.weekArrow('sys.symbol.chevron_backward', '上一周', -1)
+        this.weekArrow('sys.symbol.chevron_backward', harmonyText(this.locale, this.getUIContext(), '上一周'), -1)
         ForEach(subscribeCalendarWeek(this.selectedDate).days, (day: SubscribeCalendarDay) => {
           this.dayButton(day)
         }, (day: SubscribeCalendarDay) => day.key)
-        this.weekArrow('sys.symbol.chevron_forward', '下一周', 1)
+        this.weekArrow('sys.symbol.chevron_forward', harmonyText(this.locale, this.getUIContext(), '下一周'), 1)
       }.width('100%')
     }
     .padding({ left: 16, right: 16, top: 4 })

@@ -225,8 +225,7 @@ struct NativeSubscriptionsPage: View {
       }
       .nativeAdaptiveSheetSizing()
     }
-    .alert(
-      "取消订阅",
+    .alert(L10n.text("取消订阅"),
       isPresented: Binding(
         get: { pendingDelete != nil },
         set: { if !$0 { pendingDelete = nil } }
@@ -236,7 +235,7 @@ struct NativeSubscriptionsPage: View {
       Button(L10n.text("取消订阅"), role: .destructive) {
         Task { await deleteSubscribe(item) }
       }
-      Button("保留", role: .cancel) {}
+      Button(L10n.text("保留"), role: .cancel) {}
     } message: { item in
       Text("确认删除「\(item.displayTitle)」订阅吗？")
     }
@@ -450,7 +449,7 @@ struct NativeSubscriptionsPage: View {
               Text("\(stats.activeCount)")
                 .font(.system(size: 32, weight: .bold, design: .rounded).monospacedDigit())
                 .foregroundStyle(.primary)
-              Text("部在追")
+              Text(L10n.text("部在追"))
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.secondary)
               if stats.pausedCount > 0 {
@@ -490,7 +489,7 @@ struct NativeSubscriptionsPage: View {
               Text("\(completionPercent)%")
                 .font(.system(size: 20, weight: .bold, design: .rounded).monospacedDigit())
                 .foregroundStyle(accent)
-              Text("集数进度")
+              Text(L10n.text("集数进度"))
                 .font(.caption2.weight(.medium))
                 .foregroundStyle(.secondary)
             }
@@ -535,7 +534,7 @@ struct NativeSubscriptionsPage: View {
     HStack(spacing: 8) {
       inlineSearchField
       Menu {
-        Section("订阅状态") {
+        Section(L10n.text("订阅状态")) {
           ForEach(StateFilter.allCases) { option in
             Button {
               stateFilter = option
@@ -623,7 +622,7 @@ struct NativeSubscriptionsPage: View {
       Image(systemName: "magnifyingglass")
         .font(.caption.weight(.semibold))
         .foregroundStyle(.secondary)
-      TextField("筛选已订阅片名…", text: $searchText)
+      TextField(L10n.text("筛选已订阅片名…"), text: $searchText)
         .font(.subheadline)
         .focused($isSearchFocused)
         .textInputAutocapitalization(.never)
@@ -641,7 +640,7 @@ struct NativeSubscriptionsPage: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("清除筛选关键词")
+        .accessibilityLabel(L10n.text("清除筛选关键词"))
       }
     }
     .padding(.horizontal, 12)
@@ -882,7 +881,7 @@ struct NativeSubscriptionsPage: View {
       Button {
         Task { await searchSubscribe(item) }
       } label: {
-        Label("立即搜索", systemImage: "magnifyingglass")
+        Label(L10n.text("立即搜索"), systemImage: "magnifyingglass")
       }
       .disabled(mutatingID != nil)
     }
@@ -890,20 +889,20 @@ struct NativeSubscriptionsPage: View {
     Button {
       viewingFilesItem = item
     } label: {
-      Label("文件详情", systemImage: "doc.text.magnifyingglass")
+      Label(L10n.text("文件详情"), systemImage: "doc.text.magnifyingglass")
     }
     if let identity = item.detailIdentity {
       Button {
         detailZoomSourceID = "sub-card|\(item.id)"
         detailDestination = identity
       } label: {
-        Label("媒体详情", systemImage: "film")
+        Label(L10n.text("媒体详情"), systemImage: "film")
       }
     }
     Button {
       editingItem = item
     } label: {
-      Label("编辑订阅规则", systemImage: "slider.horizontal.3")
+      Label(L10n.text("编辑订阅规则"), systemImage: "slider.horizontal.3")
     }
     Button {
       Task { await toggleStatus(item) }
@@ -1114,10 +1113,10 @@ struct NativeSubscriptionsPage: View {
             .foregroundStyle(accent)
         }
         VStack(spacing: 6) {
-          Text("还没有正在追踪的订阅")
+          Text(L10n.text("还没有正在追踪的订阅"))
             .font(.title3.weight(.bold))
             .foregroundStyle(.primary)
-          Text("去订阅广场发现热门榜单与社区规则，或直接搜索想看的电影与剧集。")
+          Text(L10n.text("去订阅广场发现热门榜单与社区规则，或直接搜索想看的电影与剧集。"))
             .font(.footnote)
             .foregroundStyle(.secondary)
             .multilineTextAlignment(.center)
@@ -1133,7 +1132,7 @@ struct NativeSubscriptionsPage: View {
               }
             )
           } label: {
-            Label("逛逛订阅广场", systemImage: "flame.fill")
+            Label(L10n.text("逛逛订阅广场"), systemImage: "flame.fill")
               .font(.subheadline.weight(.semibold))
               .foregroundStyle(.white)
               .padding(.horizontal, 16)
@@ -1178,9 +1177,9 @@ struct NativeSubscriptionsPage: View {
         Image(systemName: "line.3.horizontal.decrease.circle")
           .font(.title)
           .foregroundStyle(.secondary)
-        Text("暂无匹配的订阅")
+        Text(L10n.text("暂无匹配的订阅"))
           .font(.headline)
-        Text("尝试切换上方分类、状态过滤或清空搜索关键词。")
+        Text(L10n.text("尝试切换上方分类、状态过滤或清空搜索关键词。"))
           .font(.footnote)
           .foregroundStyle(.secondary)
         if filter != .all || stateFilter != .all || !searchText.isEmpty {
@@ -1191,7 +1190,7 @@ struct NativeSubscriptionsPage: View {
               searchText = ""
             }
           } label: {
-            Text("重置筛选条件")
+            Text(L10n.text("重置筛选条件"))
               .font(.caption.weight(.semibold))
               .foregroundStyle(appearance.accentColor)
               .padding(.horizontal, 14)
@@ -1212,7 +1211,7 @@ struct NativeSubscriptionsPage: View {
   private var failureCard: some View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
-        Label("暂时无法载入订阅列表", systemImage: "exclamationmark.triangle").font(.headline)
+        Label(L10n.text("暂时无法载入订阅列表"), systemImage: "exclamationmark.triangle").font(.headline)
         Button(L10n.text("重试")) { attempt += 1 }
           .frame(minHeight: 44)
           .accessibilityIdentifier("native-subscriptions-retry")
@@ -2621,7 +2620,7 @@ struct NativeSubscribeHistoryPage: View {
   private var failureCard: some View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
-        Label("暂时无法载入订阅历史", systemImage: "exclamationmark.triangle")
+        Label(L10n.text("暂时无法载入订阅历史"), systemImage: "exclamationmark.triangle")
           .font(.headline)
         Button(L10n.text("重试")) { reloadToken += 1 }
           .frame(minHeight: 44)

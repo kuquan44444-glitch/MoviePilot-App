@@ -325,7 +325,7 @@ fun MusicAlbumDetailScreen(
                                     )
                                     Icon(
                                         Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                                        contentDescription = "查看艺人详情",
+                                        contentDescription = moviePilotText("查看艺人详情"),
                                         tint = colors.accent,
                                         modifier = Modifier.size(18.dp),
                                     )
@@ -470,7 +470,7 @@ fun MusicAlbumDetailScreen(
                 item(key = "album_overview") {
                     CinematicPanel(padding = 16.dp, showsShadow = false) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("专辑简介", color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                            Text(moviePilotText("专辑简介"), color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                             Text(resolvedOverview, color = colors.textSecondary, fontSize = 13.5.sp, lineHeight = 21.sp)
                         }
                     }
@@ -579,11 +579,11 @@ fun MusicAlbumDetailScreen(
     if (showUnsubscribeConfirm) {
         AlertDialog(
             onDismissRequest = { showUnsubscribeConfirm = false },
-            title = { Text("取消音乐订阅") },
+            title = { Text(moviePilotText("取消音乐订阅")) },
             text = { Text("确认取消订阅专辑「$resolvedTitle」吗？") },
             dismissButton = {
                 TextButton(onClick = { showUnsubscribeConfirm = false }) {
-                    Text("保留")
+                    Text(moviePilotText("保留"))
                 }
             },
             confirmButton = {
@@ -1010,7 +1010,7 @@ fun QuickSeriesEpisodePickerSheet(
                     scrollable = false,
                 )
             } else if (episodes.isEmpty()) {
-                Text("未查询到该剧集可播放分集，请进入详情页查看。", color = colors.textSecondary, fontSize = 13.5.sp)
+                Text(moviePilotText("未查询到该剧集可播放分集，请进入详情页查看。"), color = colors.textSecondary, fontSize = 13.5.sp)
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
@@ -1049,7 +1049,7 @@ fun QuickSeriesEpisodePickerSheet(
                                 }
                             }
                             if (ep.played) {
-                                Icon(Icons.Rounded.Check, contentDescription = "已看", tint = Color(0xFF1F9D55), modifier = Modifier.size(16.dp))
+                                Icon(Icons.Rounded.Check, contentDescription = moviePilotText("已看"), tint = Color(0xFF1F9D55), modifier = Modifier.size(16.dp))
                             }
                             if (resolvingEpId == ep.itemId) {
                                 CircularProgressIndicator(color = colors.accent, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))

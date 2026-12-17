@@ -1,5 +1,7 @@
 package com.moviepilot.feature.settings
 
+import com.moviepilot.designsystem.moviePilotText
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -115,8 +117,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
         ) {
             item(key = "info_preview_$previewSignature") {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        "预览",
+                    Text(moviePilotText("预览"),
                         color = colors.textSecondary,
                         fontSize = 13.5.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -186,8 +187,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                                         )
                                     }
                                 } else {
-                                    Text(
-                                        "模拟播放画面",
+                                    Text(moviePilotText("模拟播放画面"),
                                         color = Color.White.copy(alpha = 0.35f),
                                         fontSize = 11.sp,
                                         modifier = Modifier
@@ -221,8 +221,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
 
             item(key = "info_appearance") {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        "面板外观",
+                    Text(moviePilotText("面板外观"),
                         color = colors.textSecondary,
                         fontSize = 13.5.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -282,8 +281,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
 
             item(key = "info_sections") {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        "显示内容",
+                    Text(moviePilotText("显示内容"),
                         color = colors.textSecondary,
                         fontSize = 13.5.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -347,8 +345,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
 
             item(key = "info_splash") {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        "开播徽章",
+                    Text(moviePilotText("开播徽章"),
                         color = colors.textSecondary,
                         fontSize = 13.5.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -403,8 +400,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
 
             item(key = "info_behavior") {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        "行为",
+                    Text(moviePilotText("行为"),
                         color = colors.textSecondary,
                         fontSize = 13.5.sp,
                         fontWeight = FontWeight.SemiBold,

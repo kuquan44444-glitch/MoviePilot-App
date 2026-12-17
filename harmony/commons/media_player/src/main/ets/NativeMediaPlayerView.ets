@@ -8,7 +8,8 @@ import { image } from '@kit.ImageKit';
 import {
   PlaybackInfoOptions, PlaybackInformation, PlaybackInfoView,
   PlaybackScaleMode,
-  PlaybackPreferencesStore, HarmonySubtitleFonts
+  PlaybackPreferencesStore, HarmonySubtitleFonts,
+  HarmonyAppearanceStore, harmonyText
 } from '@moviepilot/design_system';
 import {
   RustCoreBridge,
@@ -89,6 +90,7 @@ type PanGestureAxisMode = 'undecided' | 'scrub' | 'brightness' | 'volume';
  */
 @Component
 export struct NativeMediaPlayerView {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink('mp_window_width_vp') windowWidthVp: number = 412;
   @StorageLink('mp_window_height_vp') windowHeightVp: number = 892;
   @StorageLink('mp_safe_top_vp') safeTopVp: number = 38;
@@ -2634,7 +2636,7 @@ export struct NativeMediaPlayerView {
         SymbolGlyph($r('sys.symbol.lyrics_square'))
           .fontSize(34)
           .fontColor(['#66FFFFFF'])
-        Text('当前曲目暂未附带歌词')
+        Text(harmonyText(this.locale, this.getUIContext(), '当前曲目暂未附带歌词'))
           .fontSize(14)
           .fontColor('#99FFFFFF')
       }
@@ -2665,7 +2667,7 @@ export struct NativeMediaPlayerView {
     } else {
       List({ space: 12 }) {
         ListItem() {
-          Text('内嵌歌词（纯文本，无时间轴）')
+          Text(harmonyText(this.locale, this.getUIContext(), '内嵌歌词（纯文本，无时间轴）'))
             .width('100%')
             .fontSize(12)
             .fontColor('#80FFFFFF')
@@ -3322,7 +3324,7 @@ export struct NativeMediaPlayerView {
             Text(this.videoW > 0 && this.videoH > 0 ? '实际解码 · ' + this.videoW.toString() + ' × ' + this.videoH.toString() : '等待画面')
               .fontSize(14).fontColor('#B3FFFFFF')
             if (!EmbyStreamLoader.supported()) {
-              Text('切换画质需要 HarmonyOS API 18 或更高版本').fontSize(14).fontColor('#B3FFFFFF')
+              Text(harmonyText(this.locale, this.getUIContext(), '切换画质需要 HarmonyOS API 18 或更高版本')).fontSize(14).fontColor('#B3FFFFFF')
             } else {
               ForEach(EMBY_LEVELS, (level: EmbyQuality) => {
                 this.videoMoreOption($r('sys.symbol.TV_tv'), (this.quality.height === level.height ? '✓ ' : '') + level.label, () => {
@@ -3361,7 +3363,7 @@ export struct NativeMediaPlayerView {
         List({ space: 8 }) {
           ListItem() {
             Row() {
-              Text('关闭字幕')
+              Text(harmonyText(this.locale, this.getUIContext(), '关闭字幕'))
                 .fontSize(15)
                 .fontWeight(this.selectedSubId === 'off' ? FontWeight.Bold : FontWeight.Regular)
                 .fontColor(this.selectedSubId === 'off' ? '#317AF7' : Color.White)
@@ -3394,11 +3396,11 @@ export struct NativeMediaPlayerView {
                     .maxLines(1)
                     .textOverflow({ overflow: TextOverflow.Ellipsis })
                   if (this.isSubtitleLoading && this.selectedSubId === opt.id) {
-                    Text('正在加载字幕…')
+                    Text(harmonyText(this.locale, this.getUIContext(), '正在加载字幕…'))
                       .fontSize(11.5)
                       .fontColor('#317AF7')
                   } else if (this.failedSubId === opt.id) {
-                    Text('加载失败 · 点击重试')
+                    Text(harmonyText(this.locale, this.getUIContext(), '加载失败 · 点击重试'))
                       .fontSize(11.5)
                       .fontColor('#FF8A80')
                   } else {
@@ -3437,7 +3439,7 @@ export struct NativeMediaPlayerView {
             SymbolGlyph($r('sys.symbol.waveform'))
               .fontSize(32)
               .fontColor(['#66FFFFFF'])
-            Text('当前媒体包含默认主音轨，暂无其他可切换音轨')
+            Text(harmonyText(this.locale, this.getUIContext(), '当前媒体包含默认主音轨，暂无其他可切换音轨'))
               .fontSize(13.5)
               .fontColor('#99FFFFFF')
           }
@@ -3585,7 +3587,7 @@ export struct NativeMediaPlayerView {
         Column({ space: 10 }) {
           if (this.activeRouteServer.length > 0 && this.routeSummaryLabel().length > 0) {
             Row() {
-              Text('播放方式')
+              Text(harmonyText(this.locale, this.getUIContext(), '播放方式'))
                 .fontSize(13.5)
                 .fontColor('#99FFFFFF')
                 .layoutWeight(1)
@@ -3600,18 +3602,18 @@ export struct NativeMediaPlayerView {
             .backgroundColor('#18FFFFFF')
           }
 
-          Text('切换内核时自动保留当前进度且不中断媒体服务器正在播放状态')
+          Text(harmonyText(this.locale, this.getUIContext(), '切换内核时自动保留当前进度且不中断媒体服务器正在播放状态'))
             .fontSize(12)
             .fontColor('#99FFFFFF')
             .width('100%')
 
           Row() {
             Column({ space: 3 }) {
-              Text('AVPlayer 原生内核')
+              Text(harmonyText(this.locale, this.getUIContext(), 'AVPlayer 原生内核'))
                 .fontSize(15)
                 .fontWeight(this.activeEngineKind === 'native' ? FontWeight.Bold : FontWeight.Regular)
                 .fontColor(this.activeEngineKind === 'native' ? '#317AF7' : Color.White)
-              Text('系统硬解省电秒开，完整支持画中画小窗')
+              Text(harmonyText(this.locale, this.getUIContext(), '系统硬解省电秒开，完整支持画中画小窗'))
                 .fontSize(12)
                 .fontColor('#99FFFFFF')
             }.alignItems(HorizontalAlign.Start).layoutWeight(1)
@@ -3630,11 +3632,11 @@ export struct NativeMediaPlayerView {
 
           Row() {
             Column({ space: 3 }) {
-              Text('IJK 增强内核（FFmpeg）')
+              Text(harmonyText(this.locale, this.getUIContext(), 'IJK 增强内核（FFmpeg）'))
                 .fontSize(15)
                 .fontWeight(this.activeEngineKind === 'enhanced' ? FontWeight.Bold : FontWeight.Regular)
                 .fontColor(this.activeEngineKind === 'enhanced' ? '#317AF7' : Color.White)
-              Text('补齐 MKV / TS / FLV 与 DTS / TrueHD / AC3 / EAC3 及软解')
+              Text(harmonyText(this.locale, this.getUIContext(), '补齐 MKV / TS / FLV 与 DTS / TrueHD / AC3 / EAC3 及软解'))
                 .fontSize(12)
                 .fontColor('#99FFFFFF')
             }.alignItems(HorizontalAlign.Start).layoutWeight(1)
@@ -3657,18 +3659,18 @@ export struct NativeMediaPlayerView {
         .padding({ left: 16, right: 16, bottom: 20 })
       } else if (this.activeSheetKind === 'cast') {
         Column({ space: 10 }) {
-          Text('通过鸿蒙无线投屏（Cast+）或播控中心流转，可将音视频输出至智慧屏、电视或无线音箱。')
+          Text(harmonyText(this.locale, this.getUIContext(), '通过鸿蒙无线投屏（Cast+）或播控中心流转，可将音视频输出至智慧屏、电视或无线音箱。'))
             .fontSize(12.5)
             .fontColor('#99FFFFFF')
             .width('100%')
 
           Row() {
             Column({ space: 3 }) {
-              Text('无线投屏（Cast+ / 智慧屏镜像）')
+              Text(harmonyText(this.locale, this.getUIContext(), '无线投屏（Cast+ / 智慧屏镜像）'))
                 .fontSize(15)
                 .fontWeight(FontWeight.Bold)
                 .fontColor(Color.White)
-              Text('兼容全部播放内核、外挂字幕与实时弹幕')
+              Text(harmonyText(this.locale, this.getUIContext(), '兼容全部播放内核、外挂字幕与实时弹幕'))
                 .fontSize(12)
                 .fontColor('#99FFFFFF')
             }.alignItems(HorizontalAlign.Start).layoutWeight(1)
@@ -3688,11 +3690,11 @@ export struct NativeMediaPlayerView {
 
           Row() {
             Column({ space: 3 }) {
-              Text('蓝牙与无线音频输出')
+              Text(harmonyText(this.locale, this.getUIContext(), '蓝牙与无线音频输出'))
                 .fontSize(15)
                 .fontWeight(FontWeight.Medium)
                 .fontColor(Color.White)
-              Text('切换至蓝牙耳机、华为音箱或播控中心音频设备')
+              Text(harmonyText(this.locale, this.getUIContext(), '切换至蓝牙耳机、华为音箱或播控中心音频设备'))
                 .fontSize(12)
                 .fontColor('#99FFFFFF')
             }.alignItems(HorizontalAlign.Start).layoutWeight(1)
@@ -3731,7 +3733,7 @@ export struct NativeMediaPlayerView {
                 .fontColor('#99FFFFFF')
                 .width('100%')
               Row({ space: 8 }) {
-                Text('搜索 / 换集')
+                Text(harmonyText(this.locale, this.getUIContext(), '搜索 / 换集'))
                   .fontSize(12.5)
                   .fontWeight(FontWeight.Bold)
                   .fontColor(Color.White)
@@ -3740,7 +3742,7 @@ export struct NativeMediaPlayerView {
                   .backgroundColor('#317AF7')
                   .onClick(() => this.openDanmakuManualMatch())
                 if (this.danmakuEpisodeId > 0) {
-                  Text('强制刷新')
+                  Text(harmonyText(this.locale, this.getUIContext(), '强制刷新'))
                     .fontSize(12.5)
                     .fontColor('#D9FFFFFF')
                     .padding({ left: 12, right: 12, top: 7, bottom: 7 })
@@ -3766,7 +3768,7 @@ export struct NativeMediaPlayerView {
 
             // 开关与透明度/字号/速度滑块
             Row() {
-              Text('显示弹幕').fontSize(14.5).fontColor(Color.White).layoutWeight(1)
+              Text(harmonyText(this.locale, this.getUIContext(), '显示弹幕')).fontSize(14.5).fontColor(Color.White).layoutWeight(1)
               Toggle({ type: ToggleType.Switch, isOn: this.danmakuVisible }).selectedColor('#317AF7')
                 .onChange((v: boolean) => {
                   DanmakuPreferencesStore.setEnabled(v);
@@ -3777,7 +3779,7 @@ export struct NativeMediaPlayerView {
 
             Column({ space: 2 }) {
               Row() {
-                Text('不透明度').fontSize(13).fontColor('#CCFFFFFF').layoutWeight(1)
+                Text(harmonyText(this.locale, this.getUIContext(), '不透明度')).fontSize(13).fontColor('#CCFFFFFF').layoutWeight(1)
                 Text(`${Math.round(this.danmakuOpacity * 100)}%`).fontSize(12.5).fontColor('#99FFFFFF')
               }.width('100%')
               Slider({ value: Math.round(this.danmakuOpacity * 100), min: 20, max: 100 })
@@ -3792,7 +3794,7 @@ export struct NativeMediaPlayerView {
 
             Column({ space: 2 }) {
               Row() {
-                Text('字号缩放').fontSize(13).fontColor('#CCFFFFFF').layoutWeight(1)
+                Text(harmonyText(this.locale, this.getUIContext(), '字号缩放')).fontSize(13).fontColor('#CCFFFFFF').layoutWeight(1)
                 Text(`${Math.round(this.danmakuFontScale * 100)}%`).fontSize(12.5).fontColor('#99FFFFFF')
               }.width('100%')
               Slider({ value: Math.round(this.danmakuFontScale * 100), min: 75, max: 150 })
@@ -3806,7 +3808,7 @@ export struct NativeMediaPlayerView {
 
             Column({ space: 2 }) {
               Row() {
-                Text('弹幕速度').fontSize(13).fontColor('#CCFFFFFF').layoutWeight(1)
+                Text(harmonyText(this.locale, this.getUIContext(), '弹幕速度')).fontSize(13).fontColor('#CCFFFFFF').layoutWeight(1)
                 Text(`${this.danmakuSpeed.toFixed(1)}x`).fontSize(12.5).fontColor('#99FFFFFF')
               }.width('100%')
               Slider({ value: Math.round(this.danmakuSpeed * 100), min: 60, max: 160 })
@@ -3819,7 +3821,7 @@ export struct NativeMediaPlayerView {
             }.width('100%')
 
             // 显示区域与同屏上限
-            Text('显示区域').fontSize(13).fontColor('#CCFFFFFF').width('100%')
+            Text(harmonyText(this.locale, this.getUIContext(), '显示区域')).fontSize(13).fontColor('#CCFFFFFF').width('100%')
             Row({ space: 8 }) {
               ForEach([0.25, 0.5, 0.75, 1.0], (ratio: number) => {
                 Text(ratio === 0.25 ? '1/4屏' : (ratio === 0.5 ? '半屏' : (ratio === 0.75 ? '3/4屏' : '全屏')))
@@ -3836,7 +3838,7 @@ export struct NativeMediaPlayerView {
               }, (r: number) => `area_${r}`)
             }.width('100%')
 
-            Text('同屏弹幕上限').fontSize(13).fontColor('#CCFFFFFF').width('100%')
+            Text(harmonyText(this.locale, this.getUIContext(), '同屏弹幕上限')).fontSize(13).fontColor('#CCFFFFFF').width('100%')
             Row({ space: 8 }) {
               ForEach([20, 40, 60, 100], (cap: number) => {
                 Text(`${cap} 条`)
@@ -3855,7 +3857,7 @@ export struct NativeMediaPlayerView {
 
             // 类型过滤与去重
             Row({ space: 8 }) {
-              Text('滚动').fontSize(12).fontColor(this.danmakuAllowScroll ? Color.White : '#88FFFFFF')
+              Text(harmonyText(this.locale, this.getUIContext(), '滚动')).fontSize(12).fontColor(this.danmakuAllowScroll ? Color.White : '#88FFFFFF')
                 .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(12)
                 .backgroundColor(this.danmakuAllowScroll ? '#317AF7' : '#22FFFFFF')
                 .onClick(() => {
@@ -3863,7 +3865,7 @@ export struct NativeMediaPlayerView {
                   DanmakuPreferencesStore.setAllowScroll(this.danmakuAllowScroll);
                   this.rebuildDanmakuTimeline();
                 })
-              Text('顶部').fontSize(12).fontColor(this.danmakuAllowTop ? Color.White : '#88FFFFFF')
+              Text(harmonyText(this.locale, this.getUIContext(), '顶部')).fontSize(12).fontColor(this.danmakuAllowTop ? Color.White : '#88FFFFFF')
                 .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(12)
                 .backgroundColor(this.danmakuAllowTop ? '#317AF7' : '#22FFFFFF')
                 .onClick(() => {
@@ -3871,7 +3873,7 @@ export struct NativeMediaPlayerView {
                   DanmakuPreferencesStore.setAllowTop(this.danmakuAllowTop);
                   this.rebuildDanmakuTimeline();
                 })
-              Text('底部').fontSize(12).fontColor(this.danmakuAllowBottom ? Color.White : '#88FFFFFF')
+              Text(harmonyText(this.locale, this.getUIContext(), '底部')).fontSize(12).fontColor(this.danmakuAllowBottom ? Color.White : '#88FFFFFF')
                 .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(12)
                 .backgroundColor(this.danmakuAllowBottom ? '#317AF7' : '#22FFFFFF')
                 .onClick(() => {
@@ -3879,7 +3881,7 @@ export struct NativeMediaPlayerView {
                   DanmakuPreferencesStore.setAllowBottom(this.danmakuAllowBottom);
                   this.rebuildDanmakuTimeline();
                 })
-              Text('彩色').fontSize(12).fontColor(this.danmakuAllowColor ? Color.White : '#88FFFFFF')
+              Text(harmonyText(this.locale, this.getUIContext(), '彩色')).fontSize(12).fontColor(this.danmakuAllowColor ? Color.White : '#88FFFFFF')
                 .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(12)
                 .backgroundColor(this.danmakuAllowColor ? '#317AF7' : '#22FFFFFF')
                 .onClick(() => {
@@ -3887,7 +3889,7 @@ export struct NativeMediaPlayerView {
                   DanmakuPreferencesStore.setAllowColor(this.danmakuAllowColor);
                   this.rebuildDanmakuTimeline();
                 })
-              Text('去重').fontSize(12).fontColor(this.danmakuMergeDup ? Color.White : '#88FFFFFF')
+              Text(harmonyText(this.locale, this.getUIContext(), '去重')).fontSize(12).fontColor(this.danmakuMergeDup ? Color.White : '#88FFFFFF')
                 .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(12)
                 .backgroundColor(this.danmakuMergeDup ? '#317AF7' : '#22FFFFFF')
                 .onClick(() => {
@@ -3902,7 +3904,7 @@ export struct NativeMediaPlayerView {
               Text(`时间偏移：${this.danmakuShiftMs >= 0 ? '+' : ''}${(this.danmakuShiftMs / 1000).toFixed(1)}s`)
                 .fontSize(13).fontColor('#CCFFFFFF').layoutWeight(1)
               if (this.danmakuEpisodeId > 0) {
-                Text('保存偏移到服务端')
+                Text(harmonyText(this.locale, this.getUIContext(), '保存偏移到服务端'))
                   .fontSize(12).fontColor('#317AF7').fontWeight(FontWeight.Bold)
                   .onClick(() => {
                     MoviePilotRepository.shared().saveDanmakuBinding({
@@ -3941,7 +3943,7 @@ export struct NativeMediaPlayerView {
 
             // 关键词屏蔽（左 Label + 右无边框录入行）
             Row({ space: 10 }) {
-              Text('屏蔽词')
+              Text(harmonyText(this.locale, this.getUIContext(), '屏蔽词'))
                 .fontSize(14)
                 .fontColor(Color.White)
                 .flexShrink(0)
@@ -3955,7 +3957,7 @@ export struct NativeMediaPlayerView {
                 .borderRadius(0)
                 .padding({ left: 4, right: 0 })
                 .onChange((v: string) => { this.danmakuKeywordDraft = v; })
-              Text('添加')
+              Text(harmonyText(this.locale, this.getUIContext(), '添加'))
                 .fontSize(12.5).fontWeight(FontWeight.Bold).fontColor(Color.White)
                 .padding({ left: 12, right: 12, top: 7, bottom: 7 })
                 .borderRadius(12).backgroundColor('#317AF7')
@@ -4018,7 +4020,7 @@ export struct NativeMediaPlayerView {
               .padding({ left: 0, right: 0 })
               .onChange((v: string) => { this.danmakuSearchQuery = v; })
               .onSubmit(() => this.triggerDanmakuSearch())
-            Text('搜索')
+            Text(harmonyText(this.locale, this.getUIContext(), '搜索'))
               .fontSize(12.5).fontWeight(FontWeight.Bold).fontColor(Color.White)
               .padding({ left: 12, right: 12, top: 7, bottom: 7 })
               .borderRadius(12).backgroundColor('#317AF7')
@@ -4032,8 +4034,8 @@ export struct NativeMediaPlayerView {
 
           if (this.danmakuFromBinding) {
             Row() {
-              Text('当前为手动绑定状态').fontSize(12).fontColor('#99FFFFFF').layoutWeight(1)
-              Text('解绑并恢复自动匹配')
+              Text(harmonyText(this.locale, this.getUIContext(), '当前为手动绑定状态')).fontSize(12).fontColor('#99FFFFFF').layoutWeight(1)
+              Text(harmonyText(this.locale, this.getUIContext(), '解绑并恢复自动匹配'))
                 .fontSize(12).fontColor('#FF6B6B').fontWeight(FontWeight.Bold)
                 .onClick(() => {
                   MoviePilotRepository.shared().deleteDanmakuBinding({
@@ -4054,7 +4056,7 @@ export struct NativeMediaPlayerView {
           if (this.danmakuSearchLoading) {
             Row({ space: 8 }) {
               LoadingProgress().width(18).height(18).color('#317AF7')
-              Text('正在搜索弹幕库…').fontSize(13).fontColor('#99FFFFFF')
+              Text(harmonyText(this.locale, this.getUIContext(), '正在搜索弹幕库…')).fontSize(13).fontColor('#99FFFFFF')
             }.width('100%').padding({ top: 12 })
           } else if (this.danmakuSearchError.length > 0) {
             Text(this.danmakuSearchError).fontSize(12.5).fontColor('#FF8A80').width('100%')
@@ -4062,7 +4064,7 @@ export struct NativeMediaPlayerView {
 
           if (this.danmakuActiveBangumi) {
             Row({ space: 8 }) {
-              Text('← 返回作品列表')
+              Text(harmonyText(this.locale, this.getUIContext(), '← 返回作品列表'))
                 .fontSize(12.5).fontColor('#317AF7').fontWeight(FontWeight.Bold)
                 .onClick(() => { this.danmakuActiveBangumi = null; })
               Text(this.danmakuActiveBangumi.animeTitle)
@@ -4077,7 +4079,7 @@ export struct NativeMediaPlayerView {
                     Text(ep.episodeTitle || `第 ${ep.episodeNumber ?? ep.episodeId} 集`)
                       .fontSize(14).fontColor(Color.White).layoutWeight(1)
                       .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
-                    Text('选用').fontSize(12).fontColor('#317AF7').fontWeight(FontWeight.Bold)
+                    Text(harmonyText(this.locale, this.getUIContext(), '选用')).fontSize(12).fontColor('#317AF7').fontWeight(FontWeight.Bold)
                   }
                   .width('100%')
                   .padding({ left: 14, right: 14, top: 12, bottom: 12 })
@@ -4125,7 +4127,7 @@ export struct NativeMediaPlayerView {
               }, (a: MpDanmakuAnimeSearchItem) => `an_${a.animeId}`)
             }.width('100%').layoutWeight(1)
           } else if (this.danmakuCandidates.length > 0) {
-            Text('自动匹配候选').fontSize(12.5).fontColor('#99FFFFFF').width('100%')
+            Text(harmonyText(this.locale, this.getUIContext(), '自动匹配候选')).fontSize(12.5).fontColor('#99FFFFFF').width('100%')
             List({ space: 8 }) {
               ForEach(this.danmakuCandidates, (cand: MpDanmakuEpisodeCandidate) => {
                 ListItem() {
@@ -4291,7 +4293,7 @@ export struct NativeMediaPlayerView {
               .width(15)
               .height(15)
               .color('#317AF7')
-            Text('正在加载字幕…')
+            Text(harmonyText(this.locale, this.getUIContext(), '正在加载字幕…'))
               .fontSize(12.5)
               .fontWeight(FontWeight.Medium)
               .fontColor(Color.White)
@@ -4311,7 +4313,7 @@ export struct NativeMediaPlayerView {
             SymbolGlyph($r('sys.symbol.fast_forward'))
               .fontSize(15)
               .fontColor(['#317AF7'])
-            Text('2.0x 倍速播放中')
+            Text(harmonyText(this.locale, this.getUIContext(), '2.0x 倍速播放中'))
               .fontSize(13)
               .fontWeight(FontWeight.Bold)
               .fontColor(Color.White)
@@ -4331,7 +4333,7 @@ export struct NativeMediaPlayerView {
             Text(this.resumeBannerText)
               .fontSize(12.5)
               .fontColor('#E6FFFFFF')
-            Text('从头开始')
+            Text(harmonyText(this.locale, this.getUIContext(), '从头开始'))
               .fontSize(12.5)
               .fontWeight(FontWeight.Bold)
               .fontColor('#317AF7')
@@ -4378,7 +4380,7 @@ export struct NativeMediaPlayerView {
               .maxLines(1)
               .textOverflow({ overflow: TextOverflow.Ellipsis })
             Row({ space: 10 }) {
-              Text('取消')
+              Text(harmonyText(this.locale, this.getUIContext(), '取消'))
                 .fontSize(12)
                 .fontColor('#CCFFFFFF')
                 .padding({ left: 12, right: 12, top: 6, bottom: 6 })
@@ -4386,7 +4388,7 @@ export struct NativeMediaPlayerView {
                 .backgroundColor('#26FFFFFF')
                 .onClick(() => this.dismissUpNextCard())
 
-              Text('立即播放')
+              Text(harmonyText(this.locale, this.getUIContext(), '立即播放'))
                 .fontSize(12)
                 .fontWeight(FontWeight.Bold)
                 .fontColor(Color.White)
@@ -4622,6 +4624,7 @@ export struct NativeMediaPlayerView {
  */
 @Component
 export struct FloatingMiniMusicBar {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @Prop request: HarmonyPlaybackRequest = { url: '', title: '', subtitle: '', isAudio: true };
   @Prop isPlaying: boolean = true;
   @State private liveTitle: string = '';

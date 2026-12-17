@@ -274,20 +274,20 @@ struct NativeMediaServerLibraryPage: View {
           Button {
             Task { await refreshLibrary() }
           } label: {
-            Label("刷新内容", systemImage: "arrow.clockwise")
+            Label(L10n.text("刷新内容"), systemImage: "arrow.clockwise")
           }
           if let externalLink, let url = URL(string: externalLink) {
             Button {
               UIApplication.shared.open(url)
             } label: {
-              Label("在外部媒体服务器打开", systemImage: "arrow.up.right.square")
+              Label(L10n.text("在外部媒体服务器打开"), systemImage: "arrow.up.right.square")
             }
           }
         } label: {
           Image(systemName: "ellipsis")
         }
         .tint(.primary)
-        .accessibilityLabel("媒体库菜单")
+        .accessibilityLabel(L10n.text("媒体库菜单"))
         .accessibilityIdentifier("native-mediaserver-library-menu")
       }
     }
@@ -466,9 +466,9 @@ struct NativeMediaServerLibraryPage: View {
               applyPreferences()
             } label: {
               if preferences.genre.isEmpty {
-                Label("全部风格", systemImage: "checkmark")
+                Label(L10n.text("全部风格"), systemImage: "checkmark")
               } else {
-                Text("全部风格")
+                Text(L10n.text("全部风格"))
               }
             }
             ForEach(filterOptions.genres, id: \.self) { genre in
@@ -500,9 +500,9 @@ struct NativeMediaServerLibraryPage: View {
               applyPreferences()
             } label: {
               if preferences.year == nil {
-                Label("全部年份", systemImage: "checkmark")
+                Label(L10n.text("全部年份"), systemImage: "checkmark")
               } else {
-                Text("全部年份")
+                Text(L10n.text("全部年份"))
               }
             }
             ForEach(filterOptions.years.prefix(40), id: \.self) { year in
@@ -581,9 +581,9 @@ struct NativeMediaServerLibraryPage: View {
           Image(systemName: "wifi.exclamationmark")
             .font(.title2)
             .foregroundStyle(.secondary)
-          Text("无法读取媒体库内容")
+          Text(L10n.text("无法读取媒体库内容"))
             .font(.headline)
-          Text("请确认媒体服务器在线并检查连接设置。")
+          Text(L10n.text("请确认媒体服务器在线并检查连接设置。"))
             .font(.caption)
             .foregroundStyle(.secondary)
           Button(L10n.text("重试")) {

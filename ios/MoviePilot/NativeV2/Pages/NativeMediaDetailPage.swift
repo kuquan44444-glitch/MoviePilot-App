@@ -719,8 +719,7 @@ struct NativeMediaDetailPage: View {
       )
       .nativeAdaptiveSheetSizing()
     }
-    .alert(
-      "取消订阅",
+    .alert(L10n.text("取消订阅"),
       isPresented: Binding(
         get: { pendingCancelSeason != nil },
         set: { if !$0 { pendingCancelSeason = nil } }
@@ -730,7 +729,7 @@ struct NativeMediaDetailPage: View {
       Button(L10n.text("取消订阅"), role: .destructive) {
         Task { await performUnsubscribe(season: target.season) }
       }
-      Button("保留", role: .cancel) {}
+      Button(L10n.text("保留"), role: .cancel) {}
     } message: { target in
       Text(target.message)
     }
@@ -1125,7 +1124,7 @@ struct NativeMediaDetailPage: View {
                     Button {
                       openSubscribeFiles(detail, season: targetSeason)
                     } label: {
-                      Label("订阅文件详情", systemImage: "doc.text.magnifyingglass")
+                      Label(L10n.text("订阅文件详情"), systemImage: "doc.text.magnifyingglass")
                     }
                     if let subID = subscribedRecordIDs[targetSeason] ?? subscribedRecordIDs[-1],
                       subID > 0
@@ -1137,7 +1136,7 @@ struct NativeMediaDetailPage: View {
                           season: targetSeason
                         )
                       } label: {
-                        Label("编辑订阅规则", systemImage: "slider.horizontal.3")
+                        Label(L10n.text("编辑订阅规则"), systemImage: "slider.horizontal.3")
                       }
                     }
                     Button(role: .destructive) {
@@ -1184,7 +1183,7 @@ struct NativeMediaDetailPage: View {
                     Button {
                       openSubscribeFiles(detail, season: nil)
                     } label: {
-                      Label("订阅文件详情", systemImage: "doc.text.magnifyingglass")
+                      Label(L10n.text("订阅文件详情"), systemImage: "doc.text.magnifyingglass")
                     }
                     if let subID = subscribedRecordIDs[-1], subID > 0 {
                       Button {
@@ -1192,7 +1191,7 @@ struct NativeMediaDetailPage: View {
                           subscribeID: subID, title: detail.title ?? "订阅"
                         )
                       } label: {
-                        Label("编辑订阅规则", systemImage: "slider.horizontal.3")
+                        Label(L10n.text("编辑订阅规则"), systemImage: "slider.horizontal.3")
                       }
                     }
                     Button(role: .destructive) {
@@ -1226,7 +1225,7 @@ struct NativeMediaDetailPage: View {
                 )
               }
               .buttonStyle(.plain)
-              .accessibilityLabel("搜索站点资源")
+              .accessibilityLabel(L10n.text("搜索站点资源"))
               .accessibilityIdentifier("native-media-detail-search-resources")
             }
           }
@@ -1293,7 +1292,7 @@ struct NativeMediaDetailPage: View {
         .contentShape(Circle())
     }
     .buttonStyle(.plain)
-    .accessibilityLabel("订阅文件详情")
+    .accessibilityLabel(L10n.text("订阅文件详情"))
     .accessibilityIdentifier("native-media-detail-subscribe-files")
   }
 
@@ -1406,7 +1405,7 @@ struct NativeMediaDetailPage: View {
             .frame(minWidth: 32, minHeight: 32)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("关闭提示")
+        .accessibilityLabel(L10n.text("关闭提示"))
       }
     }
     .accessibilityIdentifier("native-media-detail-feedback")
@@ -1571,7 +1570,7 @@ struct NativeMediaDetailPage: View {
                   HStack(spacing: 4) {
                     Image(systemName: "doc.text.magnifyingglass")
                       .font(.caption2.weight(.semibold))
-                    Text("文件")
+                    Text(L10n.text("文件"))
                       .font(.caption.weight(.semibold))
                   }
                   .foregroundStyle(.primary.opacity(0.88))
@@ -1702,7 +1701,7 @@ struct NativeMediaDetailPage: View {
   private var recommendationsSection: some View {
     let fallbackSource = detail?.mediaSource ?? identity.source
     return VStack(alignment: .leading, spacing: 14) {
-      Text("你可能也喜欢")
+      Text(L10n.text("你可能也喜欢"))
         .font(.title3.weight(.bold))
         .accessibilityAddTraits(.isHeader)
       ScrollView(.horizontal) {
@@ -1783,7 +1782,7 @@ struct NativeMediaDetailPage: View {
     if !rows.isEmpty {
       CinematicPanel {
         VStack(alignment: .leading, spacing: 12) {
-          Text("作品资料")
+          Text(L10n.text("作品资料"))
             .font(.headline)
             .accessibilityAddTraits(.isHeader)
           ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
@@ -1811,7 +1810,7 @@ struct NativeMediaDetailPage: View {
   private var failureState: some View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 12) {
-        Label("暂时无法载入作品详情", systemImage: "exclamationmark.triangle")
+        Label(L10n.text("暂时无法载入作品详情"), systemImage: "exclamationmark.triangle")
           .font(.headline)
         Button(L10n.text("重新载入")) { attempt += 1 }
           .frame(minHeight: 44)
@@ -2677,7 +2676,7 @@ struct NativeMediaSeasonDetailPage: View {
       Button(L10n.text("取消订阅"), role: .destructive) {
         Task { await unsubscribeSeason() }
       }
-      Button("保留", role: .cancel) {}
+      Button(L10n.text("保留"), role: .cancel) {}
     } message: {
       Text("确认取消《\(seriesDetail.title ?? "该剧集")》\(seasonInfo.displayTitle)的订阅吗？")
     }
@@ -2868,7 +2867,7 @@ struct NativeMediaSeasonDetailPage: View {
                   Button {
                     openSeasonSubscribeFiles()
                   } label: {
-                    Label("订阅文件详情", systemImage: "doc.text.magnifyingglass")
+                    Label(L10n.text("订阅文件详情"), systemImage: "doc.text.magnifyingglass")
                   }
                   if let subID = subscribeRecordID, subID > 0 {
                     Button {
@@ -2878,7 +2877,7 @@ struct NativeMediaSeasonDetailPage: View {
                           "\(seriesDetail.title ?? "剧集") S\(String(format: "%02d", seasonNumber))"
                       )
                     } label: {
-                      Label("编辑订阅规则", systemImage: "slider.horizontal.3")
+                      Label(L10n.text("编辑订阅规则"), systemImage: "slider.horizontal.3")
                     }
                   }
                   Button(role: .destructive) {
@@ -2915,7 +2914,7 @@ struct NativeMediaSeasonDetailPage: View {
                     .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("订阅文件详情")
+                .accessibilityLabel(L10n.text("订阅文件详情"))
                 .accessibilityIdentifier("native-season-detail-files")
               }
             }
@@ -3004,7 +3003,7 @@ struct NativeMediaSeasonDetailPage: View {
       } else if loadFailed && episodes.isEmpty {
         CinematicPanel {
           VStack(alignment: .leading, spacing: 10) {
-            Label("暂时无法载入本季分集信息", systemImage: "exclamationmark.triangle")
+            Label(L10n.text("暂时无法载入本季分集信息"), systemImage: "exclamationmark.triangle")
               .font(.headline)
             Button(L10n.text("重试")) { reloadToken += 1 }
               .frame(minHeight: 44)
@@ -3019,7 +3018,7 @@ struct NativeMediaSeasonDetailPage: View {
               .foregroundStyle(.secondary)
             Text(L10n.text("暂无本季分集明细"))
               .font(.headline)
-            Text("数据源尚未提供该季的分集列表。")
+            Text(L10n.text("数据源尚未提供该季的分集列表。"))
               .font(.footnote)
               .foregroundStyle(.secondary)
           }
@@ -3147,7 +3146,7 @@ struct NativeMediaSeasonDetailPage: View {
                 HStack(spacing: 4) {
                   Image(systemName: "magnifyingglass")
                     .font(.caption2.weight(.semibold))
-                  Text("搜本集")
+                  Text(L10n.text("搜本集"))
                     .font(.caption.weight(.semibold))
                 }
                 .foregroundStyle(.primary.opacity(0.88))
@@ -3956,7 +3955,7 @@ struct NativePersonDetailPage: View {
               .nativeSkeletonShimmer()
 
               VStack(alignment: .leading, spacing: 14) {
-                Text("参演作品")
+                Text(L10n.text("参演作品"))
                   .font(.title3.weight(.bold))
                   .accessibilityAddTraits(.isHeader)
                 NativePosterGridSkeletonView(
@@ -3994,7 +3993,7 @@ struct NativePersonDetailPage: View {
             }
             if !works.isEmpty {
               VStack(alignment: .leading, spacing: 14) {
-                Text("参演作品")
+                Text(L10n.text("参演作品"))
                   .font(.title3.weight(.bold))
                   .accessibilityAddTraits(.isHeader)
                 LazyVGrid(
@@ -4029,7 +4028,7 @@ struct NativePersonDetailPage: View {
             } else if failed {
               CinematicPanel {
                 VStack(alignment: .leading, spacing: 10) {
-                  Label("暂时无法载入人物资料", systemImage: "exclamationmark.triangle")
+                  Label(L10n.text("暂时无法载入人物资料"), systemImage: "exclamationmark.triangle")
                     .font(.headline)
                   Button(L10n.text("重新载入")) { attempt += 1 }
                     .frame(minHeight: 44)

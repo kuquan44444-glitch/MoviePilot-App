@@ -42,7 +42,8 @@ import {
   PlaybackPreferencesStore,
   mpPrimaryText,
   mpSecondaryText,
-  mpMutedText
+  mpMutedText,
+  harmonyText,
 } from '@moviepilot/design_system';
 import {
   HarmonyPlaybackRequest,
@@ -83,6 +84,7 @@ function formatRuntimeMinutes(durationMs: number): string {
 @Component
 export struct HarmonyMediaServerDetailPage {
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_PALETTE_ID) paletteId: string = 'harmony_blue';
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @StorageLink(HarmonyAppearanceStore.KEY_DYNAMIC_LIGHT) dynamicLight: boolean = true;
@@ -1124,7 +1126,7 @@ export struct HarmonyMediaServerDetailPage {
                   NativeAdaptivePill({ title: '全集洗版', selected: this.subscribeMode === 2, onTap: () => { this.subscribeMode = 2; } })
                 }
               }.width('100%')
-              Text('洗版会重新寻找更高优先级资源；全集洗版只接受完整季合集。')
+              Text(harmonyText(this.locale, this.getUIContext(), '洗版会重新寻找更高优先级资源；全集洗版只接受完整季合集。'))
                 .fontSize(12)
                 .fontColor(mpSecondaryText(this.isDark))
                 .width('100%')
@@ -1185,7 +1187,7 @@ export struct HarmonyMediaServerDetailPage {
     if (this.isMusicAlbum(this.detail) && (this.episodes.length > 0 || this.loadingEpisodes)) {
       Column({ space: 10 }) {
         Row() {
-          Text('专辑曲目')
+          Text(harmonyText(this.locale, this.getUIContext(), '专辑曲目'))
             .fontSize(18)
             .fontWeight(FontWeight.Bold)
             .fontColor(mpPrimaryText(this.isDark))
@@ -1258,7 +1260,7 @@ export struct HarmonyMediaServerDetailPage {
     if (!this.isMusicAlbum(this.detail) && (this.seasons.length > 0 || this.episodes.length > 0 || this.loadingEpisodes)) {
       Column({ space: 12 }) {
         Row() {
-          Text('剧集')
+          Text(harmonyText(this.locale, this.getUIContext(), '剧集'))
             .fontSize(18)
             .fontWeight(FontWeight.Bold)
             .fontColor(mpPrimaryText(this.isDark))
@@ -1448,7 +1450,7 @@ export struct HarmonyMediaServerDetailPage {
   similarSectionBuilder() {
     if (this.similarItems.length > 0) {
       Column({ space: 12 }) {
-        Text('类似作品')
+        Text(harmonyText(this.locale, this.getUIContext(), '类似作品'))
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
           .fontColor(mpPrimaryText(this.isDark))
@@ -1531,7 +1533,7 @@ export struct HarmonyMediaServerDetailPage {
   linksSectionBuilder() {
     if (this.externalLinks().length > 0) {
       Column({ space: 12 }) {
-        Text('链接')
+        Text(harmonyText(this.locale, this.getUIContext(), '链接'))
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
           .fontColor(mpPrimaryText(this.isDark))
@@ -1581,7 +1583,7 @@ export struct HarmonyMediaServerDetailPage {
         SymbolGlyph($r('sys.symbol.video'))
           .fontSize(17)
           .fontColor([mpPrimaryText(this.isDark)])
-        Text('视频')
+        Text(harmonyText(this.locale, this.getUIContext(), '视频'))
           .fontSize(15.5)
           .fontWeight(FontWeight.Bold)
           .fontColor(mpPrimaryText(this.isDark))
@@ -1589,7 +1591,7 @@ export struct HarmonyMediaServerDetailPage {
         SymbolGlyph($r('sys.symbol.speaker_wave_2'))
           .fontSize(17)
           .fontColor([mpPrimaryText(this.isDark)])
-        Text('音频')
+        Text(harmonyText(this.locale, this.getUIContext(), '音频'))
           .fontSize(15.5)
           .fontWeight(FontWeight.Bold)
           .fontColor(mpPrimaryText(this.isDark))
@@ -1602,7 +1604,7 @@ export struct HarmonyMediaServerDetailPage {
         SymbolGlyph($r('sys.symbol.AI_subtitles'))
           .fontSize(17)
           .fontColor([mpPrimaryText(this.isDark)])
-        Text('字幕')
+        Text(harmonyText(this.locale, this.getUIContext(), '字幕'))
           .fontSize(15.5)
           .fontWeight(FontWeight.Bold)
           .fontColor(mpPrimaryText(this.isDark))
@@ -1622,7 +1624,7 @@ export struct HarmonyMediaServerDetailPage {
     if (this.activeSource() && this.activeSource()!.streams.length > 0) {
       Column({ space: 12 }) {
         Row() {
-          Text('媒体信息')
+          Text(harmonyText(this.locale, this.getUIContext(), '媒体信息'))
             .fontSize(18)
             .fontWeight(FontWeight.Bold)
             .fontColor(mpPrimaryText(this.isDark))
@@ -1864,7 +1866,7 @@ export struct HarmonyMediaServerDetailPage {
             if (this.activeSource() && this.activeSource()!.audioTracks.length > 1) {
               Scroll() {
                 Row({ space: 8 }) {
-                  Text('音轨')
+                  Text(harmonyText(this.locale, this.getUIContext(), '音轨'))
                     .fontSize(12)
                     .fontWeight(FontWeight.Medium)
                     .fontColor(mpSecondaryText(this.isDark))
@@ -1888,7 +1890,7 @@ export struct HarmonyMediaServerDetailPage {
             if (this.activeSource() && this.activeSource()!.subtitleTracks.length > 0) {
               Scroll() {
                 Row({ space: 8 }) {
-                  Text('字幕')
+                  Text(harmonyText(this.locale, this.getUIContext(), '字幕'))
                     .fontSize(12)
                     .fontWeight(FontWeight.Medium)
                     .fontColor(mpSecondaryText(this.isDark))
@@ -1924,7 +1926,7 @@ export struct HarmonyMediaServerDetailPage {
                     SymbolGlyph($r('sys.symbol.checkmark_circle_fill'))
                       .fontSize(16)
                       .fontColor([Color.White])
-                    Text('已订阅')
+                    Text(harmonyText(this.locale, this.getUIContext(), '已订阅'))
                       .fontSize(14.5)
                       .fontWeight(FontWeight.Bold)
                       .fontColor(Color.White)
@@ -1962,7 +1964,7 @@ export struct HarmonyMediaServerDetailPage {
                     SymbolGlyph($r('sys.symbol.magnifyingglass'))
                       .fontSize(16)
                       .fontColor([mpPrimaryText(this.isDark)])
-                    Text('搜索资源')
+                    Text(harmonyText(this.locale, this.getUIContext(), '搜索资源'))
                       .fontSize(14.5)
                       .fontWeight(FontWeight.Medium)
                       .fontColor(mpPrimaryText(this.isDark))
@@ -2000,7 +2002,7 @@ export struct HarmonyMediaServerDetailPage {
             if ((this.detail && (this.detail.overview.length > 0 || this.detail.genres.length > 0)) || this.item.overview.length > 0) {
               Column({ space: 8 }) {
                 Row() {
-                  Text('剧情简介')
+                  Text(harmonyText(this.locale, this.getUIContext(), '剧情简介'))
                     .fontSize(16)
                     .fontWeight(FontWeight.Bold)
                     .fontColor(mpPrimaryText(this.isDark))
@@ -2050,7 +2052,7 @@ export struct HarmonyMediaServerDetailPage {
             // 5. 演职员表
             if (this.detail && this.detail.people.length > 0) {
               Column({ space: 10 }) {
-                Text('演职员')
+                Text(harmonyText(this.locale, this.getUIContext(), '演职员'))
                   .fontSize(18)
                   .fontWeight(FontWeight.Bold)
                   .fontColor(mpPrimaryText(this.isDark))
@@ -2144,7 +2146,7 @@ export struct HarmonyMediaServerDetailPage {
         true,
         this.dynamicLight
       ))
-      .accessibilityText('返回上一级')
+      .accessibilityText(harmonyText(this.locale, this.getUIContext(), '返回上一级'))
       .position({ left: 16, top: Math.max(10, this.safeTopVp + 4) })
       .onClick(() => this.onBack())
 

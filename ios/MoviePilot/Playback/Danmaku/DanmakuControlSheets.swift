@@ -195,7 +195,7 @@ struct DanmakuSettingsSheetView: View {
               .textInputAutocapitalization(.never)
               .autocorrectionDisabled()
               .onSubmit(addKeyword)
-            Button("添加", action: addKeyword)
+            Button(L10n.text("添加"), action: addKeyword)
               .disabled(newKeyword.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
           }
           ForEach(prefs.blockKeywords, id: \.self) { kw in
@@ -322,7 +322,7 @@ struct DanmakuManualMatchSheetView: View {
             Button {
               selectedBangumi = nil
             } label: {
-              Label("返回作品列表", systemImage: "chevron.left")
+              Label(L10n.text("返回作品列表"), systemImage: "chevron.left")
             }
             ForEach(bangumi.episodes) { ep in
               episodeRow(ep)
@@ -331,7 +331,7 @@ struct DanmakuManualMatchSheetView: View {
             Text(bangumi.animeTitle)
           }
         } else if !results.isEmpty {
-          Section("搜索结果") {
+          Section(L10n.text("搜索结果")) {
             ForEach(results) { anime in
               if !anime.episodes.isEmpty {
                 DisclosureGroup {
@@ -359,7 +359,7 @@ struct DanmakuManualMatchSheetView: View {
             }
           }
         } else if !initialCandidates.isEmpty {
-          Section("推荐候选") {
+          Section(L10n.text("推荐候选")) {
             ForEach(initialCandidates) { ep in
               episodeRow(ep)
             }
@@ -514,7 +514,7 @@ struct NativeDanmakuAdminConfigPage: View {
           if isLoading {
             HStack(spacing: 10) {
               ProgressView()
-              Text("正在加载弹幕服务配置…").font(.subheadline).foregroundStyle(.secondary)
+              Text(L10n.text("正在加载弹幕服务配置…")).font(.subheadline).foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .center)
             .padding(.top, 48)
@@ -590,7 +590,7 @@ struct NativeDanmakuAdminConfigPage: View {
                   HStack {
                     Text("AppId").font(.body).foregroundStyle(.primary).frame(
                       width: 96, alignment: .leading)
-                    TextField("输入 AppId", text: $appId)
+                    TextField(L10n.text("输入 AppId"), text: $appId)
                       .font(.subheadline)
                       .multilineTextAlignment(.trailing)
                       .textInputAutocapitalization(.never)
@@ -611,7 +611,7 @@ struct NativeDanmakuAdminConfigPage: View {
                 } else if authMode == "header_token" {
                   CinematicFormDivider()
                   HStack {
-                    Text("请求头").font(.body).foregroundStyle(.primary).frame(
+                    Text(L10n.text("请求头")).font(.body).foregroundStyle(.primary).frame(
                       width: 96, alignment: .leading)
                     TextField("Authorization", text: $tokenHeader)
                       .font(.subheadline)
@@ -623,7 +623,7 @@ struct NativeDanmakuAdminConfigPage: View {
                   .frame(minHeight: 54)
                   CinematicFormDivider()
                   HStack {
-                    Text("令牌前缀").font(.body).foregroundStyle(.primary).frame(
+                    Text(L10n.text("令牌前缀")).font(.body).foregroundStyle(.primary).frame(
                       width: 96, alignment: .leading)
                     TextField("Bearer ", text: $tokenPrefix)
                       .font(.subheadline)
@@ -635,7 +635,7 @@ struct NativeDanmakuAdminConfigPage: View {
                   .frame(minHeight: 54)
                   CinematicFormDivider()
                   HStack {
-                    Text("令牌").font(.body).foregroundStyle(.primary).frame(
+                    Text(L10n.text("令牌")).font(.body).foregroundStyle(.primary).frame(
                       width: 96, alignment: .leading)
                     SecureField(hasToken ? "已加密保存（留空不变）" : "输入令牌", text: $token)
                       .font(.subheadline)
@@ -682,7 +682,7 @@ struct NativeDanmakuAdminConfigPage: View {
                 .frame(minHeight: 54)
                 CinematicFormDivider()
                 HStack(spacing: 12) {
-                  Text("缓存有效期").font(.body).foregroundStyle(.primary)
+                  Text(L10n.text("缓存有效期")).font(.body).foregroundStyle(.primary)
                   Spacer(minLength: 8)
                   Text("\(cacheTtlHours) 小时").font(.subheadline.monospacedDigit()).foregroundStyle(
                     .secondary)
@@ -693,7 +693,7 @@ struct NativeDanmakuAdminConfigPage: View {
                 .frame(minHeight: 54)
                 CinematicFormDivider()
                 HStack(spacing: 12) {
-                  Text("缓存上限").font(.body).foregroundStyle(.primary)
+                  Text(L10n.text("缓存上限")).font(.body).foregroundStyle(.primary)
                   Spacer(minLength: 8)
                   Text("\(cacheMaxMb) MB").font(.subheadline.monospacedDigit()).foregroundStyle(
                     .secondary)
@@ -704,7 +704,7 @@ struct NativeDanmakuAdminConfigPage: View {
                 .frame(minHeight: 54)
                 CinematicFormDivider()
                 HStack(spacing: 12) {
-                  Text("请求超时").font(.body).foregroundStyle(.primary)
+                  Text(L10n.text("请求超时")).font(.body).foregroundStyle(.primary)
                   Spacer(minLength: 8)
                   Text("\(timeoutSeconds) 秒").font(.subheadline.monospacedDigit()).foregroundStyle(
                     .secondary)
@@ -714,13 +714,13 @@ struct NativeDanmakuAdminConfigPage: View {
                 .padding(.horizontal, 16).padding(.vertical, 10)
                 .frame(minHeight: 54)
                 CinematicFormDivider()
-                Toggle("复用全局代理", isOn: $useProxy)
+                Toggle(L10n.text("复用全局代理"), isOn: $useProxy)
                   .font(.body).foregroundStyle(.primary)
                   .tint(appearance.accentColor)
                   .padding(.horizontal, 16).padding(.vertical, 12)
                   .frame(minHeight: 54)
                 CinematicFormDivider()
-                Toggle("校验 HTTPS 证书", isOn: $verifyTls)
+                Toggle(L10n.text("校验 HTTPS 证书"), isOn: $verifyTls)
                   .font(.body).foregroundStyle(.primary)
                   .tint(appearance.accentColor)
                   .padding(.horizontal, 16).padding(.vertical, 12)
@@ -732,7 +732,7 @@ struct NativeDanmakuAdminConfigPage: View {
               VStack(spacing: 0) {
                 HStack {
                   VStack(alignment: .leading, spacing: 3) {
-                    Text("磁盘缓存统计").font(.body)
+                    Text(L10n.text("磁盘缓存统计")).font(.body)
                     Text(
                       "\(cacheStats.fileCount) 个分集 · \(ByteCountFormatter.string(fromByteCount: Int64(cacheStats.totalBytes), countStyle: .file)) / \(cacheStats.maxMb) MB"
                     )
@@ -774,7 +774,7 @@ struct NativeDanmakuAdminConfigPage: View {
               } label: {
                 HStack {
                   if isSaving { ProgressView().controlSize(.small) }
-                  Text("保存配置").fontWeight(.semibold)
+                  Text(L10n.text("保存配置")).fontWeight(.semibold)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 12)
