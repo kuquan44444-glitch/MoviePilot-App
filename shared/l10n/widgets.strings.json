@@ -21,25 +21,25 @@
     },
     "MoviePilot 插件": {
       "zh-Hans": "MoviePilot 插件",
-      "zh-Hant": "MoviePilot 插件",
-      "en": "MoviePilot Plugin",
+      "zh-Hant": "MoviePilot 外掛",
+      "en": "MoviePilot plugin",
       "vi": "Plugin MoviePilot"
     },
     "在桌面展示插件音频封面、同步歌词与播放控制。": {
       "zh-Hans": "在桌面展示插件音频封面、同步歌词与播放控制。",
-      "zh-Hant": "在桌面展示插件音訊封面、同步歌詞與播放控制。",
-      "en": "Show plugin audio artwork, synced lyrics, and playback controls.",
-      "vi": "Hiển thị trên màn hình chính ảnh bìa âm thanh plugin, lời đồng bộ và điều khiển phát."
+      "zh-Hant": "在桌面展示外掛音訊封面、同步歌詞與播放控制。",
+      "en": "Show audio plugin artwork, synced lyrics and playback controls on the Home Screen.",
+      "vi": "Hiển thị ảnh bìa, lời bài hát đồng bộ và điều khiển phát của plugin âm thanh trên màn hình chính."
     },
     "展示已启用插件的自定义数据卡片、仪表盘或快捷入口。": {
       "zh-Hans": "展示已启用插件的自定义数据卡片、仪表盘或快捷入口。",
-      "zh-Hant": "展示已啓用插件的自訂資料卡片、儀表板或捷徑入口。",
+      "zh-Hant": "展示已啟用外掛的自訂資料卡片、儀表板或捷徑入口。",
       "en": "Show custom data cards, dashboards, or shortcuts from enabled plugins.",
-      "vi": "Hiển thị thẻ dữ liệu tùy chỉnh, bảng điều khiển hoặc lối vào nhanh của plugin đã bật."
+      "vi": "Hiển thị thẻ dữ liệu tùy chỉnh, bảng điều khiển hoặc lối tắt của plugin đã bật."
     },
     "插件卡片": {
       "zh-Hans": "插件卡片",
-      "zh-Hant": "插件卡片",
+      "zh-Hant": "外掛卡片",
       "en": "Plugin card",
       "vi": "Thẻ plugin"
     },
@@ -53,7 +53,7 @@
       "zh-Hans": "暂无正在播放的音频",
       "zh-Hant": "暫無正在播放的音訊",
       "en": "No active audio playback",
-      "vi": "Tạm thời chưa có âm thanh đang phát"
+      "vi": "Chưa có âm thanh đang phát"
     },
     "下载状态": {
       "zh-Hans": "下载状态",
@@ -71,7 +71,7 @@
       "zh-Hans": "剧集订阅",
       "zh-Hant": "劇集訂閱",
       "en": "TV subscriptions",
-      "vi": "Đăng ký theo dõi phim truyền hình"
+      "vi": "Đăng ký theo dõi phim bộ"
     },
     "在锁屏查看下载、上传速度及只读状态。": {
       "zh-Hans": "在锁屏查看下载、上传速度及只读状态。",
@@ -89,13 +89,13 @@
       "zh-Hans": "服务",
       "zh-Hant": "服務",
       "en": "Server",
-      "vi": "Dịch vụ"
+      "vi": "Máy chủ"
     },
     "查看服务概览、下载、近期入库与订阅。": {
       "zh-Hans": "查看服务概览、下载、近期入库与订阅。",
       "zh-Hant": "查看服務概覽、下載、近期入庫與訂閱。",
       "en": "View the server overview, downloads, recent imports and subscriptions.",
-      "vi": "Xem tổng quan dịch vụ, tải xuống, nội dung mới vào thư viện và đăng ký theo dõi."
+      "vi": "Xem tổng quan máy chủ, tải xuống, nội dung mới vào thư viện và đăng ký theo dõi."
     },
     "电影订阅": {
       "zh-Hans": "电影订阅",
@@ -123,9 +123,9 @@
     },
     "选择已在 App 中启用的服务与只读内容。": {
       "zh-Hans": "选择已在 App 中启用的服务与只读内容。",
-      "zh-Hant": "選擇已在 App 中啓用的服務與只讀內容。",
-      "en": "Choose a server enabled in the App and its read-only content.",
-      "vi": "Chọn dịch vụ đã bật trong ứng dụng và nội dung chỉ đọc."
+      "zh-Hant": "選擇已在 App 中啟用的服務與只讀內容。",
+      "en": "Choose a server enabled in the app and its read-only content.",
+      "vi": "Chọn máy chủ đã bật trong ứng dụng và nội dung chỉ đọc."
     },
     "音乐订阅": {
       "zh-Hans": "音乐订阅",
@@ -135,37 +135,37 @@
     },
     "MoviePilot 插件小组件": {
       "zh-Hans": "MoviePilot 插件小组件",
-      "zh-Hant": "MoviePilot 插件小工具",
+      "zh-Hant": "MoviePilot 外掛小組件",
       "en": "MoviePilot Plugin Widget",
       "vi": "Widget plugin MoviePilot"
     },
     "控制插件音频播放": {
       "zh-Hans": "控制插件音频播放",
-      "zh-Hant": "控制插件音訊播放",
+      "zh-Hant": "控制外掛音訊播放",
       "en": "Control Plugin Audio Playback",
       "vi": "Điều khiển phát âm thanh plugin"
     },
     "触发插件小组件动作": {
       "zh-Hans": "触发插件小组件动作",
-      "zh-Hant": "觸發插件小工具動作",
+      "zh-Hant": "觸發外掛小組件動作",
       "en": "Trigger Plugin Widget Action",
       "vi": "Kích hoạt hành động widget plugin"
     },
     "选择已在 App 中启用的服务与插件桌面小组件。": {
       "zh-Hans": "选择已在 App 中启用的服务与插件桌面小组件。",
-      "zh-Hant": "選擇已在 App 中啟用的服務與插件桌面小工具。",
-      "en": "Choose a service and plugin widget enabled in the app.",
-      "vi": "Chọn dịch vụ và widget plugin đã bật trong ứng dụng."
+      "zh-Hant": "選擇已在 App 中啟用的服務與外掛桌面小組件。",
+      "en": "Choose a server and plugin widget enabled in the app.",
+      "vi": "Chọn máy chủ và widget plugin đã bật trong ứng dụng."
     },
     "向正在运行的音频插件发送播放、切歌或喜欢指令。": {
       "zh-Hans": "向正在运行的音频插件发送播放、切歌或喜欢指令。",
-      "zh-Hant": "向正在運行的音訊插件傳送播放、切歌或喜歡指令。",
+      "zh-Hant": "向正在運行的音訊外掛傳送播放、切歌或喜歡指令。",
       "en": "Send play, skip, or like commands to the running audio plugin.",
       "vi": "Gửi lệnh phát, chuyển bài hoặc thích tới plugin âm thanh đang chạy."
     },
     "向目标插件派发桌面小组件自定义按钮动作。": {
       "zh-Hans": "向目标插件派发桌面小组件自定义按钮动作。",
-      "zh-Hant": "向目標插件派發桌面小工具自訂按鈕動作。",
+      "zh-Hant": "向目標外掛派發桌面小組件自訂按鈕動作。",
       "en": "Dispatch a custom widget button action to the target plugin.",
       "vi": "Gửi hành động nút tùy chỉnh của widget tới plugin đích."
     },
@@ -191,25 +191,25 @@
       "zh-Hans": "小组件键",
       "zh-Hant": "小組件鍵",
       "en": "Widget key",
-      "vi": "Khóa widget"
+      "vi": "Mã widget"
     },
     "动作标识": {
       "zh-Hans": "动作标识",
       "zh-Hant": "動作標識",
       "en": "Action identifier",
-      "vi": "Định danh hành động"
+      "vi": "Mã định danh hành động"
     },
     "查看正在播放的插件音频、专辑封面与歌词，并快捷控制播放。": {
       "zh-Hans": "查看正在播放的插件音频、专辑封面与歌词，并快捷控制播放。",
-      "zh-Hant": "查看正在播放的插件音訊、專輯封面與歌詞，並快捷控制播放。",
+      "zh-Hant": "查看正在播放的外掛音訊、專輯封面與歌詞，並快捷控制播放。",
       "en": "View the playing plugin audio, album cover, and lyrics, with quick playback controls.",
       "vi": "Xem âm thanh plugin đang phát, ảnh bìa album và lời bài hát, kèm điều khiển phát nhanh."
     },
     "将已启用插件的实时指标、列表或自定义交互卡片固定到桌面。": {
       "zh-Hans": "将已启用插件的实时指标、列表或自定义交互卡片固定到桌面。",
-      "zh-Hant": "將已啟用插件的即時指標、清單或自訂互動卡片固定到桌面。",
+      "zh-Hant": "將已啟用外掛的即時指標、清單或自訂互動卡片固定到桌面。",
       "en": "Pin live metrics, lists, or custom interactive cards from enabled plugins to your Home Screen.",
-      "vi": "Ghim chỉ số trực tiếp, danh sách hoặc thẻ tương tác tùy chỉnh của plugin đã bật lên màn hình chính."
+      "vi": "Ghim chỉ số thời gian thực, danh sách hoặc thẻ tương tác tùy chỉnh của plugin đã bật lên màn hình chính."
     }
   }
 }

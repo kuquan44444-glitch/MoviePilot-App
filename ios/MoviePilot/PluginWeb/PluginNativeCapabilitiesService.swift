@@ -704,7 +704,7 @@ final class PluginNativeCapabilitiesService: NSObject {
         guard recorder.prepareToRecord(), recorder.record() else {
           throw NSError(
             domain: "PluginAudioRecorder", code: -1,
-            userInfo: [NSLocalizedDescriptionKey: "无法启动原生音频录制器"])
+            userInfo: [NSLocalizedDescriptionKey: L10n.text("无法启动原生音频录制器")])
         }
 
         let now = Date()
@@ -895,7 +895,7 @@ final class PluginNativeCapabilitiesService: NSObject {
               "recordingId": recID,
               "state": "paused",
               "durationMs": durMs,
-              "message": "已达最大录音时长上限",
+              "message": L10n.text("已达最大录音时长上限"),
             ]
           )
         }
@@ -982,7 +982,7 @@ final class PluginNativeCapabilitiesService: NSObject {
         guard player.prepareToPlay(), player.play() else {
           throw NSError(
             domain: "PluginAudioPlayer", code: -1,
-            userInfo: [NSLocalizedDescriptionKey: "无法启动原生音频播放"])
+            userInfo: [NSLocalizedDescriptionKey: L10n.text("无法启动原生音频播放")])
         }
         avAudioPlayer = player
         playbackDesiredPlaying = true
@@ -1342,7 +1342,7 @@ final class PluginNativeCapabilitiesService: NSObject {
       [
         "playbackId": id,
         "code": started ? "AUDIO_INTERRUPTED" : "AUDIO_PLAY_FAILED",
-        "message": started ? "音频流读取中断，可继续播放" : "音频播放异常",
+        "message": started ? L10n.text("音频流读取中断，可继续播放") : L10n.text("音频播放异常"),
       ])
     emitPlaybackState()
   }
@@ -2265,13 +2265,13 @@ final class PluginNativeCapabilitiesService: NSObject {
     }
 
     center.likeCommand.isActive = nowPlayingLiked
-    center.likeCommand.localizedTitle = nowPlayingLiked ? "取消喜欢" : "喜欢"
+    center.likeCommand.localizedTitle = nowPlayingLiked ? L10n.text("取消喜欢") : L10n.text("喜欢")
     bind(center.likeCommand, enabled: nowPlayingHasLike) { [weak self] _ in
       Task { @MainActor [weak self] in
         guard let self else { return }
         self.nowPlayingLiked.toggle()
         center.likeCommand.isActive = self.nowPlayingLiked
-        center.likeCommand.localizedTitle = self.nowPlayingLiked ? "取消喜欢" : "喜欢"
+        center.likeCommand.localizedTitle = self.nowPlayingLiked ? L10n.text("取消喜欢") : L10n.text("喜欢")
         self.syncNowPlayingToWidgetStorage(
           active: self.nowPlayingActive,
           isPlaying: self.playbackState == "playing",
@@ -2475,7 +2475,7 @@ final class PluginNativeCapabilitiesService: NSObject {
         nowPlayingLiked.toggle()
         let center = MPRemoteCommandCenter.shared()
         center.likeCommand.isActive = nowPlayingLiked
-        center.likeCommand.localizedTitle = nowPlayingLiked ? "取消喜欢" : "喜欢"
+        center.likeCommand.localizedTitle = nowPlayingLiked ? L10n.text("取消喜欢") : L10n.text("喜欢")
         syncNowPlayingToWidgetStorage(
           active: nowPlayingActive,
           isPlaying: playbackState == "playing",
@@ -2574,7 +2574,7 @@ final class PluginNativeCapabilitiesService: NSObject {
       throw NSError(
         domain: "PluginWidget", code: 400,
         userInfo: [
-          NSLocalizedDescriptionKey: "小组件 layout 嵌套深度不能超过 \(Self.maxWidgetLayoutDepth) 层"
+          NSLocalizedDescriptionKey: L10n.format("小组件 layout 嵌套深度不能超过 %@ 层", "\(Self.maxWidgetLayoutDepth)")
         ])
     }
     nodeCount += 1
@@ -2582,7 +2582,7 @@ final class PluginNativeCapabilitiesService: NSObject {
       throw NSError(
         domain: "PluginWidget", code: 400,
         userInfo: [
-          NSLocalizedDescriptionKey: "小组件 layout 节点总数不能超过 \(Self.maxWidgetLayoutNodes) 个"
+          NSLocalizedDescriptionKey: L10n.format("小组件 layout 节点总数不能超过 %@ 个", "\(Self.maxWidgetLayoutNodes)")
         ])
     }
     var copy = node
@@ -2593,7 +2593,7 @@ final class PluginNativeCapabilitiesService: NSObject {
         guard let childDict = child as? [String: Any] else {
           throw NSError(
             domain: "PluginWidget", code: 400,
-            userInfo: [NSLocalizedDescriptionKey: "小组件 layout 子节点必须为字典对象"])
+            userInfo: [NSLocalizedDescriptionKey: L10n.text("小组件 layout 子节点必须为字典对象")])
         }
         let processed = try await validateAndTransformWidgetLayout(
           childDict,
@@ -2912,7 +2912,7 @@ final class PluginNativeCapabilitiesService: NSObject {
 
     throw NSError(
       domain: "PluginAudioPlayer", code: -2,
-      userInfo: [NSLocalizedDescriptionKey: "当前存储暂不支持在线流式播放，请检查存储配置或升级后端"])
+      userInfo: [NSLocalizedDescriptionKey: L10n.text("当前存储暂不支持在线流式播放，请检查存储配置或升级后端")])
   }
 
   // MARK: - Full-Screen Native Media Player (`media.playNative`)
@@ -3111,7 +3111,7 @@ final class PluginNativeCapabilitiesService: NSObject {
           guard let self, self.pickerCoordinator.isCurrent(token), !Task.isCancelled else { return }
           guard self.pickerCameraAuthorization != nil || self.originatingPresenter() != nil else {
             self.finishPicker(
-              token, failure: PluginDevicePickerFailure("PICKER_FAILED", 500, "当前宿主存在系统弹窗或无法呈现相机"))
+              token, failure: PluginDevicePickerFailure("PICKER_FAILED", 500, L10n.text("当前宿主存在系统弹窗或无法呈现相机")))
             return
           }
           self.pickerAuthorizingLease = lease
@@ -3157,7 +3157,7 @@ final class PluginNativeCapabilitiesService: NSObject {
     guard let presenter = originatingPresenter(), !presenter.isBeingDismissed,
       presenter.viewIfLoaded?.window != nil, presenter.presentedViewController == nil
     else {
-      finishPicker(token, failure: PluginDevicePickerFailure("PICKER_FAILED", 500, "当前界面无法打开媒体选择器"))
+      finishPicker(token, failure: PluginDevicePickerFailure("PICKER_FAILED", 500, L10n.text("当前界面无法打开媒体选择器")))
       return
     }
     let options = token.options
@@ -3219,7 +3219,7 @@ final class PluginNativeCapabilitiesService: NSObject {
         presenter.viewIfLoaded?.window != nil, presenter.presentedViewController == nil
       else {
         finishPicker(
-          token, failure: PluginDevicePickerFailure("PICKER_FAILED", 500, "当前界面无法打开文件选择器"))
+          token, failure: PluginDevicePickerFailure("PICKER_FAILED", 500, L10n.text("当前界面无法打开文件选择器")))
         return
       }
       let picker = UIDocumentPickerViewController(forOpeningContentTypes: types, asCopy: true)
@@ -3297,7 +3297,7 @@ final class PluginNativeCapabilitiesService: NSObject {
           else {
             throw NSError(
               domain: "PluginSaveMedia", code: -1,
-              userInfo: [NSLocalizedDescriptionKey: "无效的 Base64 媒体数据"])
+              userInfo: [NSLocalizedDescriptionKey: L10n.text("无效的 Base64 媒体数据")])
           }
           rawData = decoded
         } else if let rawAPI = payload["apiPath"] as? String, !rawAPI.isEmpty {
@@ -3307,7 +3307,7 @@ final class PluginNativeCapabilitiesService: NSObject {
           else {
             throw NSError(
               domain: "PluginSaveMedia", code: -2,
-              userInfo: [NSLocalizedDescriptionKey: "非法或未认证的 API 路径"])
+              userInfo: [NSLocalizedDescriptionKey: L10n.text("非法或未认证的 API 路径")])
           }
           var req = URLRequest(url: url)
           req.setValue("Bearer \(ctx.accessToken)", forHTTPHeaderField: "Authorization")
@@ -3322,7 +3322,7 @@ final class PluginNativeCapabilitiesService: NSObject {
         } else {
           throw NSError(
             domain: "PluginSaveMedia", code: -3,
-            userInfo: [NSLocalizedDescriptionKey: "缺少 base64、apiPath 或 url 媒体源"])
+            userInfo: [NSLocalizedDescriptionKey: L10n.text("缺少 base64、apiPath 或 url 媒体源")])
         }
 
         guard let source = CGImageSourceCreateWithData(rawData as CFData, nil),
@@ -3332,7 +3332,7 @@ final class PluginNativeCapabilitiesService: NSObject {
         else {
           throw NSError(
             domain: "PluginSaveMedia", code: -4,
-            userInfo: [NSLocalizedDescriptionKey: "仅支持将有效图片保存至系统相册"])
+            userInfo: [NSLocalizedDescriptionKey: L10n.text("仅支持将有效图片保存至系统相册")])
         }
         try Task.checkCancellation()
         let options = PHAssetResourceCreationOptions()
@@ -3561,7 +3561,7 @@ final class PluginNativeCapabilitiesService: NSObject {
 
   private func handleAuthenticate(requestId: String, payload: [String: Any]) {
     let reason =
-      (payload["reason"] as? String).flatMap { $0.isEmpty ? nil : $0 } ?? "验证你的身份以继续插件操作"
+      (payload["reason"] as? String).flatMap { $0.isEmpty ? nil : $0 } ?? L10n.text("验证你的身份以继续插件操作")
     runManagedTask { [weak self] in
       guard let self else { return }
       let ctx = LAContext()
@@ -4020,7 +4020,7 @@ extension PluginNativeCapabilitiesService: PHPickerViewControllerDelegate {
         }
         guard let identifier = candidates.first else {
           accumulator.store(
-            .failure(PluginDevicePickerFailure("TYPE_MISMATCH", 400, "系统没有提供可识别的媒体表示")), at: index)
+            .failure(PluginDevicePickerFailure("TYPE_MISMATCH", 400, L10n.text("系统没有提供可识别的媒体表示"))), at: index)
           continue
         }
         group.enter()
@@ -4030,7 +4030,7 @@ extension PluginNativeCapabilitiesService: PHPickerViewControllerDelegate {
           do {
             guard let url else {
               throw PluginDevicePickerFailure(
-                "READ_FAILED", 500, error?.localizedDescription ?? "无法读取所选媒体")
+                "READ_FAILED", 500, error?.localizedDescription ?? L10n.text("无法读取所选媒体"))
             }
             let file = try PluginDevicePickerReader.read(
               url: url, options: token.options, providerType: identifier)

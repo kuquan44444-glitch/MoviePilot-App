@@ -351,7 +351,7 @@ internal fun checkRoutePermission(
         is AppRoute.Plugins,
         is AppRoute.PluginDetail,
         is AppRoute.Diagnostics,
-        -> "当前账号无管理员权限"
+        -> moviePilotCoreText("当前账号无管理员权限")
 
         AppRoute.Sites,
         AppRoute.Workflows,
@@ -359,21 +359,21 @@ internal fun checkRoutePermission(
         AppRoute.Downloads,
         is AppRoute.Files,
         is AppRoute.History,
-        -> if (perms.manage) null else "当前账号无下载与文件整理权限"
+        -> if (perms.manage) null else moviePilotCoreText("当前账号无下载与文件整理权限")
 
         is AppRoute.Explore,
         AppRoute.Music,
         is AppRoute.MusicAlbumDetail,
         is AppRoute.MusicArtistDetail,
-        -> if (perms.discovery) null else "当前账号无探索与发现权限"
+        -> if (perms.discovery) null else moviePilotCoreText("当前账号无探索与发现权限")
 
-        is AppRoute.Resources -> if (perms.search) null else "当前账号无站点资源搜索权限"
+        is AppRoute.Resources -> if (perms.search) null else moviePilotCoreText("当前账号无站点资源搜索权限")
 
         is AppRoute.Subscriptions,
         AppRoute.Calendar,
         AppRoute.SubscribeCommunity,
         is AppRoute.SubscribeHistory,
-        -> if (perms.subscribe) null else "当前账号无订阅管理权限"
+        -> if (perms.subscribe) null else moviePilotCoreText("当前账号无订阅管理权限")
 
         else -> null
     }
@@ -443,7 +443,8 @@ fun MoviePilotRootShell(
     // 在子组合前同步注册，语言切换当帧即可读到新译文。
     remember(context, currentLanguage) {
         val coreStrings = moviePilotStringsFor(context, currentLanguage)
-        MoviePilotCoreText.register { key, arguments -> coreStrings.text(key, *arguments) }
+        MoviePilotCoreText.register({ key, arguments -> coreStrings.text(key, *arguments) }, currentLanguage.tag)
+        AndroidPushProvider.ensureChannels(context)
         coreStrings
     }
     var selectedTabId by rememberSaveable { mutableStateOf(MainTab.Discover.id) }
@@ -1380,7 +1381,7 @@ fun MoviePilotRootShell(
                             url = url,
                             title = obj["title"]?.jsonPrimitive?.content?.takeIf { it != "null" && it.isNotBlank() }
                                 ?: queryTitleHint
-                                ?: "外部直链播放",
+                                ?: moviePilotCoreText("外部直链播放"),
                             isAudio = obj["media_kind"]?.jsonPrimitive?.content == "audio",
                             isSessionBound = false,
                         ),
@@ -1415,7 +1416,7 @@ fun MoviePilotRootShell(
                                 startPlayback(
                                     MediaPlaybackRequest(
                                         url = manifest.contentUrl,
-                                        title = manifest.title.ifBlank { queryTitleHint ?: "媒体库播放" },
+                                        title = manifest.title.ifBlank { queryTitleHint ?: moviePilotCoreText("媒体库播放") },
                                         subtitle = manifest.server.ifBlank { server.orEmpty() },
                                         isAudio = manifest.mediaType == "audio",
                                         lyricsLrc = lrc,
@@ -1458,7 +1459,7 @@ fun MoviePilotRootShell(
                         val storage = obj["storage"]?.jsonPrimitive?.content?.takeIf { it != "null" && it.isNotBlank() } ?: "local"
                         val path = obj["path"]?.jsonPrimitive?.content?.takeIf { it != "null" && it.isNotBlank() }.orEmpty()
                         if (path.isNotBlank()) {
-                            val fileName = path.substringAfterLast('/').ifBlank { queryTitleHint ?: "存储媒体" }
+                            val fileName = path.substringAfterLast('/').ifBlank { queryTitleHint ?: moviePilotCoreText("存储媒体") }
                             val safeName = fileName.replace(Regex("[^a-zA-Z0-9._\\-\\u4e00-\\u9fa5]"), "_")
                             val cacheDir = File(context.cacheDir, "mp_storage_playback").apply { mkdirs() }
                             val destFile = File(cacheDir, "${java.util.UUID.randomUUID()}_$safeName")
@@ -1532,12 +1533,12 @@ fun MoviePilotRootShell(
                     "diagnostics" -> {
                         val sec = obj["section"]?.jsonPrimitive?.content?.takeIf { it != "null" }.orEmpty()
                         val tabName = when (sec.lowercase()) {
-                            "recognize", "rule", "rule_test" -> "名称识别"
+                            "recognize", "rule", "rule_test" -> moviePilotCoreText("名称识别")
                             "network", "nettest" -> "网络测试"
-                            "logs", "log", "live_log" -> "实时日志"
-                            "schedulers", "scheduler", "schedule" -> "定时服务"
-                            "words", "word" -> "词表"
-                            else -> "健康检查"
+                            "logs", "log", "live_log" -> moviePilotCoreText("实时日志")
+                            "schedulers", "scheduler", "schedule" -> moviePilotCoreText("定时服务")
+                            "words", "word" -> moviePilotCoreText("词表")
+                            else -> moviePilotCoreText("健康检查")
                         }
                         pushRoute(AppRoute.Diagnostics(tabName), MainTab.Workspace)
                     }
@@ -2150,7 +2151,7 @@ fun MoviePilotRootShell(
                                                                         )
                                                                         MediaPlaybackRequest(
                                                                             url = url,
-                                                                            title = route.title.ifBlank { "蓝光原盘" },
+                                                                            title = route.title.ifBlank { moviePilotCoreText("蓝光原盘") },
                                                                             subtitle = strings.text("蓝光原盘"),
                                                                             artworkUrl = route.poster,
                                                                             subtitles = if (mainFeature) {

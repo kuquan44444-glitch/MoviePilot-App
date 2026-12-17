@@ -314,9 +314,9 @@ private fun formatDurationMinutes(durationMs: Long?): String? {
     val hours = totalMin / 60L
     val mins = totalMin % 60L
     return if (hours > 0L) {
-        if (mins > 0L) "${hours}小时${mins}分钟" else "${hours}小时"
+        if (mins > 0L) moviePilotCoreText("%@小时%@分钟", hours, mins) else moviePilotCoreText("%@小时", hours)
     } else {
-        "${totalMin}分钟"
+        moviePilotCoreText("%@分钟", totalMin)
     }
 }
 
@@ -346,7 +346,7 @@ private fun formatAudioStreamSummary(tr: MediaServerStreamTrackDto, fallbackInde
         tr.language?.takeIf { it.isNotBlank() && it != "und" },
         tr.codec?.uppercase()?.takeIf { it.isNotBlank() },
         tr.channelLayout?.takeIf { it.isNotBlank() } ?: tr.channels?.takeIf { it > 0 }?.let { "${it}ch" },
-    ).distinct().joinToString(" · ").ifBlank { "音轨 ${fallbackIndex + 1}" }
+    ).distinct().joinToString(" · ").ifBlank { moviePilotCoreText("音轨 %@", fallbackIndex + 1) }
 
 /** 字幕摘要：内嵌/外挂前缀 + 标题与语言。 */
 private fun formatSubtitleStreamSummary(tr: MediaServerStreamTrackDto, fallbackIndex: Int): String {
@@ -354,7 +354,7 @@ private fun formatSubtitleStreamSummary(tr: MediaServerStreamTrackDto, fallbackI
     val core = listOfNotNull(
         tr.displayTitle?.takeIf { it.isNotBlank() } ?: tr.title?.takeIf { it.isNotBlank() },
         tr.language?.takeIf { it.isNotBlank() && it != "und" },
-    ).distinct().joinToString(" · ").ifBlank { "字幕 ${fallbackIndex + 1}" }
+    ).distinct().joinToString(" · ").ifBlank { moviePilotCoreText("字幕 %@", fallbackIndex + 1) }
     return "$kindPrefix · $core"
 }
 
@@ -374,7 +374,7 @@ private fun formatSourceSpecSummary(src: MediaServerSourceDto, fallbackIndex: In
         vTrack?.videoRange?.takeIf { it.isNotBlank() },
         src.container.uppercase().takeIf { it.isNotBlank() },
         formatBytesSize(src.size),
-    ).distinct().joinToString(" · ").ifBlank { "版本 ${fallbackIndex + 1}" }
+    ).distinct().joinToString(" · ").ifBlank { moviePilotCoreText("版本 %@", fallbackIndex + 1) }
 }
 
 /**
@@ -765,7 +765,7 @@ fun MediaServerDetailScreen(
         scope.launch {
             val result = repository.setMediaServerPlayed(detail?.server?.ifBlank { server } ?: server, targetId, played)
             feedbackIsError = result.isFailure
-            feedback = result.exceptionOrNull()?.message ?: if (played) "已标记为已播放" else "已取消已播放"
+            feedback = result.exceptionOrNull()?.message ?: if (played) moviePilotCoreText("已标记为已播放") else moviePilotCoreText("已取消已播放")
             updatingPlayedItemId = null
         }
     }
@@ -889,7 +889,7 @@ fun MediaServerDetailScreen(
             val epNum = ep.episodeNumber ?: (i + 1)
             val epSrv = ep.server.ifBlank { activeServerName }
             val epTitle = if (isMusicAlbum) {
-                ep.title.ifBlank { "曲目 $epNum" }
+                ep.title.ifBlank { moviePilotCoreText("曲目 %@", epNum) }
             } else {
                 "$seriesPrefix E%02d · ${ep.title.ifBlank { "第 $epNum 集" }}".format(epNum)
             }
@@ -1042,7 +1042,7 @@ fun MediaServerDetailScreen(
                 )
             } else {
                 feedbackIsError = true
-                feedback = "暂无法从媒体服务器获取该条目的直放流"
+                feedback = moviePilotCoreText("暂无法从媒体服务器获取该条目的直放流")
             }
         }
     }
@@ -1080,12 +1080,12 @@ fun MediaServerDetailScreen(
                 userSeasonOverrides[sNum] = true
                 subscribedSeasons = subscribedSeasons + sNum
                 if (createdId != null && createdId > 0) seasonSubscribeIds[sNum] = createdId
-                feedback = "已订阅第 $sNum 季"
+                feedback = moviePilotCoreText("已订阅第 %@ 季", sNum)
             } else {
                 userMovieOverride = true
                 subscribedMovie = true
                 if (createdId != null && createdId > 0) movieSubscribeId = createdId
-                feedback = "已添加到我的订阅"
+                feedback = moviePilotCoreText("已添加到我的订阅")
             }
             feedbackIsError = false
         } else {
@@ -1250,7 +1250,7 @@ fun MediaServerDetailScreen(
                                 Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                                     if (!logoReady) {
                                         Text(
-                                            text = displayTitle.ifBlank { "媒体库详情" },
+                                            text = displayTitle.ifBlank { moviePilotText("媒体库详情") },
                                             color = if (colors.isDark) Color.White else colors.textPrimary,
                                             fontSize = if (isCompactLandscape) 22.sp else 28.sp,
                                             fontWeight = FontWeight.ExtraBold,
@@ -1393,13 +1393,13 @@ fun MediaServerDetailScreen(
                             val blurayActive = !isMusicAlbum && targetPlayEp == null && !blurayBdjUnknown &&
                                 blurayPresence?.isBluray == true && blurayBdj == false
                             val playLabel = when {
-                                isMusicAlbum -> "播放全部"
-                                blurayChecking -> "检测蓝光…"
-                                blurayActive -> "蓝光原盘"
-                                resumeMs > 0L -> "继续播放 · ${formatResumeClock(resumeMs)}"
+                                isMusicAlbum -> moviePilotCoreText("播放全部")
+                                blurayChecking -> moviePilotCoreText("检测蓝光…")
+                                blurayActive -> moviePilotCoreText("蓝光原盘")
+                                resumeMs > 0L -> moviePilotCoreText("继续播放 · %@", formatResumeClock(resumeMs))
                                 targetPlayEp != null && targetPlayEp.episodeNumber != null ->
                                     "播放 E%02d".format(targetPlayEp.episodeNumber)
-                                else -> "立即播放"
+                                else -> moviePilotCoreText("立即播放")
                             }
 
                             Column(
@@ -1482,7 +1482,7 @@ fun MediaServerDetailScreen(
                                                             subscriptionState.draft = repository.prepareMediaLibrarySubscription(seed, season, complete)
                                                             if (subscriptionState.draft == null) {
                                                                 feedbackIsError = true
-                                                                feedback = "无法获取媒体标识或默认订阅规则，请重试"
+                                                                feedback = moviePilotText("无法获取媒体标识或默认订阅规则，请重试")
                                                             }
                                                         } finally { subscriptionState.preparing = false }
                                                     }
@@ -1515,15 +1515,15 @@ fun MediaServerDetailScreen(
                                             Text(
                                                 text = when {
                                                     isCurrentSubscribed && isTv && effectiveSubscribedSeasons.size > 1 ->
-                                                        "已订阅 ${effectiveSubscribedSeasons.size} 季"
+                                                        moviePilotText("已订阅 %@ 季", effectiveSubscribedSeasons.size)
                                                     isCurrentSubscribed && isTv ->
-                                                        "第 ${if (currentSeasonNum in effectiveSubscribedSeasons) currentSeasonNum else (effectiveSubscribedSeasons.firstOrNull() ?: currentSeasonNum)} 季已订阅"
-                                                    isCurrentSubscribed -> "已订阅"
-                                                    subscriptionState.preparing -> "准备中…"
-                                                    subscriptionState.complete == true && isTv -> "洗版第 $currentSeasonNum 季"
-                                                    subscriptionState.complete == true -> "洗版"
-                                                    isTv -> "订阅第 $currentSeasonNum 季"
-                                                    else -> "添加订阅"
+                                                        moviePilotText("第 %@ 季已订阅", if (currentSeasonNum in effectiveSubscribedSeasons) currentSeasonNum else (effectiveSubscribedSeasons.firstOrNull() ?: currentSeasonNum))
+                                                    isCurrentSubscribed -> moviePilotText("已订阅")
+                                                    subscriptionState.preparing -> moviePilotText("准备中…")
+                                                    subscriptionState.complete == true && isTv -> moviePilotText("洗版第 %@ 季", currentSeasonNum)
+                                                    subscriptionState.complete == true -> moviePilotText("洗版")
+                                                    isTv -> moviePilotText("订阅第 %@ 季", currentSeasonNum)
+                                                    else -> moviePilotText("添加订阅")
                                                 },
                                                 fontSize = if (isCompactLandscape) 13.5.sp else 14.5.sp,
                                                 fontWeight = FontWeight.Bold,
@@ -1581,7 +1581,7 @@ fun MediaServerDetailScreen(
                                                 )
                                                 if (!ok) {
                                                     feedbackIsError = true
-                                                    feedback = "本机暂未安装对应媒体客户端且无网页播放地址"
+                                                    feedback = moviePilotCoreText("本机暂未安装对应媒体客户端且无网页播放地址")
                                                 }
                                             },
                                         )
@@ -1610,18 +1610,18 @@ fun MediaServerDetailScreen(
                                 if (!isMusicAlbum && selectedSource != null) {
                                     val curAudioLabel = audioStreams.getOrNull(selectedPrePlayAudioOrdinal)?.let {
                                         formatAudioStreamSummary(it, selectedPrePlayAudioOrdinal)
-                                    } ?: "默认音轨"
+                                    } ?: moviePilotCoreText("默认音轨")
                                     val curSubtitleLabel = when {
-                                        selectedPrePlaySubtitleIdx < 0 -> "关闭字幕"
+                                        selectedPrePlaySubtitleIdx < 0 -> moviePilotCoreText("关闭字幕")
                                         subtitleStreams.isNotEmpty() -> subtitleStreams.getOrNull(selectedPrePlaySubtitleIdx)?.let {
                                             formatSubtitleStreamSummary(it, selectedPrePlaySubtitleIdx)
-                                        } ?: "默认字幕"
-                                        else -> "无字幕"
+                                        } ?: moviePilotCoreText("默认字幕")
+                                        else -> moviePilotCoreText("无字幕")
                                     }
                                     CinematicPanel(padding = 0.dp, showsShadow = false) {
                                         Column {
                                             PrePlaySelectorRow(
-                                                label = if (effectiveSources.size > 1) "版本" else "视频",
+                                                label = if (effectiveSources.size > 1) moviePilotCoreText("版本") else moviePilotCoreText("视频"),
                                                 value = formatSourceSpecSummary(selectedSource, selectedSourceIndex),
                                                 interactive = effectiveSources.size > 1,
                                                 onClick = {
@@ -1679,7 +1679,7 @@ fun MediaServerDetailScreen(
                                         Text(moviePilotText("剧情简介"), color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                                         if (d.overview.length > 90) {
                                             Text(
-                                                text = if (expandOverview) "收起" else "展开全部",
+                                                text = if (expandOverview) moviePilotText("收起") else moviePilotText("展开全部"),
                                                 color = colors.accent,
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.SemiBold,
@@ -1712,12 +1712,12 @@ fun MediaServerDetailScreen(
                             item(key = "ms_episodes") {
                                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                     val sectionTitle = when {
-                                        isMusicAlbum -> "曲目列表"
-                                        d.itemType.equals("Episode", ignoreCase = true) -> "本季更多剧集"
-                                        else -> "剧集列表"
+                                        isMusicAlbum -> moviePilotCoreText("曲目列表")
+                                        d.itemType.equals("Episode", ignoreCase = true) -> moviePilotCoreText("本季更多剧集")
+                                        else -> moviePilotCoreText("剧集列表")
                                     }
                                     val sectionSub = if (!isLoadingEpisodes && episodes.isNotEmpty()) {
-                                        "共 ${episodes.size} ${if (isMusicAlbum) "首" else "集"}"
+                                        moviePilotCoreText("共 %@ %@", episodes.size, if (isMusicAlbum))首" else "集"}"
                                     } else {
                                         null
                                     }
@@ -1737,7 +1737,7 @@ fun MediaServerDetailScreen(
                                                 val isPicked = (selectedSeasonId != null && sea.itemId == selectedSeasonId) ||
                                                     (selectedSeasonId == null && selectedSeasonNum == sNum)
                                                 val seaTitle = buildString {
-                                                    append(sea.title.ifBlank { "第 $sNum 季" })
+                                                    append(sea.title.ifBlank { moviePilotCoreText("第 %@ 季", sNum) })
                                                     sea.childCount?.takeIf { it > 0 }?.let { append(" ($it)") }
                                                 }
                                                 NativeAdaptivePill(
@@ -1811,7 +1811,7 @@ fun MediaServerDetailScreen(
                                                                 val queue = buildSeasonOrAlbumQueue(d)
                                                                 startStreamPlayback(
                                                                     targetItemId = track.itemId,
-                                                                    titleFallback = track.title.ifBlank { "曲目 $trackNum" },
+                                                                    titleFallback = track.title.ifBlank { moviePilotCoreText("曲目 %@", trackNum) },
                                                                     subtitleFallback = d.seriesName.ifBlank { d.title },
                                                                     artwork = track.thumb ?: track.poster ?: d.poster ?: fallbackPoster,
                                                                     queue = queue,
@@ -1831,7 +1831,7 @@ fun MediaServerDetailScreen(
                                                         )
                                                         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                                             Text(
-                                                                text = track.title.ifBlank { "曲目 $trackNum" },
+                                                                text = track.title.ifBlank { moviePilotText("曲目 %@", trackNum) },
                                                                 color = colors.textPrimary,
                                                                 fontSize = 14.5.sp,
                                                                 fontWeight = FontWeight.SemiBold,
@@ -2018,7 +2018,7 @@ fun MediaServerDetailScreen(
                                                     )
                                                     TextButton(onClick = { updatePlayed(ep.itemId, !ep.played) }, enabled = updatingPlayedItemId == null,
                                                         contentPadding = PaddingValues(horizontal = 0.dp, vertical = 0.dp)) {
-                                                        Text(if (updatingPlayedItemId == ep.itemId) "正在保存…" else if (ep.played) "已播放 · 取消" else if (ep.playedKnown) "未播放 · 标记已播放" else "状态未知 · 标记已播放",
+                                                        Text(if (updatingPlayedItemId == ep.itemId) moviePilotText("正在保存…") else if (ep.played) moviePilotText("已播放 · 取消") else if (ep.playedKnown) moviePilotText("未播放 · 标记已播放") else moviePilotText("状态未知 · 标记已播放"),
                                                             color = if (ep.played) Color(0xFF1F9D55) else colors.textMuted, fontSize = 11.sp)
                                                     }
                                                     if (ep.overview.isNotBlank()) {
@@ -2346,7 +2346,7 @@ fun MediaServerDetailScreen(
             onEnterMenu = { embyPath ->
                 if (embyPath.isNullOrBlank()) {
                     feedbackIsError = true
-                    feedback = "无法读取蓝光目录，已切换直接播放正片"
+                    feedback = moviePilotCoreText("无法读取蓝光目录，已切换直接播放正片")
                     playMovieDirect()
                 } else {
                     scope.launch {
@@ -2361,7 +2361,7 @@ fun MediaServerDetailScreen(
                         )
                         if (!opened) {
                             feedbackIsError = true
-                            feedback = "无法访问蓝光目录，已切换直接播放正片"
+                            feedback = moviePilotCoreText("无法访问蓝光目录，已切换直接播放正片")
                             playMovieDirect()
                         }
                     }
@@ -2383,7 +2383,7 @@ fun MediaServerDetailScreen(
             movieSubscribeId ?: libraryStatus.subscribeId
         }
         MediaServerUnsubscribeDialog(
-            title = if (isTv && targetSeason != null) "第 $targetSeason 季已订阅" else "《${d.seriesName.ifBlank { d.title }}》已订阅",
+            title = if (isTv && targetSeason != null) moviePilotCoreText("第 %@ 季已订阅", targetSeason) else moviePilotCoreText("《%@》已订阅", d.seriesName.ifBlank { d.title }),
             knownSubscribeId = knownSubId,
             onDismiss = { showUnsubscribeDialog = false },
             onViewFiles = { subId -> activeSubscribeFilesId = subId },
@@ -2397,12 +2397,12 @@ fun MediaServerDetailScreen(
                             userSeasonOverrides[targetSeason] = false
                             subscribedSeasons = subscribedSeasons - targetSeason
                             seasonSubscribeIds.remove(targetSeason)
-                            feedback = "已取消第 $targetSeason 季订阅"
+                            feedback = moviePilotCoreText("已取消第 %@ 季订阅", targetSeason)
                         } else {
                             userMovieOverride = false
                             subscribedMovie = false
                             movieSubscribeId = null
-                            feedback = "已取消订阅"
+                            feedback = moviePilotCoreText("已取消订阅")
                         }
                         feedbackIsError = false
                     } else {
@@ -2610,7 +2610,7 @@ private fun BoxScope.MediaServerDetailTopBar(
         DropdownMenu(expanded = showMoreMenu, onDismissRequest = { onShowMoreMenuChange(false) }) {
             if (d != null) {
                 if (d.itemType.equals("Episode", ignoreCase = true)) {
-                    DropdownMenuItem(text = { Text(if (d.played) "取消已播放" else "标记为已播放") }, enabled = updatingPlayedItemId == null, onClick = {
+                    DropdownMenuItem(text = { Text(if (d.played) moviePilotText("取消已播放") else moviePilotText("标记为已播放")) }, enabled = updatingPlayedItemId == null, onClick = {
                         onShowMoreMenuChange(false)
                         onUpdatePlayed(d.itemId, !d.played)
                     })
@@ -2856,9 +2856,9 @@ private fun MediaStreamInfoCard(
     val colors = LocalMoviePilotColors.current
     val kind = track.type.lowercase()
     val (headerIcon, headerTitle, showDefaultTick) = when (kind) {
-        "video" -> Triple<ImageVector, String, Boolean>(Icons.Rounded.Videocam, "视频", false)
-        "audio" -> Triple<ImageVector, String, Boolean>(Icons.AutoMirrored.Rounded.VolumeUp, "音频", track.isDefault)
-        "subtitle" -> Triple<ImageVector, String, Boolean>(Icons.Rounded.Subtitles, "字幕", track.isDefault)
+        "video" -> Triple<ImageVector, String, Boolean>(Icons.Rounded.Videocam, moviePilotCoreText("视频"), false)
+        "audio" -> Triple<ImageVector, String, Boolean>(Icons.AutoMirrored.Rounded.VolumeUp, moviePilotCoreText("音频"), track.isDefault)
+        "subtitle" -> Triple<ImageVector, String, Boolean>(Icons.Rounded.Subtitles, moviePilotCoreText("字幕"), track.isDefault)
         else -> Triple<ImageVector, String, Boolean>(Icons.Rounded.Videocam, track.type.ifBlank { "轨道" }, track.isDefault)
     }
 
@@ -2879,20 +2879,20 @@ private fun MediaStreamInfoCard(
                     val fallbackBitrate = track.formattedBitrate ?: sourceBitrate?.takeIf { it > 0L }?.let {
                         String.format(Locale.US, "%.1fmbps", it / 1_000_000.0)
                     }
-                    putIfPresent("标题", autoTitle)
-                    putIfPresent("内嵌标题", track.title)
-                    putIfPresent("编码", track.codec)
-                    putIfPresent("分辨率", track.formattedResolution)
-                    putIfPresent("帧率", track.frameRate)
-                    putIfPresent("比特率", fallbackBitrate)
-                    putIfPresent("动态范围", track.videoRange)
-                    putIfPresent("配置", track.profile)
-                    putIfPresent("等级", track.level)
-                    putIfPresent("长宽比", track.inferredAspectRatio)
-                    track.isInterlaced?.let { putIfPresent("交错", if (it) "是" else "否") }
-                    putIfPresent("基色", track.colorPrimaries)
-                    putIfPresent("色域", track.colorSpace)
-                    track.bitDepth?.takeIf { it > 0 }?.let { putIfPresent("位深", it.toString()) }
+                    putIfPresent(moviePilotCoreText("标题"), autoTitle)
+                    putIfPresent(moviePilotCoreText("内嵌标题"), track.title)
+                    putIfPresent(moviePilotCoreText("编码"), track.codec)
+                    putIfPresent(moviePilotCoreText("分辨率"), track.formattedResolution)
+                    putIfPresent(moviePilotCoreText("帧率"), track.frameRate)
+                    putIfPresent(moviePilotCoreText("比特率"), fallbackBitrate)
+                    putIfPresent(moviePilotCoreText("动态范围"), track.videoRange)
+                    putIfPresent(moviePilotCoreText("配置"), track.profile)
+                    putIfPresent(moviePilotCoreText("等级"), track.level)
+                    putIfPresent(moviePilotCoreText("长宽比"), track.inferredAspectRatio)
+                    track.isInterlaced?.let { putIfPresent(moviePilotCoreText("交错"), if (it) moviePilotCoreText("是") else moviePilotCoreText("否")) }
+                    putIfPresent(moviePilotCoreText("基色"), track.colorPrimaries)
+                    putIfPresent(moviePilotCoreText("色域"), track.colorSpace)
+                    track.bitDepth?.takeIf { it > 0 }?.let { putIfPresent(moviePilotCoreText("位深"), it.toString()) }
                 }
 
                 "audio" -> {
@@ -2900,33 +2900,33 @@ private fun MediaStreamInfoCard(
                         track.language,
                         track.codec?.uppercase(),
                     ).joinToString(" ").ifBlank { null }
-                    putIfPresent("标题", autoTitle)
-                    putIfPresent("内嵌标题", track.title)
-                    putIfPresent("语言", track.language)
-                    putIfPresent("布局", track.channelLayout)
-                    track.channels?.takeIf { it > 0 }?.let { putIfPresent("声道", it.toString()) }
-                    putIfPresent("编码", track.codec)
-                    putIfPresent("比特率", track.formattedBitrate)
-                    track.sampleRate?.takeIf { it > 0 }?.let { putIfPresent("采样率", "${it}Hz") }
-                    putIfPresent("外部", if (track.isExternal) "是" else "否")
-                    putIfPresent("默认", if (track.isDefault) "是" else "否")
+                    putIfPresent(moviePilotCoreText("标题"), autoTitle)
+                    putIfPresent(moviePilotCoreText("内嵌标题"), track.title)
+                    putIfPresent(moviePilotCoreText("语言"), track.language)
+                    putIfPresent(moviePilotCoreText("布局"), track.channelLayout)
+                    track.channels?.takeIf { it > 0 }?.let { putIfPresent(moviePilotCoreText("声道"), it.toString()) }
+                    putIfPresent(moviePilotCoreText("编码"), track.codec)
+                    putIfPresent(moviePilotCoreText("比特率"), track.formattedBitrate)
+                    track.sampleRate?.takeIf { it > 0 }?.let { putIfPresent(moviePilotCoreText("采样率"), "${it}Hz") }
+                    putIfPresent(moviePilotCoreText("外部"), if (track.isExternal) moviePilotCoreText("是") else moviePilotCoreText("否"))
+                    putIfPresent(moviePilotCoreText("默认"), if (track.isDefault) moviePilotCoreText("是") else moviePilotCoreText("否"))
                 }
 
                 "subtitle" -> {
                     val autoTitle = track.displayTitle ?: track.title ?: track.language
-                    putIfPresent("标题", autoTitle)
-                    putIfPresent("内嵌标题", track.title)
-                    putIfPresent("语言", track.language)
-                    putIfPresent("编码", track.codec)
-                    putIfPresent("强制", if (track.isForced) "是" else "否")
-                    putIfPresent("外部", if (track.isExternal) "是" else "否")
-                    putIfPresent("默认", if (track.isDefault) "是" else "否")
+                    putIfPresent(moviePilotCoreText("标题"), autoTitle)
+                    putIfPresent(moviePilotCoreText("内嵌标题"), track.title)
+                    putIfPresent(moviePilotCoreText("语言"), track.language)
+                    putIfPresent(moviePilotCoreText("编码"), track.codec)
+                    putIfPresent(moviePilotCoreText("强制"), if (track.isForced) moviePilotCoreText("是") else moviePilotCoreText("否"))
+                    putIfPresent(moviePilotCoreText("外部"), if (track.isExternal) moviePilotCoreText("是") else moviePilotCoreText("否"))
+                    putIfPresent(moviePilotCoreText("默认"), if (track.isDefault) moviePilotCoreText("是") else moviePilotCoreText("否"))
                 }
 
                 else -> {
-                    putIfPresent("标题", track.displayTitle ?: track.title)
-                    putIfPresent("编码", track.codec)
-                    putIfPresent("语言", track.language)
+                    putIfPresent(moviePilotCoreText("标题"), track.displayTitle ?: track.title)
+                    putIfPresent(moviePilotCoreText("编码"), track.codec)
+                    putIfPresent(moviePilotCoreText("语言"), track.language)
                 }
             }
         }
@@ -3016,9 +3016,9 @@ private fun MediaServerBlurayDialog(
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     text = if (isIso) {
-                        "检测到蓝光 ISO 镜像，可直接播放正片。"
+                        moviePilotText("检测到蓝光 ISO 镜像，可直接播放正片。")
                     } else {
-                        "检测到蓝光原盘，选择进入方式。"
+                        moviePilotText("检测到蓝光原盘，选择进入方式。")
                     },
                     color = colors.textSecondary,
                     fontSize = 14.sp,
@@ -3141,9 +3141,9 @@ private fun MediaServerUnsubscribeDialog(
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
                     if (knownSubscribeId != null && knownSubscribeId > 0) {
-                        "可查看当前订阅关联的下载任务与媒体库文件详情，或取消该订阅。"
+                        moviePilotText("可查看当前订阅关联的下载任务与媒体库文件详情，或取消该订阅。")
                     } else {
-                        "确认取消该订阅吗？已入库的媒体文件不会受任何影响。"
+                        moviePilotText("确认取消该订阅吗？已入库的媒体文件不会受任何影响。")
                     },
                 )
                 if (knownSubscribeId != null && knownSubscribeId > 0) {

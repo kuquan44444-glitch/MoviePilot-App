@@ -1,5 +1,6 @@
 package com.moviepilot.feature.subscribe
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -393,7 +394,7 @@ fun SubscriptionsScreen(
     }
 
     ExpressiveTintedScaffold(
-        title = if (onBack == null) "订阅" else "我的订阅",
+        title = if (onBack == null) moviePilotCoreText("订阅") else moviePilotCoreText("我的订阅"),
         onBack = onBack,
         centerTitle = true,
         leadingActions = {
@@ -547,9 +548,9 @@ fun SubscriptionsScreen(
                                 lerp(colors.accent, Color.White, 0.32f)
                             }
                             val badgeText = when {
-                                isPaused -> "已暂停"
-                                sub.bestVersion -> "洗版"
-                                else -> "订阅中"
+                                isPaused -> moviePilotCoreText("已暂停")
+                                sub.bestVersion -> moviePilotCoreText("洗版")
+                                else -> moviePilotCoreText("订阅中")
                             }
                             val badgeTint = when {
                                 isPaused -> Color(0xFFE2E8F0).copy(alpha = 0.84f)
@@ -566,9 +567,9 @@ fun SubscriptionsScreen(
                                     Color.Black.copy(alpha = 0.12f)
                                 },
                                 modifier = Modifier.combinedClickable(
-                                    onClickLabel = "查看关联下载与媒体库文件",
+                                    onClickLabel = moviePilotCoreText("查看关联下载与媒体库文件"),
                                     onClick = { viewingFilesItem = sub },
-                                    onLongClickLabel = "更多订阅操作",
+                                    onLongClickLabel = moviePilotCoreText("更多订阅操作"),
                                     onLongClick = {
                                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                         actionSheetSub = sub
@@ -840,7 +841,7 @@ fun SubscriptionsScreen(
                                 modifier = Modifier.size(20.dp),
                             )
                             Text(
-                                if (target.state == "S") "恢复订阅" else "暂停订阅",
+                                if (target.state == "S") moviePilotText("恢复订阅") else moviePilotText("暂停订阅"),
                                 color = colors.textPrimary,
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Medium,
@@ -990,7 +991,7 @@ fun SubscribeEditorSheet(
     var bestVersion by remember(item) { mutableStateOf(item.bestVersion) }
     var bestVersionFull by remember(item) { mutableStateOf(item.bestVersion && item.bestVersionFull) }
 
-    var downloader by remember(item) { mutableStateOf(item.downloader.ifBlank { "默认" }) }
+    var downloader by remember(item) { mutableStateOf(item.downloader.ifBlank { moviePilotCoreText("默认") }) }
     var savePath by remember(item) { mutableStateOf(item.savePath) }
 
     var selectedSiteIds by remember(item) { mutableStateOf(item.sites.toSet()) }
@@ -1071,10 +1072,10 @@ fun SubscribeEditorSheet(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                NativeAdaptivePill("取消", selected = false, enabled = !isSaving, onClick = onDismiss)
+                NativeAdaptivePill(moviePilotCoreText("取消"), selected = false, enabled = !isSaving, onClick = onDismiss)
                 Text(
                     text = if (isDefaultRule) {
-                        "默认订阅规则 · ${item.type}"
+                        moviePilotText("默认订阅规则 · %@", item.type)
                     } else {
                         "${if (item.id > 0) "编辑订阅" else if (item.bestVersion) "洗版订阅" else "添加订阅"} · ${item.name}"
                     },
@@ -1087,7 +1088,7 @@ fun SubscribeEditorSheet(
                     textAlign = TextAlign.Center,
                 )
                 NativeAdaptivePill(
-                    title = if (isSaving) "保存中…" else if (isDefaultRule || item.id > 0) "保存" else "确认添加",
+                    title = if (isSaving) moviePilotCoreText("保存中…") else if (isDefaultRule || item.id > 0) moviePilotCoreText("保存") else moviePilotCoreText("确认添加"),
                     selected = canSave,
                     enabled = canSave,
                     onClick = {
@@ -1169,15 +1170,15 @@ fun SubscribeEditorSheet(
             // 分组 0：搜索与集数范围（默认规则模式下隐藏；关闭资源搜索时隐藏关键词；非剧集直接隐藏整组，保存时仍保留原关键词）
             if (!isDefaultRule && (resourceSearchEnabled || item.type == "电视剧")) {
                 val group0Title = when {
-                    resourceSearchEnabled && item.type == "电视剧" -> "搜索与集数范围"
-                    resourceSearchEnabled -> "搜索关键词"
-                    else -> "集数范围"
+                    resourceSearchEnabled && item.type == "电视剧" -> moviePilotCoreText("搜索与集数范围")
+                    resourceSearchEnabled -> moviePilotCoreText("搜索关键词")
+                    else -> moviePilotCoreText("集数范围")
                 }
                 Text(group0Title, color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
                 CinematicPanel(padding = 0.dp, showsShadow = false) {
                     Column {
                         if (resourceSearchEnabled) {
-                            EditorInlineInputRow("搜索关键词", keyword, "默认使用片名") { keyword = it }
+                            EditorInlineInputRow(moviePilotCoreText("搜索关键词"), keyword, moviePilotCoreText("默认使用片名")) { keyword = it }
                         }
                         if (item.type == "电视剧") {
                             if (resourceSearchEnabled) {
@@ -1204,32 +1205,32 @@ fun SubscribeEditorSheet(
                                 onValueChange = { seasonText = it },
                             )
                             HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
-                            EditorSuggestedInput("指定剧集组", episodeGroup, "默认季集", episodeGroups) { episodeGroup = it }
+                            EditorSuggestedInput(moviePilotCoreText("指定剧集组"), episodeGroup, moviePilotCoreText("默认季集"), episodeGroups) { episodeGroup = it }
                         }
                     }
                 }
             }
 
             // 分组 1：画质与洗版 / 音乐音质与洗版
-            Text(if (item.type == "音乐") "音乐音质与洗版" else "画质与洗版", color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
+            Text(if (item.type == "音乐") moviePilotText("音乐音质与洗版") else moviePilotText("画质与洗版"), color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
             CinematicPanel(padding = 0.dp, showsShadow = false) {
                 Column {
                     if (item.type == "音乐") {
-                        EditorMappedPickerRow("音质等级", audioQuality, SUBSCRIBE_AUDIO_QUALITY_OPTIONS) { audioQuality = it }
+                        EditorMappedPickerRow(moviePilotCoreText("音质等级"), audioQuality, SUBSCRIBE_AUDIO_QUALITY_OPTIONS) { audioQuality = it }
                         HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
-                        EditorMappedPickerRow("音频格式", audioFormat, SUBSCRIBE_AUDIO_FORMAT_OPTIONS) { audioFormat = it }
+                        EditorMappedPickerRow(moviePilotCoreText("音频格式"), audioFormat, SUBSCRIBE_AUDIO_FORMAT_OPTIONS) { audioFormat = it }
                         HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
-                        EditorIntPickerRow("最低码率", minBitrate, SUBSCRIBE_AUDIO_BITRATE_OPTIONS) { minBitrate = it }
+                        EditorIntPickerRow(moviePilotCoreText("最低码率"), minBitrate, SUBSCRIBE_AUDIO_BITRATE_OPTIONS) { minBitrate = it }
                         HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
-                        EditorIntPickerRow("最低位深", minBitDepth, SUBSCRIBE_AUDIO_BIT_DEPTH_OPTIONS) { minBitDepth = it }
+                        EditorIntPickerRow(moviePilotCoreText("最低位深"), minBitDepth, SUBSCRIBE_AUDIO_BIT_DEPTH_OPTIONS) { minBitDepth = it }
                         HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
-                        EditorIntPickerRow("最低采样率", minSampleRate, SUBSCRIBE_AUDIO_SAMPLE_RATE_OPTIONS) { minSampleRate = it }
+                        EditorIntPickerRow(moviePilotCoreText("最低采样率"), minSampleRate, SUBSCRIBE_AUDIO_SAMPLE_RATE_OPTIONS) { minSampleRate = it }
                     } else {
-                        EditorMappedPickerRow("质量", quality, SUBSCRIBE_QUALITY_OPTIONS) { quality = it }
+                        EditorMappedPickerRow(moviePilotCoreText("质量"), quality, SUBSCRIBE_QUALITY_OPTIONS) { quality = it }
                         HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
-                        EditorMappedPickerRow("分辨率", resolution, SUBSCRIBE_RESOLUTION_OPTIONS) { resolution = it }
+                        EditorMappedPickerRow(moviePilotCoreText("分辨率"), resolution, SUBSCRIBE_RESOLUTION_OPTIONS) { resolution = it }
                         HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
-                        EditorMappedPickerRow("特效", effect, SUBSCRIBE_EFFECT_OPTIONS) { effect = it }
+                        EditorMappedPickerRow(moviePilotCoreText("特效"), effect, SUBSCRIBE_EFFECT_OPTIONS) { effect = it }
                     }
                     HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
                     Row(
@@ -1292,7 +1293,7 @@ fun SubscribeEditorSheet(
                                     title = moviePilotText("默认"),
                                     leadingContent = { NativeEntityLogo("downloader", "default", size = 16.dp, cornerRadius = 4.dp) },
                                     selected = downloader == "默认",
-                                    onClick = { downloader = "默认" },
+                                    onClick = { downloader = moviePilotCoreText("默认") },
                                 )
                                 allDownloaders.forEach { dl ->
                                     NativeAdaptivePill(
@@ -1307,14 +1308,14 @@ fun SubscribeEditorSheet(
                             }
                         }
                         HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
-                        EditorInlineInputRow("保存路径", savePath, "留空遵循目录配置") { savePath = it }
+                        EditorInlineInputRow(moviePilotCoreText("保存路径"), savePath, moviePilotCoreText("留空遵循目录配置")) { savePath = it }
                     }
                 }
             }
 
             // 分组 3：站点与优先级规则（关闭资源搜索时仅保留优先级规则组，并保持已有站点/IMDB/间隔配置不被清空）
             Text(
-                if (resourceSearchEnabled) "站点与优先级规则" else "优先级规则",
+                if (resourceSearchEnabled) moviePilotText("站点与优先级规则") else moviePilotText("优先级规则"),
                 color = colors.textSecondary,
                 fontSize = 13.sp,
                 modifier = Modifier.padding(start = 6.dp),
@@ -1332,7 +1333,7 @@ fun SubscribeEditorSheet(
                         ) {
                             Text(moviePilotText("订阅站点"), color = colors.textPrimary, fontSize = 15.sp)
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(if (selectedSiteIds.isEmpty()) "跟随系统设置" else "已选 ${selectedSiteIds.size} 站", color = colors.accent, fontSize = 14.sp)
+                                Text(if (selectedSiteIds.isEmpty()) moviePilotText("跟随系统设置") else moviePilotText("已选 %@ 站", selectedSiteIds.size), color = colors.accent, fontSize = 14.sp)
                                 Icon(
                                     Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                                     contentDescription = null,
@@ -1355,7 +1356,7 @@ fun SubscribeEditorSheet(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                     verticalArrangement = Arrangement.spacedBy(8.dp),
                                 ) {
-                                    NativeAdaptivePill("跟随系统", selected = selectedSiteIds.isEmpty(), onClick = { selectedSiteIds = emptySet() })
+                                    NativeAdaptivePill(moviePilotCoreText("跟随系统"), selected = selectedSiteIds.isEmpty(), onClick = { selectedSiteIds = emptySet() })
                                     allSites.forEach { s ->
                                         val picked = s.id in selectedSiteIds
                                         val resolvedIcon = siteIcons[s.id] ?: repository.resolveImageUrl(s.iconUrl)
@@ -1391,7 +1392,7 @@ fun SubscribeEditorSheet(
                     ) {
                         Text(moviePilotText("优先级规则组"), color = colors.textPrimary, fontSize = 15.sp)
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(if (selectedFilterGroups.isEmpty()) "跟随系统设置" else "已选 ${selectedFilterGroups.size} 组", color = colors.accent, fontSize = 14.sp)
+                            Text(if (selectedFilterGroups.isEmpty()) moviePilotText("跟随系统设置") else moviePilotText("已选 %@ 组", selectedFilterGroups.size), color = colors.accent, fontSize = 14.sp)
                             Icon(
                                 Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                                 contentDescription = null,
@@ -1414,7 +1415,7 @@ fun SubscribeEditorSheet(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 verticalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
-                                NativeAdaptivePill("跟随系统", selected = selectedFilterGroups.isEmpty(), onClick = { selectedFilterGroups = emptySet() })
+                                NativeAdaptivePill(moviePilotCoreText("跟随系统"), selected = selectedFilterGroups.isEmpty(), onClick = { selectedFilterGroups = emptySet() })
                                 allRuleGroups.forEach { g ->
                                     val picked = g in selectedFilterGroups
                                     NativeAdaptivePill(g, selected = picked, onClick = {
@@ -1439,7 +1440,7 @@ fun SubscribeEditorSheet(
                         HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
                         NativeFormToggleRow(
                             label = moviePilotText("自定义搜索间隔"),
-                            subtitle = if (interval.text == null) "跟随系统" else null,
+                            subtitle = if (interval.text == null) moviePilotCoreText("跟随系统") else null,
                             checked = interval.text != null,
                             enabled = !isSaving,
                             onCheckedChange = { interval = interval.custom(it) },
@@ -1464,17 +1465,17 @@ fun SubscribeEditorSheet(
             Text(moviePilotText("进阶过滤与识别规则"), color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
             CinematicPanel(padding = 0.dp, showsShadow = false) {
                 Column {
-                    EditorInlineInputRow("包含规则", includeWord, "正则，如 中字|简繁") { includeWord = it }
+                    EditorInlineInputRow(moviePilotCoreText("包含规则"), includeWord, moviePilotCoreText("正则，如 中字|简繁")) { includeWord = it }
                     HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
-                    EditorInlineInputRow("排除规则", excludeWord, "正则，如 枪版|CAM") { excludeWord = it }
+                    EditorInlineInputRow(moviePilotCoreText("排除规则"), excludeWord, moviePilotCoreText("正则，如 枪版|CAM")) { excludeWord = it }
                     if (!isDefaultRule) {
                         HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
-                        EditorSuggestedInput("自定义类别", mediaCategory, "自动识别", categories.map { it to it }) {
+                        EditorSuggestedInput(moviePilotCoreText("自定义类别"), mediaCategory, moviePilotCoreText("自动识别"), categories.map { it to it }) {
                             mediaCategory = it
                         }
                         if (item.type != "音乐") {
                             HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
-                            EditorInlineInputRow("自定义识别词", customWords, "支持多条或 @global") { customWords = it }
+                            EditorInlineInputRow(moviePilotCoreText("自定义识别词"), customWords, moviePilotCoreText("支持多条或 @global")) { customWords = it }
                         }
                     }
                 }
@@ -1625,7 +1626,7 @@ private fun EditorMappedPickerRow(
     val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     var expanded by remember { mutableStateOf(false) }
-    val displayTitle = options.firstOrNull { it.first == value }?.second ?: "自定义 ($value)"
+    val displayTitle = options.firstOrNull { it.first == value }?.second ?: moviePilotCoreText("自定义 (%@)", value)
     Box {
         Row(
             modifier = Modifier
@@ -1756,7 +1757,7 @@ fun CalendarScreen(
             throw error
         } catch (error: Exception) {
             currentCoroutineContext().ensureActive()
-            calendarError = error.message ?: "加载日历失败，请重试"
+            calendarError = error.message ?: moviePilotCoreText("加载日历失败，请重试")
         } finally {
             isLoading = false
             isRefreshing = false
@@ -1773,7 +1774,7 @@ fun CalendarScreen(
 
     ExpressiveTintedScaffold(
         title = strings.text("追剧日历 · %@月", "${selectedDate.monthValue}"),
-        subtitle = if (calendarEntries.isNotEmpty()) "近期共 ${calendarEntries.size} 集待播/更新" else null,
+        subtitle = if (calendarEntries.isNotEmpty()) moviePilotCoreText("近期共 %@ 集待播/更新", calendarEntries.size) else null,
         onBack = onBack,
         actions = {
             NativeAdaptivePill(
@@ -1826,7 +1827,7 @@ fun CalendarScreen(
                             fontWeight = FontWeight.Bold,
                         )
                         Text(
-                            text = weekdayLabels[idx],
+                            text = moviePilotText(weekdayLabels[idx]),
                             color = if (isToday) colors.pink else colors.textSecondary,
                             fontSize = 11.sp,
                         )
@@ -1862,7 +1863,7 @@ fun CalendarScreen(
                     fontWeight = FontWeight.Bold,
                 )
                 if (dayItems.isNotEmpty()) {
-                    NativeAdaptiveBadge("${dayItems.size} 部更新", tint = colors.accent)
+                    NativeAdaptiveBadge(moviePilotCoreText("%@ 部更新", dayItems.size), tint = colors.accent)
                 }
             }
             Spacer(Modifier.height(10.dp))
@@ -1967,7 +1968,7 @@ fun CalendarScreen(
                                                 if (isNotEmpty()) append(" · ")
                                                 append(entry.episodeTitle)
                                             } else if (entry.episode != null) {
-                                                append(" 第 ${entry.episode} 集")
+                                                append(moviePilotCoreText(" 第 %@ 集", entry.episode))
                                             }
                                         }.ifBlank { entry.type }
                                         Text(epLine, color = colors.textPrimary.copy(alpha = 0.90f), fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -2746,7 +2747,7 @@ fun SubscribeFilesSheet(
     fun copyPathToClipboard(path: String) {
         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
         cm?.setPrimaryClip(ClipData.newPlainText(moviePilotText("MoviePilot 文件路径"), path))
-        inlineFeedback = "已复制路径：$path"
+        inlineFeedback = moviePilotCoreText("已复制路径：%@", path)
         scope.launch {
             snackbar?.showSnackbar(strings.text("已复制文件路径"))
         }
@@ -2761,7 +2762,7 @@ fun SubscribeFilesSheet(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            NativeAdaptivePill("关闭", selected = false, onClick = onDismiss)
+            NativeAdaptivePill(moviePilotCoreText("关闭"), selected = false, onClick = onDismiss)
             Text(
                 text = strings.text("订阅文件详情"),
                 color = colors.textPrimary,
@@ -2801,7 +2802,7 @@ fun SubscribeFilesSheet(
                                     if (onOpenMediaDetail != null) {
                                         Modifier
                                             .clip(RoundedCornerShape(10.dp))
-                                            .clickable(onClickLabel = "查看影视详情", onClick = onOpenMediaDetail)
+                                            .clickable(onClickLabel = moviePilotCoreText("查看影视详情"), onClick = onOpenMediaDetail)
                                     } else {
                                         Modifier
                                     },
@@ -2834,7 +2835,7 @@ fun SubscribeFilesSheet(
                                 verticalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
                                 Text(
-                                    text = sub?.name?.ifBlank { "订阅 #$subscribeId" } ?: "订阅 #$subscribeId",
+                                    text = sub?.name?.ifBlank { moviePilotText("订阅 #%@", subscribeId) } ?: moviePilotText("订阅 #%@", subscribeId),
                                     color = colors.textPrimary,
                                     fontSize = 17.sp,
                                     fontWeight = FontWeight.Bold,
@@ -2856,7 +2857,7 @@ fun SubscribeFilesSheet(
                                     }
                                     val isPaused = sub?.state == "S"
                                     NativeAdaptiveBadge(
-                                        text = if (isPaused) "已暂停" else "订阅中",
+                                        text = if (isPaused) moviePilotCoreText("已暂停") else moviePilotCoreText("订阅中"),
                                         tint = if (isPaused) colors.warning else Color(0xFF1F9D55),
                                     )
                                 }
@@ -3013,14 +3014,14 @@ fun SubscribeFilesSheet(
                         else -> "待入库" to colors.warning
                     }
                     val epCode = if (group.episodeKey <= 0 && !isTv) {
-                        if (sub?.type == "电影") "电影" else "正片"
+                        if (sub?.type == "电影") "电影" else moviePilotCoreText("正片")
                     } else if (group.episodeKey <= 0) {
-                        "正片"
+                        moviePilotCoreText("正片")
                     } else {
                         "E%02d".format(group.episodeKey)
                     }
                     val epTitle = group.title.ifBlank {
-                        if (group.episodeKey <= 0) (sub?.name?.ifBlank { "正片" } ?: "正片") else "第 ${group.episodeKey} 集"
+                        if (group.episodeKey <= 0) (sub?.name?.ifBlank { moviePilotCoreText("正片") } ?: moviePilotCoreText("正片")) else moviePilotCoreText("第 %@ 集", group.episodeKey)
                     }
 
                     CinematicPanel(padding = 14.dp, showsShadow = false) {
@@ -3057,9 +3058,9 @@ fun SubscribeFilesSheet(
                                 if (group.download.isEmpty()) {
                                     Text(
                                         text = if (group.library.isNotEmpty()) {
-                                            "已完成整理入库（共 ${group.library.size} 个媒体库文件，可切换至「媒体库文件」查看）"
+                                            moviePilotText("已完成整理入库（共 %@ 个媒体库文件，可切换至「媒体库文件」查看）", group.library.size)
                                         } else {
-                                            "暂无下载任务文件"
+                                            moviePilotText("暂无下载任务文件")
                                         },
                                         color = colors.textMuted,
                                         fontSize = 12.5.sp,
@@ -3077,9 +3078,9 @@ fun SubscribeFilesSheet(
                                 if (group.library.isEmpty()) {
                                     Text(
                                         text = if (group.download.isNotEmpty()) {
-                                            "已下载 ${group.download.size} 个文件，等待整理入库"
+                                            moviePilotText("已下载 %@ 个文件，等待整理入库", group.download.size)
                                         } else {
-                                            "暂未入库媒体文件"
+                                            moviePilotText("暂未入库媒体文件")
                                         },
                                         color = colors.textMuted,
                                         fontSize = 12.5.sp,
@@ -3198,7 +3199,7 @@ private fun DownloadFileEntryCard(
                     Text(dl.siteName, color = colors.textSecondary, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
-            val dlName = dl.downloader.ifBlank { "默认下载器" }
+            val dlName = dl.downloader.ifBlank { moviePilotCoreText("默认下载器") }
             Row(
                 modifier = Modifier
                     .clip(CircleShape)
@@ -3395,7 +3396,7 @@ private fun LibraryFileEntryCard(
                                         ),
                                     )
                                 } else {
-                                    onFeedback("暂无法从 ${lib.server} 获取播放流")
+                                    onFeedback(moviePilotCoreText("暂无法从 %@ 获取播放流", lib.server))
                                 }
                             }
                         },
@@ -3412,7 +3413,7 @@ private fun LibraryFileEntryCard(
             } else if (lib.itemid.isNullOrBlank() && storagePlayableKind != null && onPlayMedia != null) {
                 // 当无媒体库 itemid 时，回退为远程存储下载缓存直放或 HTTP 直链播放
                 NativeAdaptivePill(
-                    title = if (isDownloadingStorage) "拉取中…" else "立即播放",
+                    title = if (isDownloadingStorage) moviePilotCoreText("拉取中…") else moviePilotCoreText("立即播放"),
                     selected = true,
                     icon = Icons.Rounded.PlayArrow,
                     tint = colors.accent,
@@ -3469,7 +3470,7 @@ private fun LibraryFileEntryCard(
                                         ),
                                     )
                                 } else {
-                                    onFeedback("无法从存储（$targetStorage）拉取该媒体文件")
+                                    onFeedback(moviePilotCoreText("无法从存储（%@）拉取该媒体文件", targetStorage))
                                 }
                             }
                         }
@@ -3630,7 +3631,7 @@ fun SubscribeHistoryScreen(
                         bottomPadding = bottomOverlayInset + 20.dp,
                         headline = strings.text("暂时无法载入订阅历史"),
                         description = strings.text("请检查网络连接或稍后重试。"),
-                        retryLabel = "重试",
+                        retryLabel = moviePilotCoreText("重试"),
                         onRetry = { reloadTrigger += 1 },
                     )
                 }
@@ -3916,7 +3917,7 @@ private fun SubscribeHistoryItemCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     NativeAdaptivePill(
-                        title = if (isReSubscribing) "重新订阅中…" else "重新订阅",
+                        title = if (isReSubscribing) moviePilotCoreText("重新订阅中…") else moviePilotCoreText("重新订阅"),
                         selected = false,
                         icon = Icons.Rounded.Replay,
                         tint = colors.accent,
@@ -3947,7 +3948,7 @@ private fun SubscribeHistoryItemCard(
 
 /** 历史记录保留明确指定的第零季，未指定时仅展示片名。 */
 private fun SubscribeItemDto.historyDisplayTitle(): String =
-    if (type == "电视剧" && (season ?: -1) >= 0) "$name 第 $season 季" else name
+    if (type == "电视剧" && (season ?: -1) >= 0) moviePilotCoreText("%@ 第 %@ 季", name, season) else name
 
 /** 订阅是否具备进入影片详情页所需的媒体身份（音乐订阅与缺少数据源 ID 的旧订阅不支持）。 */
 private fun SubscribeItemDto.canOpenMediaDetail(): Boolean =

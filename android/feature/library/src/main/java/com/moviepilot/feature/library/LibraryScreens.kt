@@ -1,5 +1,6 @@
 package com.moviepilot.feature.library
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -187,10 +188,10 @@ import java.util.UUID
 
 /** 按目录和文件分组后应用的展示顺序。 */
 private enum class FileSortMode(val label: String, val shortLabel: String) {
-    NAME_ASC("名称（A → Z）", "名称 ↑"),
-    NAME_DESC("名称（Z → A）", "名称 ↓"),
-    TYPE_ASC("类型（按扩展名）", "类型"),
-    SIZE_DESC("大小（从大到小）", "大小 ↓"),
+    NAME_ASC(moviePilotCoreText("名称（A → Z）"), moviePilotCoreText("名称 ↑")),
+    NAME_DESC(moviePilotCoreText("名称（Z → A）"), moviePilotCoreText("名称 ↓")),
+    TYPE_ASC(moviePilotCoreText("类型（按扩展名）"), moviePilotCoreText("类型")),
+    SIZE_DESC(moviePilotCoreText("大小（从大到小）"), moviePilotCoreText("大小 ↓")),
     SIZE_ASC("大小（从小到大）", "大小 ↑"),
     TIME_DESC("修改时间（最新优先）", "时间 ↓"),
     TIME_ASC("修改时间（最早优先）", "时间 ↑"),
@@ -198,9 +199,9 @@ private enum class FileSortMode(val label: String, val shortLabel: String) {
 
 /** 可与文件名筛选叠加的条目类型。 */
 private enum class FileFilterMode(val label: String) {
-    ALL("全部项目"),
-    DIRS("仅文件夹"),
-    FILES("仅文件"),
+    ALL(moviePilotCoreText("全部项目")),
+    DIRS(moviePilotCoreText("仅文件夹")),
+    FILES(moviePilotCoreText("仅文件")),
 }
 
 /** 多选模式使用存储实例 + fileid/path 生成稳定键，避免同名文件互相串选。 */
@@ -452,7 +453,7 @@ fun FileManagerScreen(
                 }
             }
             submitNotice = if (failed == 0) {
-                "已提交服务器"
+                moviePilotCoreText("已提交服务器")
             } else {
                 withFileDetail(strings, strings.text("已提交 %d 项，失败 %d 项", supported.size - failed, failed), firstError)
             }
@@ -2657,27 +2658,27 @@ private fun StorageRecognizeDialog(
                                 }
                             }
                         }
-                        StorageRecognizeInfoRow("类别", categoryLabel)
+                        StorageRecognizeInfoRow(moviePilotCoreText("类别"), categoryLabel)
                         if (result.itemEpisode.isNotBlank()) {
-                            StorageRecognizeInfoRow("季集", result.itemEpisode)
+                            StorageRecognizeInfoRow(moviePilotCoreText("季集"), result.itemEpisode)
                         }
                         if (result.resolution.isNotBlank()) {
-                            StorageRecognizeInfoRow("分辨率", result.resolution)
+                            StorageRecognizeInfoRow(moviePilotCoreText("分辨率"), result.resolution)
                         }
                         if (result.resourceTeam.isNotBlank()) {
-                            StorageRecognizeInfoRow("制作组", result.resourceTeam)
+                            StorageRecognizeInfoRow(moviePilotCoreText("制作组"), result.resourceTeam)
                         }
                         val encode = listOf(result.videoEncode, result.audioEncode)
                             .filter { it.isNotBlank() }
                             .joinToString(" / ")
                         if (encode.isNotBlank()) {
-                            StorageRecognizeInfoRow("编码", encode)
+                            StorageRecognizeInfoRow(moviePilotCoreText("编码"), encode)
                         }
                         val source = listOf(result.mediaSource, result.webSource)
                             .filter { it.isNotBlank() }
                             .joinToString(" · ")
                         if (source.isNotBlank()) {
-                            StorageRecognizeInfoRow("数据源", source)
+                            StorageRecognizeInfoRow(moviePilotCoreText("数据源"), source)
                         }
                         if (result.overview.isNotBlank()) {
                             Row(
@@ -2778,10 +2779,10 @@ private fun storageMediaTypeKey(raw: String): String? {
     return when (value.lowercase()) {
         "movie", "film", "电影" -> "电影"
         "tv", "series", "电视剧", "剧集" -> "电视剧"
-        "anime", "animation", "动漫", "动画" -> "动漫"
+        "anime", "animation", moviePilotCoreText("动漫"), "动画" -> moviePilotCoreText("动漫")
         "music", "音乐" -> "音乐"
-        "variety", "综艺" -> "综艺"
-        "documentary", "纪录片" -> "纪录片"
+        "variety", "综艺" -> moviePilotCoreText("综艺")
+        "documentary", "纪录片" -> moviePilotCoreText("纪录片")
         else -> null
     }
 }
@@ -4150,7 +4151,7 @@ fun ManualTransferSheet(
                 ) {
                     Icon(Icons.AutoMirrored.Rounded.DriveFileMove, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(4.dp))
-                    val action = if (runInBackground) "添加到整理队列" else "开始整理"
+                    val action = if (runInBackground) moviePilotCoreText("添加到整理队列") else moviePilotCoreText("开始整理")
                     Text(strings.text(if (isSubmitting) "提交中…" else action), fontWeight = FontWeight.Bold)
                 }
             }
@@ -4169,7 +4170,7 @@ private fun TriStateRow(label: String, value: Boolean?, onChange: (Boolean?) -> 
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, color = colors.textPrimary, fontSize = 13.5.sp)
+        Text(moviePilotText(label), color = colors.textPrimary, fontSize = 13.5.sp)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             NativeAdaptivePill(strings.text("自动"), selected = value == null, onClick = { onChange(null) })
             NativeAdaptivePill(strings.text("开启"), selected = value == true, onClick = { onChange(true) })
@@ -4191,7 +4192,7 @@ private fun resolveDisplayName(context: Context, uri: Uri): String {
             }
         }
     }
-    return uri.lastPathSegment?.substringAfterLast('/')?.ifBlank { "本机媒体" } ?: "本机媒体"
+    return uri.lastPathSegment?.substringAfterLast('/')?.ifBlank { moviePilotCoreText("本机媒体") } ?: moviePilotCoreText("本机媒体")
 }
 
 /**
@@ -4711,10 +4712,10 @@ fun TransferHistoryScreen(
     // 4 种删除模式全部真实对接 `DELETE /api/v1/history/transfer?deletesrc=...&deletedest=...`
     deleteTarget?.let { rec ->
         val deleteModes = listOf(
-            Triple("仅删除记录", false, false),
-            Triple("删除记录与源文件", true, false),
-            Triple("删除记录与媒体库目标文件", false, true),
-            Triple("同时删除记录、源与目标文件", true, true),
+            Triple(moviePilotCoreText("仅删除记录"), false, false),
+            Triple(moviePilotCoreText("删除记录与源文件"), true, false),
+            Triple(moviePilotCoreText("删除记录与媒体库目标文件"), false, true),
+            Triple(moviePilotCoreText("同时删除记录、源与目标文件"), true, true),
         )
         NativeGlassSheet(onDismissRequest = { if (!isDeleting) deleteTarget = null }) {
             Column(
@@ -4793,7 +4794,7 @@ private fun StorageTag(rawStorage: String, storages: List<StorageConfigDto>) {
             size = 13.dp,
             cornerRadius = 3.dp,
         )
-        Text(label, color = colors.textSecondary, fontSize = 11.sp, fontWeight = FontWeight.Medium)
+        Text(moviePilotText(label), color = colors.textSecondary, fontSize = 11.sp, fontWeight = FontWeight.Medium)
     }
 }
 
@@ -4803,32 +4804,32 @@ private fun storageLabel(raw: String, storages: List<StorageConfigDto> = emptyLi
 
 /** 只翻译内置存储类型，未知引用仍使用原值。 */
 private fun storageFallbackKey(raw: String): String? = when (raw.lowercase()) {
-    "smb" -> "SMB网络共享"
-    "local", "" -> "本地存储"
-    "u115" -> "115网盘"
-    "alipan" -> "阿里云盘"
+    "smb" -> moviePilotCoreText("SMB网络共享")
+    "local", "" -> moviePilotCoreText("本地存储")
+    "u115" -> moviePilotCoreText("115网盘")
+    "alipan" -> moviePilotCoreText("阿里云盘")
     "rclone" -> "Rclone"
-    else -> if (raw.isBlank()) "本地存储" else null
+    else -> if (raw.isBlank()) moviePilotCoreText("本地存储") else null
 }
 
 /** 将已知整理方式映射到界面词条，保留其他服务端值。 */
 private fun transferModeKey(raw: String): String? = when (raw.lowercase()) {
-    "copy" -> "复制"
-    "move" -> "移动"
-    "link" -> "硬链接"
-    "softlink" -> "软链接"
-    "rclone_copy" -> "Rclone 复制"
-    "rclone_move" -> "Rclone 移动"
-    else -> if (raw.isBlank()) "复制" else null
+    "copy" -> moviePilotCoreText("复制")
+    "move" -> moviePilotCoreText("移动")
+    "link" -> moviePilotCoreText("硬链接")
+    "softlink" -> moviePilotCoreText("软链接")
+    "rclone_copy" -> moviePilotCoreText("Rclone 复制")
+    "rclone_move" -> moviePilotCoreText("Rclone 移动")
+    else -> if (raw.isBlank()) moviePilotCoreText("复制") else null
 }
 
 /** 队列标签识别服务端状态码及旧客户端等待文案。 */
 private fun queueStateKey(raw: String): String? = when (raw.lowercase()) {
-    "running" -> "整理中"
-    "completed" -> "已完成"
+    "running" -> moviePilotCoreText("整理中")
+    "completed" -> moviePilotCoreText("已完成")
     "failed" -> "失败"
-    "cancelled" -> "已取消"
-    "pending", "waiting", "等待整理" -> "等待中"
+    "cancelled" -> moviePilotCoreText("已取消")
+    "pending", "waiting", "等待整理" -> moviePilotCoreText("等待中")
     else -> null
 }
 

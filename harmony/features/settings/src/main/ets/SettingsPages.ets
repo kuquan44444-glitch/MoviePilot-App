@@ -1392,7 +1392,7 @@ export struct HarmonyPluginsPage {
     const saved = await this.persistInstalledOrder(ids);
     this.savingOrder = false;
     if (generation !== this.marketSessionGeneration || auth !== repo.settingsSessionGeneration()) { return; }
-    if (!saved) { this.orderError = '保存插件顺序失败，请重试。'; return; }
+    if (!saved) { this.orderError = moviePilotCoreText('保存插件顺序失败，请重试。'); return; }
     this.installedOrder = mergeInstalledPluginOrder(ids, this.installedOrder);
     if (this.installedOrder.length > ids.length) { this.persistInstalledOrder(this.installedOrder); }
     this.showInstalledOrderSheet = false;
@@ -1437,7 +1437,7 @@ export struct HarmonyPluginsPage {
     const ok = await MoviePilotRepository.shared().installPlugin(pl.id, pl.repoUrl ?? '', force);
     this.installingId = '';
     const verb = isUpdate ? harmonyText(this.locale, this.getUIContext(), '更新') : (force ? harmonyText(this.locale, this.getUIContext(), '重新安装') : harmonyText(this.locale, this.getUIContext(), '安装'));
-    this.listNotice = ok ? `已${verb}插件「${mpPluginDisplayName(pl)}」` : `${verb}插件「${mpPluginDisplayName(pl)}」失败`;
+    this.listNotice = ok ? harmonyText(this.locale, this.getUIContext(), '已%@插件「%@」', verb, mpPluginDisplayName(pl)) : harmonyText(this.locale, this.getUIContext(), '%@插件「%@」失败', verb, mpPluginDisplayName(pl));
     if (ok) {
       this.showMarketDetailSheet = false;
       this.marketDetailTarget = null;
@@ -1451,7 +1451,7 @@ export struct HarmonyPluginsPage {
     this.actionBusy = true;
     const ok = await MoviePilotRepository.shared().resetPlugin(pl.id);
     this.actionBusy = false;
-    this.saveNotice = ok ? `已重置插件「${mpPluginDisplayName(pl)}」数据与配置` : harmonyText(this.locale, this.getUIContext(), '重置插件失败');
+    this.saveNotice = ok ? harmonyText(this.locale, this.getUIContext(), '已重置插件「%@」数据与配置', mpPluginDisplayName(pl)) : harmonyText(this.locale, this.getUIContext(), '重置插件失败');
     if (ok) {
       await this.openPluginDetail(pl);
     }
@@ -1471,7 +1471,7 @@ export struct HarmonyPluginsPage {
         fontColor: '#F29B38',
         action: () => {
           MoviePilotRepository.shared().resetPlugin(pl.id).then((ok: boolean) => {
-            this.listNotice = ok ? `已重置插件「${mpPluginDisplayName(pl)}」` : `重置插件「${mpPluginDisplayName(pl)}」失败`;
+            this.listNotice = ok ? harmonyText(this.locale, this.getUIContext(), '已重置插件「%@」', mpPluginDisplayName(pl)) : harmonyText(this.locale, this.getUIContext(), '重置插件「%@」失败', mpPluginDisplayName(pl));
           });
         }
       }
@@ -1510,10 +1510,10 @@ export struct HarmonyPluginsPage {
     if (ok) {
       this.activePlugin = null;
       this.syncDetailBackFlag(false);
-      this.listNotice = `已卸载插件「${mpPluginDisplayName(pl)}」`;
+      this.listNotice = harmonyText(this.locale, this.getUIContext(), '已卸载插件「%@」', mpPluginDisplayName(pl));
       await Promise.all([this.loadInstalled(), this.marketPlugins.length > 0 ? this.loadMarketIfNeeded(true) : Promise.resolve()]);
     } else {
-      this.saveNotice = '卸载插件失败，请检查后端状态';
+      this.saveNotice = harmonyText(this.locale, this.getUIContext(), '卸载插件失败，请检查后端状态');
     }
   }
 
@@ -1601,7 +1601,7 @@ export struct HarmonyPluginsPage {
     this.actionBusy = true;
     const res = await MoviePilotRepository.shared().reloadPlugin(pl.id);
     this.actionBusy = false;
-    this.listNotice = res.ok ? `已重新加载插件「${mpPluginDisplayName(pl)}」` : res.message;
+    this.listNotice = res.ok ? harmonyText(this.locale, this.getUIContext(), '已重新加载插件「%@」', mpPluginDisplayName(pl)) : res.message;
     if (res.ok) {
       await this.loadInstalled();
     }
@@ -1773,7 +1773,7 @@ export struct HarmonyPluginsPage {
   private pluginLogSheetBuilder() {
     Column({ space: 12 }) {
       HarmonySheetHeader({
-        title: this.logTargetPlugin ? `${this.logTargetPlugin.pluginName} · 日志` : harmonyText(this.locale, this.getUIContext(), '插件日志'),
+        title: this.logTargetPlugin ? harmonyText(this.locale, this.getUIContext(), '%@ · 日志', this.logTargetPlugin.pluginName) : harmonyText(this.locale, this.getUIContext(), '插件日志'),
         cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
         actionText: this.loadingPluginLogs ? harmonyText(this.locale, this.getUIContext(), '加载中') : harmonyText(this.locale, this.getUIContext(), '刷新'),
         actionEnabled: !this.loadingPluginLogs,
@@ -1937,7 +1937,7 @@ export struct HarmonyPluginsPage {
         .fontSize(21)
         .fontColor([this.currentMarketFacetValues().indexOf(option.key) >= 0
           ? this.accentHex : mpSecondaryText(this.isDark)])
-      Text(option.label)
+      Text(harmonyText(this.locale, this.getUIContext(), option.label))
         .fontSize(14)
         .fontColor(mpPrimaryText(this.isDark))
         .maxLines(2)
@@ -2007,21 +2007,21 @@ export struct HarmonyPluginsPage {
         Row({ space: 8 }) {
           NativeAdaptivePill({
             title: this.marketFacetSelectedCount('author') > 0
-              ? `作者 ${this.marketFacetSelectedCount('author')}` : harmonyText(this.locale, this.getUIContext(), '作者'),
+              ? harmonyText(this.locale, this.getUIContext(), '作者 %@', this.marketFacetSelectedCount('author')) : harmonyText(this.locale, this.getUIContext(), '作者'),
             selected: this.marketFacetSelectedCount('author') > 0,
             trailingSymbol: 'sys.symbol.chevron_down',
             onTap: () => { this.openMarketFacetSheet('author'); }
           })
           NativeAdaptivePill({
             title: this.marketFacetSelectedCount('label') > 0
-              ? `标签 ${this.marketFacetSelectedCount('label')}` : harmonyText(this.locale, this.getUIContext(), '标签'),
+              ? harmonyText(this.locale, this.getUIContext(), '标签 %@', this.marketFacetSelectedCount('label')) : harmonyText(this.locale, this.getUIContext(), '标签'),
             selected: this.marketFacetSelectedCount('label') > 0,
             trailingSymbol: 'sys.symbol.chevron_down',
             onTap: () => { this.openMarketFacetSheet('label'); }
           })
           NativeAdaptivePill({
             title: this.marketFacetSelectedCount('repository') > 0
-              ? `仓库 ${this.marketFacetSelectedCount('repository')}` : harmonyText(this.locale, this.getUIContext(), '仓库'),
+              ? harmonyText(this.locale, this.getUIContext(), '仓库 %@', this.marketFacetSelectedCount('repository')) : harmonyText(this.locale, this.getUIContext(), '仓库'),
             selected: this.marketFacetSelectedCount('repository') > 0,
             trailingSymbol: 'sys.symbol.chevron_down',
             onTap: () => { this.openMarketFacetSheet('repository'); }
@@ -2250,7 +2250,7 @@ export struct HarmonyPluginsPage {
         NativeBackHeader({
           title: harmonyText(this.locale, this.getUIContext(), '插件中心'),
           trailingSymbol: 'sys.symbol.arrow_clockwise',
-          trailingAccessibility: '刷新插件列表',
+          trailingAccessibility: harmonyText(this.locale, this.getUIContext(), '刷新插件列表'),
           onBack: () => this.onBack(),
           onTrailingClick: () => {
             if (this.activeTabIdx === 0) {
@@ -2265,10 +2265,10 @@ export struct HarmonyPluginsPage {
           tabs: [
             (this.loading && this.activeTabIdx === 0 && this.installedPlugins.length === 0)
               ? harmonyText(this.locale, this.getUIContext(), '已安装')
-              : `已安装 (${this.installedPlugins.length})`,
+              : moviePilotCoreText('已安装 (%@)', this.installedPlugins.length),
             ((this.loading && this.activeTabIdx === 1 && this.marketPlugins.length === 0) || (!this.marketLoadedOnce && this.marketPlugins.length === 0))
               ? harmonyText(this.locale, this.getUIContext(), '插件市场')
-              : `插件市场 (${this.marketPlugins.length})`
+              : moviePilotCoreText('插件市场 (%@)', this.marketPlugins.length)
           ],
           selectedIndex: this.activeTabIdx,
           onSelect: (idx: number) => {
@@ -2413,7 +2413,7 @@ struct HarmonySettingsRow {
         ))
       }
 
-      Text(this.title).fontSize(15).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
+      Text(harmonyText(this.locale, this.getUIContext(), this.title)).fontSize(15).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
       if (this.loadingSub) {
         HarmonySkeletonBlock({ blockWidth: 52, blockHeight: 13, cornerRadius: 4, tone: 'subtle' })
       } else {
@@ -3069,7 +3069,7 @@ export struct HarmonySettingsHubPage {
     } catch (error) {
       if (seq !== this.adminStoragesLoadSeq) { return; }
       this.loadingAdminStorages = false;
-      this.storageNotice = (error as Error).message || '读取存储列表失败';
+      this.storageNotice = (error as Error).message || moviePilotCoreText('读取存储列表失败');
     }
   }
 
@@ -3107,10 +3107,10 @@ export struct HarmonySettingsHubPage {
     try {
       await MoviePilotRepository.shared().saveStorageInstances(buildStorageInstancesPayload(next));
       this.adminStorages = next;
-      this.storageNotice = '已更新存储顺序';
+      this.storageNotice = harmonyText(this.locale, this.getUIContext(), '已更新存储顺序');
       await this.loadAdminStoragesAndUsages();
     } catch (error) {
-      this.storageNotice = (error as Error).message || '调整存储顺序失败';
+      this.storageNotice = (error as Error).message || moviePilotCoreText('调整存储顺序失败');
     }
   }
 
@@ -3127,10 +3127,10 @@ export struct HarmonySettingsHubPage {
         fontColor: '#E84855',
         action: () => {
           MoviePilotRepository.shared().manageStorage(ref, 'reset_config', {}).then(async (res) => {
-            this.storageNotice = res.success ? `已重置「${item.name}」配置` : (res.message || harmonyText(this.locale, this.getUIContext(), '重置失败'));
+            this.storageNotice = res.success ? harmonyText(this.locale, this.getUIContext(), '已重置「%@」配置', item.name) : (res.message || harmonyText(this.locale, this.getUIContext(), '重置失败'));
             await this.loadAdminStoragesAndUsages();
           }).catch((error: Error) => {
-            this.storageNotice = error.message || '重置失败';
+            this.storageNotice = error.message || moviePilotCoreText('重置失败');
           });
         }
       }
@@ -3151,11 +3151,11 @@ export struct HarmonySettingsHubPage {
         action: () => {
           const remaining = this.adminStorages.filter((s: MpAdminStorageConfig) => adminStorageReference(s) !== ref);
           MoviePilotRepository.shared().saveStorageInstances(buildStorageInstancesPayload(remaining)).then(async () => {
-            this.storageNotice = `已删除存储「${item.name}」`;
+            this.storageNotice = harmonyText(this.locale, this.getUIContext(), '已删除存储「%@」', item.name);
             await this.loadAdminStoragesAndUsages();
             await this.loadSettingsSummary();
           }).catch((error: Error) => {
-            this.storageNotice = error.message || '删除存储失败';
+            this.storageNotice = error.message || moviePilotCoreText('删除存储失败');
           });
         }
       }
@@ -3654,7 +3654,7 @@ export struct HarmonySettingsHubPage {
             if (revision !== this.userEditorRevision || u.owner !== repo.settingsSessionGeneration()) { return; }
             this.showUserEditorSheet = false;
             this.userFeedbackErr = !res.ok;
-            this.userFeedback = res.ok ? `已删除用户「${u.name}」` : res.message;
+            this.userFeedback = res.ok ? harmonyText(this.locale, this.getUIContext(), '已删除用户「%@」', u.name) : res.message;
             this.notice = this.userFeedback;
             if (res.ok) {
               this.users = this.users.filter((item: MpUserItem) => item.id !== u.id);
@@ -3718,7 +3718,7 @@ export struct HarmonySettingsHubPage {
       this.notifSwitchs
     ); } catch { ok = false; } finally { this.notifSaving = false; }
     if (ok) { this.showNotifEditorSheet = false; }
-    this.notice = ok ? `已保存通知渠道「${this.notifName.trim()}」` : harmonyText(this.locale, this.getUIContext(), '保存通知渠道失败');
+    this.notice = ok ? harmonyText(this.locale, this.getUIContext(), '已保存通知渠道「%@」', this.notifName.trim()) : harmonyText(this.locale, this.getUIContext(), '保存通知渠道失败');
     await this.loadSettingsSummary();
   }
 
@@ -3734,7 +3734,7 @@ export struct HarmonySettingsHubPage {
         action: () => {
           MoviePilotRepository.shared().deleteNotificationChannel(name).catch(() => false).then(async (ok: boolean) => {
             if (ok) { this.showNotifEditorSheet = false; }
-            this.notice = ok ? `已删除通知渠道「${name}」` : harmonyText(this.locale, this.getUIContext(), '删除失败');
+            this.notice = ok ? harmonyText(this.locale, this.getUIContext(), '已删除通知渠道「%@」', name) : harmonyText(this.locale, this.getUIContext(), '删除失败');
             await this.loadSettingsSummary();
           });
         }
@@ -3817,7 +3817,7 @@ export struct HarmonySettingsHubPage {
       this.mediaServerSync = values[3];
       this.mediaSourcesLoaded = true;
     } catch {
-      if (sequence === this.mediaSourcesLoadSeq) { this.mediaSourcesNotice = '加载媒体数据源失败，请重试'; }
+      if (sequence === this.mediaSourcesLoadSeq) { this.mediaSourcesNotice = harmonyText(this.locale, this.getUIContext(), '加载媒体数据源失败，请重试'); }
     } finally {
       if (sequence === this.mediaSourcesLoadSeq) { this.loadingMediaSources = false; }
     }
@@ -3841,8 +3841,8 @@ export struct HarmonySettingsHubPage {
       if (res.every((ok: boolean) => ok)) {
         this.showMediaSourcesSheet = false;
         this.notice = harmonyText(this.locale, this.getUIContext(), '已保存媒体数据源配置');
-      } else { this.mediaSourcesNotice = '部分媒体数据源保存失败，请重试'; }
-    } catch { this.mediaSourcesNotice = '保存媒体数据源失败，请稍后重试'; }
+      } else { this.mediaSourcesNotice = harmonyText(this.locale, this.getUIContext(), '部分媒体数据源保存失败，请重试'); }
+    } catch { this.mediaSourcesNotice = harmonyText(this.locale, this.getUIContext(), '保存媒体数据源失败，请稍后重试'); }
     finally { this.savingMediaSources = false; }
   }
 
@@ -3864,7 +3864,7 @@ export struct HarmonySettingsHubPage {
       this.scrapingPolicy = policy;
       this.scrapingDraft = policy.initial;
     } catch {
-      if (sequence === this.scrapingLoadSeq) { this.scrapingNotice = '读取刮削策略失败，请重试'; }
+      if (sequence === this.scrapingLoadSeq) { this.scrapingNotice = harmonyText(this.locale, this.getUIContext(), '读取刮削策略失败，请重试'); }
     } finally {
       if (sequence === this.scrapingLoadSeq) { this.scrapingLoading = false; }
     }
@@ -3925,9 +3925,9 @@ export struct HarmonySettingsHubPage {
       if (sequence !== this.scrapingLoadSeq || !this.showScrapingSheet || !repo.canConfigureSystem(policy.owner)) { return; }
       this.scrapingPolicy = saved;
       this.scrapingDraft = saved.initial;
-      this.scrapingNotice = '刮削策略已保存';
+      this.scrapingNotice = harmonyText(this.locale, this.getUIContext(), '刮削策略已保存');
     } catch {
-      if (sequence === this.scrapingLoadSeq) { this.scrapingNotice = '保存失败，请核对服务端变化后重试'; }
+      if (sequence === this.scrapingLoadSeq) { this.scrapingNotice = harmonyText(this.locale, this.getUIContext(), '保存失败，请核对服务端变化后重试'); }
     } finally {
       if (sequence === this.scrapingLoadSeq) { this.scrapingSaving = false; }
     }
@@ -4046,7 +4046,7 @@ export struct HarmonySettingsHubPage {
   private systemOptionMenuBuilder(row: SystemField) {
     Menu() {
       if (!row.options.includes(this.sysDraft[row.key] ?? '')) {
-        MenuItem({ content: `${(this.sysDraft[row.key] ?? '').length > 0 ? this.sysDraft[row.key] : harmonyText(this.locale, this.getUIContext(), '默认')} ✓` })
+        MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '%@ ✓', (this.sysDraft[row.key] ?? '').length > 0 ? this.sysDraft[row.key] : harmonyText(this.locale, this.getUIContext(), '默认')) })
       }
       ForEach(row.options, (option: string, i: number) => {
         MenuItem({ content: `${harmonyText(this.locale, this.getUIContext(), row.labels[i])}${this.sysDraft[row.key] === option ? ' ✓' : ''}` })
@@ -4093,7 +4093,7 @@ export struct HarmonySettingsHubPage {
       this.closeSystemEnvSheet();
       this.notice = savedScope === 'assistant' ? harmonyText(this.locale, this.getUIContext(), '已保存智能助手设置') : harmonyText(this.locale, this.getUIContext(), '已保存高级系统设置');
     } catch {
-      if (sequence === this.sysEnvLoadSeq) { this.sysEnvNotice = '未能保存全部设置，请检查输入和服务端变化后重试'; }
+      if (sequence === this.sysEnvLoadSeq) { this.sysEnvNotice = harmonyText(this.locale, this.getUIContext(), '未能保存全部设置，请检查输入和服务端变化后重试'); }
     } finally {
       if (sequence === this.sysEnvLoadSeq) { this.sysEnvSaving = false; }
     }
@@ -4165,10 +4165,10 @@ export struct HarmonySettingsHubPage {
         this.subscribeBaseline = this.subscriptionValues();
         this.subRulesLoaded = true;
       } else {
-        this.subRulesNotice = '订阅与搜索设置加载失败，请重试';
+        this.subRulesNotice = harmonyText(this.locale, this.getUIContext(), '订阅与搜索设置加载失败，请重试');
       }
     } catch {
-      if (sequence === this.subRulesLoadSeq) { this.subRulesNotice = '订阅与搜索设置加载失败，请重试'; }
+      if (sequence === this.subRulesLoadSeq) { this.subRulesNotice = harmonyText(this.locale, this.getUIContext(), '订阅与搜索设置加载失败，请重试'); }
     } finally {
       if (sequence === this.subRulesLoadSeq) { this.loadingSubRules = false; }
     }
@@ -4252,7 +4252,7 @@ export struct HarmonySettingsHubPage {
         }
         if (sequence !== this.subRulesLoadSeq || !this.showSubscribeSearchSheet) { return; }
         if (this.subscriptionOwner !== repo.settingsSessionGeneration()) { this.showSubscribeSearchSheet = false; return; }
-        if (!saved) { this.subRulesNotice = '部分设置保存失败，请重试'; return; }
+        if (!saved) { this.subRulesNotice = harmonyText(this.locale, this.getUIContext(), '部分设置保存失败，请重试'); return; }
         this.subscribeBaseline[key] = values[key];
       }
       if (this.pendingSubscriptionKeys(this.subscriptionValues()).length === 0) {
@@ -4261,7 +4261,7 @@ export struct HarmonySettingsHubPage {
         this.notice = harmonyText(this.locale, this.getUIContext(), '已保存订阅与搜索设置');
       }
     } catch {
-      if (sequence === this.subRulesLoadSeq) { this.subRulesNotice = '部分设置保存失败，请重试'; }
+      if (sequence === this.subRulesLoadSeq) { this.subRulesNotice = harmonyText(this.locale, this.getUIContext(), '部分设置保存失败，请重试'); }
     } finally {
       if (sequence === this.subRulesLoadSeq) { this.savingSubSearch = false; }
     }
@@ -4310,14 +4310,14 @@ export struct HarmonySettingsHubPage {
     }
     if (this.crudOwner !== repo.settingsSessionGeneration()) { this.crudSaving = false; this.showCrudEditor = false; return; }
     this.crudSaving = false;
-    if (this.crudKind === 'directory' && !ok) { this.directoryError = '保存未确认，请核对目录和分类后重试'; return; }
-    if (this.crudKind === 'mediaserver' && !ok) { this.mediaError = '保存失败，请检查配置或刷新后重试'; return; }
+    if (this.crudKind === 'directory' && !ok) { this.directoryError = moviePilotCoreText('保存未确认，请核对目录和分类后重试'); return; }
+    if (this.crudKind === 'mediaserver' && !ok) { this.mediaError = moviePilotCoreText('保存失败，请检查配置或刷新后重试'); return; }
     if (this.crudKind === 'downloader' && !ok) {
-      this.downloaderError = '保存失败，请检查配置或刷新后重试';
+      this.downloaderError = moviePilotCoreText('保存失败，请检查配置或刷新后重试');
       return;
     }
     if (ok) { this.showCrudEditor = false; }
-    this.notice = ok ? `已保存「${this.crudName.trim()}」` : harmonyText(this.locale, this.getUIContext(), '保存失败，请检查配置');
+    this.notice = ok ? harmonyText(this.locale, this.getUIContext(), '已保存「%@」', this.crudName.trim()) : harmonyText(this.locale, this.getUIContext(), '保存失败，请检查配置');
     await this.loadSettingsSummary();
   }
 
@@ -4357,7 +4357,7 @@ export struct HarmonySettingsHubPage {
     if (kind === 'mediaserver') { this.mediaError = ok ? '' : harmonyText(this.locale, this.getUIContext(), '删除失败，请刷新后重试'); }
     if (kind === 'downloader') { this.downloaderError = ok ? '' : harmonyText(this.locale, this.getUIContext(), '删除失败，请刷新后重试'); }
     if (ok) { this.showCrudEditor = false; }
-    this.notice = ok ? `已删除「${name}」` : harmonyText(this.locale, this.getUIContext(), '删除失败');
+    this.notice = ok ? harmonyText(this.locale, this.getUIContext(), '已删除「%@」', name) : harmonyText(this.locale, this.getUIContext(), '删除失败');
     await this.loadSettingsSummary();
   }
 
@@ -4365,9 +4365,9 @@ export struct HarmonySettingsHubPage {
     try {
       const pbData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, text);
       pasteboard.getSystemPasteboard().setData(pbData);
-      this.authCodeHint = '已复制绑定码到系统剪贴板';
+      this.authCodeHint = moviePilotCoreText('已复制绑定码到系统剪贴板');
     } catch {
-      this.authCodeHint = '复制失败，请手动记录上方绑定码';
+      this.authCodeHint = moviePilotCoreText('复制失败，请手动记录上方绑定码');
     }
   }
 
@@ -4380,7 +4380,7 @@ export struct HarmonySettingsHubPage {
     try {
       this.authorizations = await MoviePilotRepository.shared().fetchAuthorizations();
     } catch (error) {
-      this.authCodeHint = (error as Error).message || '加载渠道授权失败';
+      this.authCodeHint = (error as Error).message || moviePilotCoreText('加载渠道授权失败');
     } finally {
       this.loadingAuth = false;
     }
@@ -4395,7 +4395,7 @@ export struct HarmonySettingsHubPage {
       this.authCodeHint = result.message;
       await this.reloadAuthorizations();
     } catch (error) {
-      this.authCodeHint = (error as Error).message || '生成关联码失败';
+      this.authCodeHint = (error as Error).message || moviePilotCoreText('生成关联码失败');
     } finally {
       this.authGenerating = false;
     }
@@ -4558,8 +4558,8 @@ export struct HarmonySettingsHubPage {
   subscribeRulePickerBuilder(title: string, target: string) {
     Column({ space: 10 }) {
       Row() {
-        Text(title).fontSize(14).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
-        Text(this.selectedRuleGroups(target).length === 0 ? harmonyText(this.locale, this.getUIContext(), '默认 ›') : `已选 ${this.selectedRuleGroups(target).length} 组 ›`)
+        Text(harmonyText(this.locale, this.getUIContext(), title)).fontSize(14).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
+        Text(this.selectedRuleGroups(target).length === 0 ? harmonyText(this.locale, this.getUIContext(), '默认 ›') : harmonyText(this.locale, this.getUIContext(), '已选 %@ 组 ›', this.selectedRuleGroups(target).length))
           .fontSize(13).fontColor(this.accentHex)
       }.width('100%').onClick(() => { this.rulePickerTarget = this.rulePickerTarget === target ? '' : target; })
       if (this.rulePickerTarget === target && this.subRulesLoaded) {
@@ -4579,10 +4579,10 @@ export struct HarmonySettingsHubPage {
   @Builder
   subscriptionPeriod(title: string, current: number, unit: string, options: number[], choose: (value: number) => void) {
     Column({ space: 8 }) {
-      Text(title + ' · ' + current + ' ' + unit).fontSize(14).fontColor(mpPrimaryText(this.isDark)).width('100%')
+      Text(harmonyText(this.locale, this.getUIContext(), '%@ · %@ %@', harmonyText(this.locale, this.getUIContext(), title), current, harmonyText(this.locale, this.getUIContext(), unit))).fontSize(14).fontColor(mpPrimaryText(this.isDark)).width('100%')
       Flex({ wrap: FlexWrap.Wrap, space: { main: { value: 6, unit: 1 }, cross: { value: 6, unit: 1 } } }) {
         ForEach(options, (value: number) => {
-          NativeAdaptivePill({ title: String(value) + ' ' + unit, selected: current === value, onTap: () => { choose(value); } })
+          NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '%@ %@', value, harmonyText(this.locale, this.getUIContext(), unit)), selected: current === value, onTap: () => { choose(value); } })
         }, (value: number) => title + String(value) + String(current === value))
       }.width('100%')
     }.padding(14)
@@ -4663,11 +4663,11 @@ export struct HarmonySettingsHubPage {
           if (this.subRulesLoaded) {
             CinematicPanel({ panelPadding: 14, cornerRadius: 16 }) {
               Column({ space: 14 }) {
-                this.subscribeRulePickerBuilder('订阅优先级规则', 'subscribe')
+                this.subscribeRulePickerBuilder(harmonyText(this.locale, this.getUIContext(), '订阅优先级规则'), 'subscribe')
                 Divider().color(HarmonyThemeColors.divider(this.isDark))
-                this.subscribeRulePickerBuilder('洗版优先级规则', 'best')
+                this.subscribeRulePickerBuilder(harmonyText(this.locale, this.getUIContext(), '洗版优先级规则'), 'best')
                 Divider().color(HarmonyThemeColors.divider(this.isDark))
-                this.subscribeRulePickerBuilder('搜索优先级规则', 'search')
+                this.subscribeRulePickerBuilder(harmonyText(this.locale, this.getUIContext(), '搜索优先级规则'), 'search')
               }
             }
           }
@@ -4846,7 +4846,7 @@ export struct HarmonySettingsHubPage {
       this.defaultSubscribeRuleDraft = draft;
       this.showDefaultSubscribeRuleSheet = true;
     } catch {
-      if (sequence === this.defaultRuleLoadSeq) { this.subRulesNotice = '读取默认订阅规则失败，请重试'; }
+      if (sequence === this.defaultRuleLoadSeq) { this.subRulesNotice = harmonyText(this.locale, this.getUIContext(), '读取默认订阅规则失败，请重试'); }
     }
   }
 
@@ -5030,7 +5030,7 @@ export struct HarmonySettingsHubPage {
       HarmonySheetHeader({
         title: (this.loadingSummary && this.downloaders.length === 0)
           ? harmonyText(this.locale, this.getUIContext(), '下载器')
-          : `下载器 (${this.downloaders.length})`,
+          : harmonyText(this.locale, this.getUIContext(), '下载器 (%@)', this.downloaders.length),
         cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
         actionText: harmonyText(this.locale, this.getUIContext(), '新增'),
         onCancel: () => { this.showDownloadersSheet = false; },
@@ -5043,7 +5043,7 @@ export struct HarmonySettingsHubPage {
       Scroll() {
         Column({ space: 10 }) {
           if (this.downloaderError.length > 0) {
-            Text(this.downloaderError).fontSize(13).fontColor('#E84855')
+            Text(harmonyText(this.locale, this.getUIContext(), this.downloaderError)).fontSize(13).fontColor('#E84855')
           }
           if (this.downloadersLoadFailed) {
             Text(harmonyText(this.locale, this.getUIContext(), '读取下载器失败，点击重试')).fontSize(13).fontColor('#E84855').onClick(() => this.loadDownloaders());
@@ -5105,7 +5105,7 @@ export struct HarmonySettingsHubPage {
       HarmonySheetHeader({
         title: (this.loadingSummary && this.visibleServers().length === 0)
           ? harmonyText(this.locale, this.getUIContext(), '媒体服务器')
-          : `媒体服务器 (${this.visibleServers().length})`,
+          : harmonyText(this.locale, this.getUIContext(), '媒体服务器 (%@)', this.visibleServers().length),
         cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
         actionText: this.mediaFailed ? harmonyText(this.locale, this.getUIContext(), '重试') : harmonyText(this.locale, this.getUIContext(), '新增'),
         actionEnabled: !this.crudSaving && (this.mediaFailed || this.mediaOwner >= 0),
@@ -5221,7 +5221,7 @@ export struct HarmonySettingsHubPage {
       HarmonySheetHeader({
         title: (this.loadingSummary && this.directories.length === 0)
           ? harmonyText(this.locale, this.getUIContext(), '整理与目录')
-          : `整理与目录 (${this.directories.length})`,
+          : harmonyText(this.locale, this.getUIContext(), '整理与目录 (%@)', this.directories.length),
         cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
         actionText: harmonyText(this.locale, this.getUIContext(), '新增'),
         actionEnabled: !this.directoryReadFailed && this.directoryOwner >= 0 && this.storages.length > 0,
@@ -5482,7 +5482,7 @@ export struct HarmonySettingsHubPage {
         Column({ space: 14 }) {
           if (this.crudKind === 'downloader') {
             if (this.downloaderError.length > 0) {
-              Text(this.downloaderError).fontSize(13).fontColor('#E84855')
+              Text(harmonyText(this.locale, this.getUIContext(), this.downloaderError)).fontSize(13).fontColor('#E84855')
             }
             Flex({ wrap: FlexWrap.Wrap, space: { main: { value: 8, unit: 1 }, cross: { value: 8, unit: 1 } } }) {
               ForEach(DOWNLOADER_TYPES, (opt: string[]) => {
@@ -5831,7 +5831,7 @@ export struct HarmonySettingsHubPage {
       HarmonySheetHeader({
         title: (this.loadingSummary && this.users.length === 0)
           ? harmonyText(this.locale, this.getUIContext(), '用户管理')
-          : `用户管理 (${this.users.length})`,
+          : harmonyText(this.locale, this.getUIContext(), '用户管理 (%@)', this.users.length),
         cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
         actionText: harmonyText(this.locale, this.getUIContext(), '新增'),
         onCancel: () => { this.showUsersSheet = false; },
@@ -6021,7 +6021,7 @@ export struct HarmonySettingsHubPage {
             if (!this.userEditorSuperuser) {
               ForEach(userCategories.filter((item: string[]) => item[0] !== 'search' || this.resourceSearchEnable),
                 (category: string[]) => {
-                  HarmonyFormSectionHeader({ title: category[1] + '权限' })
+                  HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '%@权限', harmonyText(this.locale, this.getUIContext(), category[1])) })
                   CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
                     Column() {
                       HarmonyFormToggleRow({ label: harmonyText(this.locale, this.getUIContext(), '启用') + category[1], checked: this.userCategoryEnabled(category[0]),
@@ -6328,13 +6328,13 @@ export struct HarmonySettingsHubPage {
       if (!ok) {
         this.businessNotificationFeedback = status.authorized ? harmonyText(this.locale, this.getUIContext(), '操作失败，请重试') : harmonyText(this.locale, this.getUIContext(), '请在系统设置中允许 MoviePilot 发送通知');
       } else if (action === 'test') {
-        this.businessNotificationFeedback = '已提交测试通知，请查看系统通知栏';
+        this.businessNotificationFeedback = harmonyText(this.locale, this.getUIContext(), '已提交测试通知，请查看系统通知栏');
       }
     } catch (error) {
       const status = await service.status(context).catch(() => this.businessNotificationStatus);
       if (generation === this.businessNotificationGeneration) {
         this.businessNotificationStatus = status;
-        this.businessNotificationFeedback = (error as Error).message || '操作失败，请重试';
+        this.businessNotificationFeedback = (error as Error).message || moviePilotCoreText('操作失败，请重试');
       }
     } finally {
       if (generation === this.businessNotificationGeneration) { this.businessNotificationBusy = false; }
@@ -6475,7 +6475,7 @@ export struct HarmonySettingsHubPage {
       ? harmonyText(this.locale, this.getUIContext(), '将重启服务并一次性安装主程序与站点资源更新，重启期间会短暂断连。')
       : (target === 'resources'
         ? harmonyText(this.locale, this.getUIContext(), '将重启服务并安装站点资源更新，重启期间会短暂断连。')
-        : '将重启服务并安装主程序更新，重启期间会短暂断连。');
+        : moviePilotCoreText('将重启服务并安装主程序更新，重启期间会短暂断连。'));
     AlertDialog.show({
       title: harmonyText(this.locale, this.getUIContext(), '确认安装更新？'),
       message: message,
@@ -6944,7 +6944,7 @@ export struct HarmonySettingsHubPage {
 
           Column({ space: 8 }) {
             this.serverUpdateVersionRow(
-              '主程序后端',
+              moviePilotCoreText('主程序后端'),
               this.serverUpdateVersionText(
                 this.serverUpdateCurrentVersion(this.serverUpdateStatus),
                 this.applicationUpdateOf(this.serverUpdateStatus)?.version ?? ''
@@ -6955,15 +6955,15 @@ export struct HarmonySettingsHubPage {
               )
             )
             this.serverUpdateVersionRow(
-              '配套前端',
+              moviePilotCoreText('配套前端'),
               (this.applicationUpdateOf(this.serverUpdateStatus)?.frontendVersion ?? '').length > 0
                 ? (this.applicationUpdateOf(this.serverUpdateStatus)?.frontendVersion ?? '')
-                : '随主程序',
+                : moviePilotCoreText('随主程序'),
               (this.applicationUpdateOf(this.serverUpdateStatus)?.frontendVersion ?? '').length > 0
             )
             if (this.resourceSearchEnable) {
               this.serverUpdateVersionRow(
-                '认证资源',
+                moviePilotCoreText('认证资源'),
                 this.serverUpdateVersionText(
                   this.resourcesUpdateOf(this.serverUpdateStatus)?.currentAuthVersion ?? '',
                   this.resourcesUpdateOf(this.serverUpdateStatus)?.authVersion ?? ''
@@ -6974,7 +6974,7 @@ export struct HarmonySettingsHubPage {
                 )
               )
               this.serverUpdateVersionRow(
-                '索引资源',
+                moviePilotCoreText('索引资源'),
                 this.serverUpdateVersionText(
                   this.resourcesUpdateOf(this.serverUpdateStatus)?.currentIndexerVersion ?? '',
                   this.resourcesUpdateOf(this.serverUpdateStatus)?.indexerVersion ?? ''
@@ -7095,12 +7095,12 @@ export struct HarmonySettingsHubPage {
                 .enabled(this.serverUpdateBusy.length === 0)
                 .onClick(() => {
                   if (this.serverUpdateStatus !== null) {
-                    this.handleServerUpdateDownloadUnified(this.serverUpdateStatus, '重试下载');
+                    this.handleServerUpdateDownloadUnified(this.serverUpdateStatus, harmonyText(this.locale, this.getUIContext(), '重试下载'));
                   }
                 })
               this.serverUpdateSecondaryRecheckButton()
             } else {
-              Button(this.serverUpdateBusy === '检测更新' ? harmonyText(this.locale, this.getUIContext(), '正在检测…') : '检测更新')
+              Button(this.serverUpdateBusy === '检测更新' ? harmonyText(this.locale, this.getUIContext(), '正在检测…') : harmonyText(this.locale, this.getUIContext(), '检测更新'))
                 .width('100%')
                 .backgroundColor(Color.Transparent)
                 .fontColor(this.accentHex)
@@ -7135,7 +7135,7 @@ export struct HarmonySettingsHubPage {
   @Builder
   serverUpdateVersionRow(label: string, value: string, highlighted: boolean = false) {
     Row() {
-      Text(label).fontSize(12).fontColor(mpSecondaryText(this.isDark))
+      Text(harmonyText(this.locale, this.getUIContext(), label)).fontSize(12).fontColor(mpSecondaryText(this.isDark))
       Blank()
       Text(value)
         .fontSize(12)
@@ -7210,7 +7210,7 @@ export struct HarmonySettingsHubPage {
                   ? harmonyText(this.locale, this.getUIContext(), '系统原生 AVPlayer，起播最快、省电且支持画中画小窗。')
                   : (this.playbackVideoEngine === 'enhanced'
                     ? harmonyText(this.locale, this.getUIContext(), '全能增强内核（IJK FFmpeg），原生补齐 MKV / TS / FLV 与 DTS / TrueHD / AC3 / EAC3 音轨及软解。')
-                    : '常规 MP4/HLS 走系统 AVPlayer 省电秒开；MKV、多声道原盘或强制软解自动切至 IJK 增强内核。')
+                    : moviePilotCoreText('常规 MP4/HLS 走系统 AVPlayer 省电秒开；MKV、多声道原盘或强制软解自动切至 IJK 增强内核。'))
               )
                 .fontSize(11.5)
                 .fontColor(mpSecondaryText(this.isDark))
@@ -7414,7 +7414,7 @@ export struct HarmonySettingsHubPage {
           }.width('100%')
 
           if (this.bindingsNotice.length > 0) {
-            Text(this.bindingsNotice)
+            Text(harmonyText(this.locale, this.getUIContext(), this.bindingsNotice))
               .fontSize(12)
               .fontColor(this.accentHex)
               .width('100%')
@@ -7641,7 +7641,7 @@ export struct HarmonySettingsHubPage {
       if (sequence !== this.dmLoadSeq || !this.showDanmakuAdminSheet) { return; }
       this.dmLoading = false;
       this.dmFeedbackErr = true;
-      this.dmFeedback = err.message || '读取弹幕服务配置失败';
+      this.dmFeedback = err.message || harmonyText(this.locale, this.getUIContext(), '读取弹幕服务配置失败');
     });
   }
 
@@ -7658,7 +7658,7 @@ export struct HarmonySettingsHubPage {
       this.dmCacheFiles = 0;
       this.dmCacheBytes = 0;
       this.dmFeedbackErr = false;
-      this.dmFeedback = `已清理 ${result.removedFiles} 集缓存文件`;
+      this.dmFeedback = harmonyText(this.locale, this.getUIContext(), '已清理 %@ 集缓存文件', result.removedFiles);
       try {
         const current = await repo.fetchDanmakuConfig();
         if (sequence !== this.dmLoadSeq || !this.showDanmakuAdminSheet) { return; }
@@ -7672,7 +7672,7 @@ export struct HarmonySettingsHubPage {
     } catch (error) {
       if (sequence !== this.dmLoadSeq || !this.showDanmakuAdminSheet) { return; }
       this.dmFeedbackErr = true;
-      this.dmFeedback = (error as Error).message || '清空缓存失败';
+      this.dmFeedback = (error as Error).message || moviePilotCoreText('清空缓存失败');
     } finally {
       if (sequence === this.dmLoadSeq) { this.dmBusy = false; }
     }
@@ -7699,7 +7699,7 @@ export struct HarmonySettingsHubPage {
               Text(harmonyText(this.locale, this.getUIContext(), '正在加载服务端弹幕配置…')).fontSize(13.5).fontColor(mpSecondaryText(this.isDark))
             }.width('100%').padding({ top: 12, bottom: 12 })
           } else if (!this.dmLoaded) {
-            Text(this.dmFeedback).fontSize(13).fontColor('#E84855')
+            Text(harmonyText(this.locale, this.getUIContext(), this.dmFeedback)).fontSize(13).fontColor('#E84855')
             NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '重新加载'), onTap: () => { this.openDanmakuAdminSheet(); } })
           } else {
             CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
@@ -7873,7 +7873,7 @@ export struct HarmonySettingsHubPage {
             }
 
             if (this.dmFeedback.length > 0) {
-              Text(this.dmFeedback)
+              Text(harmonyText(this.locale, this.getUIContext(), this.dmFeedback))
                 .fontSize(12.5)
                 .fontColor(this.dmFeedbackErr ? '#E84855' : '#34C759')
                 .width('100%')
@@ -7893,11 +7893,11 @@ export struct HarmonySettingsHubPage {
                     .then((res: MpDanmakuConfigTestResult) => {
                       this.dmBusy = false;
                       this.dmFeedbackErr = !res.ok;
-                      this.dmFeedback = res.ok ? `连接成功（${res.latencyMs}ms）` : (res.message || harmonyText(this.locale, this.getUIContext(), '连接测试失败'));
+                      this.dmFeedback = res.ok ? harmonyText(this.locale, this.getUIContext(), '连接成功（%@ms）', res.latencyMs) : (res.message || harmonyText(this.locale, this.getUIContext(), '连接测试失败'));
                     }).catch((err: Error) => {
                       this.dmBusy = false;
                       this.dmFeedbackErr = true;
-                      this.dmFeedback = err.message || '测试连接失败';
+                      this.dmFeedback = err.message || harmonyText(this.locale, this.getUIContext(), '测试连接失败');
                     });
                 })
 
@@ -7915,11 +7915,11 @@ export struct HarmonySettingsHubPage {
                       this.dmBusy = false;
                       this.applyDanmakuConfigToForm(saved);
                       this.dmFeedbackErr = false;
-                      this.dmFeedback = '弹幕服务配置已保存';
+                      this.dmFeedback = harmonyText(this.locale, this.getUIContext(), '弹幕服务配置已保存');
                     }).catch((err: Error) => {
                       this.dmBusy = false;
                       this.dmFeedbackErr = true;
-                      this.dmFeedback = err.message || '保存配置失败';
+                      this.dmFeedback = err.message || harmonyText(this.locale, this.getUIContext(), '保存配置失败');
                     });
                 })
             }.width('100%')
@@ -8003,8 +8003,8 @@ export struct HarmonySettingsHubPage {
     }
     if (item.supportsBinding) {
       return item.syncMode === 'session'
-        ? `${typeName} · 当前走服务端共享身份，绑定个人账号可归属本人`
-        : `${typeName} · 绑定个人账号后升级为实时「正在播放」会话`;
+        ? moviePilotCoreText('%@ · 当前走服务端共享身份，绑定个人账号可归属本人', typeName)
+        : moviePilotCoreText('%@ · 绑定个人账号后升级为实时「正在播放」会话', typeName);
     }
     return harmonyText(this.locale, this.getUIContext(), '%@ · 当前媒体服务器不支持播放进度回写', `${typeName}`);
   }
@@ -8052,15 +8052,15 @@ export struct HarmonySettingsHubPage {
     const submittedPass = this.bindPassword;
     const submittedTok = this.bindPlexToken.trim();
     if (isPlexToken && submittedTok.length === 0) {
-      this.bindError = '请粘贴您的 Plex 访问令牌（X-Plex-Token）';
+      this.bindError = moviePilotCoreText('请粘贴您的 Plex 访问令牌（X-Plex-Token）');
       return;
     }
     if (!isPlexToken && submittedUser.length === 0) {
-      this.bindError = '请填写媒体服务器用户名';
+      this.bindError = moviePilotCoreText('请填写媒体服务器用户名');
       return;
     }
     if (isPlex && !isPlexToken && submittedPass.length === 0) {
-      this.bindError = '请填写媒体服务器用户名和密码';
+      this.bindError = moviePilotCoreText('请填写媒体服务器用户名和密码');
       return;
     }
     this.bindSubmitting = true;
@@ -8076,16 +8076,16 @@ export struct HarmonySettingsHubPage {
       this.bindSubmitting = false;
       if (res.success) {
         this.showAccountBindSheet = false;
-        this.bindingsNotice = `已绑定 ${this.bindTargetServer}，实时会话同步已启用`;
+        this.bindingsNotice = harmonyText(this.locale, this.getUIContext(), '已绑定 %@，实时会话同步已启用', this.bindTargetServer);
         this.loadMediaServerBindings();
       } else {
-        this.bindError = res.message || '绑定失败，请核对凭据';
+        this.bindError = res.message || moviePilotCoreText('绑定失败，请核对凭据');
       }
     }).catch(() => {
       this.bindPassword = '';
       this.bindPlexToken = '';
       this.bindSubmitting = false;
-      this.bindError = '网络异常，请稍后重试';
+      this.bindError = moviePilotCoreText('网络异常，请稍后重试');
     });
   }
 
@@ -8156,7 +8156,7 @@ export struct HarmonySettingsHubPage {
           Text(
             (this.bindTargetServerType.toLowerCase() === 'plex' && this.bindAuthMode === 1)
               ? harmonyText(this.locale, this.getUIContext(), '开启两步验证（2FA）的 Plex 账号请直接粘贴 X-Plex-Token 完成绑定。')
-              : `账号密码仅提交给 MoviePilot 后台向 ${this.bindTargetServer} 一次性换取加密个人令牌，不会在设备或服务端明文保留密码。`
+              : harmonyText(this.locale, this.getUIContext(), '账号密码仅提交给 MoviePilot 后台向 %@ 一次性换取加密个人令牌，不会在设备或服务端明文保留密码。', this.bindTargetServer)
           )
             .fontSize(12)
             .fontColor(mpSecondaryText(this.isDark))
@@ -8184,7 +8184,7 @@ export struct HarmonySettingsHubPage {
       Scroll() {
         Column({ space: 12 }) {
           if (this.bindingsNotice.length > 0) {
-            Text(this.bindingsNotice)
+            Text(harmonyText(this.locale, this.getUIContext(), this.bindingsNotice))
               .fontSize(12)
               .fontColor(this.accentHex)
               .width('100%')
@@ -8348,7 +8348,7 @@ export struct HarmonySettingsHubPage {
             this.community = await MoviePilotRepository.shared().fetchCommunityMedals();
             this.medalNotice = harmonyText(this.locale, this.getUIContext(), isWorn ? '已取消佩戴「%@」' : '已佩戴「%@」', medal.title);
           } else {
-            this.medalNotice = '更新佩戴状态失败，请确认已绑定 GitHub 社区账号';
+            this.medalNotice = harmonyText(this.locale, this.getUIContext(), '更新佩戴状态失败，请确认已绑定 GitHub 社区账号');
           }
           this.medalBusy = false;
         })
@@ -8363,7 +8363,7 @@ export struct HarmonySettingsHubPage {
       HarmonySheetHeader({
         title: (this.loadingSummary && this.community.medals.length === 0)
           ? harmonyText(this.locale, this.getUIContext(), '社区勋章')
-          : `社区勋章 (${this.community.earnedCount}/${this.community.totalCount})`,
+          : harmonyText(this.locale, this.getUIContext(), '社区勋章 (%@/%@)', this.community.earnedCount, this.community.totalCount),
         cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
         actionText: this.medalBusy ? harmonyText(this.locale, this.getUIContext(), '刷新中') : harmonyText(this.locale, this.getUIContext(), '刷新勋章'),
         actionEnabled: !this.medalBusy,
@@ -8372,7 +8372,7 @@ export struct HarmonySettingsHubPage {
           this.medalBusy = true;
           this.community = await MoviePilotRepository.shared().refreshCommunityMedals();
           this.medalBusy = false;
-          this.medalNotice = '已同步最新社区勋章解锁状态';
+          this.medalNotice = harmonyText(this.locale, this.getUIContext(), '已同步最新社区勋章解锁状态');
         }
       })
 
@@ -8617,7 +8617,7 @@ export struct HarmonySettingsHubPage {
       })
 
       if (this.notice.length > 0) {
-        Text(this.notice).fontSize(12).fontColor('#34C759').padding({ left: 16, right: 16, bottom: 4 }).width('100%')
+        Text(harmonyText(this.locale, this.getUIContext(), this.notice)).fontSize(12).fontColor('#34C759').padding({ left: 16, right: 16, bottom: 4 }).width('100%')
       }
 
       Scroll() {
@@ -8799,7 +8799,7 @@ export struct HarmonySettingsHubPage {
                   title: this.settingsText(harmonyText(this.locale, this.getUIContext(), '播放偏好')),
                   sub: PlaybackPreferencesStore.formatSettingsSummary(
                     this.playbackScaleMode, this.playbackDefaultSpeed, this.playbackAutoPip,
-                    (label: string): string => this.settingsText(label)
+                    (label: string): string => this.settingsText(harmonyText(this.locale, this.getUIContext(), label))
                   ),
                   symbolName: 'sys.symbol.play_circle_fill',
                   symbolTint: '#5AC8FA',

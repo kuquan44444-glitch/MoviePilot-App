@@ -2,6 +2,7 @@ package com.moviepilot.pluginhost.runtime
 
 
 import com.moviepilot.rustbridge.moviePilotCoreText
+import com.moviepilot.rustbridge.MoviePilotCoreText
 import android.Manifest
 import android.app.Notification
 import android.app.NotificationChannel
@@ -123,7 +124,7 @@ interface AndroidPluginActivityHost {
     /** 打开随包解码器和应用内相机界面，不委托外部扫码 App。 */
     fun scanCode(owner: Any, options: AndroidPluginScanOptions, onResult: (AndroidPluginScanOutcome) -> Unit) {
         AndroidPluginInteractionLease.release(owner)
-        onResult(AndroidPluginScanOutcome.Failed("UNSUPPORTED", 501, "当前宿主无法扫码"))
+        onResult(AndroidPluginScanOutcome.Failed("UNSUPPORTED", 501, moviePilotCoreText("当前宿主无法扫码")))
     }
     /** 撤销本次扫码并等待受控相机真实关闭。 */
     fun cancelScan(owner: Any) { AndroidPluginInteractionLease.release(owner) }
@@ -332,12 +333,12 @@ class AndroidPluginNativeCapabilities(
                     current.host.cancelPicker(current)
                     AndroidPluginInteractionLease.release(current)
                 }
-                sendError(current.requestId, "HOST_DISPOSED", 409, "插件宿主已释放")
+                sendError(current.requestId, "HOST_DISPOSED", 409, moviePilotCoreText("插件宿主已释放"))
             }
             pendingScan?.let { current ->
                 pendingScan = null
                 current.host.cancelScan(current)
-                sendError(current.requestId, "HOST_DISPOSED", 410, "插件宿主已释放")
+                sendError(current.requestId, "HOST_DISPOSED", 410, moviePilotCoreText("插件宿主已释放"))
             }
             cancelActiveRecording(emitEvent = false)
             stopInlinePlayback(emitEvent = false)
@@ -638,7 +639,7 @@ class AndroidPluginNativeCapabilities(
             if (rawB64.isNotBlank()) {
                 val bytes = runCatching { Base64.decode(stripDataUriPrefix(rawB64), Base64.DEFAULT) }.getOrNull()
                 if (bytes == null || bytes.isEmpty() || bytes.size > MAX_BASE64_BYTES) {
-                    sendError(requestId, "INVALID_SHARE_FILE", 400, "分享文件无效或超出 15MB 限制")
+                    sendError(requestId, "INVALID_SHARE_FILE", 400, moviePilotCoreText("分享文件无效或超出 15MB 限制"))
                     return@execute
                 }
                 val safeName = fileName.replace(Regex("[^a-zA-Z0-9._\\-\\u4e00-\\u9fa5]"), "_")
@@ -653,7 +654,7 @@ class AndroidPluginNativeCapabilities(
             } else {
                 val combined = listOf(text, url).filter { it.isNotBlank() }.joinToString("\n")
                 if (combined.isBlank()) {
-                    sendError(requestId, "EMPTY_SHARE", 400, "缺少可分享的内容")
+                    sendError(requestId, "EMPTY_SHARE", 400, moviePilotCoreText("缺少可分享的内容"))
                     return@execute
                 }
                 intent.type = "text/plain"
@@ -661,7 +662,7 @@ class AndroidPluginNativeCapabilities(
                 intent.putExtra(Intent.EXTRA_TEXT, combined)
             }
             mainHandler.post {
-                val chooser = Intent.createChooser(intent, title.ifBlank { "分享" }).apply {
+                val chooser = Intent.createChooser(intent, title.ifBlank { moviePilotCoreText("分享") }).apply {
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
                 runCatching { startShareActivity(chooser) }
@@ -676,7 +677,7 @@ class AndroidPluginNativeCapabilities(
                         )
                     }
                     .onFailure { err ->
-                        sendError(requestId, "SHARE_FAILED", 500, err.message ?: "无法打开系统分享")
+                        sendError(requestId, "SHARE_FAILED", 500, err.message ?: moviePilotCoreText("无法打开系统分享"))
                     }
             }
         }
@@ -687,14 +688,14 @@ class AndroidPluginNativeCapabilities(
         // 请求入口传入 wire payload，requestId 属于桥接信封而非业务参数。
         val unknownParameter = payload.keys.firstOrNull { it !in setOf("title", "body", "id", "delaySec", "requestId") }
         if (unknownParameter != null) {
-            sendError(requestId, "UNSUPPORTED_PARAMETER", 400, "不支持通知参数：$unknownParameter")
+            sendError(requestId, "UNSUPPORTED_PARAMETER", 400, moviePilotCoreText("不支持通知参数：%@", unknownParameter))
             return
         }
         val requestIdValue = payload["requestId"]
         if (requestIdValue != null &&
             (requestIdValue !is JsonPrimitive || !requestIdValue.isString || requestIdValue.content != requestId)
         ) {
-            sendError(requestId, "INVALID_NOTIFICATION", 400, "通知请求身份不匹配")
+            sendError(requestId, "INVALID_NOTIFICATION", 400, moviePilotCoreText("通知请求身份不匹配"))
             return
         }
         val titleValue = payload["title"]
@@ -704,20 +705,20 @@ class AndroidPluginNativeCapabilities(
         if (titleValue != null && (titleValue !is JsonPrimitive || !titleValue.isString) ||
             bodyValue != null && (bodyValue !is JsonPrimitive || !bodyValue.isString)
         ) {
-            sendError(requestId, "INVALID_NOTIFICATION", 400, "通知标题和内容必须是文本")
+            sendError(requestId, "INVALID_NOTIFICATION", 400, moviePilotCoreText("通知标题和内容必须是文本"))
             return
         }
         val idValue = payload["id"]
         val requestedId = (idValue as? JsonPrimitive)?.takeIf { it.isString }?.content
         if (idValue != null && requestedId.isNullOrBlank()) {
-            sendError(requestId, "INVALID_NOTIFICATION", 400, "通知 ID 必须是非空文本")
+            sendError(requestId, "INVALID_NOTIFICATION", 400, moviePilotCoreText("通知 ID 必须是非空文本"))
             return
         }
         val idStr = requestedId ?: "plugin_${UUID.randomUUID()}"
         val delayValue = payload["delaySec"]
         val delaySec = (delayValue as? JsonPrimitive)?.takeUnless { it.isString }?.doubleOrNull
         if (delayValue != null && delaySec == null) {
-            sendError(requestId, "INVALID_NOTIFICATION", 400, "通知延迟必须是数字")
+            sendError(requestId, "INVALID_NOTIFICATION", 400, moviePilotCoreText("通知延迟必须是数字"))
             return
         }
         val delaySeconds = delaySec ?: 0.0
@@ -725,11 +726,11 @@ class AndroidPluginNativeCapabilities(
         if (!delaySeconds.isFinite() || delaySeconds < 0.0 ||
             delayMilliseconds >= (Long.MAX_VALUE - SystemClock.uptimeMillis()).toDouble()
         ) {
-            sendError(requestId, "INVALID_NOTIFICATION", 400, "通知延迟必须是有效的非负秒数")
+            sendError(requestId, "INVALID_NOTIFICATION", 400, moviePilotCoreText("通知延迟必须是有效的非负秒数"))
             return
         }
         if (title.isBlank()) {
-            sendError(requestId, "INVALID_NOTIFICATION", 400, "通知标题不能为空")
+            sendError(requestId, "INVALID_NOTIFICATION", 400, moviePilotCoreText("通知标题不能为空"))
             return
         }
 
@@ -754,17 +755,17 @@ class AndroidPluginNativeCapabilities(
             try {
                 ensureNotificationChannel()
                 check(pluginNotificationsEnabled()) {
-                    "系统通知权限已关闭"
+                    moviePilotCoreText("系统通知权限已关闭")
                 }
                 publishPluginNotification(notificationTag, 0, notification)
                 null
             } catch (error: Exception) {
-                error.message ?: "系统通知提交失败"
+                error.message ?: moviePilotCoreText("系统通知提交失败")
             }
         }
         val submit: () -> Unit = fun() {
             if (!pluginNotificationsEnabled()) {
-                sendError(requestId, "PERMISSION_DENIED", 403, "未获得系统通知权限")
+                sendError(requestId, "PERMISSION_DENIED", 403, moviePilotCoreText("未获得系统通知权限"))
                 return
             }
             synchronized(pendingNotificationTasks) {
@@ -797,7 +798,7 @@ class AndroidPluginNativeCapabilities(
                     }
                     val accepted = pluginNotificationHandler.postDelayed(task, delayMs)
                     if (!accepted) {
-                        sendError(requestId, "NOTIFY_FAILED", 500, "系统无法接收延迟通知任务")
+                        sendError(requestId, "NOTIFY_FAILED", 500, moviePilotCoreText("系统无法接收延迟通知任务"))
                         return
                     }
                     pendingNotificationTasks.put(notificationTag, task)?.let { pluginNotificationHandler.removeCallbacks(it) }
@@ -811,12 +812,12 @@ class AndroidPluginNativeCapabilities(
         ) {
             val host = activityHost
             if (host == null) {
-                sendError(requestId, "PERMISSION_DENIED", 403, "未获得系统通知权限")
+                sendError(requestId, "PERMISSION_DENIED", 403, moviePilotCoreText("未获得系统通知权限"))
                 return
             }
             mainHandler.post {
                 host.requestPermission(Manifest.permission.POST_NOTIFICATIONS) { granted ->
-                    if (granted) submit() else sendError(requestId, "PERMISSION_DENIED", 403, "未获得系统通知权限")
+                    if (granted) submit() else sendError(requestId, "PERMISSION_DENIED", 403, moviePilotCoreText("未获得系统通知权限"))
                 }
             }
         } else {
@@ -854,26 +855,26 @@ class AndroidPluginNativeCapabilities(
     /** 严格请求进入正式相机宿主，权限等待前预留全局交互租约。 */
     private fun handleScanCode(requestId: String, payload: JsonObject) {
         val options = try { AndroidPluginScanOptions.parse(payload, requestId) } catch (error: AndroidPluginScanException) {
-            sendError(requestId, error.code, error.status, error.message ?: "扫码参数无效"); return
+            sendError(requestId, error.code, error.status, error.message ?: moviePilotCoreText("扫码参数无效")); return
         }
         mainHandler.post {
             val host = activityHost
-            if (host == null) { sendError(requestId, "SCAN_FAILED", 500, "当前界面无法扫码"); return@post }
+            if (host == null) { sendError(requestId, "SCAN_FAILED", 500, moviePilotCoreText("当前界面无法扫码")); return@post }
             val current = PendingScan(requestId, host)
-            if (pendingScan != null || !AndroidPluginInteractionLease.reserve(current)) { sendError(requestId, "SCAN_BUSY", 409, "已有原生交互正在使用"); return@post }
+            if (pendingScan != null || !AndroidPluginInteractionLease.reserve(current)) { sendError(requestId, "SCAN_BUSY", 409, moviePilotCoreText("已有原生交互正在使用")); return@post }
             pendingScan = current
             try { host.scanCode(current, options) { outcome -> mainHandler.post {
                 if (pendingScan === current && activityHost === host) {
                     pendingScan = null
                     when (outcome) {
                         AndroidPluginScanOutcome.Cancelled -> sendSuccess(requestId, buildJsonObject { put("cancelled", true) })
-                        is AndroidPluginScanOutcome.Decoded -> if (outcome.value.isEmpty() || outcome.format !in AndroidPluginScanOptions.formats) sendError(requestId, "SCAN_FAILED", 500, "扫码结果无效")
+                        is AndroidPluginScanOutcome.Decoded -> if (outcome.value.isEmpty() || outcome.format !in AndroidPluginScanOptions.formats) sendError(requestId, "SCAN_FAILED", 500, moviePilotCoreText("扫码结果无效"))
                             else sendSuccess(requestId, buildJsonObject { put("cancelled", false); put("value", outcome.value); put("format", outcome.format) })
                         is AndroidPluginScanOutcome.Failed -> sendError(requestId, outcome.code, outcome.status, outcome.message)
                     }
                 }
             } } } catch (_: Exception) {
-                if (pendingScan === current) { pendingScan = null; host.cancelScan(current); sendError(requestId, "SCAN_FAILED", 500, "无法启动扫码") }
+                if (pendingScan === current) { pendingScan = null; host.cancelScan(current); sendError(requestId, "SCAN_FAILED", 500, moviePilotCoreText("无法启动扫码")) }
             }
         }
     }
@@ -887,24 +888,24 @@ class AndroidPluginNativeCapabilities(
     /** 权限申请也占用选择器归属，迟到权限回调无法打开后来请求的 UI。 */
     private fun startPicker(requestId: String, payload: JsonObject, media: Boolean) {
         val options = try { AndroidPluginPickerOptions.parse(payload, requestId, media) } catch (error: AndroidPluginPickerException) {
-            sendError(requestId, error.code, error.status, error.message ?: "选择器参数无效"); return
+            sendError(requestId, error.code, error.status, error.message ?: moviePilotCoreText("选择器参数无效")); return
         }
         mainHandler.post {
             val host = activityHost
-            if (host == null) { sendError(requestId, "PICKER_FAILED", 500, "当前界面无法打开选择器"); return@post }
-            if (pendingPicker != null || htmlPickerOwner != null) { sendError(requestId, "PICKER_BUSY", 409, "已有选择器正在使用"); return@post }
+            if (host == null) { sendError(requestId, "PICKER_FAILED", 500, moviePilotCoreText("当前界面无法打开选择器")); return@post }
+            if (pendingPicker != null || htmlPickerOwner != null) { sendError(requestId, "PICKER_BUSY", 409, moviePilotCoreText("已有选择器正在使用")); return@post }
             if (options.source == "camera" && !appContext.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) {
-                sendError(requestId, "UNSUPPORTED", 400, "当前设备没有可用相机"); return@post
+                sendError(requestId, "UNSUPPORTED", 400, moviePilotCoreText("当前设备没有可用相机")); return@post
             }
             val current = PendingPicker(requestId, host, options)
-            if (!AndroidPluginInteractionLease.reserve(current)) { sendError(requestId, "PICKER_BUSY", 409, "已有原生交互正在使用"); return@post }
+            if (!AndroidPluginInteractionLease.reserve(current)) { sendError(requestId, "PICKER_BUSY", 409, moviePilotCoreText("已有原生交互正在使用")); return@post }
             pendingPicker = current
             val launch = {
                 if (pendingPicker === current && activityHost === host) {
                     try {
                         val callback: (AndroidPluginPickerOutcome) -> Unit = { outcome -> onPickerOutcome(current, outcome) }
                         if (media) host.pickMedia(current, options, callback) else host.pickFile(current, options, callback)
-                    } catch (error: Exception) { finishPickerError(current, "PICKER_FAILED", 500, "无法启动系统选择器") }
+                    } catch (error: Exception) { finishPickerError(current, "PICKER_FAILED", 500, moviePilotCoreText("无法启动系统选择器")) }
                 }
             }
             if (options.source == "camera" && ContextCompat.checkSelfPermission(appContext, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
@@ -915,13 +916,13 @@ class AndroidPluginNativeCapabilities(
                             if (!current.permissionPending) return@post
                             current.permissionPending = false
                             if (pendingPicker === current) {
-                                if (granted) launch() else finishPickerError(current, "PERMISSION_DENIED", 403, "未获得相机权限")
+                                if (granted) launch() else finishPickerError(current, "PERMISSION_DENIED", 403, moviePilotCoreText("未获得相机权限"))
                             } else AndroidPluginInteractionLease.release(current)
                         }
                     }
                 } catch (error: Exception) {
                     current.permissionPending = false
-                    finishPickerError(current, "PICKER_FAILED", 500, "无法申请相机权限")
+                    finishPickerError(current, "PICKER_FAILED", 500, moviePilotCoreText("无法申请相机权限"))
                 }
             } else launch()
         }
@@ -958,12 +959,12 @@ class AndroidPluginNativeCapabilities(
                     } catch (error: Exception) {
                         mainHandler.post {
                             val failure = error as? AndroidPluginPickerException
-                            finishPickerError(current, failure?.code ?: "READ_FAILED", failure?.status ?: 500, failure?.message ?: "无法读取所选文件")
+                            finishPickerError(current, failure?.code ?: "READ_FAILED", failure?.status ?: 500, failure?.message ?: moviePilotCoreText("无法读取所选文件"))
                         }
                     } finally { runCatching { outcome.release() } }
                 } } catch (error: Exception) {
                     runCatching { outcome.release() }
-                    finishPickerError(current, "READ_FAILED", 500, "无法读取所选文件")
+                    finishPickerError(current, "READ_FAILED", 500, moviePilotCoreText("无法读取所选文件"))
                 }
             }
         }
@@ -989,7 +990,7 @@ class AndroidPluginNativeCapabilities(
                 val normalized = RustCoreBridge.validatePluginApiPath(rawApi)
                 val sess = sessionProvider()
                 if (normalized == null || sess == null) {
-                    sendError(requestId, "FORBIDDEN_PATH", 403, "非法或未认证的 API 路径")
+                    sendError(requestId, "FORBIDDEN_PATH", 403, moviePilotCoreText("非法或未认证的 API 路径"))
                     return
                 }
                 val req = Request.Builder()
@@ -1006,14 +1007,14 @@ class AndroidPluginNativeCapabilities(
         }
 
         if (bytes == null || bytes.isEmpty()) {
-            sendError(requestId, "INVALID_MEDIA", 400, "无法获取待保存的媒体字节数据")
+            sendError(requestId, "INVALID_MEDIA", 400, moviePilotCoreText("无法获取待保存的媒体字节数据"))
             return
         }
         val imageInfo = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size, imageInfo)
         val mime = imageInfo.outMimeType
         if (mime == null || !mime.startsWith("image/") || imageInfo.outWidth <= 0 || imageInfo.outHeight <= 0) {
-            sendError(requestId, "INVALID_MEDIA", 400, "仅支持将有效图片保存至系统相册")
+            sendError(requestId, "INVALID_MEDIA", 400, moviePilotCoreText("仅支持将有效图片保存至系统相册"))
             return
         }
         val suffix = MimeTypeMap.getSingleton().getExtensionFromMimeType(mime)
@@ -1030,12 +1031,12 @@ class AndroidPluginNativeCapabilities(
             }
             val resolver = appContext.contentResolver
             val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
-                ?: error("无法创建相册媒体记录")
+                ?: error(moviePilotCoreText("无法创建相册媒体记录"))
             try {
-                resolver.openOutputStream(uri)?.use { it.write(bytes) } ?: error("无法写入相册文件")
+                resolver.openOutputStream(uri)?.use { it.write(bytes) } ?: error(moviePilotCoreText("无法写入相册文件"))
                 values.clear()
                 values.put(MediaStore.Images.Media.IS_PENDING, 0)
-                check(resolver.update(uri, values, null, null) > 0) { "无法发布相册记录" }
+                check(resolver.update(uri, values, null, null) > 0) { moviePilotCoreText("无法发布相册记录") }
             } catch (error: Exception) {
                 runCatching { resolver.delete(uri, null, null) }
                 throw error
@@ -1047,7 +1048,7 @@ class AndroidPluginNativeCapabilities(
                 put("destination", "photos")
             })
         }.onFailure { err ->
-            sendError(requestId, "SAVE_MEDIA_FAILED", 500, err.message ?: "保存媒体到相册失败")
+            sendError(requestId, "SAVE_MEDIA_FAILED", 500, err.message ?: moviePilotCoreText("保存媒体到相册失败"))
         }
     }
 
@@ -1057,7 +1058,7 @@ class AndroidPluginNativeCapabilities(
             sendSuccess(requestId, buildJsonObject { put("authenticated", false); put("biometryType", "none") })
             return
         }
-        val reason = payload["reason"]?.strOrNull()?.takeIf { it.isNotBlank() } ?: "验证设备身份以继续插件操作"
+        val reason = payload["reason"]?.strOrNull()?.takeIf { it.isNotBlank() } ?: moviePilotCoreText("验证设备身份以继续插件操作")
         mainHandler.post {
             host.authenticate(reason) { ok, biometryType ->
                 sendSuccess(
@@ -1076,7 +1077,7 @@ class AndroidPluginNativeCapabilities(
     /** 在请求权限前校验录音容器，当前 Android 录音器使用 AAC/M4A。 */
     private fun handleRecordStart(requestId: String, payload: JsonObject) {
         if (payload.containsKey("format") && payload["format"]?.strOrNull() != "m4a") {
-            sendError(requestId, "UNSUPPORTED_PARAMETER", 400, "当前设备桥支持 M4A 录音")
+            sendError(requestId, "UNSUPPORTED_PARAMETER", 400, moviePilotCoreText("当前设备桥支持 M4A 录音"))
             return
         }
         val sampleRate = ((payload["sampleRate"] as? JsonPrimitive)?.intOrNull ?: 24_000).coerceIn(8_000, 48_000)
@@ -1140,7 +1141,7 @@ class AndroidPluginNativeCapabilities(
                     )
                 }.onFailure { err ->
                     cancelActiveRecording(emitEvent = false)
-                    sendError(requestId, "RECORD_START_FAILED", 500, err.message ?: "无法启动原生录音")
+                    sendError(requestId, "RECORD_START_FAILED", 500, err.message ?: moviePilotCoreText("无法启动原生录音"))
                 }
             }
         }
@@ -1152,12 +1153,12 @@ class AndroidPluginNativeCapabilities(
         }
         val host = activityHost
         if (host == null) {
-            sendError(requestId, "PERMISSION_DENIED", 403, "未获得麦克风权限")
+            sendError(requestId, "PERMISSION_DENIED", 403, moviePilotCoreText("未获得麦克风权限"))
             return
         }
         mainHandler.post {
             host.requestPermission(Manifest.permission.RECORD_AUDIO) { granted ->
-                if (granted) begin() else sendError(requestId, "PERMISSION_DENIED", 403, "未获得麦克风权限")
+                if (granted) begin() else sendError(requestId, "PERMISSION_DENIED", 403, moviePilotCoreText("未获得麦克风权限"))
             }
         }
     }
@@ -1166,7 +1167,7 @@ class AndroidPluginNativeCapabilities(
         val rec = recorder
         val recId = recordingId
         if (rec == null || recId == null) {
-            sendError(requestId, "NOT_RECORDING", 400, "当前未在录音")
+            sendError(requestId, "NOT_RECORDING", 400, moviePilotCoreText("当前未在录音"))
             return
         }
         if (!isRecordingPaused) {
@@ -1189,7 +1190,7 @@ class AndroidPluginNativeCapabilities(
         val rec = recorder
         val recId = recordingId
         if (rec == null || recId == null) {
-            sendError(requestId, "NOT_RECORDING", 400, "当前未在录音")
+            sendError(requestId, "NOT_RECORDING", 400, moviePilotCoreText("当前未在录音"))
             return
         }
         if (isRecordingPaused) {
@@ -1214,7 +1215,7 @@ class AndroidPluginNativeCapabilities(
         val recId = recordingId
         val file = recordingFile
         if (rec == null || recId == null || file == null) {
-            sendError(requestId, "NOT_RECORDING", 400, "当前没有进行中的录音")
+            sendError(requestId, "NOT_RECORDING", 400, moviePilotCoreText("当前没有进行中的录音"))
             return
         }
         val includeBase64 = (payload["includeBase64"] as? JsonPrimitive)?.booleanOrNull ?: true
@@ -1376,7 +1377,7 @@ class AndroidPluginNativeCapabilities(
             rawB64.isNotBlank() -> {
                 val bytes = runCatching { Base64.decode(stripDataUriPrefix(rawB64), Base64.DEFAULT) }.getOrNull()
                 if (bytes == null || bytes.isEmpty()) {
-                    sendError(requestId, "INVALID_AUDIO", 400, "无效的 Base64 音频数据")
+                    sendError(requestId, "INVALID_AUDIO", 400, moviePilotCoreText("无效的 Base64 音频数据"))
                     return
                 }
                 val dir = File(appContext.cacheDir, "mp_plugin_audio").apply { mkdirs() }
@@ -1390,7 +1391,7 @@ class AndroidPluginNativeCapabilities(
             storage.isNotBlank() && path.isNotBlank() -> {
                 val sess = sessionProvider()
                 if (sess == null) {
-                    sendError(requestId, "NO_SESSION", 401, "当前无活跃会话")
+                    sendError(requestId, "NO_SESSION", 401, moviePilotCoreText("当前无活跃会话"))
                     return
                 }
                 val resolved = resolveStorageStreamUrl(sess, storage, path)
@@ -1402,7 +1403,7 @@ class AndroidPluginNativeCapabilities(
                 val normalized = RustCoreBridge.validatePluginApiPath(candidatePath)
                 val sess = sessionProvider()
                 if (normalized == null || sess == null) {
-                    sendError(requestId, "FORBIDDEN_PATH", 403, "非法或未认证的 API 路径")
+                    sendError(requestId, "FORBIDDEN_PATH", 403, moviePilotCoreText("非法或未认证的 API 路径"))
                     return
                 }
                 dataSourceUrl = "${sess.serverUrl.trimEnd('/')}$normalized"
@@ -1416,7 +1417,7 @@ class AndroidPluginNativeCapabilities(
                 }
             }
             else -> {
-                sendError(requestId, "INVALID_AUDIO_SOURCE", 400, "请提供 url、base64、apiPath 或 storage+path 音频源")
+                sendError(requestId, "INVALID_AUDIO_SOURCE", 400, moviePilotCoreText("请提供 url、base64、apiPath 或 storage+path 音频源"))
                 return
             }
         }
@@ -1587,7 +1588,7 @@ class AndroidPluginNativeCapabilities(
                         }
                     }
                     if (ready.isFailure) {
-                        onStartupFailure?.invoke("无法启动原生音频播放")
+                        onStartupFailure?.invoke(moviePilotCoreText("无法启动原生音频播放"))
                         handleInlineAudioTerminal(playId, player, "AUDIO_PLAY_FAILED")
                         return@setOnPreparedListener
                     }
@@ -1610,7 +1611,7 @@ class AndroidPluginNativeCapabilities(
                 setOnErrorListener { player, what, extra ->
                     if (playbackId == playId && mediaPlayer === player) {
                         if (!prepared && onStartupFailure != null) {
-                            onStartupFailure("音频播放异常 ($what/$extra)")
+                            onStartupFailure(moviePilotCoreText("音频播放异常 (%@/%@)", what, extra))
                         }
                         handleInlineAudioTerminal(playId, player, "MEDIA_ERROR_${what}_$extra")
                     }
@@ -1619,7 +1620,7 @@ class AndroidPluginNativeCapabilities(
                 prepareAsync()
             }
         }.onFailure {
-            if (onStartupFailure != null) onStartupFailure("无法启动原生音频播放")
+            if (onStartupFailure != null) onStartupFailure(moviePilotCoreText("无法启动原生音频播放"))
             mediaPlayer?.let { player -> handleInlineAudioTerminal(playId, player, "AUDIO_PLAY_FAILED") }
                 ?: pauseInlineAudioAfterInterruption(playId, "AUDIO_PLAY_FAILED")
         }
@@ -2303,7 +2304,7 @@ class AndroidPluginNativeCapabilities(
     private fun handleAudioSetNowPlaying(requestId: String, payload: JsonObject, widgetGeneration: String?) {
         val title = payload["title"]?.strOrNull()?.trim().orEmpty()
         if (title.isBlank()) {
-            sendError(requestId, "INVALID_PARAMS", 400, "title 不能为空")
+            sendError(requestId, "INVALID_PARAMS", 400, moviePilotCoreText("title 不能为空"))
             return
         }
         val artist = payload["artist"]?.strOrNull()?.trim().orEmpty()
@@ -2438,7 +2439,7 @@ class AndroidPluginNativeCapabilities(
             stateBuilder.addCustomAction(
                 PlaybackState.CustomAction.Builder(
                     CUSTOM_ACTION_TOGGLE_LIKE,
-                    if (nowPlayingLiked) "取消喜欢" else "喜欢",
+                    if (nowPlayingLiked) moviePilotCoreText("取消喜欢") else "喜欢",
                     if (nowPlayingLiked) R.drawable.ic_plugin_media_heart_filled else R.drawable.ic_plugin_media_heart_outline,
                 ).build(),
             )
@@ -2780,9 +2781,9 @@ class AndroidPluginNativeCapabilities(
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val ch = NotificationChannel(
                 MEDIA_NOTIF_CHANNEL_ID,
-                "插件音频播放控制",
+                moviePilotCoreText("插件音频播放控制"),
                 NotificationManager.IMPORTANCE_LOW,
-            ).apply { setShowBadge(false) }
+            ).apply { description = moviePilotCoreText("插件音频的播放控制通知"); setShowBadge(false) }
             nm.createNotificationChannel(ch)
         }
         val piFlags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
@@ -2797,7 +2798,7 @@ class AndroidPluginNativeCapabilities(
             )
 
         val artistAlbumLine = listOf(nowPlayingArtist, nowPlayingAlbum).filter { it.isNotBlank() }.joinToString(" · ")
-        val contentLine = lastDisplayedLyricLine.ifBlank { artistAlbumLine.ifBlank { "插件正在播放" } }
+        val contentLine = lastDisplayedLyricLine.ifBlank { artistAlbumLine.ifBlank { moviePilotCoreText("插件正在播放") } }
 
         val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             Notification.Builder(appContext, MEDIA_NOTIF_CHANNEL_ID)
@@ -2823,26 +2824,26 @@ class AndroidPluginNativeCapabilities(
             builder.addAction(
                 Notification.Action.Builder(
                     if (nowPlayingLiked) R.drawable.ic_plugin_media_heart_filled else R.drawable.ic_plugin_media_heart_outline,
-                    if (nowPlayingLiked) "已喜欢" else "喜欢",
+                    if (nowPlayingLiked) moviePilotCoreText("已喜欢") else "喜欢",
                     actionIntent(ACTION_MEDIA_LIKE, 10),
                 ).build(),
             )
             idx++
         }
         if (nowPlayingCanPrevious) {
-            builder.addAction(Notification.Action.Builder(android.R.drawable.ic_media_previous, "上一首", actionIntent(ACTION_MEDIA_PREV, 1)).build())
+            builder.addAction(Notification.Action.Builder(android.R.drawable.ic_media_previous, moviePilotCoreText("上一首"), actionIntent(ACTION_MEDIA_PREV, 1)).build())
             compactIndices += idx++
         }
         builder.addAction(
             Notification.Action.Builder(
                 if (isPlaying) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play,
-                if (isPlaying) "暂停" else "播放",
+                if (isPlaying) moviePilotCoreText("暂停") else moviePilotCoreText("播放"),
                 actionIntent(ACTION_MEDIA_TOGGLE, 2),
             ).build(),
         )
         compactIndices += idx++
         if (nowPlayingCanNext) {
-            builder.addAction(Notification.Action.Builder(android.R.drawable.ic_media_next, "下一首", actionIntent(ACTION_MEDIA_NEXT, 3)).build())
+            builder.addAction(Notification.Action.Builder(android.R.drawable.ic_media_next, moviePilotCoreText("下一首"), actionIntent(ACTION_MEDIA_NEXT, 3)).build())
             compactIndices += idx++
         }
         if (nowPlayingHasLike && compactIndices.size < 3) {
@@ -2857,7 +2858,7 @@ class AndroidPluginNativeCapabilities(
                 ).build(),
             )
         }
-        builder.addAction(Notification.Action.Builder(android.R.drawable.ic_menu_close_clear_cancel, "停止", actionIntent(ACTION_MEDIA_STOP, 4)).build())
+        builder.addAction(Notification.Action.Builder(android.R.drawable.ic_menu_close_clear_cancel, moviePilotCoreText("停止"), actionIntent(ACTION_MEDIA_STOP, 4)).build())
 
         val style = Notification.MediaStyle()
             .setMediaSession(session.sessionToken)
@@ -3133,7 +3134,7 @@ class AndroidPluginNativeCapabilities(
     /** 处理插件运行态推送桌面小组件数据（`widget.update`）。 */
     private fun handleWidgetUpdate(requestId: String, payload: JsonObject, expectedGeneration: String?) {
         if (expectedGeneration == null || NativeWidgetSessionStore.currentGeneration(appContext) != expectedGeneration) {
-            sendError(requestId, "SESSION_EXPIRED", 401, "登录状态已过期，请重新登录后刷新小组件")
+            sendError(requestId, "SESSION_EXPIRED", 401, moviePilotCoreText("登录状态已过期，请重新登录后刷新小组件"))
             return
         }
         val pluginId = activePluginId.trim()
@@ -3144,7 +3145,7 @@ class AndroidPluginNativeCapabilities(
         val widgetKey = normalizeWidgetKey(payload["widgetKey"])
         val title = payload["title"]?.strOrNull()?.trim().orEmpty()
         if (title.isEmpty()) {
-            sendError(requestId, "INVALID_PARAMS", 400, "小组件 title 不能为空")
+            sendError(requestId, "INVALID_PARAMS", 400, moviePilotCoreText("小组件 title 不能为空"))
             return
         }
         val subtitle = payload["subtitle"]?.strOrNull()?.trim().orEmpty()
@@ -3172,7 +3173,7 @@ class AndroidPluginNativeCapabilities(
                 validateAndTransformWidgetLayout(rawLayout, safePrefix, depth = 1, counter = intArrayOf(0))
             }
         } catch (e: IllegalArgumentException) {
-            sendError(requestId, "INVALID_WIDGET_LAYOUT", 400, e.message ?: "小组件布局校验失败")
+            sendError(requestId, "INVALID_WIDGET_LAYOUT", 400, e.message ?: moviePilotCoreText("小组件布局校验失败"))
             return
         }
 
@@ -3202,7 +3203,7 @@ class AndroidPluginNativeCapabilities(
         }
         val encoded = record.toString()
         if (encoded.toByteArray(Charsets.UTF_8).size > MAX_WIDGET_PAYLOAD_BYTES) {
-            sendError(requestId, "PAYLOAD_TOO_LARGE", 400, "小组件序列化数据超过 32 KiB 上限")
+            sendError(requestId, "PAYLOAD_TOO_LARGE", 400, moviePilotCoreText("小组件序列化数据超过 32 KiB 上限"))
             return
         }
 
@@ -3216,7 +3217,7 @@ class AndroidPluginNativeCapabilities(
                 .apply()
         }
         if (!committed) {
-            sendError(requestId, "SESSION_EXPIRED", 401, "会话已切换，请重新登录后刷新小组件")
+            sendError(requestId, "SESSION_EXPIRED", 401, moviePilotCoreText("会话已切换，请重新登录后刷新小组件"))
             return
         }
 
@@ -3237,7 +3238,7 @@ class AndroidPluginNativeCapabilities(
     /** 移除当前插件指定的运行态桌面小组件缓存（`widget.remove`）。 */
     private fun handleWidgetRemove(requestId: String, payload: JsonObject, expectedGeneration: String?) {
         if (expectedGeneration == null || NativeWidgetSessionStore.currentGeneration(appContext) != expectedGeneration) {
-            sendError(requestId, "SESSION_EXPIRED", 401, "会话已切换，请重新登录后操作小组件")
+            sendError(requestId, "SESSION_EXPIRED", 401, moviePilotCoreText("会话已切换，请重新登录后操作小组件"))
             return
         }
         val pluginId = activePluginId.trim()
@@ -3256,7 +3257,7 @@ class AndroidPluginNativeCapabilities(
             .apply()
         }
         if (!committed) {
-            sendError(requestId, "SESSION_EXPIRED", 401, "会话已切换，请重新登录后操作小组件")
+            sendError(requestId, "SESSION_EXPIRED", 401, moviePilotCoreText("会话已切换，请重新登录后操作小组件"))
             return
         }
         appContext.sendBroadcast(
@@ -3275,7 +3276,7 @@ class AndroidPluginNativeCapabilities(
     /** 列出当前活跃插件已注册的所有运行态桌面小组件摘要（`widget.list`）。 */
     private fun handleWidgetList(requestId: String, expectedGeneration: String?) {
         if (expectedGeneration == null || NativeWidgetSessionStore.currentGeneration(appContext) != expectedGeneration) {
-            sendError(requestId, "SESSION_EXPIRED", 401, "会话已切换，请重新登录后读取小组件")
+            sendError(requestId, "SESSION_EXPIRED", 401, moviePilotCoreText("会话已切换，请重新登录后读取小组件"))
             return
         }
         val pluginId = activePluginId.trim()
@@ -3311,7 +3312,7 @@ class AndroidPluginNativeCapabilities(
             sendSuccess(requestId, buildJsonObject { put("widgets", summaries) })
         }
         if (!committed) {
-            sendError(requestId, "SESSION_EXPIRED", 401, "会话已切换，请重新登录后读取小组件")
+            sendError(requestId, "SESSION_EXPIRED", 401, moviePilotCoreText("会话已切换，请重新登录后读取小组件"))
         }
     }
 
@@ -3390,7 +3391,7 @@ class AndroidPluginNativeCapabilities(
     private fun handlePlayNativeMedia(requestId: String, payload: JsonObject) {
         val host = activityHost
         if (host == null) {
-            sendError(requestId, "NO_ACTIVITY", 500, "当前界面无法启动原生播放器")
+            sendError(requestId, "NO_ACTIVITY", 500, moviePilotCoreText("当前界面无法启动原生播放器"))
             return
         }
         val storage = payload["storage"]?.strOrNull().orEmpty()
@@ -3423,7 +3424,7 @@ class AndroidPluginNativeCapabilities(
                 "moviepilot://play?${q.joinToString("&")}"
             }
             else -> {
-                sendError(requestId, "INVALID_MEDIA", 400, "请提供 url、storage+path 或 itemId 媒体参数")
+                sendError(requestId, "INVALID_MEDIA", 400, moviePilotCoreText("请提供 url、storage+path 或 itemId 媒体参数"))
                 return
             }
         }
@@ -3438,7 +3439,7 @@ class AndroidPluginNativeCapabilities(
     private fun buildAuthHeaders(session: VuePluginSessionPayload): Map<String, String> {
         val map = mutableMapOf(
             "Authorization" to "Bearer ${session.authToken}",
-            "X-MoviePilot-Locale" to "zh-CN",
+            "X-MoviePilot-Locale" to MoviePilotCoreText.currentLocaleTag(),
         )
         val cookiePairs = session.originCookies
             .mapNotNull { it.substringBefore(';').trim().takeIf(String::isNotEmpty) }
@@ -3462,15 +3463,13 @@ class AndroidPluginNativeCapabilities(
     /** 创建插件本地通知渠道；系统保留用户对既有渠道的权限选择。 */
     private fun ensureNotificationChannel() {
         val nm = appContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
-        if (nm.getNotificationChannel(NOTIF_CHANNEL_ID) == null) {
-            nm.createNotificationChannel(
-                NotificationChannel(
-                    NOTIF_CHANNEL_ID,
-                    "插件本地通知",
-                    NotificationManager.IMPORTANCE_DEFAULT,
-                ),
-            )
-        }
+        nm.createNotificationChannel(
+            NotificationChannel(
+                NOTIF_CHANNEL_ID,
+                moviePilotCoreText("插件本地通知"),
+                NotificationManager.IMPORTANCE_DEFAULT,
+            ).apply { description = moviePilotCoreText("插件发送的本地提醒") },
+        )
     }
 
     private fun queryFileName(uri: Uri): String {

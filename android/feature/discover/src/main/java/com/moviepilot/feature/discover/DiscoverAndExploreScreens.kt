@@ -1906,7 +1906,7 @@ fun DiscoverScreen(
                                         album.title, album.source, album.lookupAlbumId, album.year, album.totalTracks,
                                     )
                                     added = ok
-                                    subMsg = if (ok) "已添加音乐专辑订阅" else msg
+                                    subMsg = if (ok) moviePilotText("已添加音乐专辑订阅") else msg
                                     if (ok && subId != null && subId > 0 && repository.shouldShowEditDialogOnSubscribe("音乐")) {
                                         val detail = repository.fetchSubscriptionDetail(subId)
                                         if (selectedAlbum != album) return@launch
@@ -1914,7 +1914,7 @@ fun DiscoverScreen(
                                             selectedAlbum = null
                                             activeQuickSubscribeEditor = detail
                                         } else {
-                                            subMsg = "已订阅，规则读取失败，请到我的订阅中编辑"
+                                            subMsg = moviePilotText("已订阅，规则读取失败，请到我的订阅中编辑")
                                         }
                                     }
                                 } finally {
@@ -1928,7 +1928,7 @@ fun DiscoverScreen(
                     ) {
                         Icon(Icons.Rounded.BookmarkAdd, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text(if (added) "已订阅" else if (adding) "订阅中…" else "订阅专辑", fontWeight = FontWeight.Bold)
+                        Text(if (added) moviePilotText("已订阅") else if (adding) moviePilotText("订阅中…") else moviePilotText("订阅专辑"), fontWeight = FontWeight.Bold)
                     }
                     Button(
                         enabled = !isResolvingStream,
@@ -1962,7 +1962,7 @@ fun DiscoverScreen(
                                     )
                                 } else {
                                     isResolvingStream = false
-                                    subMsg = "当前媒体服务器未匹配到该专辑可播放音轨"
+                                    subMsg = moviePilotText("当前媒体服务器未匹配到该专辑可播放音轨")
                                 }
                             }
                         },
@@ -1972,7 +1972,7 @@ fun DiscoverScreen(
                     ) {
                         Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text(if (isResolvingStream) "匹配音轨中…" else "媒体库直放", fontWeight = FontWeight.Bold)
+                        Text(if (isResolvingStream) moviePilotText("匹配音轨中…") else moviePilotText("媒体库直放"), fontWeight = FontWeight.Bold)
                     }
                 }
                 subMsg?.let { Text(it, color = colors.success, fontSize = 13.sp) }
@@ -2292,9 +2292,9 @@ fun ExploreScreen(
             lastAppliedInitial = initialSource
         }
     }
-    var activeSort by rememberSaveable { mutableStateOf("热门") }
+    var activeSort by rememberSaveable { mutableStateOf(moviePilotCoreText("热门")) }
     var activeGenre by rememberSaveable { mutableStateOf("全部类型") }
-    var activeLang by rememberSaveable { mutableStateOf("全部语言") }
+    var activeLang by rememberSaveable { mutableStateOf(moviePilotCoreText("全部语言")) }
     var activeDoubanTag by rememberSaveable { mutableStateOf("全部") }
     var activeMusicFeed by rememberSaveable { mutableStateOf("douban") }
 
@@ -2308,9 +2308,9 @@ fun ExploreScreen(
     }
     val pluginRecommendTitle = remember(activeSource) {
         if (isPluginRecommendSource && '|' in activeSource) {
-            activeSource.substringAfter('|').ifBlank { "推荐榜单" }
+            activeSource.substringAfter('|').ifBlank { moviePilotCoreText("推荐榜单") }
         } else {
-            "推荐榜单"
+            moviePilotCoreText("推荐榜单")
         }
     }
 
@@ -2411,7 +2411,7 @@ fun ExploreScreen(
 
     val activeSourceIdx = sources.indexOfFirst { it.id == activeSource }.coerceAtLeast(0)
     ExpressiveTintedScaffold(
-        title = if (isPluginRecommendSource) pluginRecommendTitle else "分类探索",
+        title = if (isPluginRecommendSource) pluginRecommendTitle else moviePilotCoreText("分类探索"),
         onBack = onBack,
         actions = if (isTelevision) {
             {
@@ -2539,7 +2539,7 @@ fun ExploreScreen(
                                 )
                                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                                     Text(
-                                        text = album.artist.ifBlank { "精选专辑" },
+                                        text = album.artist.ifBlank { moviePilotText("精选专辑") },
                                         color = colors.textSecondary,
                                         fontSize = 12.sp,
                                         maxLines = 1,
@@ -2731,7 +2731,7 @@ fun ExploreScreen(
                                         album.title, album.source, album.lookupAlbumId, album.year, album.totalTracks,
                                     )
                                     added = ok
-                                    subMsg = if (ok) "已添加音乐专辑订阅" else msg
+                                    subMsg = if (ok) moviePilotText("已添加音乐专辑订阅") else msg
                                     if (ok && subId != null && subId > 0 && repository.shouldShowEditDialogOnSubscribe("音乐")) {
                                         val detail = repository.fetchSubscriptionDetail(subId)
                                         if (selectedAlbum != album) return@launch
@@ -2739,7 +2739,7 @@ fun ExploreScreen(
                                             selectedAlbum = null
                                             activeQuickSubscribeEditor = detail
                                         } else {
-                                            subMsg = "已订阅，规则读取失败，请到我的订阅中编辑"
+                                            subMsg = moviePilotText("已订阅，规则读取失败，请到我的订阅中编辑")
                                         }
                                     }
                                 } finally {
@@ -2756,7 +2756,7 @@ fun ExploreScreen(
                     ) {
                         Icon(Icons.Rounded.BookmarkAdd, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text(if (added) "已订阅" else if (adding) "订阅中…" else "订阅专辑", fontWeight = FontWeight.Bold)
+                        Text(if (added) moviePilotText("已订阅") else if (adding) moviePilotText("订阅中…") else moviePilotText("订阅专辑"), fontWeight = FontWeight.Bold)
                     }
                     Button(
                         enabled = !isResolvingStream,
@@ -2794,7 +2794,7 @@ fun ExploreScreen(
                                     )
                                 } else {
                                     isResolvingStream = false
-                                    subMsg = "当前媒体服务器未匹配到该专辑可播放音轨"
+                                    subMsg = moviePilotText("当前媒体服务器未匹配到该专辑可播放音轨")
                                 }
                             }
                         },
@@ -2804,7 +2804,7 @@ fun ExploreScreen(
                     ) {
                         Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text(if (isResolvingStream) "匹配音轨中…" else "媒体库直放", fontWeight = FontWeight.Bold)
+                        Text(if (isResolvingStream) moviePilotText("匹配音轨中…") else moviePilotText("媒体库直放"), fontWeight = FontWeight.Bold)
                     }
                 }
                 subMsg?.let { Text(it, color = colors.success, fontSize = 13.sp) }
@@ -2997,7 +2997,7 @@ fun GlobalSearchScreen(
                     ),
                 )
             } else {
-                playError = "媒体服务器暂未匹配到「${item.title}」的可播放音频"
+                playError = moviePilotCoreText("媒体服务器暂未匹配到「%@」的可播放音频", item.title)
             }
         }
     }
@@ -3063,7 +3063,7 @@ fun GlobalSearchScreen(
                                 horizontalArrangement = Arrangement.spacedBy(3.dp),
                             ) {
                                 Text(
-                                    text = if (hasLibFilter) libraryTypeFilter else "类型",
+                                    text = if (hasLibFilter) libraryTypeFilter else moviePilotText("类型"),
                                     color = colors.textPrimary,
                                     fontSize = 12.sp,
                                     fontWeight = if (hasLibFilter) FontWeight.SemiBold else FontWeight.Medium,
@@ -3109,7 +3109,7 @@ fun GlobalSearchScreen(
                                 horizontalArrangement = Arrangement.spacedBy(3.dp),
                             ) {
                                 Text(
-                                    text = if (selectedCount == 0) "来源" else "来源 $selectedCount",
+                                    text = if (selectedCount == 0) moviePilotText("来源") else moviePilotText("来源 %@", selectedCount),
                                     color = colors.textPrimary,
                                     fontSize = 12.sp,
                                     fontWeight = if (selectedCount > 0) FontWeight.SemiBold else FontWeight.Medium,
@@ -3141,7 +3141,7 @@ fun GlobalSearchScreen(
                                     DropdownMenuItem(
                                         text = {
                                             Text(
-                                                if (isLoadingSources) "正在加载来源…" else "暂无可用来源",
+                                                if (isLoadingSources) moviePilotText("正在加载来源…") else moviePilotText("暂无可用来源"),
                                                 color = colors.textMuted,
                                                 fontSize = 13.sp,
                                             )
@@ -3377,7 +3377,7 @@ fun GlobalSearchScreen(
                                 val sub = listOfNotNull(item.subtitle?.takeIf { it.isNotBlank() }, item.year.takeIf { it.isNotBlank() }).joinToString(" · ")
                                 if (sub.isNotBlank()) {
                                     Text(
-                                        text = if (resolvingMusicId == item.resolvedId) "正在匹配音轨…" else sub,
+                                        text = if (resolvingMusicId == item.resolvedId) moviePilotText("正在匹配音轨…") else sub,
                                         color = if (resolvingMusicId == item.resolvedId) colors.accent else colors.textSecondary,
                                         fontSize = 11.5.sp,
                                         maxLines = 1,
@@ -3733,7 +3733,7 @@ fun MusicDiscoveryScreen(
                                                     ),
                                                 )
                                             } else {
-                                                tip = "未在媒体服务器中匹配到「${album.title}」的音频文件"
+                                                tip = moviePilotCoreText("未在媒体服务器中匹配到「%@」的音频文件", album.title)
                                             }
                                         }
                                     }
@@ -3767,7 +3767,7 @@ fun MusicDiscoveryScreen(
                                     }
                                     Text(album.title, color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                     Text(
-                                        if (isResolvingThis) "正在匹配媒体库音轨…" else listOfNotNull(album.artist.ifBlank { null }, album.year.ifBlank { null }).joinToString(" · "),
+                                        if (isResolvingThis) moviePilotText("正在匹配媒体库音轨…") else listOfNotNull(album.artist.ifBlank { null }, album.year.ifBlank { null }).joinToString(" · "),
                                         color = if (isResolvingThis) colors.accent else colors.textSecondary,
                                         fontSize = 12.sp,
                                         maxLines = 1,

@@ -732,7 +732,7 @@ struct NativeMediaDetailPage: View {
       }
       Button(L10n.text("保留"), role: .cancel) {}
     } message: { target in
-      Text(target.message)
+      Text(L10n.text(target.message))
     }
   }
 
@@ -1013,7 +1013,7 @@ struct NativeMediaDetailPage: View {
       if !genres.isEmpty {
         HStack(spacing: 8) {
           ForEach(Array(genres), id: \.self) { genre in
-            Text(genre)
+            Text(L10n.text(genre))
               .font(.caption.weight(.medium))
               .lineLimit(1)
               .foregroundStyle(NativeTheme.chipText)
@@ -1138,7 +1138,7 @@ struct NativeMediaDetailPage: View {
                       Button {
                         activeEditorTarget = NativeMediaSubscribeEditTarget(
                           subscribeID: subID,
-                          title: "\(detail.title ?? L10n.text("剧集")) S\(String(format: "%02d", targetSeason))",
+                          title: L10n.format("%@ S%@", "\(detail.title ?? L10n.text("剧集"))", "\(String(format: "%02d", targetSeason))"),
                           season: targetSeason
                         )
                       } label: {
@@ -1181,7 +1181,7 @@ struct NativeMediaDetailPage: View {
                   detailCapsuleLabel(
                     title: L10n.text(
                       isMutatingMovie
-                        ? "提交中…" : (status.subscribed ? "已订阅" : "添加订阅")),
+                        ? "提交中…" : (status.subscribed ? L10n.text("已订阅") : L10n.text("添加订阅"))),
                     symbol: status.subscribed ? "checkmark.circle.fill" : "bookmark",
                     prominent: !hasPlay && !status.subscribed,
                     accentFilled: status.subscribed
@@ -1378,7 +1378,7 @@ struct NativeMediaDetailPage: View {
     return HStack(spacing: 7) {
       Image(systemName: symbol)
         .font(.subheadline.weight(.semibold))
-      Text(title)
+      Text(L10n.text(title))
         .font(.subheadline.weight(.semibold))
         .lineLimit(1)
         .minimumScaleFactor(0.84)
@@ -1403,7 +1403,7 @@ struct NativeMediaDetailPage: View {
           systemName: feedback.isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
         )
         .foregroundStyle(feedback.isError ? .orange : NativeTheme.success)
-        Text(feedback.message)
+        Text(L10n.text(feedback.message))
           .font(.subheadline)
           .foregroundStyle(.primary.opacity(0.92))
         Spacer(minLength: 0)
@@ -1443,7 +1443,7 @@ struct NativeMediaDetailPage: View {
             .buttonStyle(.plain)
           }
         }
-        Text(overview)
+        Text(L10n.text(overview))
           .font(.subheadline)
           .lineSpacing(5.5)
           .foregroundStyle(.primary.opacity(0.82))
@@ -1504,7 +1504,7 @@ struct NativeMediaDetailPage: View {
           }
         VStack(alignment: .leading, spacing: 5) {
           HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text(season.displayTitle)
+            Text(L10n.text(season.displayTitle))
               .font(.subheadline.weight(.semibold))
               .lineLimit(2)
             Spacer(minLength: 4)
@@ -1515,14 +1515,14 @@ struct NativeMediaDetailPage: View {
           }
           let meta = seasonMetadata(season)
           if !meta.isEmpty {
-            Text(meta)
+            Text(L10n.text(meta))
               .font(.caption)
               .foregroundStyle(.primary.opacity(0.66))
           }
           if let overview = season.overview?.trimmingCharacters(in: .whitespacesAndNewlines),
             !overview.isEmpty
           {
-            Text(overview)
+            Text(L10n.text(overview))
               .font(.caption)
               .foregroundStyle(.primary.opacity(0.74))
               .lineLimit(2)
@@ -1693,12 +1693,12 @@ struct NativeMediaDetailPage: View {
       .frame(width: 72, height: 72)
       .clipShape(Circle())
       .overlay { Circle().strokeBorder(.white.opacity(0.16), lineWidth: 0.6) }
-      Text(person.displayName)
+      Text(L10n.text(person.displayName))
         .font(.caption.weight(.medium))
         .foregroundStyle(.primary)
         .lineLimit(1)
       if let role = person.subtitle, !role.isEmpty {
-        Text(role)
+        Text(L10n.text(role))
           .font(.caption2)
           .foregroundStyle(.primary.opacity(0.58))
           .lineLimit(1)
@@ -1805,7 +1805,7 @@ struct NativeMediaDetailPage: View {
                 .font(.subheadline)
                 .foregroundStyle(.primary.opacity(0.60))
                 .frame(minWidth: 68, alignment: .leading)
-              Text(row.value)
+              Text(L10n.text(row.value))
                 .font(.subheadline)
                 .foregroundStyle(.primary.opacity(0.92))
                 .frame(maxWidth: .infinity, alignment: .trailing)
@@ -2192,7 +2192,7 @@ struct NativeMediaDetailPage: View {
       if shouldOpenEdit, let createdID, createdID > 0 {
         let editorTitle =
           tv
-          ? "\(detail.title ?? L10n.text("剧集")) S\(String(format: "%02d", season ?? 1))"
+          ? L10n.format("%@ S%@", "\(detail.title ?? L10n.text("剧集"))", "\(String(format: "%02d", season ?? 1))")
           : (detail.title ?? L10n.text("订阅"))
         activeEditorTarget = NativeMediaSubscribeEditTarget(
           subscribeID: createdID,
@@ -2376,26 +2376,26 @@ struct NativeMediaDetailPage: View {
   private func metadataRows(_ detail: MediaDetailPayload) -> [(label: String, value: String)] {
     var rows: [(String, String)] = []
     if let original = detail.originalTitle, !original.isEmpty, original != detail.title {
-      rows.append(("原名", original))
+      rows.append((L10n.text("原名"), original))
     }
     let directors = (detail.directors ?? []).map(\.displayName).filter { !$0.isEmpty }
     if !directors.isEmpty {
-      rows.append(("导演", directors.prefix(3).joined(separator: "、")))
+      rows.append((L10n.text("导演"), directors.prefix(3).joined(separator: "、")))
     }
     if let release = detail.releaseDateLabel ?? detail.releaseDate, !release.isEmpty {
-      rows.append(("上映/首播", release))
+      rows.append((L10n.text("上映/首播"), release))
     }
     if let statusText = detail.statusLabel ?? detail.status.map({ L10n.text($0) }),
       !statusText.isEmpty
     {
-      rows.append(("状态", statusText))
+      rows.append((L10n.text("状态"), statusText))
     }
     let countries = detail.displayCountryNames.filter { !$0.isEmpty }
     if !countries.isEmpty {
-      rows.append(("地区", countries.prefix(3).joined(separator: " / ")))
+      rows.append((L10n.text("地区"), countries.prefix(3).joined(separator: " / ")))
     }
     if let doubanID = detail.doubanID, !doubanID.isEmpty {
-      rows.append(("豆瓣 ID", doubanID))
+      rows.append((L10n.text("豆瓣 ID"), doubanID))
     }
     if let imdb = detail.imdbID, !imdb.isEmpty {
       rows.append(("IMDb", imdb))
@@ -2659,7 +2659,7 @@ struct NativeMediaSeasonDetailPage: View {
       .accessibilityIdentifier("native-season-detail-scroll")
     }
     .nativeTrackContainerWidth($containerWidth)
-    .navigationTitle("\(seriesDetail.title ?? "剧集") · \(seasonInfo.displayTitle)")
+    .navigationTitle(L10n.format("%@ · %@", "\(seriesDetail.title ?? L10n.text("剧集"))", "\(seasonInfo.displayTitle)"))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
     .task(id: reloadToken) {
@@ -2728,7 +2728,7 @@ struct NativeMediaSeasonDetailPage: View {
               .lineLimit(1)
           }
 
-          Text(seasonInfo.displayTitle)
+          Text(L10n.text(seasonInfo.displayTitle))
             .font(.title3.weight(.bold))
             .foregroundStyle(.primary)
             .lineLimit(2)
@@ -2764,7 +2764,7 @@ struct NativeMediaSeasonDetailPage: View {
           if !genres.isEmpty {
             HStack(spacing: 6) {
               ForEach(Array(genres), id: \.self) { genre in
-                Text(genre)
+                Text(L10n.text(genre))
                   .font(.caption2.weight(.medium))
                   .foregroundStyle(NativeTheme.chipText)
                   .padding(.horizontal, 8)
@@ -2873,7 +2873,7 @@ struct NativeMediaSeasonDetailPage: View {
                 seasonCapsuleLabel(
                   title: L10n.text(
                     isMutatingSubscribe
-                      ? "提交中…" : (isSubscribed ? "本季已订阅" : "订阅本季")),
+                      ? "提交中…" : (isSubscribed ? L10n.text("本季已订阅") : L10n.text("订阅本季"))),
                   symbol: isSubscribed ? "checkmark.circle.fill" : "bookmark",
                   prominent: !hasPlayable && !isSubscribed,
                   accentFilled: isSubscribed
@@ -2893,7 +2893,7 @@ struct NativeMediaSeasonDetailPage: View {
                       activeEditorTarget = NativeMediaSubscribeEditTarget(
                         subscribeID: subID,
                         title:
-                          "\(seriesDetail.title ?? L10n.text("剧集")) S\(String(format: "%02d", seasonNumber))"
+                          L10n.format("%@ S%@", "\(seriesDetail.title ?? L10n.text("剧集"))", "\(String(format: "%02d", seasonNumber))")
                       )
                     } label: {
                       Label(L10n.text("编辑订阅规则"), systemImage: "slider.horizontal.3")
@@ -2974,7 +2974,7 @@ struct NativeMediaSeasonDetailPage: View {
           Text(L10n.text("本季简介"))
             .font(.headline)
             .accessibilityAddTraits(.isHeader)
-          Text(overview)
+          Text(L10n.text(overview))
             .font(.body)
             .lineSpacing(5)
             .foregroundStyle(.primary.opacity(0.84))
@@ -3119,7 +3119,7 @@ struct NativeMediaSeasonDetailPage: View {
             if let overview = ep.overview?.trimmingCharacters(in: .whitespacesAndNewlines),
               !overview.isEmpty
             {
-              Text(overview)
+              Text(L10n.text(overview))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .lineLimit(3)
@@ -3305,7 +3305,7 @@ struct NativeMediaSeasonDetailPage: View {
     return HStack(spacing: 7) {
       Image(systemName: symbol)
         .font(.subheadline.weight(.semibold))
-      Text(title)
+      Text(L10n.text(title))
         .font(.subheadline.weight(.semibold))
         .lineLimit(1)
         .minimumScaleFactor(0.84)
@@ -3391,7 +3391,7 @@ struct NativeMediaSeasonDetailPage: View {
             ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
         )
         .foregroundStyle(feedback.isError ? .orange : NativeTheme.success)
-        Text(feedback.message)
+        Text(L10n.text(feedback.message))
           .font(.subheadline)
           .foregroundStyle(.primary.opacity(0.92))
         Spacer(minLength: 0)
@@ -3726,7 +3726,7 @@ struct NativeMediaSeasonDetailPage: View {
       {
         activeEditorTarget = NativeMediaSubscribeEditTarget(
           subscribeID: cid,
-          title: "\(seriesDetail.title ?? L10n.text("剧集")) S\(String(format: "%02d", seasonNumber))",
+          title: L10n.format("%@ S%@", "\(seriesDetail.title ?? L10n.text("剧集"))", "\(String(format: "%02d", seasonNumber))"),
           season: seasonNumber
         )
       }

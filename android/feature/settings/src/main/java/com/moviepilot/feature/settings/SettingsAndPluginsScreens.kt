@@ -956,9 +956,9 @@ fun AppearanceSettingsScreen(onBack: () -> Unit) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(moviePilotText("显示模式"), color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
                     val modes = listOf(
-                        Triple(NativeAppearanceMode.Dark, "深色", Icons.Rounded.DarkMode),
-                        Triple(NativeAppearanceMode.Light, "浅色", Icons.Rounded.LightMode),
-                        Triple(NativeAppearanceMode.System, "跟随系统", Icons.Rounded.Contrast),
+                        Triple(NativeAppearanceMode.Dark, moviePilotCoreText("深色"), Icons.Rounded.DarkMode),
+                        Triple(NativeAppearanceMode.Light, moviePilotCoreText("浅色"), Icons.Rounded.LightMode),
+                        Triple(NativeAppearanceMode.System, moviePilotCoreText("跟随系统"), Icons.Rounded.Contrast),
                     )
                     val selectedIdx = modes.indexOfFirst { it.first == store.mode }.coerceAtLeast(0)
                     NativeSegmentedControl(
@@ -1376,8 +1376,8 @@ fun PluginsCenterScreen(
         }
     }
 
-    val installedTabTitle = if (isLoadingInstalled && installedPlugins.isEmpty()) "已安装" else "已安装 (${installedPlugins.size})"
-    val marketTabTitle = if (isLoadingMarket && marketPlugins.isEmpty()) "插件市场" else "插件市场 (${marketPlugins.size})"
+    val installedTabTitle = if (isLoadingInstalled && installedPlugins.isEmpty()) moviePilotCoreText("已安装") else moviePilotCoreText("已安装 (%@)", installedPlugins.size)
+    val marketTabTitle = if (isLoadingMarket && marketPlugins.isEmpty()) moviePilotCoreText("插件市场") else moviePilotCoreText("插件市场 (%@)", marketPlugins.size)
 
     val sortOptions = remember {
         listOf(
@@ -1522,17 +1522,17 @@ fun PluginsCenterScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     item {
-                        MarketFacetPill("author", "作者", marketAuthors.map { it to it }, selectedMarketAuthors) {
+                        MarketFacetPill("author", moviePilotCoreText("作者"), marketAuthors.map { it to it }, selectedMarketAuthors) {
                             selectedMarketAuthors = it
                         }
                     }
                     item {
-                        MarketFacetPill("label", "标签", marketLabels.map { it to it }, selectedMarketLabels) {
+                        MarketFacetPill("label", moviePilotCoreText("标签"), marketLabels.map { it to it }, selectedMarketLabels) {
                             selectedMarketLabels = it
                         }
                     }
                     item {
-                        MarketFacetPill("repository", "仓库", marketRepositories.map { it.key to it.label }, selectedMarketRepositories) {
+                        MarketFacetPill("repository", moviePilotCoreText("仓库"), marketRepositories.map { it.key to it.label }, selectedMarketRepositories) {
                             selectedMarketRepositories = it
                         }
                     }
@@ -1625,13 +1625,13 @@ fun PluginsCenterScreen(
                                         ) {
                                             Icon(Icons.Rounded.Extension, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(36.dp))
                                             Text(
-                                                text = if (searchQuery.isNotBlank() || (pageIdx == 1 && hasMarketFacetFilters)) "未找到匹配的插件" else if (pageIdx == 0) "暂未安装插件" else "暂无可用市场插件",
+                                                text = if (searchQuery.isNotBlank() || (pageIdx == 1 && hasMarketFacetFilters)) moviePilotText("未找到匹配的插件") else if (pageIdx == 0) moviePilotText("暂未安装插件") else moviePilotText("暂无可用市场插件"),
                                                 color = colors.textPrimary,
                                                 fontSize = 15.sp,
                                                 fontWeight = FontWeight.Bold,
                                             )
                                             Text(
-                                                text = if (pageIdx == 1 && hasMarketFacetFilters) "可调整作者、标签或仓库条件后重试。" else if (searchQuery.isNotBlank()) "可尝试其他插件名称、作者或标签关键词。" else if (pageIdx == 0) "切换至「插件市场」即可一键安装官方与社区插件。" else "下拉可重新同步插件仓库。",
+                                                text = if (pageIdx == 1 && hasMarketFacetFilters) moviePilotText("可调整作者、标签或仓库条件后重试。") else if (searchQuery.isNotBlank()) moviePilotText("可尝试其他插件名称、作者或标签关键词。") else if (pageIdx == 0) moviePilotText("切换至「插件市场」即可一键安装官方与社区插件。") else moviePilotText("下拉可重新同步插件仓库。"),
                                                 color = colors.textSecondary,
                                                 fontSize = 12.5.sp,
                                             )
@@ -1743,7 +1743,7 @@ fun PluginsCenterScreen(
                         )
                     }
                     NativeAdaptiveBadge(
-                        if (plugin.state) "已启用" else "未启用",
+                        if (plugin.state) moviePilotCoreText("已启用") else moviePilotCoreText("未启用"),
                         tint = if (plugin.state) colors.success else colors.textMuted,
                     )
                 }
@@ -1771,7 +1771,7 @@ fun PluginsCenterScreen(
                         }
                         PluginSheetActionRow(
                             icon = Icons.Rounded.Build,
-                            title = if (advancedMenuExpanded) "高级操作 · 收起" else "高级操作 · 展开",
+                            title = if (advancedMenuExpanded) moviePilotCoreText("高级操作 · 收起") else moviePilotCoreText("高级操作 · 展开"),
                             onClick = { advancedMenuExpanded = !advancedMenuExpanded },
                         )
                         if (advancedMenuExpanded) {
@@ -2017,10 +2017,10 @@ fun PluginsCenterScreen(
                     }
                     Text(
                         when {
-                            isInstalling -> "正在处理…"
-                            target.hasUpdate -> "更新插件"
-                            target.installed -> "重新安装"
-                            else -> "安装插件"
+                            isInstalling -> moviePilotText("正在处理…")
+                            target.hasUpdate -> moviePilotText("更新插件")
+                            target.installed -> moviePilotText("重新安装")
+                            else -> moviePilotText("安装插件")
                         },
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
@@ -2035,7 +2035,7 @@ fun PluginsCenterScreen(
                         },
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Text(if (target.hasPage) "打开插件数据页 / 配置" else "打开插件配置", color = colors.accent, fontWeight = FontWeight.SemiBold)
+                        Text(if (target.hasPage) moviePilotText("打开插件数据页 / 配置") else moviePilotText("打开插件配置"), color = colors.accent, fontWeight = FontWeight.SemiBold)
                     }
                 } else if (validHomeUrl != null) {
                     TextButton(
@@ -2251,9 +2251,9 @@ private fun PluginCardItem(
                         }
                     }
                     if (plugin.hasUpdate) {
-                        NativeAdaptiveBadge("有更新", tint = colors.warning)
+                        NativeAdaptiveBadge(moviePilotCoreText("有更新"), tint = colors.warning)
                     } else if (!isInstalledContext && plugin.installed) {
-                        NativeAdaptiveBadge("已安装", tint = colors.success)
+                        NativeAdaptiveBadge(moviePilotCoreText("已安装"), tint = colors.success)
                     }
                 }
 
@@ -2422,9 +2422,9 @@ private fun PluginCardItem(
                             Spacer(Modifier.width(3.dp))
                             Text(
                                 when {
-                                    isInstalling -> "处理中…"
-                                    plugin.hasUpdate -> "更新"
-                                    else -> "安装"
+                                    isInstalling -> moviePilotText("处理中…")
+                                    plugin.hasUpdate -> moviePilotText("更新")
+                                    else -> moviePilotText("安装")
                                 },
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
@@ -2676,7 +2676,7 @@ private fun PluginDetailContent(
                             onClick = { showOverflowMenu = false; managementPage = PluginManagementPage.Clone },
                         )
                         DropdownMenuItem(
-                            text = { Text(if (showAdvancedMenu) "高级操作 · 收起" else "高级操作 · 展开") },
+                            text = { Text(if (showAdvancedMenu) moviePilotText("高级操作 · 收起") else moviePilotText("高级操作 · 展开")) },
                             leadingIcon = { Icon(Icons.Rounded.Build, contentDescription = null) },
                             onClick = { showAdvancedMenu = !showAdvancedMenu },
                         )
@@ -2743,7 +2743,7 @@ private fun PluginDetailContent(
                         }
                         if (!detectedVuePlugin) {
                             DropdownMenuItem(
-                                text = { Text(if (forceVueWebMode) "标准视图查看" else "网页视图查看") },
+                                text = { Text(if (forceVueWebMode) moviePilotText("标准视图查看") else moviePilotText("网页视图查看")) },
                                 enabled = !hasUnsavedChanges && !isSavingConfig,
                                 leadingIcon = {
                                     Icon(
@@ -2890,7 +2890,7 @@ private fun PluginDetailContent(
                                     )
                                     Spacer(Modifier.width(8.dp))
                                 }
-                                Text(if (isInstallingOrMutating) "正在安装插件…" else "立即安装插件", fontWeight = FontWeight.Bold)
+                                Text(if (isInstallingOrMutating) moviePilotText("正在安装插件…") else moviePilotText("立即安装插件"), fontWeight = FontWeight.Bold)
                             }
                         }
                     }
@@ -3223,7 +3223,7 @@ private fun PluginLogsSheet(
                     Text("plugins/${plugin.id.lowercase()}.log", color = colors.textMuted, fontSize = 11.5.sp, fontFamily = FontFamily.Monospace)
                 }
                 NativeAdaptivePill(
-                    title = if (loading) "刷新中" else "刷新",
+                    title = if (loading) moviePilotCoreText("刷新中") else moviePilotCoreText("刷新"),
                     selected = false,
                     icon = Icons.Rounded.Refresh,
                     onClick = { if (!loading) scope.launch { reloadLogs() } },
