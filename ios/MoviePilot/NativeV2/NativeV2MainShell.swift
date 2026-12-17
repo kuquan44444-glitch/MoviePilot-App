@@ -2583,10 +2583,10 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         featuredSeen.insert(media.id).inserted
       else { return nil }
       if let identity = media.identity { identities[media.id] = identity }
-      let genreText = item.genreNames.prefix(3).joined(separator: " ")
+      let genreText = item.displayGenreNames.prefix(3).joined(separator: " ")
       let dateText = item.releaseDate?.isEmpty == false ? item.releaseDate : media.year
       let subtitle = [
-        genreText.isEmpty ? media.identity?.type : genreText,
+        genreText.isEmpty ? media.identity.map { L10n.text($0.type) } : genreText,
         dateText,
       ].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
       let seedRatings = NativeMediaRatingsStore.seedBadges(
@@ -2680,7 +2680,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
           )
         )
         guard !Task.isCancelled, discoveryGeneration == generation else { return }
-        let genreText = detail.genreNames.prefix(3).joined(separator: " ")
+        let genreText = detail.displayGenreNames.prefix(3).joined(separator: " ")
         let dateText = detail.releaseDate?.isEmpty == false ? detail.releaseDate : detail.year
         let richSubtitle = [genreText, dateText].compactMap { $0 }.filter { !$0.isEmpty }
           .joined(separator: " · ")
@@ -3280,13 +3280,13 @@ struct NativeV2MainShell<PluginDestination: View>: View {
       seedPoster: item.posterPath,
       seedBackdrop: item.backdropPath
     )
-    let genresSummary = item.genreNames.prefix(2).joined(separator: " / ")
+    let genresSummary = item.displayGenreNames.prefix(2).joined(separator: " / ")
     return NativeDiscoverMedia(
       id: identity.id,
-      title: item.title ?? "未命名作品",
+      title: item.title ?? L10n.text("未命名作品"),
       year: item.year,
       detail: genresSummary.isEmpty
-        ? item.voteAverage.flatMap { $0 > 0 ? "评分 \(String(format: "%.1f", $0))" : nil }
+        ? item.voteAverage.flatMap { $0 > 0 ? L10n.format("评分 %@", String(format: "%.1f", $0)) : nil }
         : genresSummary,
       posterReference: item.posterPath,
       backdropReference: item.backdropPath,
@@ -4142,9 +4142,12 @@ private struct NativeDiscoverAPIItem: Decodable, Sendable {
   let bangumiID: Int?
   let anilistID: Int?
   let type: String?
+  /// 后端本地化类型标签（`type_label`/`media_type_label`/`_i18n`），仅供展示。
+  let typeLabel: String?
   let title: String?
   let year: String?
   let releaseDate: String?
+  let releaseDateLabel: String?
   let posterPath: String?
   let backdropPath: String?
   let logoPath: String?
@@ -4159,9 +4162,16 @@ private struct NativeDiscoverAPIItem: Decodable, Sendable {
     (genres ?? []).compactMap(\.name).filter { !$0.isEmpty }
   }
 
+  /// 风格展示名：优先后端 `label`/`name_i18n`，缺失时共享词条映射。
+  var displayGenreNames: [String] {
+    (genres ?? []).compactMap(\.displayName)
+  }
+
   /// 映射 MoviePilot MediaInfo 的稳定后端字段。
   private enum CodingKeys: String, CodingKey {
     case type, title, year, overview, genres
+    case typeLabel = "type_label"
+    case releaseDateLabel = "release_date_label"
     case mediaSource = "media_source"
     case mediaID = "media_id"
     case tmdbID = "tmdb_id"

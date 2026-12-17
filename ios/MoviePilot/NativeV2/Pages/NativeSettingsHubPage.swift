@@ -2284,7 +2284,7 @@ struct NativeSubscribeSearchSettingsPage: View {
   private func loadAll(force: Bool) async {
     guard !isLoading, !isSaving, force || !writeState.isLoaded else { return }
     guard !hasChanges else {
-      feedback = (true, "请先保存当前修改，再刷新设置。")
+      feedback = (true, L10n.text("请先保存当前修改，再刷新设置。"))
       return
     }
     isLoading = true
@@ -2340,7 +2340,7 @@ struct NativeSubscribeSearchSettingsPage: View {
     } catch is CancellationError {
       return
     } catch {
-      feedback = (true, "读取订阅与搜索设置失败，当前修改已保留，请重试。")
+      feedback = (true, L10n.text("读取订阅与搜索设置失败，当前修改已保留，请重试。"))
     }
   }
 
@@ -2381,13 +2381,13 @@ struct NativeSubscribeSearchSettingsPage: View {
         writeState.confirmSaved(key: key, value: value)
         savedCount += 1
       }
-      feedback = (false, "已保存订阅与搜索设置。")
+      feedback = (false, L10n.text("已保存订阅与搜索设置。"))
     } catch {
       feedback = (
         true,
         savedCount > 0
-          ? "已保存 \(savedCount) 项，其余设置保存失败，修改已保留，请再次保存。"
-          : "保存失败，修改已保留，请再次保存。"
+          ? L10n.format("已保存 %@ 项，其余设置保存失败，修改已保留，请再次保存。", "\(savedCount)")
+          : L10n.text("保存失败，修改已保留，请再次保存。")
       )
     }
   }
@@ -2644,7 +2644,7 @@ struct NativeMediaSourceSettingsPage: View {
   private func load(force: Bool) async {
     guard !isLoading, !isSaving, force || !writeState.isLoaded else { return }
     guard !hasChanges else {
-      feedback = (true, "请先保存当前修改，再刷新设置。")
+      feedback = (true, L10n.text("请先保存当前修改，再刷新设置。"))
       return
     }
     isLoading = true
@@ -2685,7 +2685,7 @@ struct NativeMediaSourceSettingsPage: View {
     } catch is CancellationError {
       return
     } catch {
-      feedback = (true, "读取媒体数据源失败，当前修改已保留，请重试。")
+      feedback = (true, L10n.text("读取媒体数据源失败，当前修改已保留，请重试。"))
     }
   }
 
@@ -2703,9 +2703,9 @@ struct NativeMediaSourceSettingsPage: View {
       try await session.perform(endpoint, requiring: .init(category: .admin))
       writeState.confirmSaved(key: "SEARCH_SOURCE", value: value)
       NativePageDataCache.shared.clearAll()
-      feedback = (false, "已保存媒体数据源设置。")
+      feedback = (false, L10n.text("已保存媒体数据源设置。"))
     } catch {
-      feedback = (true, "保存媒体数据源失败，修改已保留，请再次保存。")
+      feedback = (true, L10n.text("保存媒体数据源失败，修改已保留，请再次保存。"))
     }
   }
 }

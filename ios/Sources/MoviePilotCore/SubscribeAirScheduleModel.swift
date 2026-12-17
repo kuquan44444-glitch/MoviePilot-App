@@ -99,37 +99,47 @@ public enum SubscribeAirSchedule {
   ) -> SubscribeAirProjection {
     let isMovie = episode == nil
     let prefix = episode.map { "\(episodeCode($0)) · " } ?? ""
-    let spokenPrefix = episode.map { "第\($0)集，" } ?? ""
+    let spokenPrefix = episode.map { L10n.format("第%@集，", "\($0)") } ?? ""
     guard let day = parseDay(dateString, calendar: calendar) else {
-      let title = prefix + (isMovie ? "上映时间待定" : "播出时间待定")
+      let pendingText = L10n.text(isMovie ? "上映时间待定" : "播出时间待定")
       return SubscribeAirProjection(
-        phase: .pending, episode: episode, title: title, relativeText: nil,
-        accessibilityText: spokenPrefix + (isMovie ? "上映时间待定" : "播出时间待定"))
+        phase: .pending, episode: episode, title: prefix + pendingText, relativeText: nil,
+        accessibilityText: spokenPrefix + pendingText)
     }
     let today = calendar.startOfDay(for: now)
     let delta = calendar.dateComponents([.day], from: today, to: day).day ?? 0
     let dateText = formatDay(day, now: now, calendar: calendar)
 
     if delta == 0 {
-      let verb = isMovie ? "今天上映" : "今天播出"
+      let verb = L10n.text(isMovie ? "今天上映" : "今天播出")
       return SubscribeAirProjection(
         phase: .today, episode: episode, title: prefix + verb, relativeText: nil,
         accessibilityText: spokenPrefix + verb)
     }
     if delta > 0 {
-      let verb = isMovie ? "上映" : "播出"
+      let verb = L10n.text(isMovie ? "上映" : "播出")
       let relative: String? =
-        delta == 1 ? "明天" : (delta <= maxCountdownDays ? "\(delta)天后" : nil)
-      let title = "\(prefix)\(dateText) \(verb)"
+        delta == 1
+        ? L10n.text("明天")
+        : (delta <= maxCountdownDays ? L10n.format("%@天后", "\(delta)") : nil)
+      let title = prefix + L10n.format(isMovie ? "%@上映" : "%@播出", dateText)
       return SubscribeAirProjection(
         phase: .upcoming, episode: episode, title: title, relativeText: relative,
-        accessibilityText: spokenPrefix + "\(dateText)\(verb)" + (relative.map { "，\($0)" } ?? ""))
+        accessibilityText: spokenPrefix + dateText + verb + (relative.map { "，\($0)" } ?? ""))
     }
     let elapsed = -delta
     let relative: String? =
-      elapsed == 1 ? "昨天" : (elapsed <= maxElapsedDays ? "\(elapsed)天前" : nil)
-    let title = isMovie ? "已上映 · \(dateText)" : "\(prefix)\(dateText) 已播出"
-    let spoken = isMovie ? "已上映，\(dateText)" : "\(spokenPrefix)\(dateText)已播出"
+      elapsed == 1
+      ? L10n.text("昨天")
+      : (elapsed <= maxElapsedDays ? L10n.format("%@天前", "\(elapsed)") : nil)
+    let title =
+      isMovie
+      ? L10n.format("已上映 · %@", dateText)
+      : prefix + L10n.format("%@ 已播出", dateText)
+    let spoken =
+      isMovie
+      ? L10n.format("已上映，%@", dateText)
+      : spokenPrefix + L10n.format("%@ 已播出", dateText)
     return SubscribeAirProjection(
       phase: .passed, episode: episode, title: title, relativeText: relative,
       accessibilityText: spoken + (relative.map { "，\($0)" } ?? ""))
@@ -155,6 +165,7 @@ public enum SubscribeAirSchedule {
 
   /// 公历星期序号（1 = 周日）转中文。
   private static func weekdayText(_ weekday: Int) -> String {
-    ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][max(0, min(6, weekday - 1))]
+    L10n.text(
+      ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][max(0, min(6, weekday - 1))])
   }
 }

@@ -534,20 +534,24 @@ struct NativeDashboardPage: View {
       sectionTitle("媒体库统计", detail: L10n.text("本月入库"))
       LazyVGrid(columns: columns, alignment: .leading, spacing: 12) {
         metricCard(
-          title: L10n.text("电影"), count: values.movieCount, added: values.movieCountMonth,
+          title: values.metricLabel(for: "movie") ?? L10n.text("电影"), count: values.movieCount,
+          added: values.movieCountMonth,
           symbol: "film", tint: NativeTheme.warning,
           accessibilityIdentifier: "native-dashboard-metric-movies")
         metricCard(
-          title: L10n.text("剧集"), count: values.tvCount, added: values.tvCountMonth, symbol: "tv",
+          title: values.metricLabel(for: "tv") ?? L10n.text("剧集"), count: values.tvCount,
+          added: values.tvCountMonth, symbol: "tv",
           tint: NativeTheme.brand,
           accessibilityIdentifier: "native-dashboard-metric-tv")
         metricCard(
-          title: L10n.text("剧集单集"), count: values.episodeCount, added: values.episodeCountMonth,
+          title: values.metricLabel(for: "episode") ?? L10n.text("剧集单集"),
+          count: values.episodeCount, added: values.episodeCountMonth,
           symbol: "rectangle.stack", tint: NativeTheme.cyan,
           accessibilityIdentifier: "native-dashboard-metric-episodes")
         if policyStore.isMusicEnabled {
           metricCard(
-            title: L10n.text("音乐"), count: values.musicCount, added: values.musicCountMonth,
+            title: values.metricLabel(for: "music") ?? L10n.text("音乐"), count: values.musicCount,
+            added: values.musicCountMonth,
             symbol: "music.note", tint: NativeTheme.pink,
             accessibilityIdentifier: "native-dashboard-metric-music")
         }
@@ -565,7 +569,7 @@ struct NativeDashboardPage: View {
       VStack(alignment: .leading, spacing: 10) {
         HStack(alignment: .top) {
           VStack(alignment: .leading, spacing: 3) {
-            Text(count.map { $0.formatted(.number) } ?? "未获取")
+            Text(count.map { $0.formatted(.number) } ?? L10n.text("未获取"))
               .font(
                 count == nil
                   ? .system(.title3, design: .rounded).weight(.semibold)
@@ -585,7 +589,8 @@ struct NativeDashboardPage: View {
         }
         Spacer(minLength: 0)
         if added > 0 {
-          NativeAdaptiveBadge("本月 +\(added.formatted(.number))", tint: tint)
+          NativeAdaptiveBadge(
+            L10n.format("本月 +%@", added.formatted(.number)), tint: tint)
         } else {
           Text(L10n.text("本月无新增"))
             .font(.caption2.weight(.medium))
@@ -598,8 +603,9 @@ struct NativeDashboardPage: View {
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(title)
     .accessibilityValue(
-      count.map { "共 \($0.formatted(.number))，本月新增 \(added.formatted(.number))" }
-        ?? "总量暂未获取，本月新增 \(added.formatted(.number))"
+      count.map {
+        L10n.format("共 %@，本月新增 %@", $0.formatted(.number), added.formatted(.number))
+      } ?? L10n.format("总量暂未获取，本月新增 %@", added.formatted(.number))
     )
     .accessibilityIdentifier(accessibilityIdentifier)
   }
@@ -656,7 +662,10 @@ struct NativeDashboardPage: View {
 
   private var recentImportsSummary: some View {
     VStack(alignment: .leading, spacing: 10) {
-      sectionTitle("最近入库", detail: recentImports.isEmpty ? "暂无记录" : "\(recentImports.count) 条")
+      sectionTitle(
+        "最近入库",
+        detail: recentImports.isEmpty
+          ? L10n.text("暂无记录") : L10n.format("%@ 条", "\(recentImports.count)"))
       if recentImports.isEmpty {
         CinematicPanel(padding: 14) {
           Label(L10n.text("近期暂无整理入库记录"), systemImage: "tray")
@@ -731,7 +740,7 @@ struct NativeDashboardPage: View {
       }
       Spacer(minLength: 4)
       NativeAdaptiveBadge(
-        item.status == false ? "失败" : "已入库",
+        L10n.text(item.status == false ? "失败" : "已入库"),
         tint: item.status == false ? NativeTheme.danger : NativeTheme.success
       )
       if showChevron {
@@ -751,7 +760,7 @@ struct NativeDashboardPage: View {
     VStack(alignment: .leading, spacing: 10) {
       sectionTitle(
         "下载器",
-        detail: activeDownloads.isEmpty ? "" : "\(activeDownloads.count) 个任务"
+        detail: activeDownloads.isEmpty ? "" : L10n.format("%@ 个任务", "\(activeDownloads.count)")
       )
       CinematicPanel(padding: 15) {
         VStack(alignment: .leading, spacing: 12) {
@@ -895,7 +904,8 @@ struct NativeDashboardPage: View {
       sectionTitle(
         "后台服务",
         detail: scheduleCoordinator.refreshFailed
-          ? "\(values.count) 项 · 更新失败，显示缓存" : "\(values.count) 项")
+          ? L10n.format("%@ 项 · 更新失败，显示缓存", "\(values.count)")
+          : L10n.format("%@ 项", "\(values.count)"))
       if values.isEmpty {
         CinematicPanel(padding: 14) {
           VStack(alignment: .leading, spacing: 8) {
@@ -919,7 +929,10 @@ struct NativeDashboardPage: View {
                 withAnimation(.easeInOut(duration: 0.2)) { showsAllSchedules.toggle() }
               } label: {
                 HStack(spacing: 6) {
-                  Text(showsAllSchedules ? "收起" : "展开全部 \(ordered.count) 项")
+                  Text(
+                    showsAllSchedules
+                      ? L10n.text("收起")
+                      : L10n.format("展开全部 %@ 项", "\(ordered.count)"))
                   Image(systemName: showsAllSchedules ? "chevron.up" : "chevron.down")
                     .font(.caption2.weight(.semibold))
                 }
@@ -970,7 +983,7 @@ struct NativeDashboardPage: View {
       }
     #endif
     if scheduleCoordinator.refreshFailed {
-      return scheduleCoordinator.schedules == nil ? "更新失败" : "更新失败，显示缓存"
+      return L10n.text(scheduleCoordinator.schedules == nil ? "更新失败" : "更新失败，显示缓存")
     }
     return L10n.text("已更新")
   }
@@ -999,7 +1012,7 @@ struct NativeDashboardPage: View {
         .frame(width: 26, height: 26)
       VStack(alignment: .leading, spacing: 4) {
         HStack(spacing: 6) {
-          Text(service.nameI18n ?? service.name ?? "后台服务")
+          Text(service.nameI18n ?? service.name ?? L10n.text("后台服务"))
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(.primary)
             .lineLimit(1)
@@ -1049,7 +1062,7 @@ struct NativeDashboardPage: View {
         .font(.subheadline)
         .foregroundStyle(.secondary)
         .frame(width: 22)
-      Text(label)
+      Text(L10n.text(label))
         .font(.subheadline)
         .foregroundStyle(.secondary)
       Spacer(minLength: 8)
@@ -1068,7 +1081,7 @@ struct NativeDashboardPage: View {
   private func pluginDashboardCard(_ widget: NativeDashboardPluginWidget) -> some View {
     VStack(alignment: .leading, spacing: 10) {
       if widget.showBorder {
-        sectionTitle(widget.displayTitle, detail: widget.subtitle ?? "插件组件")
+        sectionTitle(widget.displayTitle, detail: widget.subtitle ?? L10n.text("插件组件"))
         CinematicPanel(padding: 14) {
           NativePluginJSONRenderer(session: session, nodes: widget.nodes)
         }
@@ -1088,7 +1101,7 @@ struct NativeDashboardPage: View {
         Label(L10n.text("部分仪表盘数据无法更新"), systemImage: "exclamationmark.triangle.fill")
           .font(.headline)
           .foregroundStyle(NativeTheme.warning)
-        Text(failedSections.formatted(.list(type: .and)))
+        Text(failedSections.map { L10n.text($0) }.formatted(.list(type: .and)))
           .font(.caption)
           .foregroundStyle(.secondary)
         Button(action: refresh) {
@@ -1105,7 +1118,7 @@ struct NativeDashboardPage: View {
   }
 
   private func sectionTitle(_ title: String, detail: String) -> some View {
-    NativeDashboardSectionTitle(title: title, detail: detail)
+    NativeDashboardSectionTitle(title: L10n.text(title), detail: L10n.text(detail))
   }
 
   private var loadingIndicator: some View {
@@ -1459,7 +1472,7 @@ struct NativeDashboardPage: View {
     return (0..<count).map { offset in
       let daysAgo = count - 1 - offset
       let date = cal.date(byAdding: .day, value: -daysAgo, to: Date()) ?? Date()
-      return daysAgo == 0 ? "今天" : formatter.string(from: date)
+      return daysAgo == 0 ? L10n.text("今天") : formatter.string(from: date)
     }
   }
 }
@@ -1730,10 +1743,11 @@ private struct NativeDashboardMemoryContent: View {
         .frame(height: 9)
         HStack(spacing: 12) {
           legendItem(
-            "已用 \(NativeDashboardPage.storageSize(Double(mem.used)))", color: memColor)
+            L10n.format("已用 %@", NativeDashboardPage.storageSize(Double(mem.used))),
+            color: memColor)
           if mem.cached > 0 {
             legendItem(
-              "缓存 \(NativeDashboardPage.storageSize(Double(mem.cached)))",
+              L10n.format("缓存 %@", NativeDashboardPage.storageSize(Double(mem.cached))),
               color: NativeTheme.cyan)
           }
           Spacer()
@@ -1965,6 +1979,8 @@ private struct NativeDashboardStatistics: Decodable, Sendable {
   let tvCountMonthValue: Int?
   let episodeCountMonthValue: Int?
   let musicCountMonthValue: Int?
+  /// 后端本地化指标标签（`metrics[].label`/`label_i18n`/`i18n`），缺失时回退共享词条。
+  let metrics: [NativeDashboardMetric]?
 
   private enum CodingKeys: String, CodingKey {
     case movieCountValue = "movie_count"
@@ -1975,6 +1991,19 @@ private struct NativeDashboardStatistics: Decodable, Sendable {
     case tvCountMonthValue = "tv_count_month"
     case episodeCountMonthValue = "episode_count_month"
     case musicCountMonthValue = "music_count_month"
+    case metrics
+  }
+
+  /// 按指标键匹配后端本地化标签（键名容忍 `movie`/`movie_count` 等变体）。
+  func metricLabel(for key: String) -> String? {
+    guard let metrics else { return nil }
+    let matched =
+      metrics.first { ($0.key ?? "").lowercased().contains(key) }
+      ?? metrics.first { ($0.name ?? "").lowercased().contains(key) }
+    guard let label = matched?.displayLabel,
+      !label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    else { return nil }
+    return label
   }
 
   var movieCount: Int { max(0, movieCountValue ?? 0) }
@@ -1985,6 +2014,24 @@ private struct NativeDashboardStatistics: Decodable, Sendable {
   var tvCountMonth: Int { max(0, tvCountMonthValue ?? 0) }
   var episodeCountMonth: Int { max(0, episodeCountMonthValue ?? 0) }
   var musicCountMonth: Int { max(0, musicCountMonthValue ?? 0) }
+}
+
+/// 仪表盘统计指标的后端本地化标签投影。
+private struct NativeDashboardMetric: Decodable, Sendable {
+  let key: String?
+  let name: String?
+  let label: String?
+  let labelI18n: String?
+  let i18n: String?
+  let nameI18n: String?
+
+  var displayLabel: String? { label ?? labelI18n ?? i18n ?? nameI18n }
+
+  private enum CodingKeys: String, CodingKey {
+    case key, name, label, i18n
+    case labelI18n = "label_i18n"
+    case nameI18n = "name_i18n"
+  }
 }
 
 private struct NativeDashboardStorage: Decodable, Sendable {
@@ -2049,14 +2096,14 @@ private struct NativeDashboardRecentImport: Decodable, Sendable, Identifiable {
 
   var modeLabel: String? {
     switch (mode ?? "").lowercased() {
-    case "link": "硬链接"
-    case "softlink": "软链接"
-    case "copy": "复制"
-    case "move": "移动"
-    case "rclone_copy": "Rclone 复制"
-    case "rclone_move": "Rclone 移动"
+    case "link": L10n.text("硬链接")
+    case "softlink": L10n.text("软链接")
+    case "copy": L10n.text("复制")
+    case "move": L10n.text("移动")
+    case "rclone_copy": L10n.text("Rclone 复制")
+    case "rclone_move": L10n.text("Rclone 移动")
     case "": nil
-    default: mode
+    default: mode.map { L10n.text($0) }
     }
   }
 }
@@ -2068,6 +2115,9 @@ private struct NativeDashboardDownloadTask: Decodable, Sendable, Identifiable {
   let name: String?
   let progress: Double?
   let state: String?
+  /// 后端本地化状态标签（`state_label`/`state_i18n`），优先于本地状态映射。
+  let stateLabel: String?
+  let stateI18n: String?
   let dlspeed: String?
   let leftTime: String?
 
@@ -2085,6 +2135,11 @@ private struct NativeDashboardDownloadTask: Decodable, Sendable, Identifiable {
 
   /// 将下载器原始英文状态翻译为中文展示文案。
   var localizedState: String? {
+    if let label = stateLabel ?? stateI18n,
+      !label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    {
+      return label
+    }
     guard let raw = state?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty else {
       return nil
     }
@@ -2124,6 +2179,8 @@ private struct NativeDashboardDownloadTask: Decodable, Sendable, Identifiable {
 
   private enum CodingKeys: String, CodingKey {
     case hash, title, name, progress, state, dlspeed
+    case stateLabel = "state_label"
+    case stateI18n = "state_i18n"
     case leftTime = "left_time"
   }
 }
@@ -2212,9 +2269,10 @@ struct NativeDashboardSchedule: Decodable, Sendable {
   var summary: String {
     if isRunning {
       return progressDetail?.textI18n ?? progressDetail?.text ?? progressTextI18n ?? progressText
-        ?? statusI18n ?? status ?? "正在运行"
+        ?? statusI18n ?? status.map { L10n.text($0) } ?? L10n.text("正在运行")
     }
-    return nextRunI18n ?? nextRun ?? statusI18n ?? status ?? "等待下次运行"
+    return nextRunI18n ?? nextRun ?? statusI18n ?? status.map { L10n.text($0) }
+      ?? L10n.text("等待下次运行")
   }
 
   struct ProgressDetail: Decodable, Sendable {
@@ -2310,7 +2368,7 @@ private struct NativeDashboardWidgetConfig: Identifiable, Codable, Equatable, Se
   var symbol: String
   var enabled: Bool
 
-  static let defaults: [NativeDashboardWidgetConfig] = [
+  static var defaults: [NativeDashboardWidgetConfig] { [
     NativeDashboardWidgetConfig(
       id: "communityMedals", title: L10n.text("社区勋章"), symbol: "medal.fill", enabled: true),
     NativeDashboardWidgetConfig(
@@ -2333,7 +2391,8 @@ private struct NativeDashboardWidgetConfig: Identifiable, Codable, Equatable, Se
       id: "schedules", title: L10n.text("后台服务"), symbol: "clock.arrow.2.circlepath", enabled: true),
     NativeDashboardWidgetConfig(
       id: "systemInfo", title: L10n.text("系统信息"), symbol: "info.circle", enabled: false),
-  ]
+    ]
+  }
 
   /// 仅恢复本次可用的组件，避免旧编排重新引入无法渲染的卡片。
   static func merged(
