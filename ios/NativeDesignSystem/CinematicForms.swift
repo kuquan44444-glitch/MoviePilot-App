@@ -1,3 +1,4 @@
+import MoviePilotCore
 import SwiftUI
 
 /// Cinematic 表单的原生分组行；输入控件保留自身焦点、辅助功能与自动填充语义。

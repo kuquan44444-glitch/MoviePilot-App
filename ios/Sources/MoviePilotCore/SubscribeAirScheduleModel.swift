@@ -24,6 +24,17 @@ public struct SubscribeAirProjection: Equatable, Sendable {
   public let relativeText: String?
   /// 合并朗读文案。
   public let accessibilityText: String
+
+  public init(
+    phase: SubscribeAirPhase, episode: Int?, title: String, relativeText: String?,
+    accessibilityText: String
+  ) {
+    self.phase = phase
+    self.episode = episode
+    self.title = title
+    self.relativeText = relativeText
+    self.accessibilityText = accessibilityText
+  }
 }
 
 /// 订阅上线时间计算：目标集定位、日期解析、阶段分类与中文文案生成，均与 UI 无关以便单测。

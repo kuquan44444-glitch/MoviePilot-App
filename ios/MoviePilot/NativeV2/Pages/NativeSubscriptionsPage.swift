@@ -1541,7 +1541,7 @@ private struct NativeSubscribeItem: Decodable, Sendable, Identifiable {
   ) -> String? {
     for key in keys {
       if let value = try? container.decodeIfPresent(String.self, forKey: key),
-        let value, !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
       {
         return value
       }

@@ -471,16 +471,15 @@ struct NativeCalendarPage: View {
 
   /// 中文单字星期标签，适配单行 7 日 + 左右周切换按钮布局。
   private static func weekdayShort(_ weekday: Int) -> String {
-    L10n.text(
-      switch weekday {
-      case 1: L10n.text("日")
-      case 2: L10n.text("一")
-      case 3: L10n.text("二")
-      case 4: L10n.text("三")
-      case 5: L10n.text("四")
-      case 6: L10n.text("五")
-      default: L10n.text("六")
-      })
+    switch weekday {
+    case 1: L10n.text("日")
+    case 2: L10n.text("一")
+    case 3: L10n.text("二")
+    case 4: L10n.text("三")
+    case 5: L10n.text("四")
+    case 6: L10n.text("五")
+    default: L10n.text("六")
+    }
   }
 }
 
