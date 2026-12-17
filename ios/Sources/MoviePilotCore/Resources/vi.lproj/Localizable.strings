@@ -59,6 +59,7 @@
 "Media3 原生" = "Media3 gốc";
 "MoviePilot 实例配置" = "Cấu hình máy chủ MoviePilot";
 "MoviePilot 小组件" = "Widget MoviePilot";
+"MoviePilot 服务器" = "Máy chủ MoviePilot";
 "MoviePilot 服务地址" = "Địa chỉ máy chủ MoviePilot";
 "MoviePilot 正在准备页面" = "MoviePilot đang chuẩn bị trang";
 "MoviePilot 状态" = "Trạng thái MoviePilot";
@@ -109,6 +110,7 @@
 "下载器" = "Trình tải";
 "下载器「%@」暂无活动种子，可右上角切换为全部下载器。" = "Trình tải “%@” hiện không có torrent đang hoạt động; có thể chuyển sang tất cả trình tải ở góc trên bên phải.";
 "下载器分类" = "Danh mục trình tải";
+"下载器列表暂不可用" = "Danh sách trình tải hiện không khả dụng";
 "下载器路径" = "Đường dẫn trình tải";
 "下载未完成" = "Tải xuống chưa hoàn tất";
 "下载状态" = "Trạng thái tải xuống";
@@ -136,6 +138,7 @@
 "主题与外观" = "Chủ đề và giao diện";
 "五段顺序：分、时、日、月、周。" = "Năm trường theo thứ tự: phút, giờ, ngày, tháng, thứ trong tuần.";
 "人物" = "Nhân vật";
+"人物简介" = "Tiểu sử nhân vật";
 "仅 qBittorrent 支持" = "Chỉ qBittorrent hỗ trợ";
 "仅全能增强内核支持视频强制软解，系统原生内核仅支持硬解或音频软解" = "Chỉ nhân phát tăng cường toàn năng mới hỗ trợ giải mã video bằng phần mềm; nhân gốc của hệ thống chỉ hỗ trợ giải mã video bằng phần cứng hoặc giải mã âm thanh bằng phần mềm";
 "仅删除历史记录" = "Chỉ xóa lịch sử";
@@ -149,11 +152,13 @@
 "从队列移除" = "Xóa khỏi hàng đợi";
 "代理 · 性能与日志" = "Proxy · hiệu năng và nhật ký";
 "代理配置" = "Cấu hình proxy";
+"以下消息尚未确认保存" = "Các tin nhắn bên dưới chưa được xác nhận đã lưu";
 "任务" = "Tác vụ";
 "任务已提交到服务器，完成后由 MoviePilot 通知。" = "Tác vụ đã được gửi tới máy chủ; MoviePilot sẽ thông báo khi hoàn tất.";
 "任务状态" = "Trạng thái tác vụ";
 "任务设置" = "Cài đặt tác vụ";
 "任务设置已保存" = "Đã lưu cài đặt tác vụ";
+"优先级规则组" = "Nhóm quy tắc ưu tiên";
 "位成员" = "thành viên";
 "体积从大到小" = "Dung lượng từ lớn đến nhỏ";
 "你的媒体世界，随时连接。" = "Thế giới media của bạn, luôn sẵn sàng kết nối.";
@@ -171,6 +176,7 @@
 "保存位置" = "Vị trí lưu";
 "保存位置与分类" = "Vị trí lưu và danh mục";
 "保存偏移到服务端" = "Lưu độ lệch lên máy chủ";
+"保存名称" = "Lưu tên";
 "保存密码" = "Lưu mật khẩu";
 "保存模块顺序失败，请稍后重试。" = "Không lưu được thứ tự mô-đun. Hãy thử lại sau.";
 "保存结果未确认，修改已保留。" = "Chưa xác nhận được kết quả lưu; thay đổi của bạn vẫn được giữ.";
@@ -223,6 +229,7 @@
 "分享率上限" = "Giới hạn tỷ lệ chia sẻ";
 "分享者：%@" = "Người chia sẻ: %@";
 "分类" = "Danh mục";
+"分类已失效或不唯一，请重新选择" = "Danh mục không còn hợp lệ hoặc không duy nhất, vui lòng chọn lại";
 "分类探索" = "Khám phá theo danh mục";
 "分类浏览" = "Duyệt theo danh mục";
 "分类：%@" = "Danh mục: %@";
@@ -290,6 +297,8 @@
 "刷新账号状态" = "Làm mới trạng thái tài khoản";
 "前进 10 秒" = "Tua tới 10 giây";
 "剧情" = "Chính kịch";
+"剧情简介" = "Tóm tắt nội dung";
+"剧集分季" = "Các mùa phim";
 "剧集组 ID" = "ID nhóm tập";
 "剧集订阅" = "Đăng ký theo dõi phim truyền hình";
 "剧集识别参数（可选）" = "Thông số nhận diện tập phim (không bắt buộc)";
@@ -303,9 +312,11 @@
 "动漫" = "Anime";
 "动画" = "Hoạt hình";
 "助手" = "Trợ lý";
+"匹配条件" = "Điều kiện khớp";
 "匹配此字段的全部值" = "Khớp mọi giá trị của trường này";
 "单曲" = "Bài hát đơn";
 "单曲 (recording)" = "Bài hát đơn (recording)";
+"卸载" = "Gỡ cài đặt";
 "历史" = "Lịch sử";
 "历史记录 #%d" = "Bản ghi lịch sử #%d";
 "原名" = "Tên gốc";
@@ -318,6 +329,7 @@
 "取消" = "Hủy";
 "取消全选" = "Bỏ chọn tất cả";
 "取消授权" = "Hủy cấp quyền";
+"取消订阅" = "Hủy đăng ký theo dõi";
 "只在点击“保存”后提交" = "Chỉ gửi sau khi nhấn “Lưu”";
 "可下拉刷新或切换其他存储目录浏览。" = "Có thể kéo xuống để làm mới hoặc chuyển sang thư mục lưu trữ khác để duyệt.";
 "可修改或清空搜索内容。" = "Có thể sửa hoặc xóa nội dung tìm kiếm.";
@@ -417,6 +429,7 @@
 "如 part1（可选）" = "Ví dụ: part1 (không bắt buộc)";
 "如 {ep}（可选）" = "Ví dụ: {ep} (không bắt buộc)";
 "媒体" = "Media";
+"媒体信息" = "Thông tin media";
 "媒体分类" = "Danh mục media";
 "媒体库" = "Thư viện media";
 "媒体库统计" = "Thống kê thư viện media";
@@ -440,6 +453,7 @@
 "字段表达式" = "Biểu thức trường";
 "存储媒体" = "Media trong bộ lưu trữ";
 "存储空间" = "Không gian lưu trữ";
+"存储类型" = "Loại lưu trữ";
 "存储选项加载失败，请关闭后重试。" = "Không tải được tùy chọn lưu trữ. Hãy đóng rồi thử lại.";
 "季集" = "Mùa / tập";
 "完成" = "Hoàn tất";
@@ -551,6 +565,7 @@
 "已生效" = "Đã có hiệu lực";
 "已用" = "Đã dùng";
 "已用 %@" = "Đã dùng %@";
+"已用 / 总容量" = "Đã dùng / tổng dung lượng";
 "已登录" = "Đã đăng nhập";
 "已看完" = "Đã xem hết";
 "已确认保存位置" = "Đã xác nhận vị trí lưu";
@@ -610,6 +625,7 @@
 "当前安装已解除绑定。" = "Bản cài đặt hiện tại đã hủy ghép nối.";
 "当前安装的共享区域不可用，请检查安装或续签后重试。" = "Vùng chia sẻ của bản cài đặt hiện tại không khả dụng. Hãy kiểm tra bản cài đặt hoặc ký lại rồi thử lại.";
 "当前实例尚未启用原生通行密钥。" = "Máy chủ hiện tại chưa bật passkey gốc.";
+"当前工作流还没有节点" = "Quy trình làm việc hiện tại chưa có nút nào";
 "当前已是最新版本（v%@）" = "Hiện đã là phiên bản mới nhất (v%@)";
 "当前播放" = "Đang phát";
 "当前整理队列为空" = "Hàng đợi sắp xếp hiện đang trống";
@@ -751,7 +767,9 @@
 "搜索片名或路径" = "Tìm tên phim hoặc đường dẫn";
 "搜索社区分享" = "Tìm chia sẻ cộng đồng";
 "搜索社区分享…" = "Tìm chia sẻ cộng đồng…";
+"搜索资源" = "Tìm kiếm tài nguyên";
 "播放" = "Phát";
+"播放信息" = "Thông tin phát";
 "播放偏好" = "Tùy chọn phát";
 "播放内核" = "Nhân phát";
 "播放内核与解码" = "Nhân phát và giải mã";
@@ -907,12 +925,14 @@
 "暂停任务" = "Tạm dừng tác vụ";
 "暂无内容" = "Tạm thời chưa có nội dung";
 "暂无匹配的整理记录" = "Tạm thời chưa có bản ghi sắp xếp khớp";
+"暂无匹配的社区工作流" = "Chưa có quy trình làm việc cộng đồng nào phù hợp";
 "暂无匹配的订阅分享" = "Tạm thời chưa có chia sẻ đăng ký theo dõi khớp";
 "暂无同名 LRC 歌词" = "Tạm thời chưa có lời LRC cùng tên";
 "暂无图表数据" = "Tạm thời chưa có dữ liệu biểu đồ";
 "暂无已启用的媒体服务器" = "Tạm thời chưa có máy chủ media nào đã bật";
 "暂无已安装插件" = "Tạm thời chưa có plugin đã cài đặt";
 "暂无推荐内容" = "Tạm thời chưa có nội dung gợi ý";
+"暂无本季分集明细" = "Chưa có chi tiết tập phim của mùa này";
 "暂无热门推荐" = "Tạm thời chưa có gợi ý phổ biến";
 "暂无热门订阅数据" = "Tạm thời chưa có dữ liệu đăng ký theo dõi phổ biến";
 "暂时无法开启画中画，请等待视频开始播放后重试。" = "Tạm thời không bật được hình trong hình. Hãy chờ video bắt đầu phát rồi thử lại.";
@@ -933,6 +953,7 @@
 "暂时无法连接" = "Tạm thời không kết nối được";
 "暖阳琥珀" = "Hổ phách nắng ấm";
 "曜石玫瑰" = "Hồng hắc diện thạch";
+"曲目列表" = "Danh sách bài hát";
 "曲目对齐方式" = "Cách căn khớp bản nhạc";
 "更多" = "Thêm";
 "更多播放选项" = "Thêm tùy chọn phát";
@@ -1005,6 +1026,8 @@
 "本地播放" = "Phát cục bộ";
 "本地缓存清理" = "Dọn bộ nhớ đệm cục bộ";
 "本地运行时加载插件失败" = "Môi trường chạy cục bộ tải plugin thất bại";
+"本季剧集" = "Các tập mùa này";
+"本季简介" = "Giới thiệu mùa này";
 "本机媒体" = "Media trên thiết bị này";
 "本机推送通知" = "Thông báo đẩy trên thiết bị này";
 "本机资料" = "Hồ sơ trên thiết bị này";
@@ -1017,6 +1040,7 @@
 "查看影视详情" = "Xem chi tiết phim";
 "查看更多%@" = "Xem thêm %@";
 "查看服务概览、下载、近期入库与订阅。" = "Xem tổng quan dịch vụ, tải xuống, nội dung mới vào thư viện và đăng ký theo dõi.";
+"查看订阅文件详情" = "Xem chi tiết file đăng ký theo dõi";
 "查看详情" = "Xem chi tiết";
 "标准" = "Tiêu chuẩn";
 "标准分层" = "Phân lớp tiêu chuẩn";
@@ -1043,6 +1067,7 @@
 "正在保存…" = "Đang lưu…";
 "正在准备批量重命名…" = "Đang chuẩn bị đổi tên hàng loạt…";
 "正在加载…" = "Đang tải…";
+"正在加载媒体服务器同步状态…" = "Đang tải trạng thái đồng bộ máy chủ media…";
 "正在匹配弹幕…" = "Đang khớp bình luận chạy…";
 "正在匹配目标目录配置…" = "Đang khớp cấu hình thư mục đích…";
 "正在启动本地插件运行时…" = "Đang khởi động môi trường chạy plugin cục bộ…";
@@ -1064,6 +1089,7 @@
 "正在识别影片信息…" = "Đang nhận diện thông tin phim…";
 "正在读取…" = "Đang đọc…";
 "正在读取当前任务设置…" = "Đang đọc cài đặt tác vụ hiện tại…";
+"正在读取服务端更新状态…" = "Đang đọc trạng thái cập nhật phía máy chủ…";
 "正在读取歌词…" = "Đang đọc lời bài hát…";
 "正在读取通知绑定…" = "Đang đọc ghép nối thông báo…";
 "正在载入发现内容…" = "Đang tải nội dung Khám phá…";
@@ -1101,6 +1127,7 @@
 "测试连接" = "Kiểm tra kết nối";
 "测试通知" = "Thông báo thử";
 "测试通知已发送到手机通知栏" = "Đã gửi thông báo thử tới thanh thông báo điện thoại";
+"测速" = "Kiểm tra tốc độ";
 "浏览与安装社区扩展" = "Duyệt và cài tiện ích mở rộng cộng đồng";
 "海报" = "Poster";
 "海报加载中" = "Đang tải poster";
@@ -1110,6 +1137,7 @@
 "深海极光" = "Cực quang biển sâu";
 "深海蓝调" = "Xanh biển sâu";
 "深色" = "Tối";
+"深色画布切换纯黑 #000000，极致对比与省电" = "Nền tối chuyển sang đen tuyền #000000, tương phản tối đa và tiết kiệm pin";
 "添加 SMB" = "Thêm SMB";
 "添加共享" = "Thêm thư mục chia sẻ";
 "添加到整理队列" = "Thêm vào hàng đợi sắp xếp";
@@ -1137,6 +1165,7 @@
 "源：%@" = "Nguồn: %@";
 "滚动弹幕" = "Bình luận chạy cuộn";
 "滚动速度" = "Tốc độ cuộn";
+"演职员" = "Diễn viên và đoàn làm phim";
 "点击失败项左侧的叉号可单独重试。" = "Nhấn dấu chéo bên trái mục thất bại để thử lại riêng.";
 "点击搜索片名" = "Nhấn để tìm tên phim";
 "点击项目切换选中" = "Nhấn vào mục để chuyển chọn/bỏ chọn";
@@ -1222,6 +1251,7 @@
 "确认执行来源分类" = "Xác nhận thực thi phân loại theo nguồn";
 "确认执行来源归类？" = "Xác nhận thực thi phân loại theo nguồn?";
 "确认重命名 (%d)" = "Xác nhận đổi tên (%d)";
+"确认重置" = "Xác nhận đặt lại";
 "社区分享" = "Chia sẻ cộng đồng";
 "社区勋章" = "Huy chương cộng đồng";
 "离线，点击重试" = "Ngoại tuyến, nhấn để thử lại";
@@ -1253,6 +1283,7 @@
 "管理员" = "Quản trị viên";
 "管理员已创建，请登录。" = "Đã tạo quản trị viên. Hãy đăng nhập.";
 "管理当前账号的登录密钥" = "Quản lý khóa đăng nhập của tài khoản hiện tại";
+"类似作品" = "Tác phẩm tương tự";
 "类别" = "Danh mục";
 "类型" = "Loại";
 "类型过滤" = "Lọc theo loại";
@@ -1332,6 +1363,7 @@
 "自适应" = "Tự thích ứng";
 "自适应原画" = "Chất lượng gốc tự thích ứng";
 "至：%@" = "Đến: %@";
+"艺人简介" = "Giới thiệu nghệ sĩ";
 "若服务部署在 Cloudflare Access 后可先完成 OAuth 授权" = "Nếu dịch vụ triển khai sau Cloudflare Access, có thể hoàn tất cấp quyền OAuth trước";
 "范围" = "Phạm vi";
 "莓果微醺" = "Quả mọng say nhẹ";
@@ -1345,10 +1377,12 @@
 "西部" = "Miền Tây";
 "覆盖历史记录对应的目标文件" = "Ghi đè file đích tương ứng với lịch sử";
 "覆盖历史记录重新整理" = "Ghi đè lịch sử và sắp xếp lại";
+"规则名称" = "Tên quy tắc";
 "视频" = "Video";
 "视频/音频编码" = "Bộ mã hóa/giải mã video/âm thanh";
 "视频画面" = "Hình ảnh video";
 "解码模式" = "Chế độ giải mã";
+"解绑" = "Hủy liên kết";
 "解绑恢复自动匹配" = "Hủy liên kết và khôi phục tự khớp";
 "解绑账号" = "Hủy liên kết tài khoản";
 "解除本机及配对网页绑定" = "Hủy ghép nối thiết bị này và trang web đã ghép";
@@ -1558,16 +1592,19 @@
 "重新载入" = "Tải lại";
 "重新进行 Cloudflare Access 认证" = "Xác thực Cloudflare Access lại";
 "重新连接" = "Kết nối lại";
+"重置" = "Đặt lại";
 "重试" = "Thử lại";
 "重试分类预览" = "Thử lại xem trước phân loại";
 "重试加载插件卡片" = "Thử lại tải thẻ plugin";
 "重试执行分类" = "Thử lại thực thi phân loại";
 "重试未成功的设置" = "Thử lại cài đặt chưa thành công";
+"重试读取" = "Thử đọc lại";
 "重试读取设置" = "Thử lại đọc cài đặt";
 "重试连接" = "Thử lại kết nối";
 "鉴权方式" = "Cách xác thực";
 "铺满" = "Phủ đầy";
 "铺满裁剪" = "Phủ đầy và cắt";
+"链接" = "Liên kết";
 "锁屏后台保活" = "Giữ chạy nền khi khóa màn hình";
 "锁屏或退后台时以常驻通知持续同步消息，尽力维持后台 30 秒轮询，仍受系统限制" = "Khi khóa màn hình hoặc chuyển xuống nền, dùng thông báo thường trực để liên tục đồng bộ tin nhắn, cố duy trì thăm dò nền 30 giây, vẫn chịu giới hạn hệ thống";
 "长按主屏幕空白处，选择“编辑”→“添加小组件”，搜索 MoviePilot。锁屏可在自定中添加；向右滑到今天视图，也可添加。编辑小组件可选择服务和内容。" = "Nhấn giữ chỗ trống trên màn hình chính, chọn “Sửa” → “Thêm widget”, tìm MoviePilot. Màn hình khóa có thể thêm trong tùy chỉnh; vuốt phải tới chế độ xem Hôm nay cũng có thể thêm. Sửa widget để chọn dịch vụ và nội dung.";
@@ -1631,5 +1668,7 @@
 "默认头像" = "Ảnh đại diện mặc định";
 "默认字体" = "Phông chữ mặc định";
 "默认数据源" = "Nguồn dữ liệu mặc định";
+"默认订阅规则" = "Quy tắc đăng ký theo dõi mặc định";
 "默认调用外部播放器" = "Mặc định gọi trình phát ngoài";
 "默认顺序" = "Thứ tự mặc định";
+"默认（系统设置）" = "Mặc định (cài đặt hệ thống)";

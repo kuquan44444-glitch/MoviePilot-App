@@ -9804,6 +9804,240 @@
       "zh-Hant": "載入上一頁",
       "en": "Load previous page",
       "vi": "Tải trang trước"
+    },
+    "取消订阅": {
+      "zh-Hans": "取消订阅",
+      "zh-Hant": "取消訂閱",
+      "en": "Cancel subscription",
+      "vi": "Hủy đăng ký theo dõi"
+    },
+    "MoviePilot 服务器": {
+      "zh-Hans": "MoviePilot 服务器",
+      "zh-Hant": "MoviePilot 伺服器",
+      "en": "MoviePilot server",
+      "vi": "Máy chủ MoviePilot"
+    },
+    "剧情简介": {
+      "zh-Hans": "剧情简介",
+      "zh-Hant": "劇情簡介",
+      "en": "Synopsis",
+      "vi": "Tóm tắt nội dung"
+    },
+    "演职员": {
+      "zh-Hans": "演职员",
+      "zh-Hant": "演職員",
+      "en": "Cast & crew",
+      "vi": "Diễn viên và đoàn làm phim"
+    },
+    "优先级规则组": {
+      "zh-Hans": "优先级规则组",
+      "zh-Hant": "優先順序規則組",
+      "en": "Priority rule group",
+      "vi": "Nhóm quy tắc ưu tiên"
+    },
+    "重置": {
+      "zh-Hans": "重置",
+      "zh-Hant": "重設",
+      "en": "Reset",
+      "vi": "Đặt lại"
+    },
+    "人物简介": {
+      "zh-Hans": "人物简介",
+      "zh-Hant": "人物簡介",
+      "en": "Biography",
+      "vi": "Tiểu sử nhân vật"
+    },
+    "搜索资源": {
+      "zh-Hans": "搜索资源",
+      "zh-Hant": "搜尋資源",
+      "en": "Search resources",
+      "vi": "Tìm kiếm tài nguyên"
+    },
+    "曲目列表": {
+      "zh-Hans": "曲目列表",
+      "zh-Hant": "曲目清單",
+      "en": "Track list",
+      "vi": "Danh sách bài hát"
+    },
+    "正在加载媒体服务器同步状态…": {
+      "zh-Hans": "正在加载媒体服务器同步状态…",
+      "zh-Hant": "正在載入媒體伺服器同步狀態…",
+      "en": "Loading media server sync status…",
+      "vi": "Đang tải trạng thái đồng bộ máy chủ media…"
+    },
+    "保存名称": {
+      "zh-Hans": "保存名称",
+      "zh-Hant": "儲存名稱",
+      "en": "Save name",
+      "vi": "Lưu tên"
+    },
+    "播放信息": {
+      "zh-Hans": "播放信息",
+      "zh-Hant": "播放資訊",
+      "en": "Playback info",
+      "vi": "Thông tin phát"
+    },
+    "确认重置": {
+      "zh-Hans": "确认重置",
+      "zh-Hant": "確認重設",
+      "en": "Confirm reset",
+      "vi": "Xác nhận đặt lại"
+    },
+    "以下消息尚未确认保存": {
+      "zh-Hans": "以下消息尚未确认保存",
+      "zh-Hant": "以下訊息尚未確認儲存",
+      "en": "The messages below haven't been confirmed as saved",
+      "vi": "Các tin nhắn bên dưới chưa được xác nhận đã lưu"
+    },
+    "深色画布切换纯黑 #000000，极致对比与省电": {
+      "zh-Hans": "深色画布切换纯黑 #000000，极致对比与省电",
+      "zh-Hant": "深色畫布切換為純黑 #000000，極致對比且省電",
+      "en": "Dark canvas switches to pure black #000000 for maximum contrast and power saving",
+      "vi": "Nền tối chuyển sang đen tuyền #000000, tương phản tối đa và tiết kiệm pin"
+    },
+    "规则名称": {
+      "zh-Hans": "规则名称",
+      "zh-Hant": "規則名稱",
+      "en": "Rule name",
+      "vi": "Tên quy tắc"
+    },
+    "匹配条件": {
+      "zh-Hans": "匹配条件",
+      "zh-Hant": "比對條件",
+      "en": "Matching conditions",
+      "vi": "Điều kiện khớp"
+    },
+    "已用 / 总容量": {
+      "zh-Hans": "已用 / 总容量",
+      "zh-Hant": "已用 / 總容量",
+      "en": "Used / total capacity",
+      "vi": "Đã dùng / tổng dung lượng"
+    },
+    "测速": {
+      "zh-Hans": "测速",
+      "zh-Hant": "測速",
+      "en": "Speed test",
+      "vi": "Kiểm tra tốc độ"
+    },
+    "剧集分季": {
+      "zh-Hans": "剧集分季",
+      "zh-Hant": "劇集分季",
+      "en": "Seasons",
+      "vi": "Các mùa phim"
+    },
+    "本季简介": {
+      "zh-Hans": "本季简介",
+      "zh-Hant": "本季簡介",
+      "en": "Season synopsis",
+      "vi": "Giới thiệu mùa này"
+    },
+    "本季剧集": {
+      "zh-Hans": "本季剧集",
+      "zh-Hant": "本季劇集",
+      "en": "Episodes this season",
+      "vi": "Các tập mùa này"
+    },
+    "暂无本季分集明细": {
+      "zh-Hans": "暂无本季分集明细",
+      "zh-Hant": "暫無本季分集明細",
+      "en": "No episode details for this season yet",
+      "vi": "Chưa có chi tiết tập phim của mùa này"
+    },
+    "类似作品": {
+      "zh-Hans": "类似作品",
+      "zh-Hant": "類似作品",
+      "en": "Similar titles",
+      "vi": "Tác phẩm tương tự"
+    },
+    "链接": {
+      "zh-Hans": "链接",
+      "zh-Hant": "連結",
+      "en": "Links",
+      "vi": "Liên kết"
+    },
+    "媒体信息": {
+      "zh-Hans": "媒体信息",
+      "zh-Hant": "媒體資訊",
+      "en": "Media info",
+      "vi": "Thông tin media"
+    },
+    "艺人简介": {
+      "zh-Hans": "艺人简介",
+      "zh-Hant": "藝人簡介",
+      "en": "Artist bio",
+      "vi": "Giới thiệu nghệ sĩ"
+    },
+    "默认（系统设置）": {
+      "zh-Hans": "默认（系统设置）",
+      "zh-Hant": "預設（系統設定）",
+      "en": "Default (system setting)",
+      "vi": "Mặc định (cài đặt hệ thống)"
+    },
+    "默认订阅规则": {
+      "zh-Hans": "默认订阅规则",
+      "zh-Hant": "預設訂閱規則",
+      "en": "Default subscription rules",
+      "vi": "Quy tắc đăng ký theo dõi mặc định"
+    },
+    "下载器列表暂不可用": {
+      "zh-Hans": "下载器列表暂不可用",
+      "zh-Hant": "下載器清單暫時無法使用",
+      "en": "Downloader list is currently unavailable",
+      "vi": "Danh sách trình tải hiện không khả dụng"
+    },
+    "存储类型": {
+      "zh-Hans": "存储类型",
+      "zh-Hant": "儲存類型",
+      "en": "Storage type",
+      "vi": "Loại lưu trữ"
+    },
+    "查看订阅文件详情": {
+      "zh-Hans": "查看订阅文件详情",
+      "zh-Hant": "查看訂閱檔案詳情",
+      "en": "View subscription file details",
+      "vi": "Xem chi tiết file đăng ký theo dõi"
+    },
+    "分类已失效或不唯一，请重新选择": {
+      "zh-Hans": "分类已失效或不唯一，请重新选择",
+      "zh-Hant": "分類已失效或不唯一，請重新選擇",
+      "en": "The category is invalid or not unique. Please select again",
+      "vi": "Danh mục không còn hợp lệ hoặc không duy nhất, vui lòng chọn lại"
+    },
+    "正在读取服务端更新状态…": {
+      "zh-Hans": "正在读取服务端更新状态…",
+      "zh-Hant": "正在讀取伺服器端更新狀態…",
+      "en": "Reading server update status…",
+      "vi": "Đang đọc trạng thái cập nhật phía máy chủ…"
+    },
+    "当前工作流还没有节点": {
+      "zh-Hans": "当前工作流还没有节点",
+      "zh-Hant": "目前工作流程還沒有節點",
+      "en": "This workflow has no nodes yet",
+      "vi": "Quy trình làm việc hiện tại chưa có nút nào"
+    },
+    "暂无匹配的社区工作流": {
+      "zh-Hans": "暂无匹配的社区工作流",
+      "zh-Hant": "暫無符合的社群工作流程",
+      "en": "No matching community workflows",
+      "vi": "Chưa có quy trình làm việc cộng đồng nào phù hợp"
+    },
+    "重试读取": {
+      "zh-Hans": "重试读取",
+      "zh-Hant": "重試讀取",
+      "en": "Retry loading",
+      "vi": "Thử đọc lại"
+    },
+    "卸载": {
+      "zh-Hans": "卸载",
+      "zh-Hant": "解除安裝",
+      "en": "Uninstall",
+      "vi": "Gỡ cài đặt"
+    },
+    "解绑": {
+      "zh-Hans": "解绑",
+      "zh-Hant": "解除綁定",
+      "en": "Unbind",
+      "vi": "Hủy liên kết"
     }
   }
 }

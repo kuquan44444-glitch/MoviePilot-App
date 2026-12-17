@@ -59,6 +59,7 @@
 "Media3 原生" = "Media3 Native";
 "MoviePilot 实例配置" = "MoviePilot instance settings";
 "MoviePilot 小组件" = "MoviePilot widgets";
+"MoviePilot 服务器" = "MoviePilot server";
 "MoviePilot 服务地址" = "MoviePilot server address";
 "MoviePilot 正在准备页面" = "MoviePilot is preparing the page";
 "MoviePilot 状态" = "MoviePilot status";
@@ -109,6 +110,7 @@
 "下载器" = "Downloaders";
 "下载器「%@」暂无活动种子，可右上角切换为全部下载器。" = "No active torrents in “%@”. To check other clients, choose All download clients.";
 "下载器分类" = "Download client category";
+"下载器列表暂不可用" = "Downloader list is currently unavailable";
 "下载器路径" = "Download client path";
 "下载未完成" = "Download incomplete";
 "下载状态" = "Download status";
@@ -136,6 +138,7 @@
 "主题与外观" = "Theme & Appearance";
 "五段顺序：分、时、日、月、周。" = "Five fields: minute, hour, day, month, weekday.";
 "人物" = "People";
+"人物简介" = "Biography";
 "仅 qBittorrent 支持" = "qBittorrent only";
 "仅全能增强内核支持视频强制软解，系统原生内核仅支持硬解或音频软解" = "Only the enhanced engine supports forced software video decoding; the system native engine supports hardware decoding or software audio decoding";
 "仅删除历史记录" = "Delete record only";
@@ -149,11 +152,13 @@
 "从队列移除" = "Remove from queue";
 "代理 · 性能与日志" = "Proxy, performance and logs";
 "代理配置" = "Proxy settings";
+"以下消息尚未确认保存" = "The messages below haven't been confirmed as saved";
 "任务" = "Task";
 "任务已提交到服务器，完成后由 MoviePilot 通知。" = "MoviePilot will notify you when the task is complete.";
 "任务状态" = "Task status";
 "任务设置" = "Task settings";
 "任务设置已保存" = "Task settings saved";
+"优先级规则组" = "Priority rule group";
 "位成员" = "Members";
 "体积从大到小" = "Largest first";
 "你的媒体世界，随时连接。" = "Your media world, always connected.";
@@ -171,6 +176,7 @@
 "保存位置" = "Save location";
 "保存位置与分类" = "Location and category";
 "保存偏移到服务端" = "Save Offset to Server";
+"保存名称" = "Save name";
 "保存密码" = "Save password";
 "保存模块顺序失败，请稍后重试。" = "Could not save the module order. Try again later.";
 "保存结果未确认，修改已保留。" = "Save wasn’t confirmed. Your changes are kept.";
@@ -223,6 +229,7 @@
 "分享率上限" = "Ratio limit";
 "分享者：%@" = "Shared by %@";
 "分类" = "Category";
+"分类已失效或不唯一，请重新选择" = "The category is invalid or not unique. Please select again";
 "分类探索" = "Explore Categories";
 "分类浏览" = "Browse by category";
 "分类：%@" = "Category: %@";
@@ -290,6 +297,8 @@
 "刷新账号状态" = "Refresh Account";
 "前进 10 秒" = "Forward 10 seconds";
 "剧情" = "Drama";
+"剧情简介" = "Synopsis";
+"剧集分季" = "Seasons";
 "剧集组 ID" = "Episode group ID";
 "剧集订阅" = "TV subscriptions";
 "剧集识别参数（可选）" = "Episode recognition (optional)";
@@ -303,9 +312,11 @@
 "动漫" = "Animation";
 "动画" = "Animation";
 "助手" = "Assistant";
+"匹配条件" = "Matching conditions";
 "匹配此字段的全部值" = "Match every value in this field";
 "单曲" = "Recording";
 "单曲 (recording)" = "Recording";
+"卸载" = "Uninstall";
 "历史" = "History";
 "历史记录 #%d" = "History record #%d";
 "原名" = "Original title";
@@ -318,6 +329,7 @@
 "取消" = "Cancel";
 "取消全选" = "Deselect all";
 "取消授权" = "Cancel authorization";
+"取消订阅" = "Cancel subscription";
 "只在点击“保存”后提交" = "Changes apply when you tap Save.";
 "可下拉刷新或切换其他存储目录浏览。" = "Pull to refresh or switch to another storage location.";
 "可修改或清空搜索内容。" = "Change or clear your search.";
@@ -417,6 +429,7 @@
 "如 part1（可选）" = "e.g. part1 (optional)";
 "如 {ep}（可选）" = "e.g. {ep} (optional)";
 "媒体" = "Media";
+"媒体信息" = "Media info";
 "媒体分类" = "Media category";
 "媒体库" = "Library";
 "媒体库统计" = "Library statistics";
@@ -440,6 +453,7 @@
 "字段表达式" = "Field expression";
 "存储媒体" = "Media from storage";
 "存储空间" = "Storage space";
+"存储类型" = "Storage type";
 "存储选项加载失败，请关闭后重试。" = "Could not load storage options. Close and try again.";
 "季集" = "Season / episode";
 "完成" = "Done";
@@ -551,6 +565,7 @@
 "已生效" = "Applied";
 "已用" = "Used";
 "已用 %@" = "%@ used";
+"已用 / 总容量" = "Used / total capacity";
 "已登录" = "Signed in";
 "已看完" = "Watched";
 "已确认保存位置" = "Save location confirmed";
@@ -610,6 +625,7 @@
 "当前安装已解除绑定。" = "This installation is unpaired.";
 "当前安装的共享区域不可用，请检查安装或续签后重试。" = "Shared storage is unavailable. Check the installation or renew its signature, then retry.";
 "当前实例尚未启用原生通行密钥。" = "Native passkeys are not enabled for this instance.";
+"当前工作流还没有节点" = "This workflow has no nodes yet";
 "当前已是最新版本（v%@）" = "You're up to date (v%@)";
 "当前播放" = "Now playing";
 "当前整理队列为空" = "The organization queue is empty";
@@ -751,7 +767,9 @@
 "搜索片名或路径" = "Search titles or paths";
 "搜索社区分享" = "Search community shares";
 "搜索社区分享…" = "Search community shares…";
+"搜索资源" = "Search resources";
 "播放" = "Playback";
+"播放信息" = "Playback info";
 "播放偏好" = "Playback Preferences";
 "播放内核" = "Playback Engine";
 "播放内核与解码" = "Playback Engine & Decoding";
@@ -907,12 +925,14 @@
 "暂停任务" = "Pause task";
 "暂无内容" = "No content";
 "暂无匹配的整理记录" = "No matching organization records";
+"暂无匹配的社区工作流" = "No matching community workflows";
 "暂无匹配的订阅分享" = "No matching community subscriptions";
 "暂无同名 LRC 歌词" = "No matching LRC lyrics";
 "暂无图表数据" = "No chart data";
 "暂无已启用的媒体服务器" = "No enabled media servers";
 "暂无已安装插件" = "No installed plugins";
 "暂无推荐内容" = "No recommendations yet";
+"暂无本季分集明细" = "No episode details for this season yet";
 "暂无热门推荐" = "No popular recommendations";
 "暂无热门订阅数据" = "No popular subscriptions";
 "暂时无法开启画中画，请等待视频开始播放后重试。" = "Picture in Picture is not ready. Wait for the video to start, then try again.";
@@ -933,6 +953,7 @@
 "暂时无法连接" = "Unable to connect";
 "暖阳琥珀" = "Sunlit Amber";
 "曜石玫瑰" = "Obsidian Rose";
+"曲目列表" = "Track list";
 "曲目对齐方式" = "Track matching";
 "更多" = "More";
 "更多播放选项" = "More playback options";
@@ -1005,6 +1026,8 @@
 "本地播放" = "Play locally";
 "本地缓存清理" = "Clear Local Cache";
 "本地运行时加载插件失败" = "Local runtime failed to load plugin";
+"本季剧集" = "Episodes this season";
+"本季简介" = "Season synopsis";
 "本机媒体" = "Local media";
 "本机推送通知" = "Push Notifications";
 "本机资料" = "Local profile";
@@ -1017,6 +1040,7 @@
 "查看影视详情" = "View details";
 "查看更多%@" = "See more %@";
 "查看服务概览、下载、近期入库与订阅。" = "View server overview, downloads, recent imports and subscriptions.";
+"查看订阅文件详情" = "View subscription file details";
 "查看详情" = "View details";
 "标准" = "Standard";
 "标准分层" = "Standard layering";
@@ -1043,6 +1067,7 @@
 "正在保存…" = "Saving…";
 "正在准备批量重命名…" = "Preparing batch rename…";
 "正在加载…" = "Loading…";
+"正在加载媒体服务器同步状态…" = "Loading media server sync status…";
 "正在匹配弹幕…" = "Matching danmaku…";
 "正在匹配目标目录配置…" = "Matching destination directory…";
 "正在启动本地插件运行时…" = "Starting local plugin runtime…";
@@ -1064,6 +1089,7 @@
 "正在识别影片信息…" = "Identifying the movie…";
 "正在读取…" = "Loading…";
 "正在读取当前任务设置…" = "Loading task settings…";
+"正在读取服务端更新状态…" = "Reading server update status…";
 "正在读取歌词…" = "Loading lyrics…";
 "正在读取通知绑定…" = "Loading notification pairing…";
 "正在载入发现内容…" = "Loading Discover…";
@@ -1101,6 +1127,7 @@
 "测试连接" = "Test Connection";
 "测试通知" = "Test notification";
 "测试通知已发送到手机通知栏" = "Test notification sent";
+"测速" = "Speed test";
 "浏览与安装社区扩展" = "Discover community extensions";
 "海报" = "Poster";
 "海报加载中" = "Loading poster";
@@ -1110,6 +1137,7 @@
 "深海极光" = "Ocean Aurora";
 "深海蓝调" = "Deep Ocean Blue";
 "深色" = "Dark";
+"深色画布切换纯黑 #000000，极致对比与省电" = "Dark canvas switches to pure black #000000 for maximum contrast and power saving";
 "添加 SMB" = "Add SMB";
 "添加共享" = "Add Share";
 "添加到整理队列" = "Add to queue";
@@ -1137,6 +1165,7 @@
 "源：%@" = "Source: %@";
 "滚动弹幕" = "Scrolling";
 "滚动速度" = "Scroll Speed";
+"演职员" = "Cast & crew";
 "点击失败项左侧的叉号可单独重试。" = "Tap the cross beside a failed item to retry it.";
 "点击搜索片名" = "Search titles";
 "点击项目切换选中" = "Tap an item to select or deselect it";
@@ -1222,6 +1251,7 @@
 "确认执行来源分类" = "Apply source classification";
 "确认执行来源归类？" = "Apply source classification?";
 "确认重命名 (%d)" = "Rename (%d)";
+"确认重置" = "Confirm reset";
 "社区分享" = "Community shares";
 "社区勋章" = "Community medals";
 "离线，点击重试" = "Offline, tap to retry";
@@ -1253,6 +1283,7 @@
 "管理员" = "Administrator";
 "管理员已创建，请登录。" = "Administrator created. Please sign in.";
 "管理当前账号的登录密钥" = "Manage sign-in keys for this account";
+"类似作品" = "Similar titles";
 "类别" = "Category";
 "类型" = "Type";
 "类型过滤" = "Danmaku Types";
@@ -1332,6 +1363,7 @@
 "自适应" = "Fit";
 "自适应原画" = "Adaptive original quality";
 "至：%@" = "To: %@";
+"艺人简介" = "Artist bio";
 "若服务部署在 Cloudflare Access 后可先完成 OAuth 授权" = "Complete OAuth first if this server uses Cloudflare Access.";
 "范围" = "Range";
 "莓果微醺" = "Berry";
@@ -1345,10 +1377,12 @@
 "西部" = "Western";
 "覆盖历史记录对应的目标文件" = "Replace the destination files from history";
 "覆盖历史记录重新整理" = "Replace previous destination and reorganize";
+"规则名称" = "Rule name";
 "视频" = "Video";
 "视频/音频编码" = "Video / audio codec";
 "视频画面" = "Video";
 "解码模式" = "Decode Mode";
+"解绑" = "Unbind";
 "解绑恢复自动匹配" = "Unbind & Restore Auto-Match";
 "解绑账号" = "Unbind Account";
 "解除本机及配对网页绑定" = "Unpair this installation and paired web pages";
@@ -1558,16 +1592,19 @@
 "重新载入" = "Reload";
 "重新进行 Cloudflare Access 认证" = "Reauthenticate with Cloudflare Access";
 "重新连接" = "Reconnect";
+"重置" = "Reset";
 "重试" = "Retry";
 "重试分类预览" = "Retry classification preview";
 "重试加载插件卡片" = "Retry loading plugin cards";
 "重试执行分类" = "Retry applying classification";
 "重试未成功的设置" = "Retry failed changes";
+"重试读取" = "Retry loading";
 "重试读取设置" = "Retry loading settings";
 "重试连接" = "Retry Connection";
 "鉴权方式" = "Authentication Mode";
 "铺满" = "Fill";
 "铺满裁剪" = "Fill and crop";
+"链接" = "Links";
 "锁屏后台保活" = "Background sync";
 "锁屏或退后台时以常驻通知持续同步消息，尽力维持后台 30 秒轮询，仍受系统限制" = "Uses a persistent notification to sync while locked or in the background. Sync runs every 30 seconds when the system allows it.";
 "长按主屏幕空白处，选择“编辑”→“添加小组件”，搜索 MoviePilot。锁屏可在自定中添加；向右滑到今天视图，也可添加。编辑小组件可选择服务和内容。" = "Touch and hold the Home Screen, choose Edit → Add Widget and search for MoviePilot. You can also add widgets from Lock Screen customization or Today View. Edit a widget to select its server and content.";
@@ -1631,5 +1668,7 @@
 "默认头像" = "Default avatar";
 "默认字体" = "Default Font";
 "默认数据源" = "Default source";
+"默认订阅规则" = "Default subscription rules";
 "默认调用外部播放器" = "Open in External Player by Default";
 "默认顺序" = "Default order";
+"默认（系统设置）" = "Default (system setting)";
