@@ -865,7 +865,7 @@ export struct HarmonyLoginPage {
             .fontSize(15)
             .fontColor([(!this.loading && !this.passkeyLoading) ? this.accentHex : mpSecondaryText(this.isDark)])
         }
-        Text('Cloudflare')
+        Text(harmonyText(this.locale, this.getUIContext(), 'Cloudflare'))
           .fontSize(12)
           .fontWeight(FontWeight.Medium)
           .fontColor((!this.loading && !this.passkeyLoading && !this.cfBusy) ? mpPrimaryText(this.isDark) : mpSecondaryText(this.isDark))

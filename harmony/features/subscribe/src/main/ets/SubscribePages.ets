@@ -1194,7 +1194,7 @@ export struct HarmonySubscriptionsPage {
             SymbolGlyph($r('sys.symbol.play_fill'))
               .fontSize(12)
               .fontColor([Color.White])
-            Text('立即播放')
+            Text(harmonyText(this.locale, this.getUIContext(), '立即播放'))
               .fontSize(11.5)
               .fontWeight(FontWeight.Bold)
               .fontColor(Color.White)
@@ -1225,7 +1225,7 @@ export struct HarmonySubscriptionsPage {
             SymbolGlyph($r('sys.symbol.play_fill'))
               .fontSize(12)
               .fontColor([Color.White])
-            Text('立即播放')
+            Text(harmonyText(this.locale, this.getUIContext(), '立即播放'))
               .fontSize(11.5)
               .fontWeight(FontWeight.Bold)
               .fontColor(Color.White)
@@ -1882,8 +1882,8 @@ export struct HarmonySubscriptionsPage {
       } else if (this.historyItems.length === 0) {
         Column({ space: 8 }) {
           SymbolGlyph($r('sys.symbol.clock')).fontSize(38).fontColor([mpSecondaryText(this.isDark)])
-          Text('没有已完成的订阅').fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
-          Text('完成的订阅会显示在这里').fontSize(12.5).fontColor(mpSecondaryText(this.isDark))
+          Text(harmonyText(this.locale, this.getUIContext(), '没有已完成的订阅')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
+          Text(harmonyText(this.locale, this.getUIContext(), '完成的订阅会显示在这里')).fontSize(12.5).fontColor(mpSecondaryText(this.isDark))
         }
         .width('100%')
         .layoutWeight(1)

@@ -128,6 +128,7 @@ import com.moviepilot.rustbridge.ManagedUser
 import com.moviepilot.rustbridge.UserForm
 import com.moviepilot.rustbridge.UserFormOptions
 import com.moviepilot.designsystem.NativeFormSearchBar
+import com.moviepilot.designsystem.moviePilotText
 import org.json.JSONObject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -267,7 +268,7 @@ fun UsersManagementScreen(
             title = { Text("确认删除用户") },
             text = { Text("确定要永久删除账号「${target.identity.name}」吗？") },
             dismissButton = {
-                TextButton(onClick = { confirmDeleteUser = null }) { Text("取消") }
+                TextButton(onClick = { confirmDeleteUser = null }) { Text(moviePilotText("取消")) }
             },
             confirmButton = {
                 TextButton(
@@ -283,7 +284,7 @@ fun UsersManagementScreen(
                         }
                     },
                 ) {
-                    Text("确认删除", color = colors.danger)
+                    Text(moviePilotText("确认删除"), color = colors.danger)
                 }
             },
         )
@@ -371,8 +372,8 @@ private fun UserEditorSheet(
                             }
                             if (features.size > 1) {
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                                    TextButton(enabled = !saving, onClick = { features.keys.forEach { permissions[it] = true } }) { Text("全选") }
-                                    TextButton(enabled = !saving, onClick = { features.keys.forEach { permissions[it] = false } }) { Text("清空") }
+                                    TextButton(enabled = !saving, onClick = { features.keys.forEach { permissions[it] = true } }) { Text(moviePilotText("全选")) }
+                                    TextButton(enabled = !saving, onClick = { features.keys.forEach { permissions[it] = false } }) { Text(moviePilotText("清空")) }
                                 }
                             }
                         }
@@ -643,7 +644,7 @@ private fun SystemEnvSettingsScaffold(
                 }
                 if (isAdmin && !loading && snapshot == null) {
                     item(key = "system-settings-retry") {
-                        TextButton(onClick = { attempt++ }) { Text("重试") }
+                        TextButton(onClick = { attempt++ }) { Text(moviePilotText("重试")) }
                     }
                 }
                 if (isAdmin && snapshot != null) {
@@ -890,7 +891,7 @@ fun SubscribeSearchSettingsScreen(
             }
             if (!isLoading && settings.needsReload(musicFeatureEnabled)) {
                 Text("部分设置尚未成功读取，仅可保存已读取并修改的字段", color = colors.danger, fontSize = 12.5.sp, modifier = Modifier.padding(horizontal = margin))
-                TextButton(onClick = { scope.launch { reloadSettings() } }, enabled = !isSaving) { Text("重试读取设置") }
+                TextButton(onClick = { scope.launch { reloadSettings() } }, enabled = !isSaving) { Text(moviePilotText("重试读取设置")) }
             }
             siteReadError?.let { message ->
                 Text(message, color = colors.danger, fontSize = 12.5.sp, modifier = Modifier.padding(horizontal = margin))
@@ -951,7 +952,7 @@ fun SubscribeSearchSettingsScreen(
 
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("优先级规则组", color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
+                            Text(moviePilotText("优先级规则组"), color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
                             CinematicPanel(padding = 0.dp, showsShadow = false) {
                                 Column {
                                     SimpleSettingRow("订阅优先级规则", if ("SubscribeFilterRuleGroups" !in settings.loadedValues) "读取失败" else if (settings.subscribeRuleGroups.isEmpty()) "默认" else "已选 ${settings.subscribeRuleGroups.size} 组") { if (!isSaving) rulePickerTarget = "subscribe" }
@@ -972,7 +973,7 @@ fun SubscribeSearchSettingsScreen(
 
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("默认订阅规则", color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
+                            Text(moviePilotText("默认订阅规则"), color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
                             CinematicPanel(padding = 0.dp, showsShadow = false) {
                                 Column {
                                     SimpleSettingRow("电影默认订阅规则", "画质与过滤预设") {
@@ -1031,7 +1032,7 @@ fun SubscribeSearchSettingsScreen(
                 Text(when (target) { "subscribe" -> "订阅优先级规则"; "best" -> "洗版优先级规则"; else -> "搜索优先级规则" }, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
                 if (!settings.ruleGroupsLoaded) {
                     Text("规则组加载失败，请重试", color = colors.textSecondary)
-                    TextButton(onClick = { scope.launch { reloadSettings() } }) { Text("重新加载") }
+                    TextButton(onClick = { scope.launch { reloadSettings() } }) { Text(moviePilotText("重新加载")) }
                 } else {
                     val options = (settings.filterRuleGroups.map { it.name } + selected).distinct()
                     LazyColumn(modifier = Modifier.fillMaxWidth().weight(1f, fill = false)) {
@@ -1049,7 +1050,7 @@ fun SubscribeSearchSettingsScreen(
                             }
                         }
                     }
-                    TextButton(onClick = { rulePickerTarget = null }, modifier = Modifier.align(Alignment.End)) { Text("完成") }
+                    TextButton(onClick = { rulePickerTarget = null }, modifier = Modifier.align(Alignment.End)) { Text(moviePilotText("完成")) }
                 }
             }
         }
@@ -1235,7 +1236,7 @@ fun MediaSourcesSettingsScreen(
 
             readError?.let { error ->
                 Text(error, color = colors.danger, modifier = Modifier.padding(horizontal = margin))
-                TextButton(onClick = { scope.launch { loadSources() } }, enabled = !isLoading && !isSaving) { Text("重试读取") }
+                TextButton(onClick = { scope.launch { loadSources() } }, enabled = !isLoading && !isSaving) { Text(moviePilotText("重试读取")) }
             }
             if (isLoading) {
                 NativeCardListSkeleton(
@@ -1546,7 +1547,7 @@ fun DownloadersSettingsScreen(
                         ) {
                             Icon(Icons.Rounded.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text("删除", fontWeight = FontWeight.Bold)
+                            Text(moviePilotText("删除"), fontWeight = FontWeight.Bold)
                         }
                     }
                     Button(
@@ -1601,9 +1602,9 @@ fun DownloadersSettingsScreen(
                         reload()
                         if (repository.isGlobalSearchSessionCurrent(owner)) snackbar?.showSnackbar("已删除下载器「${deleting.service.name}」")
                     }
-                }) { Text("删除", color = colors.danger) }
+                }) { Text(moviePilotText("删除"), color = colors.danger) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text("取消") } },
+            dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text(moviePilotText("取消")) } },
         )
     }
 }
@@ -1871,7 +1872,7 @@ fun MediaServersSettingsScreen(
                 if (feedback.isNotBlank()) Text(feedback, color = colors.danger, fontSize = 13.sp)
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (!isCreateMode) {
-                        TextButton(onClick = { confirmDelete = original }, enabled = !saving) { Text("删除", color = colors.danger) }
+                        TextButton(onClick = { confirmDelete = original }, enabled = !saving) { Text(moviePilotText("删除"), color = colors.danger) }
                     }
                     Button(enabled = !saving && draft.valid && (musicFeatureEnabled || type != "navidrome"),
                         onClick = { save(original, draft) }, modifier = Modifier.weight(1f).height(48.dp)) {
@@ -1886,8 +1887,8 @@ fun MediaServersSettingsScreen(
         AlertDialog(onDismissRequest = { confirmDelete = null }, title = { Text("确认删除媒体服务器") },
             text = { Text("确定要删除「${target.service.name}」吗？") },
             confirmButton = { TextButton(onClick = { confirmDelete = null; save(target, null) }, enabled = !saving) {
-                Text("删除", color = colors.danger)
-            } }, dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text("取消") } })
+                Text(moviePilotText("删除"), color = colors.danger)
+            } }, dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text(moviePilotText("取消")) } })
     }
 }
 
@@ -1927,7 +1928,7 @@ private fun ScrapingPolicySheet(repository: MoviePilotRepository, owner: Any, mu
     NativeGlassSheet(onDismissRequest = { if (!saving) close() }) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = close, enabled = !saving) { Text("关闭") }
+                TextButton(onClick = close, enabled = !saving) { Text(moviePilotText("关闭")) }
                 Spacer(Modifier.weight(1f))
                 Text("刮削策略", color = colors.textPrimary, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                 Spacer(Modifier.weight(1f))
@@ -1949,7 +1950,7 @@ private fun ScrapingPolicySheet(repository: MoviePilotRepository, owner: Any, mu
             if (notice.isNotEmpty()) Text(notice, color = colors.textSecondary)
             if (policy == null) {
                 if (notice.isEmpty()) LinearProgressIndicator(Modifier.fillMaxWidth())
-                else TextButton(onClick = { attempt++ }) { Text("重新加载") }
+                else TextButton(onClick = { attempt++ }) { Text(moviePilotText("重新加载")) }
             } else {
                 Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -2332,7 +2333,7 @@ fun DirectoriesStorageSettingsScreen(
                                                         },
                                                     )
                                                     DropdownMenuItem(
-                                                        text = { Text("重命名") },
+                                                        text = { Text(moviePilotText("重命名")) },
                                                         onClick = {
                                                             menuOpen = false
                                                             renamingStorage = st
@@ -2340,7 +2341,7 @@ fun DirectoriesStorageSettingsScreen(
                                                     )
                                                     if (idx > 0) {
                                                         DropdownMenuItem(
-                                                            text = { Text("上移") },
+                                                            text = { Text(moviePilotText("上移")) },
                                                             onClick = {
                                                                 menuOpen = false
                                                                 val reordered = adminStorages.toMutableList()
@@ -2355,7 +2356,7 @@ fun DirectoriesStorageSettingsScreen(
                                                     }
                                                     if (idx < adminStorages.lastIndex) {
                                                         DropdownMenuItem(
-                                                            text = { Text("下移") },
+                                                            text = { Text(moviePilotText("下移")) },
                                                             onClick = {
                                                                 menuOpen = false
                                                                 val reordered = adminStorages.toMutableList()
@@ -2379,7 +2380,7 @@ fun DirectoriesStorageSettingsScreen(
                                                     }
                                                     if (st.type != "local") {
                                                         DropdownMenuItem(
-                                                            text = { Text("删除", color = colors.danger) },
+                                                            text = { Text(moviePilotText("删除"), color = colors.danger) },
                                                             onClick = {
                                                                 menuOpen = false
                                                                 confirmDeleteStorage = st
@@ -2498,9 +2499,9 @@ fun DirectoriesStorageSettingsScreen(
                             else res.getOrNull()?.message?.ifBlank { null } ?: res.exceptionOrNull()?.message ?: "重置失败",
                         )
                     }
-                }) { Text("重置", color = colors.danger) }
+                }) { Text(moviePilotText("重置"), color = colors.danger) }
             },
-            dismissButton = { TextButton(onClick = { confirmResetStorage = null }) { Text("取消") } },
+            dismissButton = { TextButton(onClick = { confirmResetStorage = null }) { Text(moviePilotText("取消")) } },
         )
     }
 
@@ -2516,9 +2517,9 @@ fun DirectoriesStorageSettingsScreen(
                     val next = adminStorages.filterNot { it.reference == deleting.reference }
                         .map { StorageInstancePayload(it.reference, it.type, it.name) }
                     commitStorageInstances(next, "已删除存储「${deleting.name}」")
-                }) { Text("删除", color = colors.danger) }
+                }) { Text(moviePilotText("删除"), color = colors.danger) }
             },
-            dismissButton = { TextButton(onClick = { confirmDeleteStorage = null }) { Text("取消") } },
+            dismissButton = { TextButton(onClick = { confirmDeleteStorage = null }) { Text(moviePilotText("取消")) } },
         )
     }
 
@@ -2605,7 +2606,7 @@ fun DirectoriesStorageSettingsScreen(
                             }
                         }
                         if (categoryFailed) TextButton(onClick = { attempt++ }) { Text("分类读取失败，重试") }
-                        else if (unresolved && categories != null) Text("分类已失效或不唯一，请重新选择", color = colors.danger, modifier = Modifier.padding(14.dp))
+                        else if (unresolved && categories != null) Text(moviePilotText("分类已失效或不唯一，请重新选择"), color = colors.danger, modifier = Modifier.padding(14.dp))
                     }
                 }
                 Text("下载源存储", color = colors.textSecondary, fontSize = 12.5.sp)
@@ -2639,7 +2640,7 @@ fun DirectoriesStorageSettingsScreen(
                     NativeFormDivider()
                     NativeFormInputRow(label = "媒体库目录路径", value = libraryPath, onValueChange = { libraryPath = it }, placeholder = "/media/movies", monospace = true)
                 }
-                Text("整理方式", color = colors.textSecondary, fontSize = 12.5.sp)
+                Text(moviePilotText("整理方式"), color = colors.textSecondary, fontSize = 12.5.sp)
                 if (transferFailed) {
                     TextButton(onClick = { transferAttempt++ }) { Text("整理方式读取失败，重试") }
                 } else if (modes == null) {
@@ -2694,7 +2695,7 @@ fun DirectoriesStorageSettingsScreen(
                         ) {
                             Icon(Icons.Rounded.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text("删除", fontWeight = FontWeight.Bold)
+                            Text(moviePilotText("删除"), fontWeight = FontWeight.Bold)
                         }
                     }
                     Button(
@@ -2757,9 +2758,9 @@ fun DirectoriesStorageSettingsScreen(
                         reload()
                         snackbar?.showSnackbar(if (ok) "已删除目录「${deleting.name}」" else "删除失败")
                     }
-                }) { Text("删除", color = colors.danger) }
+                }) { Text(moviePilotText("删除"), color = colors.danger) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text("取消") } },
+            dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text(moviePilotText("取消")) } },
         )
     }
 }
@@ -2896,7 +2897,7 @@ fun PlaybackPreferencesScreen(
                     CinematicPanel(padding = 16.dp) {
                         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text("播放内核", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                Text(moviePilotText("播放内核"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                                 FlowRow(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -2916,7 +2917,7 @@ fun PlaybackPreferencesScreen(
                             }
                             HorizontalDivider(color = colors.divider)
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text("解码模式", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                Text(moviePilotText("解码模式"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                                 FlowRow(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -2945,7 +2946,7 @@ fun PlaybackPreferencesScreen(
                             }
                             HorizontalDivider(color = colors.divider)
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text("网络缓冲", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                Text(moviePilotText("网络缓冲"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                                 FlowRow(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -2982,7 +2983,7 @@ fun PlaybackPreferencesScreen(
                             }
                             HorizontalDivider(color = colors.divider)
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text("字幕字号", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                Text(moviePilotText("字幕字号"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                                 FlowRow(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -3081,7 +3082,7 @@ fun PlaybackPreferencesScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                Text("夜间模式 / 人声增强", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                                Text(moviePilotText("夜间模式 / 人声增强"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                                 Text("开启轻量动态范围压缩，抬升人物对白并压低爆炸尖峰音量", color = colors.textMuted, fontSize = 12.sp)
                             }
                             Switch(
@@ -3097,7 +3098,7 @@ fun PlaybackPreferencesScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                Text("忽略 ASS 字幕特效样式", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                                Text(moviePilotText("忽略 ASS 字幕特效样式"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                                 Text("剥离 ASS/SSA 字幕花字与定位特效，统一按简洁样式显示", color = colors.textMuted, fontSize = 12.sp)
                             }
                             Switch(
@@ -3113,7 +3114,7 @@ fun PlaybackPreferencesScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                Text("默认调用外部播放器", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                                Text(moviePilotText("默认调用外部播放器"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                                 Text("点播影片时优先使用外部播放器；鉴权由本机转发，外部观看进度不回传", color = colors.textMuted, fontSize = 12.sp)
                             }
                             Switch(
@@ -3137,7 +3138,7 @@ fun PlaybackPreferencesScreen(
                             TextButton(
                                 enabled = store.preferredExternalPlayer.isNotBlank(),
                                 onClick = { store.clearPreferredExternalPlayer() },
-                            ) { Text("清除选择") }
+                            ) { Text(moviePilotText("清除选择")) }
                         }
                         HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
                         Row(
@@ -3178,8 +3179,8 @@ fun PlaybackPreferencesScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                Text("媒体服务器直连优先", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                                Text("已绑定个人账号的 Emby / Jellyfin / Plex 在直连可达时优先直连播放，不可达或失败时自动回退后台中转", color = colors.textMuted, fontSize = 12.sp)
+                                Text(moviePilotText("媒体服务器直连优先"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                                Text(moviePilotText("已绑定个人账号的 Emby / Jellyfin / Plex 在直连可达时优先直连播放，不可达或失败时自动回退后台中转"), color = colors.textMuted, fontSize = 12.sp)
                             }
                             Switch(
                                 checked = store.directPlay,
@@ -3194,7 +3195,7 @@ fun PlaybackPreferencesScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                Text("蓝光原盘", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                                Text(moviePilotText("蓝光原盘"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                                 Text("总开关：关闭后不检测蓝光碟，也不显示蓝光原盘与蓝光菜单入口，一切按普通视频播放", color = colors.textMuted, fontSize = 12.sp)
                             }
                             Switch(
@@ -3342,7 +3343,7 @@ fun PlaybackPreferencesScreen(
                                             strokeWidth = 2.dp,
                                             color = colors.accent,
                                         )
-                                        Text("正在加载媒体服务器同步状态…", color = colors.textSecondary, fontSize = 14.sp)
+                                        Text(moviePilotText("正在加载媒体服务器同步状态…"), color = colors.textSecondary, fontSize = 14.sp)
                                     }
                                 }
                                 bindingsError != null && bindings.isEmpty() -> {
@@ -3352,7 +3353,7 @@ fun PlaybackPreferencesScreen(
                                     ) {
                                         Text(bindingsError.orEmpty(), color = colors.danger, fontSize = 13.5.sp)
                                         TextButton(onClick = { scope.launch { reloadBindings() } }) {
-                                            Text("重试", color = colors.accent)
+                                            Text(moviePilotText("重试"), color = colors.accent)
                                         }
                                     }
                                 }
@@ -3499,7 +3500,7 @@ fun PlaybackPreferencesScreen(
                 TextButton(
                     onClick = { pendingUnbindTarget = null },
                     enabled = !isUnbinding,
-                ) { Text("取消") }
+                ) { Text(moviePilotText("取消")) }
             },
             confirmButton = {
                 TextButton(
@@ -3655,7 +3656,7 @@ private fun DanmakuAdminConfigSheet(
                 .padding(horizontal = 20.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text("弹幕服务配置", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(moviePilotText("弹幕服务配置"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             Text(
                 "仅管理员可配置。MoviePilot 不内置默认弹幕接口，请填写您自建或经授权的 DandanPlay 协议兼容弹幕服务地址。",
                 color = colors.textSecondary,
@@ -3699,7 +3700,7 @@ private fun DanmakuAdminConfigSheet(
                 }
 
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("鉴权方式", color = colors.textPrimary, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold)
+                    Text(moviePilotText("鉴权方式"), color = colors.textPrimary, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold)
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -3817,7 +3818,7 @@ private fun DanmakuAdminConfigSheet(
                 }
 
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("简繁转换", color = colors.textPrimary, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold)
+                    Text(moviePilotText("简繁转换"), color = colors.textPrimary, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold)
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -3961,7 +3962,7 @@ private fun DanmakuAdminConfigSheet(
                         },
                         modifier = Modifier.weight(1f),
                     ) {
-                        Text("测试连接", color = colors.accent, fontWeight = FontWeight.SemiBold)
+                        Text(moviePilotText("测试连接"), color = colors.accent, fontWeight = FontWeight.SemiBold)
                     }
                     Button(
                         enabled = !busy,
@@ -4092,7 +4093,7 @@ fun MediaServerAccountBindingsScreen(
                                         fontSize = 13.5.sp,
                                     )
                                     TextButton(onClick = { scope.launch { reloadBindings() } }) {
-                                        Text("重试", color = colors.accent)
+                                        Text(moviePilotText("重试"), color = colors.accent)
                                     }
                                 }
                             }
@@ -4161,7 +4162,7 @@ fun MediaServerAccountBindingsScreen(
                 TextButton(
                     onClick = { pendingUnbindTarget = null },
                     enabled = !isUnbinding,
-                ) { Text("取消") }
+                ) { Text(moviePilotText("取消")) }
             },
             confirmButton = {
                 TextButton(
@@ -4259,7 +4260,7 @@ private fun MediaServerBindingRow(
                         enabled = !isUnbinding,
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                     ) {
-                        Text("解绑", color = colors.danger, fontSize = 12.5.sp)
+                        Text(moviePilotText("解绑"), color = colors.danger, fontSize = 12.5.sp)
                     }
                 }
                 Surface(
@@ -4387,7 +4388,7 @@ private fun MediaServerAccountBindSheet(
                     enabled = !submitting,
                     modifier = Modifier.weight(1f),
                 ) {
-                    Text("取消", color = colors.textSecondary)
+                    Text(moviePilotText("取消"), color = colors.textSecondary)
                 }
                 Button(
                     onClick = {

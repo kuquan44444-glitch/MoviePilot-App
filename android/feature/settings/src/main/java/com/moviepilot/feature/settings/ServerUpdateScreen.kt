@@ -55,6 +55,7 @@ import com.moviepilot.designsystem.LocalBottomOverlayInset
 import com.moviepilot.designsystem.LocalMoviePilotColors
 import com.moviepilot.designsystem.LocalSnackbarHostState
 import com.moviepilot.designsystem.NativeAdaptiveBadge
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.rustbridge.MoviePilotRepository
 import com.moviepilot.rustbridge.SystemUpdateStatusDto
 import kotlinx.coroutines.delay
@@ -351,7 +352,7 @@ fun ServerUpdateScreen(
                 )
             },
             dismissButton = {
-                TextButton(onClick = { pendingTarget = null }) { Text("取消") }
+                TextButton(onClick = { pendingTarget = null }) { Text(moviePilotText("取消")) }
             },
             confirmButton = {
                 TextButton(
@@ -410,7 +411,7 @@ private fun UnifiedServerUpdateCard(
                             .clip(CircleShape)
                             .background(stateTintColor(effectiveState)),
                     )
-                    Text("MoviePilot 服务器", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(moviePilotText("MoviePilot 服务器"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                 }
                 if (!isLoading || status != null) {
                     UpdateStateBadge(effectiveState)
@@ -418,7 +419,7 @@ private fun UnifiedServerUpdateCard(
             }
 
             if (isLoading && status == null) {
-                Text("正在读取服务端更新状态…", color = colors.textSecondary, fontSize = 13.sp)
+                Text(moviePilotText("正在读取服务端更新状态…"), color = colors.textSecondary, fontSize = 13.sp)
             } else if (status == null && loadError != null) {
                 Text(loadError, color = colors.danger, fontSize = 13.sp)
                 OutlinedButton(

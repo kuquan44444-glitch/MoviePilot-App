@@ -4642,7 +4642,7 @@ export struct HarmonySettingsHubPage {
             this.searchSourceOptions()
           }
 
-          Text('优先级规则组').fontSize(13).fontColor(mpSecondaryText(this.isDark)).width('100%')
+          Text(harmonyText(this.locale, this.getUIContext(), '优先级规则组')).fontSize(13).fontColor(mpSecondaryText(this.isDark)).width('100%')
           if (this.loadingSubRules) {
             Text('正在加载规则组…').fontSize(13).fontColor(mpSecondaryText(this.isDark))
           } else if (this.subRulesNotice.length > 0) {
@@ -4783,7 +4783,7 @@ export struct HarmonySettingsHubPage {
             }
           }
 
-          Text('默认订阅规则').fontSize(13).fontColor(mpSecondaryText(this.isDark)).width('100%')
+          Text(harmonyText(this.locale, this.getUIContext(), '默认订阅规则')).fontSize(13).fontColor(mpSecondaryText(this.isDark)).width('100%')
           CinematicPanel({ panelPadding: 14, cornerRadius: 16 }) {
             Column({ space: 12 }) {
               Row() {
@@ -4924,7 +4924,7 @@ export struct HarmonySettingsHubPage {
               Row() {
                 Column({ space: 2 }) {
                   Text('AMOLED 纯黑模式').fontSize(14.5).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark))
-                  Text('深色画布切换纯黑 #000000，极致对比与省电').fontSize(11.5).fontColor(mpSecondaryText(this.isDark))
+                  Text(harmonyText(this.locale, this.getUIContext(), '深色画布切换纯黑 #000000，极致对比与省电')).fontSize(11.5).fontColor(mpSecondaryText(this.isDark))
                 }.alignItems(HorizontalAlign.Start).layoutWeight(1)
                 Toggle({ type: ToggleType.Switch, isOn: this.pureBlack })
                   .selectedColor(this.accentHex)
@@ -5634,7 +5634,7 @@ export struct HarmonySettingsHubPage {
                 LoadingProgress().width(24).height(24).color(this.accentHex)
               } else {
                 if ((this.dirCategoryId || this.dirCategoryPath) && !this.selectedDirectoryCategory()) {
-                  Text('分类已失效或不唯一，请重新选择').fontSize(13).fontColor('#E84855')
+                  Text(harmonyText(this.locale, this.getUIContext(), '分类已失效或不唯一，请重新选择')).fontSize(13).fontColor('#E84855')
                 }
                 Flex({ wrap: FlexWrap.Wrap, space: { main: LengthMetrics.vp(6), cross: LengthMetrics.vp(6) } }) {
                   NativeAdaptivePill({ title: '全部', selected: !this.dirCategoryId && !this.dirCategoryPath,
@@ -6856,7 +6856,7 @@ export struct HarmonySettingsHubPage {
         Column({ space: 12 }) {
           Row({ space: 8 }) {
             Circle().width(8).height(8).fill('#34C759')
-            Text('MoviePilot 服务器')
+            Text(harmonyText(this.locale, this.getUIContext(), 'MoviePilot 服务器'))
               .fontSize(15)
               .fontWeight(FontWeight.Medium)
               .fontColor(mpPrimaryText(this.isDark))
@@ -6865,7 +6865,7 @@ export struct HarmonySettingsHubPage {
           .width('100%')
           Row({ space: 8 }) {
             LoadingProgress().width(18).height(18).color(this.accentHex)
-            Text('正在读取服务端更新状态…').fontSize(13).fontColor(mpSecondaryText(this.isDark))
+            Text(harmonyText(this.locale, this.getUIContext(), '正在读取服务端更新状态…')).fontSize(13).fontColor(mpSecondaryText(this.isDark))
           }
           .width('100%')
         }
@@ -6874,7 +6874,7 @@ export struct HarmonySettingsHubPage {
         Column({ space: 12 }) {
           Row({ space: 8 }) {
             Circle().width(8).height(8).fill('#E8463A')
-            Text('MoviePilot 服务器')
+            Text(harmonyText(this.locale, this.getUIContext(), 'MoviePilot 服务器'))
               .fontSize(15)
               .fontWeight(FontWeight.Medium)
               .fontColor(mpPrimaryText(this.isDark))
@@ -6899,7 +6899,7 @@ export struct HarmonySettingsHubPage {
               .width(8)
               .height(8)
               .fill(this.serverUpdateStateTint(this.effectiveServerUpdateState(this.serverUpdateStatus)))
-            Text('MoviePilot 服务器')
+            Text(harmonyText(this.locale, this.getUIContext(), 'MoviePilot 服务器'))
               .fontSize(15)
               .fontWeight(FontWeight.Medium)
               .fontColor(mpPrimaryText(this.isDark))
@@ -7184,10 +7184,10 @@ export struct HarmonySettingsHubPage {
               })
             }.width('100%')
           }
-          Text('播放内核与解码').fontSize(13).fontColor(mpSecondaryText(this.isDark)).width('100%')
+          Text(harmonyText(this.locale, this.getUIContext(), '播放内核与解码')).fontSize(13).fontColor(mpSecondaryText(this.isDark)).width('100%')
           CinematicPanel({ panelPadding: 14, cornerRadius: 16 }) {
             Column({ space: 12 }) {
-              Text('播放内核').fontSize(14.5).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark)).width('100%')
+              Text(harmonyText(this.locale, this.getUIContext(), '播放内核')).fontSize(14.5).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark)).width('100%')
               HarmonySegmentedSwitch({
                 options: PLAYBACK_ENGINE_LABELS,
                 selectedIndex: PlaybackPreferencesStore.videoEngineToIndex(this.playbackVideoEngine),
@@ -7209,7 +7209,7 @@ export struct HarmonySettingsHubPage {
 
               Divider().color(HarmonyThemeColors.divider(this.isDark))
 
-              Text('解码模式').fontSize(14.5).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark)).width('100%')
+              Text(harmonyText(this.locale, this.getUIContext(), '解码模式')).fontSize(14.5).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark)).width('100%')
               HarmonySegmentedSwitch({
                 options: PLAYBACK_DECODE_LABELS,
                 selectedIndex: this.playbackDecodeMode === 'sw_force' ? 1 : 0,
@@ -7227,7 +7227,7 @@ export struct HarmonySettingsHubPage {
 
               Divider().color(HarmonyThemeColors.divider(this.isDark))
 
-              Text('网络缓冲').fontSize(14.5).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark)).width('100%')
+              Text(harmonyText(this.locale, this.getUIContext(), '网络缓冲')).fontSize(14.5).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark)).width('100%')
               HarmonySegmentedSwitch({
                 options: PLAYBACK_BUFFER_LABELS,
                 selectedIndex: this.playbackBufferProfile === 'large' ? 1 : 0,
@@ -7239,7 +7239,7 @@ export struct HarmonySettingsHubPage {
 
               Divider().color(HarmonyThemeColors.divider(this.isDark))
 
-              Text('字幕字号').fontSize(14.5).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark)).width('100%')
+              Text(harmonyText(this.locale, this.getUIContext(), '字幕字号')).fontSize(14.5).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark)).width('100%')
               HarmonySegmentedSwitch({
                 options: PLAYBACK_SUBTITLE_SCALE_LABELS,
                 selectedIndex: PlaybackPreferencesStore.subtitleScaleToIndex(this.playbackSubtitleScale),
@@ -7253,7 +7253,7 @@ export struct HarmonySettingsHubPage {
 
               Row() {
                 Column({ space: 2 }) {
-                  Text('夜间模式 / 人声增强').fontSize(14.5).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark))
+                  Text(harmonyText(this.locale, this.getUIContext(), '夜间模式 / 人声增强')).fontSize(14.5).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark))
                   Text('增强人声对白清晰度，夜间观影更均衡').fontSize(11.5).fontColor(mpSecondaryText(this.isDark))
                 }.alignItems(HorizontalAlign.Start).layoutWeight(1)
                 Toggle({ type: ToggleType.Switch, isOn: this.playbackAudioNightMode }).selectedColor(this.accentHex)
@@ -7264,7 +7264,7 @@ export struct HarmonySettingsHubPage {
 
               Row() {
                 Column({ space: 2 }) {
-                  Text('忽略 ASS 字幕特效样式').fontSize(14.5).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark))
+                  Text(harmonyText(this.locale, this.getUIContext(), '忽略 ASS 字幕特效样式')).fontSize(14.5).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark))
                   Text('剥离花字与定位特效，按统一清爽字体渲染').fontSize(11.5).fontColor(mpSecondaryText(this.isDark))
                 }.alignItems(HorizontalAlign.Start).layoutWeight(1)
                 Toggle({ type: ToggleType.Switch, isOn: this.playbackIgnoreAssStyle }).selectedColor(this.accentHex)
@@ -7275,7 +7275,7 @@ export struct HarmonySettingsHubPage {
 
               Row() {
                 Column({ space: 2 }) {
-                  Text('默认调用外部播放器').fontSize(14.5).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark))
+                  Text(harmonyText(this.locale, this.getUIContext(), '默认调用外部播放器')).fontSize(14.5).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark))
                   Text('播放无主凭据直链或本地文件时优先通过系统拉起外部应用').fontSize(11.5).fontColor(mpSecondaryText(this.isDark))
                 }.alignItems(HorizontalAlign.Start).layoutWeight(1)
                 Toggle({ type: ToggleType.Switch, isOn: this.playbackDefaultExternal }).selectedColor(this.accentHex)
@@ -7332,8 +7332,8 @@ export struct HarmonySettingsHubPage {
 
               Row() {
                 Column({ space: 2 }) {
-                  Text('媒体服务器直连优先').fontSize(14.5).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark))
-                  Text('已绑定个人账号的 Emby / Jellyfin / Plex 在直连可达时优先直连播放，不可达或失败时自动回退后台中转').fontSize(11.5).fontColor(mpSecondaryText(this.isDark))
+                  Text(harmonyText(this.locale, this.getUIContext(), '媒体服务器直连优先')).fontSize(14.5).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark))
+                  Text(harmonyText(this.locale, this.getUIContext(), '已绑定个人账号的 Emby / Jellyfin / Plex 在直连可达时优先直连播放，不可达或失败时自动回退后台中转')).fontSize(11.5).fontColor(mpSecondaryText(this.isDark))
                 }.alignItems(HorizontalAlign.Start).layoutWeight(1)
                 Toggle({ type: ToggleType.Switch, isOn: this.playbackDirectPlay }).selectedColor(this.accentHex)
                   .onChange((v: boolean) => { PlaybackPreferencesStore.setDirectPlay(v); })
@@ -7415,10 +7415,10 @@ export struct HarmonySettingsHubPage {
             if (this.loadingBindings && this.mediaServerBindings.length === 0) {
               Row({ space: 8 }) {
                 LoadingProgress().width(18).height(18).color(this.accentHex)
-                Text('正在加载媒体服务器同步状态…').fontSize(13.5).fontColor(mpSecondaryText(this.isDark))
+                Text(harmonyText(this.locale, this.getUIContext(), '正在加载媒体服务器同步状态…')).fontSize(13.5).fontColor(mpSecondaryText(this.isDark))
               }.width('100%').padding(16)
             } else if (this.mediaServerBindings.length === 0) {
-              Text('暂无已启用的媒体服务器')
+              Text(harmonyText(this.locale, this.getUIContext(), '暂无已启用的媒体服务器'))
                 .fontSize(13.5)
                 .fontColor(mpSecondaryText(this.isDark))
                 .width('100%')
@@ -7460,7 +7460,7 @@ export struct HarmonySettingsHubPage {
                       if (binding.supportsBinding) {
                         Row({ space: 6 }) {
                           if (binding.bound) {
-                            Text('解绑')
+                            Text(harmonyText(this.locale, this.getUIContext(), '解绑'))
                               .fontSize(12)
                               .fontWeight(FontWeight.Medium)
                               .fontColor('#E84855')
@@ -7500,7 +7500,7 @@ export struct HarmonySettingsHubPage {
               Row({ space: 10 }) {
                 Column({ space: 4 }) {
                   Row({ space: 8 }) {
-                    Text('弹幕服务配置')
+                    Text(harmonyText(this.locale, this.getUIContext(), '弹幕服务配置'))
                       .fontSize(14.5)
                       .fontWeight(FontWeight.Medium)
                       .fontColor(mpPrimaryText(this.isDark))
@@ -7710,7 +7710,7 @@ export struct HarmonySettingsHubPage {
                 })
                 HarmonyFormDivider()
                 Column({ space: 8 }) {
-                  Text('鉴权方式').fontSize(12.5).fontColor(mpSecondaryText(this.isDark)).width('100%')
+                  Text(harmonyText(this.locale, this.getUIContext(), '鉴权方式')).fontSize(12.5).fontColor(mpSecondaryText(this.isDark)).width('100%')
                   HarmonySegmentedSwitch({
                     options: ['无鉴权', '弹弹play 签名', '请求头 Token'],
                     selectedIndex: this.dmAuthMode === 'dandanplay_v2' ? 1 : (this.dmAuthMode === 'header_token' ? 2 : 0),
@@ -7799,7 +7799,7 @@ export struct HarmonySettingsHubPage {
                 })
                 HarmonyFormDivider()
                 Column({ space: 8 }) {
-                  Text('简繁转换').fontSize(12.5).fontColor(mpSecondaryText(this.isDark)).width('100%')
+                  Text(harmonyText(this.locale, this.getUIContext(), '简繁转换')).fontSize(12.5).fontColor(mpSecondaryText(this.isDark)).width('100%')
                   HarmonySegmentedSwitch({
                     options: ['原文', '简体中文', '繁体中文'],
                     selectedIndex: this.dmChConvert === 0 ? 0 : (this.dmChConvert === 2 ? 2 : 1),
@@ -8185,10 +8185,10 @@ export struct HarmonySettingsHubPage {
             if (this.loadingBindings && this.mediaServerBindings.length === 0) {
               Row({ space: 8 }) {
                 LoadingProgress().width(18).height(18).color(this.accentHex)
-                Text('正在加载媒体服务器同步状态…').fontSize(13.5).fontColor(mpSecondaryText(this.isDark))
+                Text(harmonyText(this.locale, this.getUIContext(), '正在加载媒体服务器同步状态…')).fontSize(13.5).fontColor(mpSecondaryText(this.isDark))
               }.width('100%').padding(16)
             } else if (this.mediaServerBindings.length === 0) {
-              Text('暂无已启用的媒体服务器')
+              Text(harmonyText(this.locale, this.getUIContext(), '暂无已启用的媒体服务器'))
                 .fontSize(13.5)
                 .fontColor(mpSecondaryText(this.isDark))
                 .width('100%')
@@ -8230,7 +8230,7 @@ export struct HarmonySettingsHubPage {
                       if (binding.supportsBinding) {
                         Row({ space: 6 }) {
                           if (binding.bound) {
-                            Text('解绑')
+                            Text(harmonyText(this.locale, this.getUIContext(), '解绑'))
                               .fontSize(12)
                               .fontWeight(FontWeight.Medium)
                               .fontColor('#E84855')

@@ -49,6 +49,7 @@ import com.moviepilot.designsystem.LocalBottomOverlayInset
 import com.moviepilot.designsystem.LocalMoviePilotColors
 import com.moviepilot.designsystem.LocalSnackbarHostState
 import com.moviepilot.designsystem.NativeFormToggleRow
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.media.subtitle.SubtitleFontStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -355,7 +356,7 @@ fun SubtitleFontsScreen(onBack: () -> Unit) {
                     .padding(bottom = bottomOverlayInset + 16.dp, top = 8.dp)
                     .height(46.dp),
             ) {
-                Text("导入字体", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                Text(moviePilotText("导入字体"), fontSize = 14.sp, fontWeight = FontWeight.Bold)
             }
         }
     }

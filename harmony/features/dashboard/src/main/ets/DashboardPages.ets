@@ -1200,7 +1200,7 @@ export struct HarmonyDashboardPage {
   renderDashboardModule(modId: string) {
     if (modId === 'media_stats') {
       Column({ space: 12 }) {
-        Text('媒体库统计').fontSize(18).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).width('100%')
+        Text(harmonyText(this.locale, this.getUIContext(), '媒体库统计')).fontSize(18).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).width('100%')
         Grid() {
           GridItem() {
             CinematicPanel({ panelPadding: 15, cornerRadius: 18 }) {
@@ -1213,7 +1213,7 @@ export struct HarmonyDashboardPage {
                   .width(30).height(30).borderRadius(10)
                   .backgroundColor(HarmonyAppearanceStore.withAlpha('#F29B38', this.isDark ? '26' : '18'))
                 }.width('100%')
-                Text('电影').fontSize(12).fontColor(mpSecondaryText(this.isDark))
+                Text(harmonyText(this.locale, this.getUIContext(), '电影')).fontSize(12).fontColor(mpSecondaryText(this.isDark))
                 NativeAdaptiveBadge({ text: this.monthlyBadgeText(this.stats.movieMonthly, '电影库'), tintHex: '#F29B38' })
               }.alignItems(HorizontalAlign.Start)
             }
@@ -1262,7 +1262,7 @@ export struct HarmonyDashboardPage {
                     .width(30).height(30).borderRadius(10)
                     .backgroundColor(HarmonyAppearanceStore.withAlpha('#EE6896', this.isDark ? '26' : '18'))
                   }.width('100%')
-                  Text('音乐').fontSize(12).fontColor(mpSecondaryText(this.isDark))
+                  Text(harmonyText(this.locale, this.getUIContext(), '音乐')).fontSize(12).fontColor(mpSecondaryText(this.isDark))
                   if ((this.stats.musicCount ?? 0) > 0 || (this.stats.musicMonthly ?? 0) > 0) {
                     NativeAdaptiveBadge({ text: this.monthlyBadgeText(this.stats.musicMonthly, '音乐库'), tintHex: '#EE6896' })
                   } else {
@@ -1280,7 +1280,7 @@ export struct HarmonyDashboardPage {
       }
     } else if (modId === 'storage') {
       Column({ space: 10 }) {
-        Text('存储空间').fontSize(18).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).width('100%')
+        Text(harmonyText(this.locale, this.getUIContext(), '存储空间')).fontSize(18).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).width('100%')
         CinematicPanel({ panelPadding: 16, cornerRadius: 18 }) {
           Row({ space: 18 }) {
             Stack() {
@@ -1292,7 +1292,7 @@ export struct HarmonyDashboardPage {
             Column({ space: 4 }) {
               Text(`${formatByteSize(this.stats.storageUsedBytes)} / ${formatByteSize(this.stats.storageTotalBytes)}`)
                 .fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
-              Text('已用 / 总容量').fontSize(12).fontColor(mpSecondaryText(this.isDark))
+              Text(harmonyText(this.locale, this.getUIContext(), '已用 / 总容量')).fontSize(12).fontColor(mpSecondaryText(this.isDark))
               Text(`剩余 ${formatByteSize(Math.max(0, this.stats.storageTotalBytes - this.stats.storageUsedBytes))}`)
                 .fontSize(13).fontColor(GeneratedDesignTokens.semanticColor('success', this.isDark))
             }.alignItems(HorizontalAlign.Start)
@@ -1301,7 +1301,7 @@ export struct HarmonyDashboardPage {
       }
     } else if (modId === 'downloader' && this.resourceSearchEnable && this.isSuperuser) {
       Column({ space: 10 }) {
-        Text('下载器').fontSize(18).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).width('100%')
+        Text(harmonyText(this.locale, this.getUIContext(), '下载器')).fontSize(18).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).width('100%')
         CinematicPanel({ panelPadding: 16, cornerRadius: 18 }) {
           Column({ space: 10 }) {
             Row({ space: 12 }) {
@@ -1331,7 +1331,7 @@ export struct HarmonyDashboardPage {
       })
     } else if (modId === 'memory') {
       Column({ space: 10 }) {
-        Text('内存占用').fontSize(18).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).width('100%')
+        Text(harmonyText(this.locale, this.getUIContext(), '内存占用')).fontSize(18).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).width('100%')
         CinematicPanel({ panelPadding: 16, cornerRadius: 18 }) {
           Column({ space: 8 }) {
             Row() {
@@ -1444,7 +1444,7 @@ export struct HarmonyDashboardPage {
       }
     } else if (modId === 'transfer_trend' && this.stats.transferCounts.length > 0) {
       Column({ space: 10 }) {
-        Text('整理趋势').fontSize(18).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).width('100%')
+        Text(harmonyText(this.locale, this.getUIContext(), '整理趋势')).fontSize(18).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).width('100%')
         CinematicPanel({ panelPadding: 16, cornerRadius: 18 }) {
           Row({ space: 8 }) {
             ForEach(this.stats.transferCounts, (count: number, idx: number) => {
@@ -1472,7 +1472,7 @@ export struct HarmonyDashboardPage {
           Text(`${this.schedulers.length > 0 ? this.schedulers.length : this.stats.scheduleCount} 项`)
             .fontSize(12.5)
             .fontColor(mpSecondaryText(this.isDark))
-          Text('全部')
+          Text(harmonyText(this.locale, this.getUIContext(), '全部'))
             .fontSize(12.5)
             .fontWeight(FontWeight.Medium)
             .fontColor(this.accentHex)

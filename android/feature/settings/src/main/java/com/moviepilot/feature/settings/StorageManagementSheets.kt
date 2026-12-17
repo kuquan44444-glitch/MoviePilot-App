@@ -66,6 +66,7 @@ import com.moviepilot.designsystem.NativeFormSection
 import com.moviepilot.designsystem.NativeFormToggleRow
 import com.moviepilot.designsystem.NativeGlassSheet
 import com.moviepilot.designsystem.NativeSegmentedControl
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.rustbridge.AdminStorageConfigDto
 import com.moviepilot.rustbridge.MoviePilotRepository
 import com.moviepilot.rustbridge.StorageCatalogOptionDto
@@ -375,7 +376,7 @@ internal fun StorageRenameSheet(
                 shape = CircleShape,
                 modifier = Modifier.fillMaxWidth().height(48.dp),
             ) {
-                Text("保存名称", fontWeight = FontWeight.Bold)
+                Text(moviePilotText("保存名称"), fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.height(16.dp))
         }
@@ -472,14 +473,14 @@ private fun LocalStorageInfoContent(
             onClick = onDismiss,
             shape = CircleShape,
             modifier = Modifier.height(48.dp),
-        ) { Text("关闭") }
+        ) { Text(moviePilotText("关闭")) }
         Button(
             enabled = name.trim().isNotEmpty() && !conflict && name.trim() != storage.name.trim(),
             onClick = { onRename(name.trim()) },
             colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
             shape = CircleShape,
             modifier = Modifier.weight(1f).height(48.dp),
-        ) { Text("保存名称", fontWeight = FontWeight.Bold) }
+        ) { Text(moviePilotText("保存名称"), fontWeight = FontWeight.Bold) }
     }
 }
 
@@ -598,7 +599,7 @@ private fun AlipanStorageAuthContent(
             ) {
                 Icon(Icons.Rounded.RestartAlt, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(4.dp))
-                Text("重置")
+                Text(moviePilotText("重置"))
             }
         }
         Button(
@@ -606,7 +607,7 @@ private fun AlipanStorageAuthContent(
             colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
             shape = CircleShape,
             modifier = Modifier.fillMaxWidth().height(48.dp),
-        ) { Text("完成", fontWeight = FontWeight.Bold) }
+        ) { Text(moviePilotText("完成"), fontWeight = FontWeight.Bold) }
     }
 }
 
@@ -754,7 +755,7 @@ private fun U115StorageAuthContent(
             onClick = onDismiss,
             shape = CircleShape,
             modifier = Modifier.height(46.dp),
-        ) { Text("完成") }
+        ) { Text(moviePilotText("完成")) }
     }
 }
 
@@ -818,7 +819,7 @@ private fun RcloneStorageConfigContent(
             },
             shape = CircleShape,
             modifier = Modifier.height(48.dp),
-        ) { Text("重置") }
+        ) { Text(moviePilotText("重置")) }
         Button(
             enabled = !busy,
             onClick = {
@@ -926,7 +927,7 @@ private fun AlistStorageConfigContent(
             },
             shape = CircleShape,
             modifier = Modifier.height(48.dp),
-        ) { Text("重置") }
+        ) { Text(moviePilotText("重置")) }
         Button(
             enabled = !busy,
             onClick = {
@@ -1058,7 +1059,7 @@ private fun SmbStorageConfigContent(
             },
             shape = CircleShape,
             modifier = Modifier.height(48.dp),
-        ) { Text("重置") }
+        ) { Text(moviePilotText("重置")) }
         Button(
             enabled = !busy && sharesError == null,
             onClick = {
@@ -1139,7 +1140,7 @@ private fun CustomStorageConfigContent(
         colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
         shape = CircleShape,
         modifier = Modifier.fillMaxWidth().height(48.dp),
-    ) { Text("保存名称", fontWeight = FontWeight.Bold) }
+    ) { Text(moviePilotText("保存名称"), fontWeight = FontWeight.Bold) }
 }
 
 /** 根据存储类型标识返回中文/官方标准展示名称。 */

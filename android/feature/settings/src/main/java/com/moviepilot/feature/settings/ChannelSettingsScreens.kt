@@ -89,6 +89,7 @@ import com.moviepilot.designsystem.NativeFormToggleRow
 import com.moviepilot.designsystem.NativeGlassSheet
 import com.moviepilot.designsystem.NativeSegmentedControl
 import com.moviepilot.designsystem.SkeletonCardStyle
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.rustbridge.AdmissionRuleDto
 import com.moviepilot.rustbridge.ChannelApiConflictException
 import com.moviepilot.rustbridge.ChannelConnectionFormDto
@@ -469,7 +470,7 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
                                     },
                                     shape = CircleShape,
                                     colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
-                                ) { Text("重试") }
+                                ) { Text(moviePilotText("重试")) }
                             }
                         }
                     }
@@ -564,7 +565,7 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
                                             }
                                             if (idx > 0) {
                                                 DropdownMenuItem(
-                                                    text = { Text("上移") },
+                                                    text = { Text(moviePilotText("上移")) },
                                                     onClick = {
                                                         menuOpen = false
                                                         moveConnection(idx, -1)
@@ -573,7 +574,7 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
                                             }
                                             if (idx < orderedConnections.lastIndex) {
                                                 DropdownMenuItem(
-                                                    text = { Text("下移") },
+                                                    text = { Text(moviePilotText("下移")) },
                                                     onClick = {
                                                         menuOpen = false
                                                         moveConnection(idx, 1)
@@ -728,9 +729,9 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
                                 }
                         }
                     },
-                ) { Text("确认删除", color = colors.danger) }
+                ) { Text(moviePilotText("确认删除"), color = colors.danger) }
             },
-            dismissButton = { TextButton(onClick = { deletingTarget = null }) { Text("取消") } },
+            dismissButton = { TextButton(onClick = { deletingTarget = null }) { Text(moviePilotText("取消")) } },
         )
     }
 }
@@ -780,8 +781,8 @@ private fun GlobalNotificationSettingsSheet(
         AlertDialog(
             onDismissRequest = { discard = false },
             title = { Text("放弃当前修改？") },
-            confirmButton = { TextButton(onClick = onDismiss) { Text("确认") } },
-            dismissButton = { TextButton(onClick = { discard = false }) { Text("取消") } },
+            confirmButton = { TextButton(onClick = onDismiss) { Text(moviePilotText("确认")) } },
+            dismissButton = { TextButton(onClick = { discard = false }) { Text(moviePilotText("取消")) } },
         )
     }
     val current = baseline
@@ -797,7 +798,7 @@ private fun GlobalNotificationSettingsSheet(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("全局通知设置", Modifier.weight(1f), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                TextButton(enabled = !busy, onClick = { if (changed) discard = true else onDismiss() }) { Text("关闭") }
+                TextButton(enabled = !busy, onClick = { if (changed) discard = true else onDismiss() }) { Text(moviePilotText("关闭")) }
             }
             if (isLoading) {
                 Box(modifier = Modifier.fillMaxWidth().padding(vertical = 28.dp), contentAlignment = Alignment.Center) {
@@ -805,7 +806,7 @@ private fun GlobalNotificationSettingsSheet(
                 }
             } else if (current == null) {
                 Text("读取全局通知设置失败", color = colors.danger)
-                TextButton(onClick = { attempt++ }) { Text("重试") }
+                TextButton(onClick = { attempt++ }) { Text(moviePilotText("重试")) }
             } else {
                 Text("全局消息通知范围（共 ${switches.count { resourceSearchEnabled || it.type != "站点" }} 类）", color = colors.textSecondary, fontSize = 13.sp)
                 switches.forEachIndexed { idx, item ->
@@ -1415,7 +1416,7 @@ private fun ChannelEditorSheet(
                             ) {
                                 Icon(Icons.Rounded.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(4.dp))
-                                Text("删除", fontWeight = FontWeight.Bold)
+                                Text(moviePilotText("删除"), fontWeight = FontWeight.Bold)
                             }
                         }
                         Button(
@@ -1906,7 +1907,7 @@ private fun ChannelEditorSheet(
                     pendingDiscardAdmission = null
                 }) { Text("确认切换", color = colors.danger) }
             },
-            dismissButton = { TextButton(onClick = { pendingDiscardAdmission = null }) { Text("取消") } },
+            dismissButton = { TextButton(onClick = { pendingDiscardAdmission = null }) { Text(moviePilotText("取消")) } },
         )
     }
 
@@ -1922,7 +1923,7 @@ private fun ChannelEditorSheet(
                     pendingDiscardDownload = null
                 }) { Text("确认切换", color = colors.danger) }
             },
-            dismissButton = { TextButton(onClick = { pendingDiscardDownload = null }) { Text("取消") } },
+            dismissButton = { TextButton(onClick = { pendingDiscardDownload = null }) { Text(moviePilotText("取消")) } },
         )
     }
 
@@ -2371,7 +2372,7 @@ private fun NotificationRuleEditorSheet(
                 colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
                 shape = CircleShape,
                 modifier = Modifier.fillMaxWidth().height(48.dp),
-            ) { Text("确定", fontWeight = FontWeight.Bold) }
+            ) { Text(moviePilotText("确定"), fontWeight = FontWeight.Bold) }
             Spacer(Modifier.height(16.dp))
         }
     }
@@ -2419,7 +2420,7 @@ private fun InteractionRuleEditorSheet(
                 NativeFormDivider()
                 NativeFormToggleRow(label = "启用此规则", checked = enabled, onCheckedChange = { enabled = it })
             }
-            Text("匹配条件", color = colors.textSecondary, fontSize = 12.5.sp)
+            Text(moviePilotText("匹配条件"), color = colors.textSecondary, fontSize = 12.5.sp)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 allowedKinds.forEach { k ->
                     NativeAdaptivePill(
@@ -2471,7 +2472,7 @@ private fun InteractionRuleEditorSheet(
                 colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
                 shape = CircleShape,
                 modifier = Modifier.fillMaxWidth().height(48.dp),
-            ) { Text("确定", fontWeight = FontWeight.Bold) }
+            ) { Text(moviePilotText("确定"), fontWeight = FontWeight.Bold) }
             Spacer(Modifier.height(16.dp))
         }
     }

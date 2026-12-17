@@ -79,7 +79,7 @@ export struct HarmonyMoreHubPage {
         Blank()
 
         Column({ space: 3 }) {
-          Text('站点资源')
+          Text(harmonyText(this.locale, this.getUIContext(), '站点资源'))
             .fontSize(17)
             .fontWeight(FontWeight.Bold)
             .fontColor(mpPrimaryText(this.isDark))

@@ -1,5 +1,7 @@
 package com.moviepilot.feature.settings
 
+import com.moviepilot.designsystem.moviePilotText
+
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
@@ -315,7 +317,7 @@ fun AppUpdateDialogHost(updateRepository: AppUpdateRepository) {
                     }
                 },
             ) { Text(if (state.busy) "更新准备中…" else "下载并安装") }
-            else TextButton(onClick = { AppUpdatePromptCoordinator.dismiss(current.id) }) { Text("知道了") }
+            else TextButton(onClick = { AppUpdatePromptCoordinator.dismiss(current.id) }) { Text(moviePilotText("知道了")) }
         },
         dismissButton = {
             if (release != null) TextButton(

@@ -40,6 +40,7 @@ import com.moviepilot.designsystem.NativeFormDivider
 import com.moviepilot.designsystem.NativeFormInputRow
 import com.moviepilot.designsystem.NativeFormSection
 import com.moviepilot.designsystem.NativeGlassSheet
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.rustbridge.MoviePilotRepository
 import com.moviepilot.rustbridge.NativePasskeyAuthenticator
 import com.moviepilot.rustbridge.NativePasskeyException
@@ -107,7 +108,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
         ) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("通行密钥", color = colors.textPrimary, fontSize = 19.sp, fontWeight = FontWeight.Bold)
+                    Text(moviePilotText("通行密钥"), color = colors.textPrimary, fontSize = 19.sp, fontWeight = FontWeight.Bold)
                     Text(
                         "网页密钥继续保留。添加原生密钥后，即可在 App 内直接登录当前实例。",
                         color = colors.textSecondary,
@@ -160,7 +161,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
                     ) {
                         Icon(Icons.Outlined.Key, contentDescription = null)
                         Spacer(Modifier.width(8.dp))
-                        Text("添加通行密钥")
+                        Text(moviePilotText("添加通行密钥"))
                     }
                     if (!loading && !available && manager.canConfigureInstance &&
                         (unavailableReason == NativePasskeyUnavailableReason.INSTANCE_URL_NOT_CONFIGURED ||
@@ -214,7 +215,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
             if (!loading && keys.isEmpty()) {
                 item {
                     CinematicPanel(padding = 14.dp, showsShadow = false) {
-                        Text("尚未添加通行密钥", color = colors.textSecondary, fontSize = 13.sp)
+                        Text(moviePilotText("尚未添加通行密钥"), color = colors.textSecondary, fontSize = 13.sp)
                     }
                 }
             }
@@ -226,7 +227,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
             onDismissRequest = { confirmingInstance = false },
             title = { Text("启用当前地址") },
             text = { Text("确认允许通过以下地址使用通行密钥登录当前实例：\n${(repository.session.value as? com.moviepilot.rustbridge.SessionState.Authenticated)?.serverUrl.orEmpty()}") },
-            dismissButton = { TextButton(onClick = { confirmingInstance = false }) { Text("取消") } },
+            dismissButton = { TextButton(onClick = { confirmingInstance = false }) { Text(moviePilotText("取消")) } },
             confirmButton = {
                 TextButton(enabled = !busy, onClick = {
                     confirmingInstance = false
@@ -244,7 +245,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
                             busy = false
                         }
                     }
-                }) { Text("启用") }
+                }) { Text(moviePilotText("启用")) }
             },
         )
     }
@@ -256,7 +257,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
                     .padding(horizontal = 20.dp, vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                Text("删除通行密钥", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Text(moviePilotText("删除通行密钥"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 Text(
                     "确认后仅删除当前实例中的记录（${key.name}），系统密码管理器中的密钥可另行移除。",
                     color = colors.textSecondary,
@@ -278,7 +279,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
                     TextButton(
                         onClick = { deleting = null; password = "" },
                         modifier = Modifier.weight(1f),
-                    ) { Text("取消", color = colors.textSecondary) }
+                    ) { Text(moviePilotText("取消"), color = colors.textSecondary) }
                     Button(
                         onClick = {
                             val confirmation = password
@@ -300,7 +301,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
                         },
                         modifier = Modifier.weight(1f),
                         colors = ButtonDefaults.buttonColors(containerColor = colors.danger),
-                    ) { Text("删除") }
+                    ) { Text(moviePilotText("删除")) }
                 }
             }
         }

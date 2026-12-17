@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import com.moviepilot.designsystem.NativeFormInputRow
 import com.moviepilot.designsystem.NativeFormSection
 import com.moviepilot.designsystem.NativeGlassSheet
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.rustbridge.MoviePilotRepository
 import com.moviepilot.rustbridge.PluginApiException
 import com.moviepilot.rustbridge.PluginInstanceDto
@@ -337,7 +338,7 @@ private fun PluginAdvancedHeader(
         Text(name, style = MaterialTheme.typography.titleMedium)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = onRefresh, enabled = !busy) { Text(if (busy) "处理中…" else "刷新") }
-            TextButton(onClick = onClose) { Text("关闭") }
+            TextButton(onClick = onClose) { Text(moviePilotText("关闭")) }
         }
     }
 }
@@ -710,7 +711,7 @@ private fun PluginAdvancedInstanceCard(
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(enabled = enabled, onClick = { state.saveLevel(row) }) { Text("保存覆盖") }
                     if (row.configuredLevel != null) TextButton(enabled = enabled, onClick = { state.clearLevel(row) }) { Text("清除覆盖") }
-                    TextButton(enabled = !state.busy, onClick = state::closeEditor) { Text("取消") }
+                    TextButton(enabled = !state.busy, onClick = state::closeEditor) { Text(moviePilotText("取消")) }
                 }
             }
             if (state.confirmingId == row.instanceId && !row.isHost && row.enabledStateKnown && row.isEnabled) {
@@ -723,7 +724,7 @@ private fun PluginAdvancedInstanceCard(
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(enabled = enabled, onClick = { state.disable(row) }) { Text("确认停用") }
-                    TextButton(enabled = !state.busy, onClick = state::cancelDisable) { Text("取消") }
+                    TextButton(enabled = !state.busy, onClick = state::cancelDisable) { Text(moviePilotText("取消")) }
                 }
             }
         }

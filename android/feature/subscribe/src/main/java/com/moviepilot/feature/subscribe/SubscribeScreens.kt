@@ -801,7 +801,7 @@ fun SubscriptionsScreen(
                                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                             ) {
                                 Icon(Icons.Rounded.VideoLibrary, contentDescription = null, tint = colors.textPrimary, modifier = Modifier.size(20.dp))
-                                Text("查看影视详情", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                                Text(moviePilotText("查看影视详情"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                             }
                             HorizontalDivider(color = colors.divider)
                         }
@@ -857,7 +857,7 @@ fun SubscriptionsScreen(
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
                             Icon(Icons.Rounded.Delete, contentDescription = null, tint = colors.danger, modifier = Modifier.size(20.dp))
-                            Text("取消订阅", color = colors.danger, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                            Text(moviePilotText("取消订阅"), color = colors.danger, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
@@ -933,7 +933,7 @@ fun SubscriptionsScreen(
             title = { Text("删除订阅「${target.name}」？") },
             text = { Text("删除后将停止自动追更该媒体，已下载到媒体库的文件不会受影响。") },
             dismissButton = {
-                TextButton(onClick = { confirmDeleteItem = null }) { Text("取消") }
+                TextButton(onClick = { confirmDeleteItem = null }) { Text(moviePilotText("取消")) }
             },
             confirmButton = {
                 TextButton(onClick = {
@@ -944,7 +944,7 @@ fun SubscriptionsScreen(
                         snackbar?.showSnackbar("已删除订阅「${target.name}」")
                     }
                 }) {
-                    Text("确认删除", color = colors.danger)
+                    Text(moviePilotText("确认删除"), color = colors.danger)
                 }
             },
         )
@@ -1155,7 +1155,7 @@ fun SubscribeEditorSheet(
                         ) {
                             Icon(Icons.Rounded.FolderOpen, contentDescription = null, tint = colors.accent, modifier = Modifier.size(20.dp))
                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                Text("查看订阅文件详情", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                                Text(moviePilotText("查看订阅文件详情"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                                 Text("浏览已下载种子文件、入库媒体路径与直放入口", color = colors.textMuted, fontSize = 12.sp)
                             }
                         }
@@ -1284,7 +1284,7 @@ fun SubscribeEditorSheet(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
-                            Text("下载器", color = colors.textPrimary, fontSize = 15.sp)
+                            Text(moviePilotText("下载器"), color = colors.textPrimary, fontSize = 15.sp)
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 NativeAdaptivePill(
                                     title = "默认",
@@ -1387,7 +1387,7 @@ fun SubscribeEditorSheet(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("优先级规则组", color = colors.textPrimary, fontSize = 15.sp)
+                        Text(moviePilotText("优先级规则组"), color = colors.textPrimary, fontSize = 15.sp)
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(if (selectedFilterGroups.isEmpty()) "跟随系统设置" else "已选 ${selectedFilterGroups.size} 组", color = colors.accent, fontSize = 14.sp)
                             Icon(
@@ -1491,7 +1491,7 @@ fun SubscribeEditorSheet(
                 ) {
                     Icon(Icons.Rounded.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("取消订阅", fontWeight = FontWeight.SemiBold)
+                    Text(moviePilotText("取消订阅"), fontWeight = FontWeight.SemiBold)
                 }
             }
 
@@ -2224,7 +2224,7 @@ private fun SubscribeCommunityContent(
                         item {
                             Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(moviePilotText("暂时无法载入订阅分享"), color = colors.textSecondary)
-                                TextButton(onClick = { scope.launch { loadShares(first = true) } }) { Text("重试") }
+                                TextButton(onClick = { scope.launch { loadShares(first = true) } }) { Text(moviePilotText("重试")) }
                             }
                         }
                     } else if (shares.isEmpty()) {
@@ -2539,7 +2539,7 @@ private fun PopularSubscriptionsContent(
                                         color = colors.textSecondary,
                                     )
                                     if (failedPage == 1) {
-                                        TextButton(onClick = { scope.launch { load(first = true) } }) { Text("重试") }
+                                        TextButton(onClick = { scope.launch { load(first = true) } }) { Text(moviePilotText("重试")) }
                                     }
                                 }
                             }
@@ -3697,7 +3697,7 @@ fun SubscribeHistoryScreen(
     confirmDeleteItem?.let { target ->
         AlertDialog(
             onDismissRequest = { confirmDeleteItem = null },
-            title = { Text("删除订阅历史") },
+            title = { Text(moviePilotText("删除订阅历史")) },
             text = { Text("确认删除「${target.historyDisplayTitle()}」的订阅历史记录吗？") },
             confirmButton = {
                 TextButton(
@@ -3716,12 +3716,12 @@ fun SubscribeHistoryScreen(
                         }
                     },
                 ) {
-                    Text("删除", color = colors.danger, fontWeight = FontWeight.Bold)
+                    Text(moviePilotText("删除"), color = colors.danger, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { confirmDeleteItem = null }) {
-                    Text("取消")
+                    Text(moviePilotText("取消"))
                 }
             },
         )

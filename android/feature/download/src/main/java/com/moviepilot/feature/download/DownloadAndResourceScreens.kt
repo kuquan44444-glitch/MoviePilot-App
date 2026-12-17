@@ -745,7 +745,7 @@ fun ResourceSearchScreen(
                             Icon(Icons.Rounded.Search, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(38.dp))
                             Text(error ?: "暂无匹配的站点资源", color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                             if (error != null) {
-                                TextButton(onClick = { triggerSearch() }) { Text("重试") }
+                                TextButton(onClick = { triggerSearch() }) { Text(moviePilotText("重试")) }
                             } else {
                                 Text("可输入关键词搜索，或选择具体站点后点击「浏览」查看最新种子。", color = colors.textSecondary, fontSize = 13.sp, textAlign = TextAlign.Center)
                             }

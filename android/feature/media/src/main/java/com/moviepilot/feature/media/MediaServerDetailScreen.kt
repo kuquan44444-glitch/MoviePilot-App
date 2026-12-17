@@ -127,6 +127,7 @@ import com.moviepilot.designsystem.NativeSectionHeader
 import com.moviepilot.designsystem.NativeTopStatusBarProgressiveBlur
 import com.moviepilot.designsystem.PlaybackPreferencesStore
 import com.moviepilot.designsystem.ProvideSkeletonShimmer
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.feature.subscribe.SubscribeFilesSheet
 import com.moviepilot.feature.subscribe.SubscribeEditorSheet
 import com.moviepilot.media.ExternalPlayerLauncher
@@ -1672,7 +1673,7 @@ fun MediaServerDetailScreen(
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically,
                                     ) {
-                                        Text("剧情简介", color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                                        Text(moviePilotText("剧情简介"), color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                                         if (d.overview.length > 90) {
                                             Text(
                                                 text = if (expandOverview) "收起" else "展开全部",
@@ -3007,7 +3008,7 @@ private fun MediaServerBlurayDialog(
     val colors = LocalMoviePilotColors.current
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("蓝光原盘") },
+        title = { Text(moviePilotText("蓝光原盘")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
@@ -3116,7 +3117,7 @@ private fun MediaServerBlurayDialog(
                     }
                 }
                 TextButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
-                    Text("取消")
+                    Text(moviePilotText("取消"))
                 }
             }
         },
@@ -3164,7 +3165,7 @@ private fun MediaServerUnsubscribeDialog(
         },
         confirmButton = {
             TextButton(onClick = { onDismiss(); onConfirm() }) {
-                Text("取消订阅", color = colors.danger)
+                Text(moviePilotText("取消订阅"), color = colors.danger)
             }
         },
     )

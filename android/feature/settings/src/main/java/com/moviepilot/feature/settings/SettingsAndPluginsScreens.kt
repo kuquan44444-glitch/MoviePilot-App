@@ -173,6 +173,7 @@ import com.moviepilot.designsystem.AndroidKeepAlivePreferencesStore
 import com.moviepilot.designsystem.SystemNotificationPreferencesStore
 import com.moviepilot.designsystem.contrastingForeground
 import com.moviepilot.designsystem.pluginCardBannerBackground
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.pluginhost.IsolatedVuePluginWebView
 import com.moviepilot.pluginhost.NativePluginDataPageView
 import com.moviepilot.pluginhost.NativePluginFormRenderer
@@ -868,7 +869,7 @@ fun AppearanceSettingsScreen(onBack: () -> Unit) {
                                             .background(colors.accent)
                                             .padding(horizontal = 14.dp, vertical = 6.dp),
                                     ) {
-                                        Text("发现", color = colors.primaryButtonFg, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                        Text(moviePilotText("发现"), color = colors.primaryButtonFg, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                     }
                                     Box(
                                         modifier = Modifier
@@ -876,7 +877,7 @@ fun AppearanceSettingsScreen(onBack: () -> Unit) {
                                             .background(if (colors.isDark) Color(0xFF0A1220).copy(alpha = 0.72f) else Color.White.copy(alpha = 0.75f))
                                             .padding(horizontal = 14.dp, vertical = 6.dp),
                                     ) {
-                                        Text("订阅", color = colors.headerTitle, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                        Text(moviePilotText("订阅"), color = colors.headerTitle, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                                     }
                                     Box(
                                         modifier = Modifier
@@ -884,7 +885,7 @@ fun AppearanceSettingsScreen(onBack: () -> Unit) {
                                             .background(if (colors.isDark) Color(0xFF0A1220).copy(alpha = 0.72f) else Color.White.copy(alpha = 0.75f))
                                             .padding(horizontal = 14.dp, vertical = 6.dp),
                                     ) {
-                                        Text("我的", color = colors.headerTitle, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                        Text(moviePilotText("我的"), color = colors.headerTitle, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                                     }
                                     Box(
                                         modifier = Modifier
@@ -892,7 +893,7 @@ fun AppearanceSettingsScreen(onBack: () -> Unit) {
                                             .background(if (colors.isDark) Color(0xFF0A1220).copy(alpha = 0.72f) else Color.White.copy(alpha = 0.75f))
                                             .padding(horizontal = 14.dp, vertical = 6.dp),
                                     ) {
-                                        Text("更多", color = colors.headerTitle, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                        Text(moviePilotText("更多"), color = colors.headerTitle, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                                     }
                                 }
                             }
@@ -973,7 +974,7 @@ fun AppearanceSettingsScreen(onBack: () -> Unit) {
                             ) {
                                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                     Text("AMOLED 纯黑模式", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                                    Text("深色画布切换纯黑 #000000，极致对比与省电", color = colors.textMuted, fontSize = 12.sp)
+                                    Text(moviePilotText("深色画布切换纯黑 #000000，极致对比与省电"), color = colors.textMuted, fontSize = 12.sp)
                                 }
                                 Switch(
                                     checked = store.pureBlackDark,
@@ -1085,7 +1086,7 @@ fun AppearanceSettingsScreen(onBack: () -> Unit) {
                                 ) {
                                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                            Text("Material You 壁纸取色", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                                            Text(moviePilotText("Material You 壁纸取色"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                                             NativeAdaptiveBadge("Android 12+", tint = colors.accent)
                                         }
                                         Text("跟随系统壁纸自动生成表现力主题色", color = colors.textMuted, fontSize = 12.sp)
@@ -2066,7 +2067,7 @@ fun PluginsCenterScreen(
             title = { Text("确认重置插件数据？") },
             text = { Text("确定要重置「${target.name}」的配置与缓存数据吗？此操作不可撤销。") },
             dismissButton = {
-                TextButton(onClick = { pendingResetPlugin = null }) { Text("取消") }
+                TextButton(onClick = { pendingResetPlugin = null }) { Text(moviePilotText("取消")) }
             },
             confirmButton = {
                 TextButton(
@@ -2078,7 +2079,7 @@ fun PluginsCenterScreen(
                         }
                     },
                 ) {
-                    Text("确认重置", color = colors.warning)
+                    Text(moviePilotText("确认重置"), color = colors.warning)
                 }
             },
         )
@@ -2090,7 +2091,7 @@ fun PluginsCenterScreen(
             title = { Text("确认卸载插件？") },
             text = { Text("卸载后将从 MoviePilot 实例移除「${target.name}」。") },
             dismissButton = {
-                TextButton(onClick = { pendingUninstallPlugin = null }) { Text("取消") }
+                TextButton(onClick = { pendingUninstallPlugin = null }) { Text(moviePilotText("取消")) }
             },
             confirmButton = {
                 TextButton(
@@ -2105,7 +2106,7 @@ fun PluginsCenterScreen(
                         }
                     },
                 ) {
-                    Text("卸载", color = colors.danger)
+                    Text(moviePilotText("卸载"), color = colors.danger)
                 }
             },
         )
@@ -3031,7 +3032,7 @@ private fun PluginDetailContent(
             title = { Text("确认重置插件数据？") },
             text = { Text("确定要重置「${plugin.name}」的配置与缓存数据吗？此操作不可撤销。") },
             dismissButton = {
-                TextButton(onClick = { showResetConfirm = false }) { Text("取消") }
+                TextButton(onClick = { showResetConfirm = false }) { Text(moviePilotText("取消")) }
             },
             confirmButton = {
                 TextButton(
@@ -3056,7 +3057,7 @@ private fun PluginDetailContent(
                         }
                     },
                 ) {
-                    Text("确认重置", color = colors.warning)
+                    Text(moviePilotText("确认重置"), color = colors.warning)
                 }
             },
         )
@@ -3068,7 +3069,7 @@ private fun PluginDetailContent(
             title = { Text("确认卸载插件？") },
             text = { Text("卸载后将从 MoviePilot 实例移除「${plugin.name}」。") },
             dismissButton = {
-                TextButton(onClick = { showUninstallConfirm = false }) { Text("取消") }
+                TextButton(onClick = { showUninstallConfirm = false }) { Text(moviePilotText("取消")) }
             },
             confirmButton = {
                 TextButton(
@@ -3086,7 +3087,7 @@ private fun PluginDetailContent(
                         }
                     },
                 ) {
-                    Text("卸载", color = colors.danger)
+                    Text(moviePilotText("卸载"), color = colors.danger)
                 }
             },
         )
@@ -3137,7 +3138,7 @@ private fun PluginDetailContent(
                     refreshState = refreshState.dirtyChanged(false)
                     onBack()
                 }) {
-                    Text("放弃修改", color = colors.danger)
+                    Text(moviePilotText("放弃修改"), color = colors.danger)
                 }
             },
         )

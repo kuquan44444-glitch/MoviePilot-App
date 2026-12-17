@@ -84,6 +84,7 @@ import com.moviepilot.designsystem.NativeSkeletonBlock
 import com.moviepilot.designsystem.ProvideSkeletonShimmer
 import com.moviepilot.designsystem.SkeletonCardStyle
 import com.moviepilot.designsystem.SkeletonSurfaceRole
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.rustbridge.AuthorizationChannelDto
 import com.moviepilot.rustbridge.ChannelApiConflictException
 import com.moviepilot.rustbridge.ChannelAuthRecordDto
@@ -679,7 +680,7 @@ fun ChannelAuthorizationScreen(
                     }
                 }
             },
-            dismissButton = { TextButton(onClick = { confirmHardDelete = null }) { Text("取消") } },
+            dismissButton = { TextButton(onClick = { confirmHardDelete = null }) { Text(moviePilotText("取消")) } },
             confirmButton = {
                 TextButton(
                     enabled = confirmedApproved,
@@ -750,7 +751,7 @@ fun ChannelAuthorizationScreen(
                     }
                 }
             },
-            dismissButton = { TextButton(onClick = { pendingBatchAction = null }) { Text("取消") } },
+            dismissButton = { TextButton(onClick = { pendingBatchAction = null }) { Text(moviePilotText("取消")) } },
             confirmButton = {
                 TextButton(
                     enabled = confirmApproved && (action != "approve" || approveScopes.isNotEmpty()),
@@ -892,7 +893,7 @@ private fun ChannelMemberEditorSheet(
                         )
                     }
                 }
-                Text("授权状态", color = colors.textSecondary, fontSize = 12.5.sp)
+                Text(moviePilotText("授权状态"), color = colors.textSecondary, fontSize = 12.5.sp)
                 NativeSegmentedControl(
                     options = listOf("已授权", "已停用", "已拒绝"),
                     selectedIndex = when (status) {
@@ -950,7 +951,7 @@ private fun ChannelMemberEditorSheet(
                     onClick = onDismiss,
                     shape = CircleShape,
                     modifier = Modifier.height(48.dp),
-                ) { Text("取消") }
+                ) { Text(moviePilotText("取消")) }
                 Button(
                     enabled = canSubmit,
                     onClick = {

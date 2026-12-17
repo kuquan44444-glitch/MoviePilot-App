@@ -21,6 +21,7 @@ import com.moviepilot.designsystem.NativeFormDivider
 import com.moviepilot.designsystem.NativeFormInputRow
 import com.moviepilot.designsystem.NativeFormSection
 import com.moviepilot.designsystem.NativeGlassSheet
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.rustbridge.*
 import kotlinx.coroutines.launch
 
@@ -147,7 +148,7 @@ private fun PluginAboutSheet(
                 }
             }
             if (!loading && versions.isEmpty()) item { Text("暂无版本历史", color = colors.textMuted) }
-            item { TextButton(enabled = !loading, onClick = { scope.launch { load() } }) { Text("重新读取") } }
+            item { TextButton(enabled = !loading, onClick = { scope.launch { load() } }) { Text(moviePilotText("重新读取")) } }
         }
     }
 }
@@ -219,7 +220,7 @@ private fun PluginCloneSheet(
                     Text(if (result.partialSuccess) "分身已创建，但运行时补挂未全部完成。请到实例管理检查，不要重复提交。" else "分身操作成功", color = if (result.partialSuccess) colors.warning else colors.success)
                     Text("实例 ID：${result.instanceId}", color = colors.textPrimary)
                     if (result.message.isNotBlank()) Text(result.message, color = colors.textSecondary)
-                    TextButton(onClick = onDismiss) { Text("关闭") }
+                    TextButton(onClick = onDismiss) { Text(moviePilotText("关闭")) }
                 }
             } else {
                 item { Text("新建独立配置的插件实例；后缀留空由服务端分配。指定已停用实例的后缀可恢复该实例。", color = colors.textSecondary, fontSize = 13.sp) }

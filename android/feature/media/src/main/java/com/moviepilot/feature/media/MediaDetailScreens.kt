@@ -122,6 +122,7 @@ import com.moviepilot.designsystem.SkeletonCardStyle
 import com.moviepilot.designsystem.SkeletonSurfaceRole
 import com.moviepilot.designsystem.nativePosterGridSkeletonItems
 import com.moviepilot.designsystem.remoteFocusHighlight
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.feature.subscribe.SubscribeFilesSheet
 import com.moviepilot.media.MediaPlaybackRequest
 import com.moviepilot.media.QueueTrackSpec
@@ -818,7 +819,7 @@ fun MediaDetailScreen(
                                         ) {
                                             Icon(Icons.Rounded.Search, contentDescription = null, tint = colors.textPrimary, modifier = Modifier.size(19.dp))
                                             Spacer(Modifier.width(6.dp))
-                                            Text("搜索资源", color = colors.textPrimary, fontSize = if (isCompactLandscape) 14.sp else 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                                            Text(moviePilotText("搜索资源"), color = colors.textPrimary, fontSize = if (isCompactLandscape) 14.sp else 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                                         }
                                     }
                                 }
@@ -907,7 +908,7 @@ fun MediaDetailScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Text("剧情简介", color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                                Text(moviePilotText("剧情简介"), color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                                 if (!showOverviewShimmer && overviewText.length > 90) {
                                     Text(
                                         text = if (expandOverview) "收起" else "展开全部",
@@ -947,7 +948,7 @@ fun MediaDetailScreen(
                         item {
                             Column(modifier = Modifier.padding(horizontal = margin), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                    Text("剧集分季", color = colors.textPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                                    Text(moviePilotText("剧集分季"), color = colors.textPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                                     Text("共 ${seasons.size} 季", color = colors.textMuted, fontSize = 13.sp)
                                 }
                                 seasons.forEach { season ->
@@ -1154,7 +1155,7 @@ fun MediaDetailScreen(
                                                                             horizontalArrangement = Arrangement.spacedBy(3.dp),
                                                                         ) {
                                                                             Icon(Icons.Rounded.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(11.dp))
-                                                                            Text("已入库", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                                                            Text(moviePilotText("已入库"), color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                                                                         }
                                                                     }
                                                                     if ((ep.runtime ?: 0) > 0) {
@@ -1371,7 +1372,7 @@ fun MediaDetailScreen(
                         }
                     },
                 ) {
-                    Text("取消订阅", color = colors.danger)
+                    Text(moviePilotText("取消订阅"), color = colors.danger)
                 }
             },
         )
@@ -1640,7 +1641,7 @@ fun PersonDetailScreen(
                         modifier = Modifier.clickable { bioExpanded = !bioExpanded },
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("人物简介", color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                            Text(moviePilotText("人物简介"), color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                             Text(
                                 text = person.biography,
                                 color = colors.textSecondary,
@@ -1664,7 +1665,7 @@ fun PersonDetailScreen(
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     CinematicPanel(padding = 16.dp, showsShadow = false) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("人物简介", color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                            Text(moviePilotText("人物简介"), color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                             NativeOverviewLinesSkeleton(lines = 4)
                         }
                     }
@@ -2036,7 +2037,7 @@ fun MediaSeasonDetailScreen(
                             modifier = Modifier.clickable { expandOverview = !expandOverview },
                         ) {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text("本季简介", color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                                Text(moviePilotText("本季简介"), color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                                 Text(
                                     text = effectiveOverview,
                                     color = colors.textSecondary,
@@ -2064,7 +2065,7 @@ fun MediaSeasonDetailScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("本季剧集", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                        Text(moviePilotText("本季剧集"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                         if (episodes.isNotEmpty()) {
                             Text(
                                 text = if (existingSet.isNotEmpty()) {
@@ -2091,7 +2092,7 @@ fun MediaSeasonDetailScreen(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
-                                Text("暂无本季分集明细", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                Text(moviePilotText("暂无本季分集明细"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                                 Text("数据源尚未提供该季的分集信息。", color = colors.textSecondary, fontSize = 13.sp)
                             }
                         }
@@ -2123,7 +2124,7 @@ fun MediaSeasonDetailScreen(
     if (showUnsubscribeConfirm) {
         AlertDialog(
             onDismissRequest = { showUnsubscribeConfirm = false },
-            title = { Text("取消订阅") },
+            title = { Text(moviePilotText("取消订阅")) },
             text = { Text("确认取消《${seriesItem.title}》$seasonTitle 的订阅吗？") },
             confirmButton = {
                 TextButton(
@@ -2145,7 +2146,7 @@ fun MediaSeasonDetailScreen(
                         }
                     },
                 ) {
-                    Text("取消订阅", color = colors.danger, fontWeight = FontWeight.Bold)
+                    Text(moviePilotText("取消订阅"), color = colors.danger, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
