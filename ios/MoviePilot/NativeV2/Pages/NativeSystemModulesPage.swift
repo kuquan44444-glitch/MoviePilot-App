@@ -234,10 +234,10 @@ struct NativeSystemModulesPage: View {
         if let target = pendingDeleteChannel {
           if let refs = target.references {
             Text(
-              "移除「\(target.connection.name)」会删除连接、通知和交互设置。此连接关联 \(refs.memberCount) 条授权成员记录和 \(refs.taskCount) 个定时任务（历史记录将保留但停止生效）。"
+              L10n.format("移除「%@」会删除连接、通知和交互设置。此连接关联 %@ 条授权成员记录和 %@ 个定时任务（历史记录将保留但停止生效）。", "\(target.connection.name)", "\(refs.memberCount)", "\(refs.taskCount)")
             )
           } else {
-            Text("确认移除通知渠道连接「\(target.connection.name)」吗？")
+            Text(L10n.format("确认移除通知渠道连接「%@」吗？", "\(target.connection.name)"))
           }
         }
       }
@@ -437,7 +437,7 @@ struct NativeSystemModulesPage: View {
     } else if loadFailed {
       CinematicPanel {
         VStack(alignment: .leading, spacing: 10) {
-          Label("暂时无法读取\(displayedNavigationTitle)", systemImage: "exclamationmark.triangle")
+          Label(L10n.format("暂时无法读取%@", "\(displayedNavigationTitle)"), systemImage: "exclamationmark.triangle")
             .font(.headline)
           Button(L10n.text("重试")) { reloadToken += 1 }
             .frame(minHeight: 44)
@@ -686,7 +686,7 @@ struct NativeSystemModulesPage: View {
       CinematicPanel(padding: 12) {
         HStack(spacing: 10) {
           VStack(alignment: .leading, spacing: 3) {
-            Text("\(scope.title)范围")
+            Text(L10n.format("%@范围", "\(scope.title)"))
               .font(.subheadline.weight(.semibold))
               .foregroundStyle(.primary)
             Text(
@@ -919,7 +919,7 @@ struct NativeSystemModulesPage: View {
           .font(.footnote.weight(.medium))
           .foregroundStyle(.secondary)
           .accessibilityAddTraits(.isHeader)
-        Text("\(storages.count) 项")
+        Text(L10n.format("%@ 项", "\(storages.count)"))
           .font(.caption2)
           .foregroundStyle(.secondary.opacity(0.85))
         Spacer()
@@ -1128,13 +1128,13 @@ struct NativeSystemModulesPage: View {
       guard let route else { return L10n.text("通知：未配置") }
       if !route.enabled { return L10n.text("通知：已停用") }
       if let rules = route.rules {
-        return "通知：\(rules.count) 条规则"
+        return L10n.format("通知：%@ 条规则", "\(rules.count)")
       }
-      return "通知：\(route.messageTypes.count) 类消息"
+      return L10n.format("通知：%@ 类消息", "\(route.messageTypes.count)")
     }()
     let interactionSummary: String? = policy.map { item in
       if !item.enabled { return L10n.text("交互：已停用") }
-      return "交互：\(ChannelSettingsHelper.admissionModeLabel(item.admission))"
+      return L10n.format("交互：%@", "\(ChannelSettingsHelper.admissionModeLabel(item.admission))")
     }
 
     return Button {
@@ -1393,7 +1393,7 @@ struct NativeSystemModulesPage: View {
         .foregroundStyle(.secondary)
         .accessibilityAddTraits(.isHeader)
       Spacer()
-      Text("\(count) 项")
+      Text(L10n.format("%@ 项", "\(count)"))
         .font(.caption2)
         .foregroundStyle(.secondary.opacity(0.85))
     }

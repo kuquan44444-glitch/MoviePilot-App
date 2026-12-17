@@ -69,20 +69,20 @@ struct NativeNotificationSettingsSheet: View {
                 statusRow(
                   "系统通知授权",
                   ok: systemAuthorized,
-                  okText: "已允许",
+                  okText: L10n.text("已允许"),
                   pendingText: authorizationStatus == .denied ? "已拒绝" : "未授权"
                 )
                 statusRow(
                   "后端 AppPush 渠道",
                   ok: serverChannelReady,
-                  okText: "已启用",
-                  pendingText: "未启用"
+                  okText: L10n.text("已启用"),
+                  pendingText: L10n.text("未启用")
                 )
                 statusRow(
                   "本机 APNs 设备注册",
                   ok: isBound,
-                  okText: "已注册",
-                  pendingText: "未注册"
+                  okText: L10n.text("已注册"),
+                  pendingText: L10n.text("未注册")
                 )
                 if let err = NotificationService.shared.registrationError, !err.isEmpty {
                   Text(err)
@@ -386,7 +386,7 @@ struct NativeWidgetSettingsSheet: View {
 
                   if let generatedAt = state.generatedAt {
                     Text(
-                      "最近快照：\(generatedAt.formatted(date: .abbreviated, time: .shortened))"
+                      L10n.format("最近快照：%@", "\(generatedAt.formatted(date: .abbreviated, time: .shortened))")
                     )
                     .font(.caption2)
                     .foregroundStyle(.primary.opacity(0.58))
@@ -644,7 +644,7 @@ struct NativePasskeySettingsSheet: View {
         Button(L10n.text("取消"), role: .cancel) {}
         Button(L10n.text("启用")) { confirmInstance() }
       } message: {
-        Text("确认允许通过以下地址使用通行密钥登录当前实例：\n\(session.instance.address.url.absoluteString)")
+        Text(L10n.format("确认允许通过以下地址使用通行密钥登录当前实例：\n%@", "\(session.instance.address.url.absoluteString)"))
       }
       .alert(L10n.text("删除通行密钥"), isPresented: Binding(
         get: { deleting != nil }, set: { if !$0 { deleting = nil; password = "" } }

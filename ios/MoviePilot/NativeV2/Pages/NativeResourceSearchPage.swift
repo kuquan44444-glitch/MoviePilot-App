@@ -520,7 +520,7 @@ struct NativeResourceSearchPage: View {
       {
         return String(match.name.prefix(6))
       }
-      return "\(ids.count)站"
+      return L10n.format("%@站", "\(ids.count)")
     }
   }
 
@@ -544,11 +544,11 @@ struct NativeResourceSearchPage: View {
       return L10n.text("上次搜索结果")
     case .siteResource(_, let siteName, let term):
       if let term, !term.isEmpty {
-        return "单站搜索「\(term)」· \(siteName)"
+        return L10n.format("单站搜索「%@」· %@", "\(term)", "\(siteName)")
       }
-      return "站点资源 · \(siteName)"
+      return L10n.format("站点资源 · %@", "\(siteName)")
     case .keyword(let term, let scope):
-      return "搜索「\(term)」· \(scopeLabel(for: scope))"
+      return L10n.format("搜索「%@」· %@", "\(term)", "\(scopeLabel(for: scope))")
     }
   }
 
@@ -644,7 +644,7 @@ struct NativeResourceSearchPage: View {
         }
         if count > 0 {
           Divider()
-          Button("清空\(title)") { selection.wrappedValue.removeAll() }
+          Button(L10n.format("清空%@", "\(title)")) { selection.wrappedValue.removeAll() }
         }
       } label: {
         NativeAdaptivePill(
@@ -1078,7 +1078,7 @@ private struct NativeResourceAllFiltersSheet: View {
           .frame(maxWidth: .infinity)
         }
       }
-      .navigationTitle("全部筛选 (\(filter.activeCount))")
+      .navigationTitle(L10n.format("全部筛选 (%@)", "\(filter.activeCount)"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -1254,7 +1254,7 @@ private struct NativeDownloadConfirmSheet: View {
 
                 HStack(spacing: 14) {
                   Label(item.sizeText, systemImage: "internaldrive")
-                  Label("做种 \(item.torrent.seeders ?? 0)", systemImage: "arrow.up")
+                  Label(L10n.format("做种 %@", "\(item.torrent.seeders ?? 0)"), systemImage: "arrow.up")
                     .foregroundStyle(NativeTheme.success)
                   if let elapsed = item.torrent.dateElapsed, !elapsed.isEmpty {
                     Text(elapsed).foregroundStyle(.secondary)
@@ -1271,7 +1271,7 @@ private struct NativeDownloadConfirmSheet: View {
             if sameSpecVariants.count > 1 {
               VStack(alignment: .leading, spacing: 7) {
                 HStack {
-                  Text("选择同规格站点源（已选 \(selectedVariants.count)/\(sameSpecVariants.count)）")
+                  Text(L10n.format("选择同规格站点源（已选 %@/%@）", "\(selectedVariants.count)", "\(sameSpecVariants.count)"))
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(.secondary)
                   Spacer()
@@ -1314,7 +1314,7 @@ private struct NativeDownloadConfirmSheet: View {
                                 NativeAdaptiveBadge(promo, tint: NativeTheme.success)
                               }
                             }
-                            Text("\(variant.sizeText) · 做种 \(variant.torrent.seeders ?? 0)")
+                            Text(L10n.format("%@ · 做种 %@", "\(variant.sizeText)", "\(variant.torrent.seeders ?? 0)"))
                               .font(.caption.monospacedDigit())
                               .foregroundStyle(.secondary)
                           }

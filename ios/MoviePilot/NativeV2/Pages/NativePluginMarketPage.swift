@@ -282,7 +282,7 @@ struct NativePluginMarketPage: View {
         }
         Button(L10n.text("取消"), role: .cancel) {}
       } message: { plugin in
-        Text("确认更新「\(plugin.displayName)」至最新版本吗？")
+        Text(L10n.format("确认更新「%@」至最新版本吗？", "\(plugin.displayName)"))
       }
       .alert(
         L10n.text("重置插件"),
@@ -294,7 +294,7 @@ struct NativePluginMarketPage: View {
         }
         Button(L10n.text("取消"), role: .cancel) {}
       } message: { plugin in
-        Text("重置将清空「\(plugin.displayName)」的配置与本地数据，确认继续吗？")
+        Text(L10n.format("重置将清空「%@」的配置与本地数据，确认继续吗？", "\(plugin.displayName)"))
       }
       .alert(
         L10n.text("卸载插件"),
@@ -307,7 +307,7 @@ struct NativePluginMarketPage: View {
         }
         Button(L10n.text("取消"), role: .cancel) {}
       } message: { plugin in
-        Text("确认卸载插件「\(plugin.displayName)」吗？卸载后将停止相关后台任务。")
+        Text(L10n.format("确认卸载插件「%@」吗？卸载后将停止相关后台任务。", "\(plugin.displayName)"))
       }
   }
 
@@ -1041,7 +1041,7 @@ struct NativePluginMarketPage: View {
           isError: true, message: resp.message ?? L10n.text("重载插件失败，请查看插件日志。"))
       } else {
         feedback = NativePluginMarketFeedback(
-          isError: false, message: "已重新加载「\(plugin.displayName)」。")
+          isError: false, message: L10n.format("已重新加载「%@」。", "\(plugin.displayName)"))
         reloadToken += 1
       }
     } catch {
@@ -1055,7 +1055,7 @@ struct NativePluginMarketPage: View {
     do {
       let endpoint = try APIEndpoint(path: ["plugin", "reset", plugin.id])
       try await session.perform(endpoint, requiring: PermissionRequirement(category: .admin))
-      feedback = NativePluginMarketFeedback(isError: false, message: "已重置「\(plugin.displayName)」。")
+      feedback = NativePluginMarketFeedback(isError: false, message: L10n.format("已重置「%@」。", "\(plugin.displayName)"))
     } catch {
       feedback = NativePluginMarketFeedback(isError: true, message: L10n.text("重置插件失败，请稍后重试。"))
     }
@@ -1078,7 +1078,7 @@ struct NativePluginMarketPage: View {
       }
       installedPlugins.removeAll { $0.id == plugin.id }
       NativePageDataCache.shared.set(installedPlugins, for: "plugins|installed", session: session)
-      feedback = NativePluginMarketFeedback(isError: false, message: "已卸载「\(plugin.displayName)」。")
+      feedback = NativePluginMarketFeedback(isError: false, message: L10n.format("已卸载「%@」。", "\(plugin.displayName)"))
     } catch {
       feedback = NativePluginMarketFeedback(isError: true, message: L10n.text("卸载插件失败，请稍后重试。"))
     }
@@ -1456,7 +1456,7 @@ private struct NativePluginStorePage: View {
         Button {
           selection.wrappedValue.removeAll()
         } label: {
-          Label("清除\(title)筛选", systemImage: "xmark.circle")
+          Label(L10n.format("清除%@筛选", "\(title)"), systemImage: "xmark.circle")
         }
       }
     } label: {
@@ -1474,7 +1474,7 @@ private struct NativePluginStorePage: View {
       .overlay(Capsule().strokeBorder(Color.primary.opacity(0.09), lineWidth: 0.7))
     }
     .buttonStyle(.plain)
-    .accessibilityLabel("\(title)筛选，已选\(selectedCount)项")
+    .accessibilityLabel(L10n.format("%@筛选，已选%@项", "\(title)", "\(selectedCount)"))
   }
 
   /// 新系统保持菜单展开连续多选，iOS 16.0–16.3 保留默认菜单行为。
@@ -2284,7 +2284,7 @@ private struct NativePluginMarketDetailSheet: View {
             Text(plugin.installed ? L10n.text("为该插件打分") : L10n.text("安装后可参与社区评分"))
               .font(.subheadline.weight(.medium))
             if let cnt = liveRating?.ratingCount ?? ratingSummary?.ratingCount, cnt > 0 {
-              Text("共 \(cnt) 次评分")
+              Text(L10n.format("共 %@ 次评分", "\(cnt)"))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
             }
@@ -2778,7 +2778,7 @@ private struct NativePluginVersionHistorySheet: View {
         }
         Button(L10n.text("取消"), role: .cancel) {}
       } message: { version in
-        Text("确认安装「\(plugin.displayName)」的 \(version) 版本吗？")
+        Text(L10n.format("确认安装「%@」的 %@ 版本吗？", "\(plugin.displayName)", "\(version)"))
       }
       .task { await loadVersionHistory() }
     }
@@ -2961,7 +2961,7 @@ private struct NativePluginCloneSheet: View {
                             Text(item.name?.isEmpty == false ? item.name! : item.instanceID)
                               .font(.subheadline.weight(.medium))
                               .foregroundStyle(.primary)
-                            Text("后缀：\(item.suffix) · \(item.instanceID)")
+                            Text(L10n.format("后缀：%@ · %@", "\(item.suffix)", "\(item.instanceID)"))
                               .font(.caption.monospaced())
                               .foregroundStyle(.secondary)
                           }
@@ -3128,7 +3128,7 @@ private struct NativePluginCloneSheet: View {
       onCloned(newID.isEmpty ? "已成功创建「\(plugin.displayName)」的分身。" : "已创建分身：\(newID)。")
       dismiss()
     } catch {
-      errorMessage = "创建插件分身失败：\(error.localizedDescription)"
+      errorMessage = L10n.format("创建插件分身失败：%@", "\(error.localizedDescription)")
     }
   }
 }
@@ -3209,14 +3209,14 @@ private struct NativePluginCapabilitiesSheet: View {
               .transition(.opacity)
             } else if let cap = capabilities {
               capabilityCard(
-                title: "注册命令 (\(cap.commands.count))",
+                title: L10n.format("注册命令 (%@)", "\(cap.commands.count)"),
                 rows: cap.commands.map { ($0.cmd, $0.desc ?? "") })
               capabilityCard(
-                title: "定时服务 (\(cap.services.count))",
+                title: L10n.format("定时服务 (%@)", "\(cap.services.count)"),
                 rows: cap.services.map { ($0.name ?? $0.id, $0.trigger ?? "") })
               let flatActions = cap.actions.flatMap(\.actions)
               capabilityCard(
-                title: "工作流动作 (\(flatActions.count))",
+                title: L10n.format("工作流动作 (%@)", "\(flatActions.count)"),
                 rows: flatActions.map { ($0.name ?? $0.id, $0.id) })
             } else {
               Text(L10n.text("暂未读取到插件运行能力")).font(.subheadline).foregroundStyle(.secondary)

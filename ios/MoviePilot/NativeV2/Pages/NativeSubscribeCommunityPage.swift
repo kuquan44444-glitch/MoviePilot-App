@@ -946,7 +946,7 @@ struct NativeSubscribeCommunityPage: View {
       try Task.checkCancellation()
       NativePageDataCache.shared.remove("subscriptions|list", session: session)
       onSubscribed?()
-      feedback = NativeCommunityFeedback(isError: false, message: "已复用「\(item.displayTitle)」到我的订阅。")
+      feedback = NativeCommunityFeedback(isError: false, message: L10n.format("已复用「%@」到我的订阅。", "\(item.displayTitle)"))
     } catch is CancellationError {
       return
     } catch {

@@ -1030,11 +1030,11 @@ struct NativeChannelAuthorizationPage: View {
       if let target = pendingDeleteMember {
         if target.status == "approved" {
           Text(
-            "「\(target.displayName.isEmpty ? target.senderID : target.displayName)」当前处于已授权状态。删除后该成员将立即失去渠道交互权限，历史业务记录保留。确认删除吗？"
+            L10n.format("「%@」当前处于已授权状态。删除后该成员将立即失去渠道交互权限，历史业务记录保留。确认删除吗？", "\(target.displayName.isEmpty ? target.senderID : target.displayName)")
           )
         } else {
           Text(
-            "确认永久删除「\(target.displayName.isEmpty ? target.senderID : target.displayName)」的申请或授权记录吗？"
+            L10n.format("确认永久删除「%@」的申请或授权记录吗？", "\(target.displayName.isEmpty ? target.senderID : target.displayName)")
           )
         }
       }
@@ -1079,17 +1079,17 @@ struct NativeChannelAuthorizationPage: View {
     let count = selectedBatchMembers.count
     switch pendingBatchAction {
     case "approve":
-      return "确认批量批准所选 \(count) 位成员为普通成员角色吗？"
+      return L10n.format("确认批量批准所选 %@ 位成员为普通成员角色吗？", "\(count)")
     case "reject":
-      return "确认批量拒绝所选 \(count) 条申请吗？"
+      return L10n.format("确认批量拒绝所选 %@ 条申请吗？", "\(count)")
     case "disable":
-      return "确认批量停用所选 \(count) 位成员的渠道交互权限吗？"
+      return L10n.format("确认批量停用所选 %@ 位成员的渠道交互权限吗？", "\(count)")
     case "delete":
       let approvedCount = selectedBatchMembers.filter { $0.status == "approved" }.count
       if approvedCount > 0 {
-        return "所选 \(count) 条记录中包含 \(approvedCount) 位已授权成员，删除后将立即撤销其权限，确认继续吗？"
+        return L10n.format("所选 %@ 条记录中包含 %@ 位已授权成员，删除后将立即撤销其权限，确认继续吗？", "\(count)", "\(approvedCount)")
       }
-      return "确认永久删除所选 \(count) 条授权记录吗？"
+      return L10n.format("确认永久删除所选 %@ 条授权记录吗？", "\(count)")
     default:
       return ""
     }
@@ -1201,7 +1201,7 @@ struct NativeChannelAuthorizationPage: View {
         CinematicPanel(padding: 12) {
           VStack(alignment: .leading, spacing: 10) {
             HStack {
-              Text("已选 \(selectedBatchMembers.count) / \(filteredMembers.count) 项")
+              Text(L10n.format("已选 %@ / %@ 项", "\(selectedBatchMembers.count)", "\(filteredMembers.count)"))
                 .font(.caption.weight(.semibold))
               Spacer()
               Button(
@@ -1218,10 +1218,10 @@ struct NativeChannelAuthorizationPage: View {
               .buttonStyle(.plain)
             }
             HStack(spacing: 8) {
-              batchButton("批准", action: "approve", tint: NativeTheme.success)
-              batchButton("拒绝", action: "reject", tint: NativeTheme.warning)
-              batchButton("停用", action: "disable", tint: .secondary)
-              batchButton("删除", action: "delete", tint: NativeTheme.danger)
+              batchButton(L10n.text("批准"), action: "approve", tint: NativeTheme.success)
+              batchButton(L10n.text("拒绝"), action: "reject", tint: NativeTheme.warning)
+              batchButton(L10n.text("停用"), action: "disable", tint: .secondary)
+              batchButton(L10n.text("删除"), action: "delete", tint: NativeTheme.danger)
             }
           }
         }
@@ -2064,7 +2064,7 @@ struct NativeSubscribeSearchSettingsPage: View {
                   Button {
                     editingDefaultRuleType = "电影"
                   } label: {
-                    pickerRow("电影默认订阅规则", value: "画质与过滤预设")
+                    pickerRow("电影默认订阅规则", value: L10n.text("画质与过滤预设"))
                   }
                   .buttonStyle(.plain)
                   .accessibilityIdentifier("native-settings-default-rule-movie")
@@ -2072,7 +2072,7 @@ struct NativeSubscribeSearchSettingsPage: View {
                   Button {
                     editingDefaultRuleType = "电视剧"
                   } label: {
-                    pickerRow("电视剧默认订阅规则", value: "画质与洗版预设")
+                    pickerRow("电视剧默认订阅规则", value: L10n.text("画质与洗版预设"))
                   }
                   .buttonStyle(.plain)
                   .accessibilityIdentifier("native-settings-default-rule-tv")
@@ -2081,7 +2081,7 @@ struct NativeSubscribeSearchSettingsPage: View {
                     Button {
                       editingDefaultRuleType = "音乐"
                     } label: {
-                      pickerRow("音乐默认订阅规则", value: "音质与码率预设")
+                      pickerRow("音乐默认订阅规则", value: L10n.text("音质与码率预设"))
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("native-settings-default-rule-music")
@@ -2149,32 +2149,32 @@ struct NativeSubscribeSearchSettingsPage: View {
         .padding(.horizontal, 8)
       CinematicPanel(padding: 0) {
         VStack(spacing: 0) {
-          policyMenu("订阅模式", selection: $policy.mode, options: ["spider", "rss"], id: "mode") {
+          policyMenu(L10n.text("订阅模式"), selection: $policy.mode, options: ["spider", "rss"], id: "mode") {
             ["spider": "自动", "rss": "RSS 订阅"][$0] ?? $0
           }
           CinematicFormDivider()
           policyMenu(
-            "刷新周期", selection: $policy.refreshMinutes,
+            L10n.text("刷新周期"), selection: $policy.refreshMinutes,
             options: [5, 10, 20, 30, 60, 720, 1440], id: "refresh"
           ) { "\($0) 分钟" }
           CinematicFormDivider()
           policyMenu(
-            "补全搜索策略", selection: $strategy,
+            L10n.text("补全搜索策略"), selection: $strategy,
             options: ["smart", "full", "single_page"], id: "strategy"
           ) {
             ["smart": "智能", "full": "全量", "single_page": "单页"][$0] ?? $0
           }
           CinematicFormDivider()
-          policyToggle("定时搜索", selection: $policy.timedSearch, id: "timed")
+          policyToggle(L10n.text("定时搜索"), selection: $policy.timedSearch, id: "timed")
           if policy.timedSearch {
             CinematicFormDivider()
-            policyMenu("搜索周期", selection: $policy.searchHours, options: [24, 72, 168], id: "hours")
+            policyMenu(L10n.text("搜索周期"), selection: $policy.searchHours, options: [24, 72, 168], id: "hours")
             {
               "\($0) 小时"
             }
           }
           CinematicFormDivider()
-          policyToggle("检查本地媒体库", selection: $policy.checkLibrary, id: "library")
+          policyToggle(L10n.text("检查本地媒体库"), selection: $policy.checkLibrary, id: "library")
         }
       }
       Text(L10n.text("洗版订阅始终使用全量搜索")).font(.caption).foregroundStyle(.secondary).padding(.horizontal, 8)
@@ -2196,9 +2196,9 @@ struct NativeSubscribeSearchSettingsPage: View {
               .accessibilityIdentifier("native-policy-tag")
           }.padding(.horizontal, 16).frame(minHeight: 56)
           CinematicFormDivider()
-          policyToggle("多名称搜索", selection: $policy.multipleNames, id: "names")
+          policyToggle(L10n.text("多名称搜索"), selection: $policy.multipleNames, id: "names")
           CinematicFormDivider()
-          policyToggle("下载站点字幕", selection: $policy.downloadSubtitle, id: "subtitle")
+          policyToggle(L10n.text("下载站点字幕"), selection: $policy.downloadSubtitle, id: "subtitle")
         }
       }
     }
@@ -3837,7 +3837,7 @@ private struct NativeMediaServerEditorSheet: View {
     }
     if NativeMediaServerConf.accounts.contains(type) {
       CinematicFormDivider()
-      rowSecureField("密码", placeholder: L10n.text("登录密码"), text: $password)
+      rowSecureField(L10n.text("密码"), placeholder: L10n.text("登录密码"), text: $password)
     }
     if NativeMediaServerConf.keys.contains(type) {
       CinematicFormDivider()
@@ -3845,7 +3845,7 @@ private struct NativeMediaServerEditorSheet: View {
     }
     if type == "trimemedia" {
       CinematicFormDivider()
-      rowSecureField("访问码", placeholder: L10n.text("可选"), text: $accessCode)
+      rowSecureField(L10n.text("访问码"), placeholder: L10n.text("可选"), text: $accessCode)
     }
     if type == "plex" {
       CinematicFormDivider()
@@ -4638,7 +4638,7 @@ private struct NativeMediaServerAccountBindingsSection: View {
         } else {
           Task { await loadBindings() }
         }
-        feedbackText = "已绑定 \(updated.server)，实时会话同步已启用。"
+        feedbackText = L10n.format("已绑定 %@，实时会话同步已启用。", "\(updated.server)")
       }
     }
     .confirmationDialog(L10n.text("解除账号绑定？"),
@@ -4649,7 +4649,7 @@ private struct NativeMediaServerAccountBindingsSection: View {
       titleVisibility: .visible
     ) {
       if let target = unbindConfirmTarget {
-        Button("解绑 \(target.server)", role: .destructive) {
+        Button(L10n.format("解绑 %@", "\(target.server)"), role: .destructive) {
           unbindConfirmTarget = nil
           Task { await performUnbind(target) }
         }
@@ -4657,7 +4657,7 @@ private struct NativeMediaServerAccountBindingsSection: View {
       Button(L10n.text("取消"), role: .cancel) { unbindConfirmTarget = nil }
     } message: {
       if let target = unbindConfirmTarget {
-        Text("解绑后将清除 \(target.server) 的个人同步令牌，恢复为服务器默认进度同步模式。")
+        Text(L10n.format("解绑后将清除 %@ 的个人同步令牌，恢复为服务器默认进度同步模式。", "\(target.server)"))
       }
     }
   }
@@ -4738,20 +4738,20 @@ private struct NativeMediaServerAccountBindingsSection: View {
   private func bindingSubtitle(for item: MediaServerAccountBindingDTO) -> String {
     let typeName = item.serverType.uppercased()
     if item.status == "invalid" {
-      return "\(typeName) · 已保存的令牌失效，请重新绑定以恢复实时播放会话"
+      return L10n.format("%@ · 已保存的令牌失效，请重新绑定以恢复实时播放会话", "\(typeName)")
     }
     if item.bound, let remote = item.remoteUsername, !remote.isEmpty {
-      return "\(typeName) · 已绑定账号 \(remote)"
+      return L10n.format("%@ · 已绑定账号 %@", "\(typeName)", "\(remote)")
     }
     if item.status == "builtin" {
-      return "\(typeName) · 已内置启用同步，无需单独绑定"
+      return L10n.format("%@ · 已内置启用同步，无需单独绑定", "\(typeName)")
     }
     if item.supportsBinding {
       return item.syncMode == "session"
         ? "\(typeName) · 当前走服务端共享身份，绑定个人账号可归属到本人"
         : "\(typeName) · 绑定个人账号后可升级为实时「正在播放」会话"
     }
-    return "\(typeName) · 当前媒体服务器不支持播放进度回写"
+    return L10n.format("%@ · 当前媒体服务器不支持播放进度回写", "\(typeName)")
   }
 
   private func loadBindings() async {
@@ -4770,7 +4770,7 @@ private struct NativeMediaServerAccountBindingsSection: View {
     defer { isUnbinding = false }
     do {
       try await MediaServerAccountBindingClient.unbind(session: session, server: target.server)
-      feedbackText = "已解除 \(target.server) 的个人账号绑定。"
+      feedbackText = L10n.format("已解除 %@ 的个人账号绑定。", "\(target.server)")
       await loadBindings()
     } catch {
       bindingsError = error.localizedDescription
@@ -4890,7 +4890,7 @@ private struct NativeMediaServerAccountBindSheet: View {
           .padding(.vertical, 16)
         }
       }
-      .navigationTitle("绑定 \(target.server)")
+      .navigationTitle(L10n.format("绑定 %@", "\(target.server)"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {

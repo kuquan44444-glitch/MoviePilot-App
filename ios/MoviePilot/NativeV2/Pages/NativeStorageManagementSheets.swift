@@ -889,7 +889,7 @@ private struct NativeAlipanAuthSheet: View {
           .padding(.vertical, 16)
         }
       }
-      .navigationTitle("阿里云盘授权 · \(storage.name)")
+      .navigationTitle(L10n.format("阿里云盘授权 · %@", "\(storage.name)"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -902,7 +902,7 @@ private struct NativeAlipanAuthSheet: View {
         Button(L10n.text("重置"), role: .destructive) { Task { await resetConfig() } }
         Button(L10n.text("取消"), role: .cancel) {}
       } message: {
-        Text("确认清除「\(storage.name)」已保存的授权凭据吗？")
+        Text(L10n.format("确认清除「%@」已保存的授权凭据吗？", "\(storage.name)"))
       }
       .task(id: authSessionToken) {
         await runQRCodeFlow()
@@ -1135,7 +1135,7 @@ private struct NativeU115AuthSheet: View {
           .padding(.vertical, 16)
         }
       }
-      .navigationTitle("115 网盘授权 · \(storage.name)")
+      .navigationTitle(L10n.format("115 网盘授权 · %@", "\(storage.name)"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -1148,7 +1148,7 @@ private struct NativeU115AuthSheet: View {
         Button(L10n.text("重置"), role: .destructive) { Task { await resetConfig() } }
         Button(L10n.text("取消"), role: .cancel) {}
       } message: {
-        Text("确认清除「\(storage.name)」已保存的授权凭据吗？")
+        Text(L10n.format("确认清除「%@」已保存的授权凭据吗？", "\(storage.name)"))
       }
       .task {
         await fetchAuthURL()
@@ -1352,7 +1352,7 @@ private struct NativeRcloneConfigSheet: View {
           .padding(.vertical, 16)
         }
       }
-      .navigationTitle("RClone 配置 · \(storage.name)")
+      .navigationTitle(L10n.format("RClone 配置 · %@", "\(storage.name)"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -1379,7 +1379,7 @@ private struct NativeRcloneConfigSheet: View {
         Button(L10n.text("重置"), role: .destructive) { Task { await resetConfig() } }
         Button(L10n.text("取消"), role: .cancel) {}
       } message: {
-        Text("确认清空「\(storage.name)」已保存的 RClone 配置吗？")
+        Text(L10n.format("确认清空「%@」已保存的 RClone 配置吗？", "\(storage.name)"))
       }
     }
     .nativeGlassSheet()
@@ -1577,7 +1577,7 @@ private struct NativeAlistConfigSheet: View {
           .padding(.vertical, 16)
         }
       }
-      .navigationTitle("\(storage.displayTypeLabel) 配置 · \(storage.name)")
+      .navigationTitle(L10n.format("%@ 配置 · %@", "\(storage.displayTypeLabel)", "\(storage.name)"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -1600,11 +1600,11 @@ private struct NativeAlistConfigSheet: View {
           .disabled(isSaving)
         }
       }
-      .alert("重置 \(storage.displayTypeLabel) 配置", isPresented: $showsResetConfirm) {
+      .alert(L10n.format("重置 %@ 配置", "\(storage.displayTypeLabel)"), isPresented: $showsResetConfirm) {
         Button(L10n.text("重置"), role: .destructive) { Task { await resetConfig() } }
         Button(L10n.text("取消"), role: .cancel) {}
       } message: {
-        Text("确认清空「\(storage.name)」已保存的连接凭据吗？")
+        Text(L10n.format("确认清空「%@」已保存的连接凭据吗？", "\(storage.name)"))
       }
     }
     .nativeGlassSheet()
@@ -1818,7 +1818,7 @@ private struct NativeSMBConfigSheet: View {
           .padding(.vertical, 16)
         }
       }
-      .navigationTitle("SMB 配置 · \(storage.name)")
+      .navigationTitle(L10n.format("SMB 配置 · %@", "\(storage.name)"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -1845,7 +1845,7 @@ private struct NativeSMBConfigSheet: View {
         Button(L10n.text("重置"), role: .destructive) { Task { await resetConfig() } }
         Button(L10n.text("取消"), role: .cancel) {}
       } message: {
-        Text("确认清空「\(storage.name)」已保存的 SMB 连接配置吗？")
+        Text(L10n.format("确认清空「%@」已保存的 SMB 连接配置吗？", "\(storage.name)"))
       }
     }
     .nativeGlassSheet()

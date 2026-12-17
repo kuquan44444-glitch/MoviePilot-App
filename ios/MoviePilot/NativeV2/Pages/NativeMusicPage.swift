@@ -366,7 +366,7 @@ struct NativeMusicAlbumDetailPage: View {
       Button(L10n.text("取消订阅"), role: .destructive) { Task { await cancelSubscribe() } }
       Button(L10n.text("保留"), role: .cancel) {}
     } message: {
-      Text("确认取消订阅专辑「\(resolvedTitle)」吗？")
+      Text(L10n.format("确认取消订阅专辑「%@」吗？", "\(resolvedTitle)"))
     }
     .sheet(item: $activeEditorTarget) { target in
       NativeSubscribeEditorSheet(
@@ -810,7 +810,7 @@ struct NativeMusicArtistDetailPage: View {
             }
             if !albums.isEmpty {
               VStack(alignment: .leading, spacing: 10) {
-                Text("专辑作品 (\(albums.count))").font(.headline).accessibilityAddTraits(.isHeader)
+                Text(L10n.format("专辑作品 (%@)", "\(albums.count)")).font(.headline).accessibilityAddTraits(.isHeader)
                 LazyVGrid(columns: columns, spacing: 12) {
                   ForEach(albums) { item in
                     NavigationLink {

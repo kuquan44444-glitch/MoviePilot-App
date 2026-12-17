@@ -102,7 +102,7 @@ struct NativeSitesPage: View {
           } label: {
             Image(systemName: "gearshape")
           }
-          .tint(.primary).accessibilityLabel("站点设置").accessibilityIdentifier("native-site-policy")
+          .tint(.primary).accessibilityLabel(L10n.text("站点设置")).accessibilityIdentifier("native-site-policy")
         }
       }
       ToolbarItem(placement: .topBarTrailing) {
@@ -181,7 +181,7 @@ struct NativeSitesPage: View {
       }
       Button(L10n.text("取消"), role: .cancel) {}
     } message: { target in
-      Text("确认删除站点「\(target.name)」吗？删除后将无法恢复。")
+      Text(L10n.format("确认删除站点「%@」吗？删除后将无法恢复。", "\(target.name)"))
     }
     .task(id: attempt) { await load(forceRefresh: attempt > 0) }
   }
@@ -223,7 +223,7 @@ struct NativeSitesPage: View {
                   .lineLimit(1)
               }
               if let pri = site.pri {
-                Text("优先级 \(pri)")
+                Text(L10n.format("优先级 %@", "\(pri)"))
                   .font(.caption2)
                   .foregroundStyle(.secondary)
               }
@@ -328,7 +328,7 @@ struct NativeSitesPage: View {
             .foregroundStyle(NativeTheme.brand)
         }
         if stats.seeding > 0 {
-          Text("做种 \(stats.seeding)")
+          Text(L10n.format("做种 %@", "\(stats.seeding)"))
             .font(.caption2.monospacedDigit())
             .foregroundStyle(.secondary)
         }
@@ -848,7 +848,7 @@ private struct NativeSiteDataSheet: View {
           Text(L10n.text("历史流量趋势"))
             .font(.subheadline.weight(.semibold))
           Spacer()
-          Text("最近 \(points.count) 天 · GB")
+          Text(L10n.format("最近 %@ 天 · GB", "\(points.count)"))
             .font(.caption2.monospacedDigit())
             .foregroundStyle(.secondary)
         }
@@ -875,9 +875,9 @@ private struct NativeSiteDataSheet: View {
         Chart {
           ForEach(points) { pt in
             AreaMark(
-              x: .value("日期", pt.index),
-              y: .value("上传量", pt.uploadGB),
-              series: .value("类型", "上传量"),
+              x: .value(L10n.text("日期"), pt.index),
+              y: .value(L10n.text("上传量"), pt.uploadGB),
+              series: .value(L10n.text("类型"), "上传量"),
               stacking: .unstacked
             )
             .interpolationMethod(.catmullRom)
@@ -889,18 +889,18 @@ private struct NativeSiteDataSheet: View {
               )
             )
             LineMark(
-              x: .value("日期", pt.index),
-              y: .value("上传量", pt.uploadGB),
-              series: .value("类型", "上传量")
+              x: .value(L10n.text("日期"), pt.index),
+              y: .value(L10n.text("上传量"), pt.uploadGB),
+              series: .value(L10n.text("类型"), "上传量")
             )
             .interpolationMethod(.catmullRom)
             .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round))
             .foregroundStyle(NativeTheme.success)
 
             AreaMark(
-              x: .value("日期", pt.index),
-              y: .value("下载量", pt.downloadGB),
-              series: .value("类型", "下载量"),
+              x: .value(L10n.text("日期"), pt.index),
+              y: .value(L10n.text("下载量"), pt.downloadGB),
+              series: .value(L10n.text("类型"), "下载量"),
               stacking: .unstacked
             )
             .interpolationMethod(.catmullRom)
@@ -912,9 +912,9 @@ private struct NativeSiteDataSheet: View {
               )
             )
             LineMark(
-              x: .value("日期", pt.index),
-              y: .value("下载量", pt.downloadGB),
-              series: .value("类型", "下载量")
+              x: .value(L10n.text("日期"), pt.index),
+              y: .value(L10n.text("下载量"), pt.downloadGB),
+              series: .value(L10n.text("类型"), "下载量")
             )
             .interpolationMethod(.catmullRom)
             .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round))
@@ -923,19 +923,19 @@ private struct NativeSiteDataSheet: View {
 
           if let active = activePoint {
             if points.count > 1 {
-              RuleMark(x: .value("选中", active.index))
+              RuleMark(x: .value(L10n.text("选中"), active.index))
                 .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
                 .foregroundStyle(.primary.opacity(0.35))
             }
             PointMark(
-              x: .value("日期", active.index),
-              y: .value("上传量", active.uploadGB)
+              x: .value(L10n.text("日期"), active.index),
+              y: .value(L10n.text("上传量"), active.uploadGB)
             )
             .symbolSize(46)
             .foregroundStyle(NativeTheme.success)
             PointMark(
-              x: .value("日期", active.index),
-              y: .value("下载量", active.downloadGB)
+              x: .value(L10n.text("日期"), active.index),
+              y: .value(L10n.text("下载量"), active.downloadGB)
             )
             .symbolSize(46)
             .foregroundStyle(NativeTheme.warning)
@@ -1040,10 +1040,10 @@ private struct NativeSiteDataSheet: View {
 
         if let active = activePoint {
           HStack(spacing: 10) {
-            Text("做种数 \(active.count)")
+            Text(L10n.format("做种数 %@", "\(active.count)"))
               .font(.caption2.monospacedDigit().weight(.semibold))
             Spacer()
-            Text("体积 \(NativeSitesPage.formatBytes(active.sizeBytes))")
+            Text(L10n.format("体积 %@", "\(NativeSitesPage.formatBytes(active.sizeBytes))"))
               .font(.caption2.monospacedDigit().weight(.semibold))
               .foregroundStyle(appearance.accentColor)
           }
@@ -1055,8 +1055,8 @@ private struct NativeSiteDataSheet: View {
 
         Chart(points) { pt in
           PointMark(
-            x: .value("做种数", pt.count),
-            y: .value("体积", pt.volumeGB)
+            x: .value(L10n.text("做种数"), pt.count),
+            y: .value(L10n.text("体积"), pt.volumeGB)
           )
           .symbolSize(activePoint?.id == pt.id ? 64 : 34)
           .foregroundStyle(
@@ -1127,7 +1127,7 @@ private struct NativeSiteDataSheet: View {
           }
           Spacer()
           if totalCount > Self.seedingPointLimit {
-            Text("采样 \(Self.seedingPointLimit) / \(totalCount) 点")
+            Text(L10n.format("采样 %@ / %@ 点", "\(Self.seedingPointLimit)", "\(totalCount)"))
               .font(.caption2.monospacedDigit())
               .foregroundStyle(.secondary)
           }

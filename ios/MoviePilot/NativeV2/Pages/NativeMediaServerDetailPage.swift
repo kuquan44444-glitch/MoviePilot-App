@@ -643,7 +643,7 @@ struct NativeMediaServerDetailPage: View {
             .font(.caption2.weight(.semibold))
             .foregroundStyle(.secondary)
         } else if let pct = detail.playedPercentage, pct > 1 {
-          Text("已观看 \(Int(pct.rounded()))%")
+          Text(L10n.format("已观看 %@%%", "\(Int(pct.rounded()))"))
             .font(.caption2.weight(.semibold))
             .foregroundStyle(appearance.accentColor)
         }
@@ -1030,13 +1030,13 @@ struct NativeMediaServerDetailPage: View {
   /// 展示按后端顺序排列的分段及各段时长，点选后从该段开始顺序连播。
   private func partSelector(_ selected: MediaServerItemDetailDTO) -> some View {
     VStack(alignment: .leading, spacing: 10) {
-      Text("选段 · \(selected.partCount ?? selected.parts.count) 段").font(.headline)
+      Text(L10n.format("选段 · %@ 段", "\(selected.partCount ?? selected.parts.count)")).font(.headline)
       ForEach(Array(selected.parts.enumerated()), id: \.element.id) { index, part in
         Button {
           Task { await playSelectedPart(part.itemId) }
         } label: {
           HStack {
-            Label("第 \(index + 1) 段 · \(part.name ?? selected.title)", systemImage: "play.circle")
+            Label(L10n.format("第 %@ 段 · %@", "\(index + 1)", "\(part.name ?? selected.title)"), systemImage: "play.circle")
               .lineLimit(1)
             Spacer()
             if let duration = part.durationMs, duration > 0 {
@@ -1228,7 +1228,7 @@ struct NativeMediaServerDetailPage: View {
           .font(.title3.weight(.bold))
           .accessibilityAddTraits(.isHeader)
         Spacer()
-        Text("共 \(collectionItems.count) 部")
+        Text(L10n.format("共 %@ 部", "\(collectionItems.count)"))
           .font(.caption.weight(.medium))
           .foregroundStyle(.primary.opacity(0.60))
       }
@@ -1314,7 +1314,7 @@ struct NativeMediaServerDetailPage: View {
           .font(.title3.weight(.bold))
           .accessibilityAddTraits(.isHeader)
         Spacer()
-        Text("共 \(seasons.count) 季")
+        Text(L10n.format("共 %@ 季", "\(seasons.count)"))
           .font(.caption.weight(.medium))
           .foregroundStyle(.primary.opacity(0.60))
       }
@@ -1386,7 +1386,7 @@ struct NativeMediaServerDetailPage: View {
         .lineLimit(1)
 
       if let count = season.childCount, count > 0 {
-        Text("\(count) 集")
+        Text(L10n.format("%@ 集", "\(count)"))
           .font(.caption2)
           .foregroundStyle(.primary.opacity(0.60))
       }
@@ -1695,7 +1695,7 @@ struct NativeMediaServerDetailPage: View {
         }
         .buttonStyle(.plain)
         .disabled(isLaunchingPlayback)
-        .accessibilityLabel("播放 \(ep.title)")
+        .accessibilityLabel(L10n.format("播放 %@", "\(ep.title)"))
         .accessibilityIdentifier("native-mediaserver-episode-play-\(ep.itemId)")
       }
     }
@@ -2487,7 +2487,7 @@ struct NativeMediaServerDetailPage: View {
   ) -> String {
     if subscribed {
       if detail.kind == .series, subscribedSeasons.count > 0 {
-        return "已订阅 \(subscribedSeasons.count) 季"
+        return L10n.format("已订阅 %@ 季", "\(subscribedSeasons.count)")
       }
       return L10n.text("已订阅")
     }

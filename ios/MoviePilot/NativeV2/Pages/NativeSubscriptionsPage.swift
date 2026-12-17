@@ -213,7 +213,7 @@ struct NativeSubscriptionsPage: View {
     }
     .sheet(item: $defaultRuleType) { type in
       NativeSubscribeEditorSheet(session: session, defaultMediaType: type.rawValue) {
-        feedback = NativeSubscribeFeedback(isError: false, message: "\(type.rawValue)默认订阅规则已更新。")
+        feedback = NativeSubscribeFeedback(isError: false, message: L10n.format("%@默认订阅规则已更新。", "\(type.rawValue)"))
       }
       .nativeAdaptiveSheetSizing()
     }
@@ -237,7 +237,7 @@ struct NativeSubscriptionsPage: View {
       }
       Button(L10n.text("保留"), role: .cancel) {}
     } message: { item in
-      Text("确认删除「\(item.displayTitle)」订阅吗？")
+      Text(L10n.format("确认删除「%@」订阅吗？", "\(item.displayTitle)"))
     }
   }
 
@@ -246,7 +246,7 @@ struct NativeSubscriptionsPage: View {
     Menu {
       ForEach(Filter.allCases.filter { $0 != .all && ($0 != .music || policyStore.isMusicEnabled) })
       { type in
-        Button("\(type.rawValue)默认订阅规则") {
+        Button(L10n.format("%@默认订阅规则", "\(type.rawValue)")) {
           guard type != .music || policyStore.isMusicEnabled else { return }
           defaultRuleType = type
         }
@@ -468,7 +468,7 @@ struct NativeSubscriptionsPage: View {
 
             if stats.totalEpisodes > 0 {
               Text(
-                "已完成 \(stats.completedEpisodes)/\(stats.totalEpisodes) 集 · 待更 \(stats.lackEpisodes) 集"
+                L10n.format("已完成 %@/%@ 集 · 待更 %@ 集", "\(stats.completedEpisodes)", "\(stats.totalEpisodes)", "\(stats.lackEpisodes)")
               )
               .font(.caption.monospacedDigit().weight(.medium))
               .foregroundStyle(.secondary)
@@ -2378,7 +2378,7 @@ struct NativeSubscribeHistoryPage: View {
       }
       Button(L10n.text("取消"), role: .cancel) {}
     } message: { item in
-      Text("确认删除「\(item.displayTitle)」的订阅历史记录吗？")
+      Text(L10n.format("确认删除「%@」的订阅历史记录吗？", "\(item.displayTitle)"))
     }
   }
 
@@ -2736,7 +2736,7 @@ struct NativeSubscribeHistoryPage: View {
       NativePageDataCache.shared.remove("subscriptions|list", session: session)
       onReSubscribed?()
       feedback = NativeSubscribeFeedback(
-        isError: false, message: "已重新订阅「\(item.displayTitle)」。")
+        isError: false, message: L10n.format("已重新订阅「%@」。", "\(item.displayTitle)"))
     } catch is CancellationError {
       return
     } catch {
@@ -2758,7 +2758,7 @@ struct NativeSubscribeHistoryPage: View {
       loadGeneration += 1
       currentPage = (items.count / pageSize) + 1
       feedback = NativeSubscribeFeedback(
-        isError: false, message: "已删除「\(item.displayTitle)」的订阅历史记录。")
+        isError: false, message: L10n.format("已删除「%@」的订阅历史记录。", "\(item.displayTitle)"))
     } catch is CancellationError {
       return
     } catch {
@@ -2818,7 +2818,7 @@ private struct NativeSubscribeHistoryItem: Decodable, Sendable, Identifiable {
   /// 历史记录的特别篇保留第零季，未指定季号不显示标签。
   var seasonLabel: String? {
     guard type == "电视剧", let season, season >= 0 else { return nil }
-    return "第 \(season) 季"
+    return L10n.format("第 %@ 季", "\(season)")
   }
 
   var displayTitle: String {

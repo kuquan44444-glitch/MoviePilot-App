@@ -148,11 +148,11 @@ struct NativeSubscribeEditorSheet: View {
   private var navigationHeading: String {
     switch mode {
     case .subscribe(_, let title):
-      return "编辑订阅 · \(title)"
+      return L10n.format("编辑订阅 · %@", "\(title)")
     case .create(let seed):
       return "\(seed.upgrade ? "洗版订阅" : "添加订阅") · \(seed.name)"
     case .defaultRule(let mediaType):
-      return "默认订阅规则 · \(mediaType)"
+      return L10n.format("默认订阅规则 · %@", "\(mediaType)")
     }
   }
 
@@ -290,7 +290,7 @@ struct NativeSubscribeEditorSheet: View {
         Button(L10n.text("保留"), role: .cancel) {}
       } message: {
         if case .subscribe(_, let subTitle) = mode {
-          Text("确认取消并删除「\(subTitle)」的订阅吗？")
+          Text(L10n.format("确认取消并删除「%@」的订阅吗？", "\(subTitle)"))
         }
       }
       .alert(
@@ -443,7 +443,7 @@ struct NativeSubscribeEditorSheet: View {
   // MARK: - 2. 影视画质与洗版 / 音乐音质与洗版
 
   private var videoQualitySection: some View {
-    groupedSection("画质与洗版") {
+    groupedSection(L10n.text("画质与洗版")) {
       presetOrCustomMenuRow(
         "质量",
         selection: $draft.quality,
@@ -486,7 +486,7 @@ struct NativeSubscribeEditorSheet: View {
 
   /// 音乐默认规则和单条订阅共享格式及音质门槛，数值保持服务端单位。
   private var musicQualitySection: some View {
-    groupedSection("音乐音质与洗版") {
+    groupedSection(L10n.text("音乐音质与洗版")) {
       presetMenuRow(
         "音质等级",
         selection: $draft.audioQuality,
@@ -522,7 +522,7 @@ struct NativeSubscribeEditorSheet: View {
   // MARK: - 3. 订阅站点、定时搜索间隔（小时）与下载保存
 
   private var scopeAndDeliverySection: some View {
-    groupedSection("站点、周期与下载保存") {
+    groupedSection(L10n.text("站点、周期与下载保存")) {
       NavigationLink {
         NativeSubSiteSelectorView(session: session, sites: sites, selection: $draft.sites)
       } label: {
@@ -549,9 +549,9 @@ struct NativeSubscribeEditorSheet: View {
             draft.searchInterval = hours
           } label: {
             if draft.searchInterval == hours {
-              Label("每 \(hours) 小时", systemImage: "checkmark")
+              Label(L10n.format("每 %@ 小时", "\(hours)"), systemImage: "checkmark")
             } else {
-              Text("每 \(hours) 小时")
+              Text(L10n.format("每 %@ 小时", "\(hours)"))
             }
           }
         }
@@ -562,7 +562,7 @@ struct NativeSubscribeEditorSheet: View {
         }
       } label: {
         menuRowLabel(
-          "搜索间隔",
+          L10n.text("搜索间隔"),
           value: draft.intervalText == nil ? "跟随系统" : "自定义"
         )
       }
@@ -628,7 +628,7 @@ struct NativeSubscribeEditorSheet: View {
           }
         }
       } label: {
-        menuRowLabel("下载器", value: draft.downloader.isEmpty ? "默认" : draft.downloader)
+        menuRowLabel(L10n.text("下载器"), value: draft.downloader.isEmpty ? "默认" : draft.downloader)
       }
       .buttonStyle(.plain)
       .accessibilityIdentifier("native-subscribe-editor-downloader")
@@ -698,7 +698,7 @@ struct NativeSubscribeEditorSheet: View {
   // MARK: - 4. 进阶过滤与识别规则（对齐 Web `advance` 页全字段）
 
   private var advancedRulesSection: some View {
-    groupedSection("进阶过滤与识别规则") {
+    groupedSection(L10n.text("进阶过滤与识别规则")) {
       inputRow("包含规则", text: $draft.include, placeholder: L10n.text("关键词或正则，如 中字|简繁"), id: "include")
       CinematicFormDivider()
       inputRow("排除规则", text: $draft.exclude, placeholder: L10n.text("关键词或正则，如 枪版|CAM"), id: "exclude")
@@ -750,7 +750,7 @@ struct NativeSubscribeEditorSheet: View {
             Button {
               draft.episodeGroup = group.id
             } label: {
-              let labelText = "\(group.name)（\(group.groupCount) 季 · \(group.episodeCount) 集）"
+              let labelText = L10n.format("%@（%@ 季 · %@ 集）", "\(group.name)", "\(group.groupCount)", "\(group.episodeCount)")
               if draft.episodeGroup == group.id {
                 Label(labelText, systemImage: "checkmark")
               } else {
@@ -822,9 +822,9 @@ struct NativeSubscribeEditorSheet: View {
           draft.season = s
         } label: {
           if draft.season == s {
-            Label("第 \(s) 季", systemImage: "checkmark")
+            Label(L10n.format("第 %@ 季", "\(s)"), systemImage: "checkmark")
           } else {
-            Text("第 \(s) 季")
+            Text(L10n.format("第 %@ 季", "\(s)"))
           }
         }
       }
@@ -836,7 +836,7 @@ struct NativeSubscribeEditorSheet: View {
       }
     } label: {
       menuRowLabel(
-        "指定季",
+        L10n.text("指定季"),
         value: draft.season.map { $0 == 0 ? "第 0 季（特别篇）" : "第 \($0) 季" } ?? "默认"
       )
     }

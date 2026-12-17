@@ -241,7 +241,7 @@ struct NativeMediaServerLibraryPage: View {
     .searchable(
       text: $searchText,
       placement: .navigationBarDrawer(displayMode: .automatic),
-      prompt: "搜索「\(activeLibraryName)」"
+      prompt: L10n.format("搜索「%@」", "\(activeLibraryName)")
     )
     .onSubmit(of: .search) {
       searchDebounceTask?.cancel()
@@ -555,7 +555,7 @@ struct NativeMediaServerLibraryPage: View {
         .foregroundStyle(.primary.opacity(0.62))
       Spacer(minLength: 0)
       if !committedSearch.isEmpty {
-        Text("搜索：\(committedSearch)")
+        Text(L10n.format("搜索：%@", "\(committedSearch)"))
           .font(.caption.weight(.medium))
           .foregroundStyle(appearance.accentColor)
           .lineLimit(1)
