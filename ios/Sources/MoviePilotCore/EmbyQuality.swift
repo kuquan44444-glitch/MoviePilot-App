@@ -8,7 +8,7 @@ public enum EmbyQuality: Int, CaseIterable, Sendable {
   case sd = 480
 
   public var label: String {
-    self == .original ? "原画" : "\(rawValue)p · \(mbps) Mbps"
+    self == .original ? L10n.text("原画") : "\(rawValue)p · \(mbps) Mbps"
   }
 
   public var mbps: Int {

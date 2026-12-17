@@ -361,11 +361,11 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         title: target.title,
         onSaved: {
           NativePageDataCache.shared.remove("subscriptions|list", session: session)
-          routeHub.postBanner("订阅规则已更新。")
+          routeHub.postBanner(L10n.text("订阅规则已更新。"))
         },
         onDeleted: {
           NativePageDataCache.shared.remove("subscriptions|list", session: session)
-          routeHub.postBanner("已取消订阅「\(target.title)」。")
+          routeHub.postBanner(L10n.format("已取消订阅「%@」。", "\(target.title)"))
         }
       )
       .nativeAdaptiveSheetSizing()
@@ -838,10 +838,10 @@ struct NativeV2MainShell<PluginDestination: View>: View {
     action: @escaping () -> Void
   ) -> some View {
     Button(action: action) {
-      Label(title, systemImage: symbol)
+      Label(L10n.text(title), systemImage: symbol)
     }
     .tint(isSelected ? appearance.accentColor : .primary)
-    .accessibilityLabel(title)
+    .accessibilityLabel(L10n.text(title))
     .accessibilityAddTraits(isSelected ? .isSelected : [])
     .accessibilityIdentifier(id)
   }
@@ -1292,7 +1292,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
           Image(systemName: symbol)
             .font(.title2.weight(.semibold))
             .foregroundStyle(.primary)
-          Text(title)
+          Text(L10n.text(title))
             .font(.headline)
             .foregroundStyle(.primary)
         }
@@ -2240,12 +2240,12 @@ struct NativeV2MainShell<PluginDestination: View>: View {
           .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
 
           VStack(alignment: .leading, spacing: 2) {
-            Text(state.title)
+            Text(L10n.text(state.title))
               .font(.subheadline.weight(.semibold))
               .foregroundStyle(.primary)
               .lineLimit(1)
             if !state.subtitle.isEmpty {
-              Text(state.subtitle)
+              Text(L10n.text(state.subtitle))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
@@ -2264,7 +2264,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(state.isPlaying ? "暂停" : "播放")
+            .accessibilityLabel(state.isPlaying ? L10n.text("暂停") : L10n.text("播放"))
             .accessibilityIdentifier("native-mini-music-playpause")
 
             if state.hasNext {
@@ -2337,7 +2337,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         HStack(spacing: 10) {
           Image(systemName: "info.circle.fill")
             .foregroundStyle(NativeTheme.brand)
-          Text(message)
+          Text(L10n.text(message))
             .font(.caption.weight(.medium))
             .foregroundStyle(.primary.opacity(0.92))
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -2575,8 +2575,8 @@ struct NativeV2MainShell<PluginDestination: View>: View {
     let heroPool: [(NativeDiscoverAPIItem, String)] =
       (trending?.isEmpty == false
         ? (trending ?? []).prefix(6).map { ($0, $0.type ?? "电影") }
-        : (movies ?? []).prefix(4).map { ($0, "电影") }
-          + (television ?? []).prefix(2).map { ($0, "电视剧") })
+        : (movies ?? []).prefix(4).map { ($0, L10n.text("电影")) }
+          + (television ?? []).prefix(2).map { ($0, L10n.text("电视剧")) })
     var featuredSeen: Set<String> = []
     let featuredItems: [NativeDiscoverFeature] = heroPool.compactMap { item, fallback in
       guard let media = project(item, fallbackType: fallback),
@@ -3024,7 +3024,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
   /// 从发现卡片右键快捷订阅媒体（自动兼容影视与音乐类型）。
   private func quickSubscribeFromDiscover(_ media: NativeDiscoverMedia) async {
     guard canSubscribe else {
-      routeHub.postBanner("当前账号无订阅权限。")
+      routeHub.postBanner(L10n.text("当前账号无订阅权限。"))
       return
     }
     guard let identity = media.identity else { return }
@@ -3054,7 +3054,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         requiring: .init(category: .subscribe)
       ).value
       NativePageDataCache.shared.remove("subscriptions|list", session: session)
-      routeHub.postBanner("已添加订阅「\(media.title)」。")
+      routeHub.postBanner(L10n.format("已添加订阅「%@」。", "\(media.title)"))
       if let createdID = created?.id, createdID > 0,
         await NativeSubscribeEditorSheet.shouldPresentAfterSubscribe(
           session: session, mediaType: identity.type)
@@ -3065,7 +3065,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
           subscribeID: createdID, title: editorTitle)
       }
     } catch {
-      routeHub.postBanner("添加订阅「\(media.title)」失败，请稍后重试。")
+      routeHub.postBanner(L10n.format("添加订阅「%@」失败，请稍后重试。", "\(media.title)"))
     }
   }
 
@@ -4881,7 +4881,7 @@ private struct NativeLegacyFloatingTabBar: View {
                     .frame(height: isCompactLandscape ? 19 : 22)
                 }
               }
-              Text(item.title)
+              Text(L10n.text(item.title))
                 .font(.system(size: 10, weight: item.isSelected ? .semibold : .medium))
                 .lineLimit(1)
             }
@@ -4906,7 +4906,7 @@ private struct NativeLegacyFloatingTabBar: View {
             .contentShape(Rectangle())
           }
           .buttonStyle(.plain)
-          .accessibilityLabel(item.title)
+          .accessibilityLabel(L10n.text(item.title))
           .accessibilityAddTraits(item.isSelected ? .isSelected : [])
           .accessibilityIdentifier(item.accessibilityID)
         }
@@ -4934,7 +4934,7 @@ private struct NativeLegacyFloatingTabBar: View {
             .contentShape(Circle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(trailingTitle)
+        .accessibilityLabel(L10n.text(trailingTitle))
         .accessibilityAddTraits(isTrailingActive ? .isSelected : [])
         .accessibilityIdentifier("native-v2-search-tab-item")
       }
