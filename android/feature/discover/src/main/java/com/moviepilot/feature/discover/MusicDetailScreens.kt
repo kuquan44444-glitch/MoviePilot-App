@@ -1,5 +1,6 @@
 package com.moviepilot.feature.discover
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -554,7 +555,7 @@ fun MusicAlbumDetailScreen(
                                             } else {
                                                 Icon(
                                                     Icons.Rounded.PlayCircle,
-                                                    contentDescription = "播放 ${tr.title}",
+                                                    contentDescription = moviePilotText("播放 %@", "${tr.title}"),
                                                     tint = colors.accent,
                                                     modifier = Modifier.size(22.dp),
                                                 )
@@ -580,7 +581,7 @@ fun MusicAlbumDetailScreen(
         AlertDialog(
             onDismissRequest = { showUnsubscribeConfirm = false },
             title = { Text(moviePilotText("取消音乐订阅")) },
-            text = { Text("确认取消订阅专辑「$resolvedTitle」吗？") },
+            text = { Text(moviePilotText("确认取消订阅专辑「%@」吗？", "${resolvedTitle}")) },
             dismissButton = {
                 TextButton(onClick = { showUnsubscribeConfirm = false }) {
                     Text(moviePilotText("保留"))
@@ -765,7 +766,7 @@ fun MusicArtistDetailScreen(
                 if (albums.isNotEmpty()) {
                     item(span = { GridItemSpan(maxLineSpan) }, key = "artist_albums_title") {
                         Text(
-                            text = "专辑作品 (${albums.size})",
+                            text = moviePilotText("专辑作品 (%@)", "${albums.size}"),
                             color = colors.textPrimary,
                             fontSize = 17.sp,
                             fontWeight = FontWeight.Bold,
@@ -836,6 +837,7 @@ fun QuickSeriesEpisodePickerSheet(
     onOpenDetail: () -> Unit,
     onPlayEpisode: (MediaPlaybackRequest) -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val scope = rememberCoroutineScope()
     val seriesId = cardItem.serverItemId ?: cardItem.mediaId.orEmpty()
@@ -972,7 +974,7 @@ fun QuickSeriesEpisodePickerSheet(
                     )
                 }
                 NativeAdaptivePill(
-                    title = "详情页",
+                    title = strings.text("详情页"),
                     selected = false,
                     icon = Icons.Rounded.VideoLibrary,
                     onClick = {

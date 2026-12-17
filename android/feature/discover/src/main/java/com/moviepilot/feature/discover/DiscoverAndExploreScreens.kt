@@ -1,5 +1,6 @@
 package com.moviepilot.feature.discover
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import android.content.Context
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
@@ -345,6 +346,7 @@ fun DiscoverScreen(
         embyMediaSourceId: String?,
     ) -> Boolean = { _, _, _, _, _, _, _, _, _ -> false },
 ) {
+    val strings = rememberMoviePilotStrings()
     val musicFeatureEnabled by repository.musicEnabled.collectAsState()
     val colors = LocalMoviePilotColors.current
     val snackbar = LocalSnackbarHostState.current
@@ -1991,9 +1993,9 @@ fun DiscoverScreen(
                         isSavingQuickEditor = false
                         if (ok) {
                             activeQuickSubscribeEditor = null
-                            snackbar?.showSnackbar("已取消订阅「${editing.name}」")
+                            snackbar?.showSnackbar(strings.text("已取消订阅「%@」", "${editing.name}"))
                         } else {
-                            snackbar?.showSnackbar("取消订阅失败，请稍后重试")
+                            snackbar?.showSnackbar(strings.text("取消订阅失败，请稍后重试"))
                         }
                     }
                 }
@@ -2005,7 +2007,7 @@ fun DiscoverScreen(
                     isSavingQuickEditor = false
                     if (ok) {
                         activeQuickSubscribeEditor = null
-                        snackbar?.showSnackbar("订阅规则已更新")
+                        snackbar?.showSnackbar(strings.text("订阅规则已更新"))
                     } else {
                         snackbar?.showSnackbar(msg)
                     }
@@ -2050,14 +2052,14 @@ fun DiscoverScreen(
                                 overflow = TextOverflow.Ellipsis,
                             )
                             Text(
-                                "看到 ${pending.item.percent}% · 蓝光原盘",
+                                strings.text("看到 %@%% · 蓝光原盘", "${pending.item.percent}"),
                                 color = colors.textMuted,
                                 fontSize = 12.sp,
                             )
                         }
                     }
                     Text(
-                        "可直接从 ${pending.item.percent}% 继续播放正片，也可以进入完整蓝光菜单。",
+                        strings.text("可直接从 %@%% 继续播放正片，也可以进入完整蓝光菜单。", "${pending.item.percent}"),
                         color = colors.textMuted,
                         fontSize = 12.sp,
                     )
@@ -2087,7 +2089,7 @@ fun DiscoverScreen(
                                 fontWeight = FontWeight.Bold,
                             )
                             Text(
-                                "从 ${pending.item.percent}% 接着看正片",
+                                strings.text("从 %@%% 接着看正片", "${pending.item.percent}"),
                                 color = colors.primaryButtonFg.copy(alpha = 0.78f),
                                 fontSize = 11.sp,
                             )
@@ -2109,7 +2111,7 @@ fun DiscoverScreen(
                                     pending.manifest.mediaSourceId,
                                 )
                                 if (!opened) {
-                                    snackbar?.showSnackbar("无法访问蓝光目录，已直接继续播放")
+                                    snackbar?.showSnackbar(strings.text("无法访问蓝光目录，已直接继续播放"))
                                     playContinue(pending.item, pending.manifest, pending.siblingBundle)
                                 }
                             }
@@ -2250,6 +2252,7 @@ fun ExploreScreen(
     onOpenMusicAlbum: ((MusicAlbumDto) -> Unit)? = null,
     onPlayAudio: (MediaPlaybackRequest) -> Unit = {},
 ) {
+    val strings = rememberMoviePilotStrings()
     val musicFeatureEnabled by repository.musicEnabled.collectAsState()
     val colors = LocalMoviePilotColors.current
     val snackbar = LocalSnackbarHostState.current
@@ -2485,8 +2488,8 @@ fun ExploreScreen(
                     if (musicAlbums.isNotEmpty()) {
                         item(span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) {
                             ExpressiveMixCollageHeader(
-                                headline = "精选音乐",
-                                subtitle = "今日热门榜单与无损专辑推荐",
+                                headline = strings.text("精选音乐"),
+                                subtitle = strings.text("今日热门榜单与无损专辑推荐"),
                                 artworkUrls = musicAlbums.take(3).map { it.coverUrl },
                                 onPlayClick = {
                                     val first = musicAlbums.first()
@@ -2664,7 +2667,7 @@ fun ExploreScreen(
                                                 snackbar?.showSnackbar(msg)
                                                 if (ok && subId != null && subId > 0 && repository.shouldShowEditDialogOnSubscribe(item.type)) {
                                                     activeQuickSubscribeEditor = repository.fetchSubscriptionDetail(subId)
-                                                    if (activeQuickSubscribeEditor == null) snackbar?.showSnackbar("已订阅，规则读取失败，请到我的订阅中编辑")
+                                                    if (activeQuickSubscribeEditor == null) snackbar?.showSnackbar(strings.text("已订阅，规则读取失败，请到我的订阅中编辑"))
                                                 }
                                             }
                                         },
@@ -2827,9 +2830,9 @@ fun ExploreScreen(
                         isSavingQuickEditor = false
                         if (ok) {
                             activeQuickSubscribeEditor = null
-                            snackbar?.showSnackbar("已取消订阅「${editing.name}」")
+                            snackbar?.showSnackbar(strings.text("已取消订阅「%@」", "${editing.name}"))
                         } else {
-                            snackbar?.showSnackbar("取消订阅失败，请稍后重试")
+                            snackbar?.showSnackbar(strings.text("取消订阅失败，请稍后重试"))
                         }
                     }
                 }
@@ -2841,7 +2844,7 @@ fun ExploreScreen(
                     isSavingQuickEditor = false
                     if (ok) {
                         activeQuickSubscribeEditor = null
-                        snackbar?.showSnackbar("订阅规则已更新")
+                        snackbar?.showSnackbar(strings.text("订阅规则已更新"))
                     } else {
                         snackbar?.showSnackbar(msg)
                     }
@@ -2866,6 +2869,7 @@ fun GlobalSearchScreen(
     onOpenMusicAlbum: ((MusicAlbumDto) -> Unit)? = null,
     onPlayLibraryItem: (MediaPlaybackRequest) -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val musicFeatureEnabled by repository.musicEnabled.collectAsState()
     val searchSessionOwner by repository.globalSearchSession.collectAsState()
     searchState.bindSession(searchSessionOwner) { repository.isGlobalSearchSessionCurrent(searchSessionOwner) }
@@ -2999,7 +3003,7 @@ fun GlobalSearchScreen(
     val kindIdx = kinds.indexOfFirst { it.first == kind }.coerceAtLeast(0)
 
     ExpressiveTintedScaffold(
-        title = "全局搜索",
+        title = strings.text("全局搜索"),
         onBack = onBack,
         headerExtra = {
             ExpressivePillTabRow(
@@ -3258,7 +3262,7 @@ fun GlobalSearchScreen(
                     Icon(Icons.Rounded.Search, contentDescription = null, tint = colors.textMuted.copy(alpha = 0.55f), modifier = Modifier.size(44.dp))
                     Spacer(Modifier.height(10.dp))
                     Text(
-                        text = "未找到与「$query」匹配的内容",
+                        text = strings.text("未找到与「%@」匹配的内容", "${query}"),
                         color = colors.textMuted,
                         fontSize = 14.sp,
                     )
@@ -3361,7 +3365,7 @@ fun GlobalSearchScreen(
                                     ) {
                                         Icon(
                                             Icons.Rounded.PlayArrow,
-                                            contentDescription = "播放 ${item.title}",
+                                            contentDescription = strings.text("播放 %@", "${item.title}"),
                                             tint = Color.White,
                                             modifier = Modifier.size(18.dp),
                                         )

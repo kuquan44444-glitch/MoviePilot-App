@@ -1,5 +1,6 @@
 package com.moviepilot.feature.dashboard
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -256,6 +257,7 @@ fun DashboardScreen(
     isVisible: Boolean = true,
     onBackToDiscover: (() -> Unit)? = null,
 ) {
+    val strings = rememberMoviePilotStrings()
     val musicFeatureEnabled by repository.musicEnabled.collectAsState()
     val colors = LocalMoviePilotColors.current
     val context = LocalContext.current
@@ -670,7 +672,7 @@ fun DashboardScreen(
                                             fontWeight = FontWeight.Bold,
                                         )
                                         Text(moviePilotText("已用 / 总容量"), color = colors.textSecondary, fontSize = 13.sp)
-                                        Text("剩余 ${formatStorage(freeBytes)}", color = colors.success, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                        Text(moviePilotText("剩余 %@", "${formatStorage(freeBytes)}"), color = colors.success, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                                     }
                                 }
                             }
@@ -709,7 +711,7 @@ fun DashboardScreen(
                                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                             Icon(Icons.Rounded.CloudDownload, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(15.dp))
                                             Text(
-                                                "累计下载 ${dashboardDownloaderTotalLabel(resourceState.totalDownloadBytes.value)}",
+                                                moviePilotText("累计下载 %@", "${dashboardDownloaderTotalLabel(resourceState.totalDownloadBytes.value)}"),
                                                 color = colors.textSecondary,
                                                 fontSize = 12.sp,
                                             )
@@ -788,7 +790,7 @@ fun DashboardScreen(
                         val fmt = remember { DateTimeFormatter.ofPattern("MM/dd") }
 
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            NativeSectionHeader(title = moviePilotText("整理趋势"), subtitle = "近 ${values.size} 天共 $sum 项")
+                            NativeSectionHeader(title = moviePilotText("整理趋势"), subtitle = moviePilotText("近 %@ 天共 %@ 项", "${values.size}", "${sum}"))
                             CinematicPanel(padding = 16.dp, showsShadow = false) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth().height(132.dp),
@@ -825,7 +827,7 @@ fun DashboardScreen(
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             NativeSectionHeader(
                                 title = moviePilotText("后台服务"),
-                                subtitle = "${bgServices.size} 项 · 查看全部",
+                                subtitle = moviePilotText("%@ 项 · 查看全部", "${bgServices.size}"),
                                 onClickMore = { onOpenDiagnosticTab("定时服务") },
                             )
                             CinematicPanel(padding = 14.dp, showsShadow = false) {
@@ -920,12 +922,12 @@ fun DashboardScreen(
                     when (mod.id) {
                         "media_stats" -> item(key = "dash_media_stats") {
                             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                NativeSectionHeader(title = "媒体库统计", subtitle = "本月入库")
+                                NativeSectionHeader(title = strings.text("媒体库统计"), subtitle = strings.text("本月入库"))
                                 if (wideStatsRow) {
                                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                         StatGridCard(
                                             count = formatNumber(stats.movieCount),
-                                            label = "电影",
+                                            label = strings.text("电影"),
                                             delta = "本月 +${stats.movieCountMonth}",
                                             icon = Icons.Rounded.Movie,
                                             tint = colors.warning,
@@ -933,7 +935,7 @@ fun DashboardScreen(
                                         )
                                         StatGridCard(
                                             count = formatNumber(stats.tvCount),
-                                            label = "剧集",
+                                            label = strings.text("剧集"),
                                             delta = "本月 +${stats.tvCountMonth}",
                                             icon = Icons.Rounded.Tv,
                                             tint = colors.brand,
@@ -941,7 +943,7 @@ fun DashboardScreen(
                                         )
                                         StatGridCard(
                                             count = stats.episodeCount?.let(::formatNumber) ?: "--",
-                                            label = "剧集单集",
+                                            label = strings.text("剧集单集"),
                                             delta = "本月 +${stats.episodeCountMonth}",
                                             icon = Icons.Rounded.Layers,
                                             tint = colors.cyan,
@@ -950,7 +952,7 @@ fun DashboardScreen(
                                         if (musicFeatureEnabled) {
                                             StatGridCard(
                                                 count = formatNumber(stats.musicCount),
-                                                label = "音乐",
+                                                label = strings.text("音乐"),
                                                 delta = "本月 +${stats.musicCountMonth}",
                                                 icon = Icons.Rounded.MusicNote,
                                                 tint = colors.pink,
@@ -962,7 +964,7 @@ fun DashboardScreen(
                                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                         StatGridCard(
                                             count = formatNumber(stats.movieCount),
-                                            label = "电影",
+                                            label = strings.text("电影"),
                                             delta = "本月 +${stats.movieCountMonth}",
                                             icon = Icons.Rounded.Movie,
                                             tint = colors.warning,
@@ -970,7 +972,7 @@ fun DashboardScreen(
                                         )
                                         StatGridCard(
                                             count = formatNumber(stats.tvCount),
-                                            label = "剧集",
+                                            label = strings.text("剧集"),
                                             delta = "本月 +${stats.tvCountMonth}",
                                             icon = Icons.Rounded.Tv,
                                             tint = colors.brand,
@@ -980,7 +982,7 @@ fun DashboardScreen(
                                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                         StatGridCard(
                                             count = stats.episodeCount?.let(::formatNumber) ?: "--",
-                                            label = "剧集单集",
+                                            label = strings.text("剧集单集"),
                                             delta = "本月 +${stats.episodeCountMonth}",
                                             icon = Icons.Rounded.Layers,
                                             tint = colors.cyan,
@@ -989,7 +991,7 @@ fun DashboardScreen(
                                         if (musicFeatureEnabled) {
                                             StatGridCard(
                                                 count = formatNumber(stats.musicCount),
-                                                label = "音乐",
+                                                label = strings.text("音乐"),
                                                 delta = "本月 +${stats.musicCountMonth}",
                                                 icon = Icons.Rounded.MusicNote,
                                                 tint = colors.pink,
@@ -1029,7 +1031,7 @@ fun DashboardScreen(
                             }?.cards?.get(mod.id) ?: PluginDashboardCardState()
                             item(key = "plugin-widget-${mod.id}") {
                                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                                    NativeSectionHeader(title = meta.name.ifBlank { meta.id }, subtitle = "插件仪表盘")
+                                    NativeSectionHeader(title = meta.name.ifBlank { meta.id }, subtitle = strings.text("插件仪表盘"))
                                     // 刷新/失败不卸载最后成功的正文，首刷失败的卡也保留状态和重试入口。
                                     card.body?.let { widgetJson ->
                                         NativePluginDataPageView(
@@ -1245,6 +1247,7 @@ private fun DashboardUserProfileCard(
     earnedCount: Int,
     onOpenMedals: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val hostLabel = remember(serverUrl) {
         serverUrl.substringAfter("://").substringBefore("/").ifBlank { "MoviePilot" }
@@ -1355,7 +1358,7 @@ private fun DashboardUserProfileCard(
                                 modifier = Modifier.size(12.dp),
                             )
                             Text(
-                                text = "$earnedCount 枚勋章",
+                                text = strings.text("%@ 枚勋章", "${earnedCount}"),
                                 color = champagneInk,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.SemiBold,
@@ -1741,6 +1744,7 @@ fun ShortcutsDiagnosticsScreen(
     onBack: () -> Unit,
     onOpenMedia: (MediaCardItem) -> Unit = {},
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val margin = AdaptiveDeviceLayout.horizontalMargin()
     val bottomOverlayInset = LocalBottomOverlayInset.current
@@ -1797,9 +1801,9 @@ fun ShortcutsDiagnosticsScreen(
         linkedMapOf(
             "识别词" to WordCategoryMeta(
                 key = "CustomIdentifiers",
-                title = "自定义识别词",
-                description = "添加规则对种子名或文件名进行预处理，以校正媒体识别结果。",
-                placeholder = "每行输入一组识别规则",
+                title = strings.text("自定义识别词"),
+                description = strings.text("添加规则对种子名或文件名进行预处理，以校正媒体识别结果。"),
+                placeholder = strings.text("每行输入一组识别规则"),
                 inlineHint = "支持正则表达式，特殊字符需要 \\ 转义，一行为一组",
                 guideTitle = "支持的配置格式（注意空格）：",
                 guideExamples = listOf(
@@ -1812,9 +1816,9 @@ fun ShortcutsDiagnosticsScreen(
             ),
             "制作组" to WordCategoryMeta(
                 key = "CustomReleaseGroups",
-                title = "自定义制作组 / 字幕组",
-                description = "添加系统无法自动识别的制作组或字幕组名称，方便过滤与重命名。",
-                placeholder = "每行输入一个制作组或字幕组名称",
+                title = strings.text("自定义制作组 / 字幕组"),
+                description = strings.text("添加系统无法自动识别的制作组或字幕组名称，方便过滤与重命名。"),
+                placeholder = strings.text("每行输入一个制作组或字幕组名称"),
                 inlineHint = "支持正则表达式，特殊字符需要 \\ 转义，一行代表一个制作组/字幕组",
                 guideTitle = "配置示例：",
                 guideExamples = listOf(
@@ -1827,9 +1831,9 @@ fun ShortcutsDiagnosticsScreen(
             ),
             "占位符" to WordCategoryMeta(
                 key = "Customization",
-                title = "自定义占位符",
-                description = "添加自定义占位符识别正则，可在重命名模板中通过 {customization} 引用匹配文本。",
-                placeholder = "每行输入一个占位符识别正则",
+                title = strings.text("自定义占位符"),
+                description = strings.text("添加自定义占位符识别正则，可在重命名模板中通过 {customization} 引用匹配文本。"),
+                placeholder = strings.text("每行输入一个占位符识别正则"),
                 inlineHint = "支持正则表达式，特殊字符需要 \\ 转义，多个匹配对象请换行分隔",
                 guideTitle = "配置示例：",
                 guideExamples = listOf(
@@ -1842,9 +1846,9 @@ fun ShortcutsDiagnosticsScreen(
             ),
             "屏蔽词" to WordCategoryMeta(
                 key = "TransferExcludeWords",
-                title = "文件整理屏蔽词",
-                description = "目录名或文件名中包含屏蔽词时跳过整理，避免样片、花絮或广告文件入库。",
-                placeholder = "每行输入一个文件整理屏蔽词",
+                title = strings.text("文件整理屏蔽词"),
+                description = strings.text("目录名或文件名中包含屏蔽词时跳过整理，避免样片、花絮或广告文件入库。"),
+                placeholder = strings.text("每行输入一个文件整理屏蔽词"),
                 inlineHint = "支持正则表达式，特殊字符需要 \\ 转义，一行代表一个屏蔽词",
                 guideTitle = "常见屏蔽示例：",
                 guideExamples = listOf(
@@ -1857,9 +1861,9 @@ fun ShortcutsDiagnosticsScreen(
             ),
             "剧集规则" to WordCategoryMeta(
                 key = "EpisodeFormatRuleTable",
-                title = "自定义剧集识别规则",
-                description = "当剧集命名特殊导致季/集号识别失败时，通过正则捕获组显式提取季号与集号。",
-                placeholder = "每行输入一条剧集识别正则规则",
+                title = strings.text("自定义剧集识别规则"),
+                description = strings.text("当剧集命名特殊导致季/集号识别失败时，通过正则捕获组显式提取季号与集号。"),
+                placeholder = strings.text("每行输入一条剧集识别正则规则"),
                 inlineHint = "使用命名捕获组 (?P<ep>\\d+) 提取集数，一行一条规则，按顺序匹配",
                 guideTitle = "正则捕获格式示例：",
                 guideExamples = listOf(
@@ -1882,7 +1886,7 @@ fun ShortcutsDiagnosticsScreen(
         } catch (error: kotlinx.coroutines.CancellationException) {
             throw error
         } catch (error: Exception) {
-            snackbar?.showSnackbar(error.message ?: "加载系统模块失败")
+            snackbar?.showSnackbar(error.message ?: strings.text("加载系统模块失败"))
         } finally {
             isLoadingModules = false
         }
@@ -1940,7 +1944,7 @@ fun ShortcutsDiagnosticsScreen(
                     } catch (error: kotlinx.coroutines.CancellationException) {
                         throw error
                     } catch (error: Exception) {
-                        snackbar?.showSnackbar(error.message ?: "暂时无法载入网络测试目标")
+                        snackbar?.showSnackbar(error.message ?: strings.text("暂时无法载入网络测试目标"))
                         emptyList()
                     } finally {
                         isLoadingNetTargets = false
@@ -2001,7 +2005,7 @@ fun ShortcutsDiagnosticsScreen(
                         contentColor = colors.primaryButtonFg,
                     ) {
                         Text(
-                            "保存",
+                            strings.text("保存"),
                             fontSize = 13.5.sp,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 9.dp),
@@ -2038,7 +2042,7 @@ fun ShortcutsDiagnosticsScreen(
                 {
                     ExpressiveHeaderActionButton(
                         icon = Icons.Rounded.Refresh,
-                        contentDescription = "刷新日志",
+                        contentDescription = strings.text("刷新日志"),
                         onClick = {
                             scope.launch {
                                 isRefreshingLogs = true

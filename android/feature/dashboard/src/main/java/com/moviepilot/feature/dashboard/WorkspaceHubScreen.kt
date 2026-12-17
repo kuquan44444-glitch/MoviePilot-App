@@ -1,5 +1,6 @@
 package com.moviepilot.feature.dashboard
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -105,6 +106,7 @@ fun WorkspaceHubScreen(
     onOpenDiagnosticTab: (String) -> Unit,
     permissions: PermissionsFfi? = null,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val margin = AdaptiveDeviceLayout.horizontalMargin()
     val contentWidth = AdaptiveDeviceLayout.effectiveContentWidthDp()
@@ -126,8 +128,8 @@ fun WorkspaceHubScreen(
         if (isAdmin) {
             add(
                 BentoFeatureItem(
-                    title = "插件中心",
-                    subtitle = "已安装 · 市场",
+                    title = strings.text("插件中心"),
+                    subtitle = strings.text("已安装 · 市场"),
                     icon = Icons.Rounded.Extension,
                     tint = colors.accent,
                     onClick = onOpenPlugins,
@@ -137,8 +139,8 @@ fun WorkspaceHubScreen(
         if (canManage) {
             add(
                 BentoFeatureItem(
-                    title = "工作流",
-                    subtitle = "节点自动化",
+                    title = strings.text("工作流"),
+                    subtitle = strings.text("节点自动化"),
                     icon = Icons.Rounded.Hub,
                     tint = Color(0xFF6E75F5),
                     onClick = onOpenWorkflows,
@@ -163,11 +165,11 @@ fun WorkspaceHubScreen(
     }
 
     ExpressiveTintedScaffold(
-        title = "更多",
+        title = strings.text("更多"),
         actions = {
             ExpressiveHeaderActionButton(
                 icon = Icons.Outlined.Settings,
-                contentDescription = "设置",
+                contentDescription = strings.text("设置"),
                 onClick = onOpenSettings,
             )
         },
@@ -300,7 +302,7 @@ fun WorkspaceHubScreen(
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         Text(
-                            text = "系统工具",
+                            text = strings.text("系统工具"),
                             color = colors.textSecondary,
                             style = MaterialTheme.typography.labelLarge,
                             modifier = Modifier.padding(start = 4.dp),
@@ -397,6 +399,7 @@ private fun ResourcesHeroBentoCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val heroAccent = colors.accent
     BentoFlatContainer(
@@ -431,14 +434,14 @@ private fun ResourcesHeroBentoCard(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.TravelExplore,
-                    contentDescription = "站点资源",
+                    contentDescription = strings.text("站点资源"),
                     tint = if (colors.isDark) Color.White else heroAccent,
                     modifier = Modifier.size(22.dp),
                 )
             }
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    text = "站点资源",
+                    text = strings.text("站点资源"),
                     color = colors.textPrimary,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -446,7 +449,7 @@ private fun ResourcesHeroBentoCard(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "多站检索",
+                    text = strings.text("多站检索"),
                     color = heroAccent.copy(alpha = 0.92f),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,

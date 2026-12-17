@@ -943,7 +943,7 @@ fun AgentChatScreen(
         AlertDialog(
             onDismissRequest = { deleteTarget = null },
             title = { Text(moviePilotText("删除会话")) },
-            text = { Text("确认删除会话「${target.title}」吗？") },
+            text = { Text(moviePilotText("确认删除会话「%@」吗？", "${target.title}")) },
             dismissButton = { TextButton(onClick = { deleteTarget = null }) { Text(moviePilotText("取消")) } },
             confirmButton = {
                 TextButton(enabled = !deleting, onClick = {
@@ -1029,7 +1029,7 @@ fun AgentChatScreen(
                     ) {
                         items(pendingOnly.size) { index ->
                             TextButton(onClick = { showHistorySheet = false; openSession(pendingOnly[index]) }) {
-                                Text("未确认对话 ${index + 1}")
+                                Text(moviePilotText("未确认对话 %@", "${index + 1}"))
                             }
                         }
                         items(sessions, key = { it.sessionId }) { sess ->
@@ -1339,7 +1339,7 @@ private fun AgentConversationChoiceCard(
             }
         }
         if (card.status == "selected") {
-            card.selectedLabel?.let { Text("已选择：$it", color = colors.success, fontSize = 12.5.sp) }
+            card.selectedLabel?.let { Text(moviePilotText("已选择：%@", "${it}"), color = colors.success, fontSize = 12.5.sp) }
             card.selectedValue?.takeIf { it.isNotEmpty() && it != card.selectedLabel }?.let { Text(it, color = colors.textSecondary, fontSize = 12.sp) }
             card.selectedDescription?.takeIf { it.isNotEmpty() }?.let { Text(it, color = colors.textSecondary, fontSize = 12.sp) }
         }

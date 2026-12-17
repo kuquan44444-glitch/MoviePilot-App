@@ -1,5 +1,6 @@
 package com.moviepilot.feature.automation
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -572,7 +573,7 @@ fun WorkflowsScreen(
                                             }
                                             if (wf.result.isNotBlank()) {
                                                 Text(
-                                                    text = "最近结果：${wf.result}",
+                                                    text = moviePilotText("最近结果：%@", "${wf.result}"),
                                                     color = if (wf.state.equals("F", ignoreCase = true)) colors.danger else colors.textMuted,
                                                     fontSize = 11.5.sp,
                                                     maxLines = 2,
@@ -585,7 +586,7 @@ fun WorkflowsScreen(
                                                 verticalAlignment = Alignment.CenterVertically,
                                             ) {
                                                 Text(
-                                                    text = "${wf.actions.size} 节点 · 已执行 ${wf.runCount} 次 · $triggerDesc",
+                                                    text = moviePilotText("%@ 节点 · 已执行 %@ 次 · %@", "${wf.actions.size}", "${wf.runCount}", "${triggerDesc}"),
                                                     color = colors.textMuted,
                                                     fontSize = 12.sp,
                                                     maxLines = 1,
@@ -777,7 +778,7 @@ fun WorkflowsScreen(
         AlertDialog(
             onDismissRequest = { confirmResetWorkflow = null },
             title = { Text(moviePilotText("重置工作流状态")) },
-            text = { Text("确定要重置工作流「${target.name}」的运行状态和上下文进度吗？") },
+            text = { Text(moviePilotText("确定要重置工作流「%@」的运行状态和上下文进度吗？", "${target.name}")) },
             dismissButton = {
                 TextButton(onClick = { confirmResetWorkflow = null }) { Text(moviePilotText("取消")) }
             },
@@ -801,7 +802,7 @@ fun WorkflowsScreen(
         AlertDialog(
             onDismissRequest = { confirmDeleteWorkflow = null },
             title = { Text(moviePilotText("确认删除工作流")) },
-            text = { Text("确定要永久删除工作流「${target.name}」吗？") },
+            text = { Text(moviePilotText("确定要永久删除工作流「%@」吗？", "${target.name}")) },
             dismissButton = {
                 TextButton(onClick = { confirmDeleteWorkflow = null }) { Text(moviePilotText("取消")) }
             },
@@ -1053,7 +1054,7 @@ fun WorkflowCanvasScreen(
     Box(modifier = Modifier.fillMaxSize()) {
         ExpressiveTintedScaffold(
             title = activeWorkflow.name,
-            subtitle = "${nodes.size} 节点 · ${edges.size} 连线",
+            subtitle = moviePilotText("%@ 节点 · %@ 连线", "${nodes.size}", "${edges.size}"),
             onBack = onBack,
             actions = {
                 if (repository != null && activeWorkflow.id > 0) {
@@ -1351,7 +1352,7 @@ fun WorkflowCanvasScreen(
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(selectedNode.name, color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            Text("${selectedNode.type} · 参数 ${selectedNode.paramCount} 项", color = colors.textSecondary, fontSize = 12.sp)
+                            Text(moviePilotText("%@ · 参数 %@ 项", "${selectedNode.type}", "${selectedNode.paramCount}"), color = colors.textSecondary, fontSize = 12.sp)
                         }
                         IconButton(onClick = { selectedNodeId = null }, modifier = Modifier.size(28.dp)) {
                             Icon(Icons.Rounded.Close, contentDescription = moviePilotText("取消选中"), tint = colors.textMuted)
@@ -1491,6 +1492,7 @@ private fun WorkflowAddNodeSheet(
     onDismiss: () -> Unit,
     onSelect: (WorkflowActionCatalogDto) -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     var query by remember { mutableStateOf("") }
     val filtered = remember(catalog, query) {
@@ -1509,16 +1511,16 @@ private fun WorkflowAddNodeSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Text("添加动作节点", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Text(strings.text("添加动作节点"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 TextButton(onClick = onDismiss) { Text(moviePilotText("关闭")) }
             }
             NativeFormSearchBar(
                 value = query,
                 onValueChange = { query = it },
-                placeholder = "搜索动作名称或类型",
+                placeholder = strings.text("搜索动作名称或类型"),
             )
             if (filtered.isEmpty()) {
-                Text("暂无匹配的动作节点", color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(vertical = 16.dp))
+                Text(strings.text("暂无匹配的动作节点"), color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(vertical = 16.dp))
             } else {
                 LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -1551,6 +1553,7 @@ private fun WorkflowNodeEditorSheet(
     onDismiss: () -> Unit,
     onApply: (WorkflowActionDto) -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     var name by remember(node.id) { mutableStateOf(node.name) }
     var description by remember(node.id) { mutableStateOf(node.description) }
@@ -1594,24 +1597,24 @@ private fun WorkflowNodeEditorSheet(
         ) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("节点参数配置", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    Text(strings.text("节点参数配置"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                     Text(node.type, color = colors.textSecondary, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
                 }
                 TextButton(onClick = onDismiss) { Text(moviePilotText("取消")) }
             }
 
-            NativeFormSection(title = "基础信息") {
-                NativeFormInputRow(label = "节点名称", value = name, onValueChange = { name = it }, placeholder = "输入节点名称")
+            NativeFormSection(title = strings.text("基础信息")) {
+                NativeFormInputRow(label = strings.text("节点名称"), value = name, onValueChange = { name = it }, placeholder = strings.text("输入节点名称"))
                 NativeFormDivider()
-                NativeFormMultilineRow(label = "节点说明", value = description, onValueChange = { description = it }, placeholder = "可选说明", minLines = 1, maxLines = 3)
+                NativeFormMultilineRow(label = strings.text("节点说明"), value = description, onValueChange = { description = it }, placeholder = strings.text("可选说明"), minLines = 1, maxLines = 3)
                 NativeFormDivider()
-                NativeFormInputRow(label = "超时时间（秒）", value = timeoutText, onValueChange = { timeoutText = it.filter { ch -> ch.isDigit() } }, placeholder = "可选", monospace = true)
+                NativeFormInputRow(label = strings.text("超时时间（秒）"), value = timeoutText, onValueChange = { timeoutText = it.filter { ch -> ch.isDigit() } }, placeholder = strings.text("可选"), monospace = true)
             }
 
             if (boolParams.isNotEmpty() || textParams.isNotEmpty()) {
                 val sortedBools = boolParams.keys.sorted()
                 val sortedTexts = textParams.keys.sorted()
-                NativeFormSection(title = "动作参数") {
+                NativeFormSection(title = strings.text("动作参数")) {
                     sortedBools.forEachIndexed { idx, key ->
                         val checked = boolParams[key] ?: false
                         NativeFormToggleRow(
@@ -1626,21 +1629,21 @@ private fun WorkflowNodeEditorSheet(
                             label = key,
                             value = textParams[key] ?: "",
                             onValueChange = { textParams[key] = it },
-                            placeholder = "输入参数值",
+                            placeholder = strings.text("输入参数值"),
                         )
                         if (idx < sortedTexts.lastIndex) NativeFormDivider()
                     }
                 }
             }
 
-            NativeFormSection(title = "新增自定义参数") {
-                NativeFormInputRow(label = "参数键", value = newParamKey, onValueChange = { newParamKey = it }, placeholder = "例如：key", monospace = true)
+            NativeFormSection(title = strings.text("新增自定义参数")) {
+                NativeFormInputRow(label = strings.text("参数键"), value = newParamKey, onValueChange = { newParamKey = it }, placeholder = strings.text("例如：key"), monospace = true)
                 NativeFormDivider()
                 NativeFormInputRow(
-                    label = "参数值",
+                    label = strings.text("参数值"),
                     value = newParamVal,
                     onValueChange = { newParamVal = it },
-                    placeholder = "输入值后点右侧添加",
+                    placeholder = strings.text("输入值后点右侧添加"),
                     trailing = {
                         IconButton(
                             onClick = {
@@ -1652,7 +1655,7 @@ private fun WorkflowNodeEditorSheet(
                                 }
                             },
                         ) {
-                            Icon(Icons.Rounded.Add, contentDescription = "添加参数", tint = colors.accent)
+                            Icon(Icons.Rounded.Add, contentDescription = strings.text("添加参数"), tint = colors.accent)
                         }
                     },
                 )
@@ -1687,7 +1690,7 @@ private fun WorkflowNodeEditorSheet(
             ) {
                 Icon(Icons.Rounded.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("应用参数（记得点右上角保存）", color = Color.White, fontWeight = FontWeight.Bold)
+                Text(strings.text("应用参数（记得点右上角保存）"), color = Color.White, fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.height(8.dp))
         }
@@ -1703,6 +1706,7 @@ private fun WorkflowNodeLinkSheet(
     onDismiss: () -> Unit,
     onToggleEdge: (targetId: String, enabled: Boolean) -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val targets = allNodes.filter { it.id != sourceNode.id }
 
@@ -1715,13 +1719,13 @@ private fun WorkflowNodeLinkSheet(
         ) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("连线管理", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                    Text("从「${sourceNode.name}」指向下游节点", color = colors.textSecondary, fontSize = 12.5.sp)
+                    Text(strings.text("连线管理"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    Text(strings.text("从「%@」指向下游节点", "${sourceNode.name}"), color = colors.textSecondary, fontSize = 12.5.sp)
                 }
                 TextButton(onClick = onDismiss) { Text(moviePilotText("完成")) }
             }
             if (targets.isEmpty()) {
-                Text("画布中暂无其他节点可建立连线，请先添加更多动作节点。", color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(vertical = 16.dp))
+                Text(strings.text("画布中暂无其他节点可建立连线，请先添加更多动作节点。"), color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(vertical = 16.dp))
             } else {
                 LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -1777,6 +1781,7 @@ fun SitesScreen(
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 private fun SiteManagement(repository: MoviePilotRepository, owner: Any, onBack: () -> Unit) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val bottomOverlayInset = LocalBottomOverlayInset.current
     val margin = AdaptiveDeviceLayout.horizontalMargin()
@@ -1844,7 +1849,7 @@ private fun SiteManagement(repository: MoviePilotRepository, owner: Any, onBack:
             showPolicy = false
             sites = emptyList()
             loadedIcons.clear()
-            scope.launch { loadSites(); snackbar?.showSnackbar("站点已重置，同步任务已启动") }
+            scope.launch { loadSites(); snackbar?.showSnackbar(strings.text("站点已重置，同步任务已启动")) }
         })
     }
     LaunchedEffect(Unit) { loadSites() }
@@ -1939,7 +1944,7 @@ private fun SiteManagement(repository: MoviePilotRepository, owner: Any, onBack:
                                             Text(site.name, color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                             NativeAdaptiveBadge(if (site.isActive) "已启用" else "已停用", tint = if (site.isActive) colors.success else colors.warning)
                                         }
-                                        Text("${site.domain}  优先级 ${site.pri}", color = colors.textMuted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        Text(moviePilotText("%@  优先级 %@", "${site.domain}", "${site.pri}"), color = colors.textMuted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                     }
                                     NativeAdaptivePill(if (testing == site.id) "检测中" else "测试", selected = false,
                                         icon = Icons.Rounded.WifiTethering, enabled = testing == null, onClick = { testSite(site.id) })
@@ -2072,7 +2077,7 @@ private fun SiteManagement(repository: MoviePilotRepository, owner: Any, onBack:
         AlertDialog(
             onDismissRequest = { if (!deleting) confirmDeleteSite = null },
             title = { Text(moviePilotText("确认删除站点")) },
-            text = { Text("确定要删除站点「${target.name}」吗？") },
+            text = { Text(moviePilotText("确定要删除站点「%@」吗？", "${target.name}")) },
             confirmButton = {
                 TextButton(enabled = !deleting, onClick = {
                     if (deleting) return@TextButton
@@ -2086,7 +2091,7 @@ private fun SiteManagement(repository: MoviePilotRepository, owner: Any, onBack:
                             editingSite = null
                             loadSites()
                         }
-                        snackbar?.showSnackbar(if (ok) "已删除站点「${target.name}」" else "删除失败")
+                        snackbar?.showSnackbar(if (ok) strings.text("已删除站点「%@」", "${target.name}") else strings.text("删除失败"))
                     }
                 }) { Text(moviePilotText("删除"), color = colors.danger) }
             },
@@ -2326,6 +2331,7 @@ private fun SiteDataDetailSheet(
     onRefreshed: () -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val scope = rememberCoroutineScope()
     var history by remember(site.id) { mutableStateOf<List<SiteUserDataPointDto>>(emptyList()) }
@@ -2372,7 +2378,7 @@ private fun SiteDataDetailSheet(
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 CinematicCircleButton(Icons.Rounded.Close, "关闭", onDismiss, size = 38.dp)
                 Text(
-                    "站点数据",
+                    strings.text("站点数据"),
                     color = colors.textPrimary,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold,
@@ -2426,7 +2432,7 @@ private fun SiteDataDetailSheet(
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             Icon(Icons.AutoMirrored.Rounded.ShowChart, contentDescription = null, tint = colors.textPrimary, modifier = Modifier.size(18.dp))
-                            Text("历史流量趋势", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                            Text(strings.text("历史流量趋势"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                         }
                         if (refreshing && history.isEmpty()) {
                             ProvideSkeletonShimmer {
@@ -2437,7 +2443,7 @@ private fun SiteDataDetailSheet(
                                 )
                             }
                         } else if (points.isNotEmpty()) {
-                            Text("最近 ${points.size} 条 · GB", color = colors.textMuted, fontSize = 12.sp)
+                            Text(strings.text("最近 %@ 条 · GB", "${points.size}"), color = colors.textMuted, fontSize = 12.sp)
                         }
                     }
 
@@ -2507,7 +2513,7 @@ private fun SiteDataDetailSheet(
                         }
                     } else if (points.isEmpty()) {
                         if (failure.isEmpty()) {
-                            Text("暂无站点历史统计数据", color = colors.textMuted, fontSize = 13.sp)
+                            Text(strings.text("暂无站点历史统计数据"), color = colors.textMuted, fontSize = 13.sp)
                         } else {
                             TextButton(onClick = { scope.launch { loadHistory() } }) { Text(moviePilotText("重新读取")) }
                         }
@@ -2576,11 +2582,11 @@ private fun SiteDataDetailSheet(
                             Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                                     Box(Modifier.size(8.dp).clip(CircleShape).background(colors.success))
-                                    Text("上传量", color = colors.textSecondary, fontSize = 12.sp)
+                                    Text(strings.text("上传量"), color = colors.textSecondary, fontSize = 12.sp)
                                 }
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                                     Box(Modifier.size(8.dp).clip(CircleShape).background(colors.warning))
-                                    Text("下载量", color = colors.textSecondary, fontSize = 12.sp)
+                                    Text(strings.text("下载量"), color = colors.textSecondary, fontSize = 12.sp)
                                 }
                             }
                             Text(

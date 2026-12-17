@@ -507,7 +507,7 @@ fun MediaServerLibraryScreen(
                             Icon(Icons.Rounded.Search, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(18.dp))
                             Box(modifier = Modifier.weight(1f)) {
                                 if (searchText.isEmpty()) {
-                                    Text("搜索「$activeLibraryName」…", color = colors.textMuted, fontSize = 14.sp)
+                                    Text(moviePilotText("搜索「%@」…", "${activeLibraryName}"), color = colors.textMuted, fontSize = 14.sp)
                                 }
                                 BasicTextField(
                                     value = searchText,
