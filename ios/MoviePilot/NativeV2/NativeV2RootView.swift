@@ -110,7 +110,7 @@ struct NativeV2RootView: View {
                       CinematicFormRow {
                         HStack(spacing: 12) {
                           ProgressView()
-                          Text("正在准备 MoviePilot…")
+                          Text(L10n.text("正在准备 MoviePilot…"))
                         }
                         .accessibilityElement(children: .combine)
                       }

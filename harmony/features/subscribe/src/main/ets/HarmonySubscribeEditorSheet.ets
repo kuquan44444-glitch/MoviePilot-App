@@ -18,7 +18,8 @@ import {
   HarmonyFormInputRow,
   HarmonyFormToggleRow,
   mpPrimaryText,
-  mpSecondaryText
+  mpSecondaryText,
+  harmonyText
 } from '@moviepilot/design_system';
 
 const EDITOR_QUALITY_OPTIONS: MpSubscribeOption[] = [
@@ -112,6 +113,7 @@ function hasEditorPreset(options: MpSubscribeOption[], current: string): boolean
  */
 @Component
 export struct HarmonySubscribeEditorSheet {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageProp(MoviePilotRepository.KEY_MUSIC_ENABLE) @Watch('onMusicPolicyChanged') musicEnabled: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#E50914';
@@ -448,11 +450,11 @@ export struct HarmonySubscribeEditorSheet {
                     .fontSize(17)
                     .fontColor([this.accentHex])
                   Column({ space: 2 }) {
-                    Text('查看订阅文件详情')
+                    Text(harmonyText(this.locale, this.getUIContext(), '查看订阅文件详情'))
                       .fontSize(14.5)
                       .fontWeight(FontWeight.Bold)
                       .fontColor(mpPrimaryText(this.isDark))
-                    Text('查看各集已下载种子文件、媒体库入库路径与一键播放')
+                    Text(harmonyText(this.locale, this.getUIContext(), '查看各集已下载种子文件、媒体库入库路径与一键播放'))
                       .fontSize(11.5)
                       .fontColor(mpSecondaryText(this.isDark))
                   }
@@ -556,7 +558,7 @@ export struct HarmonySubscribeEditorSheet {
 
               Divider().color(HarmonyThemeColors.divider(this.isDark))
               Row() {
-                Text('自动洗版').fontSize(14).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
+                Text(harmonyText(this.locale, this.getUIContext(), '自动洗版')).fontSize(14).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
                 Toggle({ type: ToggleType.Switch, isOn: this.edBestVersion })
                   .selectedColor(this.accentHex)
                   .onChange((v: boolean) => {
@@ -568,7 +570,7 @@ export struct HarmonySubscribeEditorSheet {
               if (this.edBestVersion && this.item.type === '电视剧') {
                 Divider().color(HarmonyThemeColors.divider(this.isDark))
                 Row() {
-                  Text('全集洗版（仅整季合集）').fontSize(14).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
+                  Text(harmonyText(this.locale, this.getUIContext(), '全集洗版（仅整季合集）')).fontSize(14).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
                   Toggle({ type: ToggleType.Switch, isOn: this.edBestVersionFull })
                     .selectedColor(this.accentHex)
                     .onChange((v: boolean) => { this.edBestVersionFull = v; })
@@ -578,7 +580,7 @@ export struct HarmonySubscribeEditorSheet {
               if (this.isDefaultRule) {
                 Divider().color(HarmonyThemeColors.divider(this.isDark))
                 Row() {
-                  Text('订阅时弹出更多规则编辑框').fontSize(14).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
+                  Text(harmonyText(this.locale, this.getUIContext(), '订阅时弹出更多规则编辑框')).fontSize(14).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
                   Toggle({ type: ToggleType.Switch, isOn: this.edShowEditDialog })
                     .selectedColor(this.accentHex)
                     .onChange((v: boolean) => { this.edShowEditDialog = v; })
@@ -592,7 +594,7 @@ export struct HarmonySubscribeEditorSheet {
             CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
               Column() {
                 Column({ space: 8 }) {
-                  Text('下载器').fontSize(13).fontColor(mpSecondaryText(this.isDark)).width('100%')
+                  Text(harmonyText(this.locale, this.getUIContext(), '下载器')).fontSize(13).fontColor(mpSecondaryText(this.isDark)).width('100%')
                   Flex({ wrap: FlexWrap.Wrap, space: { main: { value: 6, unit: 1 }, cross: { value: 6, unit: 1 } } }) {
                     HarmonyEntityLogoPill({
                       kind: 'downloader',
@@ -632,7 +634,7 @@ export struct HarmonySubscribeEditorSheet {
             Column({ space: 10 }) {
               if (this.resourceSearchEnable) {
                 Row() {
-                  Text('订阅站点').fontSize(14).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
+                  Text(harmonyText(this.locale, this.getUIContext(), '订阅站点')).fontSize(14).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
                   Text((this.edSites.length === 0 ? '跟随系统设置' : `已选 ${this.edSites.length} 站`) + (this.showSitePicker ? ' ⌄' : ' ›'))
                     .fontSize(13).fontColor(this.accentHex)
                 }
@@ -663,7 +665,7 @@ export struct HarmonySubscribeEditorSheet {
               }
 
               Row() {
-                Text('优先级规则组').fontSize(14).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
+                Text(harmonyText(this.locale, this.getUIContext(), '优先级规则组')).fontSize(14).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
                 Text((this.edFilterGroups.length === 0 ? '跟随系统设置' : `已选 ${this.edFilterGroups.length} 组`) + (this.showGroupPicker ? ' ⌄' : ' ›'))
                   .fontSize(13).fontColor(this.accentHex)
               }
@@ -690,7 +692,7 @@ export struct HarmonySubscribeEditorSheet {
               if (this.resourceSearchEnable && this.item.type !== '音乐') {
                 Divider().color(HarmonyThemeColors.divider(this.isDark))
                 Row() {
-                  Text('使用 IMDB ID 精确搜索').fontSize(14).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
+                  Text(harmonyText(this.locale, this.getUIContext(), '使用 IMDB ID 精确搜索')).fontSize(14).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
                   Toggle({ type: ToggleType.Switch, isOn: this.edSearchImdb })
                     .selectedColor(this.accentHex)
                     .onChange((v: boolean) => { this.edSearchImdb = v; })
@@ -766,7 +768,7 @@ export struct HarmonySubscribeEditorSheet {
               SymbolGlyph($r('sys.symbol.trash'))
                 .fontSize(15)
                 .fontColor(['#E84855'])
-              Text('取消订阅')
+              Text(harmonyText(this.locale, this.getUIContext(), '取消订阅'))
                 .fontSize(15)
                 .fontWeight(FontWeight.Medium)
                 .fontColor('#E84855')

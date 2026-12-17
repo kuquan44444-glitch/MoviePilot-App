@@ -1532,8 +1532,7 @@ fun MediaServerDetailScreen(
 
                                 // 原盘路径不可达时明确提示：当前走普通视频播放，不提供蓝光入口。
                                 if (blurayBdjUnknown && !isMusicAlbum) {
-                                    Text(
-                                        text = "原盘路径无法访问，已按普通视频播放",
+                                    Text(text = moviePilotText("原盘路径无法访问，已按普通视频播放"),
                                         color = colors.warning,
                                         fontSize = 12.sp,
                                     )
@@ -1964,13 +1963,13 @@ fun MediaServerDetailScreen(
                                                                     .background(Color(0xFF1F9D55)),
                                                                 contentAlignment = Alignment.Center,
                                                             ) {
-                                                                Icon(Icons.Rounded.Check, contentDescription = "已播放", tint = Color.White, modifier = Modifier.size(17.dp))
+                                                                Icon(Icons.Rounded.Check, contentDescription = moviePilotText("已播放"), tint = Color.White, modifier = Modifier.size(17.dp))
                                                             }
                                                         }
                                                         if (!ep.played) {
                                                             Box(Modifier.align(Alignment.BottomEnd).padding(8.dp).size(30.dp)
                                                                 .clip(CircleShape).background(Color.Black.copy(alpha = 0.5f)), contentAlignment = Alignment.Center) {
-                                                                Icon(Icons.Rounded.PlayArrow, contentDescription = "播放", tint = Color.White, modifier = Modifier.size(18.dp))
+                                                                Icon(Icons.Rounded.PlayArrow, contentDescription = moviePilotText("播放"), tint = Color.White, modifier = Modifier.size(18.dp))
                                                             }
                                                         }
                                                         // 时长胶囊
@@ -2560,7 +2559,7 @@ private fun BoxScope.MediaServerDetailTopBar(
     // 左上角悬浮返回圆钮
     CinematicCircleButton(
         icon = Icons.AutoMirrored.Rounded.ArrowBack,
-        contentDescription = "返回",
+        contentDescription = moviePilotText("返回"),
         onClick = onBack,
         size = if (isCompactLandscape) 40.dp else 44.dp,
         modifier = Modifier
@@ -2594,14 +2593,14 @@ private fun BoxScope.MediaServerDetailTopBar(
                     },
                     modifier = Modifier.size(if (isCompactLandscape) 36.dp else 40.dp).then(toolbarModifier),
                 ) {
-                    Icon(Icons.Rounded.Search, contentDescription = "搜索资源", tint = colors.textPrimary, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Rounded.Search, contentDescription = moviePilotText("搜索资源"), tint = colors.textPrimary, modifier = Modifier.size(20.dp))
                 }
             }
             IconButton(
                 onClick = { onShowMoreMenuChange(true) },
                 modifier = Modifier.size(if (isCompactLandscape) 36.dp else 40.dp).then(toolbarModifier),
             ) {
-                Icon(Icons.Rounded.MoreHoriz, contentDescription = "更多操作", tint = colors.textPrimary, modifier = Modifier.size(20.dp))
+                Icon(Icons.Rounded.MoreHoriz, contentDescription = moviePilotText("更多操作"), tint = colors.textPrimary, modifier = Modifier.size(20.dp))
             }
         }
         DropdownMenu(expanded = showMoreMenu, onDismissRequest = { onShowMoreMenuChange(false) }) {
@@ -2613,7 +2612,7 @@ private fun BoxScope.MediaServerDetailTopBar(
                     })
                 }
                 DropdownMenuItem(
-                    text = { Text("外部播放器播放") },
+                    text = { Text(moviePilotText("外部播放器播放")) },
                     onClick = {
                         onShowMoreMenuChange(false)
                         val ep = episodes.firstOrNull { it.itemId == selectedEpisodeId }
@@ -2650,7 +2649,7 @@ private fun BoxScope.MediaServerDetailTopBar(
             }
             if (d != null && (!d.tmdbId.isNullOrBlank() || !d.doubanId.isNullOrBlank())) {
                 DropdownMenuItem(
-                    text = { Text("查看影视元数据页") },
+                    text = { Text(moviePilotText("查看影视元数据页")) },
                     onClick = {
                         onShowMoreMenuChange(false)
                         onOpenMetadataPage(d)
@@ -2659,7 +2658,7 @@ private fun BoxScope.MediaServerDetailTopBar(
             }
             if (!d?.playUrl.isNullOrBlank()) {
                 DropdownMenuItem(
-                    text = { Text("在浏览器打开播放页") },
+                    text = { Text(moviePilotText("在浏览器打开播放页")) },
                     onClick = {
                         onShowMoreMenuChange(false)
                         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(d.playUrl))) }
@@ -2667,7 +2666,7 @@ private fun BoxScope.MediaServerDetailTopBar(
                 )
             }
             DropdownMenuItem(
-                text = { Text("刷新详情") },
+                text = { Text(moviePilotText("刷新详情")) },
                 onClick = {
                     onShowMoreMenuChange(false)
                     onRefresh()
@@ -2961,7 +2960,7 @@ private fun MediaStreamInfoCard(
             if (showDefaultTick) {
                 Icon(
                     imageVector = Icons.Rounded.Check,
-                    contentDescription = "默认轨道",
+                    contentDescription = moviePilotText("默认轨道"),
                     tint = colors.textPrimary,
                     modifier = Modifier.size(16.dp),
                 )
@@ -3021,8 +3020,7 @@ private fun MediaServerBlurayDialog(
                     fontSize = 14.sp,
                 )
                 if (bdjUnknown) {
-                    Text(
-                        text = "原盘路径不可访问，将直接播放正片。",
+                    Text(text = moviePilotText("原盘路径不可访问，将直接播放正片。"),
                         color = colors.warning,
                         fontSize = 12.sp,
                     )
@@ -3062,13 +3060,12 @@ private fun MediaServerBlurayDialog(
                             )
                         }
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                "进入蓝光菜单",
+                            Text(moviePilotText("进入蓝光菜单"),
                                 color = colors.textPrimary,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.SemiBold,
                             )
-                            Text("浏览完整碟片菜单", color = colors.textSecondary, fontSize = 11.sp)
+                            Text(moviePilotText("浏览完整碟片菜单"), color = colors.textSecondary, fontSize = 11.sp)
                         }
                     }
                 }
@@ -3102,14 +3099,12 @@ private fun MediaServerBlurayDialog(
                             )
                         }
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                "直接播放正片",
+                            Text(moviePilotText("直接播放正片"),
                                 color = colors.primaryButtonFg,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold,
                             )
-                            Text(
-                                "跳过菜单立即开始",
+                            Text(moviePilotText("跳过菜单立即开始"),
                                 color = colors.primaryButtonFg.copy(alpha = 0.8f),
                                 fontSize = 11.sp,
                             )
@@ -3161,7 +3156,7 @@ private fun MediaServerUnsubscribeDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("保留订阅") }
+            TextButton(onClick = onDismiss) { Text(moviePilotText("保留订阅")) }
         },
         confirmButton = {
             TextButton(onClick = { onDismiss(); onConfirm() }) {
@@ -3186,7 +3181,7 @@ private fun MediaServerVersionPickerSheet(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("选择播放版本", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(moviePilotText("选择播放版本"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             LazyColumn(
                 modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -3236,7 +3231,7 @@ private fun MediaServerPrePlayAudioSheet(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("预选播放音轨", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(moviePilotText("预选播放音轨"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             LazyColumn(
                 modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -3286,7 +3281,7 @@ private fun MediaServerPrePlaySubtitleSheet(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("预选播放字幕", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(moviePilotText("预选播放字幕"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             LazyColumn(
                 modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -3303,8 +3298,7 @@ private fun MediaServerPrePlaySubtitleSheet(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
-                        Text(
-                            text = "关闭字幕",
+                        Text(text = moviePilotText("关闭字幕"),
                             color = colors.textPrimary,
                             fontSize = 14.5.sp,
                             fontWeight = if (offPicked) FontWeight.Bold else FontWeight.Normal,

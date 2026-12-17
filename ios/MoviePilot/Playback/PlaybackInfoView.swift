@@ -65,12 +65,12 @@ struct PlaybackInfoView: View {
                 Button(action: dismiss) {
                   Image(systemName: "xmark.circle.fill").frame(width: 44, height: 44)
                 }
-                .accessibilityLabel("关闭播放信息").accessibilityIdentifier("playback-info-close")
+                .accessibilityLabel(L10n.text("关闭播放信息")).accessibilityIdentifier("playback-info-close")
               }
             }
             badges
             let fields = info.fields(options)
-            if fields.isEmpty { Text("暂无可显示的信息").font(.caption).foregroundStyle(.secondary) }
+            if fields.isEmpty { Text(L10n.text("暂无可显示的信息")).font(.caption).foregroundStyle(.secondary) }
             ScrollView {
               LazyVGrid(
                 columns: [GridItem(.adaptive(minimum: 210 * unit), spacing: 18 * unit)],
@@ -314,10 +314,10 @@ struct PlaybackInfoPreferencesPage: View {
   private func choice(_ title: String, _ key: String, _ labels: [String]) -> some View {
     let values = PlaybackInfoOptions.choices[key] ?? []
     return HStack {
-      Text(title)
+      Text(L10n.text(title))
       Spacer()
-      Picker(title, selection: Binding(get: { options[key] }, set: { write(key, $0) })) {
-        ForEach(Array(zip(values, labels)), id: \.0) { value, label in Text(label).tag(value) }
+      Picker(L10n.text(title), selection: Binding(get: { options[key] }, set: { write(key, $0) })) {
+        ForEach(Array(zip(values, labels)), id: \.0) { value, label in Text(L10n.text(label)).tag(value) }
       }.pickerStyle(.menu).labelsHidden().accessibilityIdentifier("info-" + key)
     }.frame(minHeight: 44)
   }
@@ -325,7 +325,7 @@ struct PlaybackInfoPreferencesPage: View {
   /// 关闭依赖项时保留隐藏开关的选择。
   private func flag(_ title: String, _ key: String) -> some View {
     Toggle(
-      title, isOn: Binding(get: { options[key] == "on" }, set: { write(key, $0 ? "on" : "off") })
+      L10n.text(title), isOn: Binding(get: { options[key] == "on" }, set: { write(key, $0 ? "on" : "off") })
     )
     .frame(minHeight: 44).accessibilityIdentifier("info-" + key)
   }
@@ -335,16 +335,16 @@ struct PlaybackInfoPreferencesPage: View {
       CinematicBackground()
       ScrollView {
         VStack(alignment: .leading, spacing: 16) {
-          Picker("预览", selection: $splash) {
+          Picker(L10n.text("预览"), selection: $splash) {
             Text(L10n.text("播放信息")).tag(false)
-            Text("开播徽章").tag(true)
+            Text(L10n.text("开播徽章")).tag(true)
           }.pickerStyle(.segmented)
           PlaybackInfoView(info: sample, options: options, splash: splash, preview: true)
             .aspectRatio(16 / 9, contentMode: .fit).background(
               .black, in: RoundedRectangle(cornerRadius: 16)
             )
             .accessibilityHidden(true)
-          Text("面板外观").font(.subheadline).foregroundStyle(.secondary)
+          Text(L10n.text("面板外观")).font(.subheadline).foregroundStyle(.secondary)
           CinematicPanel {
             VStack {
               choice("面板尺寸", "size", ["标准 84%", "紧凑 60%", "宽敞 90%"])
@@ -354,7 +354,7 @@ struct PlaybackInfoPreferencesPage: View {
               choice("自动关闭", "autoHide", ["不自动", "5 秒", "10 秒"])
             }
           }
-          Text("显示内容").font(.subheadline).foregroundStyle(.secondary)
+          Text(L10n.text("显示内容")).font(.subheadline).foregroundStyle(.secondary)
           CinematicPanel {
             VStack {
               flag("视频技术详情", "video")
@@ -366,7 +366,7 @@ struct PlaybackInfoPreferencesPage: View {
               flag("文件名", "file")
             }
           }
-          Text("开播徽章").font(.subheadline).foregroundStyle(.secondary)
+          Text(L10n.text("开播徽章")).font(.subheadline).foregroundStyle(.secondary)
           CinematicPanel {
             VStack {
               flag("启用开播徽章", "splash").disabled(options["badge"] == "off")
@@ -391,6 +391,6 @@ struct PlaybackInfoPreferencesPage: View {
         }.frame(maxWidth: 740).padding(.horizontal, CinematicStyle.margin).padding(.vertical, 16)
           .frame(maxWidth: .infinity)
       }.modifier(NativeSoftTopScrollEdge())
-    }.tint(appearance.accentColor).navigationTitle("播放信息面板").navigationBarTitleDisplayMode(.inline)
+    }.tint(appearance.accentColor).navigationTitle(L10n.text("播放信息面板")).navigationBarTitleDisplayMode(.inline)
   }
 }

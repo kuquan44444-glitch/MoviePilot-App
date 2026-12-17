@@ -1286,7 +1286,7 @@ fun MediaDetailScreen(
         // 左上角悬浮磨砂返回按钮（Android 标准 ArrowBack Up 图标，自动避让状态栏与左侧刘海）
         CinematicCircleButton(
             icon = Icons.AutoMirrored.Rounded.ArrowBack,
-            contentDescription = "返回",
+            contentDescription = moviePilotText("返回"),
             onClick = onBack,
             size = if (isCompactLandscape) 40.dp else 44.dp,
             modifier = Modifier
@@ -1341,7 +1341,7 @@ fun MediaDetailScreen(
             },
             dismissButton = {
                 TextButton(onClick = { showUnsubscribeDialog = false }) {
-                    Text("保留订阅")
+                    Text(moviePilotText("保留订阅"))
                 }
             },
             confirmButton = {
@@ -1915,7 +1915,7 @@ fun MediaSeasonDetailScreen(
         actions = {
             ExpressiveHeaderActionButton(
                 icon = Icons.Rounded.Refresh,
-                contentDescription = "刷新本季信息",
+                contentDescription = moviePilotText("刷新本季信息"),
                 onClick = { reloadTrigger += 1 },
             )
         },
@@ -2093,7 +2093,7 @@ fun MediaSeasonDetailScreen(
                                 verticalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
                                 Text(moviePilotText("暂无本季分集明细"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                                Text("数据源尚未提供该季的分集信息。", color = colors.textSecondary, fontSize = 13.sp)
+                                Text(moviePilotText("数据源尚未提供该季的分集信息。"), color = colors.textSecondary, fontSize = 13.sp)
                             }
                         }
                     }
@@ -2151,7 +2151,7 @@ fun MediaSeasonDetailScreen(
             },
             dismissButton = {
                 TextButton(onClick = { showUnsubscribeConfirm = false }) {
-                    Text("保留")
+                    Text(moviePilotText("保留"))
                 }
             },
         )
@@ -2447,7 +2447,7 @@ private fun SeasonDetailActionRow(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.FolderOpen,
-                        contentDescription = "查看订阅文件详情",
+                        contentDescription = moviePilotText("查看订阅文件详情"),
                         tint = Color(0xFF34C759),
                         modifier = Modifier.size(20.dp),
                     )
@@ -2471,7 +2471,7 @@ private fun SeasonDetailActionRow(
                     ) {
                         Icon(Icons.Rounded.Search, contentDescription = null, tint = colors.textPrimary, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("搜索本季", color = colors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                        Text(moviePilotText("搜索本季"), color = colors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1)
                     }
                 }
             }
@@ -2564,7 +2564,7 @@ private fun SeasonDetailEpisodeCard(
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.PlayArrow,
-                                contentDescription = "播放本集",
+                                contentDescription = moviePilotText("播放本集"),
                                 tint = Color.White,
                                 modifier = Modifier.size(20.dp),
                             )

@@ -397,12 +397,12 @@ fun SubscriptionsScreen(
         leadingActions = {
             ExpressiveHeaderActionButton(
                 icon = Icons.Rounded.CalendarMonth,
-                contentDescription = "追剧日历",
+                contentDescription = moviePilotText("追剧日历"),
                 onClick = onOpenCalendar,
             )
             ExpressiveHeaderActionButton(
                 icon = Icons.Rounded.LocalFireDepartment,
-                contentDescription = "订阅广场",
+                contentDescription = moviePilotText("订阅广场"),
                 onClick = onOpenCommunity,
             )
         },
@@ -412,7 +412,7 @@ fun SubscriptionsScreen(
                 Box {
                     ExpressiveHeaderActionButton(
                         icon = Icons.Rounded.FilterList,
-                        contentDescription = "默认订阅规则",
+                        contentDescription = moviePilotText("默认订阅规则"),
                         onClick = { expanded = true },
                     )
                     DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
@@ -430,7 +430,7 @@ fun SubscriptionsScreen(
             }
             ExpressiveHeaderActionButton(
                 icon = Icons.Rounded.History,
-                contentDescription = "订阅历史",
+                contentDescription = moviePilotText("订阅历史"),
                 onClick = {
                     val mtype = when (selectedCategory) {
                         "tv" -> "电视剧"
@@ -514,8 +514,8 @@ fun SubscriptionsScreen(
                                     verticalArrangement = Arrangement.spacedBy(8.dp),
                                 ) {
                                     Icon(Icons.Rounded.VideoLibrary, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(36.dp))
-                                    Text("当前分类暂无订阅条目", color = colors.textPrimary, fontSize = 15.5.sp, fontWeight = FontWeight.Bold)
-                                    Text("可点击底栏「搜索」添加影视剧，或点击左上角「订阅广场」发现热门分享。", color = colors.textSecondary, fontSize = 13.sp, textAlign = TextAlign.Center)
+                                    Text(moviePilotText("当前分类暂无订阅条目"), color = colors.textPrimary, fontSize = 15.5.sp, fontWeight = FontWeight.Bold)
+                                    Text(moviePilotText("可点击底栏「搜索」添加影视剧，或点击左上角「订阅广场」发现热门分享。"), color = colors.textSecondary, fontSize = 13.sp, textAlign = TextAlign.Center)
                                 }
                             }
                         }
@@ -769,7 +769,7 @@ fun SubscriptionsScreen(
                                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                             ) {
                                 Icon(Icons.Rounded.Search, contentDescription = null, tint = colors.accent, modifier = Modifier.size(20.dp))
-                                Text("立即搜索", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                                Text(moviePilotText("立即搜索"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                             }
                             HorizontalDivider(color = colors.divider)
                         }
@@ -785,7 +785,7 @@ fun SubscriptionsScreen(
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
                             Icon(Icons.Rounded.FolderOpen, contentDescription = null, tint = colors.accent, modifier = Modifier.size(20.dp))
-                            Text("查看关联下载与媒体库文件", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                            Text(moviePilotText("查看关联下载与媒体库文件"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                         }
                         HorizontalDivider(color = colors.divider)
                         if (target.mediaId.isNotBlank() && target.mediaSource.isNotBlank() && target.type in setOf("电影", "电视剧")) {
@@ -817,7 +817,7 @@ fun SubscriptionsScreen(
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
                             Icon(Icons.Rounded.Edit, contentDescription = null, tint = colors.textPrimary, modifier = Modifier.size(20.dp))
-                            Text("编辑订阅规则", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                            Text(moviePilotText("编辑订阅规则"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                         }
                         HorizontalDivider(color = colors.divider)
                         Row(
@@ -931,7 +931,7 @@ fun SubscriptionsScreen(
         AlertDialog(
             onDismissRequest = { confirmDeleteItem = null },
             title = { Text("删除订阅「${target.name}」？") },
-            text = { Text("删除后将停止自动追更该媒体，已下载到媒体库的文件不会受影响。") },
+            text = { Text(moviePilotText("删除后将停止自动追更该媒体，已下载到媒体库的文件不会受影响。")) },
             dismissButton = {
                 TextButton(onClick = { confirmDeleteItem = null }) { Text(moviePilotText("取消")) }
             },
@@ -1156,7 +1156,7 @@ fun SubscribeEditorSheet(
                             Icon(Icons.Rounded.FolderOpen, contentDescription = null, tint = colors.accent, modifier = Modifier.size(20.dp))
                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(moviePilotText("查看订阅文件详情"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                                Text("浏览已下载种子文件、入库媒体路径与直放入口", color = colors.textMuted, fontSize = 12.sp)
+                                Text(moviePilotText("浏览已下载种子文件、入库媒体路径与直放入口"), color = colors.textMuted, fontSize = 12.sp)
                             }
                         }
                         Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(20.dp))
@@ -1235,7 +1235,7 @@ fun SubscribeEditorSheet(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("自动洗版", color = colors.textPrimary, fontSize = 15.sp)
+                        Text(moviePilotText("自动洗版"), color = colors.textPrimary, fontSize = 15.sp)
                         Switch(
                             checked = bestVersion,
                             onCheckedChange = {
@@ -1252,7 +1252,7 @@ fun SubscribeEditorSheet(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text("全集洗版（仅整季合集）", color = colors.textPrimary, fontSize = 15.sp)
+                            Text(moviePilotText("全集洗版（仅整季合集）"), color = colors.textPrimary, fontSize = 15.sp)
                             Switch(checked = bestVersionFull, onCheckedChange = { bestVersionFull = it }, colors = SwitchDefaults.colors(checkedTrackColor = colors.accent, checkedThumbColor = colors.primaryButtonFg))
                         }
                     }
@@ -1263,7 +1263,7 @@ fun SubscribeEditorSheet(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text("订阅时弹出更多规则编辑框", color = colors.textPrimary, fontSize = 15.sp)
+                            Text(moviePilotText("订阅时弹出更多规则编辑框"), color = colors.textPrimary, fontSize = 15.sp)
                             Switch(
                                 checked = showEditDialog,
                                 onCheckedChange = { showEditDialog = it },
@@ -1276,7 +1276,7 @@ fun SubscribeEditorSheet(
 
             // 分组 2：下载器与保存路径（关闭资源搜索时整组隐藏，并在保存时保持原 downloader 与 savePath 不变）
             if (resourceSearchEnabled) {
-                Text("下载与保存", color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
+                Text(moviePilotText("下载与保存"), color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
                 CinematicPanel(padding = 0.dp, showsShadow = false) {
                     Column {
                         Row(
@@ -1328,7 +1328,7 @@ fun SubscribeEditorSheet(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text("订阅站点", color = colors.textPrimary, fontSize = 15.sp)
+                            Text(moviePilotText("订阅站点"), color = colors.textPrimary, fontSize = 15.sp)
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(if (selectedSiteIds.isEmpty()) "跟随系统设置" else "已选 ${selectedSiteIds.size} 站", color = colors.accent, fontSize = 14.sp)
                                 Icon(
@@ -1429,7 +1429,7 @@ fun SubscribeEditorSheet(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text("使用 IMDB ID 精确搜索", color = colors.textPrimary, fontSize = 15.sp)
+                            Text(moviePilotText("使用 IMDB ID 精确搜索"), color = colors.textPrimary, fontSize = 15.sp)
                             Switch(checked = searchImdbId, onCheckedChange = { searchImdbId = it }, colors = SwitchDefaults.colors(checkedTrackColor = colors.accent, checkedThumbColor = colors.primaryButtonFg))
                         }
                     }
@@ -1459,7 +1459,7 @@ fun SubscribeEditorSheet(
             }
 
             // 分组 4：进阶过滤与识别规则
-            Text("进阶过滤与识别规则", color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
+            Text(moviePilotText("进阶过滤与识别规则"), color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
             CinematicPanel(padding = 0.dp, showsShadow = false) {
                 Column {
                     EditorInlineInputRow("包含规则", includeWord, "正则，如 中字|简繁") { includeWord = it }
@@ -1669,7 +1669,7 @@ private fun EditorSuggestedInput(
             if (options.isNotEmpty()) {
                 Box {
                     IconButton(onClick = { expanded = true }) {
-                        Icon(Icons.Rounded.UnfoldMore, contentDescription = "选择" + label)
+                        Icon(Icons.Rounded.UnfoldMore, contentDescription = moviePilotText("选择") + label)
                     }
                     DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                         DropdownMenuItem(text = { Text(placeholder) }, onClick = { onSelect(""); expanded = false })
@@ -1789,7 +1789,7 @@ fun CalendarScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconButton(onClick = { selectedDateStr = weekStart.minusWeeks(1).toString() }, modifier = Modifier.size(32.dp)) {
-                    Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, contentDescription = "上一周", tint = colors.textSecondary)
+                    Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, contentDescription = moviePilotText("上一周"), tint = colors.textSecondary)
                 }
                 weekDates.forEachIndexed { idx, d ->
                     val dKey = d.format(dateFmt)
@@ -1841,7 +1841,7 @@ fun CalendarScreen(
                     }
                 }
                 IconButton(onClick = { selectedDateStr = weekStart.plusWeeks(1).toString() }, modifier = Modifier.size(32.dp)) {
-                    Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = "下一周", tint = colors.textSecondary)
+                    Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = moviePilotText("下一周"), tint = colors.textSecondary)
                 }
             }
 
@@ -1892,8 +1892,8 @@ fun CalendarScreen(
                                     verticalArrangement = Arrangement.spacedBy(8.dp),
                                 ) {
                                     Icon(Icons.Rounded.CalendarMonth, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(34.dp))
-                                    Text("当日暂无订阅剧集更新", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                                    Text("可切换上方带圆点的日期查看近期排播单集", color = colors.textMuted, fontSize = 12.5.sp)
+                                    Text(moviePilotText("当日暂无订阅剧集更新"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                                    Text(moviePilotText("可切换上方带圆点的日期查看近期排播单集"), color = colors.textMuted, fontSize = 12.5.sp)
                                 }
                             }
                         }
@@ -2280,7 +2280,7 @@ private fun SubscribeCommunityContent(
                                             ) {
                                                 Icon(
                                                     imageVector = Icons.Rounded.LocalFireDepartment,
-                                                    contentDescription = "复用次数",
+                                                    contentDescription = moviePilotText("复用次数"),
                                                     tint = colors.warning,
                                                     modifier = Modifier.size(12.dp),
                                                 )
@@ -2770,7 +2770,7 @@ fun SubscribeFilesSheet(
                 onClick = { scope.launch { reloadFiles() } },
                 modifier = Modifier.size(36.dp),
             ) {
-                Icon(Icons.Rounded.Refresh, contentDescription = "刷新文件状态", tint = colors.textSecondary, modifier = Modifier.size(20.dp))
+                Icon(Icons.Rounded.Refresh, contentDescription = moviePilotText("刷新文件状态"), tint = colors.textSecondary, modifier = Modifier.size(20.dp))
             }
         }
 
@@ -3581,7 +3581,7 @@ fun SubscribeHistoryScreen(
         actions = {
             ExpressiveHeaderActionButton(
                 icon = Icons.Rounded.Refresh,
-                contentDescription = "刷新订阅历史",
+                contentDescription = moviePilotText("刷新订阅历史"),
                 onClick = { reloadTrigger += 1 },
             )
         },
@@ -3684,7 +3684,7 @@ fun SubscribeHistoryScreen(
                                         .padding(vertical = 8.dp),
                                     contentAlignment = Alignment.Center,
                                 ) {
-                                    Text("正在加载更多…", color = colors.textSecondary, fontSize = 12.5.sp)
+                                    Text(moviePilotText("正在加载更多…"), color = colors.textSecondary, fontSize = 12.5.sp)
                                 }
                             }
                         }
@@ -3926,7 +3926,7 @@ private fun SubscribeHistoryItemCard(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Delete,
-                            contentDescription = "删除订阅历史",
+                            contentDescription = moviePilotText("删除订阅历史"),
                             tint = colors.danger,
                             modifier = Modifier.size(17.dp),
                         )

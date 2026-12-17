@@ -229,7 +229,7 @@ private struct NativeSystemEnvSettingsView: View {
       }
     } else if !canEditServerSettings {
       CinematicPanel {
-        Text("服务端当前未开启悬浮智能助手入口。")
+        Text(L10n.text("服务端当前未开启悬浮智能助手入口。"))
           .font(.subheadline)
           .foregroundStyle(.secondary)
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -408,7 +408,7 @@ private struct NativeSystemEnvSettingsView: View {
         Text(field.title)
           .font(.body)
           .foregroundStyle(.primary)
-        TextField("未设置", text: value, axis: .vertical)
+        TextField(L10n.text("未设置"), text: value, axis: .vertical)
           .accessibilityIdentifier(id)
           .textInputAutocapitalization(.never)
           .autocorrectionDisabled()
@@ -423,9 +423,9 @@ private struct NativeSystemEnvSettingsView: View {
           .layoutPriority(1)
         Group {
           if field.kind == "secret" {
-            SecureField("未设置", text: value)
+            SecureField(L10n.text("未设置"), text: value)
           } else {
-            TextField("未设置", text: value)
+            TextField(L10n.text("未设置"), text: value)
           }
         }
         .accessibilityIdentifier(id)
@@ -466,7 +466,7 @@ private struct NativeSystemEnvSettingsView: View {
   private var failureCard: some View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
-        Label("暂时无法读取系统设置", systemImage: "exclamationmark.triangle").font(.headline)
+        Label(L10n.text("暂时无法读取系统设置"), systemImage: "exclamationmark.triangle").font(.headline)
         Button(L10n.text("重试")) { attempt += 1 }
           .frame(minHeight: 44)
           .accessibilityIdentifier("native-settings-retry")
@@ -965,7 +965,7 @@ struct NativeServerUpdateSheet: View {
               banner(toast, isError: false)
             }
             unifiedCard
-            Text("状态来自服务端检查结果；下载与安装均由服务端执行，安装会重启服务并短暂断连。")
+            Text(L10n.text("状态来自服务端检查结果；下载与安装均由服务端执行，安装会重启服务并短暂断连。"))
               .font(.caption2)
               .foregroundStyle(.secondary)
               .padding(.horizontal, 4)
@@ -993,9 +993,9 @@ struct NativeServerUpdateSheet: View {
         }
       }
       .onDisappear { pollTask?.cancel() }
-      .alert("确认安装更新？", isPresented: installAlertBinding) {
+      .alert(L10n.text("确认安装更新？"), isPresented: installAlertBinding) {
         Button(L10n.text("取消"), role: .cancel) { confirmTarget = nil }
-        Button("重启并安装", role: .destructive) {
+        Button(L10n.text("重启并安装"), role: .destructive) {
           if let target = confirmTarget {
             Task { await install(target) }
           }
@@ -1114,7 +1114,7 @@ struct NativeServerUpdateSheet: View {
               notesExpanded.toggle()
             } label: {
               HStack {
-                Text("更新内容").font(.caption).foregroundStyle(.secondary)
+                Text(L10n.text("更新内容")).font(.caption).foregroundStyle(.secondary)
                 Spacer(minLength: 0)
                 Image(systemName: notesExpanded ? "chevron.up" : "chevron.down")
                   .font(.caption2.weight(.semibold))
@@ -1171,7 +1171,7 @@ struct NativeServerUpdateSheet: View {
           Button {
             Task { await reload(showLoading: true) }
           } label: {
-            Text("检测更新").frame(maxWidth: .infinity)
+            Text(L10n.text("检测更新")).frame(maxWidth: .infinity)
           }
           .buttonStyle(.bordered)
           .disabled(busyLabel != nil)
@@ -1205,18 +1205,18 @@ struct NativeServerUpdateSheet: View {
         Button {
           confirmTarget = target
         } label: {
-          Text("立即重启安装").frame(maxWidth: .infinity)
+          Text(L10n.text("立即重启安装")).frame(maxWidth: .infinity)
         }
         .buttonStyle(.borderedProminent)
         .disabled(busyLabel != nil)
         .accessibilityIdentifier("native-server-update-action")
-        Text("重启期间服务会短暂中断，完成后自动恢复新版本。")
+        Text(L10n.text("重启期间服务会短暂中断，完成后自动恢复新版本。"))
           .font(.caption2)
           .foregroundStyle(NativeTheme.warning)
           .frame(maxWidth: .infinity, alignment: .leading)
         secondaryRecheckButton
       } else if plan.state == "installing" {
-        Button("正在安装…") {}
+        Button(L10n.text("正在安装…")) {}
           .buttonStyle(.bordered)
           .disabled(true)
           .frame(maxWidth: .infinity)
@@ -1224,7 +1224,7 @@ struct NativeServerUpdateSheet: View {
         Button {
           Task { await download(target: target, label: "重试下载") }
         } label: {
-          Text("重试下载").frame(maxWidth: .infinity)
+          Text(L10n.text("重试下载")).frame(maxWidth: .infinity)
         }
         .buttonStyle(.borderedProminent)
         .disabled(busyLabel != nil)

@@ -1116,7 +1116,7 @@ export struct HarmonySubscriptionsPage {
             SymbolGlyph($r('sys.symbol.doc_text_on_doc_text'))
               .fontSize(12)
               .fontColor([this.accentHex])
-            Text('复制路径')
+            Text(harmonyText(this.locale, this.getUIContext(), '复制路径'))
               .fontSize(11.5)
               .fontWeight(FontWeight.Medium)
               .fontColor(this.accentHex)
@@ -1178,7 +1178,7 @@ export struct HarmonySubscriptionsPage {
             SymbolGlyph($r('sys.symbol.doc_text_on_doc_text'))
               .fontSize(12)
               .fontColor([mpPrimaryText(this.isDark)])
-            Text('复制路径')
+            Text(harmonyText(this.locale, this.getUIContext(), '复制路径'))
               .fontSize(11.5)
               .fontWeight(FontWeight.Medium)
               .fontColor(mpPrimaryText(this.isDark))
@@ -1211,7 +1211,7 @@ export struct HarmonySubscriptionsPage {
             SymbolGlyph($r('sys.symbol.film'))
               .fontSize(12)
               .fontColor([this.accentHex])
-            Text('媒体库详情')
+            Text(harmonyText(this.locale, this.getUIContext(), '媒体库详情'))
               .fontSize(11.5)
               .fontWeight(FontWeight.Medium)
               .fontColor(this.accentHex)
@@ -1415,11 +1415,11 @@ export struct HarmonySubscriptionsPage {
                 SymbolGlyph($r('sys.symbol.folder'))
                   .fontSize(34)
                   .fontColor([mpSecondaryText(this.isDark)])
-                Text('暂时无法加载订阅关联文件')
+                Text(harmonyText(this.locale, this.getUIContext(), '暂时无法加载订阅关联文件'))
                   .fontSize(14)
                   .fontWeight(FontWeight.Medium)
                   .fontColor(mpPrimaryText(this.isDark))
-                Text('请检查网络连接或点击重试')
+                Text(harmonyText(this.locale, this.getUIContext(), '请检查网络连接或点击重试'))
                   .fontSize(12)
                   .fontColor(mpSecondaryText(this.isDark))
                 NativeAdaptivePill({
@@ -1440,7 +1440,7 @@ export struct HarmonySubscriptionsPage {
               SymbolGlyph($r('sys.symbol.folder'))
                 .fontSize(34)
                 .fontColor([mpSecondaryText(this.isDark)])
-              Text('暂无符合筛选条件的关联文件记录')
+              Text(harmonyText(this.locale, this.getUIContext(), '暂无符合筛选条件的关联文件记录'))
                 .fontSize(13.5)
                 .fontColor(mpSecondaryText(this.isDark))
             }
@@ -1545,7 +1545,7 @@ export struct HarmonySubscriptionsPage {
   deleteConfirmSheetBuilder() {
     Scroll() {
       Column({ space: 16 }) {
-        Text('确认删除订阅')
+        Text(harmonyText(this.locale, this.getUIContext(), '确认删除订阅'))
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
           .fontColor(mpPrimaryText(this.isDark))
@@ -1555,12 +1555,12 @@ export struct HarmonySubscriptionsPage {
           .fontColor(mpSecondaryText(this.isDark))
           .width('100%')
         Row({ space: 12 }) {
-          Button('取消')
+          Button(harmonyText(this.locale, this.getUIContext(), '取消'))
             .layoutWeight(1).height(46).borderRadius(23)
             .backgroundColor(HarmonyThemeColors.chipFill(this.isDark))
             .fontColor(mpPrimaryText(this.isDark))
             .onClick(() => { this.showDeleteConfirm = false; })
-          Button('确认删除')
+          Button(harmonyText(this.locale, this.getUIContext(), '确认删除'))
             .layoutWeight(1).height(46).borderRadius(23)
             .backgroundColor('#E84855')
             .fontColor(Color.White)
@@ -1868,8 +1868,8 @@ export struct HarmonySubscriptionsPage {
       } else if (this.historyLoadFailed && this.historyItems.length === 0) {
         Column({ space: 10 }) {
           SymbolGlyph($r('sys.symbol.clock')).fontSize(38).fontColor([mpSecondaryText(this.isDark)])
-          Text('暂时无法载入订阅历史').fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
-          Text('请检查网络连接或点击重试').fontSize(12.5).fontColor(mpSecondaryText(this.isDark))
+          Text(harmonyText(this.locale, this.getUIContext(), '暂时无法载入订阅历史')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
+          Text(harmonyText(this.locale, this.getUIContext(), '请检查网络连接或点击重试')).fontSize(12.5).fontColor(mpSecondaryText(this.isDark))
           NativeAdaptivePill({
             title: '重试',
             selected: true,
@@ -2041,7 +2041,7 @@ export struct HarmonySubscriptionsPage {
         .width('100%')
 
       Row({ space: 12 }) {
-        Button('取消')
+        Button(harmonyText(this.locale, this.getUIContext(), '取消'))
           .layoutWeight(1)
           .height(42)
           .fontSize(14)
@@ -2052,7 +2052,7 @@ export struct HarmonySubscriptionsPage {
             this.confirmDeleteHistorySub = null;
           })
 
-        Button('删除')
+        Button(harmonyText(this.locale, this.getUIContext(), '删除'))
           .layoutWeight(1)
           .height(42)
           .fontSize(14)
@@ -2159,7 +2159,7 @@ export struct HarmonySubscriptionsPage {
           } else if (this.filteredItems().length === 0) {
             Column({ space: 8 }) {
               SymbolGlyph($r('sys.symbol.bookmark')).fontSize(38).fontColor([mpSecondaryText(this.isDark)])
-              Text('暂无匹配的订阅条目').fontSize(14).fontColor(mpSecondaryText(this.isDark))
+              Text(harmonyText(this.locale, this.getUIContext(), '暂无匹配的订阅条目')).fontSize(14).fontColor(mpSecondaryText(this.isDark))
             }
             .width('100%')
             .layoutWeight(1)

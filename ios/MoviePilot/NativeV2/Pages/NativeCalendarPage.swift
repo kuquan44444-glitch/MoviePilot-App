@@ -157,7 +157,7 @@ struct NativeCalendarPage: View {
     return HStack(spacing: 4) {
       weekShiftButton(
         symbol: "chevron.left",
-        label: "上一周",
+        label: L10n.text("上一周"),
         id: "native-calendar-prev-week"
       ) {
         withAnimation(.easeInOut(duration: 0.2)) { shiftWeek(by: -7) }
@@ -204,7 +204,7 @@ struct NativeCalendarPage: View {
 
       weekShiftButton(
         symbol: "chevron.right",
-        label: "下一周",
+        label: L10n.text("下一周"),
         id: "native-calendar-next-week"
       ) {
         withAnimation(.easeInOut(duration: 0.2)) { shiftWeek(by: 7) }

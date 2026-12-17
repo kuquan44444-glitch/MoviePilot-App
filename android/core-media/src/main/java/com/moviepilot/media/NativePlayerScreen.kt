@@ -3113,7 +3113,7 @@ private fun ResumeFromHistoryBanner(
                 )
             }
             IconButton(onClick = onDismiss, modifier = Modifier.size(22.dp)) {
-                Icon(Icons.Rounded.Close, contentDescription = "关闭提示", tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(14.dp))
+                Icon(Icons.Rounded.Close, contentDescription = moviePilotText("关闭提示"), tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(14.dp))
             }
         }
     }
@@ -3161,7 +3161,7 @@ private fun BlurayResumePrompt(
                 )
             }
             IconButton(onClick = onDismiss, modifier = Modifier.size(22.dp)) {
-                Icon(Icons.Rounded.Close, contentDescription = "从头播放", tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(14.dp))
+                Icon(Icons.Rounded.Close, contentDescription = moviePilotText("从头播放"), tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(14.dp))
             }
         }
     }
@@ -3185,7 +3185,7 @@ private fun SpeedSelectorBottomSheet(
                 .padding(horizontal = 20.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("选择播放倍速", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(moviePilotText("选择播放倍速"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             LazyColumn(
                 modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -3251,8 +3251,7 @@ private fun EngineSelectorBottomSheet(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(moviePilotText("切换播放内核"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-            Text(
-                "切换时自动保留当前进度且不中断媒体服务器正在播放状态",
+            Text(moviePilotText("切换时自动保留当前进度且不中断媒体服务器正在播放状态"),
                 color = colors.textSecondary,
                 fontSize = 12.5.sp,
             )
@@ -3351,7 +3350,7 @@ private fun NativeAudioPlayerStage(
         add(
             ExpressiveDockAction(
                 icon = Icons.Rounded.Lyrics,
-                contentDescription = "同步歌词",
+                contentDescription = moviePilotText("同步歌词"),
                 active = ui.showLyricsView,
                 onClick = { ui.showLyricsView = !ui.showLyricsView },
             ),
@@ -3359,7 +3358,7 @@ private fun NativeAudioPlayerStage(
         add(
             ExpressiveDockAction(
                 icon = Icons.Rounded.Shuffle,
-                contentDescription = "随机播放",
+                contentDescription = moviePilotText("随机播放"),
                 active = effectiveShuffle,
                 onClick = {
                     val nextVal = !effectiveShuffle
@@ -3372,7 +3371,7 @@ private fun NativeAudioPlayerStage(
         add(
             ExpressiveDockAction(
                 icon = if (effectiveRepeatMode == Player.REPEAT_MODE_ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
-                contentDescription = "循环模式",
+                contentDescription = moviePilotText("循环模式"),
                 active = effectiveRepeatMode != Player.REPEAT_MODE_OFF,
                 onClick = {
                     val nextMode = when (effectiveRepeatMode) {
@@ -3394,7 +3393,7 @@ private fun NativeAudioPlayerStage(
             add(
                 ExpressiveDockAction(
                     icon = Icons.AutoMirrored.Rounded.QueueMusic,
-                    contentDescription = "播放队列",
+                    contentDescription = moviePilotText("播放队列"),
                     active = ui.showQueueSheet,
                     onClick = { ui.showQueueSheet = true },
                 ),
@@ -3403,7 +3402,7 @@ private fun NativeAudioPlayerStage(
         add(
             ExpressiveDockAction(
                 icon = Icons.Rounded.Cast,
-                contentDescription = "投屏与输出设备",
+                contentDescription = moviePilotText("投屏与输出设备"),
                 active = ui.showCastSheet,
                 onClick = { ui.showCastSheet = true },
             ),
@@ -3601,7 +3600,7 @@ private fun AudioTopBar(
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = Icons.Rounded.MoreHoriz,
-                        contentDescription = "更多选项",
+                        contentDescription = moviePilotText("更多选项"),
                         tint = if (speedActive) playerPalette.onAccent else Color.White,
                         modifier = Modifier.size(iconSz),
                     )
@@ -3621,7 +3620,7 @@ private fun AudioTopBar(
                 )
                 if (hasQueue) {
                     DropdownMenuItem(
-                        text = { Text("播放队列") },
+                        text = { Text(moviePilotText("播放队列")) },
                         leadingIcon = { Icon(Icons.AutoMirrored.Rounded.QueueMusic, contentDescription = null) },
                         onClick = {
                             showMenu = false
@@ -3639,7 +3638,7 @@ private fun AudioTopBar(
                 )
                 HorizontalDivider()
                 DropdownMenuItem(
-                    text = { Text("停止并关闭") },
+                    text = { Text(moviePilotText("停止并关闭")) },
                     leadingIcon = { Icon(Icons.Rounded.Close, contentDescription = null) },
                     onClick = {
                         showMenu = false
@@ -3680,7 +3679,7 @@ private fun AudioTransportRow(
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     imageVector = Icons.Rounded.SkipPrevious,
-                    contentDescription = "上一首",
+                    contentDescription = moviePilotText("上一首"),
                     tint = Color.White,
                     modifier = Modifier.size(sideIconSz),
                 )
@@ -3706,7 +3705,7 @@ private fun AudioTransportRow(
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     imageVector = if (hasMultiQueue) Icons.Rounded.SkipNext else Icons.Rounded.Forward10,
-                    contentDescription = "下一首",
+                    contentDescription = moviePilotText("下一首"),
                     tint = Color.White,
                     modifier = Modifier.size(sideIconSz),
                 )
@@ -4223,7 +4222,7 @@ private fun AudioLyricsListContent(
         }
     } else {
         Box(modifier = modifier, contentAlignment = Alignment.Center) {
-            Text("当前曲目暂未附带歌词", color = Color.White.copy(alpha = 0.60f), fontSize = if (isPortrait) 15.sp else 14.sp)
+            Text(moviePilotText("当前曲目暂未附带歌词"), color = Color.White.copy(alpha = 0.60f), fontSize = if (isPortrait) 15.sp else 14.sp)
         }
     }
 }
@@ -4914,7 +4913,7 @@ private fun NativeVideoPlayerStage(
                         .background(colors.accent.copy(alpha = 0.92f))
                         .padding(horizontal = 18.dp, vertical = 7.dp),
                 ) {
-                    Text("2.0x 倍速播放中", color = colors.primaryButtonFg, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    Text(moviePilotText("2.0x 倍速播放中"), color = colors.primaryButtonFg, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 }
             } else if (ui.trackSwitchNotice != null) {
                 Box(
@@ -4962,7 +4961,7 @@ private fun NativeVideoPlayerStage(
                         .background(Color.Black.copy(alpha = 0.74f))
                         .padding(horizontal = 16.dp, vertical = 7.dp),
                 ) {
-                    Text("正在加载外挂字幕…", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text(moviePilotText("正在加载外挂字幕…"), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 }
             } else if (request.blurayMainFeature && session.blurayResumePromptMs != null) {
                 BlurayResumePrompt(
@@ -5355,7 +5354,7 @@ private fun BlurayMenuVideoOverlay(
         pg?.let { bitmap ->
             Image(
                 bitmap = bitmap.asImageBitmap(),
-                contentDescription = "蓝光字幕层",
+                contentDescription = moviePilotText("蓝光字幕层"),
                 contentScale = contentScale,
                 modifier = Modifier.fillMaxSize(),
             )
@@ -5363,7 +5362,7 @@ private fun BlurayMenuVideoOverlay(
         ig?.let { bitmap ->
             Image(
                 bitmap = bitmap.asImageBitmap(),
-                contentDescription = "蓝光菜单层",
+                contentDescription = moviePilotText("蓝光菜单层"),
                 contentScale = contentScale,
                 modifier = Modifier.fillMaxSize(),
             )
@@ -5596,7 +5595,7 @@ private fun BlurayVirtualRemote(
                 ) {
                     Icon(
                         Icons.Rounded.Close,
-                        contentDescription = "关闭遥控器",
+                        contentDescription = moviePilotText("关闭遥控器"),
                         tint = Color.White.copy(alpha = 0.8f),
                         modifier = Modifier.size(15.dp),
                     )
@@ -5743,7 +5742,7 @@ private fun BlurayMenuRemotePanel(
                 IconButton(onClick = onCollapse, modifier = Modifier.size(22.dp)) {
                     Icon(
                         Icons.Rounded.ChevronRight,
-                        contentDescription = "收起遥控器",
+                        contentDescription = moviePilotText("收起遥控器"),
                         tint = Color.White.copy(alpha = 0.85f),
                         modifier = Modifier.size(16.dp),
                     )
@@ -6370,7 +6369,7 @@ private fun VideoRightSideDrawer(
                                 .remoteFocusHighlight(CircleShape)) {
                                 Icon(
                                     Icons.Rounded.Close,
-                                    contentDescription = "关闭",
+                                    contentDescription = moviePilotText("关闭"),
                                     tint = Color.White.copy(alpha = 0.72f),
                                     modifier = Modifier.size(16.dp),
                                 )
@@ -6821,9 +6820,9 @@ private fun VideoSubtitleRightDrawer(
                             overflow = TextOverflow.Ellipsis,
                         )
                         if (choice.isLoading) {
-                            Text("正在加载外挂字幕…", color = Color(0xFF4DD0E1), fontSize = 11.sp)
+                            Text(moviePilotText("正在加载外挂字幕…"), color = Color(0xFF4DD0E1), fontSize = 11.sp)
                         } else if (choice.isFailed) {
-                            Text("加载失败 · 点击重试", color = Color(0xFFFF8A80), fontSize = 11.sp)
+                            Text(moviePilotText("加载失败 · 点击重试"), color = Color(0xFFFF8A80), fontSize = 11.sp)
                         }
                     }
                     if (choice.selected) {
@@ -6873,7 +6872,7 @@ private fun SubtitleAdjustContent(
                 modifier = Modifier.size(16.dp),
             )
             Spacer(Modifier.width(8.dp))
-            Text("返回字幕列表", color = Color.White, fontSize = 13.5.sp)
+            Text(moviePilotText("返回字幕列表"), color = Color.White, fontSize = 13.5.sp)
         }
 
         // ASS 与位图字幕都无法改字号，直接不显示字号区块，只保留时间差。
@@ -6931,7 +6930,7 @@ private fun SubtitleAdjustContent(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("字幕时间差", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                Text(moviePilotText("字幕时间差"), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                 Text(
                     text = formatSubtitleDelay(subtitleDelaySeconds),
                     color = if (isMpvActive) accent else Color.White.copy(alpha = 0.4f),
@@ -6967,7 +6966,7 @@ private fun SubtitleAdjustContent(
                 .padding(vertical = 10.dp),
             contentAlignment = Alignment.Center,
         ) {
-            Text("重置为默认", color = Color.White.copy(alpha = 0.85f), fontSize = 13.sp, fontWeight = FontWeight.Medium)
+            Text(moviePilotText("重置为默认"), color = Color.White.copy(alpha = 0.85f), fontSize = 13.sp, fontWeight = FontWeight.Medium)
         }
     }
 }
@@ -7519,7 +7518,7 @@ fun FloatingMiniMusicBar(
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                        contentDescription = "播放或暂停",
+                        contentDescription = moviePilotText("播放或暂停"),
                         tint = playerPalette.onAccent,
                         modifier = Modifier.size(22.dp),
                     )
@@ -7535,7 +7534,7 @@ fun FloatingMiniMusicBar(
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = Icons.Rounded.SkipNext,
-                        contentDescription = "下一首",
+                        contentDescription = moviePilotText("下一首"),
                         tint = Color.White,
                         modifier = Modifier.size(20.dp),
                     )
@@ -7544,7 +7543,7 @@ fun FloatingMiniMusicBar(
             IconButton(onClick = onClose, modifier = Modifier.size(28.dp)) {
                 Icon(
                     Icons.Rounded.Close,
-                    contentDescription = "关闭",
+                    contentDescription = moviePilotText("关闭"),
                     tint = Color.White.copy(alpha = 0.65f),
                     modifier = Modifier.size(18.dp),
                 )
@@ -7614,8 +7613,8 @@ private fun CastOptionsBottomSheet(
             ) {
                 Icon(Icons.Rounded.Cast, contentDescription = null, tint = colors.accent, modifier = Modifier.size(22.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("系统无线投屏（Miracast）", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                    Text("兼容全部播放内核、外挂特效字幕与实时弹幕", color = colors.textSecondary, fontSize = 12.sp)
+                    Text(moviePilotText("系统无线投屏（Miracast）"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(moviePilotText("兼容全部播放内核、外挂特效字幕与实时弹幕"), color = colors.textSecondary, fontSize = 12.sp)
                 }
             }
 
@@ -7650,8 +7649,8 @@ private fun CastOptionsBottomSheet(
             ) {
                 Icon(Icons.Rounded.GraphicEq, contentDescription = null, tint = colors.accent, modifier = Modifier.size(22.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("切换音频输出设备", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                    Text("选择蓝牙耳机、无线音箱或系统媒体输出", color = colors.textSecondary, fontSize = 12.sp)
+                    Text(moviePilotText("切换音频输出设备"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(moviePilotText("选择蓝牙耳机、无线音箱或系统媒体输出"), color = colors.textSecondary, fontSize = 12.sp)
                 }
             }
 

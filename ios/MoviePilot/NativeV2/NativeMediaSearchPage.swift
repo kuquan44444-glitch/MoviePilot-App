@@ -491,7 +491,7 @@ struct NativeMediaSearchPage: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("关闭提示")
+                .accessibilityLabel(L10n.text("关闭提示"))
               }
             }
           }
@@ -722,7 +722,7 @@ struct NativeMediaSearchPage: View {
         TextField(
           "",
           text: $query,
-          prompt: Text("搜索影视、媒体库、人物或音乐")
+          prompt: Text(L10n.text("搜索影视、媒体库、人物或音乐"))
             .foregroundColor(.primary.opacity(0.62))
         )
         .font(.subheadline)
@@ -732,7 +732,7 @@ struct NativeMediaSearchPage: View {
         .focused($searchFocused)
         .frame(minHeight: 44)
         .onSubmit { submitSearch() }
-        .accessibilityLabel("搜索关键词")
+        .accessibilityLabel(L10n.text("搜索关键词"))
         .accessibilityIdentifier("native-media-search-query")
         if !query.isEmpty {
           Button {
@@ -747,7 +747,7 @@ struct NativeMediaSearchPage: View {
               .contentShape(Rectangle())
           }
           .buttonStyle(.plain)
-          .accessibilityLabel("清除搜索")
+          .accessibilityLabel(L10n.text("清除搜索"))
         }
         Button(action: submitSearch) {
           Group {
@@ -898,7 +898,7 @@ struct NativeMediaSearchPage: View {
         Button {
           sourceLoadAttempt = UUID()
         } label: {
-          Label("重试加载来源", systemImage: "arrow.clockwise")
+          Label(L10n.text("重试加载来源"), systemImage: "arrow.clockwise")
         }
       }
       if options.isEmpty {
@@ -928,7 +928,7 @@ struct NativeMediaSearchPage: View {
             selections[kind] = []
             submitSearch()
           } label: {
-            Label("清除来源筛选", systemImage: "xmark.circle")
+            Label(L10n.text("清除来源筛选"), systemImage: "xmark.circle")
           }
         }
       }
@@ -1345,7 +1345,7 @@ struct NativeMediaSearchPage: View {
   private var recentSearchesSection: some View {
     VStack(alignment: .leading, spacing: 10) {
       HStack {
-        Text("最近搜索")
+        Text(L10n.text("最近搜索"))
           .font(.footnote.weight(.medium))
           .foregroundStyle(.secondary)
           .accessibilityAddTraits(.isHeader)
@@ -2067,7 +2067,7 @@ struct NativeMediaCollectionDetailPage: View {
                 Image(systemName: "wifi.exclamationmark")
                   .font(.title2)
                   .foregroundStyle(.secondary)
-                Text("暂时无法载入合集详情")
+                Text(L10n.text("暂时无法载入合集详情"))
                   .font(.headline)
                 Button(L10n.text("重试")) {
                   Task { await loadPage(1, replace: true) }
@@ -2085,7 +2085,7 @@ struct NativeMediaCollectionDetailPage: View {
                 Image(systemName: "film.stack")
                   .font(.title2)
                   .foregroundStyle(.secondary)
-                Text("该合集暂无关联作品")
+                Text(L10n.text("该合集暂无关联作品"))
                   .font(.headline)
               }
               .frame(maxWidth: .infinity)

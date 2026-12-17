@@ -2081,8 +2081,7 @@ fun DiscoverScreen(
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
                             verticalArrangement = Arrangement.spacedBy(2.dp),
                         ) {
-                            Text(
-                                "继续播放",
+                            Text(moviePilotText("继续播放"),
                                 color = colors.primaryButtonFg,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold,
@@ -2124,14 +2123,12 @@ fun DiscoverScreen(
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
                             verticalArrangement = Arrangement.spacedBy(2.dp),
                         ) {
-                            Text(
-                                "进入蓝光菜单",
+                            Text(moviePilotText("进入蓝光菜单"),
                                 color = colors.textPrimary,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold,
                             )
-                            Text(
-                                "浏览完整碟片菜单",
+                            Text(moviePilotText("浏览完整碟片菜单"),
                                 color = colors.textMuted,
                                 fontSize = 11.sp,
                             )
@@ -2598,7 +2595,7 @@ fun ExploreScreen(
                         } else if (!isLoading && items.isEmpty()) {
                             item(span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) {
                                 CinematicPanel(padding = 24.dp, showsShadow = false) {
-                                    Text("当前筛选条件下暂无片库内容", color = colors.textSecondary, fontSize = 14.sp)
+                                    Text(moviePilotText("当前筛选条件下暂无片库内容"), color = colors.textSecondary, fontSize = 14.sp)
                                 }
                             }
                         } else {
@@ -3025,8 +3022,7 @@ fun GlobalSearchScreen(
                     Icon(Icons.Rounded.Search, contentDescription = null, tint = colors.textSecondary)
                     Box(modifier = Modifier.weight(1f)) {
                         if (query.isEmpty()) {
-                            Text(
-                                "搜索媒体、媒体库、人物或合集...",
+                            Text(moviePilotText("搜索媒体、媒体库、人物或合集..."),
                                 color = colors.textMuted,
                                 fontSize = 15.sp,
                                 maxLines = 1,
@@ -3044,7 +3040,7 @@ fun GlobalSearchScreen(
                     }
                     if (query.isNotEmpty()) {
                         IconButton(onClick = { query = "" }, modifier = Modifier.size(24.dp).remoteFocusHighlight(CircleShape)) {
-                            Icon(Icons.Rounded.Close, contentDescription = "清除", tint = colors.textMuted, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Rounded.Close, contentDescription = moviePilotText("清除"), tint = colors.textMuted, modifier = Modifier.size(16.dp))
                         }
                     }
                     if (kind == "library") {
@@ -3067,7 +3063,7 @@ fun GlobalSearchScreen(
                                     fontWeight = if (hasLibFilter) FontWeight.SemiBold else FontWeight.Medium,
                                     maxLines = 1,
                                 )
-                                Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = "媒体库类型筛选", tint = colors.textSecondary, modifier = Modifier.size(15.dp))
+                                Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = moviePilotText("媒体库类型筛选"), tint = colors.textSecondary, modifier = Modifier.size(15.dp))
                             }
                             DropdownMenu(
                                 expanded = showLibraryTypeMenu,
@@ -3113,7 +3109,7 @@ fun GlobalSearchScreen(
                                     fontWeight = if (selectedCount > 0) FontWeight.SemiBold else FontWeight.Medium,
                                     maxLines = 1,
                                 )
-                                Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = "选择搜索来源", tint = colors.textSecondary, modifier = Modifier.size(15.dp))
+                                Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = moviePilotText("选择搜索来源"), tint = colors.textSecondary, modifier = Modifier.size(15.dp))
                             }
                             DropdownMenu(
                                 expanded = showSourceMenu,
@@ -3123,8 +3119,7 @@ fun GlobalSearchScreen(
                                 // 互斥默认项：点击重置系统默认并收起菜单
                                 DropdownMenuItem(
                                     text = {
-                                        Text(
-                                            "默认（系统设置）",
+                                        Text(moviePilotText("默认（系统设置）"),
                                             fontWeight = if (selectedCount == 0) FontWeight.Bold else FontWeight.Normal,
                                         )
                                     },
@@ -3185,7 +3180,7 @@ fun GlobalSearchScreen(
                                     if (selectedCount > 0) {
                                         HorizontalDivider()
                                         DropdownMenuItem(
-                                            text = { Text("清除来源筛选", color = colors.danger) },
+                                            text = { Text(moviePilotText("清除来源筛选"), color = colors.danger) },
                                             onClick = {
                                                 selectedSourcesByKind = selectedSourcesByKind - kind
                                                 showSourceMenu = false
@@ -3238,7 +3233,7 @@ fun GlobalSearchScreen(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         Icon(Icons.Rounded.LocalFireDepartment, contentDescription = null, tint = colors.accent, modifier = Modifier.size(18.dp))
-                        Text("热门搜索", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                        Text(moviePilotText("热门搜索"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                     }
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -3248,8 +3243,7 @@ fun GlobalSearchScreen(
                             NativeAdaptivePill(kw, selected = false, onClick = { query = kw })
                         }
                     }
-                    Text(
-                        text = "切换上方分类胶囊可精准检索各类内容",
+                    Text(text = moviePilotText("切换上方分类胶囊可精准检索各类内容"),
                         color = colors.textMuted,
                         fontSize = 12.5.sp,
                         modifier = Modifier.padding(top = 4.dp),
@@ -3645,7 +3639,7 @@ fun MusicDiscoveryScreen(
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Icon(Icons.Rounded.Search, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(18.dp))
                     Box(modifier = Modifier.weight(1f)) {
-                        if (filterKeyword.isEmpty()) Text("筛选专辑或艺人名称", color = colors.textMuted, fontSize = 14.sp)
+                        if (filterKeyword.isEmpty()) Text(moviePilotText("筛选专辑或艺人名称"), color = colors.textMuted, fontSize = 14.sp)
                         BasicTextField(
                             value = filterKeyword,
                             onValueChange = { filterKeyword = it },
@@ -3657,7 +3651,7 @@ fun MusicDiscoveryScreen(
                     }
                     if (filterKeyword.isNotEmpty()) {
                         IconButton(onClick = { filterKeyword = "" }, modifier = Modifier.size(22.dp)) {
-                            Icon(Icons.Rounded.Close, contentDescription = "清除", tint = colors.textMuted, modifier = Modifier.size(15.dp))
+                            Icon(Icons.Rounded.Close, contentDescription = moviePilotText("清除"), tint = colors.textMuted, modifier = Modifier.size(15.dp))
                         }
                     }
                 }
