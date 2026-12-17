@@ -1,5 +1,6 @@
 package com.moviepilot.feature.auth
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -228,7 +229,7 @@ fun ServerConnectionScreen(
                 title = moviePilotText("连接"),
                 enabled = canConnect,
                 onClick = {
-                    onConnect(address).onFailure { errorMessage = it.message ?: "服务地址无效" }
+                    onConnect(address).onFailure { errorMessage = it.message ?: moviePilotCoreText("服务地址无效") }
                 },
             )
 
@@ -253,11 +254,11 @@ fun ServerConnectionScreen(
                             res.fold(
                                 onSuccess = {
                                     cfRevision++
-                                    cfStatusNotice = "Cloudflare Access 认证成功"
-                                    onConnect(address).onFailure { errorMessage = it.message ?: "服务地址无效" }
+                                    cfStatusNotice = moviePilotCoreText("Cloudflare Access 认证成功")
+                                    onConnect(address).onFailure { errorMessage = it.message ?: moviePilotCoreText("服务地址无效") }
                                 },
                                 onFailure = { err ->
-                                    errorMessage = err.message ?: "Cloudflare Access 认证失败"
+                                    errorMessage = err.message ?: moviePilotCoreText("Cloudflare Access 认证失败")
                                 },
                             )
                         }
@@ -265,7 +266,7 @@ fun ServerConnectionScreen(
                     onClear = {
                         repository.cloudflareOAuth.clearSession(address)
                         cfRevision++
-                        cfStatusNotice = "已清除当前服务的 Cloudflare Access 授权"
+                        cfStatusNotice = moviePilotCoreText("已清除当前服务的 Cloudflare Access 授权")
                     },
                 )
             }
@@ -642,7 +643,7 @@ fun LoginScreen(
                                 if (repository.secretStore.setRememberCredentials(serverUrl, enabled)) {
                                     rememberCreds = enabled
                                 } else {
-                                    notice = "保存密码记忆选项失败，请重试"
+                                    notice = moviePilotCoreText("保存密码记忆选项失败，请重试")
                                 }
                             },
                             colors = SwitchDefaults.colors(checkedTrackColor = colors.accent),
@@ -732,10 +733,10 @@ fun LoginScreen(
                         onSuccess = {
                             cfChallengeDetected = false
                             cfRevision++
-                            notice = "Cloudflare Access 认证成功，请继续登录"
+                            notice = moviePilotCoreText("Cloudflare Access 认证成功，请继续登录")
                         },
                         onFailure = { err ->
-                            notice = err.message ?: "Cloudflare Access 认证失败"
+                            notice = err.message ?: moviePilotCoreText("Cloudflare Access 认证失败")
                         },
                     )
                 }
@@ -785,14 +786,14 @@ fun LoginScreen(
                 CloudflareAccessCard(
                     hasSession = hasCf,
                     busy = cfAuthBusy,
-                    notice = if (cfChallengeDetected) "当前服务要求 Cloudflare Access 授权" else null,
+                    notice = if (cfChallengeDetected) moviePilotCoreText("当前服务要求 Cloudflare Access 授权") else null,
                     onAuthenticate = startCfAuth,
                     showAuthenticate = false,
                     onClear = {
                         cancelAuthentication()
                         repository.cloudflareOAuth.clearSession(serverUrl)
                         cfRevision++
-                        notice = "已清除当前服务的 Cloudflare Access 授权"
+                        notice = moviePilotCoreText("已清除当前服务的 Cloudflare Access 授权")
                     },
                 )
             }

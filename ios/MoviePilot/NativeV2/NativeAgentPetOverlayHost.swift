@@ -132,7 +132,7 @@ final class NativeAgentPetWebController: NSObject, ObservableObject, WKNavigatio
       self.loadTimeoutTask?.cancel()
       self.loadTimeoutTask = nil
       self.isMounted = false
-      self.onFailed?(message.isEmpty ? "插件组件运行出错" : message)
+      self.onFailed?(message.isEmpty ? L10n.text("插件组件运行出错") : message)
     }
     bridge.onAgentOpen = { [weak self] draft in
       // 延后到下一主线程循环再弹起聊天 Sheet，确保 WKContentView 完整结束当前触摸/点击抬手周期，避免二次点击手势卡死
@@ -288,7 +288,7 @@ final class NativeAgentPetWebController: NSObject, ObservableObject, WKNavigatio
       loadTimeoutTask = Task { @MainActor [weak self] in
         try? await Task.sleep(for: .seconds(10))
         guard !Task.isCancelled, let self, !self.isMounted else { return }
-        self.onFailed?("加载超时")
+        self.onFailed?(L10n.text("加载超时"))
       }
 
       if isShellReady {
@@ -297,7 +297,7 @@ final class NativeAgentPetWebController: NSObject, ObservableObject, WKNavigatio
         pendingMountPayload = mountPayload
       }
     } catch {
-      onFailed?(error.localizedDescription.isEmpty ? "无法解析联邦入口" : error.localizedDescription)
+      onFailed?(error.localizedDescription.isEmpty ? L10n.text("无法解析联邦入口") : error.localizedDescription)
     }
   }
 
@@ -323,7 +323,7 @@ final class NativeAgentPetWebController: NSObject, ObservableObject, WKNavigatio
     guard let match = list.first(where: { $0.id.caseInsensitiveCompare(pluginID) == .orderedSame })
     else {
       throw NSError(
-        domain: "AgentPet", code: -1, userInfo: [NSLocalizedDescriptionKey: "未找到插件联邦入口"])
+        domain: "AgentPet", code: -1, userInfo: [NSLocalizedDescriptionKey: L10n.text("未找到插件联邦入口")])
     }
     return match.url
   }
@@ -401,7 +401,7 @@ final class NativeAgentPetWebController: NSObject, ObservableObject, WKNavigatio
     Task { @MainActor [weak self] in
       guard let self, !self.isDisposed else { return }
       self.isMounted = false
-      self.onFailed?("渲染进程中断")
+      self.onFailed?(L10n.text("渲染进程中断"))
     }
   }
 }
@@ -1384,7 +1384,7 @@ private struct NativePluginAgentPetRuntimeOverlay: View {
         onOpenAgent(nil)
       }
       .accessibilityElement(children: .ignore)
-      .accessibilityLabel(pet.displayName)
+      .accessibilityLabel(L10n.text(pet.displayName))
       .accessibilityAddTraits(.isButton)
       .accessibilityIdentifier("native-agent-plugin-pet-renderer")
       .contextMenu {
@@ -1458,7 +1458,7 @@ private struct NativePluginAgentPetRuntimeOverlay: View {
 
   /// 绘制与当前插件助手消息关联的原生气泡。
   private func speechBubbleView(text: String) -> some View {
-    Text(text)
+    Text(L10n.text(text))
       .font(.caption.weight(.medium))
       .foregroundStyle(.primary)
       .lineLimit(2)

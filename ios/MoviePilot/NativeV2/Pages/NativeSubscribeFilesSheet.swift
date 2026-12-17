@@ -76,9 +76,9 @@ struct NativeSubscribeFilesSheet: View {
 
     var label: String {
       switch self {
-      case .inLibrary: "已入库"
-      case .downloaded: "已下载"
-      case .pending: "待入库"
+      case .inLibrary: L10n.text("已入库")
+      case .downloaded: L10n.text("已下载")
+      case .pending: L10n.text("待入库")
       }
     }
 
@@ -223,7 +223,7 @@ struct NativeSubscribeFilesSheet: View {
           .accessibilityIdentifier("native-subscribe-files-close")
         }
         ToolbarItem(placement: .principal) {
-          Text(resolvedDisplayTitle)
+          Text(L10n.text(resolvedDisplayTitle))
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(heroPrimaryTextColor)
             .lineLimit(1)
@@ -492,7 +492,7 @@ struct NativeSubscribeFilesSheet: View {
       }
       .foregroundStyle(heroSecondaryTextColor)
 
-      Text(fallbackTitle)
+      Text(L10n.text(fallbackTitle))
         .font(.title2.weight(.bold))
         .foregroundStyle(heroPrimaryTextColor)
         .lineLimit(2)
@@ -569,7 +569,7 @@ struct NativeSubscribeFilesSheet: View {
       .foregroundStyle(heroSecondaryTextColor)
 
       HStack(alignment: .center, spacing: 12) {
-        Text(resolvedDisplayTitle)
+        Text(L10n.text(resolvedDisplayTitle))
           .font(.title2.weight(.bold))
           .foregroundStyle(heroPrimaryTextColor)
           .lineLimit(2)
@@ -628,7 +628,7 @@ struct NativeSubscribeFilesSheet: View {
         }
         heroMetadataChip(stateMeta.title, tint: stateMeta.tint, showStatusDot: true)
         if sub?.bestVersion == 1 {
-          heroMetadataChip("洗版", tint: NativeTheme.warning)
+          heroMetadataChip(L10n.text("洗版"), tint: NativeTheme.warning)
         }
         Spacer(minLength: 0)
       }
@@ -693,11 +693,11 @@ struct NativeSubscribeFilesSheet: View {
     let clamped = min(max(fraction, 0), 1)
     return VStack(alignment: .leading, spacing: 7) {
       HStack(alignment: .firstTextBaseline, spacing: 4) {
-        Text(label)
+        Text(L10n.text(label))
           .font(.caption2.weight(.medium))
           .foregroundStyle(heroSecondaryTextColor)
         Spacer(minLength: 2)
-        Text(valueText)
+        Text(L10n.text(valueText))
           .font(.footnote.weight(.bold).monospacedDigit())
           .foregroundStyle(heroPrimaryTextColor)
       }
@@ -744,7 +744,7 @@ struct NativeSubscribeFilesSheet: View {
           .fill(tint)
           .frame(width: 5.5, height: 5.5)
       }
-      Text(text)
+      Text(L10n.text(text))
         .font(.caption2.weight(.semibold))
         .lineLimit(1)
     }
@@ -774,11 +774,11 @@ struct NativeSubscribeFilesSheet: View {
 
   private func stateDisplay(_ raw: String?) -> (title: String, tint: Color) {
     switch (raw ?? "R").trimmingCharacters(in: .whitespacesAndNewlines).uppercased() {
-    case "R": return ("订阅中", NativeTheme.success)
-    case "P": return ("待处理", NativeTheme.info)
-    case "S": return ("已暂停", NativeTheme.badgeMutedText)
-    case "N": return ("新订阅", NativeTheme.brand)
-    default: return ("订阅中", NativeTheme.success)
+    case "R": return (L10n.text("订阅中"), NativeTheme.success)
+    case "P": return (L10n.text("待处理"), NativeTheme.info)
+    case "S": return (L10n.text("已暂停"), NativeTheme.badgeMutedText)
+    case "N": return (L10n.text("新订阅"), NativeTheme.brand)
+    default: return (L10n.text("订阅中"), NativeTheme.success)
     }
   }
 
@@ -870,7 +870,7 @@ struct NativeSubscribeFilesSheet: View {
                 }
               }
             } label: {
-              Text(option.rawValue)
+              Text(L10n.text(option.rawValue))
                 .font(.caption.weight(.semibold))
                 .lineLimit(1)
                 .foregroundStyle(
@@ -953,7 +953,7 @@ struct NativeSubscribeFilesSheet: View {
     let episodeTitle =
       !rawTitle.isEmpty
       ? rawTitle
-      : (number == 0 ? fallbackTitle : "第 \(number) 集")
+      : (number == 0 ? fallbackTitle : L10n.format("第 %@ 集", "\(number)"))
     let status = coverageStatus(for: info)
     let source = resolvedMediaSource
     let backdropRef = Self.resolveMediaArtwork(info.backdrop, source: source, tmdbSize: "w500")
@@ -979,7 +979,7 @@ struct NativeSubscribeFilesSheet: View {
 
           VStack(alignment: .leading, spacing: 3) {
             HStack(spacing: 6) {
-              Text(codeLabel)
+              Text(L10n.text(codeLabel))
                 .font(.caption2.weight(.bold).monospacedDigit())
                 .foregroundStyle(
                   colorScheme == .light
@@ -1000,7 +1000,7 @@ struct NativeSubscribeFilesSheet: View {
             if let desc = info.description?.trimmingCharacters(in: .whitespacesAndNewlines),
               !desc.isEmpty
             {
-              Text(desc)
+              Text(L10n.text(desc))
                 .font(.caption)
                 .foregroundStyle(heroSecondaryTextColor)
                 .lineLimit(2)
@@ -1161,7 +1161,7 @@ struct NativeSubscribeFilesSheet: View {
         HStack(spacing: 4) {
           NativeBrandIcon(
             kind: .storage, type: storage?.type ?? reference, size: 16, cornerRadius: 4)
-          Text(storageLabel)
+          Text(L10n.text(storageLabel))
             .font(.caption2.weight(.medium))
             .foregroundStyle(heroPrimaryTextColor.opacity(0.88))
         }
@@ -1289,7 +1289,7 @@ struct NativeSubscribeFilesSheet: View {
   private func copyPathButton(_ path: String) -> some View {
     Button {
       UIPasteboard.general.string = path
-      bannerFeedback = ("已复制文件路径。", false)
+      bannerFeedback = (L10n.text("已复制文件路径。"), false)
     } label: {
       Label(L10n.text("复制路径"), systemImage: "doc.on.doc")
         .font(.caption.weight(.semibold))
@@ -1316,7 +1316,7 @@ struct NativeSubscribeFilesSheet: View {
       HStack(spacing: 8) {
         Image(systemName: isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
           .foregroundStyle(isError ? NativeTheme.warning : NativeTheme.success)
-        Text(text)
+        Text(L10n.text(text))
           .font(.footnote)
           .foregroundStyle(heroPrimaryTextColor)
         Spacer(minLength: 0)
@@ -1480,7 +1480,7 @@ struct NativeSubscribeFilesSheet: View {
       if payload == nil {
         loadFailed = true
       } else {
-        bannerFeedback = ("刷新文件详情失败，请稍后重试。", true)
+        bannerFeedback = (L10n.text("刷新文件详情失败，请稍后重试。"), true)
       }
     }
   }

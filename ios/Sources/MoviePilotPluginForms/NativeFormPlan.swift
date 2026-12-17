@@ -1,4 +1,5 @@
 import Foundation
+import MoviePilotCore
 import MoviePilotPluginUI
 
 /// 真正由 SwiftUI 穷尽渲染的控件集合；增加能力必须同时增加渲染与验收。
@@ -419,7 +420,7 @@ private struct NativeFormPlanBuilder {
       current.append(
         .init(
           id: node.pointer,
-          control: .expansion(title: title.isEmpty ? "更多设置" : title, elements: flattened)))
+          control: .expansion(title: title.isEmpty ? L10n.text("更多设置") : title, elements: flattened)))
       flush()
     }
   }
@@ -450,7 +451,7 @@ private struct NativeFormPlanBuilder {
         .init(
           id: node.pointer,
           control: .expansion(
-            title: dialogTitle.isEmpty ? "高级编辑" : dialogTitle, elements: flattened)))
+            title: dialogTitle.isEmpty ? L10n.text("高级编辑") : dialogTitle, elements: flattened)))
       flush()
     }
   }
@@ -690,7 +691,7 @@ private struct NativeFormPlanBuilder {
   ) -> NativeFormControl {
     let label =
       Self.combinedPlainText(from: node).isEmpty
-      ? (props["text"]?.string ?? props["title"]?.string ?? "执行")
+      ? (props["text"]?.string ?? props["title"]?.string ?? L10n.text("执行"))
       : Self.combinedPlainText(from: node)
     if let href = props["href"]?.string, let url = Self.safeExternalURL(href) {
       return .link(label: label, url: url)

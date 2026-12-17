@@ -82,7 +82,7 @@ struct NativeMedalTierNameplate: View {
         : metal.opacity(0.16))
       : metal.opacity(colorScheme == .dark ? 0.15 : 0.14)
 
-    Text(text)
+    Text(L10n.text(text))
       .font(compact ? .caption2.weight(.semibold) : .caption.weight(.semibold))
       .foregroundStyle(ink)
       .lineLimit(1)
@@ -255,7 +255,7 @@ struct NativeCommunityMedalsWidget: View {
               compact: true
             )
           } else {
-            Text(spec?.isAutomatic == true ? "自动" : "荣誉")
+            Text(spec?.isAutomatic == true ? L10n.text("自动") : L10n.text("荣誉"))
               .font(.system(size: 10, weight: .medium))
               .foregroundStyle(.secondary.opacity(0.85))
               .lineLimit(1)
@@ -431,7 +431,7 @@ struct NativeCommunityMedalShowcaseView: View {
                     store.toggleWear(record.key, userID: profile.userID)
                   } label: {
                     Label(
-                      isWorn ? "取消佩戴" : "佩戴勋章",
+                      isWorn ? L10n.text("取消佩戴") : L10n.text("佩戴勋章"),
                       systemImage: isWorn ? "checkmark.seal.fill" : "seal"
                     )
                   }
@@ -439,7 +439,7 @@ struct NativeCommunityMedalShowcaseView: View {
                     generateSharePoster(for: record)
                   } label: {
                     Label(
-                      isGeneratingShare ? "正在生成图片…" : "保存图片",
+                      isGeneratingShare ? L10n.text("正在生成图片…") : L10n.text("保存图片"),
                       systemImage: "square.and.arrow.up"
                     )
                   }
@@ -545,7 +545,7 @@ struct NativeCommunityMedalShowcaseView: View {
                       }
 
                       if let summary = spec?.displaySummary {
-                        Text(summary)
+                        Text(L10n.text(summary))
                           .font(.footnote)
                           .foregroundStyle(.primary.opacity(0.74))
                           .multilineTextAlignment(.center)
@@ -557,7 +557,7 @@ struct NativeCommunityMedalShowcaseView: View {
                           store.toggleWear(record.key, userID: profile.userID)
                         } label: {
                           Label(
-                            isWorn ? "已佩戴" : "佩戴勋章",
+                            isWorn ? L10n.text("已佩戴") : L10n.text("佩戴勋章"),
                             systemImage: isWorn ? "checkmark.seal.fill" : "seal"
                           )
                           .font(.caption.weight(.semibold))
@@ -656,7 +656,7 @@ struct NativeCommunityMedalShowcaseView: View {
                   }
 
                   if let summary = spec?.displaySummary {
-                    Text(summary)
+                    Text(L10n.text(summary))
                       .font(.footnote)
                       .foregroundStyle(.primary.opacity(0.72))
                       .multilineTextAlignment(.center)
@@ -712,7 +712,7 @@ struct NativeCommunityMedalShowcaseView: View {
     ) {
       Button(L10n.text("确定"), role: .cancel) {}
     } message: {
-      Text(shareErrorMessage ?? "请稍后重试。")
+      Text(shareErrorMessage ?? L10n.text("请稍后重试。"))
     }
   }
 
@@ -782,7 +782,7 @@ struct NativeCommunityMedalShowcaseView: View {
         if let poster {
           shareImage = ShareableMedalPoster(image: poster)
         } else {
-          shareErrorMessage = "图片生成失败，请稍后重试。"
+          shareErrorMessage = L10n.text("图片生成失败，请稍后重试。")
         }
       }
     }
@@ -1024,7 +1024,7 @@ private struct NativeCommunityMedalDetailSheet: View {
                 ForEach(visible) { plugin in
                   HStack(spacing: 8) {
                     VStack(alignment: .leading, spacing: 2) {
-                      Text(plugin.name)
+                      Text(L10n.text(plugin.name))
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(.primary)
                       Text(plugin.id)
@@ -1047,7 +1047,7 @@ private struct NativeCommunityMedalDetailSheet: View {
                       showsAllPlugins.toggle()
                     }
                   } label: {
-                    Text(showsAllPlugins ? "收起" : "查看全部 \(sortedPlugins.count) 个")
+                    Text(showsAllPlugins ? L10n.text("收起") : L10n.format("查看全部 %@ 个", "\(sortedPlugins.count)"))
                       .font(.caption.weight(.semibold))
                       .foregroundStyle(tone)
                       .frame(maxWidth: .infinity)
@@ -1130,7 +1130,7 @@ private struct NativeCommunityMedalDetailSheet: View {
     @ViewBuilder content: () -> Content
   ) -> some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text(title)
+      Text(L10n.text(title))
         .font(.footnote.weight(.semibold))
         .foregroundStyle(.secondary)
         .padding(.horizontal, 4)
@@ -1187,7 +1187,7 @@ private struct NativeCommunityMedalDetailSheet: View {
             Text(CommunityMedalCatalog.tierStyle(for: tier).displayName)
               .font(.caption.weight(reached ? .semibold : .regular))
               .foregroundStyle(reached ? .primary : .secondary)
-            Text(label)
+            Text(L10n.text(label))
               .font(.caption2.monospacedDigit())
               .foregroundStyle(.secondary)
           }

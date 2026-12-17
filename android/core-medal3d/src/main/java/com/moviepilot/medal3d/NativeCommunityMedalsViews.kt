@@ -194,9 +194,9 @@ fun NativeCommunityMedalsWidget(
             }
             Spacer(Modifier.weight(1f))
             val rightText = if (!profile.login.isNullOrBlank()) {
-                "@${profile.login} · 共 ${medals.size} 枚"
+                moviePilotCoreText("@%@ · 共 %@ 枚", profile.login, medals.size)
             } else {
-                "共 ${medals.size} 枚"
+                moviePilotCoreText("共 %@ 枚", medals.size)
             }
             Text(rightText, color = colors.textSecondary, fontSize = 12.sp)
         }
@@ -328,7 +328,7 @@ private fun MedalDashboardTile(
                 )
             } else {
                 Text(
-                    text = if (spec?.isAutomatic == true) "自动" else "荣誉",
+                    text = if (spec?.isAutomatic == true) moviePilotText("自动") else moviePilotText("荣誉"),
                     color = colors.textMuted,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Medium,
@@ -532,7 +532,7 @@ fun NativeCommunityMedalShowcaseOverlay(
 
                         DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
                             DropdownMenuItem(
-                                text = { Text(if (isWorn) "取消佩戴" else "佩戴勋章") },
+                                text = { Text(if (isWorn) moviePilotText("取消佩戴") else moviePilotText("佩戴勋章")) },
                                 leadingIcon = { Icon(Icons.Rounded.Verified, contentDescription = null) },
                                 onClick = {
                                     showMenu = false
@@ -564,7 +564,7 @@ fun NativeCommunityMedalShowcaseOverlay(
                                                         clipData = ClipData.newRawUri("MoviePilot Honor Poster", savedUri)
                                                         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                                                     }
-                                                    context.startActivity(Intent.createChooser(shareIntent, "分享社区荣誉海报"))
+                                                    context.startActivity(Intent.createChooser(shareIntent, moviePilotCoreText("分享社区荣誉海报")))
                                                 }
                                             } else {
                                                 noticeText = strings.text("海报保存失败，请稍后重试")
@@ -696,7 +696,7 @@ fun NativeCommunityMedalShowcaseOverlay(
                                 verticalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
                                 NativeAdaptivePill(
-                                    title = if (isWorn) "已佩戴 · 取消" else "佩戴勋章",
+                                    title = if (isWorn) moviePilotCoreText("已佩戴 · 取消") else moviePilotCoreText("佩戴勋章"),
                                     selected = isWorn,
                                     icon = Icons.Rounded.Verified,
                                     tint = tone,
@@ -713,7 +713,7 @@ fun NativeCommunityMedalShowcaseOverlay(
                                 )
                                 if (onRefreshProfile != null) {
                                     NativeAdaptivePill(
-                                        title = if (isRefreshing) "刷新中…" else "刷新数据",
+                                        title = if (isRefreshing) moviePilotCoreText("刷新中…") else moviePilotCoreText("刷新数据"),
                                         selected = false,
                                         icon = Icons.Rounded.Refresh,
                                         onClick = {
@@ -1022,7 +1022,7 @@ private fun NativeCommunityMedalDetailSheet(
                             }
                             if (sorted.size > 5) {
                                 Text(
-                                    text = if (showAllPlugins) "收起" else "查看全部 ${sorted.size} 个",
+                                    text = if (showAllPlugins) moviePilotText("收起") else moviePilotText("查看全部 %@ 个", sorted.size),
                                     color = tone,
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.SemiBold,
@@ -1053,7 +1053,7 @@ private fun NativeCommunityMedalDetailSheet(
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         Icon(Icons.Rounded.Refresh, contentDescription = null, tint = colors.textPrimary, modifier = Modifier.size(14.dp))
-                        Text(if (isRefreshing) "刷新中…" else "刷新", color = colors.textPrimary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text(if (isRefreshing) moviePilotText("刷新中…") else moviePilotText("刷新"), color = colors.textPrimary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }

@@ -346,7 +346,7 @@ struct NativeTransferHistoryPage: View {
 
             HStack(spacing: 6) {
               if let mode = record.modeLabel(t) {
-                Text(mode)
+                Text(L10n.text(mode))
                   .font(.caption2.weight(.semibold))
                   .foregroundStyle(NativeTheme.brand)
                   .padding(.horizontal, 7)
@@ -542,7 +542,7 @@ struct NativeTransferHistoryPage: View {
       }
       .frame(width: 9)
 
-      Text(storageLabel)
+      Text(L10n.text(storageLabel))
         .font(.system(size: 10, weight: .semibold))
         .foregroundStyle(isDestination ? NativeTheme.brand : .secondary)
         .padding(.horizontal, 5.5)
@@ -638,7 +638,7 @@ struct NativeTransferHistoryPage: View {
           systemName: feedback.isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
         )
         .foregroundStyle(feedback.isError ? NativeTheme.warning : NativeTheme.success)
-        Text(feedback.message).font(.subheadline).foregroundStyle(.primary)
+        Text(L10n.text(feedback.message)).font(.subheadline).foregroundStyle(.primary)
         Spacer(minLength: 0)
         Button {
           self.feedback = nil
@@ -841,10 +841,10 @@ struct NativeTransferHistoryPage: View {
       total = max(total - 1, 0)
       let scopeKey: String =
         switch (deleteSrc, deleteDest) {
-        case (false, false): "已仅删除整理记录。"
-        case (true, false): "已删除整理记录及源文件。"
-        case (false, true): "已删除整理记录及媒体库文件。"
-        case (true, true): "已删除整理记录、源文件及媒体库文件。"
+        case (false, false): L10n.text("已仅删除整理记录。")
+        case (true, false): L10n.text("已删除整理记录及源文件。")
+        case (false, true): L10n.text("已删除整理记录及媒体库文件。")
+        case (true, true): L10n.text("已删除整理记录、源文件及媒体库文件。")
         }
       feedback = NativeHistoryFeedback(isError: false, message: t(scopeKey))
       NativePageDataCache.shared.remove("history|all|", session: session)
@@ -950,10 +950,10 @@ private struct NativeTransferDeleteSheet: View {
           .foregroundStyle(tint)
           .frame(width: 24, height: 24)
         VStack(alignment: .leading, spacing: 2) {
-          Text(title)
+          Text(L10n.text(title))
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(tint == NativeTheme.danger ? tint : .primary)
-          Text(subtitle)
+          Text(L10n.text(subtitle))
             .font(.caption2)
             .foregroundStyle(.secondary)
         }
@@ -1099,7 +1099,7 @@ private struct NativeTransferQueueSheet: View {
           VStack(alignment: .leading, spacing: 12) {
             if let feedback {
               CinematicPanel(padding: 11) {
-                Text(feedback)
+                Text(L10n.text(feedback))
                   .font(.caption)
                   .foregroundStyle(.primary)
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -1315,11 +1315,11 @@ private struct NativeTransferQueueTask: Decodable, Sendable, Identifiable {
   /// 只将任务状态映射为稳定的界面词条。
   var stateKey: String {
     switch (state ?? "").lowercased() {
-    case "running": "整理中"
-    case "completed": "已完成"
-    case "failed": "失败"
-    case "cancelled": "已取消"
-    default: "等待中"
+    case "running": L10n.text("整理中")
+    case "completed": L10n.text("已完成")
+    case "failed": L10n.text("失败")
+    case "cancelled": L10n.text("已取消")
+    default: L10n.text("等待中")
     }
   }
 

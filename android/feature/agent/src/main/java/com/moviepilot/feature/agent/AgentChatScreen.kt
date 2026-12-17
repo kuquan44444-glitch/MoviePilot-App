@@ -207,7 +207,7 @@ internal fun readAgentAttachmentStream(
 
 /** 返回统一且可直接展示给用户的附件体积错误。 */
 private fun agentAttachmentSizeError(size: Long): String =
-    if (size <= 0L) "无法读取所选文件" else "附件超过 32 MiB，无法发送给智能助手"
+    if (size <= 0L) moviePilotCoreText("无法读取所选文件") else moviePilotCoreText("附件超过 32 MiB，无法发送给智能助手")
 
 /** 捕获一次页面异步动作的固定认证、会话及展示归属，不含任何凭据。 */
 private data class AgentPageOperation(
@@ -419,7 +419,7 @@ fun AgentChatScreen(
         catch (_: Exception) {
             if (operation.isPageCurrent(repository) && read == sessionRead) {
                 failedSessionPage = page
-                sessionsError = "会话目录读取失败，请重试。"
+                sessionsError = moviePilotCoreText("会话目录读取失败，请重试。")
                 if (!older) feedbackBanner = true to sessionsError!!
             }
         } finally {
@@ -439,7 +439,7 @@ fun AgentChatScreen(
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (_: Exception) {
             if (operation.isPageCurrent(repository) && read == commandRead) {
-                commandsError = "指令目录读取失败，请重试。"
+                commandsError = moviePilotCoreText("指令目录读取失败，请重试。")
                 feedbackBanner = true to commandsError!!
             }
         }
@@ -492,15 +492,15 @@ fun AgentChatScreen(
                 if (!operation.isCurrent(repository)) return@launch
                 val bytes = bytesResult.getOrNull()
                 if (bytes == null) {
-                    feedbackBanner = true to (bytesResult.exceptionOrNull()?.message ?: "无法读取所选文件")
+                    feedbackBanner = true to (bytesResult.exceptionOrNull()?.message ?: moviePilotCoreText("无法读取所选文件"))
                     return@launch
                 }
                 val uploaded = repository.uploadAgentAttachment(operation.sessionId, name, mime, bytes, snapshot = operation.snapshot)
                 if (!operation.isCurrent(repository)) return@launch
-                if (uploaded != null) pendingUploads.add(uploaded) else feedbackBanner = true to "上传附件「$name」失败"
+                if (uploaded != null) pendingUploads.add(uploaded) else feedbackBanner = true to moviePilotCoreText("上传附件「%@」失败", name)
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
             catch (_: Exception) {
-                if (operation.isCurrent(repository)) feedbackBanner = true to "上传失败，请稍后重试。"
+                if (operation.isCurrent(repository)) feedbackBanner = true to moviePilotCoreText("上传失败，请稍后重试。")
             } finally {
                 if (operation.isCurrent(repository)) uploadCount = (uploadCount - 1).coerceAtLeast(0)
             }
@@ -540,7 +540,7 @@ fun AgentChatScreen(
         }.onFailure {
             runCatching { recorder?.release() }
             file.delete()
-            if (operation.isCurrent(repository)) feedbackBanner = true to "启动录音失败，请检查麦克风权限"
+            if (operation.isCurrent(repository)) feedbackBanner = true to moviePilotCoreText("启动录音失败，请检查麦克风权限")
         }
     }
     /** 上传录音不跨页面续接，取消、异常及成功均清理独占临时文件。 */
@@ -561,18 +561,18 @@ fun AgentChatScreen(
                 if (!operation.isCurrent(repository)) return@launch
                 val bytes = result.getOrNull()
                 if (bytes == null) {
-                    feedbackBanner = true to (result.exceptionOrNull()?.message ?: "无法读取录音文件")
+                    feedbackBanner = true to (result.exceptionOrNull()?.message ?: moviePilotCoreText("无法读取录音文件"))
                     return@launch
                 }
                 val uploaded = repository.uploadAgentAttachment(operation.sessionId, file.name, "audio/mp4", bytes, snapshot = operation.snapshot)
                 if (!operation.isCurrent(repository)) return@launch
                 if (uploaded != null) {
                     pendingUploads.add(uploaded)
-                    feedbackBanner = false to "语音已上传，可点发送提交给智能助手"
-                } else feedbackBanner = true to "语音上传失败，请稍后重试"
+                    feedbackBanner = false to moviePilotCoreText("语音已上传，可点发送提交给智能助手")
+                } else feedbackBanner = true to moviePilotCoreText("语音上传失败，请稍后重试")
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
             catch (_: Exception) {
-                if (operation.isCurrent(repository)) feedbackBanner = true to "语音上传失败，请稍后重试。"
+                if (operation.isCurrent(repository)) feedbackBanner = true to moviePilotCoreText("语音上传失败，请稍后重试。")
             } finally {
                 file.delete()
                 if (operation.isCurrent(repository)) uploadCount = (uploadCount - 1).coerceAtLeast(0)
@@ -583,7 +583,7 @@ fun AgentChatScreen(
         val operation = permissionOperation
         permissionOperation = null
         resumeActivityResult(operation) { resumed ->
-            if (granted) beginRecording(resumed) else feedbackBanner = true to "请授予麦克风权限后再使用语音输入"
+            if (granted) beginRecording(resumed) else feedbackBanner = true to moviePilotCoreText("请授予麦克风权限后再使用语音输入")
         }
     }
     /** 发送只提交负载和附件给 Controller，只有接受后才清空页面草稿。 */
@@ -594,7 +594,7 @@ fun AgentChatScreen(
         if (clean.isEmpty() && uploads.isEmpty()) return
         val payload = buildJsonObject {
             put("text", clean)
-            put("display_text", if (clean.isEmpty()) "（已发送附件）" else clean)
+            put("display_text", if (clean.isEmpty()) moviePilotCoreText("（已发送附件）") else clean)
             val images = uploads.filter { it.kind == "image" }.map { it.ref }.filter { it.isNotBlank() }
             if (images.isNotEmpty()) put("images", buildJsonArray { images.forEach { add(JsonPrimitive(it)) } })
             val audio = uploads.filter { it.kind == "audio" }.map { it.ref }.filter { it.isNotBlank() }
@@ -622,10 +622,10 @@ fun AgentChatScreen(
                     withContext(Dispatchers.IO) {
                         requireNotNull(context.contentResolver.openOutputStream(uri, "wt")).use { it.write(pending.bytes) }
                     }
-                    if (resumed.isCurrent(repository)) feedbackBanner = false to "附件已保存"
+                    if (resumed.isCurrent(repository)) feedbackBanner = false to moviePilotCoreText("附件已保存")
                 } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
                 catch (_: Exception) {
-                    if (resumed.isCurrent(repository)) feedbackBanner = true to "附件保存失败，请重试。"
+                    if (resumed.isCurrent(repository)) feedbackBanner = true to moviePilotCoreText("附件保存失败，请重试。")
                 }
             }
         }
@@ -636,7 +636,7 @@ fun AgentChatScreen(
         val operation = captureOperation()
         val current = { operation.isCurrent(repository) && source.matches(controller.messages) && !isRecording }
         if (current()) media.speak(source, current) {
-            if (current()) feedbackBanner = true to "朗读失败，请检查系统语音服务。"
+            if (current()) feedbackBanner = true to moviePilotCoreText("朗读失败，请检查系统语音服务。")
         }
     }
 
@@ -651,7 +651,7 @@ fun AgentChatScreen(
             media.begin(source) ?: return
         } else null
         val failed = {
-            if (current()) feedbackBanner = true to "附件读取或播放失败，请重试。"
+            if (current()) feedbackBanner = true to moviePilotCoreText("附件读取或播放失败，请重试。")
         }
         scope.launch {
             try {
@@ -682,12 +682,12 @@ fun AgentChatScreen(
     val notice = feedbackBanner ?: presentation.notice.takeIf { it.isNotEmpty() && it != dismissedNotice }
         ?.let { presentation.noticeIsError to it }
     ExpressiveTintedScaffold(
-        title = activePetName?.takeIf { it.isNotBlank() } ?: "智能助手", subtitle = currentSessionTitle,
+        title = activePetName?.takeIf { it.isNotBlank() } ?: moviePilotCoreText("智能助手"), subtitle = currentSessionTitle,
         onBack = onBack,
         actions = {
-            if (onOpenPetPicker != null) ExpressiveHeaderActionButton(Icons.Rounded.AutoAwesome, "更换助手形象", onClick = onOpenPetPicker)
-            ExpressiveHeaderActionButton(Icons.Rounded.EditNote, "新对话", onClick = { startNewSession() })
-            ExpressiveHeaderActionButton(Icons.Rounded.History, "历史会话", onClick = { showHistorySheet = true; scope.launch { refreshSessions() } })
+            if (onOpenPetPicker != null) ExpressiveHeaderActionButton(Icons.Rounded.AutoAwesome, moviePilotCoreText("更换助手形象"), onClick = onOpenPetPicker)
+            ExpressiveHeaderActionButton(Icons.Rounded.EditNote, moviePilotCoreText("新对话"), onClick = { startNewSession() })
+            ExpressiveHeaderActionButton(Icons.Rounded.History, moviePilotCoreText("历史会话"), onClick = { showHistorySheet = true; scope.launch { refreshSessions() } })
         },
     ) {
         Column(modifier = Modifier.fillMaxSize().imePadding()) {
@@ -834,8 +834,8 @@ fun AgentChatScreen(
                         )
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        NativeAdaptivePill("取消", selected = false, onClick = { finishRecording(sendImmediately = false) })
-                        NativeAdaptivePill("完成上传", selected = true, onClick = { finishRecording(sendImmediately = true) })
+                        NativeAdaptivePill(moviePilotCoreText("取消"), selected = false, onClick = { finishRecording(sendImmediately = false) })
+                        NativeAdaptivePill(moviePilotCoreText("完成上传"), selected = true, onClick = { finishRecording(sendImmediately = true) })
                     }
                 }
             }
@@ -899,7 +899,7 @@ fun AgentChatScreen(
                     ) {
                         Icon(
                             if (isRecording) Icons.Rounded.Stop else Icons.Rounded.Mic,
-                            contentDescription = if (isRecording) "停止录音" else "语音录音",
+                            contentDescription = if (isRecording) moviePilotCoreText("停止录音") else moviePilotCoreText("语音录音"),
                             tint = if (isRecording) Color.White else colors.textPrimary,
                             modifier = Modifier.size(19.dp),
                         )
@@ -926,7 +926,7 @@ fun AgentChatScreen(
                     ) {
                         Icon(
                             imageVector = if (presentation.busy && !canSend) Icons.Rounded.Stop else Icons.Rounded.ArrowUpward,
-                            contentDescription = if (presentation.busy && !canSend) "停止生成" else "发送",
+                            contentDescription = if (presentation.busy && !canSend) moviePilotCoreText("停止生成") else moviePilotCoreText("发送"),
                             tint = when {
                                 presentation.busy && !canSend -> Color.White
                                 canSend -> colors.primaryButtonFg
@@ -970,8 +970,8 @@ fun AgentChatScreen(
                         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
                         catch (_: Exception) {
                             if (operation.isPageCurrent(repository)) {
-                                sessionsError = "删除会话失败，请重试。"
-                                feedbackBanner = true to "删除会话失败，请重试。"
+                                sessionsError = moviePilotCoreText("删除会话失败，请重试。")
+                                feedbackBanner = true to moviePilotCoreText("删除会话失败，请重试。")
                             }
                         } finally { deleting = false }
                     }
@@ -1007,7 +1007,7 @@ fun AgentChatScreen(
                     )
                 }
                 sessionsError?.takeIf { failedSessionPage == null || failedSessionPage == 1 }?.let { error ->
-                    Text(error, color = colors.danger, fontSize = 13.sp)
+                    Text(moviePilotText(error), color = colors.danger, fontSize = 13.sp)
                     if (failedSessionPage == 1) {
                         TextButton(onClick = { scope.launch { refreshSessions() } }) { Text(moviePilotText("重试")) }
                     }
@@ -1054,8 +1054,8 @@ fun AgentChatScreen(
                                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                             Text(sess.title, color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-                                            if (isActive) NativeAdaptiveBadge("当前", tint = colors.accent)
-                                            if (sess.isProcessing) NativeAdaptiveBadge("运行中", tint = colors.warning)
+                                            if (isActive) NativeAdaptiveBadge(moviePilotCoreText("当前"), tint = colors.accent)
+                                            if (sess.isProcessing) NativeAdaptiveBadge(moviePilotCoreText("运行中"), tint = colors.warning)
                                         }
                                         val meta = listOfNotNull(
                                             if (sess.messageCount > 0) "${sess.messageCount} 条消息" else null,
@@ -1082,7 +1082,7 @@ fun AgentChatScreen(
                                         CircularProgressIndicator(Modifier.size(24.dp))
                                     } else {
                                         TextButton(onClick = { scope.launch { refreshSessions(older = true) } }) {
-                                            Text(if (failedSessionPage != null) "目录读取失败，重试" else "查看更早会话")
+                                            Text(if (failedSessionPage != null) moviePilotText("目录读取失败，重试") else moviePilotText("查看更早会话"))
                                         }
                                     }
                                 }
@@ -1146,7 +1146,7 @@ fun AgentChatScreen(
                 }
 
                 commandsError?.let { error ->
-                    Text(error, color = colors.danger, fontSize = 13.sp)
+                    Text(moviePilotText(error), color = colors.danger, fontSize = 13.sp)
                     TextButton(onClick = { scope.launch { refreshCommands() } }) { Text(moviePilotText("重试")) }
                 }
                 val cmdList = commands
@@ -1281,7 +1281,7 @@ private fun AgentConversationMessageRow(
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                         IconButton(onClick = { onSpeak(source) }, modifier = Modifier.size(32.dp)) {
                             Icon(if (active == source) Icons.Rounded.Stop else Icons.AutoMirrored.Rounded.VolumeUp,
-                                contentDescription = if (active == source) "停止朗读" else "朗读回复",
+                                contentDescription = if (active == source) moviePilotCoreText("停止朗读") else moviePilotCoreText("朗读回复"),
                                 tint = colors.textMuted, modifier = Modifier.size(18.dp))
                         }
                     }
@@ -1337,7 +1337,7 @@ private fun AgentConversationChoiceCard(
             }
         } else if (recovery != null) {
             TextButton(onClick = onRecover) {
-                Text(if (recovery == AgentChoiceRecovery.READ_ONLY) "查看最新记录" else "核对并继续")
+                Text(if (recovery == AgentChoiceRecovery.READ_ONLY) moviePilotText("查看最新记录") else moviePilotText("核对并继续"))
             }
         }
         if (card.status == "selected") {
@@ -1357,10 +1357,10 @@ private fun AgentToolGroupCard(tools: List<AgentConversationTool>, revision: Lon
     val cancelledCount = tools.count { it.status == "cancelled" }
     var expanded by remember(runningCount > 0) { mutableStateOf(runningCount > 0) }
     val headerText = when {
-        runningCount > 0 -> "正在调用工具 (${tools.size}) · ${tools.lastOrNull { it.status == "running" }?.message.orEmpty()}"
-        errorCount > 0 -> "工具调用完成（${tools.size} 项，${errorCount} 项异常）"
-        cancelledCount > 0 -> "工具调用已停止（${cancelledCount} 项）"
-        else -> "已完成 ${tools.size} 项工具调用"
+        runningCount > 0 -> moviePilotCoreText("正在调用工具 (%@) · %@", tools.size, tools.lastOrNull { it.status ==)running" }?.message.orEmpty()}"
+        errorCount > 0 -> moviePilotCoreText("工具调用完成（%@ 项，%@ 项异常）", tools.size, errorCount)
+        cancelledCount > 0 -> moviePilotCoreText("工具调用已停止（%@ 项）", cancelledCount)
+        else -> moviePilotCoreText("已完成 %@ 项工具调用", tools.size)
     }
 
     Column(
@@ -1420,7 +1420,7 @@ private fun AgentToolGroupCard(tools: List<AgentConversationTool>, revision: Lon
                         if (!t.toolName.isNullOrBlank()) {
                             NativeAdaptiveBadge(t.toolName.orEmpty(), tint = colors.accent)
                         }
-                        Text(t.message, color = colors.textSecondary, fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                        Text(moviePilotText(t.message), color = colors.textSecondary, fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                     }
                 }
             }
@@ -1459,7 +1459,7 @@ private fun AgentAttachmentsRow(
                     .clickable { thumbnail?.let { onImageClick(source, it) } ?: onDownload(source) },
                     contentAlignment = Alignment.Center) {
                     if (thumbnail != null) AsyncImage(
-                        model = thumbnail, contentDescription = item.name ?: "图片", contentScale = ContentScale.Crop,
+                        model = thumbnail, contentDescription = item.name ?: moviePilotCoreText("图片"), contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize(), onError = { thumbnail = null; failed = true })
                     else if (failed) Text(moviePilotText("点击重试"), color = colors.textSecondary, fontSize = 12.sp)
                     else CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
@@ -1475,11 +1475,11 @@ private fun AgentAttachmentsRow(
                         item.kind == "audio" -> Icons.Rounded.GraphicEq
                         else -> Icons.AutoMirrored.Rounded.InsertDriveFile
                     }, contentDescription = when {
-                        playing -> "停止播放"
-                        item.kind == "audio" -> "播放语音"
-                        else -> "保存文件"
+                        playing -> moviePilotCoreText("停止播放")
+                        item.kind == "audio" -> moviePilotCoreText("播放语音")
+                        else -> moviePilotCoreText("保存文件")
                     }, tint = colors.accent, modifier = Modifier.size(16.dp))
-                    Text(item.name?.takeIf { it.isNotBlank() } ?: if (item.kind == "audio") "语音消息" else "文件附件",
+                    Text(item.name?.takeIf { it.isNotBlank() } ?: if (item.kind == "audio") moviePilotText("语音消息") else moviePilotText("文件附件"),
                         color = colors.textPrimary, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
@@ -1509,7 +1509,7 @@ private fun AgentActionCard(
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(24.dp))
-            Text(label, color = colors.textPrimary, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+            Text(moviePilotText(label), color = colors.textPrimary, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
         }
     }
 }

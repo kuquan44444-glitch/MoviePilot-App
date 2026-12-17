@@ -450,7 +450,7 @@ struct NativeExplorePage: View {
     title: String, active: Bool, id: String, action: @escaping () -> Void
   ) -> some View {
     Button(action: action) {
-      Text(title)
+      Text(L10n.text(title))
         .font(.subheadline.weight(.semibold))
         .foregroundStyle(active ? .white : .primary.opacity(0.78))
         .padding(.horizontal, 14)
@@ -737,52 +737,52 @@ struct NativeExplorePage: View {
   // MARK: - Built-in Filter Dictionaries
 
   private static let tmdbMovieSorts: [(String, String)] = [
-    ("popularity.desc", "热门"),
-    ("release_date.desc", "最新"),
-    ("vote_average.desc", "高分"),
+    ("popularity.desc", L10n.text("热门")),
+    ("release_date.desc", L10n.text("最新")),
+    ("vote_average.desc", L10n.text("高分")),
   ]
 
   private static let tmdbTVSorts: [(String, String)] = [
-    ("popularity.desc", "热门"),
-    ("first_air_date.desc", "最新"),
-    ("vote_average.desc", "高分"),
+    ("popularity.desc", L10n.text("热门")),
+    ("first_air_date.desc", L10n.text("最新")),
+    ("vote_average.desc", L10n.text("高分")),
   ]
 
   private static let tmdbMovieGenres: [(String, String)] = [
-    ("", "全部类型"), ("28", "动作"), ("878", "科幻"), ("16", "动画"),
-    ("35", "喜剧"), ("18", "剧情"), ("9648", "悬疑"), ("80", "犯罪"),
+    ("", L10n.text("全部类型")), ("28", L10n.text("动作")), ("878", L10n.text("科幻")), ("16", L10n.text("动画")),
+    ("35", L10n.text("喜剧")), ("18", L10n.text("剧情")), ("9648", L10n.text("悬疑")), ("80", L10n.text("犯罪")),
   ]
 
   private static let tmdbTVGenres: [(String, String)] = [
-    ("", "全部类型"), ("10759", "动作冒险"), ("10765", "科幻奇幻"), ("16", "动画"),
-    ("35", "喜剧"), ("18", "剧情"), ("9648", "悬疑"), ("80", "犯罪"),
+    ("", L10n.text("全部类型")), ("10759", L10n.text("动作冒险")), ("10765", L10n.text("科幻奇幻")), ("16", L10n.text("动画")),
+    ("35", L10n.text("喜剧")), ("18", L10n.text("剧情")), ("9648", L10n.text("悬疑")), ("80", L10n.text("犯罪")),
   ]
 
   private static let tmdbLanguages: [(String, String)] = [
-    ("", "全部语言"), ("zh", "华语"), ("en", "英语"), ("ja", "日语"), ("ko", "韩语"),
+    ("", L10n.text("全部语言")), ("zh", L10n.text("华语")), ("en", L10n.text("英语")), ("ja", L10n.text("日语")), ("ko", L10n.text("韩语")),
   ]
 
   private static let doubanSorts: [(String, String)] = [
-    ("U", "综合"), ("T", "近期热门"), ("S", "高分"), ("R", "最新上线"),
+    ("U", L10n.text("综合")), ("T", L10n.text("近期热门")), ("S", L10n.text("高分")), ("R", L10n.text("最新上线")),
   ]
 
   private static let doubanTags: [(String, String)] = [
-    ("", "全部标签"), ("喜剧", "喜剧"), ("动作", "动作"), ("科幻", "科幻"),
-    ("动画", "动画"), ("悬疑", "悬疑"), ("华语", "华语"), ("欧美", "欧美"),
-    ("日本", "日本"), ("韩国", "韩国"),
+    ("", L10n.text("全部标签")), ("喜剧", L10n.text("喜剧")), ("动作", L10n.text("动作")), ("科幻", L10n.text("科幻")),
+    ("动画", L10n.text("动画")), ("悬疑", L10n.text("悬疑")), ("华语", L10n.text("华语")), ("欧美", L10n.text("欧美")),
+    ("日本", L10n.text("日本")), ("韩国", L10n.text("韩国")),
   ]
 
   private static let bangumiSorts: [(String, String)] = [
-    ("rank", "评分排行"), ("date", "放送日期"),
+    ("rank", L10n.text("评分排行")), ("date", L10n.text("放送日期")),
   ]
 
   private static let bangumiCategories: [(String, String)] = [
-    ("", "全部分类"), ("1", "TV"), ("3", "剧场版"), ("2", "OVA"), ("5", "WEB"), ("0", "其他"),
+    ("", L10n.text("全部分类")), ("1", "TV"), ("3", L10n.text("剧场版")), ("2", "OVA"), ("5", "WEB"), ("0", L10n.text("其他")),
   ]
 
   private static var bangumiYears: [(String, String)] {
     let current = Calendar.current.component(.year, from: Date())
-    var list: [(String, String)] = [("", "全部年份")]
+    var list: [(String, String)] = [("", L10n.text("全部年份"))]
     for y in (max(current - 9, 2010)...current).reversed() {
       let s = String(y)
       list.append((s, s))
@@ -806,12 +806,12 @@ enum NativeExploreSourceKind: String, CaseIterable, Identifiable, Hashable {
   /// 中文来源展示标题。
   var title: String {
     switch self {
-    case .tmdbMovies: "TheMovieDB 电影"
-    case .tmdbTVs: "TheMovieDB 剧集"
-    case .doubanMovies: "豆瓣电影"
-    case .doubanTVs: "豆瓣剧集"
+    case .tmdbMovies: L10n.text("TheMovieDB 电影")
+    case .tmdbTVs: L10n.text("TheMovieDB 剧集")
+    case .doubanMovies: L10n.text("豆瓣电影")
+    case .doubanTVs: L10n.text("豆瓣剧集")
     case .bangumi: "Bangumi"
-    case .music: "音乐"
+    case .music: L10n.text("音乐")
     }
   }
 
@@ -831,19 +831,19 @@ enum NativeExploreSourceKind: String, CaseIterable, Identifiable, Hashable {
   var brandName: String {
     switch self {
     case .tmdbMovies, .tmdbTVs: "TheMovieDB"
-    case .doubanMovies, .doubanTVs: "豆瓣"
+    case .doubanMovies, .doubanTVs: L10n.text("豆瓣")
     case .bangumi: "Bangumi"
-    case .music: "音乐"
+    case .music: L10n.text("音乐")
     }
   }
 
   /// 卡片子分类标签。
   var categoryBadge: String {
     switch self {
-    case .tmdbMovies, .doubanMovies: "电影"
-    case .tmdbTVs, .doubanTVs: "剧集"
-    case .bangumi: "番剧"
-    case .music: "榜单与专辑"
+    case .tmdbMovies, .doubanMovies: L10n.text("电影")
+    case .tmdbTVs, .doubanTVs: L10n.text("剧集")
+    case .bangumi: L10n.text("番剧")
+    case .music: L10n.text("榜单与专辑")
     }
   }
 
@@ -994,13 +994,13 @@ private struct NativeExplorePosterTile: View {
           }
         }
         .nativeMediaZoomSource(id: zoomSourceID, in: zoomNamespace, cornerRadius: 13)
-      Text(item.title)
+      Text(L10n.text(item.title))
         .font(.footnote.weight(.medium))
         .foregroundStyle(.primary.opacity(0.95))
         .lineLimit(1)
         .frame(maxWidth: .infinity, alignment: .center)
       if let subtitle = item.subtitle, !subtitle.isEmpty {
-        Text(subtitle)
+        Text(L10n.text(subtitle))
           .font(.caption)
           .foregroundStyle(.primary.opacity(0.54))
           .lineLimit(1)

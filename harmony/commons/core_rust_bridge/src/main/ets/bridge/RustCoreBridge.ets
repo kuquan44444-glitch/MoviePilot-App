@@ -690,10 +690,32 @@ export class RustCoreBridge {
     return originalModelJson;
   }
 
+  /** 将 Rust 返回的简体中文 Cron 摘要键转换为当前语言文案，数值占位保持不变。 */
+  private static localizeCronDescription(raw: string): string {
+    let m = raw.match(/^自定义调度（(\d+) 段）$/);
+    if (m) { return moviePilotCoreText('自定义调度（%@ 段）', m[1]); }
+    if (raw.startsWith('自定义表达式：')) {
+      return moviePilotCoreText('自定义表达式：%@', raw.substring('自定义表达式：'.length));
+    }
+    m = raw.match(/^每 (.+) 分钟执行一次$/);
+    if (m) { return moviePilotCoreText('每 %@ 分钟执行一次', m[1]); }
+    m = raw.match(/^每 (.+) 小时的第 (.+) 分执行$/);
+    if (m) { return moviePilotCoreText('每 %@ 小时的第 %@ 分执行', m[1], m[2]); }
+    m = raw.match(/^每天 (.+):(.+) 执行$/);
+    if (m) { return moviePilotCoreText('每天 %@:%@ 执行', m[1], m[2]); }
+    m = raw.match(/^每月最后一天 (.+):(.+) 执行$/);
+    if (m) { return moviePilotCoreText('每月最后一天 %@:%@ 执行', m[1], m[2]); }
+    m = raw.match(/^分:(.+) 时:(.+) 日:(.+) 月:(.+) 周:(.+)$/);
+    if (m) { return moviePilotCoreText('分:%@ 时:%@ 日:%@ 月:%@ 周:%@', m[1], m[2], m[3], m[4], m[5]); }
+    return moviePilotCoreText(raw);
+  }
+
   static analyzeCron(expr: string): CronSummary {
     try {
       if (RustCoreBridge.nativeLib) {
-        return JSON.parse(RustCoreBridge.nativeLib.analyzeCronJson(expr)) as CronSummary;
+        const summary = JSON.parse(RustCoreBridge.nativeLib.analyzeCronJson(expr)) as CronSummary;
+        summary.descriptionZh = RustCoreBridge.localizeCronDescription(summary.descriptionZh);
+        return summary;
       }
     } catch {
       // fallback
@@ -705,7 +727,7 @@ export class RustCoreBridge {
       format: valid ? 'fiveFields' : 'custom',
       fields: valid ? parts : [],
       hasAmbiguousWeekday: valid && /\d/.test(parts[4]),
-      descriptionZh: valid ? `五字段 Cron：${expr}` : '自定义调度表达式',
+      descriptionZh: valid ? moviePilotCoreText('五字段 Cron：%@', expr) : moviePilotCoreText('自定义调度表达式'),
       isValidFiveField: valid,
     };
   }
@@ -731,7 +753,9 @@ export class RustCoreBridge {
   static computeSubscribeProgress(total: number, lack: number): SubscribeProgress {
     try {
       if (RustCoreBridge.nativeLib) {
-        return JSON.parse(RustCoreBridge.nativeLib.computeSubscribeProgressJson(total, lack)) as SubscribeProgress;
+        const progress = JSON.parse(RustCoreBridge.nativeLib.computeSubscribeProgressJson(total, lack)) as SubscribeProgress;
+        progress.label = moviePilotCoreText(progress.label);
+        return progress;
       }
     } catch {
       // fallback
@@ -744,7 +768,7 @@ export class RustCoreBridge {
       completed: completed,
       lack: safeLack,
       ratio: safeTotal > 0 ? completed / safeTotal : 0,
-      label: safeTotal > 0 ? `${completed}/${safeTotal}` : '监控中',
+      label: safeTotal > 0 ? `${completed}/${safeTotal}` : moviePilotCoreText('监控中'),
     };
   }
 
@@ -1165,10 +1189,10 @@ export class RustCoreBridge {
     }
     const active = ordered[0];
     const fallbacks = ordered.slice(1);
-    let label = '后台中转';
-    if (active.kind === 'strm_direct') { label = 'STRM 直链'; }
-    else if (active.kind === 'server_lan') { label = '局域网直连'; }
-    else if (active.kind === 'server_wan') { label = '外网直连'; }
+    let label = moviePilotCoreText('后台中转');
+    if (active.kind === 'strm_direct') { label = moviePilotCoreText('STRM 直链'); }
+    else if (active.kind === 'server_lan') { label = moviePilotCoreText('局域网直连'); }
+    else if (active.kind === 'server_wan') { label = moviePilotCoreText('外网直连'); }
     return {
       active: active,
       fallbacks: fallbacks,
@@ -2087,7 +2111,7 @@ export class RustCoreBridge {
     return {
       ok: false,
       errorCode: 'invalid',
-      errorMessageZh: '通行密钥验证结果无效，请重新尝试。'
+      errorMessageZh: moviePilotCoreText('通行密钥验证结果无效，请重新尝试。')
     };
   }
 }

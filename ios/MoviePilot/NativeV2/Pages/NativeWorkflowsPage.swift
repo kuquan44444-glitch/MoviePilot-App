@@ -158,13 +158,13 @@ struct NativeWorkflowsPage: View {
       VStack(alignment: .leading, spacing: 10) {
         HStack(alignment: .top, spacing: 8) {
           VStack(alignment: .leading, spacing: 4) {
-            Text(workflow.name)
+            Text(L10n.text(workflow.name))
               .font(.headline)
               .foregroundStyle(.primary)
             if let desc = workflow.description?.trimmingCharacters(in: .whitespacesAndNewlines),
               !desc.isEmpty
             {
-              Text(desc)
+              Text(L10n.text(desc))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
@@ -180,7 +180,7 @@ struct NativeWorkflowsPage: View {
         }
         HStack(spacing: 12) {
           if let trigger = workflow.triggerDisplayText {
-            Label(trigger, systemImage: workflow.triggerSymbol)
+            Label(L10n.text(trigger), systemImage: workflow.triggerSymbol)
               .font(.caption.monospaced())
               .foregroundStyle(.secondary)
               .lineLimit(1)
@@ -224,10 +224,10 @@ struct NativeWorkflowsPage: View {
 
           Button {
             let nextAction = workflow.isPaused ? "start" : "pause"
-            let label = workflow.isPaused ? "已启用工作流。" : "已停用工作流。"
+            let label = workflow.isPaused ? L10n.text("已启用工作流。") : L10n.text("已停用工作流。")
             Task { await performAction(workflow, action: nextAction, label: label) }
           } label: {
-            Text(workflow.isPaused ? "启用" : "停用")
+            Text(workflow.isPaused ? L10n.text("启用") : L10n.text("停用"))
               .font(.caption.weight(.semibold))
               .foregroundStyle(NativeTheme.chipText)
               .padding(.horizontal, 12)
@@ -275,11 +275,11 @@ struct NativeWorkflowsPage: View {
       }
       Button {
         let nextAction = workflow.isPaused ? "start" : "pause"
-        let label = workflow.isPaused ? "已启用工作流。" : "已停用工作流。"
+        let label = workflow.isPaused ? L10n.text("已启用工作流。") : L10n.text("已停用工作流。")
         Task { await performAction(workflow, action: nextAction, label: label) }
       } label: {
         Label(
-          workflow.isPaused ? "启用工作流" : "停用工作流",
+          workflow.isPaused ? L10n.text("启用工作流") : L10n.text("停用工作流"),
           systemImage: workflow.isPaused ? "checkmark.circle" : "pause.circle")
       }
       Button {
@@ -303,11 +303,11 @@ struct NativeWorkflowsPage: View {
 
   private func stateBadge(_ workflow: NativeWorkflowItem) -> some View {
     switch (workflow.state ?? "W").uppercased() {
-    case "R": NativeAdaptiveBadge("运行中", tint: NativeTheme.info)
-    case "S": NativeAdaptiveBadge("已完成", tint: NativeTheme.success)
-    case "F": NativeAdaptiveBadge("失败", tint: NativeTheme.danger)
-    case "P": NativeAdaptiveBadge("已停用")
-    default: NativeAdaptiveBadge("待触发", tint: NativeTheme.brand)
+    case "R": NativeAdaptiveBadge(L10n.text("运行中"), tint: NativeTheme.info)
+    case "S": NativeAdaptiveBadge(L10n.text("已完成"), tint: NativeTheme.success)
+    case "F": NativeAdaptiveBadge(L10n.text("失败"), tint: NativeTheme.danger)
+    case "P": NativeAdaptiveBadge(L10n.text("已停用"))
+    default: NativeAdaptiveBadge(L10n.text("待触发"), tint: NativeTheme.brand)
     }
   }
 
@@ -318,7 +318,7 @@ struct NativeWorkflowsPage: View {
           systemName: feedback.isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
         )
         .foregroundStyle(feedback.isError ? NativeTheme.warning : NativeTheme.success)
-        Text(feedback.message).font(.subheadline).foregroundStyle(.primary)
+        Text(L10n.text(feedback.message)).font(.subheadline).foregroundStyle(.primary)
         Spacer(minLength: 0)
         Button {
           self.feedback = nil
@@ -391,7 +391,7 @@ struct NativeWorkflowsPage: View {
       try await session.perform(endpoint, requiring: .init(category: .manage))
       feedback = NativeWorkflowFeedback(
         isError: false,
-        message: fromBegin ? "已触发从头运行「\(workflow.name)」。" : "已触发继续运行「\(workflow.name)」。")
+        message: fromBegin ? L10n.format("已触发从头运行「%@」。", "\(workflow.name)") : L10n.format("已触发继续运行「%@」。", "\(workflow.name)"))
       await load(forceRefresh: true)
     } catch {
       feedback = NativeWorkflowFeedback(isError: true, message: L10n.text("触发运行失败，请稍后重试。"))
@@ -485,7 +485,7 @@ private struct NativeWorkflowEditorSheet: View {
             if let errorMsg {
               CinematicPanel(padding: 11) {
                 VStack(alignment: .leading, spacing: 10) {
-                  Label(errorMsg, systemImage: "exclamationmark.triangle.fill")
+                  Label(L10n.text(errorMsg), systemImage: "exclamationmark.triangle.fill")
                     .font(.caption).foregroundStyle(NativeTheme.danger)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityIdentifier("native-workflow-editor-error")
@@ -499,9 +499,9 @@ private struct NativeWorkflowEditorSheet: View {
             }
             CinematicPanel(padding: 0) {
               VStack(spacing: 0) {
-                rowField("工作流名称", placeholder: L10n.text("必填"), text: $name, identifier: "name")
+                rowField(L10n.text("工作流名称"), placeholder: L10n.text("必填"), text: $name, identifier: "name")
                 CinematicFormDivider()
-                rowField("描述说明", placeholder: L10n.text("可选"), text: $description, identifier: "description")
+                rowField(L10n.text("描述说明"), placeholder: L10n.text("可选"), text: $description, identifier: "description")
                 CinematicFormDivider()
                 Menu {
                   Button {
@@ -537,7 +537,7 @@ private struct NativeWorkflowEditorSheet: View {
                     Spacer()
                     Text(
                       triggerType == "timer"
-                        ? "定时任务" : (triggerType == "event" ? "事件触发" : "手动触发")
+                        ? L10n.text("定时任务") : (triggerType == "event" ? L10n.text("事件触发") : L10n.text("手动触发"))
                     )
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -552,11 +552,11 @@ private struct NativeWorkflowEditorSheet: View {
                 .buttonStyle(.plain)
                 if triggerType == "timer" {
                   CinematicFormDivider()
-                  rowField("Cron 周期", placeholder: "0 */6 * * *", text: $timer, identifier: "timer")
+                  rowField(L10n.text("Cron 周期"), placeholder: "0 */6 * * *", text: $timer, identifier: "timer")
                 } else if triggerType == "event" {
                   CinematicFormDivider()
                   rowField(
-                    "触发事件名", placeholder: L10n.text("如 transfer.complete"), text: $eventType,
+                    L10n.text("触发事件名"), placeholder: L10n.text("如 transfer.complete"), text: $eventType,
                     identifier: "event")
                 }
               }
@@ -566,7 +566,7 @@ private struct NativeWorkflowEditorSheet: View {
           .padding(.horizontal, CinematicStyle.margin).padding(.vertical, 14)
         }
       }
-      .navigationTitle(isCreate ? "新增工作流" : "编辑工作流")
+      .navigationTitle(isCreate ? L10n.text("新增工作流") : L10n.text("编辑工作流"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -595,11 +595,11 @@ private struct NativeWorkflowEditorSheet: View {
     _ label: String, placeholder: String, text: Binding<String>, identifier: String
   ) -> some View {
     HStack(spacing: 12) {
-      Text(label).font(.subheadline).frame(width: 86, alignment: .leading)
-      TextField(placeholder, text: text)
+      Text(L10n.text(label)).font(.subheadline).frame(width: 86, alignment: .leading)
+      TextField(L10n.text(placeholder), text: text)
         .font(.subheadline).multilineTextAlignment(.trailing)
         .textInputAutocapitalization(.never).autocorrectionDisabled()
-        .accessibilityLabel(label)
+        .accessibilityLabel(L10n.text(label))
         .accessibilityIdentifier("native-workflow-editor-\(identifier)")
     }
     .padding(.horizontal, 15).padding(.vertical, 11)
@@ -619,7 +619,7 @@ private struct NativeWorkflowEditorSheet: View {
       try Task.checkCancellation()
       guard loaded.id == existing.id else { throw APIError.invalidResponse }
       guard let revision = loaded.definitionRevision, revision >= 0 else {
-        errorMsg = "当前后端未提供工作流版本保护，请升级后端后重新读取。"
+        errorMsg = L10n.text("当前后端未提供工作流版本保护，请升级后端后重新读取。")
         return
       }
       name = loaded.name
@@ -631,7 +631,7 @@ private struct NativeWorkflowEditorSheet: View {
     } catch is CancellationError {
       return
     } catch {
-      errorMsg = "无法读取完整工作流，暂不能保存，请重试。"
+      errorMsg = L10n.text("无法读取完整工作流，暂不能保存，请重试。")
     }
   }
 
@@ -639,15 +639,15 @@ private struct NativeWorkflowEditorSheet: View {
   private func submit() async {
     guard !isSubmitting else { return }
     guard isCreate || detail != nil else {
-      errorMsg = "请先成功读取完整工作流详情。"
+      errorMsg = L10n.text("请先成功读取完整工作流详情。")
       return
     }
     if triggerType == "timer" && timer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-      errorMsg = "请填写定时表达式。"
+      errorMsg = L10n.text("请填写定时表达式。")
       return
     }
     if triggerType == "event" && eventType.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-      errorMsg = "请填写触发事件名。"
+      errorMsg = L10n.text("请填写触发事件名。")
       return
     }
     isSubmitting = true
@@ -693,20 +693,20 @@ private struct NativeWorkflowEditorSheet: View {
       }
       try await session.perform(ep, requiring: .init(category: .manage))
       try Task.checkCancellation()
-      onSaved(isCreate ? "已新增工作流「\(trimmedName)」。" : "已保存工作流「\(trimmedName)」。")
+      onSaved(isCreate ? L10n.format("已新增工作流「%@」。", "\(trimmedName)") : L10n.format("已保存工作流「%@」。", "\(trimmedName)"))
       dismiss()
     } catch is CancellationError {
       return
     } catch let error as APIError {
       if case .httpStatus(409) = error {
-        errorMsg = "工作流已被其他操作修改，草稿已保留；请取消后重新打开核对。"
+        errorMsg = L10n.text("工作流已被其他操作修改，草稿已保留；请取消后重新打开核对。")
       } else if case .httpStatus(428) = error {
-        errorMsg = "后端未接受工作流版本条件，草稿已保留；请升级后端后重试。"
+        errorMsg = L10n.text("后端未接受工作流版本条件，草稿已保留；请升级后端后重试。")
       } else {
-        errorMsg = "保存工作流失败，草稿已保留，请检查名称或 Cron 表达式。"
+        errorMsg = L10n.text("保存工作流失败，草稿已保留，请检查名称或 Cron 表达式。")
       }
     } catch {
-      errorMsg = "保存工作流失败，草稿已保留，请检查名称或 Cron 表达式。"
+      errorMsg = L10n.text("保存工作流失败，草稿已保留，请检查名称或 Cron 表达式。")
     }
   }
 }
@@ -850,12 +850,12 @@ private struct NativeWorkflowCommunityPage: View {
                 VStack(alignment: .leading, spacing: 9) {
                   HStack(alignment: .top, spacing: 8) {
                     VStack(alignment: .leading, spacing: 4) {
-                      Text(share.displayTitle)
+                      Text(L10n.text(share.displayTitle))
                         .font(.headline)
                         .foregroundStyle(.primary)
                         .multilineTextAlignment(.leading)
                       if let comment = share.displaySummary {
-                        Text(comment)
+                        Text(L10n.text(comment))
                           .font(.caption)
                           .foregroundStyle(.secondary)
                           .lineLimit(3)
@@ -864,13 +864,13 @@ private struct NativeWorkflowCommunityPage: View {
                     }
                     Spacer(minLength: 6)
                     if share.count > 0 {
-                      NativeAdaptiveBadge("\(share.count) 复用", tint: NativeTheme.brand)
+                      NativeAdaptiveBadge(L10n.format("%@ 复用", "\(share.count)"), tint: NativeTheme.brand)
                     }
                   }
 
                   HStack(spacing: 12) {
                     if let trigger = share.triggerDisplayText {
-                      Label(trigger, systemImage: share.triggerSymbol)
+                      Label(L10n.text(trigger), systemImage: share.triggerSymbol)
                         .font(.caption.monospaced())
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
@@ -906,7 +906,7 @@ private struct NativeWorkflowCommunityPage: View {
             if isLoadingMore {
               ProgressView().frame(maxWidth: .infinity, minHeight: 44)
             } else {
-              Button(failedPage == nil ? "加载更多" : "读取失败，重试") {
+              Button(failedPage == nil ? L10n.text("加载更多") : L10n.text("读取失败，重试")) {
                 Task { await loadPage(reset: false) }
               }
               .frame(maxWidth: .infinity, minHeight: 44)
@@ -1016,7 +1016,7 @@ private struct NativeWorkflowCommunityPage: View {
       let body = try JSONEncoder().encode(share)
       let ep = try APIEndpoint(path: ["workflow", "fork"], method: .post, body: body)
       try await session.perform(ep, requiring: .init(category: .manage))
-      onForked("已复用社区工作流「\(share.displayTitle)」。")
+      onForked(L10n.format("已复用社区工作流「%@」。", "\(share.displayTitle)"))
       dismiss()
     } catch {
       return
@@ -1068,7 +1068,7 @@ private struct NativeWorkflowItem: Decodable, Sendable, Identifiable {
       return L10n.text("手动触发")
     default:
       if let timer, !timer.isEmpty { return timer }
-      return (triggerType ?? "").lowercased() == "timer" ? "定时任务" : nil
+      return (triggerType ?? "").lowercased() == "timer" ? L10n.text("定时任务") : nil
     }
   }
 
@@ -1130,7 +1130,7 @@ private struct NativeWorkflowShareItem: Codable, Sendable, Identifiable {
       return L10n.text("手动触发")
     default:
       if let timer, !timer.isEmpty { return timer }
-      return (triggerType ?? "").lowercased() == "timer" ? "定时任务" : nil
+      return (triggerType ?? "").lowercased() == "timer" ? L10n.text("定时任务") : nil
     }
   }
 

@@ -48,6 +48,7 @@ import {
   findStorage,
   HarmonyUsageReporter,
   registerMoviePilotCoreText,
+  setMoviePilotLocale,
   moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import { HarmonyServerConnectionPage, HarmonyLoginPage } from '@moviepilot/auth';
@@ -188,6 +189,7 @@ struct Index {
   /** 应用资源语言变化后，用同一标识请求后端的固定提示。 */
   private onLanguageChanged(): void {
     const language = AppStorage.get<string>(HarmonyAppearanceStore.KEY_LOCALE) ?? this.locale;
+    setMoviePilotLocale(language);
     MoviePilotRepository.shared().transport.setRequestLanguage(language);
   }
 
@@ -239,7 +241,7 @@ struct Index {
     registerMoviePilotCoreText((key: string, args: (string | number)[]): string => {
       const locale = AppStorage.get<string>(HarmonyAppearanceStore.KEY_LOCALE) ?? 'zh-CN';
       return harmonyText(locale, this.getUIContext(), key, ...args);
-    });
+    }, AppStorage.get<string>(HarmonyAppearanceStore.KEY_LOCALE) ?? 'zh-CN');
     if (AppStorage.get<boolean>(MoviePilotRepository.KEY_APP_RESOURCE_SEARCH_ENABLE) === undefined) {
       AppStorage.setOrCreate<boolean>(MoviePilotRepository.KEY_APP_RESOURCE_SEARCH_ENABLE, true);
     }
@@ -252,7 +254,7 @@ struct Index {
   }
 
   aboutToDisappear(): void {
-    HarmonyPluginScanManager.shared().interrupt('主窗口已关闭');
+    HarmonyPluginScanManager.shared().interrupt(harmonyText(this.locale, this.getUIContext(), '主窗口已关闭'));
     HarmonyAudioSession.shared().unsubscribe(this.audioSyncListener);
   }
 
@@ -385,7 +387,7 @@ struct Index {
         this.updateBusinessNotificationSession();
         this.clearWidgetSnapshotsForCurrentSession();
       }
-      if (((error as Error).message || '').includes('存储')) { this.showAuthCleanupFailure(); }
+      if (((error as Error).message || '').includes(moviePilotCoreText('存储'))) { this.showAuthCleanupFailure(); }
     }
     this.hydratingSession = false;
     this.consumePendingIntents();
@@ -405,12 +407,12 @@ struct Index {
   }
 
   onPendingDeepLinkChanged(): void {
-    HarmonyPluginScanManager.shared().interrupt('外部导航已接管当前页面');
+    HarmonyPluginScanManager.shared().interrupt(harmonyText(this.locale, this.getUIContext(), '外部导航已接管当前页面'));
     this.consumePendingIntents();
   }
 
   onPendingMediaUriChanged(): void {
-    HarmonyPluginScanManager.shared().interrupt('外部媒体已接管当前页面');
+    HarmonyPluginScanManager.shared().interrupt(harmonyText(this.locale, this.getUIContext(), '外部媒体已接管当前页面'));
     this.consumePendingIntents();
   }
 
@@ -444,7 +446,7 @@ struct Index {
         url: rawMedia,
         fdPath: isLocalUri ? rawMedia : undefined,
         title: title,
-        subtitle: isLocalUri ? '本地媒体文件' : '外部直链媒体',
+        subtitle: isLocalUri ? harmonyText(this.locale, this.getUIContext(), '本地媒体文件') : harmonyText(this.locale, this.getUIContext(), '外部直链媒体'),
         isAudio: kind === 'audio',
         isSessionBound: false
       });
@@ -622,7 +624,7 @@ struct Index {
         const itemId = String(obj['item_id'] ?? '').trim();
         const server = obj['server'] !== null && obj['server'] !== undefined ? String(obj['server']).trim() : '';
         if (itemId.length > 0) {
-          this.playServerItemById(itemId, server, '媒体库播放');
+          this.playServerItemById(itemId, server, harmonyText(this.locale, this.getUIContext(), '媒体库播放'));
         }
       } else if (kind === 'playStorageFile') {
         const storage = String(obj['storage'] ?? 'local').trim() || 'local';
@@ -633,7 +635,7 @@ struct Index {
       } else if (kind === 'diagnostics') {
         const sec = this.normalizedDiagnosticSection(String(obj['section'] ?? 'check'));
         if (sec.length === 0) {
-          this.showPermissionToast('系统诊断入口无效');
+          this.showPermissionToast(harmonyText(this.locale, this.getUIContext(), '系统诊断入口无效'));
           return;
         }
         this.pushRoute(`diag_${sec}`);
@@ -645,7 +647,7 @@ struct Index {
             mediaId: mediaId,
             tmdbId: /^\d+$/.test(mediaId) ? mediaId : '',
             doubanId: '',
-            title: String(obj['title'] ?? '媒体详情'),
+            title: String(obj['title'] ?? harmonyText(this.locale, this.getUIContext(), '媒体详情')),
             enTitle: '',
             year: String(obj['year'] ?? ''),
             type: String(obj['media_type'] ?? '电影'),
@@ -1014,7 +1016,7 @@ struct Index {
         this.playMedia(buildPlaybackRequestFromStreamInfo(
           info,
           fallbackTitle,
-          server || '媒体库播放'
+          server || moviePilotCoreText('媒体库播放')
         ));
       }
     } catch {
@@ -1028,7 +1030,7 @@ struct Index {
     if (!cleanPath) {
       return;
     }
-    const fileName = cleanPath.substring(cleanPath.lastIndexOf('/') + 1) || fallbackTitle || '存储媒体';
+    const fileName = cleanPath.substring(cleanPath.lastIndexOf('/') + 1) || fallbackTitle || harmonyText(this.locale, this.getUIContext(), '存储媒体');
     const displayTitle = fallbackTitle.trim().length > 0 ? fallbackTitle : fileName;
     const kind = RustCoreBridge.detectPlayableMediaKind(fileName.includes('.') ? fileName : cleanPath) || 'video';
     const repo = MoviePilotRepository.shared();
@@ -1136,7 +1138,7 @@ struct Index {
 
   /** 地址连接先撤销旧认证，确保迟到结果不能重新切回旧地址。 */
   private commitConnectedServer(url: string, selfSigned: boolean): void {
-    HarmonyPluginScanManager.shared().interrupt('实例连接已变更');
+    HarmonyPluginScanManager.shared().interrupt(harmonyText(this.locale, this.getUIContext(), '实例连接已变更'));
     HarmonyAppearanceStore.activateLanguage(RustCoreBridge.normalizeServerAddress(url), true);
     this.onLanguageChanged();
     NativeHuksStore.shared().saveAppearanceJson(HarmonyAppearanceStore.exportSnapshot()).catch(() => {});
@@ -1219,7 +1221,7 @@ struct Index {
 
   /** 同步撤销内存身份和旧提交，再排队清理持久化会话。 */
   private handleLogout(_fromSessionExpired: boolean = false): void {
-    HarmonyPluginScanManager.shared().interrupt('认证会话已结束');
+    HarmonyPluginScanManager.shared().interrupt(harmonyText(this.locale, this.getUIContext(), '认证会话已结束'));
     if (this.authStage !== 'main' && _fromSessionExpired) {
       return;
     }
@@ -1352,8 +1354,8 @@ struct Index {
           })
         } else {
           this.permissionBlockedTabBuilder(this.permissionState.status === 'error'
-            ? (this.permissionState.message ?? '当前用户权限读取失败，请稍后重试。')
-            : '当前账号无探索与发现权限')
+            ? (this.permissionState.message ?? moviePilotCoreText('当前用户权限读取失败，请稍后重试。'))
+            : moviePilotCoreText('当前账号无探索与发现权限'))
         }
       }
 
@@ -1383,8 +1385,8 @@ struct Index {
           })
         } else {
           this.permissionBlockedTabBuilder(this.permissionState.status === 'error'
-            ? (this.permissionState.message ?? '当前用户权限读取失败，请稍后重试。')
-            : '当前账号无订阅管理权限')
+            ? (this.permissionState.message ?? moviePilotCoreText('当前用户权限读取失败，请稍后重试。'))
+            : moviePilotCoreText('当前账号无订阅管理权限'))
         }
       }
 
@@ -1567,8 +1569,8 @@ struct Index {
         HarmonySubscriptionsPage({
           showBack: true,
           initialTitle: this.currentRoute() === 'calendar'
-            ? '追剧日历'
-            : (this.currentRoute() === 'subscribe_square' ? '订阅广场' : '订阅历史'),
+            ? moviePilotCoreText('追剧日历')
+            : (this.currentRoute() === 'subscribe_square' ? moviePilotCoreText('订阅广场') : moviePilotCoreText('订阅历史')),
           initialMode: this.currentRoute() === 'calendar'
             ? 'calendar'
             : (this.currentRoute() === 'subscribe_square' ? 'square' : 'history'),
@@ -1666,7 +1668,7 @@ struct Index {
       CinematicAmbientGradient()
 
       if (this.hydratingSession) {
-        HarmonySkeletonHost({ loadingLabel: '正在恢复 MoviePilot 会话', fillHeight: true }) {
+        HarmonySkeletonHost({ loadingLabel: harmonyText(this.locale, this.getUIContext(), '正在恢复 MoviePilot 会话'), fillHeight: true }) {
           Column({ space: 14 }) {
             Stack({ alignContent: Alignment.Center }) {
               Column()

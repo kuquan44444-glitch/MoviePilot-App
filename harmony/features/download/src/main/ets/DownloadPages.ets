@@ -14,7 +14,8 @@ import {
   MpStorageConfig,
   findStorage,
   storageDirectoryUri,
-  formatByteSize
+  formatByteSize,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import {
   CinematicPanel,
@@ -198,7 +199,7 @@ export struct HarmonyResourceSearchPage {
       if (revision === this.searchRevision && owner === repo.authLifecycleGeneration()) { this.resources = result; }
     } catch {
       if (revision === this.searchRevision && owner === repo.authLifecycleGeneration()) {
-        this.searchError = '资源搜索未完成，请重试';
+        this.searchError = moviePilotCoreText('资源搜索未完成，请重试');
       }
     } finally {
       if (revision === this.searchRevision && owner === repo.authLifecycleGeneration()) { this.loading = false; }
@@ -207,7 +208,7 @@ export struct HarmonyResourceSearchPage {
 
   private sortLabel(): string {
     const found = SORT_MODES.find((m: string[]) => m[0] === this.sortKey);
-    return found ? found[1] : '做种最多';
+    return found ? found[1] : moviePilotCoreText('做种最多');
   }
 
   private activeFilterCount(): number {
@@ -247,11 +248,11 @@ export struct HarmonyResourceSearchPage {
     const factors = this.resolvedVolumeFactors(r);
     const dl = factors[0];
     const ul = factors[1];
-    if (dl === 0 && ul >= 2) { return harmonyText(this.locale, this.getUIContext(), '2X免费'); }
-    if (dl === 0) { return harmonyText(this.locale, this.getUIContext(), '免费'); }
+    if (dl === 0 && ul >= 2) { return '2X免费'; }
+    if (dl === 0) { return '免费'; }
     if (Math.abs(dl - 0.5) < 0.01) { return '50%'; }
     if (dl > 0 && dl < 1) { return `${Math.round(dl * 100)}%`; }
-    return harmonyText(this.locale, this.getUIContext(), '普通');
+    return '普通';
   }
 
   private resolvedVolumeFactors(r: MpResourceItem): number[] {
@@ -659,7 +660,7 @@ export struct HarmonyResourceSearchPage {
                   cornerRadius: 4
                 })
               }
-              Text(opt)
+              Text(harmonyText(this.locale, this.getUIContext(), opt))
                 .fontSize(13.5)
                 .fontWeight(this.facetSelectionFor(dimKey).includes(opt) ? FontWeight.Medium : FontWeight.Normal)
                 .fontColor(mpPrimaryText(this.isDark))
@@ -734,7 +735,7 @@ export struct HarmonyResourceSearchPage {
       HarmonySheetHeader({
         title: harmonyText(this.locale, this.getUIContext(), '选择搜索站点'),
         cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
-        actionText: this.siteScopeMode === 'all' ? '默认' : '全站',
+        actionText: this.siteScopeMode === 'all' ? harmonyText(this.locale, this.getUIContext(), '默认') : harmonyText(this.locale, this.getUIContext(), '全站'),
         onCancel: () => { this.showSiteSheet = false; },
         onAction: () => {
           if (this.siteScopeMode === 'all') {
@@ -768,17 +769,17 @@ export struct HarmonyResourceSearchPage {
       .width('100%')
 
       Text(this.siteScopeMode === 'all'
-        ? '支持多选站点 · 当前：全部站点（覆盖默认搜索范围）'
+        ? harmonyText(this.locale, this.getUIContext(), '支持多选站点 · 当前：全部站点（覆盖默认搜索范围）')
         : (this.siteScopeMode === 'custom' && this.selectedSiteIds.length > 0
-          ? `支持多选站点 · 当前已选 ${this.selectedSiteIds.length} 个站点`
-          : '支持多选站点 · 当前：默认（遵循系统设置范围）'))
+          ? moviePilotCoreText('支持多选站点 · 当前已选 %@ 个站点', this.selectedSiteIds.length)
+          : moviePilotCoreText('支持多选站点 · 当前：默认（遵循系统设置范围）')))
         .fontSize(12)
         .fontColor(mpSecondaryText(this.isDark))
         .width('100%')
 
       Scroll() {
         if (this.loading && this.sites.length === 0) {
-          HarmonySkeletonHost({ loadingLabel: '正在加载搜索站点列表' }) {
+          HarmonySkeletonHost({ loadingLabel: harmonyText(this.locale, this.getUIContext(), '正在加载搜索站点列表') }) {
             Flex({ wrap: FlexWrap.Wrap, space: { main: { value: 8, unit: 1 }, cross: { value: 8, unit: 1 } } }) {
               ForEach([82, 96, 72, 88, 102, 76, 86, 74], (pillW: number, idx: number) => {
                 HarmonySkeletonBlock({
@@ -810,7 +811,7 @@ export struct HarmonyResourceSearchPage {
         }
       }.align(Alignment.Top).scrollBar(BarState.Off).layoutWeight(1)
 
-      Button(this.keyword.trim().length > 0 ? '应用并搜索' : '应用并浏览')
+      Button(this.keyword.trim().length > 0 ? harmonyText(this.locale, this.getUIContext(), '应用并搜索') : harmonyText(this.locale, this.getUIContext(), '应用并浏览'))
         .width('100%').height(46).borderRadius(23)
         .backgroundColor(this.accentHex).fontColor(Color.White).fontWeight(FontWeight.Bold)
         .onClick(() => {
@@ -932,7 +933,7 @@ export struct HarmonyResourceSearchPage {
         }.padding({ bottom: 16 })
       }.align(Alignment.Top).scrollBar(BarState.Off).layoutWeight(1)
 
-      Button(this.loading ? '查看筛选结果' : `查看 ${this.filteredResources().length} 条结果`)
+      Button(this.loading ? harmonyText(this.locale, this.getUIContext(), '查看筛选结果') : harmonyText(this.locale, this.getUIContext(), '查看 %@ 条结果', this.filteredResources().length))
         .width('100%').height(46).borderRadius(23)
         .backgroundColor(this.accentHex).fontColor(Color.White).fontWeight(FontWeight.Bold)
         .onClick(() => { this.showFilterSheet = false; })
@@ -977,7 +978,7 @@ export struct HarmonyResourceSearchPage {
                 .fontSize(12.5).fontWeight(FontWeight.Medium).fontColor(mpSecondaryText(this.isDark))
               Blank()
               NativeAdaptivePill({
-                title: this.selectedVariantKeys.length === this.sameSpecVariants.length ? '仅选主源' : '全选',
+                title: this.selectedVariantKeys.length === this.sameSpecVariants.length ? harmonyText(this.locale, this.getUIContext(), '仅选主源') : harmonyText(this.locale, this.getUIContext(), '全选'),
                 selected: this.selectedVariantKeys.length === this.sameSpecVariants.length,
                 onTap: () => {
                   if (this.selectedVariantKeys.length === this.sameSpecVariants.length) {
@@ -1085,10 +1086,10 @@ export struct HarmonyResourceSearchPage {
       .layoutWeight(1)
 
       Button(this.pushing
-        ? '推送中…'
+        ? harmonyText(this.locale, this.getUIContext(), '推送中…')
         : (this.selectedVariantKeys.length > 1
-          ? `批量推送 ${this.selectedVariantKeys.length} 个源至 ${this.selectedDownloader || '默认下载器'}`
-          : `推送至 ${this.selectedDownloader || '默认下载器'}`))
+          ? moviePilotCoreText('批量推送 %@ 个源至 %@', this.selectedVariantKeys.length, this.selectedDownloader || '默认下载器')
+          : moviePilotCoreText('推送至 %@', this.selectedDownloader || '默认下载器')))
         .width('100%').height(46).borderRadius(23)
         .backgroundColor(this.accentHex).fontColor(Color.White).fontWeight(FontWeight.Bold)
         .enabled(!this.pushing)
@@ -1107,13 +1108,13 @@ export struct HarmonyResourceSearchPage {
           this.pushing = false;
           this.showDownloadSheet = false;
           if (list.length === 1) {
-            this.notice = okCount === 1 ? '已成功推送至下载器' : '推送失败，请检查下载器配置';
+            this.notice = okCount === 1 ? moviePilotCoreText('已成功推送至下载器') : moviePilotCoreText('推送失败，请检查下载器配置');
           } else if (okCount === list.length) {
-            this.notice = `已批量推送 ${okCount} 个源至下载器`;
+            this.notice = harmonyText(this.locale, this.getUIContext(), '已批量推送 %@ 个源至下载器', okCount);
           } else if (okCount > 0) {
-            this.notice = `已推送 ${okCount}/${list.length} 个源，部分失败`;
+            this.notice = harmonyText(this.locale, this.getUIContext(), '已推送 %@/%@ 个源，部分失败', okCount, list.length);
           } else {
-            this.notice = '批量推送失败，请检查下载器配置';
+            this.notice = harmonyText(this.locale, this.getUIContext(), '批量推送失败，请检查下载器配置');
           }
         })
     }.padding(20).width('100%').height('100%')
@@ -1122,7 +1123,7 @@ export struct HarmonyResourceSearchPage {
   build() {
     Column({ space: 10 }) {
       NativeBackHeader({
-        title: this.loading ? '站点资源' : `站点资源 (${this.filteredResources().length})`,
+        title: this.loading ? harmonyText(this.locale, this.getUIContext(), '站点资源') : harmonyText(this.locale, this.getUIContext(), '站点资源 (%@)', this.filteredResources().length),
         onBack: () => this.onBack()
       })
 
@@ -1161,7 +1162,7 @@ export struct HarmonyResourceSearchPage {
                 }
               })
 
-            Button(this.keyword.trim().length > 0 ? '搜索' : '浏览')
+            Button(this.keyword.trim().length > 0 ? harmonyText(this.locale, this.getUIContext(), '搜索') : harmonyText(this.locale, this.getUIContext(), '浏览'))
               .height(34).padding({ left: 12, right: 12 }).borderRadius(17)
               .fontSize(12.5).fontWeight(FontWeight.Bold)
               .backgroundColor(this.accentHex).fontColor(Color.White)
@@ -1186,7 +1187,7 @@ export struct HarmonyResourceSearchPage {
             SymbolGlyph($r('sys.symbol.slider_horizontal_2'))
               .fontSize(13)
               .fontColor([this.activeFilterCount() > 0 ? Color.White : mpPrimaryText(this.isDark)])
-            Text(this.activeFilterCount() > 0 ? `全部筛选 (${this.activeFilterCount()})` : '全部筛选')
+            Text(this.activeFilterCount() > 0 ? harmonyText(this.locale, this.getUIContext(), '全部筛选 (%@)', this.activeFilterCount()) : harmonyText(this.locale, this.getUIContext(), '全部筛选'))
               .fontSize(12.5)
               .fontWeight(FontWeight.Medium)
               .fontColor(this.activeFilterCount() > 0 ? Color.White : mpPrimaryText(this.isDark))
@@ -1249,11 +1250,11 @@ export struct HarmonyResourceSearchPage {
       .scrollBar(BarState.Off)
 
       if (this.notice.length > 0) {
-        Text(this.notice).fontSize(12).fontColor('#34C759').padding({ left: 16, right: 16 }).width('100%')
+        Text(harmonyText(this.locale, this.getUIContext(), this.notice)).fontSize(12).fontColor('#34C759').padding({ left: 16, right: 16 }).width('100%')
       }
       if (this.searchError.length > 0) {
         Row({ space: 8 }) {
-          Text(this.searchError).fontSize(13).fontColor(mpSecondaryText(this.isDark)).layoutWeight(1)
+          Text(harmonyText(this.locale, this.getUIContext(), this.searchError)).fontSize(13).fontColor(mpSecondaryText(this.isDark)).layoutWeight(1)
           NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '重试'), onTap: () => { this.runSearch(); } })
         }.padding({ left: 16, right: 16 }).width('100%')
       }
@@ -1498,7 +1499,7 @@ export struct HarmonyDownloadsPage {
     if (id !== this.generation) { return; }
     this.busy = false;
     if (!repo.canManageDownload(this.owner)) { return; }
-    this.notice = ok ? (remove ? '已删除任务和源文件' : (paused ? '已恢复任务' : '已暂停任务')) : '操作失败，请刷新后重试';
+    this.notice = ok ? (remove ? harmonyText(this.locale, this.getUIContext(), '已删除任务和源文件') : (paused ? harmonyText(this.locale, this.getUIContext(), '已恢复任务') : harmonyText(this.locale, this.getUIContext(), '已暂停任务'))) : harmonyText(this.locale, this.getUIContext(), '操作失败，请刷新后重试');
     if (ok) { await this.loadDownloads(); }
   }
 
@@ -1534,7 +1535,7 @@ export struct HarmonyDownloadsPage {
       this.editorNotice = '';
       this.showEditor = true;
     } catch {
-      if (id === this.generation) { this.notice = '无法读取任务设置，请确认下载器支持并刷新后重试'; }
+      if (id === this.generation) { this.notice = harmonyText(this.locale, this.getUIContext(), '无法读取任务设置，请确认下载器支持并刷新后重试'); }
     } finally {
       if (id === this.generation) { this.busy = false; }
     }
@@ -1578,17 +1579,17 @@ export struct HarmonyDownloadsPage {
       const failures = await MoviePilotRepository.shared().saveDownloadSettings(editor);
       if (this.editor !== editor) { return; }
       this.draft = editor.snapshot();
-      if (!failures) { this.editorNotice = '没有需要保存的修改'; }
+      if (!failures) { this.editorNotice = harmonyText(this.locale, this.getUIContext(), '没有需要保存的修改'); }
       else if (failures.length > 0) {
         this.editorNotice = this.t('未确认：%@。请检查后重试',
           failures.map((op: string) => this.operationTitle(op)).join(this.locale === 'en-US' || this.locale === 'vi-VN' ? ', ' : '、'));
       } else { complete = true; }
     } catch {
-      if (this.editor === editor) { this.editorNotice = '未确认保存结果，请检查输入或重新读取任务'; }
+      if (this.editor === editor) { this.editorNotice = harmonyText(this.locale, this.getUIContext(), '未确认保存结果，请检查输入或重新读取任务'); }
     } finally {
       if (this.editor === editor) { this.busy = false; }
     }
-    if (complete) { this.notice = '任务设置已保存'; this.closeEditor(); }
+    if (complete) { this.notice = harmonyText(this.locale, this.getUIContext(), '任务设置已保存'); this.closeEditor(); }
   }
 
   /** 只有用户在系统确认框中核对路径后才执行来源归类。 */
@@ -1600,8 +1601,8 @@ export struct HarmonyDownloadsPage {
       if (this.editor !== editor) { return; }
       if (plan) {
         this.draft = editor.snapshot();
-        this.editorNotice = '已确认保存位置';
-      } else if (!result.changed) { this.editorNotice = '目录无需调整'; }
+        this.editorNotice = harmonyText(this.locale, this.getUIContext(), '已确认保存位置');
+      } else if (!result.changed) { this.editorNotice = harmonyText(this.locale, this.getUIContext(), '目录无需调整'); }
       else {
         this.getUIContext().showAlertDialog({
           title: this.t('确认执行来源归类？'),
@@ -1616,7 +1617,7 @@ export struct HarmonyDownloadsPage {
         });
       }
     } catch {
-      if (this.editor === editor) { this.editorNotice = '归类未确认，请重新预览'; }
+      if (this.editor === editor) { this.editorNotice = harmonyText(this.locale, this.getUIContext(), '归类未确认，请重新预览'); }
     } finally {
       if (this.editor === editor) { this.busy = false; }
     }

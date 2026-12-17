@@ -240,7 +240,7 @@ struct NativeStorageAddSheet: View {
           VStack(alignment: .leading, spacing: 18) {
             if let errorMessage {
               CinematicPanel(padding: 12) {
-                Label(errorMessage, systemImage: "exclamationmark.triangle.fill")
+                Label(L10n.text(errorMessage), systemImage: "exclamationmark.triangle.fill")
                   .font(.footnote)
                   .foregroundStyle(NativeTheme.danger)
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -258,12 +258,12 @@ struct NativeStorageAddSheet: View {
         }
         .scrollIndicators(.hidden)
       }
-      .navigationTitle(showsCustomForm ? "新增自定义存储" : "新增存储")
+      .navigationTitle(showsCustomForm ? L10n.text("新增自定义存储") : L10n.text("新增存储"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
-          Button(showsCustomForm ? "返回" : "取消") {
+          Button(showsCustomForm ? L10n.text("返回") : L10n.text("取消")) {
             if showsCustomForm {
               errorMessage = nil
               showsCustomForm = false
@@ -315,11 +315,11 @@ struct NativeStorageAddSheet: View {
               VStack(spacing: 10) {
                 NativeBrandIcon(kind: .storage, type: item.type, size: 42, cornerRadius: 11)
                 VStack(spacing: 3) {
-                  Text(item.displayName)
+                  Text(L10n.text(item.displayName))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
-                  Text(item.type)
+                  Text(L10n.text(item.type))
                     .font(.caption2.monospaced())
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -338,7 +338,7 @@ struct NativeStorageAddSheet: View {
             existingTypes: existingStorages.map(\.type)
           )
           customName = StorageManagementHelper.uniqueName(
-            base: "自定义存储",
+            base: L10n.text("自定义存储"),
             existingNames: existingStorages.map(\.name)
           )
           errorMessage = nil
@@ -483,7 +483,7 @@ struct NativeStorageRenameSheet: View {
           VStack(alignment: .leading, spacing: 16) {
             if let errorMessage {
               CinematicPanel(padding: 12) {
-                Label(errorMessage, systemImage: "exclamationmark.triangle.fill")
+                Label(L10n.text(errorMessage), systemImage: "exclamationmark.triangle.fill")
                   .font(.footnote)
                   .foregroundStyle(NativeTheme.danger)
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -618,7 +618,7 @@ private struct NativeLocalStorageInfoSheet: View {
           VStack(alignment: .leading, spacing: 16) {
             if let errorMessage {
               CinematicPanel(padding: 12) {
-                Label(errorMessage, systemImage: "exclamationmark.triangle.fill")
+                Label(L10n.text(errorMessage), systemImage: "exclamationmark.triangle.fill")
                   .font(.footnote)
                   .foregroundStyle(NativeTheme.danger)
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -716,7 +716,7 @@ private struct NativeCustomStorageEditSheet: View {
           VStack(alignment: .leading, spacing: 16) {
             if let errorMessage {
               CinematicPanel(padding: 12) {
-                Label(errorMessage, systemImage: "exclamationmark.triangle.fill")
+                Label(L10n.text(errorMessage), systemImage: "exclamationmark.triangle.fill")
                   .font(.footnote)
                   .foregroundStyle(NativeTheme.danger)
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -729,7 +729,7 @@ private struct NativeCustomStorageEditSheet: View {
                     .font(.body)
                     .foregroundStyle(.secondary)
                   Spacer()
-                  Text(storage.type)
+                  Text(L10n.text(storage.type))
                     .font(.body.monospaced())
                     .foregroundStyle(.secondary)
                 }
@@ -821,7 +821,7 @@ private struct NativeAlipanAuthSheet: View {
   @ObservedObject private var appearance = NativeAppearanceStore.shared
 
   @State private var qrSource = ""
-  @State private var statusTip = "正在获取阿里云盘登录二维码…"
+  @State private var statusTip = L10n.text("正在获取阿里云盘登录二维码…")
   @State private var isError = false
   @State private var isSuccess = false
   @State private var isBusy = false
@@ -849,7 +849,7 @@ private struct NativeAlipanAuthSheet: View {
                     ? NativeTheme.success
                     : (isError ? NativeTheme.danger : appearance.accentColor)
                 )
-                Text(statusTip)
+                Text(L10n.text(statusTip))
                   .font(.subheadline)
                   .foregroundStyle(.primary.opacity(0.9))
                 Spacer(minLength: 0)
@@ -914,7 +914,7 @@ private struct NativeAlipanAuthSheet: View {
   /// 生成二维码并每 3 秒轮询登录状态；视图消失或刷新时自动取消旧轮询任务。
   private func runQRCodeFlow() async {
     qrSource = ""
-    statusTip = "正在获取阿里云盘登录二维码…"
+    statusTip = L10n.text("正在获取阿里云盘登录二维码…")
     isError = false
     isSuccess = false
     do {
@@ -927,18 +927,18 @@ private struct NativeAlipanAuthSheet: View {
       try Task.checkCancellation()
       guard result.success, let data = result.data else {
         isError = true
-        statusTip = result.message.isEmpty ? "获取二维码失败，请重试。" : result.message
+        statusTip = result.message.isEmpty ? L10n.text("获取二维码失败，请重试。") : result.message
         return
       }
       let url = (data.codeUrl ?? data.codeContent ?? "").trimmingCharacters(
         in: .whitespacesAndNewlines)
       guard !url.isEmpty else {
         isError = true
-        statusTip = "服务端未返回有效二维码地址。"
+        statusTip = L10n.text("服务端未返回有效二维码地址。")
         return
       }
       qrSource = url
-      statusTip = "请使用阿里云盘 App 扫描二维码完成授权。"
+      statusTip = L10n.text("请使用阿里云盘 App 扫描二维码完成授权。")
 
       while !Task.isCancelled {
         try await Task.sleep(nanoseconds: 3_000_000_000)
@@ -952,7 +952,7 @@ private struct NativeAlipanAuthSheet: View {
         try Task.checkCancellation()
         guard check.success, let payload = check.data else {
           isError = true
-          statusTip = check.message.isEmpty ? "检查扫码状态失败。" : check.message
+          statusTip = check.message.isEmpty ? L10n.text("检查扫码状态失败。") : check.message
           return
         }
         if !payload.tip.isEmpty {
@@ -961,7 +961,7 @@ private struct NativeAlipanAuthSheet: View {
         if payload.status == "LoginSuccess" {
           isSuccess = true
           isError = false
-          onCompleted("阿里云盘「\(storage.name)」授权成功。")
+          onCompleted(L10n.format("阿里云盘「%@」授权成功。", "\(storage.name)"))
           dismiss()
           return
         } else if payload.status == "WaitLogin" || payload.status == "ScanSuccess" {
@@ -970,7 +970,7 @@ private struct NativeAlipanAuthSheet: View {
         } else {
           isError = true
           if statusTip.isEmpty {
-            statusTip = "二维码已过期，请点击刷新重试。"
+            statusTip = L10n.text("二维码已过期，请点击刷新重试。")
           }
           return
         }
@@ -980,7 +980,7 @@ private struct NativeAlipanAuthSheet: View {
     } catch {
       guard !Task.isCancelled else { return }
       isError = true
-      statusTip = "请求阿里云盘授权服务失败，请稍后重试。"
+      statusTip = L10n.text("请求阿里云盘授权服务失败，请稍后重试。")
     }
   }
 
@@ -995,15 +995,15 @@ private struct NativeAlipanAuthSheet: View {
         session: session
       )
       if res.success {
-        onCompleted("已重置「\(storage.name)」配置。")
+        onCompleted(L10n.format("已重置「%@」配置。", "\(storage.name)"))
         dismiss()
       } else {
         isError = true
-        statusTip = res.message.isEmpty ? "重置配置失败。" : res.message
+        statusTip = res.message.isEmpty ? L10n.text("重置配置失败。") : res.message
       }
     } catch {
       isError = true
-      statusTip = "重置配置失败，请稍后重试。"
+      statusTip = L10n.text("重置配置失败，请稍后重试。")
     }
   }
 }
@@ -1044,7 +1044,7 @@ private struct NativeU115AuthSheet: View {
   @ObservedObject private var appearance = NativeAppearanceStore.shared
 
   @State private var authURL: URL?
-  @State private var statusTip = "正在获取 115 网盘授权链接…"
+  @State private var statusTip = L10n.text("正在获取 115 网盘授权链接…")
   @State private var isError = false
   @State private var isPolling = false
   @State private var isBusy = false
@@ -1081,7 +1081,7 @@ private struct NativeU115AuthSheet: View {
                   )
                   .foregroundStyle(isError ? NativeTheme.danger : appearance.accentColor)
                 }
-                Text(statusTip)
+                Text(L10n.text(statusTip))
                   .font(.subheadline)
                   .foregroundStyle(.primary.opacity(0.9))
                 Spacer(minLength: 0)
@@ -1165,7 +1165,7 @@ private struct NativeU115AuthSheet: View {
     pollToken = nil
     isPolling = false
     isError = false
-    statusTip = "正在获取 115 网盘授权链接…"
+    statusTip = L10n.text("正在获取 115 网盘授权链接…")
     do {
       let res = try await NativeStorageManageAPI.manage(
         target: storage.reference,
@@ -1176,24 +1176,24 @@ private struct NativeU115AuthSheet: View {
       guard !Task.isCancelled else { return }
       guard res.success, let raw = res.data?.authUrl, let url = URL(string: raw) else {
         isError = true
-        statusTip = res.message.isEmpty ? "获取 115 授权链接失败。" : res.message
+        statusTip = res.message.isEmpty ? L10n.text("获取 115 授权链接失败。") : res.message
         return
       }
       authURL = url
-      statusTip = "已准备就绪，请点击下方按钮打开 115 授权页面。"
+      statusTip = L10n.text("已准备就绪，请点击下方按钮打开 115 授权页面。")
     } catch is CancellationError {
       return
     } catch {
       guard !Task.isCancelled else { return }
       isError = true
-      statusTip = "获取 115 授权链接失败，请稍后重试。"
+      statusTip = L10n.text("获取 115 授权链接失败，请稍后重试。")
     }
   }
 
   private func startOAuthAuthorization() {
     guard let authURL else { return }
     isError = false
-    statusTip = "等待 115 授权确认中…"
+    statusTip = L10n.text("等待 115 授权确认中…")
     openURL(authURL)
     pollToken = UUID()
   }
@@ -1215,12 +1215,12 @@ private struct NativeU115AuthSheet: View {
         try Task.checkCancellation()
         guard res.success, let data = res.data else { continue }
         if data.status == 2 {
-          onCompleted("115 网盘「\(storage.name)」授权成功。")
+          onCompleted(L10n.format("115 网盘「%@」授权成功。", "\(storage.name)"))
           dismiss()
           return
         } else if data.status == -1 {
           isError = true
-          statusTip = data.tip?.isEmpty == false ? data.tip! : "授权失败或已过期，请重新获取链接。"
+          statusTip = data.tip?.isEmpty == false ? data.tip! : L10n.text("授权失败或已过期，请重新获取链接。")
           pollToken = nil
           return
         } else if let tip = data.tip, !tip.isEmpty {
@@ -1246,15 +1246,15 @@ private struct NativeU115AuthSheet: View {
         session: session
       )
       if res.success {
-        onCompleted("已重置「\(storage.name)」配置。")
+        onCompleted(L10n.format("已重置「%@」配置。", "\(storage.name)"))
         dismiss()
       } else {
         isError = true
-        statusTip = res.message.isEmpty ? "重置配置失败。" : res.message
+        statusTip = res.message.isEmpty ? L10n.text("重置配置失败。") : res.message
       }
     } catch {
       isError = true
-      statusTip = "重置配置失败，请稍后重试。"
+      statusTip = L10n.text("重置配置失败，请稍后重试。")
     }
   }
 }
@@ -1297,7 +1297,7 @@ private struct NativeRcloneConfigSheet: View {
           VStack(alignment: .leading, spacing: 16) {
             if let errorMessage {
               CinematicPanel(padding: 12) {
-                Label(errorMessage, systemImage: "exclamationmark.triangle.fill")
+                Label(L10n.text(errorMessage), systemImage: "exclamationmark.triangle.fill")
                   .font(.footnote)
                   .foregroundStyle(NativeTheme.danger)
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -1404,10 +1404,10 @@ private struct NativeRcloneConfigSheet: View {
         session: session
       )
       if res.success {
-        onCompleted("已保存 RClone「\(storage.name)」配置。")
+        onCompleted(L10n.format("已保存 RClone「%@」配置。", "\(storage.name)"))
         dismiss()
       } else {
-        errorMessage = res.message.isEmpty ? "保存 RClone 配置失败。" : res.message
+        errorMessage = res.message.isEmpty ? L10n.text("保存 RClone 配置失败。") : res.message
       }
     } catch {
       errorMessage = L10n.text("保存 RClone 配置失败，请稍后重试。")
@@ -1426,10 +1426,10 @@ private struct NativeRcloneConfigSheet: View {
         session: session
       )
       if res.success {
-        onCompleted("已重置「\(storage.name)」配置。")
+        onCompleted(L10n.format("已重置「%@」配置。", "\(storage.name)"))
         dismiss()
       } else {
-        errorMessage = res.message.isEmpty ? "重置配置失败。" : res.message
+        errorMessage = res.message.isEmpty ? L10n.text("重置配置失败。") : res.message
       }
     } catch {
       errorMessage = L10n.text("重置配置失败，请稍后重试。")
@@ -1477,7 +1477,7 @@ private struct NativeAlistConfigSheet: View {
           VStack(alignment: .leading, spacing: 16) {
             if let errorMessage {
               CinematicPanel(padding: 12) {
-                Label(errorMessage, systemImage: "exclamationmark.triangle.fill")
+                Label(L10n.text(errorMessage), systemImage: "exclamationmark.triangle.fill")
                   .font(.footnote)
                   .foregroundStyle(NativeTheme.danger)
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -1507,7 +1507,7 @@ private struct NativeAlistConfigSheet: View {
                     .foregroundStyle(.secondary)
                   Picker(L10n.text("登录方式"), selection: $loginMode) {
                     ForEach(AlistLoginMode.allCases) { mode in
-                      Text(mode.title).tag(mode)
+                      Text(L10n.text(mode.title)).tag(mode)
                     }
                   }
                   .pickerStyle(.segmented)
@@ -1631,10 +1631,10 @@ private struct NativeAlistConfigSheet: View {
         session: session
       )
       if res.success {
-        onCompleted("已保存「\(storage.name)」配置。")
+        onCompleted(L10n.format("已保存「%@」配置。", "\(storage.name)"))
         dismiss()
       } else {
-        errorMessage = res.message.isEmpty ? "保存配置失败。" : res.message
+        errorMessage = res.message.isEmpty ? L10n.text("保存配置失败。") : res.message
       }
     } catch {
       errorMessage = L10n.text("保存配置失败，请稍后重试。")
@@ -1653,10 +1653,10 @@ private struct NativeAlistConfigSheet: View {
         session: session
       )
       if res.success {
-        onCompleted("已重置「\(storage.name)」配置。")
+        onCompleted(L10n.format("已重置「%@」配置。", "\(storage.name)"))
         dismiss()
       } else {
-        errorMessage = res.message.isEmpty ? "重置配置失败。" : res.message
+        errorMessage = res.message.isEmpty ? L10n.text("重置配置失败。") : res.message
       }
     } catch {
       errorMessage = L10n.text("重置配置失败，请稍后重试。")
@@ -1724,7 +1724,7 @@ private struct NativeSMBConfigSheet: View {
           VStack(alignment: .leading, spacing: 16) {
             if let errorMessage {
               CinematicPanel(padding: 12) {
-                Label(errorMessage, systemImage: "exclamationmark.triangle.fill")
+                Label(L10n.text(errorMessage), systemImage: "exclamationmark.triangle.fill")
                   .font(.footnote)
                   .foregroundStyle(NativeTheme.danger)
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -1733,9 +1733,9 @@ private struct NativeSMBConfigSheet: View {
 
             CinematicPanel(padding: 0) {
               VStack(spacing: 0) {
-                labeledField("服务器地址", placeholder: "192.168.1.100", text: $host)
+                labeledField(L10n.text("服务器地址"), placeholder: "192.168.1.100", text: $host)
                 CinematicFormDivider()
-                labeledField("端口（可选）", placeholder: L10n.text("默认 445"), text: $port, keyboard: .numberPad)
+                labeledField(L10n.text("端口（可选）"), placeholder: L10n.text("默认 445"), text: $port, keyboard: .numberPad)
                 CinematicFormDivider()
                 Toggle(L10n.text("多共享模式"), isOn: $multiShare)
                   .font(.body)
@@ -1774,14 +1774,14 @@ private struct NativeSMBConfigSheet: View {
                   .padding(.vertical, 12)
                 } else {
                   CinematicFormDivider()
-                  labeledField("共享名称", placeholder: "shared_folder", text: $share)
+                  labeledField(L10n.text("共享名称"), placeholder: "shared_folder", text: $share)
                 }
               }
             }
 
             CinematicPanel(padding: 0) {
               VStack(spacing: 0) {
-                labeledField("用户名", placeholder: "your_username", text: $username)
+                labeledField(L10n.text("用户名"), placeholder: "your_username", text: $username)
                 CinematicFormDivider()
                 VStack(alignment: .leading, spacing: 6) {
                   Text(L10n.text("密码"))
@@ -1795,7 +1795,7 @@ private struct NativeSMBConfigSheet: View {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
                 CinematicFormDivider()
-                labeledField("工作组 / 域", placeholder: "WORKGROUP", text: $domain)
+                labeledField(L10n.text("工作组 / 域"), placeholder: "WORKGROUP", text: $domain)
               }
             }
 
@@ -1858,10 +1858,10 @@ private struct NativeSMBConfigSheet: View {
     keyboard: UIKeyboardType = .default
   ) -> some View {
     VStack(alignment: .leading, spacing: 6) {
-      Text(label)
+      Text(L10n.text(label))
         .font(.footnote.weight(.medium))
         .foregroundStyle(.secondary)
-      TextField(placeholder, text: text)
+      TextField(L10n.text(placeholder), text: text)
         .textInputAutocapitalization(.never)
         .autocorrectionDisabled()
         .keyboardType(keyboard)
@@ -1896,10 +1896,10 @@ private struct NativeSMBConfigSheet: View {
         session: session
       )
       if res.success {
-        onCompleted("已保存 SMB「\(storage.name)」配置。")
+        onCompleted(L10n.format("已保存 SMB「%@」配置。", "\(storage.name)"))
         dismiss()
       } else {
-        errorMessage = res.message.isEmpty ? "保存 SMB 配置失败。" : res.message
+        errorMessage = res.message.isEmpty ? L10n.text("保存 SMB 配置失败。") : res.message
       }
     } catch {
       errorMessage = L10n.text("保存 SMB 配置失败，请稍后重试。")
@@ -1918,10 +1918,10 @@ private struct NativeSMBConfigSheet: View {
         session: session
       )
       if res.success {
-        onCompleted("已重置「\(storage.name)」配置。")
+        onCompleted(L10n.format("已重置「%@」配置。", "\(storage.name)"))
         dismiss()
       } else {
-        errorMessage = res.message.isEmpty ? "重置配置失败。" : res.message
+        errorMessage = res.message.isEmpty ? L10n.text("重置配置失败。") : res.message
       }
     } catch {
       errorMessage = L10n.text("重置配置失败，请稍后重试。")

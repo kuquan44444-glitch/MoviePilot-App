@@ -1,5 +1,6 @@
 package com.moviepilot.media.bluray
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import com.moviepilot.designsystem.moviePilotText
 
@@ -82,7 +83,7 @@ fun BlurayMenuScreen(
     var openFailed by remember(sourceKey) { mutableStateOf(false) }
     var discOpened by remember(sourceKey) { mutableStateOf(false) }
     var retryCount by remember(sourceKey) { mutableStateOf(0) }
-    var status by remember(sourceKey) { mutableStateOf("正在读取蓝光原盘…") }
+    var status by remember(sourceKey) { mutableStateOf(moviePilotCoreText("正在读取蓝光原盘…")) }
     var showTitles by remember(sourceKey) { mutableStateOf(false) }
     var titlesLoading by remember(sourceKey) { mutableStateOf(false) }
     var menuUnavailable by remember(sourceKey) { mutableStateOf(false) }
@@ -247,7 +248,7 @@ fun BlurayMenuScreen(
                 )
             }
             Text(
-                text = title.ifBlank { "蓝光原盘" },
+                text = title.ifBlank { moviePilotText("蓝光原盘") },
                 color = Color.White,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,

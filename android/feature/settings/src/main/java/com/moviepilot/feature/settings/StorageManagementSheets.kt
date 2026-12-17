@@ -103,7 +103,7 @@ internal fun formatStorageBytes(bytes: Double): String {
 
 /** 基于已有名称集合生成唯一存储显示名称（`<base>`、`<base> 2`…）。 */
 internal fun generateUniqueStorageName(base: String, existingNames: Set<String>): String {
-    val cleanBase = base.trim().ifBlank { "存储" }
+    val cleanBase = base.trim().ifBlank { moviePilotCoreText("存储") }
     val normalized = existingNames.map { it.trim().lowercase() }.toSet()
     if (cleanBase.lowercase() !in normalized) return cleanBase
     var suffix = 2
@@ -211,13 +211,13 @@ internal fun StorageAddSheet(
     val existingTypes = remember(existingStorages) { existingStorages.map { it.type }.toSet() }
 
     var customType by remember(existingTypes) { mutableStateOf(generateNextCustomStorageType(existingTypes)) }
-    var customName by remember(existingNames) { mutableStateOf(generateUniqueStorageName("自定义存储", existingNames)) }
+    var customName by remember(existingNames) { mutableStateOf(generateUniqueStorageName(moviePilotCoreText("自定义存储"), existingNames)) }
     val customError = remember(customType, customName, existingNames) {
         when {
-            customType.trim().isEmpty() -> "请填写存储类型标识"
-            customType.trim().length > 48 -> "类型标识不超过 48 个字符"
-            customName.trim().isEmpty() -> "请填写显示名称"
-            existingNames.any { it.equals(customName.trim(), ignoreCase = true) } -> "存储名称已存在"
+            customType.trim().isEmpty() -> moviePilotCoreText("请填写存储类型标识")
+            customType.trim().length > 48 -> moviePilotCoreText("类型标识不超过 48 个字符")
+            customName.trim().isEmpty() -> moviePilotCoreText("请填写显示名称")
+            existingNames.any { it.equals(customName.trim(), ignoreCase = true) } -> moviePilotCoreText("存储名称已存在")
             else -> null
         }
     }
@@ -272,7 +272,7 @@ internal fun StorageAddSheet(
                                     Text(opt.type, color = colors.textMuted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
                                 }
                                 NativeAdaptiveBadge(
-                                    text = if (opt.remote) "远程存储" else "本地",
+                                    text = if (opt.remote) moviePilotCoreText("远程存储") else moviePilotCoreText("本地"),
                                     tint = if (opt.remote) colors.brand else colors.success,
                                 )
                             }
@@ -501,7 +501,7 @@ private fun AlipanStorageAuthContent(
     val colors = LocalMoviePilotColors.current
     val scope = rememberCoroutineScope()
     var qrUrl by remember(target) { mutableStateOf("") }
-    var statusTip by remember(target) { mutableStateOf("正在获取阿里云盘登录二维码…") }
+    var statusTip by remember(target) { mutableStateOf(moviePilotCoreText("正在获取阿里云盘登录二维码…")) }
     var isError by remember(target) { mutableStateOf(false) }
     var isLoading by remember(target) { mutableStateOf(true) }
     var busy by remember(target) { mutableStateOf(false) }
@@ -510,7 +510,7 @@ private fun AlipanStorageAuthContent(
     LaunchedEffect(target, reloadNonce) {
         isLoading = true
         isError = false
-        statusTip = "正在获取阿里云盘登录二维码…"
+        statusTip = moviePilotCoreText("正在获取阿里云盘登录二维码…")
         qrUrl = ""
         val qrResp = repository.manageStorage(target, "generate_qrcode")
         val qrResult = qrResp.getOrNull()
@@ -521,11 +521,11 @@ private fun AlipanStorageAuthContent(
             isError = true
             statusTip = qrResult?.message?.takeIf { it.isNotBlank() }
                 ?: qrResp.exceptionOrNull()?.message
-                ?: "获取二维码失败，请重试"
+                ?: moviePilotCoreText("获取二维码失败，请重试")
             return@LaunchedEffect
         }
         qrUrl = url
-        statusTip = "请使用阿里云盘 App 扫描下方二维码登录"
+        statusTip = moviePilotCoreText("请使用阿里云盘 App 扫描下方二维码登录")
         while (isActive) {
             delay(3_000L)
             val check = repository.manageStorage(target, "check_login").getOrNull() ?: continue
@@ -534,20 +534,20 @@ private fun AlipanStorageAuthContent(
             val tip = runCatching { checkObj?.get("tip")?.jsonPrimitive?.content }.getOrNull().orEmpty()
             when (status) {
                 "LoginSuccess" -> {
-                    onCompleted("阿里云盘授权成功")
+                    onCompleted(moviePilotCoreText("阿里云盘授权成功"))
                     return@LaunchedEffect
                 }
                 "WaitLogin" -> {
                     isError = false
-                    statusTip = tip.ifBlank { "等待阿里云盘 App 扫码…" }
+                    statusTip = tip.ifBlank { moviePilotCoreText("等待阿里云盘 App 扫码…") }
                 }
                 "ScanSuccess" -> {
                     isError = false
-                    statusTip = tip.ifBlank { "已扫码，请在阿里云盘 App 确认登录…" }
+                    statusTip = tip.ifBlank { moviePilotCoreText("已扫码，请在阿里云盘 App 确认登录…") }
                 }
                 else -> {
                     isError = true
-                    statusTip = tip.ifBlank { check.message.ifBlank { "二维码已过期或授权失败，请刷新重试" } }
+                    statusTip = tip.ifBlank { check.message.ifBlank { moviePilotCoreText("二维码已过期或授权失败，请刷新重试") } }
                     return@LaunchedEffect
                 }
             }
@@ -592,11 +592,11 @@ private fun AlipanStorageAuthContent(
                         val res = repository.manageStorage(target, "reset_config")
                         busy = false
                         if (res.isSuccess && res.getOrNull()?.success == true) {
-                            onCompleted("已重置阿里云盘配置")
+                            onCompleted(moviePilotCoreText("已重置阿里云盘配置"))
                         } else {
                             isError = true
                             statusTip = res.getOrNull()?.message?.ifBlank { null }
-                                ?: res.exceptionOrNull()?.message ?: "重置失败"
+                                ?: res.exceptionOrNull()?.message ?: moviePilotCoreText("重置失败")
                         }
                     }
                 },
@@ -629,7 +629,7 @@ private fun U115StorageAuthContent(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var authUrl by remember(target) { mutableStateOf("") }
-    var statusTip by remember(target) { mutableStateOf("正在获取 115 网盘授权地址…") }
+    var statusTip by remember(target) { mutableStateOf(moviePilotCoreText("正在获取 115 网盘授权地址…")) }
     var isError by remember(target) { mutableStateOf(false) }
     var pollingActive by remember(target) { mutableStateOf(false) }
     var busy by remember(target) { mutableStateOf(false) }
@@ -639,7 +639,7 @@ private fun U115StorageAuthContent(
         isError = false
         pollingActive = false
         authUrl = ""
-        statusTip = "正在获取 115 网盘授权地址…"
+        statusTip = moviePilotCoreText("正在获取 115 网盘授权地址…")
         val res = repository.manageStorage(target, "generate_auth_url")
         val payload = res.getOrNull()
         val dataObj = runCatching { payload?.data?.jsonObject }.getOrNull()
@@ -648,10 +648,10 @@ private fun U115StorageAuthContent(
             isError = true
             statusTip = payload?.message?.takeIf { it.isNotBlank() }
                 ?: res.exceptionOrNull()?.message
-                ?: "获取 115 授权链接失败"
+                ?: moviePilotCoreText("获取 115 授权链接失败")
         } else {
             authUrl = url
-            statusTip = "点击下方按钮打开 115 官方授权页面完成登录，返回后将自动检测授权状态。"
+            statusTip = moviePilotCoreText("点击下方按钮打开 115 官方授权页面完成登录，返回后将自动检测授权状态。")
         }
     }
 
@@ -666,24 +666,24 @@ private fun U115StorageAuthContent(
             when (statusInt) {
                 2 -> {
                     pollingActive = false
-                    onCompleted("115 网盘授权成功")
+                    onCompleted(moviePilotCoreText("115 网盘授权成功"))
                     return@LaunchedEffect
                 }
                 -1 -> {
                     pollingActive = false
                     isError = true
-                    statusTip = tip.ifBlank { check.message.ifBlank { "115 授权失败或已过期，请重试" } }
+                    statusTip = tip.ifBlank { check.message.ifBlank { moviePilotCoreText("115 授权失败或已过期，请重试") } }
                     return@LaunchedEffect
                 }
                 0, 1 -> {
                     isError = false
-                    statusTip = tip.ifBlank { "等待 115 授权确认中…" }
+                    statusTip = tip.ifBlank { moviePilotCoreText("等待 115 授权确认中…") }
                 }
                 else -> {
                     if (!check.success) {
                         pollingActive = false
                         isError = true
-                        statusTip = check.message.ifBlank { "检测授权状态失败" }
+                        statusTip = check.message.ifBlank { moviePilotCoreText("检测授权状态失败") }
                         return@LaunchedEffect
                     }
                 }
@@ -710,11 +710,11 @@ private fun U115StorageAuthContent(
             runCatching {
                 context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(authUrl)))
                 isError = false
-                statusTip = "已打开 115 授权页，正在检测授权结果…"
+                statusTip = moviePilotText("已打开 115 授权页，正在检测授权结果…")
                 pollingActive = true
             }.onFailure {
                 isError = true
-                statusTip = "无法打开系统浏览器：${it.message}"
+                statusTip = moviePilotText("无法打开系统浏览器：%@", it.message)
             }
         },
         colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
@@ -746,11 +746,11 @@ private fun U115StorageAuthContent(
                     val res = repository.manageStorage(target, "reset_config")
                     busy = false
                     if (res.isSuccess && res.getOrNull()?.success == true) {
-                        onCompleted("已重置 115 网盘配置")
+                        onCompleted(moviePilotCoreText("已重置 115 网盘配置"))
                     } else {
                         isError = true
                         statusTip = res.getOrNull()?.message?.ifBlank { null }
-                            ?: res.exceptionOrNull()?.message ?: "重置失败"
+                            ?: res.exceptionOrNull()?.message ?: moviePilotCoreText("重置失败")
                     }
                 }
             },
@@ -816,10 +816,10 @@ private fun RcloneStorageConfigContent(
                     val res = repository.manageStorage(ref, "reset_config")
                     busy = false
                     if (res.isSuccess && res.getOrNull()?.success == true) {
-                        onCompleted("已重置 RClone 配置")
+                        onCompleted(moviePilotCoreText("已重置 RClone 配置"))
                     } else {
                         errorMsg = res.getOrNull()?.message?.ifBlank { null }
-                            ?: res.exceptionOrNull()?.message ?: "重置失败"
+                            ?: res.exceptionOrNull()?.message ?: moviePilotCoreText("重置失败")
                     }
                 }
             },
@@ -838,17 +838,17 @@ private fun RcloneStorageConfigContent(
                     val res = repository.manageStorage(ref, "save_config", mapOf("conf" to JsonObject(merged)))
                     busy = false
                     if (res.isSuccess && res.getOrNull()?.success == true) {
-                        onCompleted("已保存 RClone 配置")
+                        onCompleted(moviePilotCoreText("已保存 RClone 配置"))
                     } else {
                         errorMsg = res.getOrNull()?.message?.ifBlank { null }
-                            ?: res.exceptionOrNull()?.message ?: "保存失败"
+                            ?: res.exceptionOrNull()?.message ?: moviePilotText("保存失败")
                     }
                 }
             },
             colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
             shape = CircleShape,
             modifier = Modifier.weight(1f).height(48.dp),
-        ) { Text(if (busy) "保存中…" else "保存配置", fontWeight = FontWeight.Bold) }
+        ) { Text(if (busy) moviePilotText("保存中…") else moviePilotText("保存配置"), fontWeight = FontWeight.Bold) }
     }
 }
 
@@ -924,10 +924,10 @@ private fun AlistStorageConfigContent(
                     val res = repository.manageStorage(ref, "reset_config")
                     busy = false
                     if (res.isSuccess && res.getOrNull()?.success == true) {
-                        onCompleted("已重置 $title 配置")
+                        onCompleted(moviePilotCoreText("已重置 %@ 配置", title))
                     } else {
                         errorMsg = res.getOrNull()?.message?.ifBlank { null }
-                            ?: res.exceptionOrNull()?.message ?: "重置失败"
+                            ?: res.exceptionOrNull()?.message ?: moviePilotCoreText("重置失败")
                     }
                 }
             },
@@ -962,17 +962,17 @@ private fun AlistStorageConfigContent(
                     val res = repository.manageStorage(ref, "save_config", mapOf("conf" to JsonObject(merged)))
                     busy = false
                     if (res.isSuccess && res.getOrNull()?.success == true) {
-                        onCompleted("已保存 $title 配置")
+                        onCompleted(moviePilotCoreText("已保存 %@ 配置", title))
                     } else {
                         errorMsg = res.getOrNull()?.message?.ifBlank { null }
-                            ?: res.exceptionOrNull()?.message ?: "保存失败"
+                            ?: res.exceptionOrNull()?.message ?: moviePilotText("保存失败")
                     }
                 }
             },
             colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
             shape = CircleShape,
             modifier = Modifier.weight(1f).height(48.dp),
-        ) { Text(if (busy) "保存中…" else "保存配置", fontWeight = FontWeight.Bold) }
+        ) { Text(if (busy) moviePilotText("保存中…") else moviePilotText("保存配置"), fontWeight = FontWeight.Bold) }
     }
 }
 
@@ -1056,10 +1056,10 @@ private fun SmbStorageConfigContent(
                     val res = repository.manageStorage(ref, "reset_config")
                     busy = false
                     if (res.isSuccess && res.getOrNull()?.success == true) {
-                        onCompleted("已重置 SMB 配置")
+                        onCompleted(moviePilotCoreText("已重置 SMB 配置"))
                     } else {
                         errorMsg = res.getOrNull()?.message?.ifBlank { null }
-                            ?: res.exceptionOrNull()?.message ?: "重置失败"
+                            ?: res.exceptionOrNull()?.message ?: moviePilotCoreText("重置失败")
                     }
                 }
             },
@@ -1089,17 +1089,17 @@ private fun SmbStorageConfigContent(
                     val res = repository.manageStorage(ref, "save_config", mapOf("conf" to JsonObject(merged)))
                     busy = false
                     if (res.isSuccess && res.getOrNull()?.success == true) {
-                        onCompleted("已保存 SMB 配置")
+                        onCompleted(moviePilotCoreText("已保存 SMB 配置"))
                     } else {
                         errorMsg = res.getOrNull()?.message?.ifBlank { null }
-                            ?: res.exceptionOrNull()?.message ?: "保存失败"
+                            ?: res.exceptionOrNull()?.message ?: moviePilotText("保存失败")
                     }
                 }
             },
             colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
             shape = CircleShape,
             modifier = Modifier.weight(1f).height(48.dp),
-        ) { Text(if (busy) "保存中…" else "保存配置", fontWeight = FontWeight.Bold) }
+        ) { Text(if (busy) moviePilotText("保存中…") else moviePilotText("保存配置"), fontWeight = FontWeight.Bold) }
     }
 }
 
@@ -1151,10 +1151,10 @@ private fun CustomStorageConfigContent(
 
 /** 根据存储类型标识返回中文/官方标准展示名称。 */
 internal fun storageTypeDisplayName(type: String): String = when (type.trim().lowercase()) {
-    "local" -> "本地存储"
-    "smb" -> "SMB 网络共享"
-    "u115", "115" -> "115网盘"
-    "alipan", "aliyun" -> "阿里云盘"
+    "local" -> moviePilotCoreText("本地存储")
+    "smb" -> moviePilotCoreText("SMB 网络共享")
+    "u115", "115" -> moviePilotCoreText("115网盘")
+    "alipan", "aliyun" -> moviePilotCoreText("阿里云盘")
     "rclone" -> "RClone"
     "alist" -> "OpenList"
     "alistgo" -> "AList"

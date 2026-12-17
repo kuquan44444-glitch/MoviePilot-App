@@ -1,5 +1,6 @@
 package com.moviepilot.media.engine
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.content.Context
 import android.net.Uri
 import android.os.Handler
@@ -489,7 +490,7 @@ class MpvPlaybackEngine(
                 (selectedExtKey != null && selectedExtKey == subKey) ||
                     (selectedExtKey == null && preferredNonDeferredIdx == idx)
                 )
-            val title = sub.title.ifBlank { sub.language.ifBlank { "外挂字幕 ${idx + 1}" } }
+            val title = sub.title.ifBlank { sub.language.ifBlank { moviePilotCoreText("外挂字幕 %@", idx + 1) } }
             val lang = sub.language.ifBlank { "und" }
             if (shouldSelect) {
                 initialSubtitleApplied = true
@@ -583,7 +584,7 @@ class MpvPlaybackEngine(
         if (released.get()) return
         val normalizedPath = normalizeLocalPath(localFilePath)
         if (normalizedPath.isBlank()) return
-        val safeTitle = title.ifBlank { language.ifBlank { "外挂字幕" } }
+        val safeTitle = title.ifBlank { language.ifBlank { moviePilotCoreText("外挂字幕") } }
         val safeLang = language.ifBlank { "und" }
         val action = Runnable {
             if (released.get()) return@Runnable
@@ -851,7 +852,7 @@ class MpvPlaybackEngine(
                 trackLanguageLabel(lang),
                 friendlyTrackCodec(codec, type),
                 trackChannelLabel(channelCount),
-            ).joinToString(" · ").ifBlank { if (type == "audio") "音轨 $id" else "字幕 $id" }
+            ).joinToString(" · ").ifBlank { if (type == "audio") moviePilotCoreText("音轨 %@", id) else moviePilotCoreText("字幕 %@", id) }
             val label = hint?.takeIf { it.isNotBlank() } ?: builtLabel
             when (type) {
                 "audio" -> audioList += EngineTrackItem(
@@ -945,17 +946,17 @@ class MpvPlaybackEngine(
     private fun trackLanguageLabel(code: String?): String? {
         if (code.isNullOrBlank()) return null
         return when (code.trim().lowercase()) {
-            "jpn", "ja" -> "日语"
+            "jpn", "ja" -> moviePilotCoreText("日语")
             "zho", "chi", "zh", "cmn", "chs", "cht" -> "中文"
-            "eng", "en" -> "英语"
-            "kor", "ko" -> "韩语"
+            "eng", "en" -> moviePilotCoreText("英语")
+            "kor", "ko" -> moviePilotCoreText("韩语")
             "yue" -> "粤语"
             "fra", "fre", "fr" -> "法语"
             "deu", "ger", "de" -> "德语"
-            "spa", "es" -> "西班牙语"
-            "ita", "it" -> "意大利语"
+            "spa", "es" -> moviePilotCoreText("西班牙语")
+            "ita", "it" -> moviePilotCoreText("意大利语")
             "rus", "ru" -> "俄语"
-            "por", "pt" -> "葡萄牙语"
+            "por", "pt" -> moviePilotCoreText("葡萄牙语")
             "tha", "th" -> "泰语"
             "und" -> null
             else -> code.trim().uppercase()
@@ -987,7 +988,7 @@ class MpvPlaybackEngine(
 
     /** 用声道数区分同一编码的多条音轨，例如「DTS · 5.1」与「DTS · 2.0」。 */
     private fun trackChannelLabel(channels: Int?): String? = when (channels) {
-        1 -> "单声道"
+        1 -> moviePilotCoreText("单声道")
         2 -> "2.0"
         6 -> "5.1"
         8 -> "7.1"

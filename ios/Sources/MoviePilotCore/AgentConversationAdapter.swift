@@ -51,7 +51,7 @@ public struct AgentConversationTool: Codable, Equatable, Sendable, Identifiable 
 
   public var displayText: String {
     let trimmed = message.trimmingCharacters(in: .whitespacesAndNewlines)
-    return trimmed.isEmpty ? (toolName ?? "调用工具") : trimmed
+    return trimmed.isEmpty ? (toolName ?? L10n.text("调用工具")) : trimmed
   }
 }
 
@@ -159,7 +159,7 @@ public struct AgentConversationAttachment: Codable, Equatable, Sendable, Identif
     kind.lowercased() == "audio" || mimeType?.lowercased().hasPrefix("audio/") == true
   }
   public var displayName: String {
-    name.flatMap { $0.isEmpty ? nil : $0 } ?? (isImage ? "图片" : (isAudio ? "语音消息" : "文件附件"))
+    name.flatMap { $0.isEmpty ? nil : $0 } ?? (isImage ? L10n.text("图片") : (isAudio ? L10n.text("语音消息") : L10n.text("文件附件")))
   }
   public var formattedSize: String? {
     guard let size, size > 0 else { return nil }
@@ -935,7 +935,7 @@ public struct AgentConversationAdapter: Sendable {
   {
     guard isCurrent(context), !sessionID.isEmpty else { return nil }
     let visible = messages.filter { !$0.isProtected }
-    let firstUser = visible.first(where: { $0.isUser && !$0.content.isEmpty })?.content ?? "新会话"
+    let firstUser = visible.first(where: { $0.isUser && !$0.content.isEmpty })?.content ?? L10n.text("新会话")
     return try JSONEncoder().encode(
       Snapshot(title: String(firstUser.prefix(40)), messages: visible))
   }
@@ -1032,7 +1032,7 @@ public struct AgentConversationAdapter: Sendable {
     case "tool":
       let status = object["status"] as? String ?? "running"
       let name = Self.string(object["tool_name"])
-      let text = (object["message"] as? String ?? name ?? "调用工具").replacingOccurrences(
+      let text = (object["message"] as? String ?? name ?? L10n.text("调用工具")).replacingOccurrences(
         of: #"^=>\s*"#, with: "", options: .regularExpression
       ).trimmingCharacters(in: .whitespacesAndNewlines)
       if let toolID {
@@ -1187,7 +1187,7 @@ public struct AgentConversationAdapter: Sendable {
 
   /// 读取业务错误而不把任意对象插入正文。
   private static func errorText(_ object: [String: Any]) -> String {
-    object["message"] as? String ?? object["error"] as? String ?? "智能助手执行出错。"
+    object["message"] as? String ?? object["error"] as? String ?? L10n.text("智能助手执行出错。")
   }
 
   /// 从事件对象解码实际规范模型。

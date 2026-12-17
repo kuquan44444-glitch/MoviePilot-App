@@ -189,7 +189,7 @@ fun NativeAdaptiveBadge(
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = text,
+            text = moviePilotText(text),
             color = fg,
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
@@ -422,7 +422,7 @@ fun NativeSegmentedControl(
                 },
                 label = {
                     Text(
-                        text = label,
+                        text = moviePilotText(label),
                         style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -495,7 +495,7 @@ fun NativeAdaptivePill(
             )
         }
         Text(
-            text = title,
+            text = moviePilotText(title),
             color = fgColor,
             style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp),
             maxLines = 1,
@@ -529,7 +529,7 @@ fun CinematicCircleButton(
         ) {
             Icon(
                 imageVector = icon,
-                contentDescription = contentDescription,
+                contentDescription = moviePilotText(contentDescription),
                 tint = colors.textPrimary,
                 modifier = Modifier.size(22.dp),
             )
@@ -586,7 +586,7 @@ fun NativeGlassTopBar(
                 contentAlignment = if (centerTitle) Alignment.Center else Alignment.CenterStart,
             ) {
                 Text(
-                    text = title,
+                    text = moviePilotText(title),
                     color = if (showTopBlur) colors.headerTitle else colors.textPrimary,
                     style = if (centerTitle) {
                         MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold)
@@ -628,13 +628,13 @@ fun NativeGlassFab(
             icon = {
                 Icon(
                     imageVector = icon,
-                    contentDescription = label,
+                    contentDescription = strings.text(label),
                     modifier = Modifier.size(22.dp),
                 )
             },
             text = {
                 Text(
-                    text = label,
+                    text = strings.text(label),
                     style = MaterialTheme.typography.labelLarge,
                 )
             },
@@ -689,7 +689,7 @@ fun NativeSectionHeader(
         ) {
             leadingContent?.invoke()
             Text(
-                text = title,
+                text = moviePilotText(title),
                 color = colors.textPrimary,
                 style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp),
                 maxLines = 1,
@@ -703,7 +703,7 @@ fun NativeSectionHeader(
             subtitleLeading?.invoke()
             if (!subtitle.isNullOrBlank()) {
                 Text(
-                    text = subtitle,
+                    text = moviePilotText(subtitle),
                     color = colors.textSecondary,
                     style = MaterialTheme.typography.labelMedium,
                     maxLines = 1,
@@ -719,7 +719,7 @@ fun NativeSectionHeader(
                 }
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                    contentDescription = moviePilotText("查看更多%@", title),
+                    contentDescription = moviePilotText("查看更多%@", moviePilotText(title)),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(20.dp),
                 )

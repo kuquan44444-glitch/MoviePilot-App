@@ -7,7 +7,8 @@ import {
   MpTmdbEpisodeItem,
   MpPersonDetail,
   MpSubscribeItem,
-  MpRemoteImage
+  MpRemoteImage,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import { HarmonySubscribeEditorSheet } from '@moviepilot/subscribe';
 import {
@@ -409,11 +410,11 @@ export struct HarmonyMediaDetailPage {
         ));
       } else {
         this.statusIsError = true;
-        this.statusMsg = '无法读取该集的媒体服务器流地址';
+        this.statusMsg = harmonyText(this.locale, this.getUIContext(), '无法读取该集的媒体服务器流地址');
       }
     } catch {
       this.statusIsError = true;
-      this.statusMsg = '媒体流请求异常，请稍后重试';
+      this.statusMsg = harmonyText(this.locale, this.getUIContext(), '媒体流请求异常，请稍后重试');
     }
   }
 
@@ -439,8 +440,8 @@ export struct HarmonyMediaDetailPage {
         }
         this.statusIsError = false;
         this.statusMsg = res.message || (seasonToUse !== undefined
-          ? `已订阅「${media.title}」第 ${seasonToUse} 季`
-          : `已订阅「${media.title}」`);
+          ? moviePilotCoreText('已订阅「%@」第 %@ 季', media.title, seasonToUse)
+          : moviePilotCoreText('已订阅「%@」', media.title));
         this.showToastSafe(this.statusMsg);
         if (res.id > 0) {
           const mtype = isTv ? '电视剧' : '电影';
@@ -452,18 +453,18 @@ export struct HarmonyMediaDetailPage {
               this.showSubscribeEditorSheet = true;
             } else {
               this.statusIsError = true;
-              this.statusMsg = '已订阅，规则读取失败，请到我的订阅中编辑';
+              this.statusMsg = harmonyText(this.locale, this.getUIContext(), '已订阅，规则读取失败，请到我的订阅中编辑');
             }
           }
         }
       } else {
         this.statusIsError = true;
-        this.statusMsg = res.message || '订阅添加失败，请检查数据源配置';
+        this.statusMsg = res.message || harmonyText(this.locale, this.getUIContext(), '订阅添加失败，请检查数据源配置');
         this.showToastSafe(this.statusMsg);
       }
     } catch {
       this.statusIsError = true;
-      this.statusMsg = '网络请求异常，添加订阅失败';
+      this.statusMsg = harmonyText(this.locale, this.getUIContext(), '网络请求异常，添加订阅失败');
     }
     this.mutatingSubscribe = false;
   }
@@ -475,7 +476,7 @@ export struct HarmonyMediaDetailPage {
     const seasonToCancel: number | undefined = isTv
       ? (targetSeason !== undefined ? targetSeason : (this.seasons.length > 0 ? this.activeSeasonNumber : undefined))
       : undefined;
-    const seasonLabel = seasonToCancel !== undefined ? `第 ${seasonToCancel} 季` : '';
+    const seasonLabel = seasonToCancel !== undefined ? moviePilotCoreText('第 %@ 季', seasonToCancel) : '';
 
     this.getUIContext().showAlertDialog({
       title: harmonyText(this.locale, this.getUIContext(), '取消订阅'),
@@ -512,16 +513,16 @@ export struct HarmonyMediaDetailPage {
         }
         this.statusIsError = false;
         this.statusMsg = seasonToCancel !== undefined
-          ? `已取消第 ${seasonToCancel} 季订阅`
-          : '已取消订阅';
+          ? moviePilotCoreText('已取消第 %@ 季订阅', seasonToCancel)
+          : moviePilotCoreText('已取消订阅');
         this.showToastSafe(this.statusMsg);
       } else {
         this.statusIsError = true;
-        this.statusMsg = '取消订阅失败，请稍后重试';
+        this.statusMsg = harmonyText(this.locale, this.getUIContext(), '取消订阅失败，请稍后重试');
       }
     } catch {
       this.statusIsError = true;
-      this.statusMsg = '取消订阅请求异常';
+      this.statusMsg = harmonyText(this.locale, this.getUIContext(), '取消订阅请求异常');
     }
     this.mutatingSubscribe = false;
   }
@@ -573,7 +574,7 @@ export struct HarmonyMediaDetailPage {
           SymbolGlyph($r('sys.symbol.bookmark_fill'))
             .fontSize(16)
             .fontColor([!this.activeMedia().inLibrary ? Color.White : mpPrimaryText(this.isDark)])
-          Text(this.mutatingSubscribe ? '处理中…' : this.primarySubscribeLabel())
+          Text(this.mutatingSubscribe ? harmonyText(this.locale, this.getUIContext(), '处理中…') : this.primarySubscribeLabel())
             .fontSize(14.5)
             .fontWeight(FontWeight.Medium)
             .fontColor(!this.activeMedia().inLibrary ? Color.White : mpPrimaryText(this.isDark))
@@ -649,7 +650,7 @@ export struct HarmonyMediaDetailPage {
                   Text(
                     (s.episodeCount > 0 && this.seasonExistingCount(s.seasonNumber) < s.episodeCount)
                       ? `${this.seasonExistingCount(s.seasonNumber)}/${s.episodeCount}`
-                      : '已入库'
+                      : harmonyText(this.locale, this.getUIContext(), '已入库')
                   )
                     .fontSize(10)
                     .fontWeight(FontWeight.Bold)
@@ -689,8 +690,8 @@ export struct HarmonyMediaDetailPage {
 
               Text(
                 this.seasonExistingCount(s.seasonNumber) > 0
-                  ? `已入库 ${this.seasonExistingCount(s.seasonNumber)}/${s.episodeCount || this.seasonExistingCount(s.seasonNumber)} 集`
-                  : (this.availabilityLoaded ? `共 ${s.episodeCount} 集 · 未入库` : `共 ${s.episodeCount} 集`)
+                  ? harmonyText(this.locale, this.getUIContext(), '已入库 %@/%@ 集', this.seasonExistingCount(s.seasonNumber), s.episodeCount || this.seasonExistingCount(s.seasonNumber))
+                  : (this.availabilityLoaded ? moviePilotCoreText('共 %@ 集 · 未入库', s.episodeCount) : moviePilotCoreText('共 %@ 集', s.episodeCount))
               )
                 .fontSize(11)
                 .fontColor(mpSecondaryText(this.isDark))
@@ -743,7 +744,7 @@ export struct HarmonyMediaDetailPage {
 
       // 当前季 16:9 横版剧集列表（横向滚动）
       if (this.loadingEpisodes) {
-        HarmonySkeletonHost({ loadingLabel: `正在加载第 ${this.activeSeasonNumber} 季分集` }) {
+        HarmonySkeletonHost({ loadingLabel: harmonyText(this.locale, this.getUIContext(), '正在加载第 %@ 季分集', this.activeSeasonNumber) }) {
           HarmonyEpisodeStripSkeleton({
             showHeader: true,
             showSeasonPills: false,
@@ -936,7 +937,7 @@ export struct HarmonyMediaDetailPage {
                 Text(
                   [
                     this.activeMedia().year,
-                    this.activeMedia().type || '影视',
+                    this.activeMedia().type || harmonyText(this.locale, this.getUIContext(), '影视'),
                     this.sourceDisplayLabel(this.activeMedia().source)
                   ].filter((part: string) => part.length > 0).join('  ·  ')
                 )
@@ -1024,7 +1025,7 @@ export struct HarmonyMediaDetailPage {
                       eNums.sort((a: number, b: number) => a - b);
                       if (eNums.length > 0) {
                         const firstEp = eNums[0];
-                        await this.playInlineEpisode(firstSeason, firstEp, `第 ${firstEp} 集`, cur.backdropUrl || cur.posterUrl);
+                        await this.playInlineEpisode(firstSeason, firstEp, harmonyText(this.locale, this.getUIContext(), '第 %@ 集', firstEp), cur.backdropUrl || cur.posterUrl);
                         return;
                       }
                     }
@@ -1054,7 +1055,7 @@ export struct HarmonyMediaDetailPage {
                   });
                 } else {
                   this.statusIsError = true;
-                  this.statusMsg = '暂未获取到媒体服务器直连播放地址';
+                  this.statusMsg = harmonyText(this.locale, this.getUIContext(), '暂未获取到媒体服务器直连播放地址');
                 }
               })
             }
@@ -1087,7 +1088,7 @@ export struct HarmonyMediaDetailPage {
           .padding({ left: 16, right: 16 })
 
           if (this.statusMsg.length > 0) {
-            Text(this.statusMsg)
+            Text(harmonyText(this.locale, this.getUIContext(), this.statusMsg))
               .fontSize(12)
               .fontColor(this.statusIsError ? '#E84855' : '#34C759')
               .padding({ left: 16, right: 16 })
@@ -1108,7 +1109,7 @@ export struct HarmonyMediaDetailPage {
                   .fontColor(mpPrimaryText(this.isDark))
                   .layoutWeight(1)
                 if ((this.activeMedia().overview || '').length > 68) {
-                  Text(this.overviewExpanded ? '收起' : '展开全部')
+                  Text(this.overviewExpanded ? harmonyText(this.locale, this.getUIContext(), '收起') : harmonyText(this.locale, this.getUIContext(), '展开全部'))
                     .fontSize(12.5)
                     .fontWeight(FontWeight.Medium)
                     .fontColor(this.accentHex)
@@ -1117,7 +1118,7 @@ export struct HarmonyMediaDetailPage {
               }
               .width('100%')
 
-              Text(this.activeMedia().overview || '暂无剧情简介，可添加自动追剧订阅或检索 4K 高清片源。')
+              Text(this.activeMedia().overview || harmonyText(this.locale, this.getUIContext(), '暂无剧情简介，可添加自动追剧订阅或检索 4K 高清片源。'))
                 .fontSize(14)
                 .fontColor(mpSecondaryText(this.isDark))
                 .lineHeight(22)
@@ -1277,10 +1278,10 @@ export struct HarmonyMediaDetailPage {
           if (deleted.type === '电视剧') {
             this.subscribedSeasons = this.subscribedSeasons.filter((s: number) => s !== deleted.season);
             this.subscribed = this.subscribedSeasons.length > 0;
-            this.statusMsg = `已取消第 ${deleted.season} 季订阅`;
+            this.statusMsg = harmonyText(this.locale, this.getUIContext(), '已取消第 %@ 季订阅', deleted.season);
           } else {
             this.subscribed = false;
-            this.statusMsg = '已取消订阅';
+            this.statusMsg = harmonyText(this.locale, this.getUIContext(), '已取消订阅');
           }
           this.statusIsError = false;
           this.showToastSafe(this.statusMsg);
@@ -1337,7 +1338,7 @@ export struct HarmonyPersonDetailPage {
   build() {
     Column({ space: 10 }) {
       NativeBackHeader({
-        title: this.detail ? this.detail.name : (this.person.name || '演职员详情'),
+        title: this.detail ? this.detail.name : (this.person.name || harmonyText(this.locale, this.getUIContext(), '演职员详情')),
         onBack: () => this.onBack()
       })
 
@@ -1362,7 +1363,7 @@ export struct HarmonyPersonDetailPage {
                 Text(this.detail ? this.detail.name : this.person.name)
                   .fontSize(20).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
                 if (this.loading && !this.detail) {
-                  HarmonySkeletonHost({ loadingLabel: '正在加载演职员资料' }) {
+                  HarmonySkeletonHost({ loadingLabel: harmonyText(this.locale, this.getUIContext(), '正在加载演职员资料') }) {
                     Column({ space: 6 }) {
                       HarmonySkeletonBlock({ blockWidth: 64, blockHeight: 20, cornerRadius: 10, tone: 'subtle' })
                       HarmonySkeletonBlock({ blockWidth: 148, blockHeight: 12, cornerRadius: 4, tone: 'subtle' })
@@ -1383,7 +1384,7 @@ export struct HarmonyPersonDetailPage {
           }
 
           if (this.loading && !this.detail) {
-            HarmonySkeletonHost({ loadingLabel: '正在加载人物简介' }) {
+            HarmonySkeletonHost({ loadingLabel: harmonyText(this.locale, this.getUIContext(), '正在加载人物简介') }) {
               CinematicPanel({ panelPadding: 16, cornerRadius: 18 }) {
                 Column({ space: 9 }) {
                   HarmonySkeletonBlock({ blockWidth: 76, blockHeight: 15, cornerRadius: 5 })
@@ -1407,7 +1408,7 @@ export struct HarmonyPersonDetailPage {
             }
           }
 
-          Text(this.loading ? '参演作品' : `参演作品 (${this.credits.length})`)
+          Text(this.loading ? harmonyText(this.locale, this.getUIContext(), '参演作品') : harmonyText(this.locale, this.getUIContext(), '参演作品 (%@)', this.credits.length))
             .fontSize(17)
             .fontWeight(FontWeight.Bold)
             .fontColor(mpPrimaryText(this.isDark))
@@ -1539,7 +1540,7 @@ export struct HarmonyMediaSeasonDetailPage {
     if (this.seasonInfo.name && this.seasonInfo.name.trim().length > 0) {
       return this.seasonInfo.name.trim();
     }
-    return this.seasonInfo.seasonNumber === 0 ? '特别篇' : `第 ${this.seasonInfo.seasonNumber} 季`;
+    return this.seasonInfo.seasonNumber === 0 ? moviePilotCoreText('特别篇') : moviePilotCoreText('第 %@ 季', this.seasonInfo.seasonNumber);
   }
 
   private async loadSeasonAll(): Promise<void> {
@@ -1709,11 +1710,11 @@ export struct HarmonyMediaSeasonDetailPage {
         ));
       } else {
         this.statusIsError = true;
-        this.statusMsg = '无法获取该集的媒体流地址';
+        this.statusMsg = harmonyText(this.locale, this.getUIContext(), '无法获取该集的媒体流地址');
       }
     } catch {
       this.statusIsError = true;
-      this.statusMsg = '读取播放流失败，请稍后重试';
+      this.statusMsg = harmonyText(this.locale, this.getUIContext(), '读取播放流失败，请稍后重试');
     }
     this.playingEpisodeNum = -1;
   }
@@ -1738,10 +1739,10 @@ export struct HarmonyMediaSeasonDetailPage {
             if (ok) {
               this.isSubscribed = false;
               this.statusIsError = false;
-              this.statusMsg = `已取消${this.seasonDisplayTitle()}订阅`;
+              this.statusMsg = harmonyText(this.locale, this.getUIContext(), '已取消%@订阅', this.seasonDisplayTitle());
             } else {
               this.statusIsError = true;
-              this.statusMsg = '取消订阅失败，请稍后重试';
+              this.statusMsg = harmonyText(this.locale, this.getUIContext(), '取消订阅失败，请稍后重试');
             }
           }
         }
@@ -1756,7 +1757,7 @@ export struct HarmonyMediaSeasonDetailPage {
     if (res.ok) {
       this.isSubscribed = true;
       this.statusIsError = false;
-      this.statusMsg = res.message || `已订阅${this.seasonDisplayTitle()}`;
+      this.statusMsg = res.message || harmonyText(this.locale, this.getUIContext(), '已订阅%@', this.seasonDisplayTitle());
       if (res.id > 0 && await repo.shouldShowEditDialogOnSubscribe('电视剧')) {
         const loadedSub = await repo.fetchSubscriptionDetail(res.id);
         if (loadedSub !== null) {
@@ -1764,12 +1765,12 @@ export struct HarmonyMediaSeasonDetailPage {
           this.showSubscribeEditorSheet = true;
         } else {
           this.statusIsError = true;
-          this.statusMsg = '已订阅，规则读取失败，请到我的订阅中编辑';
+          this.statusMsg = harmonyText(this.locale, this.getUIContext(), '已订阅，规则读取失败，请到我的订阅中编辑');
         }
       }
     } else {
       this.statusIsError = true;
-      this.statusMsg = res.message || '订阅添加失败';
+      this.statusMsg = res.message || harmonyText(this.locale, this.getUIContext(), '订阅添加失败');
     }
   }
 
@@ -1778,7 +1779,7 @@ export struct HarmonyMediaSeasonDetailPage {
       NativeBackHeader({
         title: `${this.seriesItem.title} · ${this.seasonDisplayTitle()}`,
         trailingSymbol: 'sys.symbol.arrow_clockwise',
-        trailingAccessibility: '刷新本季信息',
+        trailingAccessibility: harmonyText(this.locale, this.getUIContext(), '刷新本季信息'),
         onBack: () => this.onBack(),
         onTrailingClick: () => { this.loadSeasonAll(); }
       })
@@ -1844,8 +1845,8 @@ export struct HarmonyMediaSeasonDetailPage {
                 if (this.existingNums.length > 0) {
                   NativeAdaptiveBadge({
                     text: (Math.max(this.seasonInfo.episodeCount, this.episodes.length) > this.existingNums.length)
-                      ? `部分入库 ${this.existingNums.length}/${Math.max(this.seasonInfo.episodeCount, this.episodes.length)} 集${this.resolvedServer ? ' · ' + this.resolvedServer : ''}`
-                      : `已入库 ${this.existingNums.length}/${Math.max(this.seasonInfo.episodeCount, this.episodes.length)} 集${this.resolvedServer ? ' · ' + this.resolvedServer : ''}`,
+                      ? harmonyText(this.locale, this.getUIContext(), '部分入库 %@/%@ 集%@', this.existingNums.length, Math.max(this.seasonInfo.episodeCount, this.episodes.length), this.resolvedServer ? ' · ' + this.resolvedServer : '')
+                      : harmonyText(this.locale, this.getUIContext(), '已入库 %@/%@ 集%@', this.existingNums.length, Math.max(this.seasonInfo.episodeCount, this.episodes.length), this.resolvedServer ? ' · ' + this.resolvedServer : ''),
                     tintHex: (Math.max(this.seasonInfo.episodeCount, this.episodes.length) > this.existingNums.length)
                       ? '#F29B38'
                       : '#34C759'
@@ -1868,8 +1869,8 @@ export struct HarmonyMediaSeasonDetailPage {
                   SymbolGlyph($r('sys.symbol.play_fill')).fontSize(16).fontColor([Color.White])
                   Text(
                     this.playingEpisodeNum === this.firstPlayableEpisodeNum()
-                      ? '准备播放…'
-                      : `播放第 ${this.firstPlayableEpisodeNum()} 集${this.resolvedServer ? ' · ' + this.resolvedServer : ''}`
+                      ? harmonyText(this.locale, this.getUIContext(), '准备播放…')
+                      : harmonyText(this.locale, this.getUIContext(), '播放第 %@ 集%@', this.firstPlayableEpisodeNum(), this.resolvedServer ? ' · ' + this.resolvedServer : '')
                   )
                     .fontSize(14.5)
                     .fontWeight(FontWeight.Bold)
@@ -1902,7 +1903,7 @@ export struct HarmonyMediaSeasonDetailPage {
                       .fontSize(15)
                       .fontColor([Color.White])
                   }
-                  Text(this.mutatingSubscribe ? '处理中…' : (this.isSubscribed ? '本季已订阅' : '订阅本季'))
+                  Text(this.mutatingSubscribe ? harmonyText(this.locale, this.getUIContext(), '处理中…') : (this.isSubscribed ? moviePilotCoreText('本季已订阅') : moviePilotCoreText('订阅本季')))
                     .fontSize(14)
                     .fontWeight(FontWeight.Bold)
                     .fontColor(Color.White)
@@ -1941,7 +1942,7 @@ export struct HarmonyMediaSeasonDetailPage {
           .width('100%')
 
           if (this.statusMsg.length > 0) {
-            Text(this.statusMsg)
+            Text(harmonyText(this.locale, this.getUIContext(), this.statusMsg))
               .fontSize(12)
               .fontColor(this.statusIsError ? '#E84855' : '#34C759')
               .width('100%')
@@ -1958,7 +1959,7 @@ export struct HarmonyMediaSeasonDetailPage {
                     .fontColor(mpPrimaryText(this.isDark))
                     .layoutWeight(1)
                   if ((this.seasonInfo.overview || this.seriesItem.overview).length > 72) {
-                    Text(this.overviewExpanded ? '收起 ▴' : '展开 ▾')
+                    Text(this.overviewExpanded ? harmonyText(this.locale, this.getUIContext(), '收起 ▴') : harmonyText(this.locale, this.getUIContext(), '展开 ▾'))
                       .fontSize(12)
                       .fontColor(this.accentHex)
                       .onClick(() => { this.overviewExpanded = !this.overviewExpanded; })
@@ -1989,8 +1990,8 @@ export struct HarmonyMediaSeasonDetailPage {
             if (this.episodes.length > 0) {
               Text(
                 this.existingNums.length > 0
-                  ? `已入库 ${this.existingNums.length} / 共 ${this.episodes.length} 集`
-                  : `共 ${this.episodes.length} 集`
+                  ? harmonyText(this.locale, this.getUIContext(), '已入库 %@ / 共 %@ 集', this.existingNums.length, this.episodes.length)
+                  : harmonyText(this.locale, this.getUIContext(), '共 %@ 集', this.episodes.length)
               )
                 .fontSize(12)
                 .fontColor(mpSecondaryText(this.isDark))
@@ -2131,7 +2132,7 @@ export struct HarmonyMediaSeasonDetailPage {
                                 SymbolGlyph($r('sys.symbol.play_fill'))
                                   .fontSize(12)
                                   .fontColor([Color.White])
-                                Text(this.playingEpisodeNum === ep.episodeNumber ? '准备播放…' : '播放本集')
+                                Text(this.playingEpisodeNum === ep.episodeNumber ? harmonyText(this.locale, this.getUIContext(), '准备播放…') : harmonyText(this.locale, this.getUIContext(), '播放本集'))
                                   .fontSize(12)
                                   .fontWeight(FontWeight.Bold)
                                   .fontColor(Color.White)
@@ -2215,7 +2216,7 @@ export struct HarmonyMediaSeasonDetailPage {
         onDeleted: () => {
           this.isSubscribed = false;
           this.statusIsError = false;
-          this.statusMsg = `已取消${this.seasonDisplayTitle()}订阅`;
+          this.statusMsg = harmonyText(this.locale, this.getUIContext(), '已取消%@订阅', this.seasonDisplayTitle());
         }
       })
     }

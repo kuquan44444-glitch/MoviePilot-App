@@ -375,7 +375,7 @@ object LocalSmbRuntime {
                 // 根目录不再盲目回显配置共享，先做短超时校验，离线时让 UI 显示重试入口。
                 if (!probe(source)) {
                     throw LocalSmbException(
-                        "无法连接 NAS「${source.name.ifBlank { source.displayHost }}」，请检查局域网或 NAS 电源",
+                        moviePilotCoreText("无法连接 NAS「%@」，请检查局域网或 NAS 电源", source.name.ifBlank { source.displayHost }),
                     )
                 }
                 return@withContext source.shares.map { share ->
@@ -593,11 +593,11 @@ object LocalSmbRuntime {
         folderPath: String,
     ): LocalSmbBlurayResult = withContext(Dispatchers.IO) {
         try {
-            val folderName = folderPath.trimEnd('/').substringAfterLast('/').ifBlank { "该文件夹" }
+            val folderName = folderPath.trimEnd('/').substringAfterLast('/').ifBlank { moviePilotCoreText("该文件夹") }
             val rootChildren = list(source, folderPath)
             val bdmv = rootChildren.firstOrNull {
                 it.type == "dir" && it.name.equals("BDMV", ignoreCase = true)
-            } ?: return@withContext LocalSmbBlurayResult.Failure("「$folderName」不是蓝光原盘")
+            } ?: return@withContext LocalSmbBlurayResult.Failure(moviePilotCoreText("「%@」不是蓝光原盘", folderName))
             val bdmvChildren = list(source, bdmv.path)
             val playlistDir = bdmvChildren.firstOrNull {
                 it.type == "dir" && it.name.equals("PLAYLIST", ignoreCase = true)
@@ -606,13 +606,13 @@ object LocalSmbRuntime {
                 it.type == "dir" && it.name.equals("STREAM", ignoreCase = true)
             }
             if (playlistDir == null || streamDir == null) {
-                return@withContext LocalSmbBlurayResult.Failure("蓝光结构不完整：缺少 PLAYLIST 或 STREAM")
+                return@withContext LocalSmbBlurayResult.Failure(moviePilotCoreText("蓝光结构不完整：缺少 PLAYLIST 或 STREAM"))
             }
             val playlistFiles = list(source, playlistDir.path).filter {
                 it.type != "dir" && it.name.endsWith(".mpls", ignoreCase = true)
             }
             if (playlistFiles.isEmpty()) {
-                return@withContext LocalSmbBlurayResult.Failure("蓝光播放列表为空")
+                return@withContext LocalSmbBlurayResult.Failure(moviePilotCoreText("蓝光播放列表为空"))
             }
             val parsed = playlistFiles.mapNotNull { file ->
                 val bytes = readBytes(source, file.path, LOCAL_SMB_MAX_MPLS_BYTES) ?: return@mapNotNull null
@@ -628,16 +628,16 @@ object LocalSmbRuntime {
                 }
                 .associate { file -> file.name.substringBeforeLast('.').lowercase() to file.size }
             val main = BlurayPlaylistParser.pickMainPlaylist(parsed, clipSizes)
-                ?: return@withContext LocalSmbBlurayResult.Failure("无法解析蓝光播放列表")
+                ?: return@withContext LocalSmbBlurayResult.Failure(moviePilotCoreText("无法解析蓝光播放列表"))
             val clip = main.longestPlayitem
-                ?: return@withContext LocalSmbBlurayResult.Failure("蓝光播放列表里没有可播放片段")
+                ?: return@withContext LocalSmbBlurayResult.Failure(moviePilotCoreText("蓝光播放列表里没有可播放片段"))
             val target = streamFiles.firstOrNull { file ->
                 if (file.type == "dir") return@firstOrNull false
                 val extension = (file.extension ?: file.name.substringAfterLast('.', "")).lowercase()
                 extension in LOCAL_SMB_STREAM_EXTENSIONS &&
                     file.name.substringBeforeLast('.').equals(clip.clipName, ignoreCase = true)
             } ?: return@withContext LocalSmbBlurayResult.Failure(
-                "找不到蓝光正片片段 ${clip.clipName}.m2ts",
+                moviePilotCoreText("找不到蓝光正片片段 %@.m2ts", clip.clipName),
             )
             LocalSmbBlurayResult.Success(
                 target = target,
@@ -691,7 +691,7 @@ object LocalSmbRuntime {
                 if (extension !in subtitleExtensions) continue
                 val base = file.name.substringBeforeLast('.').lowercase()
                 if (directory == videoDir && base != videoBase && !base.contains(videoBase)) continue
-                val title = file.name.substringBeforeLast('.').ifBlank { "外挂字幕" }
+                val title = file.name.substringBeforeLast('.').ifBlank { moviePilotCoreText("外挂字幕") }
                 results[file.path] = LocalSubtitleFile(
                     path = file.path,
                     name = file.name,
@@ -719,13 +719,13 @@ object LocalSmbRuntime {
     }
 
     private fun friendlySmbError(error: Throwable): String = when (error) {
-        is LocalSmbException -> error.message ?: "SMB 操作失败"
-        is SmbAuthException -> "SMB 认证失败，请检查用户名、密码或域"
-        is UnknownHostException -> "找不到 NAS 地址，请检查 IP 或设备名"
-        is ConnectException -> "无法连接 NAS，请检查 IP、端口和局域网"
-        is SocketTimeoutException -> "连接 NAS 超时，请检查网络或防火墙"
-        is SmbException -> error.message?.takeIf { it.isNotBlank() } ?: "SMB 请求失败"
-        else -> error.localizedMessage?.takeIf { it.isNotBlank() } ?: "SMB 操作失败"
+        is LocalSmbException -> error.message ?: moviePilotCoreText("SMB 操作失败")
+        is SmbAuthException -> moviePilotCoreText("SMB 认证失败，请检查用户名、密码或域")
+        is UnknownHostException -> moviePilotCoreText("找不到 NAS 地址，请检查 IP 或设备名")
+        is ConnectException -> moviePilotCoreText("无法连接 NAS，请检查 IP、端口和局域网")
+        is SocketTimeoutException -> moviePilotCoreText("连接 NAS 超时，请检查网络或防火墙")
+        is SmbException -> error.message?.takeIf { it.isNotBlank() } ?: moviePilotCoreText("SMB 请求失败")
+        else -> error.localizedMessage?.takeIf { it.isNotBlank() } ?: moviePilotCoreText("SMB 操作失败")
     }
 
     /** 为 App 内 libbluray 创建本机 NAS VFS，路径相对蓝光盘根。 */

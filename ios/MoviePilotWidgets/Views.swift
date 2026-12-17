@@ -32,10 +32,10 @@ struct MoviePilotWidgetView: View {
   private var header: some View {
     HStack(spacing: 6) {
       Image(systemName: entry.content.symbol).foregroundStyle(.tint).widgetAccentable()
-      Text(entry.display.name).font(.caption.weight(.semibold)).lineLimit(1)
+      Text(L10n.text(entry.display.name)).font(.caption.weight(.semibold)).lineLimit(1)
       Spacer(minLength: 0)
       if family != .systemSmall {
-        Text(entry.display.title).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+        Text(L10n.text(entry.display.title)).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
       }
     }
   }
@@ -143,7 +143,7 @@ struct MoviePilotWidgetView: View {
           } else {
             HStack(spacing: 5) {
               Image(systemName: metric.icon.symbol).foregroundStyle(.tint).widgetAccentable()
-              Text(metric.value).font(.headline).monospacedDigit().lineLimit(1).minimumScaleFactor(
+              Text(L10n.text(metric.value)).font(.headline).monospacedDigit().lineLimit(1).minimumScaleFactor(
                 0.7)
             }.accessibilityLabel("\(metric.title) \(metric.value)")
           }
@@ -169,7 +169,7 @@ struct MoviePilotWidgetView: View {
   @ViewBuilder private var primaryMetric: some View {
     if let metric = entry.display.metrics.first {
       VStack(alignment: .leading, spacing: 2) {
-        Text(metric.value)
+        Text(L10n.text(metric.value))
           .font(
             .system(family == .systemSmall ? .largeTitle : .title2, design: .rounded).weight(
               .semibold)
@@ -178,7 +178,7 @@ struct MoviePilotWidgetView: View {
         Text(metricTitle(metric)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
       }
     } else {
-      Text(entry.display.title).font(.headline).lineLimit(1)
+      Text(L10n.text(entry.display.title)).font(.headline).lineLimit(1)
     }
   }
 
@@ -187,7 +187,7 @@ struct MoviePilotWidgetView: View {
     VStack(alignment: .leading, spacing: 2) {
       Label(metricTitle(metric), systemImage: metric.icon.symbol)
         .font(.caption2).foregroundStyle(.secondary).lineLimit(1)
-      Text(metric.value)
+      Text(L10n.text(metric.value))
         .font(family == .systemMedium ? .subheadline.weight(.semibold) : .headline)
         .lineLimit(1).minimumScaleFactor(0.65).monospacedDigit()
     }
@@ -198,7 +198,7 @@ struct MoviePilotWidgetView: View {
   private func itemView(_ item: WidgetItem) -> some View {
     VStack(alignment: .leading, spacing: 3) {
       HStack(spacing: 6) {
-        Text(item.title).font(.caption).lineLimit(1)
+        Text(L10n.text(item.title)).font(.caption).lineLimit(1)
         Spacer(minLength: 0)
         if let progress = item.progress {
           Text(progress, format: .percent.precision(.fractionLength(0)))
@@ -206,7 +206,7 @@ struct MoviePilotWidgetView: View {
         }
       }
       if let subtitle = item.subtitle, !subtitle.isEmpty {
-        Text(subtitle).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+        Text(L10n.text(subtitle)).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
       }
       if let progress = item.progress {
         ProgressView(value: progress).accessibilityLabel(L10n.text("进度"))
@@ -223,7 +223,7 @@ struct MoviePilotWidgetView: View {
         Text(date, style: .time)
       }
       if let note = entry.display.message, entry.display.updatedAt != nil {
-        Text(note).lineLimit(1)
+        Text(L10n.text(note)).lineLimit(1)
       }
     }
     .font(.caption2).foregroundStyle(.secondary)
@@ -286,7 +286,7 @@ struct MoviePilotWidgetView: View {
   private var rectangular: some View {
     VStack(alignment: .leading, spacing: 4) {
       if entry.display.metrics.isEmpty {
-        Label(entry.display.title, systemImage: entry.content.symbol)
+        Label(L10n.text(entry.display.title), systemImage: entry.content.symbol)
           .font(.caption2).foregroundStyle(.secondary).lineLimit(1)
         Text(entry.display.state == .empty ? L10n.text("暂无内容") : L10n.text("在 App 中检查小组件"))
           .font(.caption).lineLimit(2)
@@ -313,7 +313,7 @@ struct MoviePilotWidgetView: View {
           }.font(.caption2).foregroundStyle(.secondary)
         }
       } else {
-        Label(entry.display.title, systemImage: entry.content.symbol)
+        Label(L10n.text(entry.display.title), systemImage: entry.content.symbol)
           .font(.caption2).foregroundStyle(.secondary).lineLimit(1)
         Text(
           entry.display.metrics.prefix(2).map { "\($0.title) \($0.value)" }.joined(separator: " · ")
@@ -400,7 +400,7 @@ struct MoviePilotNowPlayingWidgetView: View {
         .buttonStyle(.plain)
       }
       Spacer(minLength: 0)
-      Text(entry.snapshot.title)
+      Text(L10n.text(entry.snapshot.title))
         .font(.subheadline.weight(.semibold))
         .lineLimit(1)
       Text(
@@ -423,7 +423,7 @@ struct MoviePilotNowPlayingWidgetView: View {
       artworkThumb(size: 78, radius: 16)
       VStack(alignment: .leading, spacing: 5) {
         HStack(spacing: 6) {
-          Text(entry.snapshot.title)
+          Text(L10n.text(entry.snapshot.title))
             .font(.subheadline.weight(.semibold))
             .lineLimit(1)
           Spacer(minLength: 0)
@@ -434,7 +434,7 @@ struct MoviePilotNowPlayingWidgetView: View {
               .lineLimit(1)
           }
         }
-        Text(subtitleLine)
+        Text(L10n.text(subtitleLine))
           .font(.caption2)
           .foregroundStyle(.secondary)
           .lineLimit(1)
@@ -461,10 +461,10 @@ struct MoviePilotNowPlayingWidgetView: View {
               .foregroundStyle(.tint)
               .lineLimit(1)
           }
-          Text(entry.snapshot.title)
+          Text(L10n.text(entry.snapshot.title))
             .font(.headline.weight(.bold))
             .lineLimit(2)
-          Text(subtitleLine)
+          Text(L10n.text(subtitleLine))
             .font(.caption)
             .foregroundStyle(.secondary)
             .lineLimit(1)
@@ -497,7 +497,7 @@ struct MoviePilotNowPlayingWidgetView: View {
             .foregroundStyle(.secondary)
         } else {
           ForEach(Array(lines.prefix(4).enumerated()), id: \.offset) { idx, line in
-            Text(line)
+            Text(L10n.text(line))
               .font(idx == 0 ? .subheadline.weight(.semibold) : .caption)
               .foregroundStyle(idx == 0 ? .primary : .secondary)
               .lineLimit(1)
@@ -750,18 +750,18 @@ struct MoviePilotPluginWidgetView: View {
                 if visibleMetrics.indices.contains(row + col) {
                   let m = visibleMetrics[row + col]
                   VStack(alignment: .leading, spacing: 2) {
-                    Text(m.label)
+                    Text(L10n.text(m.label))
                       .font(.caption2)
                       .foregroundStyle(.secondary)
                       .lineLimit(1)
-                    Text(m.value)
+                    Text(L10n.text(m.value))
                       .font(family == .systemMedium ? .subheadline.weight(.semibold) : .headline)
                       .foregroundStyle(PluginWidgetTonePalette.foreground(m.tone))
                       .monospacedDigit()
                       .lineLimit(1)
                       .minimumScaleFactor(0.7)
                     if family == .systemLarge, let sub = m.subValue, !sub.isEmpty {
-                      Text(sub)
+                      Text(L10n.text(sub))
                         .font(.system(size: 10))
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
@@ -802,7 +802,7 @@ struct MoviePilotPluginWidgetView: View {
   private func presetListRow(_ item: PluginWidgetListItem) -> some View {
     VStack(alignment: .leading, spacing: 2) {
       HStack(spacing: 6) {
-        Text(item.title)
+        Text(L10n.text(item.title))
           .font(.caption.weight(.medium))
           .lineLimit(1)
         Spacer(minLength: 0)
@@ -820,7 +820,7 @@ struct MoviePilotPluginWidgetView: View {
         }
       }
       if family != .systemSmall, let subtitle = item.subtitle, !subtitle.isEmpty {
-        Text(subtitle)
+        Text(L10n.text(subtitle))
           .font(.caption2)
           .foregroundStyle(.secondary)
           .lineLimit(1)
@@ -847,7 +847,7 @@ struct MoviePilotPluginWidgetView: View {
       #endif
       VStack(alignment: .leading, spacing: 4) {
         if let sub = snapshot.subtitle, !sub.isEmpty {
-          Text(sub)
+          Text(L10n.text(sub))
             .font(.caption)
             .foregroundStyle(.secondary)
             .lineLimit(family == .systemLarge ? 3 : 2)
@@ -871,7 +871,7 @@ struct MoviePilotPluginWidgetView: View {
   private func presetNowPlayingView(_ snapshot: PluginWidgetSnapshot) -> some View {
     VStack(alignment: .leading, spacing: 5) {
       if let sub = snapshot.subtitle, !sub.isEmpty {
-        Text(sub)
+        Text(L10n.text(sub))
           .font(.subheadline.weight(.semibold))
           .lineLimit(1)
       }
@@ -886,7 +886,7 @@ struct MoviePilotPluginWidgetView: View {
   private func presetLaunchView(_ snapshot: PluginWidgetSnapshot) -> some View {
     VStack(alignment: .leading, spacing: 4) {
       if let sub = snapshot.subtitle, !sub.isEmpty {
-        Text(sub)
+        Text(L10n.text(sub))
           .font(.caption)
           .foregroundStyle(.secondary)
           .lineLimit(family == .systemSmall ? 2 : 3)
@@ -982,7 +982,7 @@ struct PluginWidgetCustomNodeView: View {
     case "metric":
       VStack(alignment: .leading, spacing: 2) {
         if let label = node.label, !label.isEmpty {
-          Text(label)
+          Text(L10n.text(label))
             .font(.caption2)
             .foregroundStyle(.secondary)
             .lineLimit(1)
@@ -994,7 +994,7 @@ struct PluginWidgetCustomNodeView: View {
           .lineLimit(1)
           .minimumScaleFactor(0.7)
         if let sub = node.subValue, !sub.isEmpty {
-          Text(sub)
+          Text(L10n.text(sub))
             .font(.system(size: 10))
             .foregroundStyle(.secondary)
             .lineLimit(1)
@@ -1007,11 +1007,11 @@ struct PluginWidgetCustomNodeView: View {
         if node.label != nil || node.valueText != nil {
           HStack {
             if let label = node.label {
-              Text(label).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+              Text(L10n.text(label)).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 0)
             if let valueText = node.valueText {
-              Text(valueText).font(.caption2).foregroundStyle(.secondary).monospacedDigit()
+              Text(L10n.text(valueText)).font(.caption2).foregroundStyle(.secondary).monospacedDigit()
                 .lineLimit(1)
             }
           }
@@ -1100,7 +1100,7 @@ struct PluginWidgetCustomNodeView: View {
   }
 
   private func buttonLabel(title: String, isFilled: Bool) -> some View {
-    Text(title)
+    Text(L10n.text(title))
       .font(.caption2.weight(.semibold))
       .foregroundStyle(
         isFilled ? Color.white : PluginWidgetTonePalette.badgeForeground(node.tone)

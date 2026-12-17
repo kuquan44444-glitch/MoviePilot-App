@@ -796,7 +796,7 @@ class NativeHttpTransport(
                         val errorBody = response.body?.string().orEmpty()
                         val decision = notifyAuthDecision(onAuthFailure, response.code, errorBody, response.request)
                         throw IllegalStateException(
-                            if (decision == "logout") "登录状态已过期" else "SSE 流式连接失败 (HTTP ${response.code})",
+                            if (decision == "logout") moviePilotCoreText("登录状态已过期") else moviePilotCoreText("SSE 流式连接失败 (HTTP %@)", response.code),
                         )
                     }
                     if (requireEventStream && response.header("Content-Type")

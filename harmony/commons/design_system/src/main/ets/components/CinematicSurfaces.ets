@@ -540,13 +540,13 @@ export struct HarmonyPageHeader {
         }
 
         Column({ space: 2 }) {
-          Text(this.title)
+          Text(harmonyText(this.locale, this.getUIContext(), this.title))
             .fontSize(this.isCompact() ? 22 : 28)
             .fontWeight(FontWeight.Bold)
             .fontColor(mpPrimaryText(this.isDark))
             .maxLines(1)
           if (this.subtitle.length > 0) {
-            Text(this.subtitle)
+            Text(harmonyText(this.locale, this.getUIContext(), this.subtitle))
               .fontSize(12)
               .fontColor(mpSecondaryText(this.isDark))
               .maxLines(1)
@@ -1792,6 +1792,7 @@ export struct FloatingAiMascotButton {
 /** 通用自适应状态角标（底色随标签色调自动派生）。 */
 @Component
 export struct NativeAdaptiveBadge {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @Prop text: string = '';
@@ -1803,7 +1804,7 @@ export struct NativeAdaptiveBadge {
   }
 
   build() {
-    Text(this.text)
+    Text(harmonyText(this.locale, this.getUIContext(), this.text))
       .fontSize(11)
       .fontWeight(FontWeight.Medium)
       .fontColor(this.filled ? Color.White : this.resolvedTint())

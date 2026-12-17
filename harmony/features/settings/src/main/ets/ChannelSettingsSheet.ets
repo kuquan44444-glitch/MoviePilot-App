@@ -12,7 +12,8 @@ import {
   MpNotificationRuleAccount,
   MpNotificationSendTime,
   MpNotificationSwitchItem,
-  isMpConflictError
+  isMpConflictError,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import {
   CinematicPanel,
@@ -279,7 +280,7 @@ export struct ChannelSettingsSheet {
           this.stopClawBotPolling();
           this.viewMode = 'list';
           this.feedbackErr = true;
-          this.feedback = '连接已变化，请重新打开';
+          this.feedback = harmonyText(this.locale, this.getUIContext(), '连接已变化，请重新打开');
           return false;
         }
       }
@@ -287,7 +288,7 @@ export struct ChannelSettingsSheet {
     } catch (error) {
       if (!this.disposed) {
         this.feedbackErr = true;
-        this.feedback = (error as Error).message || '加载通知渠道设置失败';
+        this.feedback = (error as Error).message || harmonyText(this.locale, this.getUIContext(), '加载通知渠道设置失败');
       }
       return false;
     } finally {
@@ -301,7 +302,7 @@ export struct ChannelSettingsSheet {
     this.feedbackErr = true;
     const msg = (error as Error).message || fallback;
     if (isMpConflictError(error)) {
-      this.feedback = this.viewMode === 'editor' ? '配置已变化，草稿已保留，请返回后重新打开核对' : msg;
+      this.feedback = this.viewMode === 'editor' ? moviePilotCoreText('配置已变化，草稿已保留，请返回后重新打开核对') : msg;
       await this.reloadSettings(false);
     } else { this.feedback = msg; }
   }
@@ -360,7 +361,7 @@ export struct ChannelSettingsSheet {
     const name = this.createName.trim();
     if (provider.length === 0 || name.length === 0) {
       this.feedbackErr = true;
-      this.feedback = '请填写连接名称与渠道类型';
+      this.feedback = harmonyText(this.locale, this.getUIContext(), '请填写连接名称与渠道类型');
       return;
     }
     this.busy = true;
@@ -372,10 +373,10 @@ export struct ChannelSettingsSheet {
       await this.reloadSettings(false);
       if (this.disposed) { return; }
       this.feedbackErr = false;
-      this.feedback = `已创建连接「${created.name}」`;
+      this.feedback = harmonyText(this.locale, this.getUIContext(), '已创建连接「%@」', created.name);
       this.openConnectionEditor(created);
     } catch (error) {
-      await this.handleMutationError(error as Object, '创建连接失败');
+      await this.handleMutationError(error as Object, harmonyText(this.locale, this.getUIContext(), '创建连接失败'));
     } finally {
       this.busy = false;
     }
@@ -480,7 +481,7 @@ export struct ChannelSettingsSheet {
     } catch (error) {
       if (this.active() && generation === this.formGeneration) {
         this.feedbackErr = true;
-        this.feedback = (error as Error).message || '读取连接表单失败';
+        this.feedback = (error as Error).message || harmonyText(this.locale, this.getUIContext(), '读取连接表单失败');
       }
     } finally {
       if (!this.disposed && generation === this.formGeneration) { this.connLoading = false; }
@@ -521,10 +522,10 @@ export struct ChannelSettingsSheet {
       if (!this.connReady) { return; }
       if (!this.disposed) {
         this.feedbackErr = false;
-        this.feedback = `已保存连接「${updated.name}」`;
+        this.feedback = harmonyText(this.locale, this.getUIContext(), '已保存连接「%@」', updated.name);
       }
     } catch (error) {
-      await this.handleMutationError(error as Object, '保存连接配置失败');
+      await this.handleMutationError(error as Object, harmonyText(this.locale, this.getUIContext(), '保存连接配置失败'));
     } finally {
       this.busy = false;
     }
@@ -555,14 +556,14 @@ export struct ChannelSettingsSheet {
       if (!this.disposed) {
         if (!res.success || (res.connection && res.connection.credentialStatus === 'verification_required')) {
           this.feedbackErr = true;
-          this.feedback = res.message || '平台身份待核验，连接已暂停，请核对新凭据后重试';
+          this.feedback = res.message || harmonyText(this.locale, this.getUIContext(), '平台身份待核验，连接已暂停，请核对新凭据后重试');
         } else {
           this.feedbackErr = false;
-          this.feedback = res.message || '凭据核验并轮换成功';
+          this.feedback = res.message || harmonyText(this.locale, this.getUIContext(), '凭据核验并轮换成功');
         }
       }
     } catch (error) {
-      await this.handleMutationError(error as Object, '凭据轮换失败');
+      await this.handleMutationError(error as Object, harmonyText(this.locale, this.getUIContext(), '凭据轮换失败'));
     } finally {
       this.connRotating = false;
     }
@@ -578,10 +579,10 @@ export struct ChannelSettingsSheet {
     try {
       const res = await MoviePilotRepository.shared().rotateAppPushInstance(conn.name);
       this.feedbackErr = !res.success;
-      this.feedback = res.message || (res.success ? '已轮换 App 推送实例凭据' : '轮换实例凭据失败');
+      this.feedback = res.message || (res.success ? harmonyText(this.locale, this.getUIContext(), '已轮换 App 推送实例凭据') : harmonyText(this.locale, this.getUIContext(), '轮换实例凭据失败'));
     } catch (error) {
       this.feedbackErr = true;
-      this.feedback = (error as Error).message || '轮换实例凭据失败';
+      this.feedback = (error as Error).message || harmonyText(this.locale, this.getUIContext(), '轮换实例凭据失败');
     } finally {
       this.busy = false;
     }
@@ -607,7 +608,7 @@ export struct ChannelSettingsSheet {
     } catch (error) {
       if (!this.disposed && gen === this.clawGen) {
         this.feedbackErr = true;
-        this.feedback = (error as Error).message || '查询微信客服登录状态失败';
+        this.feedback = (error as Error).message || harmonyText(this.locale, this.getUIContext(), '查询微信客服登录状态失败');
       }
     } finally {
       if (!this.disposed && gen === this.clawGen) { this.clawLoading = false; }
@@ -627,7 +628,7 @@ export struct ChannelSettingsSheet {
       const st = this.clawQrStatus.toLowerCase();
       if (this.clawConnected) {
         this.feedbackErr = false;
-        this.feedback = '微信客服已成功连接';
+        this.feedback = harmonyText(this.locale, this.getUIContext(), '微信客服已成功连接');
         this.stopClawBotPolling();
       } else if (st === 'waiting' || st === 'scanned') {
         this.clawPollTimer = setTimeout(() => { this.pollClawBotStatus(gen, connectionId); }, 3000);
@@ -662,13 +663,13 @@ export struct ChannelSettingsSheet {
       if (this.disposed || gen !== this.clawGen) { return; }
       this.applyClawBotData(res.data);
       this.feedbackErr = !res.success;
-      this.feedback = res.message || (action === 'logout' ? '已退出微信客服登录' : '已刷新登录二维码');
+      this.feedback = res.message || (action === 'logout' ? moviePilotCoreText('已退出微信客服登录') : moviePilotCoreText('已刷新登录二维码'));
       if (!this.clawConnected && this.clawQrContent.length > 0) {
         this.clawPollTimer = setTimeout(() => { this.pollClawBotStatus(gen, conn.id); }, 3000);
       }
     } catch (error) {
       this.feedbackErr = true;
-      this.feedback = (error as Error).message || '操作失败';
+      this.feedback = (error as Error).message || harmonyText(this.locale, this.getUIContext(), '操作失败');
     } finally {
       this.clawLoading = false;
     }
@@ -690,7 +691,7 @@ export struct ChannelSettingsSheet {
       await MoviePilotRepository.shared().reorderChannelCards('notification', nextOrder, expectedOrder);
       await this.reloadSettings(false);
     } catch (error) {
-      await this.handleMutationError(error as Object, '调整排序失败');
+      await this.handleMutationError(error as Object, harmonyText(this.locale, this.getUIContext(), '调整排序失败'));
     } finally {
       this.busy = false;
     }
@@ -704,12 +705,12 @@ export struct ChannelSettingsSheet {
     try {
       const refs = await MoviePilotRepository.shared().fetchChannelConnectionReferences(conn.id);
       if (refs.memberCount > 0 || refs.taskCount > 0) {
-        refText = `\n关联记录：${refs.memberCount} 个渠道成员，${refs.taskCount} 条历史任务（历史记录将保留，但此连接将停止收发）。`;
+        refText = moviePilotCoreText('\n关联记录：%@ 个渠道成员，%@ 条历史任务（历史记录将保留，但此连接将停止收发）。', refs.memberCount, refs.taskCount);
       }
     } catch (error) {
       this.busy = false;
       this.feedbackErr = true;
-      this.feedback = (error as Error).message || '读取连接引用信息失败';
+      this.feedback = (error as Error).message || harmonyText(this.locale, this.getUIContext(), '读取连接引用信息失败');
       return;
     }
     this.busy = false;
@@ -735,10 +736,10 @@ export struct ChannelSettingsSheet {
             this.viewMode = 'list';
             this.selectedId = '';
             this.feedbackErr = false;
-            this.feedback = `已删除连接「${conn.name}」`;
+            this.feedback = harmonyText(this.locale, this.getUIContext(), '已删除连接「%@」', conn.name);
             await this.reloadSettings(false);
           }).catch(async (error: Error) => {
-            await this.handleMutationError(error, '删除连接失败');
+            await this.handleMutationError(error, harmonyText(this.locale, this.getUIContext(), '删除连接失败'));
           }).finally(() => {
             this.busy = false;
           });
@@ -761,7 +762,7 @@ export struct ChannelSettingsSheet {
     this.notifRuleEditIdx = idx;
     if (idx >= 0 && idx < this.notifRules.length) {
       const r = this.notifRules[idx];
-      this.draftRuleName = r.name || `规则 ${idx + 1}`;
+      this.draftRuleName = r.name || moviePilotCoreText('规则 %@', idx + 1);
       this.draftRuleEnabled = r.enabled;
       this.draftRuleKind = r.kind;
       this.draftRuleTarget = r.target ?? '';
@@ -774,13 +775,13 @@ export struct ChannelSettingsSheet {
       this.draftRuleEndTime = r.sendTime ? r.sendTime.end : '23:59';
     } else {
       const defaultKind = kinds.length > 0 ? kinds[0] : 'bound';
-      this.draftRuleName = `规则 ${this.notifRules.length + 1}`;
+      this.draftRuleName = moviePilotCoreText('规则 %@', this.notifRules.length + 1);
       this.draftRuleEnabled = true;
       this.draftRuleKind = defaultKind;
       this.draftRuleTarget = '';
       this.draftRuleThreadId = '';
       this.draftRuleAudiences = defaultKind === 'all' ? ['all'] : [];
-      this.draftRuleMsgTypes = ['资源下载', '整理入库', '订阅'];
+      this.draftRuleMsgTypes = [harmonyText(this.locale, this.getUIContext(), '资源下载'), harmonyText(this.locale, this.getUIContext(), '整理入库'), harmonyText(this.locale, this.getUIContext(), '订阅')];
       this.draftRuleFallbackOnly = false;
       this.draftRuleUseSendTime = false;
       this.draftRuleStartTime = '00:00';
@@ -820,7 +821,7 @@ export struct ChannelSettingsSheet {
     const caps = this.currentCapabilities();
     if (!isNotificationRuleValid(rule, this.allowedTargetKinds(), caps !== null && caps.threadId)) {
       this.feedbackErr = true;
-      this.feedback = '请完善规则名称、消息类型、目标地址与有效时间格式（HH:MM）';
+      this.feedback = harmonyText(this.locale, this.getUIContext(), '请完善规则名称、消息类型、目标地址与有效时间格式（HH:MM）');
       return;
     }
     const next = this.notifRules.slice();
@@ -859,10 +860,10 @@ export struct ChannelSettingsSheet {
       if (this.currentNotificationRoute()?.revision !== updated.revision) { throw new Error(harmonyText(this.locale, this.getUIContext(), '渠道已变化，请重新打开核对')); }
       if (!this.disposed) {
         this.feedbackErr = false;
-        this.feedback = '已保存通知投递设置';
+        this.feedback = harmonyText(this.locale, this.getUIContext(), '已保存通知投递设置');
       }
     } catch (error) {
-      await this.handleMutationError(error as Object, '保存通知投递设置失败');
+      await this.handleMutationError(error as Object, harmonyText(this.locale, this.getUIContext(), '保存通知投递设置失败'));
     } finally {
       this.busy = false;
     }
@@ -916,13 +917,13 @@ export struct ChannelSettingsSheet {
     const isPrivate = this.draftInterKind === 'private';
     if (!isPrivate && this.draftInterTarget.trim().length === 0) {
       this.feedbackErr = true;
-      this.feedback = '用户或群组规则必须填写平台 ID';
+      this.feedback = harmonyText(this.locale, this.getUIContext(), '用户或群组规则必须填写平台 ID');
       return;
     }
     if (this.interRuleEditorMode === 'admission') {
       if (this.draftInterScopes.length === 0) {
         this.feedbackErr = true;
-        this.feedback = '请至少选择一项授权能力范围';
+        this.feedback = harmonyText(this.locale, this.getUIContext(), '请至少选择一项授权能力范围');
         return;
       }
       const item: MpAdmissionRule = {
@@ -1019,10 +1020,10 @@ export struct ChannelSettingsSheet {
       if (this.currentInteractionPolicy()?.revision !== updated.revision) { throw new Error(harmonyText(this.locale, this.getUIContext(), '渠道已变化，请重新打开核对')); }
       if (!this.disposed) {
         this.feedbackErr = false;
-        this.feedback = '已保存交互管理设置';
+        this.feedback = harmonyText(this.locale, this.getUIContext(), '已保存交互管理设置');
       }
     } catch (error) {
-      await this.handleMutationError(error as Object, '保存交互管理设置失败');
+      await this.handleMutationError(error as Object, harmonyText(this.locale, this.getUIContext(), '保存交互管理设置失败'));
     } finally {
       this.busy = false;
     }
@@ -1052,7 +1053,7 @@ export struct ChannelSettingsSheet {
     } catch {
       if (this.disposed || service !== this.globalSession) { return; }
       this.feedbackErr = true;
-      this.feedback = '读取全局通知设置失败';
+      this.feedback = harmonyText(this.locale, this.getUIContext(), '读取全局通知设置失败');
     } finally {
       if (service === this.globalSession) { this.globalLoading = false; }
     }
@@ -1124,10 +1125,10 @@ export struct ChannelSettingsSheet {
       await service.save(this.globalSwitches, this.globalWindows);
       if (!this.active() || service !== this.globalSession) { return; }
       this.globalWindows = service.time();
-      this.feedback = '已保存全局通知设置';
+      this.feedback = harmonyText(this.locale, this.getUIContext(), '已保存全局通知设置');
     } catch (error) {
       this.feedbackErr = true;
-      this.feedback = (error as Error).message || '保存全局通知设置失败';
+      this.feedback = (error as Error).message || harmonyText(this.locale, this.getUIContext(), '保存全局通知设置失败');
     } finally {
       if (!this.disposed) {
         this.globalSaving = false;
@@ -1156,15 +1157,15 @@ export struct ChannelSettingsSheet {
       return conn ? conn.name : harmonyText(this.locale, this.getUIContext(), '编辑渠道');
     }
     const count = this.settings ? this.settings.connections.length : 0;
-    return count > 0 ? `通知渠道 (${count})` : '通知渠道';
+    return count > 0 ? moviePilotCoreText('通知渠道 (%@)', count) : moviePilotCoreText('通知渠道');
   }
 
   /** 显示当前子页操作名称。 */
   private headerActionText(): string {
     if (this.viewMode === 'list') { return harmonyText(this.locale, this.getUIContext(), '新增连接'); }
-    if (this.viewMode === 'create') { return this.busy ? '创建中' : '创建'; }
-    if (this.viewMode === 'global') { return this.globalSaving ? '保存中' : '保存'; }
-    return this.busy ? '保存中' : '保存';
+    if (this.viewMode === 'create') { return this.busy ? moviePilotCoreText('创建中') : moviePilotCoreText('创建'); }
+    if (this.viewMode === 'global') { return this.globalSaving ? moviePilotCoreText('保存中') : moviePilotCoreText('保存'); }
+    return this.busy ? moviePilotCoreText('保存中') : moviePilotCoreText('保存');
   }
 
   /** 阻止加载中、未应用规则或空表单的保存。 */
@@ -1195,7 +1196,7 @@ export struct ChannelSettingsSheet {
     Column({ space: 12 }) {
       HarmonySheetHeader({
         title: this.headerTitle(),
-        cancelText: this.viewMode === 'list' ? '关闭' : '返回',
+        cancelText: this.viewMode === 'list' ? harmonyText(this.locale, this.getUIContext(), '关闭') : harmonyText(this.locale, this.getUIContext(), '返回'),
         actionText: this.headerActionText(),
         actionEnabled: this.headerActionEnabled(),
         onCancel: () => {
@@ -1231,7 +1232,7 @@ export struct ChannelSettingsSheet {
       })
 
       if (this.feedback.length > 0) {
-        Text(this.feedback)
+        Text(harmonyText(this.locale, this.getUIContext(), this.feedback))
           .fontSize(12.5)
           .fontColor(this.feedbackErr ? '#E84855' : '#34C759')
           .width('100%')
@@ -1320,8 +1321,8 @@ export struct ChannelSettingsSheet {
                   Text(conn.name).fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).maxLines(1)
                   NativeAdaptiveBadge({
                     text: conn.credentialStatus === 'verification_required'
-                      ? '待核验'
-                      : (conn.enabled ? '已启用' : '已停用'),
+                      ? harmonyText(this.locale, this.getUIContext(), '待核验')
+                      : (conn.enabled ? moviePilotCoreText('已启用') : moviePilotCoreText('已停用')),
                     tintHex: conn.credentialStatus === 'verification_required'
                       ? '#E84855'
                       : (conn.enabled ? '#34C759' : '#8E8E93')
@@ -1362,17 +1363,17 @@ export struct ChannelSettingsSheet {
                 NativeAdaptiveBadge({
                   text: this.routeForId(conn.id)!.enabled
                     ? (this.routeForId(conn.id)!.rules !== null
-                      ? `通知开 · ${this.routeForId(conn.id)!.rules!.length} 条规则`
-                      : `通知开 · ${this.routeForId(conn.id)!.messageTypes.length} 类`)
-                    : '通知关闭',
+                      ? moviePilotCoreText('通知开 · %@ 条规则', this.routeForId(conn.id)!.rules!.length)
+                      : moviePilotCoreText('通知开 · %@ 类', this.routeForId(conn.id)!.messageTypes.length))
+                    : harmonyText(this.locale, this.getUIContext(), '通知关闭'),
                   tintHex: this.routeForId(conn.id)!.enabled ? '#34C759' : '#8E8E93'
                 })
               }
               if (this.interactionForId(conn.id) !== null) {
                 NativeAdaptiveBadge({
                   text: this.interactionForId(conn.id)!.enabled
-                    ? `交互开 · ${admissionModeLabel(this.interactionForId(conn.id)!.admission)}`
-                    : '交互关闭',
+                    ? harmonyText(this.locale, this.getUIContext(), '交互开 · %@', admissionModeLabel(this.interactionForId(conn.id)!.admission))
+                    : harmonyText(this.locale, this.getUIContext(), '交互关闭'),
                   tintHex: this.interactionForId(conn.id)!.enabled ? '#5AC8FA' : '#8E8E93'
                 })
               }
@@ -1519,8 +1520,8 @@ export struct ChannelSettingsSheet {
                   Row({ space: 8 }) {
                     Text(harmonyText(this.locale, this.getUIContext(), spec.label)).fontSize(14).fontColor(mpSecondaryText(this.isDark)).layoutWeight(1)
                     Text(spec.secret
-                      ? '已锁定（通过凭据轮换修改）'
-                      : (this.readMapString(this.connValues, spec.key) || '已锁定'))
+                      ? harmonyText(this.locale, this.getUIContext(), '已锁定（通过凭据轮换修改）')
+                      : (this.readMapString(this.connValues, spec.key) || moviePilotCoreText('已锁定')))
                       .fontSize(13).fontColor(mpSecondaryText(this.isDark)).maxLines(1)
                   }.width('100%').padding({ left: 16, right: 16, top: 14, bottom: 14 })
                 } else if (spec.isBoolean) {
@@ -1551,7 +1552,7 @@ export struct ChannelSettingsSheet {
           HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '专用回调令牌（Inbound Token）') })
           CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
             HarmonyFormInputRow({
-              label: this.currentConnection()!.inboundTokenConfigured ? '更新回调令牌' : '设置回调令牌',
+              label: this.currentConnection()!.inboundTokenConfigured ? harmonyText(this.locale, this.getUIContext(), '更新回调令牌') : harmonyText(this.locale, this.getUIContext(), '设置回调令牌'),
               value: this.connInboundToken,
               placeholder: harmonyText(this.locale, this.getUIContext(), '32-256 位随机密钥（留空保留现有配置）'),
               isPassword: true,
@@ -1571,7 +1572,7 @@ export struct ChannelSettingsSheet {
                 isPassword: true,
                 onChange: (v: string) => { this.connRotateSecret = v; }
               })
-              Button(this.connRotating ? '核验轮换中…' : '核验并轮换凭据')
+              Button(this.connRotating ? harmonyText(this.locale, this.getUIContext(), '核验轮换中…') : harmonyText(this.locale, this.getUIContext(), '核验并轮换凭据'))
                 .width('100%').height(40).borderRadius(20)
                 .backgroundColor(HarmonyAppearanceStore.withAlpha(this.accentHex, this.isDark ? '2C' : '18'))
                 .fontColor(this.accentHex).fontWeight(FontWeight.Bold)
@@ -1599,7 +1600,7 @@ export struct ChannelSettingsSheet {
               Row({ space: 8 }) {
                 Text(harmonyText(this.locale, this.getUIContext(), '连接状态')).fontSize(14).fontColor(mpSecondaryText(this.isDark)).layoutWeight(1)
                 NativeAdaptiveBadge({
-                  text: this.clawConnected ? `已连接${this.clawAccountId ? ' · ' + this.clawAccountId : ''}` : (this.clawQrStatus || '未登录'),
+                  text: this.clawConnected ? harmonyText(this.locale, this.getUIContext(), '已连接%@', this.clawAccountId ? ' · ' + this.clawAccountId : '') : (this.clawQrStatus || harmonyText(this.locale, this.getUIContext(), '未登录')),
                   tintHex: this.clawConnected ? '#34C759' : '#F29B38'
                 })
               }.width('100%')
@@ -1615,7 +1616,7 @@ export struct ChannelSettingsSheet {
               }
 
               Row({ space: 10 }) {
-                Button(this.clawLoading ? '处理中…' : '刷新二维码')
+                Button(this.clawLoading ? harmonyText(this.locale, this.getUIContext(), '处理中…') : harmonyText(this.locale, this.getUIContext(), '刷新二维码'))
                   .layoutWeight(1).height(38).borderRadius(19)
                   .backgroundColor(HarmonyAppearanceStore.withAlpha(this.accentHex, this.isDark ? '2C' : '18'))
                   .fontColor(this.accentHex).fontSize(13).fontWeight(FontWeight.Medium)
@@ -1672,10 +1673,10 @@ export struct ChannelSettingsSheet {
             Row({ space: 8 }) {
               Column({ space: 4 }) {
                 Row({ space: 6 }) {
-                  Text(rule.name || `规则 ${rIdx + 1}`)
+                  Text(rule.name || harmonyText(this.locale, this.getUIContext(), '规则 %@', rIdx + 1))
                     .fontSize(14.5).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
                   NativeAdaptiveBadge({
-                    text: rule.enabled ? notificationTargetKindLabel(rule.kind) : '已停用',
+                    text: rule.enabled ? notificationTargetKindLabel(rule.kind) : harmonyText(this.locale, this.getUIContext(), '已停用'),
                     tintHex: rule.enabled ? '#34C759' : '#8E8E93'
                   })
                 }
@@ -1701,7 +1702,7 @@ export struct ChannelSettingsSheet {
       Row() {
         HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '启用消息类型（已选 %@ 项）', `${this.notifMessageTypes.length}`) })
         Blank()
-        Text(this.allMessagesSelected() ? '清空' : '全选')
+        Text(this.allMessagesSelected() ? harmonyText(this.locale, this.getUIContext(), '清空') : harmonyText(this.locale, this.getUIContext(), '全选'))
           .fontSize(12.5).fontColor(this.accentHex)
           .onClick(() => {
             const avail = CHANNEL_MESSAGE_TYPES.filter((t: string) => this.resourceSearchEnable || t !== '站点');
@@ -1727,7 +1728,7 @@ export struct ChannelSettingsSheet {
   private buildNotifRuleForm() {
     CinematicPanel({ panelPadding: 14, cornerRadius: 18 }) {
       Column({ space: 12 }) {
-        Text(this.notifRuleEditIdx >= 0 ? '编辑投递规则' : '新增投递规则')
+        Text(this.notifRuleEditIdx >= 0 ? harmonyText(this.locale, this.getUIContext(), '编辑投递规则') : harmonyText(this.locale, this.getUIContext(), '新增投递规则'))
           .fontSize(14.5).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).width('100%')
         HarmonyFormInputRow({
           label: harmonyText(this.locale, this.getUIContext(), '规则名称'),
@@ -1771,7 +1772,7 @@ export struct ChannelSettingsSheet {
             }.width('100%')
           } else {
             HarmonyFormInputRow({
-              label: this.draftRuleKind === 'conversation' ? '群组/会话 ID' : '目标用户/账号 ID',
+              label: this.draftRuleKind === 'conversation' ? harmonyText(this.locale, this.getUIContext(), '群组/会话 ID') : harmonyText(this.locale, this.getUIContext(), '目标用户/账号 ID'),
               value: this.draftRuleTarget,
               placeholder: harmonyText(this.locale, this.getUIContext(), '输入精确平台 ID'),
               onChange: (v: string) => { this.draftRuleTarget = v; }
@@ -1992,7 +1993,7 @@ export struct ChannelSettingsSheet {
         }.width('100%')
         if (this.draftInterKind !== 'private') {
           HarmonyFormInputRow({
-            label: this.draftInterKind === 'group' ? '群组 ID' : '用户 ID',
+            label: this.draftInterKind === 'group' ? harmonyText(this.locale, this.getUIContext(), '群组 ID') : harmonyText(this.locale, this.getUIContext(), '用户 ID'),
             value: this.draftInterTarget,
             placeholder: harmonyText(this.locale, this.getUIContext(), '输入精确平台 ID'),
             onChange: (v: string) => { this.draftInterTarget = v; }

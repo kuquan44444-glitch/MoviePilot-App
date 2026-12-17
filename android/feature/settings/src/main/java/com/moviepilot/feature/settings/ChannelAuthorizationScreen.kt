@@ -1,5 +1,6 @@
 package com.moviepilot.feature.settings
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -203,7 +204,7 @@ fun ChannelAuthorizationScreen(
             if (isAdmin) {
                 ExpressiveHeaderActionButton(
                     icon = Icons.Rounded.Checklist,
-                    contentDescription = if (selectionMode) "退出批量选择" else "批量管理",
+                    contentDescription = if (selectionMode) moviePilotCoreText("退出批量选择") else moviePilotCoreText("批量管理"),
                     onClick = {
                         selectionMode = !selectionMode
                         if (!selectionMode) selectedIds = emptySet()
@@ -261,7 +262,7 @@ fun ChannelAuthorizationScreen(
                         if (activeCode != null) {
                             val mm = remainingSeconds / 60
                             val ss = remainingSeconds % 60
-                            val commandText = activeCode.commandHint.ifBlank { "绑定账号 ${activeCode.code}" }
+                            val commandText = activeCode.commandHint.ifBlank { moviePilotCoreText("绑定账号 %@", activeCode.code) }
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -280,7 +281,7 @@ fun ChannelAuthorizationScreen(
                                     fontFamily = FontFamily.Monospace,
                                 )
                                 NativeAdaptiveBadge(
-                                    text = String.format("有效期剩余 %02d:%02d", mm, ss),
+                                    text = String.format(moviePilotCoreText("有效期剩余 %02d:%02d"), mm, ss),
                                     tint = if (remainingSeconds <= 60) colors.warning else colors.success,
                                 )
                                 Text(
@@ -328,7 +329,7 @@ fun ChannelAuthorizationScreen(
                                             remainingSeconds = dto.expiresInSeconds
                                         }
                                         .onFailure { e ->
-                                            codeError = e.message ?: "生成绑定码失败"
+                                            codeError = e.message ?: moviePilotText("生成绑定码失败")
                                         }
                                     isGenerating = false
                                 }
@@ -342,7 +343,7 @@ fun ChannelAuthorizationScreen(
                                 Spacer(Modifier.width(8.dp))
                             }
                             Text(
-                                if (isGenerating) "正在生成…" else if (activeCode != null) "重新生成绑定码" else "生成 5 分钟绑定码",
+                                if (isGenerating) moviePilotText("正在生成…") else if (activeCode != null) moviePilotText("重新生成绑定码") else moviePilotText("生成 5 分钟绑定码"),
                                 fontWeight = FontWeight.Bold,
                             )
                         }
@@ -405,7 +406,7 @@ fun ChannelAuthorizationScreen(
                                             modifier = Modifier.size(20.dp),
                                         )
                                         Text(
-                                            if (allSelected) "取消全选" else "全选当前 (${filteredRecords.size})",
+                                            if (allSelected) moviePilotText("取消全选") else moviePilotText("全选当前 (%@)", filteredRecords.size),
                                             color = colors.textPrimary,
                                             fontSize = 13.sp,
                                             fontWeight = FontWeight.SemiBold,
@@ -479,9 +480,9 @@ fun ChannelAuthorizationScreen(
                     CinematicPanel(padding = 20.dp, showsShadow = false) {
                         Text(
                             if (records.isEmpty()) {
-                                "暂无渠道授权记录。生成上方 5 分钟授权码后，在机器人私聊发送「绑定账号 授权码」，或点击右上角「+」直接添加授权。"
+                                moviePilotText("暂无渠道授权记录。生成上方 5 分钟授权码后，在机器人私聊发送「绑定账号 授权码」，或点击右上角「+」直接添加授权。")
                             } else {
-                                "当前筛选条件下没有匹配的授权记录。"
+                                moviePilotText("当前筛选条件下没有匹配的授权记录。")
                             },
                             color = colors.textSecondary,
                             fontSize = 13.sp,
@@ -534,10 +535,10 @@ fun ChannelAuthorizationScreen(
                                         )
                                         NativeAdaptiveBadge(
                                             text = when (rec.status) {
-                                                "pending" -> "待审批"
-                                                "approved" -> "已授权"
-                                                "disabled" -> "已停用"
-                                                "rejected" -> "已拒绝"
+                                                "pending" -> moviePilotCoreText("待审批")
+                                                "approved" -> moviePilotCoreText("已授权")
+                                                "disabled" -> moviePilotCoreText("已停用")
+                                                "rejected" -> moviePilotCoreText("已拒绝")
                                                 else -> rec.status
                                             },
                                             tint = when (rec.status) {
@@ -550,7 +551,7 @@ fun ChannelAuthorizationScreen(
                                     val sub = buildList {
                                         add(rec.source.ifBlank { channelProviderLabel(rec.channel) })
                                         if (rec.channelUserId.isNotBlank() && rec.channelUsername.isNotBlank()) add(rec.channelUserId)
-                                        if (rec.boundUsername.isNotBlank()) add("绑定至 ${rec.boundUsername}")
+                                        if (rec.boundUsername.isNotBlank()) add(moviePilotCoreText("绑定至 %@", rec.boundUsername))
                                         if (rec.createdAt.isNotBlank()) add(rec.createdAt)
                                     }.joinToString(" · ")
                                     Text(sub, color = colors.textSecondary, fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -585,7 +586,7 @@ fun ChannelAuthorizationScreen(
                             }
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 NativeAdaptiveBadge(
-                                    text = if (rec.role == "admin") "管理员" else "普通成员",
+                                    text = if (rec.role == "admin") moviePilotCoreText("管理员") else moviePilotCoreText("普通成员"),
                                     tint = if (rec.role == "admin") colors.accent else colors.brand,
                                 )
                                 rec.scopes.forEach { sc ->
@@ -593,7 +594,7 @@ fun ChannelAuthorizationScreen(
                                     NativeAdaptiveBadge(lbl)
                                 }
                                 if (!rec.channelEnabled) {
-                                    NativeAdaptiveBadge("渠道已停用", tint = colors.warning)
+                                    NativeAdaptiveBadge(moviePilotCoreText("渠道已停用"), tint = colors.warning)
                                 }
                             }
                         }
@@ -661,14 +662,14 @@ fun ChannelAuthorizationScreen(
         var confirmedApproved by remember(target.id) { mutableStateOf(!isApproved) }
         AlertDialog(
             onDismissRequest = { confirmHardDelete = null },
-            title = { Text(if (isApproved) "删除已授权渠道成员" else "删除渠道授权记录") },
+            title = { Text(if (isApproved) moviePilotText("删除已授权渠道成员") else moviePilotText("删除渠道授权记录")) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
                         if (isApproved) {
-                            "「${target.channelUsername.ifBlank { target.channelUserId }}」当前为已授权状态。删除后该成员将失去机器人操作权限，历史任务记录保留。"
+                            moviePilotText("「%@」当前为已授权状态。删除后该成员将失去机器人操作权限，历史任务记录保留。", target.channelUsername.ifBlank { target.channelUserId })
                         } else {
-                            "确定要永久删除「${target.channelUsername.ifBlank { target.channelUserId }}」的渠道记录吗？"
+                            moviePilotText("确定要永久删除「%@」的渠道记录吗？", target.channelUsername.ifBlank { target.channelUserId })
                         },
                     )
                     if (isApproved) {
@@ -718,10 +719,10 @@ fun ChannelAuthorizationScreen(
         var confirmApproved by remember(action, targets) { mutableStateOf(!(action == "delete" && hasApproved)) }
         var approveScopes by remember(action, targets) { mutableStateOf(DEFAULT_MEMBER_SCOPES.toSet()) }
         val actionTitle = when (action) {
-            "approve" -> "批量通过审批"
-            "reject" -> "批量拒绝申请"
-            "disable" -> "批量停用成员"
-            else -> "批量永久删除"
+            "approve" -> moviePilotCoreText("批量通过审批")
+            "reject" -> moviePilotCoreText("批量拒绝申请")
+            "disable" -> moviePilotCoreText("批量停用成员")
+            else -> moviePilotCoreText("批量永久删除")
         }
         AlertDialog(
             onDismissRequest = { pendingBatchAction = null },
@@ -842,7 +843,7 @@ private fun ChannelMemberEditorSheet(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Text(
-                if (existing == null) "直接授权渠道成员" else "编辑成员权限",
+                if (existing == null) moviePilotText("直接授权渠道成员") else moviePilotText("编辑成员权限"),
                 color = colors.textPrimary,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
@@ -964,7 +965,7 @@ private fun ChannelMemberEditorSheet(
                     colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
                     shape = CircleShape,
                     modifier = Modifier.weight(1f).height(48.dp),
-                ) { Text(if (existing == null) "确认授权" else "保存修改", fontWeight = FontWeight.Bold) }
+                ) { Text(if (existing == null) moviePilotText("确认授权") else moviePilotText("保存修改"), fontWeight = FontWeight.Bold) }
             }
             Spacer(Modifier.height(16.dp))
         }

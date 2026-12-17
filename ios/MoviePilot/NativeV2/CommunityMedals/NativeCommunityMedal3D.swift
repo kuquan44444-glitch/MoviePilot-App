@@ -1618,7 +1618,7 @@ enum CommunityMedalShareRenderer {
         metaParts.append(tierLine)
       }
       if let login, !login.isEmpty {
-        metaParts.append("授予 @\(login)")
+        metaParts.append(L10n.format("授予 @%@", "\(login)"))
       }
       if let timeLine = CommunityMedalCatalog.timeLine(for: record) {
         metaParts.append(timeLine)

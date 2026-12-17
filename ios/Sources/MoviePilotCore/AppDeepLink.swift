@@ -499,7 +499,7 @@ public enum AppDeepLink: Equatable, Hashable, Sendable {
     let stripped = url.deletingPathExtension().lastPathComponent
       .trimmingCharacters(in: .whitespacesAndNewlines)
     let fallbackName = url.lastPathComponent.trimmingCharacters(in: .whitespacesAndNewlines)
-    let title = stripped.isEmpty ? (fallbackName.isEmpty ? "本地媒体" : fallbackName) : stripped
+    let title = stripped.isEmpty ? (fallbackName.isEmpty ? L10n.text("本地媒体") : fallbackName) : stripped
     return .playLocalFile(url: url, title: title, kind: kind)
   }
 

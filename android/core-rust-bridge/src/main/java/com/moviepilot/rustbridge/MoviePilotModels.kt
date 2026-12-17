@@ -841,7 +841,7 @@ data class AgentChoiceCardDto(
 @Serializable
 data class AgentSessionSummaryDto(
     val sessionId: String = "",
-    val title: String = "新对话",
+    val title: String = moviePilotCoreText("新对话"),
     val updatedAt: String = "",
     val messageCount: Int = 0,
     val isProcessing: Boolean = false,
@@ -1592,7 +1592,7 @@ data class SystemModuleStatusDto(
     val moduleType: String = "",
     val subType: String = "",
     val ok: Boolean? = null,
-    val message: String = "待检测",
+    val message: String = moviePilotCoreText("待检测"),
 )
 
 /** 媒体名称识别结果（对应 `GET /api/v1/media/recognize`）。 */

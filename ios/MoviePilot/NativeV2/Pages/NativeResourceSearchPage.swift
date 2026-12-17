@@ -169,9 +169,9 @@ struct NativeResourceSearchPage: View {
                   sortField = field
                 } label: {
                   if sortField == field {
-                    Label(field.rawValue, systemImage: "checkmark")
+                    Label(L10n.text(field.rawValue), systemImage: "checkmark")
                   } else {
-                    Text(field.rawValue)
+                    Text(L10n.text(field.rawValue))
                   }
                 }
               }
@@ -230,9 +230,9 @@ struct NativeResourceSearchPage: View {
   private var navigationTitle: String {
     switch target {
     case .lastResults:
-      results.isEmpty ? "站点资源" : "站点资源 (\(displayedResults.count))"
+      results.isEmpty ? L10n.text("站点资源") : L10n.format("站点资源 (%@)", "\(displayedResults.count)")
     case .media(_, let title, let season):
-      if let season { "\(title) S\(String(format: "%02d", season))" } else { "\(title) · 资源" }
+      if let season { "\(title) S\(String(format: "%02d", season))" } else { L10n.format("%@ · 资源", "\(title)") }
     }
   }
 
@@ -241,18 +241,18 @@ struct NativeResourceSearchPage: View {
     case .lastResults:
       switch queryMode {
       case .lastResults:
-        "正在载入上次搜索结果…"
+        L10n.text("正在载入上次搜索结果…")
       case .keyword(let term, _):
-        "正在搜索「\(term)」…"
+        L10n.format("正在搜索「%@」…", "\(term)")
       case .siteResource(_, let siteName, let term):
         if let term, !term.isEmpty {
-          "正在 \(siteName) 中搜索「\(term)」…"
+          L10n.format("正在 %@ 中搜索「%@」…", "\(siteName)", "\(term)")
         } else {
-          "正在获取 \(siteName) 站点资源…"
+          L10n.format("正在获取 %@ 站点资源…", "\(siteName)")
         }
       }
     case .media:
-      "正在检索匹配站点资源…"
+      L10n.text("正在检索匹配站点资源…")
     }
   }
 
@@ -353,7 +353,7 @@ struct NativeResourceSearchPage: View {
           .foregroundStyle(.secondary)
           .padding(.leading, 6)
         TextField(
-          canBrowseSingleSite ? "关键词搜索或直接浏览" : "搜索资源关键词",
+          canBrowseSingleSite ? L10n.text("关键词搜索或直接浏览") : L10n.text("搜索资源关键词"),
           text: $keyword
         )
         .textInputAutocapitalization(.never)
@@ -401,9 +401,9 @@ struct NativeResourceSearchPage: View {
                 toggleCustomSite(site.id)
               } label: {
                 if isCustomSiteSelected(site.id) {
-                  Label(site.name, systemImage: "checkmark")
+                  Label(L10n.text(site.name), systemImage: "checkmark")
                 } else {
-                  Text(site.name)
+                  Text(L10n.text(site.name))
                 }
               }
               .nativeKeepsMenuOpen()
@@ -437,7 +437,7 @@ struct NativeResourceSearchPage: View {
                 .controlSize(.mini)
                 .tint(hasKeyword ? .white : .primary)
             } else {
-              Text(hasKeyword ? "搜索" : "浏览")
+              Text(hasKeyword ? L10n.text("搜索") : L10n.text("浏览"))
                 .font(.caption.weight(.semibold))
             }
           }
@@ -469,7 +469,7 @@ struct NativeResourceSearchPage: View {
         .padding(.trailing, 4)
         .buttonStyle(.plain)
         .disabled(isLoading || !canSubmit)
-        .accessibilityLabel(hasKeyword ? "搜索资源" : "浏览站点资源")
+        .accessibilityLabel(hasKeyword ? L10n.text("搜索资源") : L10n.text("浏览站点资源"))
         .accessibilityIdentifier("native-resource-search-submit")
       }
     }
@@ -590,7 +590,7 @@ struct NativeResourceSearchPage: View {
           showsAllFiltersSheet = true
         } label: {
           NativeAdaptivePill(
-            filter.activeCount > 0 ? "筛选 (\(filter.activeCount))" : "全部筛选",
+            filter.activeCount > 0 ? L10n.format("筛选 (%@)", "\(filter.activeCount)") : L10n.text("全部筛选"),
             symbol: "slider.horizontal.3",
             isSelected: filter.activeCount > 0
           )
@@ -601,7 +601,7 @@ struct NativeResourceSearchPage: View {
           Button {
             filter.clearAll()
           } label: {
-            NativeAdaptivePill("重置", symbol: "xmark", isSelected: false, tint: NativeTheme.danger)
+            NativeAdaptivePill(L10n.text("重置"), symbol: "xmark", isSelected: false, tint: NativeTheme.danger)
           }
           .buttonStyle(.plain)
         }
@@ -691,7 +691,7 @@ struct NativeResourceSearchPage: View {
               }
               Spacer(minLength: 4)
               if let typeLabel = item.recognizedMediaType, !typeLabel.isEmpty {
-                Text(typeLabel)
+                Text(L10n.text(typeLabel))
                   .font(.caption2.weight(.medium))
                   .foregroundStyle(.secondary)
               }
@@ -714,7 +714,7 @@ struct NativeResourceSearchPage: View {
               item.meta?.edition?.isEmpty == false ? item.meta?.edition : nil,
               item.meta?.videoEncode?.isEmpty == false ? item.meta?.videoEncode : nil,
               item.meta?.seasonEpisode?.isEmpty == false ? item.meta?.seasonEpisode : nil,
-              item.hasChineseSubtitle ? "中字" : nil,
+              item.hasChineseSubtitle ? L10n.text("中字") : nil,
             ].compactMap { $0 }
             if !specParts.isEmpty {
               Text(specParts.joined(separator: " · "))
@@ -725,7 +725,7 @@ struct NativeResourceSearchPage: View {
             }
             Spacer(minLength: 0)
           }
-          Text(item.torrent.title ?? "未命名种子")
+          Text(item.torrent.title ?? L10n.text("未命名种子"))
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(.primary)
             .multilineTextAlignment(.leading)
@@ -733,7 +733,7 @@ struct NativeResourceSearchPage: View {
           if let desc = item.torrent.description?.trimmingCharacters(in: .whitespacesAndNewlines),
             !desc.isEmpty
           {
-            Text(desc)
+            Text(L10n.text(desc))
               .font(.caption)
               .foregroundStyle(.secondary)
               .multilineTextAlignment(.leading)
@@ -748,7 +748,7 @@ struct NativeResourceSearchPage: View {
                 .foregroundStyle(NativeTheme.pink)
             }
             if let elapsed = item.torrent.dateElapsed, !elapsed.isEmpty {
-              Text(elapsed).foregroundStyle(.secondary)
+              Text(L10n.text(elapsed)).foregroundStyle(.secondary)
             }
             Spacer()
             if let team = item.meta?.resourceTeam, !team.isEmpty {
@@ -776,7 +776,7 @@ struct NativeResourceSearchPage: View {
           systemName: feedback.isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
         )
         .foregroundStyle(feedback.isError ? NativeTheme.warning : NativeTheme.success)
-        Text(feedback.message).font(.subheadline).foregroundStyle(.primary)
+        Text(L10n.text(feedback.message)).font(.subheadline).foregroundStyle(.primary)
         Spacer(minLength: 0)
         Button {
           self.feedback = nil
@@ -793,7 +793,7 @@ struct NativeResourceSearchPage: View {
     CinematicPanel {
       VStack(spacing: 10) {
         Image(systemName: "tray").font(.largeTitle).foregroundStyle(.secondary)
-        Text(results.isEmpty ? "未找到匹配的站点资源" : "当前筛选条件下没有资源").font(.headline)
+        Text(results.isEmpty ? L10n.text("未找到匹配的站点资源") : L10n.text("当前筛选条件下没有资源")).font(.headline)
         if !results.isEmpty && filter.activeCount > 0 {
           Button(L10n.text("清空筛选条件")) { filter.clearAll() }.frame(minHeight: 40)
         } else if results.isEmpty, case .lastResults = target, queryMode == .lastResults {
@@ -1063,15 +1063,15 @@ private struct NativeResourceAllFiltersSheet: View {
         CinematicBackground()
         ScrollView {
           VStack(alignment: .leading, spacing: 16) {
-            facetGroup("站点", options: facets.sites, selection: $filter.sites)
-            facetGroup("促销优惠", options: facets.freeStates, selection: $filter.freeStates)
-            facetGroup("分辨率", options: facets.resolutions, selection: $filter.resolutions)
-            facetGroup("字幕", options: facets.subtitles, selection: $filter.subtitles)
-            facetGroup("质量版本", options: facets.editions, selection: $filter.editions)
-            facetGroup("视频编码", options: facets.videoCodes, selection: $filter.videoCodes)
-            facetGroup("季集", options: facets.seasons, selection: $filter.seasons)
-            facetGroup("流媒体来源", options: facets.webSources, selection: $filter.webSources)
-            facetGroup("制作组", options: facets.releaseGroups, selection: $filter.releaseGroups)
+            facetGroup(L10n.text("站点"), options: facets.sites, selection: $filter.sites)
+            facetGroup(L10n.text("促销优惠"), options: facets.freeStates, selection: $filter.freeStates)
+            facetGroup(L10n.text("分辨率"), options: facets.resolutions, selection: $filter.resolutions)
+            facetGroup(L10n.text("字幕"), options: facets.subtitles, selection: $filter.subtitles)
+            facetGroup(L10n.text("质量版本"), options: facets.editions, selection: $filter.editions)
+            facetGroup(L10n.text("视频编码"), options: facets.videoCodes, selection: $filter.videoCodes)
+            facetGroup(L10n.text("季集"), options: facets.seasons, selection: $filter.seasons)
+            facetGroup(L10n.text("流媒体来源"), options: facets.webSources, selection: $filter.webSources)
+            facetGroup(L10n.text("制作组"), options: facets.releaseGroups, selection: $filter.releaseGroups)
           }
           .frame(maxWidth: 680)
           .padding(.horizontal, CinematicStyle.margin).padding(.vertical, 14)
@@ -1104,7 +1104,7 @@ private struct NativeResourceAllFiltersSheet: View {
   ) -> some View {
     if !options.isEmpty {
       VStack(alignment: .leading, spacing: 8) {
-        Text(title).font(.footnote.weight(.medium)).foregroundStyle(.secondary).padding(
+        Text(L10n.text(title)).font(.footnote.weight(.medium)).foregroundStyle(.secondary).padding(
           .horizontal, 4)
         LazyVGrid(
           columns: [GridItem(.adaptive(minimum: 84), spacing: 8)], alignment: .leading, spacing: 8
@@ -1230,12 +1230,12 @@ private struct NativeDownloadConfirmSheet: View {
                       NativeAdaptiveBadge(codec)
                     }
                     if item.hasChineseSubtitle {
-                      NativeAdaptiveBadge("中字", tint: NativeTheme.warning)
+                      NativeAdaptiveBadge(L10n.text("中字"), tint: NativeTheme.warning)
                     }
                   }
                 }
 
-                Text(item.torrent.title ?? "种子资源")
+                Text(item.torrent.title ?? L10n.text("种子资源"))
                   .font(.subheadline.weight(.semibold))
                   .foregroundStyle(.primary)
                   .fixedSize(horizontal: false, vertical: true)
@@ -1244,7 +1244,7 @@ private struct NativeDownloadConfirmSheet: View {
                   in: .whitespacesAndNewlines),
                   !desc.isEmpty
                 {
-                  Text(desc)
+                  Text(L10n.text(desc))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(3)
@@ -1257,7 +1257,7 @@ private struct NativeDownloadConfirmSheet: View {
                   Label(L10n.format("做种 %@", "\(item.torrent.seeders ?? 0)"), systemImage: "arrow.up")
                     .foregroundStyle(NativeTheme.success)
                   if let elapsed = item.torrent.dateElapsed, !elapsed.isEmpty {
-                    Text(elapsed).foregroundStyle(.secondary)
+                    Text(L10n.text(elapsed)).foregroundStyle(.secondary)
                   }
                   Spacer()
                 }
@@ -1275,7 +1275,7 @@ private struct NativeDownloadConfirmSheet: View {
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(.secondary)
                   Spacer()
-                  Button(selectedVariantIDs.count == sameSpecVariants.count ? "仅选主源" : "全选") {
+                  Button(selectedVariantIDs.count == sameSpecVariants.count ? L10n.text("仅选主源") : L10n.text("全选")) {
                     if selectedVariantIDs.count == sameSpecVariants.count {
                       selectedVariantIDs = [item.id]
                     } else {
@@ -1307,7 +1307,7 @@ private struct NativeDownloadConfirmSheet: View {
                             .foregroundStyle(checked ? appearance.accentColor : .secondary)
                           VStack(alignment: .leading, spacing: 2) {
                             HStack(spacing: 6) {
-                              Text(variant.torrent.siteName ?? "未知站点")
+                              Text(variant.torrent.siteName ?? L10n.text("未知站点"))
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(.primary)
                               if let promo = variant.promoBadge {
@@ -1361,15 +1361,15 @@ private struct NativeDownloadConfirmSheet: View {
                           selectedDownloader = name
                         } label: {
                           if selectedDownloader == name {
-                            Label(name, systemImage: "checkmark")
+                            Label(L10n.text(name), systemImage: "checkmark")
                           } else {
-                            Text(name)
+                            Text(L10n.text(name))
                           }
                         }
                       }
                     } label: {
                       HStack(spacing: 5) {
-                        Text(selectedDownloader.isEmpty ? "默认下载器" : selectedDownloader)
+                        Text(selectedDownloader.isEmpty ? L10n.text("默认下载器") : selectedDownloader)
                           .font(.subheadline)
                           .lineLimit(1)
                           .truncationMode(.middle)
@@ -1405,16 +1405,16 @@ private struct NativeDownloadConfirmSheet: View {
                           selectedPath = option.submitValue
                         } label: {
                           if selectedPath == option.submitValue {
-                            Label(option.displayLabel, systemImage: "checkmark")
+                            Label(L10n.text(option.displayLabel), systemImage: "checkmark")
                           } else {
-                            Text(option.displayLabel)
+                            Text(L10n.text(option.displayLabel))
                           }
                         }
                       }
                     } label: {
                       let currentPathLabel =
                         paths.first(where: { $0.submitValue == selectedPath })?.displayLabel
-                        ?? (selectedPath.isEmpty ? "自动匹配" : selectedPath)
+                        ?? (selectedPath.isEmpty ? L10n.text("自动匹配") : selectedPath)
                       HStack(spacing: 5) {
                         Text(currentPathLabel)
                           .font(.subheadline)
@@ -1435,7 +1435,7 @@ private struct NativeDownloadConfirmSheet: View {
 
             if let errorMessage {
               CinematicPanel(padding: 11) {
-                Label(errorMessage, systemImage: "exclamationmark.triangle.fill")
+                Label(L10n.text(errorMessage), systemImage: "exclamationmark.triangle.fill")
                   .font(.caption).foregroundStyle(NativeTheme.danger)
                   .frame(maxWidth: .infinity, alignment: .leading)
               }
@@ -1452,9 +1452,9 @@ private struct NativeDownloadConfirmSheet: View {
                 }
                 Text(
                   isSubmitting
-                    ? "正在添加到下载器…"
+                    ? L10n.text("正在添加到下载器…")
                     : (selectedVariants.count > 1
-                      ? "批量添加到下载（\(selectedVariants.count) 个源）" : "添加到下载")
+                      ? L10n.format("批量添加到下载（%@ 个源）", "\(selectedVariants.count)") : L10n.text("添加到下载"))
                 )
                 .font(.subheadline.weight(.bold))
               }
@@ -1536,10 +1536,10 @@ private struct NativeDownloadConfirmSheet: View {
       }
     }
     if successCount == targets.count {
-      onAdded(targets.count > 1 ? "已批量提交 \(successCount) 个源至下载队列。" : "已提交至下载队列。")
+      onAdded(targets.count > 1 ? L10n.format("已批量提交 %@ 个源至下载队列。", "\(successCount)") : L10n.text("已提交至下载队列。"))
       dismiss()
     } else if successCount > 0 {
-      onAdded("已成功提交 \(successCount)/\(targets.count) 个源，部分站点源提交失败。")
+      onAdded(L10n.format("已成功提交 %@/%@ 个源，部分站点源提交失败。", "\(successCount)", "\(targets.count)"))
       dismiss()
     } else {
       _ = lastError
@@ -1673,7 +1673,7 @@ private struct NativeDownloadPathOption: Decodable, Sendable, Identifiable {
   }
   var displayLabel: String {
     if let name, !name.isEmpty { return name }
-    return downloadPath ?? savePath ?? "默认目录"
+    return downloadPath ?? savePath ?? L10n.text("默认目录")
   }
   private enum CodingKeys: String, CodingKey {
     case name
@@ -1913,7 +1913,7 @@ private struct NativeResourceContext: Decodable, Sendable, Identifiable {
     switch (mediaInfo?.type ?? meta?.type ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
       .lowercased()
     {
-    case "电视剧", "剧集", "tv": "tv.fill"
+    case "电视剧", L10n.text("剧集"), "tv": "tv.fill"
     case "音乐", "music": "music.note"
     default: "film.fill"
     }
@@ -1969,13 +1969,13 @@ private struct NativeResourceContext: Decodable, Sendable, Identifiable {
 
   var subtitleTags: Set<String> {
     var tags: Set<String> = []
-    if hasChineseSubtitle { tags.insert("中字") }
+    if hasChineseSubtitle { tags.insert(L10n.text("中字")) }
     let text =
       "\(torrent.title ?? "") \(torrent.description ?? "") \((torrent.labels ?? []).joined(separator: " "))"
-    if text.contains("特效") { tags.insert("特效字幕") }
+    if text.contains("特效") { tags.insert(L10n.text("特效字幕")) }
     if text.contains("杜比") || text.localizedCaseInsensitiveContains("Dolby") || text.contains("HDR")
     {
-      tags.insert("HDR/杜比")
+      tags.insert(L10n.text("HDR/杜比"))
     }
     return tags
   }

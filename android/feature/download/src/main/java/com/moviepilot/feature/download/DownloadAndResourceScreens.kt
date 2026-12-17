@@ -1,5 +1,6 @@
 package com.moviepilot.feature.download
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -235,9 +236,9 @@ fun ResourceSearchScreen(
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: InterruptedIOException) {
-                if (isActive) searchError = "资源搜索超时，请重试"
+                if (isActive) searchError = moviePilotCoreText("资源搜索超时，请重试")
             } catch (_: Exception) {
-                if (isActive) searchError = "资源搜索失败，请重试"
+                if (isActive) searchError = moviePilotCoreText("资源搜索失败，请重试")
             } finally {
                 if (isActive) isLoading = false
             }
@@ -348,15 +349,15 @@ fun ResourceSearchScreen(
     val hasNonDefaultSiteScope = siteScopeMode != "default" &&
         (siteScopeMode == "all" || selectedBrowseSiteIds.isNotEmpty())
     val browseSiteLabel = when (siteScopeMode) {
-        "all" -> "全站"
+        "all" -> moviePilotCoreText("全站")
         "custom" -> when (selectedBrowseSiteIds.size) {
-            0 -> "默认"
-            1 -> sites.firstOrNull { it.id == selectedBrowseSiteIds.first() }?.name ?: "1站"
-            else -> "${selectedBrowseSiteIds.size}站"
+            0 -> moviePilotCoreText("默认")
+            1 -> sites.firstOrNull { it.id == selectedBrowseSiteIds.first() }?.name ?: moviePilotCoreText("1站")
+            else -> moviePilotCoreText("%@站", selectedBrowseSiteIds.size)
         }
-        else -> "默认"
+        else -> moviePilotCoreText("默认")
     }
-    val currentSortLabel = sortLabels.firstOrNull { it.first == sortMode }?.second ?: "做种最多"
+    val currentSortLabel = sortLabels.firstOrNull { it.first == sortMode }?.second ?: moviePilotCoreText("做种最多")
 
     @Composable
     fun FacetMultiSelectMenuPill(
@@ -400,7 +401,7 @@ fun ResourceSearchScreen(
                         } else null,
                         text = {
                             Text(
-                                opt,
+                                moviePilotText(opt),
                                 fontWeight = if (chosen) FontWeight.SemiBold else FontWeight.Normal,
                             )
                         },
@@ -428,7 +429,7 @@ fun ResourceSearchScreen(
     }
 
     ExpressiveTintedScaffold(
-        title = if (filterResult.filteredCount > 0) "站点资源 (${filterResult.filteredCount})" else "站点资源",
+        title = if (filterResult.filteredCount > 0) moviePilotCoreText("站点资源 (%@)", filterResult.filteredCount) else moviePilotCoreText("站点资源"),
         onBack = onBack,
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
@@ -572,7 +573,7 @@ fun ResourceSearchScreen(
                             .clickable { triggerSearch() }
                             .padding(horizontal = 14.dp, vertical = 6.dp),
                     ) {
-                        Text(if (keyword.isBlank()) "浏览" else "搜索", color = colors.primaryButtonFg, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        Text(if (keyword.isBlank()) moviePilotText("浏览") else moviePilotText("搜索"), color = colors.primaryButtonFg, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -592,7 +593,7 @@ fun ResourceSearchScreen(
                         DropdownMenu(expanded = showSortMenu, onDismissRequest = { showSortMenu = false }) {
                             sortLabels.forEach { (key, label) ->
                                 DropdownMenuItem(
-                                    text = { Text(label, fontWeight = if (sortMode == key) FontWeight.Bold else FontWeight.Normal) },
+                                    text = { Text(moviePilotText(label), fontWeight = if (sortMode == key) FontWeight.Bold else FontWeight.Normal) },
                                     trailingIcon = if (sortMode == key) {
                                         { Icon(Icons.Rounded.Check, contentDescription = null, tint = colors.accent, modifier = Modifier.size(17.dp)) }
                                     } else null,
@@ -607,7 +608,7 @@ fun ResourceSearchScreen(
                 }
                 item {
                     NativeAdaptivePill(
-                        title = if (activeFilterCount > 0) "全部筛选 ($activeFilterCount)" else "全部筛选",
+                        title = if (activeFilterCount > 0) moviePilotCoreText("全部筛选 (%@)", activeFilterCount) else moviePilotCoreText("全部筛选"),
                         selected = activeFilterCount > 0,
                         icon = Icons.Rounded.Tune,
                         onClick = { showAllFiltersSheet = true },
@@ -729,7 +730,7 @@ fun ResourceSearchScreen(
 
             val error = searchError
             if (error != null && displayedGroups.isNotEmpty()) {
-                Text(error, color = colors.warning, modifier = Modifier.padding(horizontal = margin))
+                Text(moviePilotText(error), color = colors.warning, modifier = Modifier.padding(horizontal = margin))
             }
             if (isLoading) {
                 NativeCardListSkeleton(
@@ -743,7 +744,7 @@ fun ResourceSearchScreen(
                     CinematicPanel(padding = 28.dp, showsShadow = false) {
                         Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Icon(Icons.Rounded.Search, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(38.dp))
-                            Text(error ?: "暂无匹配的站点资源", color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                            Text(error ?: moviePilotText("暂无匹配的站点资源"), color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                             if (error != null) {
                                 TextButton(onClick = { triggerSearch() }) { Text(moviePilotText("重试")) }
                             } else {
@@ -813,9 +814,9 @@ fun ResourceSearchScreen(
                                     if (item.edition.isNotBlank()) NativeAdaptiveBadge(item.edition, tint = colors.textSecondary)
                                     if (item.videoEncode.isNotBlank()) NativeAdaptiveBadge(item.videoEncode, tint = colors.textSecondary)
                                     if (item.seasonEpisode.isNotBlank()) NativeAdaptiveBadge(item.seasonEpisode, tint = colors.brand)
-                                    if (item.downloadvolumefactor == 0.0) NativeAdaptiveBadge("免费", tint = colors.success)
+                                    if (item.downloadvolumefactor == 0.0) NativeAdaptiveBadge(moviePilotCoreText("免费"), tint = colors.success)
                                     item.labels.take(3).forEach { lbl -> NativeAdaptiveBadge(lbl, tint = colors.warning) }
-                                    if (group.items.size > 1) NativeAdaptiveBadge("同规格 ${group.items.size} 源", tint = colors.pink)
+                                    if (group.items.size > 1) NativeAdaptiveBadge(moviePilotCoreText("同规格 %@ 源", group.items.size), tint = colors.pink)
                                 }
 
                                 Text(
@@ -919,7 +920,7 @@ fun ResourceSearchScreen(
                             fontWeight = FontWeight.SemiBold,
                         )
                         NativeAdaptivePill(
-                            title = if (allSelected) "仅选主源" else "全选",
+                            title = if (allSelected) moviePilotCoreText("仅选主源") else moviePilotCoreText("全选"),
                             selected = allSelected,
                             onClick = {
                                 selectedVariantKeys = if (allSelected) {
@@ -966,7 +967,7 @@ fun ResourceSearchScreen(
                                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                         Text(variant.siteName, color = colors.textPrimary, fontSize = 13.5.sp, fontWeight = FontWeight.Bold)
                                         if (variant.downloadvolumefactor == 0.0) {
-                                            NativeAdaptiveBadge("免费", tint = colors.success)
+                                            NativeAdaptiveBadge(moviePilotCoreText("免费"), tint = colors.success)
                                         }
                                         Text("↑ ${variant.seeders}", color = colors.success, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                                         Text(formatBytes(variant.size.toDouble()), color = colors.textSecondary, fontSize = 12.sp)
@@ -1073,10 +1074,10 @@ fun ResourceSearchScreen(
                             isSubmitting = false
                             val allOk = okCount == targets.size
                             val summaryMsg = when {
-                                targets.size == 1 -> lastMsg.ifBlank { if (allOk) "已提交下载任务" else "添加下载失败" }
-                                allOk -> "已批量提交 $okCount 个源至下载队列"
-                                okCount > 0 -> "已成功提交 $okCount/${targets.size} 个源，部分提交失败"
-                                else -> lastMsg.ifBlank { "批量添加下载失败" }
+                                targets.size == 1 -> lastMsg.ifBlank { if (allOk) moviePilotText("已提交下载任务") else moviePilotText("添加下载失败") }
+                                allOk -> moviePilotText("已批量提交 %@ 个源至下载队列", okCount)
+                                okCount > 0 -> moviePilotText("已成功提交 %@/%@ 个源，部分提交失败", okCount, targets.size)
+                                else -> lastMsg.ifBlank { moviePilotText("批量添加下载失败") }
                             }
                             downloadToast = (okCount > 0) to summaryMsg
                             if (okCount > 0) {
@@ -1097,7 +1098,7 @@ fun ResourceSearchScreen(
                         Icon(Icons.Rounded.Download, contentDescription = null)
                         Spacer(Modifier.width(6.dp))
                         Text(
-                            if (selectedVariants.size > 1) "批量下载 (${selectedVariants.size} 个源)" else "开始下载",
+                            if (selectedVariants.size > 1) moviePilotText("批量下载 (%@ 个源)", selectedVariants.size) else moviePilotText("开始下载"),
                             fontWeight = FontWeight.SemiBold,
                         )
                     }
@@ -1123,9 +1124,9 @@ fun ResourceSearchScreen(
                         Text(moviePilotText("选择搜索站点（支持多选）"), color = colors.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
                         Text(
                             when (siteScopeMode) {
-                                "all" -> "当前：全部站点（覆盖系统默认搜索范围）"
-                                "custom" -> "已选 ${selectedBrowseSiteIds.size} 个站点"
-                                else -> "当前：默认（遵循系统设置范围）"
+                                "all" -> moviePilotText("当前：全部站点（覆盖系统默认搜索范围）")
+                                "custom" -> moviePilotText("已选 %@ 个站点", selectedBrowseSiteIds.size)
+                                else -> moviePilotText("当前：默认（遵循系统设置范围）")
                             },
                             color = colors.textSecondary,
                             fontSize = 12.sp,
@@ -1133,7 +1134,7 @@ fun ResourceSearchScreen(
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         NativeAdaptivePill(
-                            "默认",
+                            moviePilotCoreText("默认"),
                             selected = siteScopeMode == "default",
                             onClick = {
                                 siteScopeMode = "default"
@@ -1141,7 +1142,7 @@ fun ResourceSearchScreen(
                             },
                         )
                         NativeAdaptivePill(
-                            "全站",
+                            moviePilotCoreText("全站"),
                             selected = siteScopeMode == "all",
                             onClick = {
                                 siteScopeMode = "all"
@@ -1195,7 +1196,7 @@ fun ResourceSearchScreen(
                     shape = CircleShape,
                     modifier = Modifier.fillMaxWidth().height(48.dp),
                 ) {
-                    Text(if (keyword.isBlank()) "应用并浏览" else "应用并搜索", fontWeight = FontWeight.Bold)
+                    Text(if (keyword.isBlank()) moviePilotText("应用并浏览") else moviePilotText("应用并搜索"), fontWeight = FontWeight.Bold)
                 }
                 Spacer(Modifier.height(16.dp))
             }

@@ -375,13 +375,13 @@ struct NativeWorkflowCanvasPage: View {
                 : Color(red: 0.56, green: 0.88, blue: 0.76)
             )
             .frame(width: 8, height: 8)
-          Text(node.name)
+          Text(L10n.text(node.name))
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(.primary)
             .lineLimit(1)
           Spacer(minLength: 2)
         }
-        Text(node.type)
+        Text(L10n.text(node.type))
           .font(.caption2.monospaced())
           .foregroundStyle(NativeTheme.brand)
           .lineLimit(1)
@@ -440,7 +440,7 @@ struct NativeWorkflowCanvasPage: View {
           Button {
             selectedNodeID = node.id
           } label: {
-            Text(node.name)
+            Text(L10n.text(node.name))
               .font(.caption.weight(.semibold))
               .foregroundStyle(.primary.opacity(0.90))
               .padding(.horizontal, 11)
@@ -466,7 +466,7 @@ struct NativeWorkflowCanvasPage: View {
       CinematicPanel(padding: 8) {
         HStack(spacing: 8) {
           VStack(alignment: .leading, spacing: 1) {
-            Text(node.name)
+            Text(L10n.text(node.name))
               .font(.subheadline.weight(.semibold))
               .foregroundStyle(.primary)
               .lineLimit(1)
@@ -539,7 +539,7 @@ struct NativeWorkflowCanvasPage: View {
         VStack(alignment: .leading, spacing: 10) {
           HStack {
             VStack(alignment: .leading, spacing: 2) {
-              Text(node.name).font(.headline).foregroundStyle(.primary)
+              Text(L10n.text(node.name)).font(.headline).foregroundStyle(.primary)
               Text(L10n.format("%@ · 参数 %@ 项 · 出边 %@ 条", "\(node.type)", "\(node.data.count)", "\(outgoing)"))
                 .font(.caption)
                 .foregroundStyle(.primary.opacity(0.68))
@@ -618,7 +618,7 @@ struct NativeWorkflowCanvasPage: View {
           systemName: feedback.isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
         )
         .foregroundStyle(feedback.isError ? .orange : NativeTheme.success)
-        Text(feedback.message).font(.subheadline).foregroundStyle(.primary.opacity(0.92))
+        Text(L10n.text(feedback.message)).font(.subheadline).foregroundStyle(.primary.opacity(0.92))
         Spacer(minLength: 0)
         if feedback.canReload {
           Button(L10n.text("重新加载")) {
@@ -928,16 +928,16 @@ private struct NativeWorkflowAddNodeSheet: View {
                   CinematicPanel(padding: 12) {
                     VStack(alignment: .leading, spacing: 4) {
                       HStack {
-                        Text(def.name).font(.headline).foregroundStyle(.primary)
+                        Text(L10n.text(def.name)).font(.headline).foregroundStyle(.primary)
                         Spacer()
                         Image(systemName: "plus.circle.fill")
                           .foregroundStyle(Color(red: 0.80, green: 0.68, blue: 1.0))
                       }
-                      Text(def.type)
+                      Text(L10n.text(def.type))
                         .font(.caption2.monospaced())
                         .foregroundStyle(Color(red: 0.82, green: 0.72, blue: 1.0))
                       if let desc = def.description, !desc.isEmpty {
-                        Text(desc)
+                        Text(L10n.text(desc))
                           .font(.caption)
                           .foregroundStyle(.primary.opacity(0.72))
                           .lineLimit(2)
@@ -1002,24 +1002,24 @@ private struct NativeWorkflowNodeEditorSheet: View {
         ScrollView {
           VStack(alignment: .leading, spacing: 18) {
             VStack(alignment: .leading, spacing: 8) {
-              sectionHeader("基础属性")
+              sectionHeader(L10n.text("基础属性"))
               CinematicPanel(padding: 0) {
                 VStack(spacing: 0) {
                   settingInputRow(
-                    "节点名称",
+                    L10n.text("节点名称"),
                     placeholder: L10n.text("输入节点名称"),
                     text: $nameText,
                     accessibilityID: "native-workflow-node-name-field"
                   )
                   CinematicFormDivider()
                   settingInputRow(
-                    "节点描述",
+                    L10n.text("节点描述"),
                     placeholder: L10n.text("可选说明"),
                     text: $descText
                   )
                   CinematicFormDivider()
                   settingInputRow(
-                    "超时时间",
+                    L10n.text("超时时间"),
                     placeholder: L10n.text("默认不限制（秒）"),
                     text: $timeoutText,
                     keyboardType: .numberPad
@@ -1030,7 +1030,7 @@ private struct NativeWorkflowNodeEditorSheet: View {
 
             if !boolParams.isEmpty || !stringParams.isEmpty {
               VStack(alignment: .leading, spacing: 8) {
-                sectionHeader("动作参数")
+                sectionHeader(L10n.text("动作参数"))
                 CinematicPanel(padding: 0) {
                   VStack(spacing: 0) {
                     ForEach(Array(boolParams.enumerated()), id: \.element.key) { idx, item in
@@ -1072,18 +1072,18 @@ private struct NativeWorkflowNodeEditorSheet: View {
             }
 
             VStack(alignment: .leading, spacing: 8) {
-              sectionHeader("新增自定义参数")
+              sectionHeader(L10n.text("新增自定义参数"))
               CinematicPanel(padding: 0) {
                 VStack(spacing: 0) {
                   settingInputRow(
-                    "参数键",
+                    L10n.text("参数键"),
                     placeholder: L10n.text("如 max_count"),
                     text: $newKey,
                     monospacedValue: true
                   )
                   CinematicFormDivider()
                   settingInputRow(
-                    "参数值",
+                    L10n.text("参数值"),
                     placeholder: L10n.text("输入默认值"),
                     text: $newValue
                   )
@@ -1147,7 +1147,7 @@ private struct NativeWorkflowNodeEditorSheet: View {
   }
 
   private func sectionHeader(_ title: String) -> some View {
-    Text(title)
+    Text(L10n.text(title))
       .font(.footnote.weight(.medium))
       .foregroundStyle(.secondary)
       .padding(.horizontal, 4)
@@ -1163,12 +1163,12 @@ private struct NativeWorkflowNodeEditorSheet: View {
     accessibilityID: String? = nil
   ) -> some View {
     HStack(spacing: 12) {
-      Text(label)
+      Text(L10n.text(label))
         .font(monospacedLabel ? .subheadline.monospaced() : .subheadline)
         .foregroundStyle(.primary)
         .lineLimit(1)
         .layoutPriority(1)
-      TextField(placeholder, text: text)
+      TextField(L10n.text(placeholder), text: text)
         .font(monospacedValue ? .subheadline.monospaced() : .subheadline)
         .foregroundStyle(.primary)
         .multilineTextAlignment(.trailing)
@@ -1250,8 +1250,8 @@ private struct NativeWorkflowLinkSheet: View {
                 CinematicPanel(padding: 12) {
                   HStack {
                     VStack(alignment: .leading, spacing: 3) {
-                      Text(target.name).font(.headline).foregroundStyle(.primary)
-                      Text(target.type).font(.caption2.monospaced()).foregroundStyle(
+                      Text(L10n.text(target.name)).font(.headline).foregroundStyle(.primary)
+                      Text(L10n.text(target.type)).font(.caption2.monospaced()).foregroundStyle(
                         .white.opacity(0.66))
                     }
                     Spacer()

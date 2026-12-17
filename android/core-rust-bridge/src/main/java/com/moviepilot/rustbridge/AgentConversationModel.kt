@@ -134,7 +134,7 @@ object AgentConversationCodec {
         "user_id", "username", "original_chat_id", "message_count", "created_at", "updated_at")
 
     /** 只接受普通 JSON 对象，数组、null 和基本类型不能冒充业务对象。 */
-    fun objectValue(value: JsonElement): JsonObject = value as? JsonObject ?: invalid("需要对象")
+    fun objectValue(value: JsonElement): JsonObject = value as? JsonObject ?: invalid(moviePilotCoreText("需要对象"))
 
     /** 严格读取一条服务端消息，缺省集合规范化，显式空集合保持为空。 */
     fun message(value: JsonElement): AgentConversationMessage = readMessage(objectValue(value), false)
@@ -152,10 +152,10 @@ object AgentConversationCodec {
         integer(row, "message_count", nonnegative = true)
         (historyMetadata - setOf("id", "message_count")).forEach { string(row, it, nullable = true) }
         val historyMeta = if (requestedTurnIds != null) {
-            validateHistoryMetadata(row["history_meta"] ?: invalid("缺少版本历史元数据"), requestedTurnIds)
+            validateHistoryMetadata(row["history_meta"] ?: invalid(moviePilotCoreText("缺少版本历史元数据")), requestedTurnIds)
         } else null
         val messages = array(row, "messages", required = true).map(::message).toMutableList()
-        if (historyMeta != null && messages.distinctBy { it.id }.size != messages.size) invalid("历史消息身份重复")
+        if (historyMeta != null && messages.distinctBy { it.id }.size != messages.size) invalid(moviePilotCoreText("历史消息身份重复"))
         return AgentConversationHistory(sessionId, messages, processing, optional(row, historyMetadata), historyMeta)
     }
 
@@ -262,10 +262,10 @@ object AgentConversationCodec {
         val content = string(row, "content", required = type == "text")
         val index = if (type == "tool") {
             val long = integer(row, "toolIndex", required = true, nonnegative = true)!!
-            if (long > Int.MAX_VALUE) invalid("工具下标超出范围")
+            if (long > Int.MAX_VALUE) invalid(moviePilotCoreText("工具下标超出范围"))
             long.toInt()
         } else {
-            if (row.containsKey("toolIndex") && row["toolIndex"] !is JsonNull) invalid("文本段工具下标必须为 null")
+            if (row.containsKey("toolIndex") && row["toolIndex"] !is JsonNull) invalid(moviePilotCoreText("文本段工具下标必须为 null"))
             null
         }
         return AgentConversationSegment(type, content, index, optional(row, setOf("content", "toolIndex")))
@@ -280,7 +280,7 @@ object AgentConversationCodec {
         listOf("download_url", "mime_type", "ref").forEach { string(row, it, nonempty = true, nullable = true) }
         listOf("name", "local_path", "status").forEach { string(row, it, nullable = true) }
         val sha256 = string(row, "sha256", nullable = true)
-        if (sha256 != null && !Regex("[a-fA-F0-9]{64}").matches(sha256)) invalid("附件摘要格式错误")
+        if (sha256 != null && !Regex("[a-fA-F0-9]{64}").matches(sha256)) invalid(moviePilotCoreText("附件摘要格式错误"))
         return AgentConversationAttachment(kind, url, string(row, "download_url", nullable = true),
             string(row, "name", nullable = true), string(row, "mime_type", nullable = true),
             integer(row, "size", nonnegative = true, nullable = true), sha256,
@@ -299,7 +299,7 @@ object AgentConversationCodec {
 
     /** 保留二维按钮行和空行，非数组不能冒充空行。 */
     private fun buttonRows(row: JsonObject): List<List<AgentConversationChoiceButton>> = array(row, "button_rows").map {
-        (it as? JsonArray ?: invalid("按钮行需要数组")).map(::button)
+        (it as? JsonArray ?: invalid(moviePilotCoreText("按钮行需要数组"))).map(::button)
     }
 
     /** 按钮标签与回调必须非空，描述的缺省与 null 分开保存。 */
@@ -421,15 +421,15 @@ object AgentConversationCodec {
 
     /** 已知对象不能静默丢弃额外字段。 */
     private fun onlyKeys(row: JsonObject, allowed: Set<String>) {
-        if (!allowed.containsAll(row.keys)) invalid("未知字段")
+        if (!allowed.containsAll(row.keys)) invalid(moviePilotCoreText("未知字段"))
     }
 
     /** 必需字符串、合法 null 与缺省分别处理，正文空白不裁剪。 */
     private fun string(row: JsonObject, key: String, required: Boolean = false, nonempty: Boolean = false, nullable: Boolean = false): String? {
         val value = row[key] ?: return if (required) invalid("缺少字符串字段 $key") else null
         if (value is JsonNull && nullable) return null
-        val primitive = value as? JsonPrimitive ?: invalid("字符串字段错误 $key")
-        if (!primitive.isString || (nonempty && primitive.content.isEmpty())) invalid("字符串字段错误 $key")
+        val primitive = value as? JsonPrimitive ?: invalid(moviePilotCoreText("字符串字段错误 %@", key))
+        if (!primitive.isString || (nonempty && primitive.content.isEmpty())) invalid(moviePilotCoreText("字符串字段错误 %@", key))
         return primitive.content
     }
 
@@ -437,9 +437,9 @@ object AgentConversationCodec {
     private fun number(row: JsonObject, key: String, required: Boolean = false, nonnegative: Boolean = false, nullable: Boolean = false): Double? {
         val value = row[key] ?: return if (required) invalid("缺少数字字段 $key") else null
         if (value is JsonNull && nullable) return null
-        val primitive = value as? JsonPrimitive ?: invalid("数字字段错误 $key")
+        val primitive = value as? JsonPrimitive ?: invalid(moviePilotCoreText("数字字段错误 %@", key))
         val number = if (!primitive.isString) primitive.doubleOrNull else null
-        if (number == null || !number.isFinite() || (nonnegative && number < 0)) invalid("数字字段错误 $key")
+        if (number == null || !number.isFinite() || (nonnegative && number < 0)) invalid(moviePilotCoreText("数字字段错误 %@", key))
         return number
     }
 
@@ -447,26 +447,26 @@ object AgentConversationCodec {
     private fun integer(row: JsonObject, key: String, required: Boolean = false, nonnegative: Boolean = false, nullable: Boolean = false): Long? {
         val value = row[key] ?: return if (required) invalid("缺少整数字段 $key") else null
         if (value is JsonNull && nullable) return null
-        val primitive = value as? JsonPrimitive ?: invalid("整数字段错误 $key")
-        if (primitive.isString) invalid("整数字段错误 $key")
+        val primitive = value as? JsonPrimitive ?: invalid(moviePilotCoreText("整数字段错误 %@", key))
+        if (primitive.isString) invalid(moviePilotCoreText("整数字段错误 %@", key))
         val result = try { BigDecimal(primitive.content).longValueExact() } catch (_: ArithmeticException) {
-            invalid("整数字段错误 $key")
-        } catch (_: NumberFormatException) { invalid("整数字段错误 $key") }
-        if (nonnegative && result < 0) invalid("整数字段错误 $key")
+            invalid(moviePilotCoreText("整数字段错误 %@", key))
+        } catch (_: NumberFormatException) { invalid(moviePilotCoreText("整数字段错误 %@", key)) }
+        if (nonnegative && result < 0) invalid(moviePilotCoreText("整数字段错误 %@", key))
         return result
     }
 
     /** 严格读取布尔，不做字符串或数字转换。 */
     private fun boolean(row: JsonObject, key: String, required: Boolean = false): Boolean? {
         val value = row[key] ?: return if (required) invalid("缺少布尔字段 $key") else null
-        val primitive = value as? JsonPrimitive ?: invalid("布尔字段错误 $key")
-        return if (!primitive.isString) primitive.booleanOrNull ?: invalid("布尔字段错误 $key") else invalid("布尔字段错误 $key")
+        val primitive = value as? JsonPrimitive ?: invalid(moviePilotCoreText("布尔字段错误 %@", key))
+        return if (!primitive.isString) primitive.booleanOrNull ?: invalid(moviePilotCoreText("布尔字段错误 %@", key)) else invalid(moviePilotCoreText("布尔字段错误 %@", key))
     }
 
     /** 状态值属于合同声明的有限集合。 */
     private fun oneOf(row: JsonObject, key: String, allowed: Set<String>, required: Boolean = false) {
         val value = string(row, key, required)
-        if (value != null && value !in allowed) invalid("状态字段错误 $key")
+        if (value != null && value !in allowed) invalid(moviePilotCoreText("状态字段错误 %@", key))
     }
 
     /** 非数组不能冒充空集合，旧版 segments 例外由消息解码明确处理。 */
@@ -477,7 +477,7 @@ object AgentConversationCodec {
 
     /** 至少明确提供一个规范字段或已知别名，坏类型仍由逐字段验证拒绝。 */
     private fun requireOne(row: JsonObject, keys: List<String>) {
-        if (keys.none(row::containsKey)) invalid("缺少必需字段")
+        if (keys.none(row::containsKey)) invalid(moviePilotCoreText("缺少必需字段"))
     }
 
     /** 能力端点只允许空数组与整数 2，异常响应不能触发降级写入。 */
@@ -492,7 +492,7 @@ object AgentConversationCodec {
 
     /** 发起 GET 前与解析回执时共用相同的输入身份限制。 */
     internal fun validateQuery(ids: List<String>) {
-        if (ids.size > 100 || ids.toSet().size != ids.size || ids.any { !isHistoryUuid(it) }) invalid("历史查询输入无效")
+        if (ids.size > 100 || ids.toSet().size != ids.size || ids.any { !isHistoryUuid(it) }) invalid(moviePilotCoreText("历史查询输入无效"))
     }
 
     /** 验证版本、实例、水位及查询回执顺序，避免错误快照确认本地输入。 */
@@ -502,13 +502,13 @@ object AgentConversationCodec {
         validateQuery(requestedTurnIds)
         val row = objectValue(value)
         onlyKeys(row, setOf("version", "display_epoch", "display_revision", "turn_receipts"))
-        val rawVersion = row["version"] as? JsonPrimitive ?: invalid("历史版本无效")
-        if (rawVersion.isString || rawVersion.content != "2") invalid("历史版本无效")
+        val rawVersion = row["version"] as? JsonPrimitive ?: invalid(moviePilotCoreText("历史版本无效"))
+        if (rawVersion.isString || rawVersion.content != "2") invalid(moviePilotCoreText("历史版本无效"))
         val epoch = string(row, "display_epoch", required = true, nonempty = true)!!
         val revision = string(row, "display_revision", required = true, nonempty = true)!!
-        if (!isHistoryUuid(epoch) || !isHistoryRevision(revision)) invalid("历史实例或版本水位无效")
+        if (!isHistoryUuid(epoch) || !isHistoryRevision(revision)) invalid(moviePilotCoreText("历史实例或版本水位无效"))
         val rawReceipts = array(row, "turn_receipts", required = true)
-        if (rawReceipts.size != requestedTurnIds.size) invalid("历史回执数量不匹配")
+        if (rawReceipts.size != requestedTurnIds.size) invalid(moviePilotCoreText("历史回执数量不匹配"))
         val clients = mutableSetOf<String>()
         val servers = mutableSetOf<String>()
         // 选择反馈和续流可在不同版本引用同一行，同一提交中归属必须唯一。
@@ -517,7 +517,7 @@ object AgentConversationCodec {
             val receipt = objectValue(raw)
             val state = string(receipt, "display_state", required = true, nonempty = true)!!
             val client = string(receipt, "client_turn_id", required = true, nonempty = true)!!
-            if (client != requestedTurnIds[index] || !clients.add(client)) invalid("历史输入回执次序无效")
+            if (client != requestedTurnIds[index] || !clients.add(client)) invalid(moviePilotCoreText("历史输入回执次序无效"))
             when (state) {
                 "unknown" -> {
                     onlyKeys(receipt, setOf("client_turn_id", "display_state"))
@@ -529,7 +529,7 @@ object AgentConversationCodec {
                     val server = string(receipt, "server_turn_id", required = true, nonempty = true)!!
                     val ids = array(receipt, "message_ids", required = true)
                     if (!isHistoryUuid(server) || !servers.add(server) || ids.isNotEmpty() ||
-                        receipt["commit_revision"] != JsonNull) invalid("历史准入回执无效")
+                        receipt["commit_revision"] != JsonNull) invalid(moviePilotCoreText("历史准入回执无效"))
                     AgentHistoryTurnReceipt.Accepted(client, server)
                 }
                 "committed" -> {
@@ -537,17 +537,17 @@ object AgentConversationCodec {
                         "message_ids", "commit_revision"))
                     val server = string(receipt, "server_turn_id", required = true, nonempty = true)!!
                     val ids = array(receipt, "message_ids", required = true).map { item ->
-                        val primitive = item as? JsonPrimitive ?: invalid("历史消息身份无效")
-                        if (!primitive.isString || primitive.content.isEmpty()) invalid("历史消息身份无效")
+                        val primitive = item as? JsonPrimitive ?: invalid(moviePilotCoreText("历史消息身份无效"))
+                        if (!primitive.isString || primitive.content.isEmpty()) invalid(moviePilotCoreText("历史消息身份无效"))
                         primitive.content
                     }
                     val committedRevision = string(receipt, "commit_revision", required = true, nonempty = true)!!
                     if (!isHistoryUuid(server) || !servers.add(server) || ids.isEmpty() ||
                         ids.any { !assigned.add(committedRevision to it) } || !isHistoryRevision(committedRevision) ||
-                        compareRevision(committedRevision, revision) > 0) invalid("历史提交回执无效")
+                        compareRevision(committedRevision, revision) > 0) invalid(moviePilotCoreText("历史提交回执无效"))
                     AgentHistoryTurnReceipt.Committed(client, server, ids, committedRevision)
                 }
-                else -> invalid("历史回执状态无效")
+                else -> invalid(moviePilotCoreText("历史回执状态无效"))
             }
         }
         return AgentConversationHistoryMetadata(2, epoch, revision, receipts)
@@ -574,7 +574,7 @@ object AgentConversationCodec {
             "steering", "done", "error", "interaction-protected")
         if (type !in known) return AgentConversationValidatedEvent(type)
         val declared = string(value, "type")
-        if (declared != null && declared != type) invalid("事件类型不一致")
+        if (declared != null && declared != type) invalid(moviePilotCoreText("事件类型不一致"))
         string(value, "assistant_message_id", nonempty = true)
         var attachment: AgentConversationAttachment? = null
         var choice: AgentConversationChoice? = null
@@ -614,7 +614,7 @@ object AgentConversationCodec {
             }
             "message_update" -> {
                 eventKeys(value, setOf("target_message"))
-                readMessage(objectValue(value["target_message"] ?: invalid("缺少替换目标")), true)
+                readMessage(objectValue(value["target_message"] ?: invalid(moviePilotCoreText("缺少替换目标"))), true)
             }
             "steering" -> {
                 eventKeys(value, setOf("status", "message_id", "content", "display_message", "continuation_message_id", "createdAt", "turn"))
@@ -626,7 +626,7 @@ object AgentConversationCodec {
                 if (value.containsKey("display_message")) steeringMessage = message(value.getValue("display_message"))
                 if (value["status"] == JsonPrimitive("applied") &&
                     (steeringMessage?.role != "user" || !value.containsKey("continuation_message_id"))) {
-                    invalid("缺少已应用补充消息或续答身份")
+                    invalid(moviePilotCoreText("缺少已应用补充消息或续答身份"))
                 }
             }
             "done" -> {
@@ -645,11 +645,11 @@ object AgentConversationCodec {
             }
         }
         if (type == "start" || type == "steering") {
-            if (versioned != (historyTurn != null)) invalid("事件与协商版本不符")
+            if (versioned != (historyTurn != null)) invalid(moviePilotCoreText("事件与协商版本不符"))
             if (type == "steering" && historyTurn != null && (historyTurn.replayed ||
                 historyTurn.receipt !is AgentHistoryTurnReceipt.Accepted ||
                 (steeringMessage != null && historyTurn.inputMessageId != null &&
-                    historyTurn.inputMessageId != steeringMessage.id))) invalid("补充输入回执无效")
+                    historyTurn.inputMessageId != steeringMessage.id))) invalid(moviePilotCoreText("补充输入回执无效"))
         }
         return AgentConversationValidatedEvent(type, attachment, choice, steeringMessage, historyTurn)
     }
@@ -666,10 +666,10 @@ object AgentConversationCodec {
         val common = setOf("client_turn_id", "display_state", "server_turn_id", "message_ids",
             "commit_revision", "display_epoch", "display_revision", "replayed", "input_message_id")
         if (!isHistoryUuid(client) || !isHistoryUuid(server) || !isHistoryUuid(epoch) ||
-            !isHistoryRevision(revision)) invalid("SSE 输入回执身份无效")
+            !isHistoryRevision(revision)) invalid(moviePilotCoreText("SSE 输入回执身份无效"))
         val inputId = row["input_message_id"]?.let { item ->
-            val primitive = item as? JsonPrimitive ?: invalid("SSE 输入消息身份无效")
-            if (!primitive.isString || primitive.content.isEmpty()) invalid("SSE 输入消息身份无效")
+            val primitive = item as? JsonPrimitive ?: invalid(moviePilotCoreText("SSE 输入消息身份无效"))
+            if (!primitive.isString || primitive.content.isEmpty()) invalid(moviePilotCoreText("SSE 输入消息身份无效"))
             primitive.content
         }
         return when (state) {
@@ -677,25 +677,25 @@ object AgentConversationCodec {
                 onlyKeys(row, common)
                 val ids = array(row, "message_ids", required = true)
                 if (ids.isNotEmpty() || row["commit_revision"] != JsonNull) {
-                    invalid("SSE 准入回执无效")
+                    invalid(moviePilotCoreText("SSE 准入回执无效"))
                 }
                 AgentConversationTurnEvent(AgentHistoryTurnReceipt.Accepted(client, server), epoch, revision, replayed, inputId)
             }
             "committed" -> {
                 onlyKeys(row, common)
                 val ids = array(row, "message_ids", required = true).map { item ->
-                    val primitive = item as? JsonPrimitive ?: invalid("SSE 消息身份无效")
-                    if (!primitive.isString || primitive.content.isEmpty()) invalid("SSE 消息身份无效")
+                    val primitive = item as? JsonPrimitive ?: invalid(moviePilotCoreText("SSE 消息身份无效"))
+                    if (!primitive.isString || primitive.content.isEmpty()) invalid(moviePilotCoreText("SSE 消息身份无效"))
                     primitive.content
                 }
                 val committed = string(row, "commit_revision", required = true, nonempty = true)!!
                 if (!replayed || ids.isEmpty() || ids.toSet().size != ids.size || !isHistoryRevision(committed) ||
                     compareRevision(committed, revision) > 0 || (inputId != null && inputId !in ids)) {
-                    invalid("SSE 提交回执无效")
+                    invalid(moviePilotCoreText("SSE 提交回执无效"))
                 }
                 AgentConversationTurnEvent(AgentHistoryTurnReceipt.Committed(client, server, ids, committed), epoch, revision, replayed, inputId)
             }
-            else -> invalid("SSE 输入回执状态无效")
+            else -> invalid(moviePilotCoreText("SSE 输入回执状态无效"))
         }
     }
 

@@ -5,7 +5,8 @@ import {
   MoviePilotRepository,
   MpAgentPetDeclaration,
   MpAgentPetSelection,
-  RustCoreBridge
+  RustCoreBridge,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import {
   CinematicPanel,
@@ -263,10 +264,10 @@ export class HarmonyAgentPetManager {
         }
         succeeded = true;
       } else {
-        this.lastFailure = '保存助手形象失败，请稍后重试。';
+        this.lastFailure = moviePilotCoreText('保存助手形象失败，请稍后重试。');
       }
     } catch {
-      this.lastFailure = '保存助手形象失败，请稍后重试。';
+      this.lastFailure = moviePilotCoreText('保存助手形象失败，请稍后重试。');
     }
     this.saving = false;
     this.bump();
@@ -276,7 +277,7 @@ export class HarmonyAgentPetManager {
   /** 记录插件助手故障并提供内置助手回退提示。 */
   markFailed(pet: MpAgentPetDeclaration, reason: string): void {
     this.failedIds.add(pet.id);
-    this.lastFailure = `${pet.name} 加载失败（${reason}），已回退内置机器人。`;
+    this.lastFailure = moviePilotCoreText('%@ 加载失败（%@），已回退内置机器人。', pet.name, reason);
     this.bump();
   }
 }
@@ -385,7 +386,7 @@ struct HarmonyPluginAgentPetWebLayer {
         onPluginError: (_stage: string, msg: string) => {
           this.clearLoadTimer();
           this.isMounted = false;
-          this.onFailed(msg || '插件组件运行异常');
+          this.onFailed(msg || moviePilotCoreText('插件组件运行异常'));
         },
         onPluginClose: () => {},
         onNavBackResult: () => {},
@@ -537,7 +538,7 @@ struct HarmonyPluginAgentPetWebLayer {
   private prepareMount(): void {
     const rawUrl = this.remoteUrl.trim();
     if (rawUrl.length === 0) {
-      this.onFailed('缺少联邦入口地址');
+      this.onFailed(harmonyText(this.locale, this.getUIContext(), '缺少联邦入口地址'));
       return;
     }
     const plan = RustCoreBridge.normalizePluginRemoteEntry(
@@ -546,7 +547,7 @@ struct HarmonyPluginAgentPetWebLayer {
       rawUrl
     );
     if (!plan) {
-      this.onFailed('联邦入口路径无效');
+      this.onFailed(harmonyText(this.locale, this.getUIContext(), '联邦入口路径无效'));
       return;
     }
     const virtualEntryUrl = `${HarmonyLocalPluginShellView.VIRTUAL_ORIGIN}${plan.virtual_entry_path}`;
@@ -816,11 +817,11 @@ struct HarmonyPluginAgentPetWebLayer {
           .onRenderExited(() => {
             this.bridge?.cleanupNativeCapabilities();
             this.isMounted = false;
-            this.onFailed('渲染进程中断');
+            this.onFailed(harmonyText(this.locale, this.getUIContext(), '渲染进程中断'));
           })
 
         if (this.isVisible && !this.panelOpen && this.bubbleText.length > 0 && this.anchorRect) {
-          Text(this.bubbleText)
+          Text(harmonyText(this.locale, this.getUIContext(), this.bubbleText))
             .fontSize(12)
             .fontColor(mpPrimaryText(this.isDark))
             .maxLines(2)
@@ -873,7 +874,7 @@ struct HarmonyPluginAgentPetWebLayer {
           .onRenderExited(() => {
             this.bridge?.cleanupNativeCapabilities();
             this.isMounted = false;
-            this.onFailed('渲染进程中断');
+            this.onFailed(harmonyText(this.locale, this.getUIContext(), '渲染进程中断'));
           })
       }
       .width(86)
@@ -1061,7 +1062,7 @@ export struct HarmonyAgentPetPickerSheet {
       HarmonySheetHeader({
         title: harmonyText(this.locale, this.getUIContext(), '更换助手形象'),
         cancelText: harmonyText(this.locale, this.getUIContext(), '取消'),
-        actionText: this.mgr().isSaving() ? '保存中…' : '保存',
+        actionText: this.mgr().isSaving() ? harmonyText(this.locale, this.getUIContext(), '保存中…') : harmonyText(this.locale, this.getUIContext(), '保存'),
         actionEnabled: !this.mgr().isSaving() && this.mgr().canShowFloatingAssistant(),
         onCancel: () => this.onClose(),
         onAction: () => { this.saveAndClose(); }
@@ -1166,7 +1167,7 @@ export struct HarmonyAgentPetPickerSheet {
                     Row({ space: 6 }) {
                       Text(pet.name).fontSize(14).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
                       NativeAdaptiveBadge({
-                        text: this.mgr().isFailed(pet.id) ? '异常·保存重试' : (pet.mode === 'stage' ? '全屏舞台' : '悬浮形象'),
+                        text: this.mgr().isFailed(pet.id) ? harmonyText(this.locale, this.getUIContext(), '异常·保存重试') : (pet.mode === 'stage' ? moviePilotCoreText('全屏舞台') : moviePilotCoreText('悬浮形象')),
                         tintHex: this.accentHex
                       })
                     }

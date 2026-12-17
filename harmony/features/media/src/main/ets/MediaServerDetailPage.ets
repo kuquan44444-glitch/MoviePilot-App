@@ -16,7 +16,8 @@ import {
   MpMediaTrackOption,
   MpRemoteImage,
   PLAYBACK_SYNC_REVISION_KEY,
-  formatByteSize
+  formatByteSize,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import {
   CinematicPanel,
@@ -71,7 +72,7 @@ function formatRuntimeMinutes(durationMs: number): string {
   if (mins >= 60) {
     const h = Math.floor(mins / 60);
     const m = mins % 60;
-    return m > 0 ? `${h} 小时 ${m} 分钟` : `${h} 小时`;
+    return m > 0 ? moviePilotCoreText('%@ 小时 %@ 分钟', h, m) : moviePilotCoreText('%@ 小时', h);
   }
   return harmonyCoreText('%@ 分钟', mins);
 }
@@ -768,7 +769,7 @@ export struct HarmonyMediaServerDetailPage {
       });
     } else {
       this.statusIsError = true;
-      this.statusMsg = '当前条目暂无法获取直连媒体流地址';
+      this.statusMsg = harmonyText(this.locale, this.getUIContext(), '当前条目暂无法获取直连媒体流地址');
       this.showToastSafe(this.statusMsg);
     }
   }
@@ -802,7 +803,7 @@ export struct HarmonyMediaServerDetailPage {
     if (this.isPrimarySubscribed()) {
       this.getUIContext().showAlertDialog({
         title: harmonyText(this.locale, this.getUIContext(), '取消订阅'),
-        message: harmonyText(this.locale, this.getUIContext(), '确定要取消订阅「%@%@」吗？', `${proxy.title}`, `${sn !== undefined && this.seasons.length > 0 ? ' · 第 ' + sn + ' 季' : ''}`),
+        message: harmonyText(this.locale, this.getUIContext(), '确定要取消订阅「%@%@」吗？', `${proxy.title}`, sn !== undefined && this.seasons.length > 0 ? harmonyText(this.locale, this.getUIContext(), ' · 第 %@ 季', sn) : ''),
         autoCancel: true,
         primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '保留订阅'), action: () => {} },
         secondaryButton: {
@@ -822,11 +823,11 @@ export struct HarmonyMediaServerDetailPage {
                 this.subscribedSeasons = [];
               }
               this.statusIsError = false;
-              this.statusMsg = '已取消订阅';
+              this.statusMsg = harmonyText(this.locale, this.getUIContext(), '已取消订阅');
               this.showToastSafe(this.statusMsg);
             } else {
               this.statusIsError = true;
-              this.statusMsg = '取消订阅失败';
+              this.statusMsg = harmonyText(this.locale, this.getUIContext(), '取消订阅失败');
             }
           }
         }
@@ -869,17 +870,17 @@ export struct HarmonyMediaServerDetailPage {
           this.subscribedSeasons = next;
         }
         this.statusIsError = false;
-        this.statusMsg = res.message || '已添加至订阅队列';
+        this.statusMsg = res.message || harmonyText(this.locale, this.getUIContext(), '已添加至订阅队列');
         this.showToastSafe(this.statusMsg);
       } else {
         this.statusIsError = true;
-        this.statusMsg = res.message || '添加订阅失败';
+        this.statusMsg = res.message || harmonyText(this.locale, this.getUIContext(), '添加订阅失败');
         this.showToastSafe(this.statusMsg);
       }
     } catch {
       if (seq === this.loadSeq) {
         this.statusIsError = true;
-        this.statusMsg = '订阅添加失败，请稍后重试';
+        this.statusMsg = harmonyText(this.locale, this.getUIContext(), '订阅添加失败，请稍后重试');
       }
     } finally {
       if (seq === this.loadSeq) { this.mutatingSubscribe = false; }
@@ -961,64 +962,64 @@ export struct HarmonyMediaServerDetailPage {
     };
 
     if (st.type === 'video') {
-      pushIf('标题', st.displayTitle || st.title);
-      pushIf('内嵌标题', st.title);
-      pushIf('编码', st.codec);
+      pushIf(harmonyText(this.locale, this.getUIContext(), '标题'), st.displayTitle || st.title);
+      pushIf(harmonyText(this.locale, this.getUIContext(), '内嵌标题'), st.title);
+      pushIf(harmonyText(this.locale, this.getUIContext(), '编码'), st.codec);
       if (st.width > 0 && st.height > 0) {
-        pushIf('分辨率', `${st.width}x${st.height}`);
+        pushIf(harmonyText(this.locale, this.getUIContext(), '分辨率'), `${st.width}x${st.height}`);
       }
       if (st.frameRate !== undefined) {
-        pushIf('帧率', st.frameRate);
+        pushIf(harmonyText(this.locale, this.getUIContext(), '帧率'), st.frameRate);
       }
-      pushIf('比特率', st.formattedBitrate);
-      pushIf('动态范围', st.videoRange);
+      pushIf(harmonyText(this.locale, this.getUIContext(), '比特率'), st.formattedBitrate);
+      pushIf(harmonyText(this.locale, this.getUIContext(), '动态范围'), st.videoRange);
       if (st.profile !== undefined) {
-        pushIf('配置', st.profile);
+        pushIf(harmonyText(this.locale, this.getUIContext(), '配置'), st.profile);
       }
       if (st.level !== undefined) {
-        pushIf('等级', st.level);
+        pushIf(harmonyText(this.locale, this.getUIContext(), '等级'), st.level);
       }
-      pushIf('长宽比', st.inferredAspectRatio);
+      pushIf(harmonyText(this.locale, this.getUIContext(), '长宽比'), st.inferredAspectRatio);
       if (st.isInterlaced !== undefined) {
-        pushIf('交错', st.isInterlaced ? '是' : '否');
+        pushIf(harmonyText(this.locale, this.getUIContext(), '交错'), st.isInterlaced ? harmonyText(this.locale, this.getUIContext(), '是') : harmonyText(this.locale, this.getUIContext(), '否'));
       }
       if (st.colorPrimaries !== undefined) {
-        pushIf('基色', st.colorPrimaries);
+        pushIf(harmonyText(this.locale, this.getUIContext(), '基色'), st.colorPrimaries);
       }
       if (st.colorSpace !== undefined) {
-        pushIf('色域', st.colorSpace);
+        pushIf(harmonyText(this.locale, this.getUIContext(), '色域'), st.colorSpace);
       }
       if (st.bitDepth !== undefined && st.bitDepth > 0) {
-        pushIf('位深', String(st.bitDepth));
+        pushIf(harmonyText(this.locale, this.getUIContext(), '位深'), String(st.bitDepth));
       }
       return rows;
     }
 
     if (st.type === 'audio') {
-      pushIf('标题', st.displayTitle || st.title);
-      pushIf('内嵌标题', st.title);
-      pushIf('语言', st.language);
-      pushIf('布局', st.channelLayout);
+      pushIf(harmonyText(this.locale, this.getUIContext(), '标题'), st.displayTitle || st.title);
+      pushIf(harmonyText(this.locale, this.getUIContext(), '内嵌标题'), st.title);
+      pushIf(harmonyText(this.locale, this.getUIContext(), '语言'), st.language);
+      pushIf(harmonyText(this.locale, this.getUIContext(), '布局'), st.channelLayout);
       if (st.channels > 0) {
-        pushIf('声道', String(st.channels));
+        pushIf(harmonyText(this.locale, this.getUIContext(), '声道'), String(st.channels));
       }
-      pushIf('编码', st.codec);
-      pushIf('比特率', st.formattedBitrate);
+      pushIf(harmonyText(this.locale, this.getUIContext(), '编码'), st.codec);
+      pushIf(harmonyText(this.locale, this.getUIContext(), '比特率'), st.formattedBitrate);
       if (st.sampleRate !== undefined && st.sampleRate > 0) {
-        pushIf('采样率', `${st.sampleRate}Hz`);
+        pushIf(harmonyText(this.locale, this.getUIContext(), '采样率'), `${st.sampleRate}Hz`);
       }
-      pushIf('外部', st.isExternal ? '是' : '否');
-      pushIf('默认', st.isDefault ? '是' : '否');
+      pushIf(harmonyText(this.locale, this.getUIContext(), '外部'), st.isExternal ? harmonyText(this.locale, this.getUIContext(), '是') : harmonyText(this.locale, this.getUIContext(), '否'));
+      pushIf(harmonyText(this.locale, this.getUIContext(), '默认'), st.isDefault ? harmonyText(this.locale, this.getUIContext(), '是') : harmonyText(this.locale, this.getUIContext(), '否'));
       return rows;
     }
 
-    pushIf('标题', st.displayTitle || st.title);
-    pushIf('内嵌标题', st.title);
-    pushIf('语言', st.language);
-    pushIf('编码', st.codec);
-    pushIf('强制', st.isForced ? '是' : '否');
-    pushIf('外部', st.isExternal ? '是' : '否');
-    pushIf('默认', st.isDefault ? '是' : '否');
+    pushIf(harmonyText(this.locale, this.getUIContext(), '标题'), st.displayTitle || st.title);
+    pushIf(harmonyText(this.locale, this.getUIContext(), '内嵌标题'), st.title);
+    pushIf(harmonyText(this.locale, this.getUIContext(), '语言'), st.language);
+    pushIf(harmonyText(this.locale, this.getUIContext(), '编码'), st.codec);
+    pushIf(harmonyText(this.locale, this.getUIContext(), '强制'), st.isForced ? harmonyText(this.locale, this.getUIContext(), '是') : harmonyText(this.locale, this.getUIContext(), '否'));
+    pushIf(harmonyText(this.locale, this.getUIContext(), '外部'), st.isExternal ? harmonyText(this.locale, this.getUIContext(), '是') : harmonyText(this.locale, this.getUIContext(), '否'));
+    pushIf(harmonyText(this.locale, this.getUIContext(), '默认'), st.isDefault ? harmonyText(this.locale, this.getUIContext(), '是') : harmonyText(this.locale, this.getUIContext(), '否'));
     return rows;
   }
 
@@ -1098,9 +1099,9 @@ export struct HarmonyMediaServerDetailPage {
   subscribeOptionsBuilder() {
     Column({ space: 12 }) {
       HarmonySheetHeader({
-        title: this.subscribeMode > 0 ? '洗版订阅' : '添加订阅',
+        title: this.subscribeMode > 0 ? harmonyText(this.locale, this.getUIContext(), '洗版订阅') : harmonyText(this.locale, this.getUIContext(), '添加订阅'),
         cancelText: harmonyText(this.locale, this.getUIContext(), '取消'),
-        actionText: this.mutatingSubscribe ? '提交中…' : '确认添加',
+        actionText: this.mutatingSubscribe ? harmonyText(this.locale, this.getUIContext(), '提交中…') : harmonyText(this.locale, this.getUIContext(), '确认添加'),
         actionEnabled: !this.mutatingSubscribe,
         onCancel: () => { if (!this.mutatingSubscribe) { this.showSubscribeOptions = false; } },
         onAction: () => { this.confirmSubscribe(); }
@@ -1170,7 +1171,7 @@ export struct HarmonyMediaServerDetailPage {
           }
 
           if (this.statusIsError && this.statusMsg.length > 0) {
-            Text(this.statusMsg).fontSize(13).fontColor('#E84855').width('100%')
+            Text(harmonyText(this.locale, this.getUIContext(), this.statusMsg)).fontSize(13).fontColor('#E84855').width('100%')
           }
         }.width('100%').alignItems(HorizontalAlign.Start).padding({ bottom: 24 })
       }
@@ -1280,7 +1281,7 @@ export struct HarmonyMediaServerDetailPage {
             Row({ space: 8 }) {
               ForEach(this.seasons, (s: MpMediaServerEpisode, idx: number) => {
                 NativeAdaptivePill({
-                  title: s.title || (s.seasonNumber >= 0 ? `第 ${s.seasonNumber} 季` : `季 ${idx + 1}`),
+                  title: s.title || (s.seasonNumber >= 0 ? moviePilotCoreText('第 %@ 季', s.seasonNumber) : moviePilotCoreText('季 %@', idx + 1)),
                   selected: this.activeSeasonIdx === idx,
                   onTap: () => {
                     if (this.activeSeasonIdx === idx) { return; }
@@ -1307,7 +1308,7 @@ export struct HarmonyMediaServerDetailPage {
         }
 
         if (this.loadingEpisodes) {
-          HarmonySkeletonHost({ loadingLabel: '正在加载分集列表' }) {
+          HarmonySkeletonHost({ loadingLabel: harmonyText(this.locale, this.getUIContext(), '正在加载分集列表') }) {
             HarmonyEpisodeStripSkeleton({
               showHeader: false,
               showSeasonPills: false,
@@ -1352,11 +1353,11 @@ export struct HarmonyMediaServerDetailPage {
                     .borderRadius(15)
                     .backgroundColor(ep.played ? '#E034C759' : '#80000000')
                     .position({ right: 8, bottom: 8 })
-                    .accessibilityText(ep.played ? '已播放，再次播放' : '播放')
+                    .accessibilityText(ep.played ? harmonyText(this.locale, this.getUIContext(), '已播放，再次播放') : harmonyText(this.locale, this.getUIContext(), '播放'))
 
                     Column({ space: 5 }) {
                       Row() {
-                        Text(ep.episodeNumber > 0 ? `E${String(ep.episodeNumber).padStart(2, '0')}` : '单集')
+                        Text(ep.episodeNumber > 0 ? `E${String(ep.episodeNumber).padStart(2, '0')}` : harmonyText(this.locale, this.getUIContext(), '单集'))
                           .fontSize(10.5)
                           .fontWeight(FontWeight.Bold)
                           .fontColor(Color.White)
@@ -1408,7 +1409,7 @@ export struct HarmonyMediaServerDetailPage {
                     .textOverflow({ overflow: TextOverflow.Ellipsis })
                     .width(228)
 
-                  Button(this.updatingPlayedItemId === ep.itemId ? '正在保存…' : ep.played ? '已播放 · 取消' : ep.playedKnown === false ? '状态未知 · 标记已播放' : '未播放 · 标记已播放')
+                  Button(this.updatingPlayedItemId === ep.itemId ? harmonyText(this.locale, this.getUIContext(), '正在保存…') : ep.played ? harmonyText(this.locale, this.getUIContext(), '已播放 · 取消') : ep.playedKnown === false ? harmonyText(this.locale, this.getUIContext(), '状态未知 · 标记已播放') : harmonyText(this.locale, this.getUIContext(), '未播放 · 标记已播放'))
                     .fontSize(11)
                     .fontColor(ep.played ? '#34C759' : mpSecondaryText(this.isDark))
                     .backgroundColor(Color.Transparent)
@@ -1761,7 +1762,7 @@ export struct HarmonyMediaServerDetailPage {
                       logoSize: 14,
                       cornerRadius: 3
                     })
-                    Text((this.detail ? this.detail.server : this.item.serverName) || '媒体库')
+                    Text((this.detail ? this.detail.server : this.item.serverName) || harmonyText(this.locale, this.getUIContext(), '媒体库'))
                       .fontSize(11)
                       .fontWeight(FontWeight.Bold)
                       .fontColor(Color.White)
@@ -1945,7 +1946,7 @@ export struct HarmonyMediaServerDetailPage {
                     SymbolGlyph($r('sys.symbol.bookmark_fill'))
                       .fontSize(16)
                       .fontColor([mpPrimaryText(this.isDark)])
-                    Text(this.mutatingSubscribe ? '处理中…' : (this.libraryComplete === true ? '洗版' : '添加订阅'))
+                    Text(this.mutatingSubscribe ? harmonyText(this.locale, this.getUIContext(), '处理中…') : (this.libraryComplete === true ? moviePilotCoreText('洗版') : moviePilotCoreText('添加订阅')))
                       .fontSize(14.5)
                       .fontWeight(FontWeight.Medium)
                       .fontColor(mpPrimaryText(this.isDark))
@@ -1984,7 +1985,7 @@ export struct HarmonyMediaServerDetailPage {
           .padding({ left: 16, right: 16 })
 
           if (this.statusMsg.length > 0) {
-            Text(this.statusMsg)
+            Text(harmonyText(this.locale, this.getUIContext(), this.statusMsg))
               .fontSize(12)
               .fontColor(this.statusIsError ? '#E84855' : '#34C759')
               .padding({ left: 16, right: 16 })
@@ -2009,7 +2010,7 @@ export struct HarmonyMediaServerDetailPage {
                     .fontColor(mpPrimaryText(this.isDark))
                     .layoutWeight(1)
                   if (((this.detail ? this.detail.overview : this.item.overview) || '').length > 68) {
-                    Text(this.overviewExpanded ? '收起' : '展开全部')
+                    Text(this.overviewExpanded ? harmonyText(this.locale, this.getUIContext(), '收起') : harmonyText(this.locale, this.getUIContext(), '展开全部'))
                       .fontSize(12.5)
                       .fontWeight(FontWeight.Medium)
                       .fontColor(this.accentHex)

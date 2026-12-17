@@ -5,7 +5,8 @@ import {
   MpLoginResult,
   NativeHuksStore,
   SavedServerEntry,
-  CloudflareAccessOAuthManager
+  CloudflareAccessOAuthManager,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import { NativePasskeyAuthenticator } from '@moviepilot/core_rust_bridge';
 import {
@@ -157,8 +158,8 @@ export struct HarmonyServerConnectionPage {
               Column({ space: 2 }) {
                 Text(
                   this.cfBusy
-                    ? '正在进行 Cloudflare Access 认证...'
-                    : (this.cfAuthorized ? '重新进行 Cloudflare Access 认证' : '通过 Cloudflare Access 认证')
+                    ? harmonyText(this.locale, this.getUIContext(), '正在进行 Cloudflare Access 认证...')
+                    : (this.cfAuthorized ? moviePilotCoreText('重新进行 Cloudflare Access 认证') : moviePilotCoreText('通过 Cloudflare Access 认证'))
                 )
                   .fontSize(14)
                   .fontWeight(FontWeight.Medium)
@@ -166,8 +167,8 @@ export struct HarmonyServerConnectionPage {
                 Text(
                   this.cfStatusText ||
                   (this.cfAuthorized
-                    ? '已获取同源网关凭据，不影响 MoviePilot 账号令牌'
-                    : '若服务位于 Cloudflare Access 网关后可先完成 OAuth 授权')
+                    ? moviePilotCoreText('已获取同源网关凭据，不影响 MoviePilot 账号令牌')
+                    : moviePilotCoreText('若服务位于 Cloudflare Access 网关后可先完成 OAuth 授权'))
                 )
                   .fontSize(11)
                   .fontColor(this.cfAuthorized ? '#2FB36D' : mpSecondaryText(this.isDark))
@@ -440,7 +441,7 @@ export struct HarmonyServerConnectionPage {
         }
       );
       this.cfAuthorized = true;
-      this.cfStatusText = 'Cloudflare Access 认证成功';
+      this.cfStatusText = harmonyText(this.locale, this.getUIContext(), 'Cloudflare Access 认证成功');
       this.tryConnect();
     } catch (e) {
       this.errorText = (e as Error).message || harmonyText(this.locale, this.getUIContext(), 'Cloudflare Access 认证失败');
@@ -451,7 +452,7 @@ export struct HarmonyServerConnectionPage {
   private async clearCloudflareAccess(): Promise<void> {
     await CloudflareAccessOAuthManager.shared().clearSession(this.address);
     this.cfAuthorized = false;
-    this.cfStatusText = '已清除 Cloudflare Access 授权';
+    this.cfStatusText = harmonyText(this.locale, this.getUIContext(), '已清除 Cloudflare Access 授权');
   }
 }
 
@@ -539,7 +540,7 @@ export struct HarmonyLoginPage {
   private async submitLogin(): Promise<void> {
     if (this.loading || this.passkeyLoading) { return; }
     if (!this.username.trim() || !this.password) {
-      this.notice = '请输入用户名和密码'; this.isError = true; return;
+      this.notice = harmonyText(this.locale, this.getUIContext(), '请输入用户名和密码'); this.isError = true; return;
     }
     this.cancelPasskeyAuthentication();
     const attempt = this.passkeyAttempt;
@@ -561,12 +562,12 @@ export struct HarmonyLoginPage {
       } else {
         this.showOtp = result.requiresOtp || this.showOtp;
         this.cfChallengeDetected = result.message.includes('Cloudflare Access');
-        this.notice = result.message || '登录失败'; this.isError = true;
+        this.notice = result.message || harmonyText(this.locale, this.getUIContext(), '登录失败'); this.isError = true;
       }
     } catch (error) {
       if (!valid()) { return; }
       const message = (error as Error).message || '';
-      this.notice = message.includes('保存') || message.includes('存储') ? message : harmonyText(this.locale, this.getUIContext(), '网络请求失败，请检查服务地址或局域网连通性');
+      this.notice = message.includes(harmonyText(this.locale, this.getUIContext(), '保存')) || message.includes(harmonyText(this.locale, this.getUIContext(), '存储')) ? message : harmonyText(this.locale, this.getUIContext(), '网络请求失败，请检查服务地址或局域网连通性');
       this.isError = true;
     } finally { if (valid()) { this.loading = false; } }
   }
@@ -592,12 +593,12 @@ export struct HarmonyLoginPage {
         });
       } else {
         this.cfChallengeDetected = result.message.includes('Cloudflare Access');
-        this.notice = result.message || '未能完成通行密钥验证，请重新尝试。'; this.isError = true;
+        this.notice = result.message || harmonyText(this.locale, this.getUIContext(), '未能完成通行密钥验证，请重新尝试。'); this.isError = true;
       }
     } catch (error) {
       if (!valid()) { return; }
       const message = (error as Error).message || '';
-      this.notice = message.includes('保存') || message.includes('存储') ? message : harmonyText(this.locale, this.getUIContext(), '未能完成通行密钥验证，请重新尝试。');
+      this.notice = message.includes(harmonyText(this.locale, this.getUIContext(), '保存')) || message.includes(harmonyText(this.locale, this.getUIContext(), '存储')) ? message : harmonyText(this.locale, this.getUIContext(), '未能完成通行密钥验证，请重新尝试。');
       this.isError = true;
     } finally { if (valid()) { this.passkeyLoading = false; } }
   }
@@ -610,7 +611,7 @@ export struct HarmonyLoginPage {
     const serverUrl = this.serverUrl; const attempt = this.passkeyAttempt;
     NativeHuksStore.shared().clearCredentials(serverUrl).catch(() => {
       if (serverUrl !== this.serverUrl || attempt !== this.passkeyAttempt) { return; }
-      this.notice = '无法清除已记住的密码，请重试'; this.isError = true;
+      this.notice = harmonyText(this.locale, this.getUIContext(), '无法清除已记住的密码，请重试'); this.isError = true;
     });
   }
 
@@ -752,15 +753,15 @@ export struct HarmonyLoginPage {
                 .fontColor([this.cfAuthorized ? '#2FB36D' : this.accentHex])
               Column({ space: 2 }) {
                 Text(
-                  this.cfAuthorized ? 'Cloudflare Access 已授权' : '检测到 Cloudflare Access 验证要求'
+                  this.cfAuthorized ? harmonyText(this.locale, this.getUIContext(), 'Cloudflare Access 已授权') : harmonyText(this.locale, this.getUIContext(), '检测到 Cloudflare Access 验证要求')
                 )
                   .fontSize(14)
                   .fontWeight(FontWeight.Medium)
                   .fontColor(mpPrimaryText(this.isDark))
                 Text(
                   this.cfAuthorized
-                    ? '已获取同源网关凭据，不影响 MoviePilot 账号令牌'
-                    : '当前服务位于 Cloudflare Access 保护后，请先完成网关授权'
+                    ? harmonyText(this.locale, this.getUIContext(), '已获取同源网关凭据，不影响 MoviePilot 账号令牌')
+                    : harmonyText(this.locale, this.getUIContext(), '当前服务位于 Cloudflare Access 保护后，请先完成网关授权')
                 )
                   .fontSize(11)
                   .fontColor(this.cfAuthorized ? '#2FB36D' : mpSecondaryText(this.isDark))
@@ -908,14 +909,14 @@ export struct HarmonyLoginPage {
       if (!valid()) { return; }
       this.cfAuthorized = true;
       this.cfChallengeDetected = false;
-      this.notice = 'Cloudflare Access 认证成功，请继续登录';
+      this.notice = harmonyText(this.locale, this.getUIContext(), 'Cloudflare Access 认证成功，请继续登录');
       this.isError = false;
       MoviePilotRepository.shared().probeNativePasskeyEnabled(this.serverUrl).then((enabled: boolean) => {
         if (valid()) { this.passkeySupported = NativePasskeyAuthenticator.isSupported() && enabled; }
       }).catch(() => {});
     } catch (e) {
       if (!valid()) { return; }
-      this.notice = (e as Error).message || 'Cloudflare Access 认证失败';
+      this.notice = (e as Error).message || harmonyText(this.locale, this.getUIContext(), 'Cloudflare Access 认证失败');
       this.isError = true;
     }
     if (valid()) { this.cfBusy = false; }
@@ -928,7 +929,7 @@ export struct HarmonyLoginPage {
     await CloudflareAccessOAuthManager.shared().clearSession(serverUrl);
     if (attempt !== this.passkeyAttempt || serverUrl !== this.serverUrl) { return; }
     this.cfAuthorized = false;
-    this.notice = '已清除当前服务的 Cloudflare Access 授权';
+    this.notice = harmonyText(this.locale, this.getUIContext(), '已清除当前服务的 Cloudflare Access 授权');
     this.isError = false;
   }
 

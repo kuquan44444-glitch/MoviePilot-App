@@ -1227,9 +1227,9 @@ public enum ChannelSettingsHelper {
       return label
     }
     if let match = builtInProviders.first(where: { $0.id.lowercased() == provider.lowercased() }) {
-      return match.name
+      return L10n.text(match.name)
     }
-    return provider.isEmpty ? "自定义渠道" : provider
+    return provider.isEmpty ? L10n.text("自定义渠道") : provider
   }
 
   /// 保留旧渠道或插件扩展的消息类型，已知项使用界面顺序。

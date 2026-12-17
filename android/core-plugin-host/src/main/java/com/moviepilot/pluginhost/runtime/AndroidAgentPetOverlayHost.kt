@@ -1,5 +1,7 @@
 package com.moviepilot.pluginhost.runtime
 
+import com.moviepilot.rustbridge.moviePilotCoreText
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import android.annotation.SuppressLint
 import android.content.Context
@@ -95,6 +97,7 @@ import com.moviepilot.designsystem.PetCardEdges
 import com.moviepilot.designsystem.LocalPetPageKey
 import com.moviepilot.pluginhost.VuePluginSessionPayload
 import com.moviepilot.rustbridge.AgentPetDeclarationDto
+import com.moviepilot.rustbridge.MoviePilotCoreText
 import com.moviepilot.rustbridge.AgentPetSelection
 import com.moviepilot.rustbridge.MoviePilotRepository
 import com.moviepilot.rustbridge.RustCoreBridge
@@ -256,7 +259,7 @@ object AndroidAgentPetManager {
                 }
                 return true
             } else {
-                lastFailureMessage = "保存助手形象失败，请稍后重试。"
+                lastFailureMessage = moviePilotCoreText("保存助手形象失败，请稍后重试。")
                 return false
             }
         } finally {
@@ -267,7 +270,7 @@ object AndroidAgentPetManager {
     /** 记录插件助手加载失败并显示回退提示。 */
     fun markFailed(pet: AgentPetDeclarationDto, reason: String) {
         failedIds = failedIds + pet.id
-        lastFailureMessage = "${pet.name} 加载失败（$reason），已回退内置机器人。"
+        lastFailureMessage = moviePilotCoreText("%@ 加载失败（%@），已回退内置机器人。", pet.name, reason)
     }
 }
 
@@ -599,7 +602,7 @@ private fun AndroidPluginAgentPetRuntimeOverlay(
         createDedicatedPetSlot(context, repository, session) {
             mainHandler.post {
                 isMounted = false
-                AndroidAgentPetManager.markFailed(pet, "渲染进程中断")
+                AndroidAgentPetManager.markFailed(pet, moviePilotCoreText("渲染进程中断"))
             }
         }
     }
@@ -724,7 +727,7 @@ private fun AndroidPluginAgentPetRuntimeOverlay(
             }
             slot.bridge.onPluginError = { _, msg, _ ->
                 isMounted = false
-                AndroidAgentPetManager.markFailed(pet, msg.ifBlank { "插件运行异常" })
+                AndroidAgentPetManager.markFailed(pet, msg.ifBlank { moviePilotCoreText("插件运行异常") })
             }
             slot.bridge.onAgentOpen = { draft ->
                 mainHandler.post {
@@ -777,7 +780,7 @@ private fun AndroidPluginAgentPetRuntimeOverlay(
                 discoverRemoteEntryUrl(session, pet.pluginId)
             }
             if (rawRemoteUrl.isNullOrBlank()) {
-                AndroidAgentPetManager.markFailed(pet, "未找到联邦入口")
+                AndroidAgentPetManager.markFailed(pet, moviePilotCoreText("未找到联邦入口"))
                 return@LaunchedEffect
             }
             val plan = RustCoreBridge.normalizePluginRemoteEntry(
@@ -786,7 +789,7 @@ private fun AndroidPluginAgentPetRuntimeOverlay(
                 rawRemoteUrl = rawRemoteUrl,
             )
             if (plan == null) {
-                AndroidAgentPetManager.markFailed(pet, "入口路径无效")
+                AndroidAgentPetManager.markFailed(pet, moviePilotCoreText("入口路径无效"))
                 return@LaunchedEffect
             }
             val virtualEntryUrl = "${PluginShellRequestInterceptor.VIRTUAL_ORIGIN}${plan.virtualEntryPath}"
@@ -809,7 +812,7 @@ private fun AndroidPluginAgentPetRuntimeOverlay(
                 )
                 put("agentHostState", buildStateJson())
                 put("remoteEntryUrl", virtualEntryUrl)
-                put("locale", "zh-CN")
+                put("locale", MoviePilotCoreText.currentLocaleTag())
                 put("visualTokens", visualTokens.toJsonObject())
                 put(
                     "safeArea",
@@ -851,7 +854,7 @@ private fun AndroidPluginAgentPetRuntimeOverlay(
             // 10s 加载超时自动回退原生机器人
             delay(10_000L)
             if (!isMounted && !slot.disposed) {
-                AndroidAgentPetManager.markFailed(pet, "加载超时")
+                AndroidAgentPetManager.markFailed(pet, moviePilotCoreText("加载超时"))
             }
         }
 
@@ -1170,7 +1173,7 @@ fun AndroidAgentPetPickerSheet(
                     }
                 }
                 Text(
-                    text = if (AndroidAgentPetManager.isSaving) "保存中…" else "保存",
+                    text = if (AndroidAgentPetManager.isSaving) moviePilotText("保存中…") else moviePilotText("保存"),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.accent,
@@ -1208,11 +1211,11 @@ fun AndroidAgentPetPickerSheet(
             ) {
                 if (AndroidAgentPetManager.adminDefaultPetId.isNotBlank()) {
                     item(key = "follow-default") {
-                        val defName = AndroidAgentPetManager.adminDefaultDeclaration?.name ?: "内置机器人"
+                        val defName = AndroidAgentPetManager.adminDefaultDeclaration?.name ?: moviePilotCoreText("内置机器人")
                         PetPickerRowCard(
                             title = strings.text("跟随默认（%@）", "${defName}"),
                             subtitle = strings.text("使用管理员配置的默认助手形象"),
-                            badge = "系统默认",
+                            badge = moviePilotCoreText("系统默认"),
                             previewUrl = null,
                             selected = draftSelection == AgentPetSelection.FollowDefault,
                             onClick = {
@@ -1228,7 +1231,7 @@ fun AndroidAgentPetPickerSheet(
                     PetPickerRowCard(
                         title = strings.text("内置机器人"),
                         subtitle = strings.text("原生绘制，支持贴边探头、呼吸眨眼与 16 种动作，零额外内存"),
-                        badge = "原生",
+                        badge = moviePilotCoreText("原生"),
                         previewUrl = null,
                         selected = isBuiltinSelected,
                         onClick = {
@@ -1259,7 +1262,7 @@ fun AndroidAgentPetPickerSheet(
                         PetPickerRowCard(
                             title = pet.name,
                             subtitle = pet.description.ifBlank { pet.pluginName },
-                            badge = if (failed) "异常·保存重试" else if (pet.isStageMode) "全屏舞台" else "悬浮形象",
+                            badge = if (failed) moviePilotCoreText("异常·保存重试") else if (pet.isStageMode) moviePilotCoreText("全屏舞台") else moviePilotCoreText("悬浮形象"),
                             previewUrl = pet.previewUrl ?: pet.avatarUrl,
                             selected = selected,
                             onClick = {

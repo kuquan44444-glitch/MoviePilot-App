@@ -10,7 +10,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.*
 
 /** 只携带 HTTP 状态，失败提示不展示服务器的原始响应。 */
-internal class AgentConversationHttpFailure(val status: Int) : IllegalStateException("智能助手请求失败 (HTTP $status)")
+internal class AgentConversationHttpFailure(val status: Int) : IllegalStateException(moviePilotCoreText("智能助手请求失败 (HTTP %@)", status))
 
 /** 仓库提供固定认证作用域的网络效果；控制器不持有令牌或复制 HTTP 实现。 */
 interface AgentConversationService {
@@ -23,9 +23,9 @@ interface AgentConversationService {
     /** 查询历史协商能力；默认服务实现保持旧协议，避免旧服务端被误判为版本 2。 */
     suspend fun historyVersion2Supported(): Boolean = false
     /** 显式创建或接续版本 2 历史实例；未实现时拒绝使用旧请求。 */
-    suspend fun prepareVersion2History(sessionId: String): AgentConversationHistory = error("不支持版本历史")
+    suspend fun prepareVersion2History(sessionId: String): AgentConversationHistory = error(moviePilotCoreText("不支持版本历史"))
     /** 读取版本 2 历史及本次请求列出的输入回执。 */
-    suspend fun version2History(sessionId: String, requestedTurnIds: List<String>): AgentConversationHistory = error("不支持版本历史")
+    suspend fun version2History(sessionId: String, requestedTurnIds: List<String>): AgentConversationHistory = error(moviePilotCoreText("不支持版本历史"))
     /** 保留完整业务回执，HTTP 成功不得替代选择事务校验。 */
     suspend fun callback(payload: JsonObject): JsonElement
     /** 合法 false 表示当前没有后台任务，业务拒绝或协议失败应抛出。 */
@@ -33,7 +33,7 @@ interface AgentConversationService {
     /** 每次收集只创建一个独立原生请求，响应头与 Rust 帧一并交付。 */
     fun stream(payload: JsonObject): Flow<NativeAgentSseFrame>
     /** 以版本 2 响应确认头创建流；未实现时禁止无确认头发送。 */
-    fun version2Stream(payload: JsonObject): Flow<NativeAgentSseFrame> = error("不支持版本流")
+    fun version2Stream(payload: JsonObject): Flow<NativeAgentSseFrame> = error(moviePilotCoreText("不支持版本流"))
 }
 
 /** 页面只观察呈现元信息；普通正文、工具和卡片仍只存在 adapter 中。 */
@@ -113,7 +113,7 @@ class AgentConversationController(
     private var processingCheckEpoch = 0L
     private var processingRecoveryNeeded = false
     private var backgroundStatusPending = false
-    private val processingRetryNotice = "后台状态暂未确认，稍后将重试。"
+    private val processingRetryNotice = moviePilotCoreText("后台状态暂未确认，稍后将重试。")
     private var notice = ""
     private var noticeIsError = false
     private var originalChatId: JsonElement? = null
@@ -247,9 +247,9 @@ class AgentConversationController(
                 if (!accepts(expectedConversation) || read.sequence != latestHistorySequence) return@launch
                 if ((serverOnly || traditional != null) && !isPresentationCurrent(expectedPresentation)) return@launch
                 if (adapter.hasOpenRequests) {
-                    setNotice("会话仍在更新，已保留当前消息。")
+                    setNotice(moviePilotCoreText("会话仍在更新，已保留当前消息。"))
                 } else if (expectedContent != contentRevision) {
-                    if (notice.isEmpty()) setNotice("已保留当前会话的新消息。")
+                    if (notice.isEmpty()) setNotice(moviePilotCoreText("已保留当前会话的新消息。"))
                 } else if (traditional != null) {
                     checkTraditional(traditional, history, read)
                 } else {
@@ -335,9 +335,9 @@ class AgentConversationController(
 
     /** 删除及冲突保留本地分支，避免把读取失败伪装成空历史。 */
     private fun historyError(failure: Exception): String = when ((failure as? AgentConversationHttpFailure)?.status) {
-        404 -> "会话已删除或不可访问，已保留本地消息。"
-        409 -> "会话记录发生冲突，已保留本地消息。"
-        else -> "会话记录加载失败，请重试。"
+        404 -> moviePilotCoreText("会话已删除或不可访问，已保留本地消息。")
+        409 -> moviePilotCoreText("会话记录发生冲突，已保留本地消息。")
+        else -> moviePilotCoreText("会话记录加载失败，请重试。")
     }
 
     /** 普通发送强制当前会话与用户回显，接受后才允许页面清空草稿。 */
@@ -358,7 +358,7 @@ class AgentConversationController(
             message.attachments = decoded.attachments
             fixed = JsonObject(payload + mapOf("text" to JsonPrimitive(clean), "session_id" to JsonPrimitive(sessionId), "echo_user" to JsonPrimitive(true)))
         } catch (_: Exception) {
-            setNotice("附件引用或发送内容无效，请重新选择后发送。", true); changed(); return false
+            setNotice(moviePilotCoreText("附件引用或发送内容无效，请重新选择后发送。"), true); changed(); return false
         }
         adapter.messages.add(message)
         draft = ""
@@ -411,14 +411,14 @@ class AgentConversationController(
         check(history.sessionId == sessionId && meta.displayEpoch == delivery.epoch &&
             receipt.clientTurnId == delivery.turnId && interrupted[key] === delivery)
         if (!restoreHistory(history, read)) {
-            setNotice("会话记录暂时无法核对，未再次发送。", true)
+            setNotice(moviePilotCoreText("会话记录暂时无法核对，未再次发送。"), true)
             return
         }
         if (receipt !is AgentHistoryTurnReceipt.Unknown) return
         val row = messages.singleOrNull { it.id == delivery.messageId }
         if (history.isProcessing || row == null || !callbacks.matches(delivery, row.uiId) ||
             !adapter.isUnbound(receipt.clientTurnId)) {
-            setNotice("暂时无法恢复，请核对会话记录。", true)
+            setNotice(moviePilotCoreText("暂时无法恢复，请核对会话记录。"), true)
             return
         }
         clearNotice()
@@ -453,7 +453,7 @@ class AgentConversationController(
                 val id = if (enabled) UUID.randomUUID().toString() else null
                 currentCoroutineContext().ensureActive()
                 if (!accepts(expectedConversation) || !isPresentationCurrent(token) || choices[choiceId]?.first !== transaction) return@launch
-                if (enabled && adapter.historyEpoch == null) error("会话版本未准备，拒绝提交选择")
+                if (enabled && adapter.historyEpoch == null) error(moviePilotCoreText("会话版本未准备，拒绝提交选择"))
                 val body = if (id == null) payload else versionedPayload(payload, id)
                 id?.let(adapter::beginFeedback)
                 val receipt = service.callback(body)
@@ -471,17 +471,17 @@ class AgentConversationController(
                         contentRevision++
                         interrupted.remove(sessionId to choiceId)
                         if (id != null || transaction.recovery != null) processingRecoveryNeeded = true
-                        setNotice("该选择已经处理。")
+                        setNotice(moviePilotCoreText("该选择已经处理。"))
                     }
-                    "businessFailure" -> setNotice(outcome.message?.takeIf { it.isNotEmpty() } ?: "选择未被接受，请重试。", true)
+                    "businessFailure" -> setNotice(outcome.message?.takeIf { it.isNotEmpty() } ?: moviePilotCoreText("选择未被接受，请重试。"), true)
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) {
                 if (accepts(expectedConversation) && choices[choiceId]?.first === transaction) {
                     if (historyVersion2 == true) {
                         processingRecoveryNeeded = true
-                        setNotice("选择结果待确认，正在读取会话记录。", true)
-                    } else setNotice("选择提交失败，请重试。", true)
+                        setNotice(moviePilotCoreText("选择结果待确认，正在读取会话记录。"), true)
+                    } else setNotice(moviePilotCoreText("选择提交失败，请重试。"), true)
                 }
             } finally {
                 if (choices[choiceId]?.first === transaction) {
@@ -507,7 +507,7 @@ class AgentConversationController(
         val knownProcessing = adapter.isProcessing
         cancelLocal(); historyJob?.cancel(); historyJob = null; loading = false
         adapter.isProcessing = knownProcessing
-        setNotice("本地接收已取消，正在请求停止后台任务。")
+        setNotice(moviePilotCoreText("本地接收已取消，正在请求停止后台任务。"))
         changed()
         scope.launch {
             try {
@@ -519,11 +519,11 @@ class AgentConversationController(
                     adapter.isProcessing = false
                     processingRecoveryNeeded = adapter.hasPendingTurns
                     backgroundStatusPending = false
-                    setNotice("已停止后台任务。")
+                    setNotice(moviePilotCoreText("已停止后台任务。"))
                 } else {
                     // false 仅表示没有活动 worker；必须重新读取最终历史后才能清除忙碌状态。
                     requireProcessingRecovery()
-                    setNotice("当前没有可停止的后台任务，正在同步会话记录。")
+                    setNotice(moviePilotCoreText("当前没有可停止的后台任务，正在同步会话记录。"))
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) {
@@ -531,7 +531,7 @@ class AgentConversationController(
                     pendingStops[resolveSession(target)]?.contains(marker) == true) {
                     cancelProcessingCheck(); contentRevision++
                     requireProcessingRecovery()
-                    setNotice("停止请求失败，本地接收已取消，后台任务可能仍在运行。", true)
+                    setNotice(moviePilotCoreText("停止请求失败，本地接收已取消，后台任务可能仍在运行。"), true)
                 }
             } finally {
                 // 在途历史可证明新的规范身份；登记移动后仍由同一个停止效果领取清理。
@@ -604,8 +604,8 @@ class AgentConversationController(
                 rememberAlias(previousSession, sessionId)
             }
             if (result.kind == "recoveryRequired") {
-                if (request.versioned) error("历史轮次归属冲突")
-                setNotice("会话内容身份发生变化，请重新打开会话记录。", true)
+                if (request.versioned) error(moviePilotCoreText("历史轮次归属冲突"))
+                setNotice(moviePilotCoreText("会话内容身份发生变化，请重新打开会话记录。"), true)
                 changed()
                 return
             }
@@ -718,7 +718,7 @@ class AgentConversationController(
     /** 在途停止门禁明确反馈，页面保留尚未接受的草稿。 */
     private fun rejectDuringStop(): Boolean {
         if (!pendingStops.containsKey(sessionId)) return false
-        setNotice("正在停止后台任务，请稍后再发送。"); changed(); return true
+        setNotice(moviePilotCoreText("正在停止后台任务，请稍后再发送。")); changed(); return true
     }
 
     /** 只展示规范归约器的脱敏反馈，不复制原始事件 JSON。 */
@@ -762,15 +762,15 @@ class AgentConversationController(
             }
         val result = adapter.restoreHistory(history, read, serverOnly, canonical)
         if (result.kind == "ignored" && history.historyMetadata != null && automatic && ++receiptRetries >= 4) {
-            stopReceiptChecks("服务端记录仍滞后，已保留本地消息。")
+            stopReceiptChecks(moviePilotCoreText("服务端记录仍滞后，已保留本地消息。"))
         }
         if (result.kind != "ignored") unconfirmedStart = adapter.pendingRows().firstOrNull()?.uiId
         if (result.kind == "recoveryRequired") {
             when {
-                result.historyFeedback == "epoch_conflict" -> stopReceiptChecks("会话实例已变化，已保留本地消息。")
-                result.historyFeedback == "revision_conflict" -> stopReceiptChecks("相同版本的会话内容不一致，已保留本地消息。")
-                history.historyMetadata != null -> stopReceiptChecks("会话记录身份不匹配，已保留本地消息。")
-                else -> setNotice("会话记录身份不匹配，请重新选择会话。", true)
+                result.historyFeedback == "epoch_conflict" -> stopReceiptChecks(moviePilotCoreText("会话实例已变化，已保留本地消息。"))
+                result.historyFeedback == "revision_conflict" -> stopReceiptChecks(moviePilotCoreText("相同版本的会话内容不一致，已保留本地消息。"))
+                history.historyMetadata != null -> stopReceiptChecks(moviePilotCoreText("会话记录身份不匹配，已保留本地消息。"))
+                else -> setNotice(moviePilotCoreText("会话记录身份不匹配，请重新选择会话。"), true)
             }
         } else if (result.kind != "ignored") {
             // 已提交的运行中快照打断连续失败。空闲但未提交的回执仍沿用原来的次数上限。
@@ -797,13 +797,13 @@ class AgentConversationController(
             backgroundStatusPending = retryOnce
             if (adapter.hasPendingTurns && !history.isProcessing) {
                 if (result.historyFeedback == "receipt_unknown") {
-                    stopReceiptChecks("服务端尚未确认本轮输入，请重新读取会话记录。")
+                    stopReceiptChecks(moviePilotCoreText("服务端尚未确认本轮输入，请重新读取会话记录。"))
                 } else if (++receiptRetries >= 4) {
-                    stopReceiptChecks("本轮回复尚未确认保存，请重新读取会话记录。")
+                    stopReceiptChecks(moviePilotCoreText("本轮回复尚未确认保存，请重新读取会话记录。"))
                 } else processingRecoveryNeeded = true
             }
-            if (!history.isProcessing && !behind && !adapter.hasPendingTurns && notice == "当前没有可停止的后台任务，正在同步会话记录。") {
-                setNotice("会话记录已同步，当前没有后台任务。")
+            if (!history.isProcessing && !behind && !adapter.hasPendingTurns && notice == moviePilotCoreText("当前没有可停止的后台任务，正在同步会话记录。")) {
+                setNotice(moviePilotCoreText("会话记录已同步，当前没有后台任务。"))
             }
             contentRevision++
         }

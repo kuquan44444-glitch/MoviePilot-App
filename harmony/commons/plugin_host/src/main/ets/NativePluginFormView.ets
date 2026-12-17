@@ -3,7 +3,7 @@ import { common } from '@kit.AbilityKit';
 import { HarmonyPluginNativeCapabilities } from './runtime/HarmonyPluginNativeCapabilities';
 import { HarmonyLocalPluginShellView } from './runtime/HarmonyLocalPluginShellView';
 import { HarmonyPluginHeaderAction } from './runtime/HarmonyPluginHostBridgeV2';
-import { RustCoreBridge, MpRemoteImage } from '@moviepilot/core_rust_bridge';
+import { RustCoreBridge, MpRemoteImage, moviePilotCoreText } from '@moviepilot/core_rust_bridge';
 import { PluginDataImage, collectPluginDataImages, hasPluginDataImages, pluginDataChildren, pluginDataComponent, pluginDataCentersContent,
   resolvePluginDataImageSource } from './PluginDataImages';
 import {
@@ -1390,7 +1390,7 @@ try{
   var needsReload=!window.localStorage.getItem('auth');
   window.localStorage.setItem('auth','${jsEscape(authJson)}');
   window.localStorage.setItem('user','${jsEscape(userJson)}');
-  window.localStorage.setItem('MP_LOCALE','zh-CN');
+  window.localStorage.setItem('MP_LOCALE','${this.locale || 'zh-CN'}');
   window.localStorage.setItem('theme','${themeName}');
   window.localStorage.setItem('materio-initial-resolved-theme','${themeName}');
   window.localStorage.setItem('materio-initial-loader-color','${jsEscape(this.accentHex)}');
@@ -1638,8 +1638,8 @@ if(!window.MoviePilotNative&&window.__mpHarmonyChromeHost){
         id: readStr(conf, 'id'),
         title: readStr(conf, 'title', '操作确认'),
         message: readStr(conf, 'message'),
-        confirmText: readStr(conf, 'confirmText', '确认'),
-        cancelText: readStr(conf, 'cancelText', '取消'),
+        confirmText: readStr(conf, 'confirmText', harmonyText(this.locale, this.getUIContext(), '确认')),
+        cancelText: readStr(conf, 'cancelText', harmonyText(this.locale, this.getUIContext(), '取消')),
         destructive: readBool(conf, 'destructive', false)
       });
     } else {
@@ -2105,7 +2105,7 @@ export struct NativePluginHostView {
               CinematicPanel({ panelPadding: 14, cornerRadius: 16 }) {
                 Row({ space: 10 }) {
                   Column({ space: 3 }) {
-                    Text(field.label || field.modelKey || '开关')
+                    Text(field.label || field.modelKey || harmonyText(this.locale, this.getUIContext(), '开关'))
                       .fontSize(15)
                       .fontWeight(FontWeight.Medium)
                       .fontColor(mpPrimaryText(this.isDark))
@@ -2128,7 +2128,7 @@ export struct NativePluginHostView {
               CinematicPanel({ panelPadding: 0, cornerRadius: 16 }) {
                 Column() {
                   HarmonyFormInputRow({
-                    label: field.label || '定时周期 (Cron)',
+                    label: field.label || harmonyText(this.locale, this.getUIContext(), '定时周期 (Cron)'),
                     subtitle: RustCoreBridge.analyzeCron(String(this.draftModel[field.modelKey ?? ''] ?? '')).descriptionZh,
                     value: String(this.draftModel[field.modelKey ?? ''] ?? '*/15 * * * *'),
                     placeholder: '*/15 * * * *',
@@ -2164,7 +2164,7 @@ export struct NativePluginHostView {
               && field.items && field.items.length > 0) {
               CinematicPanel({ panelPadding: 14, cornerRadius: 16 }) {
                 Column({ space: 8 }) {
-                  Text(field.label || field.modelKey || '选项')
+                  Text(field.label || field.modelKey || harmonyText(this.locale, this.getUIContext(), '选项'))
                     .fontSize(14)
                     .fontWeight(FontWeight.Medium)
                     .fontColor(mpPrimaryText(this.isDark))
@@ -2223,7 +2223,7 @@ export struct NativePluginHostView {
             }
           }, (field: PluginFieldPlan, idx: number) => `${field.component}_${field.modelKey ?? idx}`)
 
-          Button(this.saving ? '正在保存…' : '保存插件配置')
+          Button(this.saving ? harmonyText(this.locale, this.getUIContext(), '正在保存…') : harmonyText(this.locale, this.getUIContext(), '保存插件配置'))
             .width('100%')
             .height(48)
             .borderRadius(24)

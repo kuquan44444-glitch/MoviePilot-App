@@ -19,7 +19,8 @@ import {
   AgentConversationChoice,
   AgentConversationChoiceButton,
   AgentConversationProtectedDelivery,
-  formatByteSize
+  formatByteSize,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import {
   CinematicPanel,
@@ -921,7 +922,7 @@ export struct HarmonyAgentChatPage {
       installed = true;
     } catch {
       if (this.isTicketCurrent(ticket) && generation === this.recorderGeneration) {
-        this.notice = '无法启动录音，请确认已授予麦克风权限';
+        this.notice = harmonyText(this.locale, this.getUIContext(), '无法启动录音，请确认已授予麦克风权限');
       }
     } finally {
       if (!installed) { await this.releaseRecorder(recorder, descriptor, path); }
@@ -944,7 +945,7 @@ export struct HarmonyAgentChatPage {
       }
     } catch {
       await this.releaseRecorder(recorder, descriptor, '');
-      if (ticket && this.isTicketCurrent(ticket)) { this.notice = '录音处理失败'; }
+      if (ticket && this.isTicketCurrent(ticket)) { this.notice = harmonyText(this.locale, this.getUIContext(), '录音处理失败'); }
     } finally {
       if (path.length > 0) { try { fileIo.unlinkSync(path); } catch { /* 一次性录音已不存在。 */ } }
     }
@@ -1013,7 +1014,7 @@ export struct HarmonyAgentChatPage {
     try {
       accepted = await ticket.controller.send(text, attachments.map((attachment: MpAgentAttachment) => this.canonicalAttachment(attachment)));
     } catch {
-      if (this.isTicketCurrent(ticket)) { this.notice = '发送消息失败，请重试。'; }
+      if (this.isTicketCurrent(ticket)) { this.notice = harmonyText(this.locale, this.getUIContext(), '发送消息失败，请重试。'); }
     }
     if (!accepted && this.isTicketCurrent(ticket) && this.prompt.length === 0 && this.pendingAttachments.length === 0) {
       this.prompt = draft;
@@ -1027,7 +1028,7 @@ export struct HarmonyAgentChatPage {
     if (!ticket || ticket.controller.loading) { return; }
     this.notice = '';
     try { await ticket.controller.choose(messageUIID, choiceID, callbackData); }
-    catch { if (this.isTicketCurrent(ticket)) { this.notice = '提交选择失败，请重试。'; } }
+    catch { if (this.isTicketCurrent(ticket)) { this.notice = harmonyText(this.locale, this.getUIContext(), '提交选择失败，请重试。'); } }
   }
 
   /** 由用户明确触发原卡片复查，离页后忽略迟到提示。 */
@@ -1036,7 +1037,7 @@ export struct HarmonyAgentChatPage {
     if (!ticket || ticket.controller.loading || ticket.controller.busy) return;
     this.notice = '';
     try { await ticket.controller.recoverChoice(messageUIID, choiceID); }
-    catch { if (this.isTicketCurrent(ticket)) this.notice = '核对失败，请稍后再试。'; }
+    catch { if (this.isTicketCurrent(ticket)) this.notice = harmonyText(this.locale, this.getUIContext(), '核对失败，请稍后再试。'); }
   }
 
   /** 退到后台时释放播放和预览，系统保存窗口仍按原会话核对返回值。 */
@@ -1084,7 +1085,7 @@ export struct HarmonyAgentChatPage {
     this.replyAudio.speak(text, util.generateRandomUUID().replace(/-/g, '') + 'x', current,
       () => this.stopReplyAction(), () => {
         this.stopReplyAction();
-        this.notice = '本机语音不可用或朗读失败。';
+        this.notice = harmonyText(this.locale, this.getUIContext(), '本机语音不可用或朗读失败。');
       });
   }
 
@@ -1117,7 +1118,7 @@ export struct HarmonyAgentChatPage {
         await this.replyAudio.play(bytes, path, () => current() && this.appForeground,
           () => this.stopReplyAction(), () => {
             this.stopReplyAction();
-            this.notice = '播放附件失败，请重试。';
+            this.notice = harmonyText(this.locale, this.getUIContext(), '播放附件失败，请重试。');
           });
       } else if (attachment.kind === 'image') {
         const pixel = await decodeAgentReplyImage(bytes);
@@ -1131,7 +1132,7 @@ export struct HarmonyAgentChatPage {
     } catch {
       if (current()) {
         this.stopReplyAction();
-        this.notice = '附件读取失败，请重试。';
+        this.notice = harmonyText(this.locale, this.getUIContext(), '附件读取失败，请重试。');
       }
     }
   }
@@ -1148,9 +1149,9 @@ export struct HarmonyAgentChatPage {
       try {
         if (await fileIo.write(fd, bytes) !== bytes.byteLength) { throw new Error(harmonyText(this.locale, this.getUIContext(), '写入不完整')); }
       } finally { fileIo.closeSync(fd); }
-      if (current()) { this.notice = '附件已保存'; }
+      if (current()) { this.notice = harmonyText(this.locale, this.getUIContext(), '附件已保存'); }
     } catch {
-      if (current()) { this.notice = '保存失败，请重试。'; }
+      if (current()) { this.notice = harmonyText(this.locale, this.getUIContext(), '保存失败，请重试。'); }
     } finally {
       this.exportingReply = false;
       if (current()) { this.stopReplyAction(); }
@@ -1196,7 +1197,7 @@ export struct HarmonyAgentChatPage {
     try {
       const removed = await MoviePilotRepository.shared().deleteAgentSession(session.sessionId);
       if (!this.isTicketCurrent(ticket)) { return; }
-      if (!removed) { this.notice = '删除会话失败'; return; }
+      if (!removed) { this.notice = harmonyText(this.locale, this.getUIContext(), '删除会话失败'); return; }
       const needsRefresh = this.hasOlderSessions || this.loadingSessions;
       this.listRequestSequence++;
       this.loadingSessions = false;
@@ -1205,13 +1206,13 @@ export struct HarmonyAgentChatPage {
       this.sessions = this.sessions.filter((item: MpAgentSessionSummary) => item.sessionId !== session.sessionId);
       if (ticket.controller.sessionID === session.sessionId) {
         this.resetPageOperations();
-        this.activeSessionTitle = '新对话';
+        this.activeSessionTitle = harmonyText(this.locale, this.getUIContext(), '新对话');
         this.showHistorySheet = false;
       }
       ticket.controller.forgetDeletedSession(session.sessionId);
       if (needsRefresh) { await this.refreshSessions(); }
     } catch {
-      if (this.isTicketCurrent(ticket)) { this.notice = '删除会话失败'; }
+      if (this.isTicketCurrent(ticket)) { this.notice = harmonyText(this.locale, this.getUIContext(), '删除会话失败'); }
     } finally { this.deletePending = false; }
   }
 
@@ -1288,7 +1289,7 @@ export struct HarmonyAgentChatPage {
             LoadingProgress().width(24).height(24).color(this.accentHex)
           } else if (this.hasOlderSessions && this.failedSessionPage !== 1) {
             NativeAdaptivePill({
-              title: this.failedSessionPage > 1 ? '目录读取失败，重试' : '查看更早会话',
+              title: this.failedSessionPage > 1 ? harmonyText(this.locale, this.getUIContext(), '目录读取失败，重试') : harmonyText(this.locale, this.getUIContext(), '查看更早会话'),
               onTap: () => this.refreshSessions(true)
             })
           }
@@ -1395,12 +1396,12 @@ export struct HarmonyAgentChatPage {
   build() {
     Column() {
       NativeBackHeader({
-        title: this.activePetName.length > 0 ? this.activePetName : '智能助手',
+        title: this.activePetName.length > 0 ? this.activePetName : harmonyText(this.locale, this.getUIContext(), '智能助手'),
         subtitle: this.activeSessionTitle,
         secondarySymbol: 'sys.symbol.square_and_pencil',
-        secondaryAccessibility: '新建对话',
+        secondaryAccessibility: harmonyText(this.locale, this.getUIContext(), '新建对话'),
         trailingSymbol: 'sys.symbol.clock',
-        trailingAccessibility: '历史会话',
+        trailingAccessibility: harmonyText(this.locale, this.getUIContext(), '历史会话'),
         onBack: () => this.onBack(),
         onSecondaryClick: () => this.createNewSession(),
         onTrailingClick: () => {
@@ -1412,7 +1413,7 @@ export struct HarmonyAgentChatPage {
       if (this.canOpenPetPicker) {
         Row({ space: 8 }) {
           NativeAdaptivePill({
-            title: this.activePetName.length > 0 ? `更换形象 · ${this.activePetName}` : '更换助手形象',
+            title: this.activePetName.length > 0 ? harmonyText(this.locale, this.getUIContext(), '更换形象 · %@', this.activePetName) : harmonyText(this.locale, this.getUIContext(), '更换助手形象'),
             selected: false,
             onTap: () => this.onOpenPetPicker()
           })
@@ -1474,8 +1475,8 @@ export struct HarmonyAgentChatPage {
                   .fontSize(20).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
                 Text(
                   this.resourceSearchEnable
-                    ? '检索资源、创建订阅、管理站点、识别文件与排查下载任务'
-                    : '创建订阅、识别文件、查询媒体库与排查整理任务'
+                    ? harmonyText(this.locale, this.getUIContext(), '检索资源、创建订阅、管理站点、识别文件与排查下载任务')
+                    : harmonyText(this.locale, this.getUIContext(), '创建订阅、识别文件、查询媒体库与排查整理任务')
                 )
                   .fontSize(13).fontColor(mpSecondaryText(this.isDark)).textAlign(TextAlign.Center)
 
@@ -1592,7 +1593,7 @@ export struct HarmonyAgentChatPage {
         }
         .width(36).height(36)
         .backgroundColor(this.recording ? '#E84855' : HarmonyThemeColors.chipFill(this.isDark))
-        .accessibilityText(this.recording ? '停止录音' : '语音输入')
+        .accessibilityText(this.recording ? harmonyText(this.locale, this.getUIContext(), '停止录音') : harmonyText(this.locale, this.getUIContext(), '语音输入'))
         .onClick(() => this.toggleVoiceRecord())
 
         Button({ type: ButtonType.Circle }) {
@@ -1603,7 +1604,7 @@ export struct HarmonyAgentChatPage {
         .width(36).height(36)
         .backgroundColor(this.sending && !this.hasDraft() ? '#E84855' : this.accentHex)
         .enabled(this.canSubmit() || (this.sending && !this.hasDraft() && !this.loadingMessages))
-        .accessibilityText(this.sending && !this.hasDraft() ? '停止生成' : '发送消息')
+        .accessibilityText(this.sending && !this.hasDraft() ? harmonyText(this.locale, this.getUIContext(), '停止生成') : harmonyText(this.locale, this.getUIContext(), '发送消息'))
         .id('native-agent-send-or-stop')
         .onClick(() => {
           if (this.sending && !this.hasDraft()) { this.stopCurrentRun(); } else { this.send(); }

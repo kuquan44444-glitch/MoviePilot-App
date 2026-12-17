@@ -225,7 +225,7 @@ struct NativeDownloadsPage: View {
   private func filterChip(title: String, selected: Bool, action: @escaping () -> Void) -> some View
   {
     Button(action: action) {
-      Text(title)
+      Text(L10n.text(title))
         .font(.subheadline.weight(selected ? .semibold : .regular))
         .foregroundStyle(.primary.opacity(selected ? 0.98 : 0.78))
         .padding(.horizontal, 13)
@@ -310,7 +310,7 @@ struct NativeDownloadsPage: View {
                 }
               }
               if let sourceLabel = task.sourceSummary(language: currentLanguage) {
-                Text(sourceLabel)
+                Text(L10n.text(sourceLabel))
                   .font(.caption)
                   .foregroundStyle(.primary.opacity(0.64))
                   .lineLimit(1)
@@ -593,7 +593,7 @@ struct NativeDownloadsPage: View {
       try await session.perform(endpoint, requiring: downloadManagement)
       try Task.checkCancellation()
       feedback = NativeDownloadFeedback(
-        isError: false, message: task.isPaused ? "已发送继续下载指令。" : "已发送暂停下载指令。")
+        isError: false, message: task.isPaused ? L10n.text("已发送继续下载指令。") : L10n.text("已发送暂停下载指令。"))
       attempt += 1
     } catch is CancellationError {
       return
@@ -964,13 +964,13 @@ private struct NativeTaskSettingsSheet: View {
         CinematicBackground()
         VStack(spacing: 0) {
           if !message.isEmpty {
-            Text(message).font(.callout).foregroundStyle(.red)
+            Text(L10n.text(message)).font(.callout).foregroundStyle(.red)
               .padding(.horizontal).padding(.top, 10)
               .accessibilityIdentifier("native-task-feedback")
           }
           ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-              Text(title).font(.headline).lineLimit(2)
+              Text(L10n.text(title)).font(.headline).lineLimit(2)
               Text(target.downloader).font(.subheadline).foregroundStyle(.secondary)
               if let model {
                 if model.client == .unknown {
@@ -1019,24 +1019,24 @@ private struct NativeTaskSettingsSheet: View {
     Text(t("速度与做种")).font(.subheadline).foregroundStyle(.secondary)
     CinematicPanel(padding: 14) {
       VStack(spacing: 12) {
-        input(.download, "下载限速", hint: L10n.text("0 不限速"))
+        input(.download, L10n.text("下载限速"), hint: L10n.text("0 不限速"))
         Divider()
-        input(.upload, "上传限速", hint: L10n.text("0 不限速"))
+        input(.upload, L10n.text("上传限速"), hint: L10n.text("0 不限速"))
         if current.supports(.ratio) {
           Divider()
-          input(.ratio, "分享率上限", hint: L10n.text("留空不修改"))
+          input(.ratio, L10n.text("分享率上限"), hint: L10n.text("留空不修改"))
           Divider()
-          input(.minutes, "做种时长", hint: L10n.text("留空不修改"))
+          input(.minutes, L10n.text("做种时长"), hint: L10n.text("留空不修改"))
         }
       }
     }
     Text(t("保存位置与分类")).font(.subheadline).foregroundStyle(.secondary)
     CinematicPanel(padding: 14) {
       VStack(alignment: .leading, spacing: 12) {
-        input(.path, "保存路径", hint: L10n.text("下载器路径"))
+        input(.path, L10n.text("保存路径"), hint: L10n.text("下载器路径"))
         if current.supports(.category) {
           Divider()
-          input(.category, "下载器分类", hint: "qBittorrent")
+          input(.category, L10n.text("下载器分类"), hint: "qBittorrent")
         }
         Divider()
         classification(current)
@@ -1045,10 +1045,10 @@ private struct NativeTaskSettingsSheet: View {
     Text(t("追加内容")).font(.subheadline).foregroundStyle(.secondary)
     CinematicPanel(padding: 14) {
       VStack(spacing: 12) {
-        input(.tags, "新增标签", hint: L10n.text("逗号或换行分隔"))
+        input(.tags, L10n.text("新增标签"), hint: L10n.text("逗号或换行分隔"))
         if current.supports(.trackers) {
           Divider()
-          input(.trackers, "新增 Tracker", hint: L10n.text("每行一个地址"))
+          input(.trackers, L10n.text("新增 Tracker"), hint: L10n.text("每行一个地址"))
         }
       }
     }
@@ -1157,8 +1157,8 @@ private struct NativeTaskSettingsSheet: View {
         dismiss()
       } else {
         let names = [
-          "tags": "标签", "trackers": "Tracker", "save_path": "保存路径", "category": "分类",
-          "limits": "限速与做种",
+          "tags": L10n.text("标签"), "trackers": "Tracker", "save_path": L10n.text("保存路径"), "category": "分类",
+          "limits": L10n.text("限速与做种"),
         ]
         let operations = failures.compactMap { names[$0].map(t) }
         let formatter = ListFormatter()

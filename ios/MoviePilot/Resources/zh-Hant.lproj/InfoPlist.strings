@@ -1,5 +1,6 @@
-"NSLocalNetworkUsageDescription" = "連接你在區域網路中設定的 MoviePilot 服務。";
-"NSCameraUsageDescription" = "在 MoviePilot 網頁中選擇拍照上傳時使用相機。";
-"NSMicrophoneUsageDescription" = "在智慧助理中錄製並傳送語音訊息時使用麥克風。";
-"NSPhotoLibraryUsageDescription" = "在 MoviePilot 網頁中選擇要上傳的照片。";
-"NSPhotoLibraryAddUsageDescription" = "將你選擇儲存的智慧助理圖片存入照片圖庫。";
+"NSLocalNetworkUsageDescription" = "連接你在區域網路中設定的 MoviePilot 服務或 SMB 共用。";
+"NSCameraUsageDescription" = "在 MoviePilot 網頁、掃碼與外掛中使用相機拍照或辨識 QR Code。";
+"NSMicrophoneUsageDescription" = "在智慧助理與外掛中錄製語音訊息或音訊時使用麥克風。";
+"NSPhotoLibraryUsageDescription" = "在 MoviePilot 網頁與外掛中選擇要上傳的照片或影片。";
+"NSPhotoLibraryAddUsageDescription" = "將你選擇儲存的智慧助理或外掛圖片存入照片圖庫。";
+"NSFaceIDUsageDescription" = "用於驗證你的身分，以授權敏感操作或外掛安全能力。";

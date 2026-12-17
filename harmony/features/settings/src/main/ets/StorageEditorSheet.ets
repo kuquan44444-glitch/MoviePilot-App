@@ -5,7 +5,8 @@ import {
   MpAdminStorageConfig,
   MpStorageCatalogOption,
   adminStorageReference,
-  isStorageConfigured
+  isStorageConfigured,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import {
   CinematicPanel,
@@ -151,12 +152,12 @@ export struct StorageEditorSheet {
     if (item.type === 'alipan') {
       this.alipanQrUrl = '';
       this.alipanQrContent = '';
-      this.alipanTip = '正在获取阿里云盘授权二维码…';
+      this.alipanTip = moviePilotCoreText('正在获取阿里云盘授权二维码…');
       this.alipanError = false;
       this.startAlipanQrFlow(ref);
     } else if (item.type === 'u115') {
       this.u115AuthUrl = '';
-      this.u115Tip = '正在获取 115 授权链接…';
+      this.u115Tip = moviePilotCoreText('正在获取 115 授权链接…');
       this.u115Error = false;
       this.fetchU115AuthUrl(ref);
     } else if (item.type === 'rclone') {
@@ -207,7 +208,7 @@ export struct StorageEditorSheet {
       this.storagesCopy = reloaded;
       const matched = reloaded.find((s: MpAdminStorageConfig) => adminStorageReference(s) === id) ?? created;
       if (opt.type === 'local') {
-        this.onChanged(`已新增存储「${uniqueName}」`);
+        this.onChanged(harmonyText(this.locale, this.getUIContext(), '已新增存储「%@」', uniqueName));
         this.onClose();
       } else {
         this.activeStorage = matched;
@@ -217,7 +218,7 @@ export struct StorageEditorSheet {
       }
     } catch (error) {
       this.feedbackErr = true;
-      this.feedback = (error as Error).message || '新增存储失败';
+      this.feedback = (error as Error).message || harmonyText(this.locale, this.getUIContext(), '新增存储失败');
     } finally {
       this.busy = false;
     }
@@ -230,7 +231,7 @@ export struct StorageEditorSheet {
     const cleanName = this.customName.trim();
     if (cleanType.length === 0 || cleanName.length === 0) {
       this.feedbackErr = true;
-      this.feedback = '请填写存储类型与显示名称';
+      this.feedback = harmonyText(this.locale, this.getUIContext(), '请填写存储类型与显示名称');
       return;
     }
     this.busy = true;
@@ -249,11 +250,11 @@ export struct StorageEditorSheet {
       nextList.push(created);
       await MoviePilotRepository.shared().saveStorageInstances(buildStorageInstancesPayload(nextList));
       if (this.disposed) { return; }
-      this.onChanged(`已新增自定义存储「${cleanName}」`);
+      this.onChanged(harmonyText(this.locale, this.getUIContext(), '已新增自定义存储「%@」', cleanName));
       this.onClose();
     } catch (error) {
       this.feedbackErr = true;
-      this.feedback = (error as Error).message || '新增自定义存储失败';
+      this.feedback = (error as Error).message || harmonyText(this.locale, this.getUIContext(), '新增自定义存储失败');
     } finally {
       this.busy = false;
     }
@@ -265,7 +266,7 @@ export struct StorageEditorSheet {
     const nextName = this.renameDraft.trim();
     if (nextName.length === 0) {
       this.feedbackErr = true;
-      this.feedback = '存储名称不能为空';
+      this.feedback = harmonyText(this.locale, this.getUIContext(), '存储名称不能为空');
       return;
     }
     this.busy = true;
@@ -290,11 +291,11 @@ export struct StorageEditorSheet {
       }
       await MoviePilotRepository.shared().saveStorageInstances(buildStorageInstancesPayload(nextList));
       if (this.disposed) { return; }
-      this.onChanged(`已更新存储名称为「${nextName}」`);
+      this.onChanged(harmonyText(this.locale, this.getUIContext(), '已更新存储名称为「%@」', nextName));
       this.onClose();
     } catch (error) {
       this.feedbackErr = true;
-      this.feedback = (error as Error).message || '保存名称失败';
+      this.feedback = (error as Error).message || harmonyText(this.locale, this.getUIContext(), '保存名称失败');
     } finally {
       this.busy = false;
     }
@@ -307,25 +308,25 @@ export struct StorageEditorSheet {
     this.alipanQrUrl = '';
     this.alipanQrContent = '';
     this.alipanError = false;
-    this.alipanTip = '正在生成阿里云盘授权二维码…';
+    this.alipanTip = moviePilotCoreText('正在生成阿里云盘授权二维码…');
     try {
       const res = await MoviePilotRepository.shared().manageStorage(storageRef, 'generate_qrcode', {});
       if (this.disposed || gen !== this.sessionGen) { return; }
       if (!res.success || !res.data) {
         this.alipanError = true;
-        this.alipanTip = res.message || '获取二维码失败';
+        this.alipanTip = res.message || moviePilotCoreText('获取二维码失败');
         return;
       }
       const codeUrl = readConfigString(res.data, 'codeUrl');
       const codeContent = readConfigString(res.data, 'codeContent');
       this.alipanQrUrl = codeUrl;
       this.alipanQrContent = codeContent;
-      this.alipanTip = '请使用阿里云盘 App 扫描二维码完成授权';
+      this.alipanTip = moviePilotCoreText('请使用阿里云盘 App 扫描二维码完成授权');
       this.pollTimer = setTimeout(() => { this.pollAlipanLogin(gen, storageRef); }, 3000);
     } catch (error) {
       if (this.disposed || gen !== this.sessionGen) { return; }
       this.alipanError = true;
-      this.alipanTip = (error as Error).message || '获取二维码失败';
+      this.alipanTip = (error as Error).message || moviePilotCoreText('获取二维码失败');
     }
   }
 
@@ -341,19 +342,19 @@ export struct StorageEditorSheet {
       if (status === 'LoginSuccess') {
         this.alipanError = false;
         this.stopPolling();
-        this.onChanged('阿里云盘授权成功');
+        this.onChanged(harmonyText(this.locale, this.getUIContext(), '阿里云盘授权成功'));
         this.onClose();
       } else if (status === 'WaitLogin' || status === 'ScanSuccess') {
         this.alipanError = false;
         this.pollTimer = setTimeout(() => { this.pollAlipanLogin(gen, storageRef); }, 3000);
       } else {
         this.alipanError = true;
-        if (this.alipanTip.length === 0) { this.alipanTip = '二维码已失效，请点击刷新二维码'; }
+        if (this.alipanTip.length === 0) { this.alipanTip = moviePilotCoreText('二维码已失效，请点击刷新二维码'); }
       }
     } catch (error) {
       if (this.disposed || gen !== this.sessionGen) { return; }
       this.alipanError = true;
-      this.alipanTip = (error as Error).message || '检查扫码状态失败';
+      this.alipanTip = (error as Error).message || moviePilotCoreText('检查扫码状态失败');
     }
   }
 
@@ -363,22 +364,22 @@ export struct StorageEditorSheet {
     const gen = this.sessionGen;
     this.u115AuthUrl = '';
     this.u115Error = false;
-    this.u115Tip = '正在获取 115 OAuth 授权地址…';
+    this.u115Tip = moviePilotCoreText('正在获取 115 OAuth 授权地址…');
     try {
       const res = await MoviePilotRepository.shared().manageStorage(storageRef, 'generate_auth_url', {});
       if (this.disposed || gen !== this.sessionGen) { return; }
       const url = res.data ? readConfigString(res.data, 'authUrl') : '';
       if (!res.success || url.length === 0) {
         this.u115Error = true;
-        this.u115Tip = res.message || '获取 115 授权链接失败';
+        this.u115Tip = res.message || moviePilotCoreText('获取 115 授权链接失败');
         return;
       }
       this.u115AuthUrl = url;
-      this.u115Tip = '请点击下方按钮在系统浏览器中授权，完成后将自动同步状态';
+      this.u115Tip = moviePilotCoreText('请点击下方按钮在系统浏览器中授权，完成后将自动同步状态');
     } catch (error) {
       if (this.disposed || gen !== this.sessionGen) { return; }
       this.u115Error = true;
-      this.u115Tip = (error as Error).message || '获取 115 授权链接失败';
+      this.u115Tip = (error as Error).message || moviePilotCoreText('获取 115 授权链接失败');
     }
   }
 
@@ -396,11 +397,11 @@ export struct StorageEditorSheet {
       ctx.startAbility(want).then(() => {
         this.startU115Polling(storageRef);
       }).catch(() => {
-        this.copyTextFallback(this.u115AuthUrl.trim(), '无法直接拉起浏览器，已复制授权链接到剪贴板');
+        this.copyTextFallback(this.u115AuthUrl.trim(), harmonyText(this.locale, this.getUIContext(), '无法直接拉起浏览器，已复制授权链接到剪贴板'));
         this.startU115Polling(storageRef);
       });
     } catch {
-      this.copyTextFallback(this.u115AuthUrl.trim(), '无法直接拉起浏览器，已复制授权链接到剪贴板');
+      this.copyTextFallback(this.u115AuthUrl.trim(), harmonyText(this.locale, this.getUIContext(), '无法直接拉起浏览器，已复制授权链接到剪贴板'));
       this.startU115Polling(storageRef);
     }
   }
@@ -410,7 +411,7 @@ export struct StorageEditorSheet {
     const gen = this.sessionGen;
     this.u115Polling = true;
     this.u115Error = false;
-    this.u115Tip = '等待 115 授权完成…';
+    this.u115Tip = moviePilotCoreText('等待 115 授权完成…');
     this.pollTimer = setTimeout(() => { this.pollU115Login(gen, storageRef); }, 2000);
   }
 
@@ -426,11 +427,11 @@ export struct StorageEditorSheet {
       if (statusNum === 2) {
         this.u115Error = false;
         this.stopPolling();
-        this.onChanged('115 网盘授权成功');
+        this.onChanged(harmonyText(this.locale, this.getUIContext(), '115 网盘授权成功'));
         this.onClose();
       } else if (statusNum === -1) {
         this.u115Error = true;
-        this.u115Tip = tip || '授权已过期或失败，请重新获取授权链接';
+        this.u115Tip = tip || moviePilotCoreText('授权已过期或失败，请重新获取授权链接');
         this.stopPolling();
       } else {
         this.u115Error = false;
@@ -440,7 +441,7 @@ export struct StorageEditorSheet {
     } catch (error) {
       if (this.disposed || gen !== this.sessionGen) { return; }
       this.u115Error = true;
-      this.u115Tip = (error as Error).message || '检查 115 授权状态失败';
+      this.u115Tip = (error as Error).message || moviePilotCoreText('检查 115 授权状态失败');
       this.stopPolling();
     }
   }
@@ -453,7 +454,7 @@ export struct StorageEditorSheet {
       this.feedback = okMsg;
     } catch {
       this.feedbackErr = true;
-      this.feedback = '复制到剪贴板失败';
+      this.feedback = harmonyText(this.locale, this.getUIContext(), '复制到剪贴板失败');
     }
   }
 
@@ -468,7 +469,7 @@ export struct StorageEditorSheet {
       return;
     }
     if (item.type === 'alipan' || item.type === 'u115') {
-      this.onChanged(`已刷新存储「${item.name}」`);
+      this.onChanged(harmonyText(this.locale, this.getUIContext(), '已刷新存储「%@」', item.name));
       this.onClose();
       return;
     }
@@ -515,14 +516,14 @@ export struct StorageEditorSheet {
       if (this.disposed) { return; }
       if (!res.success) {
         this.feedbackErr = true;
-        this.feedback = res.message || '保存存储配置失败';
+        this.feedback = res.message || harmonyText(this.locale, this.getUIContext(), '保存存储配置失败');
         return;
       }
-      this.onChanged(`已保存「${item.name}」配置`);
+      this.onChanged(harmonyText(this.locale, this.getUIContext(), '已保存「%@」配置', item.name));
       this.onClose();
     } catch (error) {
       this.feedbackErr = true;
-      this.feedback = (error as Error).message || '保存存储配置失败';
+      this.feedback = (error as Error).message || harmonyText(this.locale, this.getUIContext(), '保存存储配置失败');
     } finally {
       this.busy = false;
     }
@@ -549,15 +550,15 @@ export struct StorageEditorSheet {
             if (this.disposed) { return; }
             if (!res.success) {
               this.feedbackErr = true;
-              this.feedback = res.message || '重置配置失败';
+              this.feedback = res.message || harmonyText(this.locale, this.getUIContext(), '重置配置失败');
               return;
             }
-            this.onChanged(`已重置「${item.name}」配置`);
+            this.onChanged(harmonyText(this.locale, this.getUIContext(), '已重置「%@」配置', item.name));
             this.onClose();
           }).catch((error: Error) => {
             this.busy = false;
             this.feedbackErr = true;
-            this.feedback = error.message || '重置配置失败';
+            this.feedback = error.message || harmonyText(this.locale, this.getUIContext(), '重置配置失败');
           });
         }
       }
@@ -565,7 +566,7 @@ export struct StorageEditorSheet {
   }
 
   private headerTitle(): string {
-    if (this.mode === 'add') { return this.showCustomCreate ? '新增自定义存储' : '新增存储'; }
+    if (this.mode === 'add') { return this.showCustomCreate ? moviePilotCoreText('新增自定义存储') : moviePilotCoreText('新增存储'); }
     if (this.mode === 'rename') { return harmonyText(this.locale, this.getUIContext(), '重命名存储'); }
     if (this.activeStorage) {
       return `${this.activeStorage.name} · ${storageTypeDisplayName(this.activeStorage.type, this.catalog)}`;
@@ -574,12 +575,12 @@ export struct StorageEditorSheet {
   }
 
   private headerActionText(): string {
-    if (this.mode === 'add') { return this.showCustomCreate ? (this.busy ? '创建中' : '创建') : ''; }
-    if (this.mode === 'rename') { return this.busy ? '保存中' : '保存'; }
+    if (this.mode === 'add') { return this.showCustomCreate ? (this.busy ? moviePilotCoreText('创建中') : moviePilotCoreText('创建')) : ''; }
+    if (this.mode === 'rename') { return this.busy ? moviePilotCoreText('保存中') : moviePilotCoreText('保存'); }
     if (this.activeStorage && (this.activeStorage.type === 'alipan' || this.activeStorage.type === 'u115')) {
       return harmonyText(this.locale, this.getUIContext(), '完成');
     }
-    return this.busy ? '保存中' : '保存';
+    return this.busy ? moviePilotCoreText('保存中') : moviePilotCoreText('保存');
   }
 
   private headerActionEnabled(): boolean {
@@ -600,7 +601,7 @@ export struct StorageEditorSheet {
     Column({ space: 12 }) {
       HarmonySheetHeader({
         title: this.headerTitle(),
-        cancelText: this.mode === 'add' && this.showCustomCreate ? '返回' : '关闭',
+        cancelText: this.mode === 'add' && this.showCustomCreate ? harmonyText(this.locale, this.getUIContext(), '返回') : harmonyText(this.locale, this.getUIContext(), '关闭'),
         actionText: this.headerActionText(),
         actionEnabled: this.headerActionEnabled(),
         onCancel: () => {
@@ -624,7 +625,7 @@ export struct StorageEditorSheet {
       })
 
       if (this.feedback.length > 0) {
-        Text(this.feedback)
+        Text(harmonyText(this.locale, this.getUIContext(), this.feedback))
           .fontSize(12.5)
           .fontColor(this.feedbackErr ? '#E84855' : '#34C759')
           .width('100%')
@@ -665,7 +666,7 @@ export struct StorageEditorSheet {
               Column({ space: 2 }) {
                 Text(opt.nameI18n || opt.name || storageTypeDisplayName(opt.type))
                   .fontSize(15).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark))
-                Text(opt.remote ? `远程存储 · ${opt.type}` : '本机文件系统')
+                Text(opt.remote ? harmonyText(this.locale, this.getUIContext(), '远程存储 · %@', opt.type) : harmonyText(this.locale, this.getUIContext(), '本机文件系统'))
                   .fontSize(12).fontColor(mpSecondaryText(this.isDark))
               }.alignItems(HorizontalAlign.Start).layoutWeight(1)
               NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '添加'), tintHex: this.accentHex })
@@ -766,7 +767,7 @@ export struct StorageEditorSheet {
             HarmonyEntityLogo({ kind: 'storage', value: 'alipan', logoSize: 24, cornerRadius: 6 })
             Text(harmonyText(this.locale, this.getUIContext(), '阿里云盘扫码授权')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
             NativeAdaptiveBadge({
-              text: isStorageConfigured(item) ? '已配置' : '未配置',
+              text: isStorageConfigured(item) ? harmonyText(this.locale, this.getUIContext(), '已配置') : harmonyText(this.locale, this.getUIContext(), '未配置'),
               tintHex: isStorageConfigured(item) ? '#34C759' : '#F29B38'
             })
           }.width('100%')
@@ -811,7 +812,7 @@ export struct StorageEditorSheet {
             HarmonyEntityLogo({ kind: 'storage', value: 'u115', logoSize: 24, cornerRadius: 6 })
             Text(harmonyText(this.locale, this.getUIContext(), '115 网盘 OAuth 授权')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
             NativeAdaptiveBadge({
-              text: isStorageConfigured(item) ? '已配置' : '未配置',
+              text: isStorageConfigured(item) ? harmonyText(this.locale, this.getUIContext(), '已配置') : harmonyText(this.locale, this.getUIContext(), '未配置'),
               tintHex: isStorageConfigured(item) ? '#34C759' : '#F29B38'
             })
           }.width('100%')
@@ -822,7 +823,7 @@ export struct StorageEditorSheet {
             .lineHeight(18)
             .width('100%')
 
-          Button(this.u115Polling ? '授权检查中（可再次打开）' : '打开 115 授权页面')
+          Button(this.u115Polling ? harmonyText(this.locale, this.getUIContext(), '授权检查中（可再次打开）') : harmonyText(this.locale, this.getUIContext(), '打开 115 授权页面'))
             .width('100%').height(42).borderRadius(21)
             .backgroundColor(this.accentHex).fontColor(Color.White).fontWeight(FontWeight.Bold)
             .enabled(this.u115AuthUrl.length > 0)
@@ -835,7 +836,7 @@ export struct StorageEditorSheet {
               .fontColor(mpPrimaryText(this.isDark)).fontSize(13)
               .enabled(this.u115AuthUrl.length > 0)
               .onClick(() => {
-                this.copyTextFallback(this.u115AuthUrl, '已复制 115 授权链接，完成后请返回此页');
+                this.copyTextFallback(this.u115AuthUrl, harmonyText(this.locale, this.getUIContext(), '已复制 115 授权链接，完成后请返回此页'));
                 this.startU115Polling(adminStorageReference(item));
               })
             Button(harmonyText(this.locale, this.getUIContext(), '重新获取'))

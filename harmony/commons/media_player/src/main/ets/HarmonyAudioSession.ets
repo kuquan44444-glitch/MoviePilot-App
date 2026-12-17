@@ -1098,7 +1098,7 @@ export class HarmonyAudioSession {
     const album = (item.album ?? '').trim();
     const fallbackSub = item.subtitle && item.subtitle.trim().length > 0
       ? item.subtitle
-      : (artist.length > 0 && album.length > 0 ? `${artist} · ${album}` : (artist || album || '音乐连播'));
+      : (artist.length > 0 && album.length > 0 ? `${artist} · ${album}` : (artist || album || moviePilotCoreText('音乐连播')));
 
     if ((item.fdPath ?? '').trim().length > 0 || (item.url ?? '').trim().length > 0) {
       return {

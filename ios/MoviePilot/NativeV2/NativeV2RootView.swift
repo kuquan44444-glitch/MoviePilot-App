@@ -88,7 +88,7 @@ struct NativeV2RootView: View {
                       if case .failed(_, .api) = manager.state, let selected = model.selected {
                         CinematicFormDivider()
                         CinematicFormRow {
-                          rowAction("重试连接", id: "native-v2-retry") { model.connect(selected) }
+                          rowAction(L10n.text("重试连接"), id: "native-v2-retry") { model.connect(selected) }
                         }
                       }
                     }
@@ -267,7 +267,7 @@ struct NativeV2RootView: View {
         }
 
         VStack(alignment: .leading, spacing: 6) {
-          Text(title)
+          Text(L10n.text(title))
             .font(.system(size: 32, weight: .bold))
             .tracking(-0.5)
             .foregroundStyle(.primary)
@@ -334,7 +334,7 @@ struct NativeV2RootView: View {
           HStack(spacing: 8) {
             TextField(
               L10n.text("MoviePilot 服务地址"), text: $model.address,
-              prompt: fieldPrompt("MoviePilot 服务地址")
+              prompt: fieldPrompt(L10n.text("MoviePilot 服务地址"))
             )
             .keyboardType(.URL).textInputAutocapitalization(.never)
             .autocorrectionDisabled().submitLabel(.go).focused($focused, equals: .address)
@@ -397,7 +397,7 @@ struct NativeV2RootView: View {
         }
       }
       actionSection {
-        primary("连接", id: "native-v2-connect", disabled: model.address.isEmpty || model.busy) {
+        primary(L10n.text("连接"), id: "native-v2-connect", disabled: model.address.isEmpty || model.busy) {
           model.connectAddress()
         }
       }
@@ -493,7 +493,7 @@ struct NativeV2RootView: View {
             .foregroundStyle(focused == .username ? appearance.accentColor : .secondary)
             .frame(width: 24)
             .accessibilityHidden(true)
-          TextField(L10n.text("用户名"), text: $model.username, prompt: fieldPrompt("用户名"))
+          TextField(L10n.text("用户名"), text: $model.username, prompt: fieldPrompt(L10n.text("用户名")))
             .textContentType(.username).textInputAutocapitalization(.never)
             .autocorrectionDisabled().disabled(model.fixedUsername)
             .focused($focused, equals: .username).submitLabel(.next)
@@ -504,11 +504,11 @@ struct NativeV2RootView: View {
         .padding(.horizontal, 18)
         .padding(.vertical, 6)
         CinematicFormDivider()
-        passwordField("密码", text: $model.password, field: .password, id: "native-v2-password")
+        passwordField(L10n.text("密码"), text: $model.password, field: .password, id: "native-v2-password")
         if model.form == .initialization {
           CinematicFormDivider()
           passwordField(
-            "确认密码", text: $model.confirmation, field: .confirmation,
+            L10n.text("确认密码"), text: $model.confirmation, field: .confirmation,
             id: "native-v2-confirmation")
           CinematicFormDivider()
           CinematicFormRow {
@@ -553,7 +553,7 @@ struct NativeV2RootView: View {
           }
           CinematicFormDivider()
           CinematicFormRow(symbol: "arrow.clockwise") {
-            rowAction("重新生成 API Key", id: "native-v2-regenerate-api-key") {
+            rowAction(L10n.text("重新生成 API Key"), id: "native-v2-regenerate-api-key") {
               model.regenerateKey()
             }
           }
@@ -566,7 +566,7 @@ struct NativeV2RootView: View {
               .frame(width: 24)
               .accessibilityHidden(true)
             TextField(
-              L10n.text("身份验证器验证码"), text: $model.otp, prompt: fieldPrompt("身份验证器验证码")
+              L10n.text("身份验证器验证码"), text: $model.otp, prompt: fieldPrompt(L10n.text("身份验证器验证码"))
             )
             .textContentType(.oneTimeCode).keyboardType(.numberPad)
             .focused($focused, equals: .otp)
@@ -609,7 +609,7 @@ struct NativeV2RootView: View {
           let isDisabled =
             model.username.isEmpty || model.password.isEmpty || model.confirmation.isEmpty
             || model.apiKey.isEmpty || model.busy
-          primary("创建管理员", id: "native-v2-initialize", disabled: isDisabled) {
+          primary(L10n.text("创建管理员"), id: "native-v2-initialize", disabled: isDisabled) {
             model.initialize()
           }
         }
@@ -618,7 +618,7 @@ struct NativeV2RootView: View {
           CinematicGlassGroup {
             let isDisabled = model.username.isEmpty || model.password.isEmpty || model.busy
             primary(
-              "登录",
+              L10n.text("登录"),
               id: "native-v2-login",
               disabled: isDisabled,
               loading: model.busy && !model.passkeyAuthenticating
@@ -1014,7 +1014,7 @@ struct NativeV2RootView: View {
       HStack(spacing: 10) {
         Image(systemName: "info.circle.fill")
           .foregroundStyle(NativeTheme.brand)
-        Text(message)
+        Text(L10n.text(message))
           .font(.footnote)
           .foregroundStyle(.primary)
           .multilineTextAlignment(.leading)
@@ -1066,12 +1066,12 @@ struct NativeV2RootView: View {
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
 
         VStack(alignment: .leading, spacing: 2) {
-          Text(state.title)
+          Text(L10n.text(state.title))
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(.primary)
             .lineLimit(1)
           if !state.subtitle.isEmpty {
-            Text(state.subtitle)
+            Text(L10n.text(state.subtitle))
               .font(.caption)
               .foregroundStyle(.secondary)
               .lineLimit(1)
@@ -1123,9 +1123,9 @@ struct NativeV2RootView: View {
         model.selectLanguage(language)
       } label: {
         if model.language == language {
-          Label(language.title, systemImage: "checkmark")
+          Label(L10n.text(language.title), systemImage: "checkmark")
         } else {
-          Text(language.title)
+          Text(L10n.text(language.title))
         }
       }
     }

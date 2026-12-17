@@ -13,11 +13,11 @@ public enum MediaServerBrowseSort: String, CaseIterable, Codable, Identifiable, 
   /// 排序菜单展示文案。
   public var title: String {
     switch self {
-    case .dateCreated: "最近添加"
-    case .premiereDate: "发行日期"
-    case .rating: "评分最高"
+    case .dateCreated: L10n.text("最近添加")
+    case .premiereDate: L10n.text("发行日期")
+    case .rating: L10n.text("评分最高")
     case .name: L10n.text("名称排序")
-    case .random: "随机探索"
+    case .random: L10n.text("随机探索")
     }
   }
 
@@ -39,9 +39,9 @@ public enum MediaServerPlayedFilter: String, CaseIterable, Codable, Identifiable
   /// 筛选条展示文案。
   public var title: String {
     switch self {
-    case .all: "全部"
-    case .unplayed: "未看"
-    case .played: "已看"
+    case .all: L10n.text("全部")
+    case .unplayed: L10n.text("未看")
+    case .played: L10n.text("已看")
     }
   }
 }
@@ -358,7 +358,7 @@ public struct MediaServerStreamDTO: Decodable, Identifiable, Hashable, Sendable 
     if let codec, !codec.isEmpty { parts.append(codec.uppercased()) }
     if let channelLayout, !channelLayout.isEmpty { parts.append(channelLayout) }
     if parts.isEmpty {
-      return type == "audio" ? "默认音轨" : (type == "subtitle" ? "字幕" : "轨道")
+      return type == "audio" ? L10n.text("默认音轨") : (type == "subtitle" ? L10n.text("字幕") : L10n.text("轨道"))
     }
     return parts.joined(separator: " · ")
   }
@@ -570,7 +570,7 @@ public struct MediaServerBrowseItemDTO: Decodable, Identifiable, Hashable, Senda
     let hours = totalMinutes / 60
     let minutes = totalMinutes % 60
     if hours > 0 {
-      return minutes > 0 ? "\(hours) 小时 \(minutes) 分" : "\(hours) 小时"
+      return minutes > 0 ? L10n.format("%@ 小时 %@ 分", "\(hours)", "\(minutes)") : L10n.format("%@ 小时", "\(hours)")
     }
     return L10n.format("%@ 分钟", "\(minutes)")
   }
@@ -853,7 +853,7 @@ public struct MediaServerItemDetailDTO: Decodable, Identifiable, Hashable, Senda
     let hours = totalMinutes / 60
     let minutes = totalMinutes % 60
     if hours > 0 {
-      return minutes > 0 ? "\(hours) 小时 \(minutes) 分" : "\(hours) 小时"
+      return minutes > 0 ? L10n.format("%@ 小时 %@ 分", "\(hours)", "\(minutes)") : L10n.format("%@ 小时", "\(hours)")
     }
     return L10n.format("%@ 分钟", "\(minutes)")
   }

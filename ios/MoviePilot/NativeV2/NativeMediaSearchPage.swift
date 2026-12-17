@@ -240,11 +240,11 @@ private enum NativeMediaSearchType: String, CaseIterable, Identifiable, Hashable
   /// 使用用户熟悉的媒体分类标签。
   var title: String {
     switch self {
-    case .media: "影视"
-    case .library: "媒体库"
-    case .person: "人物"
-    case .music: "音乐"
-    case .collection: "合集"
+    case .media: L10n.text("影视")
+    case .library: L10n.text("媒体库")
+    case .person: L10n.text("人物")
+    case .music: L10n.text("音乐")
+    case .collection: L10n.text("合集")
     }
   }
 }
@@ -292,7 +292,7 @@ private struct NativeLibrarySearchItem: Decodable, Sendable, Identifiable, Hasha
   var playableItemID: String { itemIDScalar?.value ?? idScalar?.value ?? "" }
   var displayTitle: String {
     let trimmed = title?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-    return trimmed.isEmpty ? "未命名条目" : trimmed
+    return trimmed.isEmpty ? L10n.text("未命名条目") : trimmed
   }
   var yearText: String? {
     let raw = yearScalar?.value.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
@@ -400,11 +400,11 @@ private enum NativeMediaSearchResultKind: String, CaseIterable, Sendable {
   /// 搜索结果分区标题使用与媒体类型一致的本地名称。
   var title: String {
     switch self {
-    case .media: "影片"
-    case .person: "人物"
-    case .music: "音乐"
-    case .artist: "音乐人"
-    case .collection: "合集"
+    case .media: L10n.text("影片")
+    case .person: L10n.text("人物")
+    case .music: L10n.text("音乐")
+    case .artist: L10n.text("音乐人")
+    case .collection: L10n.text("合集")
     }
   }
 }
@@ -479,7 +479,7 @@ struct NativeMediaSearchPage: View {
             CinematicPanel(padding: 11) {
               HStack(spacing: 10) {
                 Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-                Text(libraryPlaybackFeedback).font(.caption).foregroundStyle(.primary.opacity(0.90))
+                Text(L10n.text(libraryPlaybackFeedback)).font(.caption).foregroundStyle(.primary.opacity(0.90))
                 Spacer(minLength: 0)
                 Button {
                   self.libraryPlaybackFeedback = nil
@@ -528,7 +528,7 @@ struct NativeMediaSearchPage: View {
                 .transition(.opacity)
             } else if loadedPage > 0 {
               statusCard(
-                committedQuery?.kind == .library ? "媒体库中未找到相关内容" : "没有找到相关结果",
+                committedQuery?.kind == .library ? L10n.text("媒体库中未找到相关内容") : L10n.text("没有找到相关结果"),
                 symbol: "sparkle.magnifyingglass")
             } else if !recentQueries.isEmpty {
               recentSearchesSection
@@ -807,7 +807,7 @@ struct NativeMediaSearchPage: View {
               }
               submitSearch()
             } label: {
-              Text(option.title)
+              Text(L10n.text(option.title))
                 .font(.subheadline.weight(selected ? .semibold : .regular))
                 .foregroundStyle(selected ? .white : .primary.opacity(0.76))
                 .padding(.horizontal, 15)
@@ -860,15 +860,15 @@ struct NativeMediaSearchPage: View {
           submitSearch()
         } label: {
           if libraryFilter == option {
-            Label(option.rawValue, systemImage: "checkmark")
+            Label(L10n.text(option.rawValue), systemImage: "checkmark")
           } else {
-            Text(option.rawValue)
+            Text(L10n.text(option.rawValue))
           }
         }
       }
     } label: {
       HStack(spacing: 4) {
-        Text(libraryFilter == .all ? "类型" : libraryFilter.rawValue)
+        Text(libraryFilter == .all ? L10n.text("类型") : libraryFilter.rawValue)
         Image(systemName: "chevron.down").font(.caption2.weight(.semibold))
       }
       .font(.subheadline.weight(libraryFilter == .all ? .regular : .semibold))
@@ -902,7 +902,7 @@ struct NativeMediaSearchPage: View {
         }
       }
       if options.isEmpty {
-        if !sourceFailure { Text(isLoadingSources ? "正在加载来源…" : "没有可用来源") }
+        if !sourceFailure { Text(isLoadingSources ? L10n.text("正在加载来源…") : L10n.text("没有可用来源")) }
       } else {
         ForEach(options) { source in
           Button {
@@ -915,9 +915,9 @@ struct NativeMediaSearchPage: View {
           } label: {
             let displayName = Self.normalizedSourceDisplayName(source.name)
             if selectedSources.contains(source.id) {
-              Label(displayName, systemImage: "checkmark")
+              Label(L10n.text(displayName), systemImage: "checkmark")
             } else {
-              Text(displayName)
+              Text(L10n.text(displayName))
             }
           }
           .nativeKeepsMenuOpen()
@@ -934,7 +934,7 @@ struct NativeMediaSearchPage: View {
       }
     } label: {
       HStack(spacing: 4) {
-        Text(selectedSources.isEmpty ? "来源" : "来源 \(selectedSources.count)")
+        Text(selectedSources.isEmpty ? L10n.text("来源") : L10n.format("来源 %@", "\(selectedSources.count)"))
         Image(systemName: "chevron.down").font(.caption2.weight(.semibold))
       }
       .font(.subheadline.weight(selectedSources.isEmpty ? .regular : .semibold))
@@ -1010,13 +1010,13 @@ struct NativeMediaSearchPage: View {
                 id: zoomSourceID, in: libraryZoomNamespace, cornerRadius: cornerRadius)
 
               VStack(alignment: .leading, spacing: 5) {
-                Text(item.displayTitle)
+                Text(L10n.text(item.displayTitle))
                   .font(.subheadline.weight(.semibold))
                   .foregroundStyle(.primary)
                   .lineLimit(2)
                 HStack(spacing: 6) {
                   if let type = item.type, !type.isEmpty {
-                    Text(type)
+                    Text(L10n.text(type))
                       .font(.caption2.weight(.medium))
                       .foregroundStyle(NativeAppearanceStore.shared.accentColor)
                       .padding(.horizontal, 6)
@@ -1037,7 +1037,7 @@ struct NativeMediaSearchPage: View {
                   }
                 }
                 if let sub = item.subtitle, !sub.isEmpty {
-                  Text(sub)
+                  Text(L10n.text(sub))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
@@ -1061,7 +1061,7 @@ struct NativeMediaSearchPage: View {
           Button {
             Task { await openLibraryItem(item) }
           } label: {
-            Label(item.isSeries ? "快捷选集播放" : "立即播放", systemImage: "play.fill")
+            Label(item.isSeries ? L10n.text("快捷选集播放") : L10n.text("立即播放"), systemImage: "play.fill")
           }
         }
         .accessibilityIdentifier("native-media-search-library-\(item.playableItemID)")
@@ -1173,7 +1173,7 @@ struct NativeMediaSearchPage: View {
             }
           }
         } header: {
-          Text(section.title).font(.headline)
+          Text(L10n.text(section.title)).font(.headline)
             .accessibilityAddTraits(.isHeader)
         }
       }
@@ -1277,9 +1277,9 @@ struct NativeMediaSearchPage: View {
       .frame(width: 72, height: 72)
       .clipShape(Circle())
       .overlay { Circle().strokeBorder(.primary.opacity(0.16), lineWidth: 0.6) }
-      Text(item.displayTitle).font(.caption.weight(.medium)).lineLimit(1)
+      Text(L10n.text(item.displayTitle)).font(.caption.weight(.medium)).lineLimit(1)
       if let role = item.character, !role.isEmpty {
-        Text(role).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+        Text(L10n.text(role)).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
       }
     }
     .frame(width: 78)
@@ -1628,10 +1628,10 @@ struct NativeMediaSearchPage: View {
   /// 错误文案不携带令牌、主机地址或任意后端响应正文。
   private static func safeFailure(_ error: Error) -> String {
     switch error {
-    case APIError.unauthorized: "登录已过期，请重新登录。"
-    case APIError.forbidden, NativeSessionFailure.permissionDenied: "当前账号无法搜索媒体。"
-    case APIError.timedOut: "搜索超时，请稍后重试。"
-    default: "暂时无法搜索媒体，请检查连接后重试。"
+    case APIError.unauthorized: L10n.text("登录已过期，请重新登录。")
+    case APIError.forbidden, NativeSessionFailure.permissionDenied: L10n.text("当前账号无法搜索媒体。")
+    case APIError.timedOut: L10n.text("搜索超时，请稍后重试。")
+    default: L10n.text("暂时无法搜索媒体，请检查连接后重试。")
     }
   }
 
@@ -1640,7 +1640,7 @@ struct NativeMediaSearchPage: View {
     CinematicPanel {
       HStack(spacing: 12) {
         Image(systemName: symbol).font(.title3).foregroundStyle(.primary.opacity(0.75))
-        Text(title).font(.callout).foregroundStyle(.primary.opacity(0.82))
+        Text(L10n.text(title)).font(.callout).foregroundStyle(.primary.opacity(0.82))
       }
       .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
       .accessibilityElement(children: .combine)
@@ -1692,14 +1692,14 @@ private struct NativeMediaSearchRow: View {
   /// 以标题、元数据、简介、评分的顺序阅读，不用评分抢占标题宽度。
   private var rowText: some View {
     VStack(alignment: .leading, spacing: 5) {
-      Text(item.displayTitle).font(.headline)
+      Text(L10n.text(item.displayTitle)).font(.headline)
         .lineLimit(usesAccessibilityLayout ? nil : 2)
       if !metadata.isEmpty {
         Text(metadata).font(.caption).foregroundStyle(.secondary)
           .lineLimit(usesAccessibilityLayout ? nil : 1)
       }
       if let overview = item.overview, !overview.isEmpty {
-        Text(overview).font(.footnote).foregroundStyle(.primary.opacity(0.78))
+        Text(L10n.text(overview)).font(.footnote).foregroundStyle(.primary.opacity(0.78))
           .lineLimit(usesAccessibilityLayout ? nil : 2).multilineTextAlignment(.leading)
       }
       if let rating = item.voteAverage, rating > 0 {
@@ -1847,7 +1847,7 @@ private struct NativeLibraryEpisodesSheet: View {
           VStack(alignment: .leading, spacing: 14) {
             if let feedback {
               CinematicPanel(padding: 10) {
-                Text(feedback).font(.caption).foregroundStyle(.orange)
+                Text(L10n.text(feedback)).font(.caption).foregroundStyle(.orange)
               }
             }
             if seasons.count > 1 {
@@ -1858,7 +1858,7 @@ private struct NativeLibraryEpisodesSheet: View {
                     Button {
                       selectedSeason = season
                     } label: {
-                      Text(season == 0 ? "特别篇" : "第 \(season) 季")
+                      Text(season == 0 ? L10n.text("特别篇") : L10n.format("第 %@ 季", "\(season)"))
                         .font(.caption.weight(active ? .semibold : .medium))
                         .foregroundStyle(active ? .white : .primary.opacity(0.76))
                         .padding(.horizontal, 12)
@@ -1917,7 +1917,7 @@ private struct NativeLibraryEpisodesSheet: View {
         }
         .scrollIndicators(.hidden)
       }
-      .navigationTitle(target.title)
+      .navigationTitle(L10n.text(target.title))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -2136,7 +2136,7 @@ struct NativeMediaCollectionDetailPage: View {
       .accessibilityIdentifier("native-collection-detail-scroll")
     }
     .nativeTrackContainerWidth($containerWidth)
-    .navigationTitle(seed.title)
+    .navigationTitle(L10n.text(seed.title))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
     .task(id: seed.collectionID) {
@@ -2162,7 +2162,7 @@ struct NativeMediaCollectionDetailPage: View {
           }
         }
         VStack(alignment: .leading, spacing: 6) {
-          Text(seed.title)
+          Text(L10n.text(seed.title))
             .font(.headline.weight(.bold))
             .foregroundStyle(.primary)
             .fixedSize(horizontal: false, vertical: true)
@@ -2185,7 +2185,7 @@ struct NativeMediaCollectionDetailPage: View {
           }
 
           if let overview = seed.overview, !overview.isEmpty {
-            Text(overview)
+            Text(L10n.text(overview))
               .font(.footnote)
               .foregroundStyle(.primary.opacity(0.80))
               .lineLimit(4)
@@ -2205,7 +2205,7 @@ struct NativeMediaCollectionDetailPage: View {
     let source = identity?.source ?? item.mediaSource ?? "themoviedb"
     let posterRef = NativeMediaDetailPage.resolveArtwork(
       item.posterPath, source: source, tmdbSize: "w342")
-    let titleText = item.title?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "未命名作品"
+    let titleText = item.title?.trimmingCharacters(in: .whitespacesAndNewlines) ?? L10n.text("未命名作品")
     return VStack(alignment: .leading, spacing: 6) {
       Color.clear
         .aspectRatio(2.0 / 3.0, contentMode: .fit)
@@ -2247,7 +2247,7 @@ struct NativeMediaCollectionDetailPage: View {
         }
         .nativeMediaZoomSource(id: zoomSourceID, in: detailZoomNamespace, cornerRadius: 12)
 
-      Text(titleText)
+      Text(L10n.text(titleText))
         .font(.caption.weight(.semibold))
         .foregroundStyle(.primary)
         .lineLimit(2)

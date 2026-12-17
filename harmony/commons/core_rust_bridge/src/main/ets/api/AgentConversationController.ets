@@ -106,7 +106,7 @@ export class AgentConversationController {
   /** 未知后台状态独立于服务端上次 processing 快照，不把断流误报为任务仍在执行。 */
   get processingNotice(): string {
     if (!this.processingRecoveryNeeded) { return ''; }
-    return this.processingCheckFailed ? '后台任务状态确认失败，将自动重试。' : '后台任务状态待确认。';
+    return this.processingCheckFailed ? moviePilotCoreText('后台任务状态确认失败，将自动重试。') : moviePilotCoreText('后台任务状态待确认。');
   }
   /** 历史读取与 SSE 忙碌相互独立。 */
   get loading(): boolean { return this.reading; }
@@ -238,20 +238,20 @@ export class AgentConversationController {
       if (!this.accepts(conversation) || read.sequence !== this.latestHistorySequence) { return; }
       if (serverOnly && (!this.attached || this.presentation !== presentation)) { return; }
       if (this.adapter.hasOpenRequests || (this.versioned && this.pendingChoices.size > 0)) {
-        this.feedback = '会话仍在更新，已保留当前消息。';
+        this.feedback = moviePilotCoreText('会话仍在更新，已保留当前消息。');
         return;
       }
       if (revision !== this.revision) {
-        if (this.feedback.length === 0) { this.feedback = '已保留当前会话的新消息。'; }
+        if (this.feedback.length === 0) { this.feedback = moviePilotCoreText('已保留当前会话的新消息。'); }
         return;
       }
       const result = this.restoreHistory(history, read, serverOnly);
       if (result.kind === 'recoveryRequired' && !history.historyMeta) {
-        this.feedback = '会话记录身份不匹配，请重新选择会话。';
+        this.feedback = moviePilotCoreText('会话记录身份不匹配，请重新选择会话。');
       }
     } catch {
       if (this.accepts(conversation) && read.sequence === this.latestHistorySequence) {
-        this.feedback = '会话记录加载失败，请重试。';
+        this.feedback = moviePilotCoreText('会话记录加载失败，请重试。');
         this.needsHistoryRetry = true;
         this.updateRecoveryStart();
       }
@@ -319,7 +319,7 @@ export class AgentConversationController {
       this.originalChatID = history.original_chat_id;
       return true;
     } catch {
-      if (this.accepts(conversation)) this.feedback = '会话准备失败，消息尚未发送。';
+      if (this.accepts(conversation)) this.feedback = moviePilotCoreText('会话准备失败，消息尚未发送。');
       return false;
     } finally {
       if (this.accepts(conversation)) {
@@ -361,7 +361,7 @@ export class AgentConversationController {
       raw['attachments'] = attachments;
       message = AgentConversationCodec.message(raw);
     } catch {
-      this.feedback = '附件引用无效，请重新上传后发送。';
+      this.feedback = moviePilotCoreText('附件引用无效，请重新上传后发送。');
       this.changed();
       return false;
     }
@@ -403,7 +403,7 @@ export class AgentConversationController {
     const items = this.deliveries.get(this.sessionID) ?? new Map<string, AgentChoiceDelivery>();
     items.set(delivery.transaction.choiceID, delivery);
     this.deliveries.set(this.sessionID, items);
-    this.feedback = delivery.traditional ? '操作结果待确认，请核对会话记录。' : '选择已保存，执行状态待确认。';
+    this.feedback = delivery.traditional ? moviePilotCoreText('操作结果待确认，请核对会话记录。') : moviePilotCoreText('选择已保存，执行状态待确认。');
   }
 
   /** 用户主动复查，现代按钮使用新反馈轮次读取首次选择的执行领取状态。 */
@@ -423,7 +423,7 @@ export class AgentConversationController {
     const transaction = this.callbacks.beginRecovery(delivery);
     if (transaction) await this.submitChoice(transaction);
     else {
-      this.feedback = '原选择已变化，请重新读取会话记录。';
+      this.feedback = moviePilotCoreText('原选择已变化，请重新读取会话记录。');
       this.changed();
     }
   }
@@ -452,13 +452,13 @@ export class AgentConversationController {
         throw new Error(moviePilotCoreText('原操作回执不匹配'));
       }
       if (meta.receipts[0].serverID) {
-        this.feedback = meta.receipts[0].commitRevision ? '已同步操作记录。' : '服务器已接收，正在确认结果。';
+        this.feedback = meta.receipts[0].commitRevision ? moviePilotCoreText('已同步操作记录。') : moviePilotCoreText('服务器已接收，正在确认结果。');
         return;
       }
       const row = this.messages.find(item => item.id === delivery.messageID && item.role === 'assistant');
       if (history.is_processing || !row || !this.adapter.history?.isUnbound(delivery.turnID) ||
         !this.callbacks.matches(delivery, row.uiId)) {
-        this.feedback = '暂时无法恢复，请核对会话记录。';
+        this.feedback = moviePilotCoreText('暂时无法恢复，请核对会话记录。');
         return;
       }
       const payload = JSON.parse(delivery.streamBody) as Record<string, Object>;
@@ -470,7 +470,7 @@ export class AgentConversationController {
       this.launch(payload, '', delivery);
     } catch {
       if (this.accepts(conversation) && this.latestHistorySequence === read.sequence && presentation === this.presentation) {
-        this.feedback = '无法确认执行状态，未再次发送。';
+        this.feedback = moviePilotCoreText('无法确认执行状态，未再次发送。');
       }
     } finally {
       if (this.accepts(conversation) && this.latestHistorySequence === read.sequence) {
@@ -519,16 +519,16 @@ export class AgentConversationController {
         this.revision++;
         this.deliveries.get(this.sessionID)?.delete(choiceID);
         if (transaction.recovery) this.processingRecoveryNeeded = true;
-        this.feedback = '该选择已经处理。';
+        this.feedback = moviePilotCoreText('该选择已经处理。');
       } else if (outcome.kind === 'businessFailure') {
-        this.feedback = outcome.message || '选择未被接受，请重试。';
+        this.feedback = outcome.message || moviePilotCoreText('选择未被接受，请重试。');
       }
     } catch {
       if (this.accepts(conversation) && this.pendingChoices.get(choiceID) === transaction) {
         this.callbacks.cancel(transaction);
         if (this.pendingReceipts) this.processingRecoveryNeeded = true;
-        this.feedback = transaction.recovery ? '暂时无法确认执行状态，请稍后再检查。' :
-          (this.pendingReceipts ? '选择结果尚未确认，请重新读取会话记录。' : '选择提交失败，请重试。');
+        this.feedback = transaction.recovery ? moviePilotCoreText('暂时无法确认执行状态，请稍后再检查。') :
+          (this.pendingReceipts ? moviePilotCoreText('选择结果尚未确认，请重新读取会话记录。') : moviePilotCoreText('选择提交失败，请重试。'));
       }
     } finally {
       if (this.pendingChoices.get(choiceID) === transaction) {
@@ -554,7 +554,7 @@ export class AgentConversationController {
     // 本地接收的撤销不证明服务端后台已经结束；失败时仍保留最近的权威值。
     this.adapter.isProcessing = lastProcessing;
     this.reading = false;
-    this.feedback = '本地接收已取消，正在请求停止后台任务。';
+    this.feedback = moviePilotCoreText('本地接收已取消，正在请求停止后台任务。');
     this.changed();
     try {
       const stopped = await this.service.stopAgentSession(session);
@@ -565,18 +565,18 @@ export class AgentConversationController {
       if (stopped) {
         this.adapter.isProcessing = false;
         this.processingRecoveryNeeded = this.pendingReceipts;
-        this.feedback = '已停止后台任务。';
+        this.feedback = moviePilotCoreText('已停止后台任务。');
       } else {
         // false 只说明当前没有可取消 worker，最终消息仍须由新的会话详情确认。
         this.processingRecoveryNeeded = true;
-        this.feedback = '当前没有可停止的后台任务，正在确认最新记录。';
+        this.feedback = moviePilotCoreText('当前没有可停止的后台任务，正在确认最新记录。');
       }
     } catch {
       if (!this.accepts(conversation) || this.sessionID !== session || this.pendingStops.get(session) !== conversation) { return; }
       this.revokeProcessingCheck();
       this.revision++;
       this.processingRecoveryNeeded = true;
-      this.feedback = '停止请求失败，本地接收已取消，后台任务可能仍在运行。';
+      this.feedback = moviePilotCoreText('停止请求失败，本地接收已取消，后台任务可能仍在运行。');
     } finally {
       if (this.pendingStops.get(session) === conversation) {
         this.pendingStops.delete(session);
@@ -652,7 +652,7 @@ export class AgentConversationController {
         const unfinished = this.adapter.isRequestOpen(context);
         if (unfinished && request.channel !== 'steering') { this.processingRecoveryNeeded = true; }
         if (status === 0) {
-          this.feedback = '认证状态已变化，请重新打开会话。';
+          this.feedback = moviePilotCoreText('认证状态已变化，请重新打开会话。');
           this.adapter.failRequest(this.feedback, context);
         } else {
           this.showResult(this.adapter.finishRequest(context));
@@ -667,7 +667,7 @@ export class AgentConversationController {
         }
         const unfinished = this.adapter.isRequestOpen(context);
         if (!request.failure) {
-          this.feedback = '智能助手请求中断，请检查网络或服务端状态。';
+          this.feedback = moviePilotCoreText('智能助手请求中断，请检查网络或服务端状态。');
           this.adapter.failRequest(this.feedback, context);
         }
         if (unfinished) this.rememberInterruptedChoice(request);
@@ -700,7 +700,7 @@ export class AgentConversationController {
       const result = this.adapter.apply(frame.event, frame.data, frame.controlHeader, request.context);
       if (result.kind === 'recoveryRequired') {
         if (this.versioned) throw new Error(moviePilotCoreText('历史归属无效'));
-        this.feedback = '会话内容身份发生变化，请重新打开会话记录。';
+        this.feedback = moviePilotCoreText('会话内容身份发生变化，请重新打开会话记录。');
         this.changed();
         return;
       }
@@ -783,7 +783,7 @@ export class AgentConversationController {
       this.needsHistoryRetry = true;
       this.processingRecoveryNeeded = false;
       this.adapter.isProcessing = false;
-      this.feedback = '会话记录身份不匹配，已保留本地消息。';
+      this.feedback = moviePilotCoreText('会话记录身份不匹配，已保留本地消息。');
       return { kind: 'recoveryRequired' };
     }
     const result = this.adapter.restoreHistory(history, read, serverOnly);
@@ -792,8 +792,8 @@ export class AgentConversationController {
       this.needsHistoryRetry = true;
       this.processingRecoveryNeeded = false;
       this.adapter.isProcessing = false;
-      this.feedback = result.historyFeedback === 'epoch_conflict' ? '会话实例已变化，已保留本地消息。' :
-        '服务器记录与当前会话不一致，已保留本地消息。';
+      this.feedback = result.historyFeedback === 'epoch_conflict' ? moviePilotCoreText('会话实例已变化，已保留本地消息。') :
+        moviePilotCoreText('服务器记录与当前会话不一致，已保留本地消息。');
     }
     if (result.kind !== 'ignored' && result.kind !== 'recoveryRequired') {
       if (serverOnly) this.deliveries.delete(this.sessionID);
@@ -814,7 +814,7 @@ export class AgentConversationController {
       if (history.is_processing || !this.pendingReceipts) this.receiptAttempts = 0;
       if (this.pendingReceipts && !history.is_processing) {
         if (result.historyFeedback === 'receipt_unknown' || ++this.receiptAttempts >= 4) {
-          this.feedback = '本轮输入尚未确认保存，请重新读取会话记录。';
+          this.feedback = moviePilotCoreText('本轮输入尚未确认保存，请重新读取会话记录。');
         } else this.processingRecoveryNeeded = true;
       }
       this.processingCheckFailed = false;
@@ -864,9 +864,9 @@ export class AgentConversationController {
       if (!this.acceptsProcessingCheck(epoch, conversation, session, revision, read.sequence)) { return; }
       const result = this.restoreHistory(history, read);
       if (result.kind === 'ignored' || result.kind === 'recoveryRequired') { this.processingCheckFailed = true; }
-      else if (!history.is_processing && !this.pendingReceipts && this.feedback === '当前没有可停止的后台任务，正在确认最新记录。') {
+      else if (!history.is_processing && !this.pendingReceipts && this.feedback === moviePilotCoreText('当前没有可停止的后台任务，正在确认最新记录。')) {
         // 只有详情已安全提交后才把 stop=false 的过渡反馈改成完成状态。
-        this.feedback = '当前没有可停止的后台任务，已同步最新记录。';
+        this.feedback = moviePilotCoreText('当前没有可停止的后台任务，已同步最新记录。');
       }
       delayed = true;
       this.changed();
@@ -877,8 +877,8 @@ export class AgentConversationController {
         this.needsHistoryRetry = true;
         this.processingRecoveryNeeded = false;
         this.adapter.isProcessing = false;
-        this.feedback = this.pendingReceipts ? '无法确认本轮保存状态，请重新读取会话记录。' :
-          '无法确认后台任务状态，请重新读取会话记录。';
+        this.feedback = this.pendingReceipts ? moviePilotCoreText('无法确认本轮保存状态，请重新读取会话记录。') :
+          moviePilotCoreText('无法确认后台任务状态，请重新读取会话记录。');
         this.updateRecoveryStart();
       }
       delayed = true;
@@ -918,7 +918,7 @@ export class AgentConversationController {
   /** 保留用户草稿，明确提示稍后重发；切到其他会话不受旧停止请求限制。 */
   private rejectDuringStop(): boolean {
     if (!this.isStopping()) { return false; }
-    this.feedback = '正在停止后台任务，请稍后再发送。';
+    this.feedback = moviePilotCoreText('正在停止后台任务，请稍后再发送。');
     this.changed();
     return true;
   }

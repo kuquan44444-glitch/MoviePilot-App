@@ -938,7 +938,7 @@ struct NativeDiscoverPage: View {
         )
       }
       if !item.subtitle.isEmpty {
-        Text(item.subtitle)
+        Text(L10n.text(item.subtitle))
           .font(isCompactLandscape ? .footnote.weight(.medium) : .subheadline.weight(.medium))
           .foregroundStyle(isLight ? Color.primary.opacity(0.80) : Color.white.opacity(0.86))
           .lineLimit(1)
@@ -995,7 +995,7 @@ struct NativeDiscoverPage: View {
   /// 横向观看记录保持媒体画面与进度在首屏可见，点击仍回到宿主媒体详情。
   private var continueWatching: some View {
     VStack(alignment: .leading, spacing: 12) {
-      sectionHeader("继续观看")
+      sectionHeader(L10n.text("继续观看"))
       ScrollView(.horizontal) {
         LazyHStack(alignment: .top, spacing: 13) {
           ForEach(content.continueWatching) { item in
@@ -1049,9 +1049,9 @@ struct NativeDiscoverPage: View {
                     .strokeBorder(.white.opacity(0.12), lineWidth: 0.6)
                 }
                 .nativeMediaZoomSource(id: zoomSourceID, in: zoomNamespace, cornerRadius: 15)
-                Text(item.media.title).font(.subheadline.weight(.medium)).lineLimit(1)
+                Text(L10n.text(item.media.title)).font(.subheadline.weight(.medium)).lineLimit(1)
                 if let detail = item.media.detail, !detail.isEmpty {
-                  Text(detail).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                  Text(L10n.text(detail)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 }
               }
               .frame(width: cardWidth, alignment: .leading)
@@ -1094,8 +1094,7 @@ struct NativeDiscoverPage: View {
   /// 海报或横图轨道边缘出画，窄屏保留三列加右侧探头或 16:9 宽幅趋势卡层次。
   private func posterRail(_ rail: NativeDiscoverRail) -> some View {
     VStack(alignment: .leading, spacing: 12) {
-      sectionHeader(
-        rail.title, translate: !rail.id.hasPrefix(NativeDiscoverModuleID.pluginPrefix),
+      sectionHeader(L10n.text(rail.title), translate: !rail.id.hasPrefix(NativeDiscoverModuleID.pluginPrefix),
         action: onOpenRail.map { openRail in { openRail(rail.id) } })
       ScrollView(.horizontal) {
         LazyHStack(alignment: .top, spacing: rail.style == .backdrop ? 13 : 11) {
@@ -1196,14 +1195,14 @@ struct NativeDiscoverPage: View {
             .strokeBorder(.primary.opacity(0.10), lineWidth: 0.5)
         }
         .nativeMediaZoomSource(id: zoomSourceID, in: zoomNamespace, cornerRadius: 14)
-      Text(item.title)
+      Text(L10n.text(item.title))
         .font(.footnote.weight(.medium))
         .foregroundStyle(.primary.opacity(0.95))
         .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
       let caption = [item.detail, item.year].compactMap { $0 }.filter { !$0.isEmpty }
         .joined(separator: " · ")
       if !caption.isEmpty {
-        Text(caption)
+        Text(L10n.text(caption))
           .font(.caption)
           .foregroundStyle(.primary.opacity(0.58))
           .lineLimit(1)
@@ -1237,14 +1236,14 @@ struct NativeDiscoverPage: View {
         )
         .overlay(alignment: .topTrailing) { latestWatchBadge(item) }
         .nativeMediaZoomSource(id: zoomSourceID, in: zoomNamespace, cornerRadius: 15)
-      Text(item.title)
+      Text(L10n.text(item.title))
         .font(.subheadline.weight(.medium))
         .foregroundStyle(.primary.opacity(0.95))
         .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
       let subtitle = [item.year, item.detail].compactMap { $0 }.filter { !$0.isEmpty }
         .joined(separator: " · ")
       if !subtitle.isEmpty {
-        Text(subtitle)
+        Text(L10n.text(subtitle))
           .font(.caption)
           .foregroundStyle(.primary.opacity(0.58))
           .lineLimit(1)
@@ -1277,13 +1276,13 @@ struct NativeDiscoverPage: View {
         )
         .overlay(alignment: .topTrailing) { latestWatchBadge(item) }
         .nativeMediaZoomSource(id: zoomSourceID, in: zoomNamespace, cornerRadius: 13)
-      Text(item.title)
+      Text(L10n.text(item.title))
         .font(.footnote.weight(.medium))
         .foregroundStyle(.primary.opacity(0.95))
         .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
         .frame(maxWidth: .infinity, alignment: .center)
       if let secondaryText = posterCaption(for: item) {
-        Text(secondaryText)
+        Text(L10n.text(secondaryText))
           .font(.caption)
           .foregroundStyle(.primary.opacity(0.58))
           .lineLimit(1)
@@ -1327,7 +1326,7 @@ struct NativeDiscoverPage: View {
   /// 独立「媒体库」模块：展示媒体服务器封面横卡。
   private var mediaLibrarySection: some View {
     VStack(alignment: .leading, spacing: 14) {
-      sectionHeader("媒体库")
+      sectionHeader(L10n.text("媒体库"))
       ScrollView(.horizontal) {
         LazyHStack(alignment: .top, spacing: 12) {
           ForEach(content.providers) { provider in
@@ -1358,7 +1357,7 @@ struct NativeDiscoverPage: View {
   private var categoriesSection: some View {
     VStack(alignment: .leading, spacing: 14) {
       sectionHeader(
-        "分类浏览",
+        L10n.text("分类浏览"),
         action: onOpenCategory.map { openCategory in
           { openCategory(NativeExploreSourceKind.tmdbMovies.rawValue) }
         }
@@ -1429,7 +1428,7 @@ struct NativeDiscoverPage: View {
         .strokeBorder(.white.opacity(0.16), lineWidth: 0.7)
     }
     .frame(width: cardWidth, height: cardHeight)
-    .accessibilityLabel(provider.name)
+    .accessibilityLabel(L10n.text(provider.name))
     .accessibilityValue(provider.itemCount.map { formatted("%d 项内容", $0) } ?? "")
   }
 
@@ -1453,7 +1452,7 @@ struct NativeDiscoverPage: View {
             .foregroundStyle(.secondary)
             .lineLimit(1)
         } else {
-          Text(title)
+          Text(L10n.text(title))
             .font(.subheadline.weight(.semibold))
             .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
             .minimumScaleFactor(0.85)
@@ -1481,7 +1480,7 @@ struct NativeDiscoverPage: View {
   ) -> some View {
     let label = translate ? t(title) : title
     return HStack(alignment: .center) {
-      Text(label).font(.title3.weight(.bold)).accessibilityAddTraits(.isHeader)
+      Text(L10n.text(label)).font(.title3.weight(.bold)).accessibilityAddTraits(.isHeader)
       Spacer()
       if let action {
         Button(action: action) {
@@ -1705,7 +1704,7 @@ struct NativeDiscoverRailGrid<Destination: View>: View {
           enabled: rail.id != "latest" && rail.style != .square
         )
         .nativeMediaZoomSource(id: zoomSourceID, in: detailZoomNamespace, cornerRadius: 13)
-      Text(item.title).font(.footnote.weight(.medium)).lineLimit(2)
+      Text(L10n.text(item.title)).font(.footnote.weight(.medium)).lineLimit(2)
       if let year = item.year { Text(year).font(.caption).foregroundStyle(.secondary) }
     }
     .frame(maxWidth: .infinity, alignment: .top)
@@ -1976,7 +1975,7 @@ struct NativeDiscoverLogoBanner: View {
         NativeImageView(asset: resolved, contentMode: .fit)
           .frame(maxWidth: maxWidth, maxHeight: maxHeight)
           .shadow(color: .black.opacity(0.55), radius: 12, y: 4)
-          .accessibilityLabel(fallbackTitle)
+          .accessibilityLabel(L10n.text(fallbackTitle))
       } else {
         NativeHeroPosterTitleView(
           title: fallbackTitle,

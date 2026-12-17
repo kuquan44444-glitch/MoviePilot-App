@@ -72,25 +72,25 @@ struct NativeSubscribeEditorSheet: View {
 
     var title: String {
       switch self {
-      case .quality: "自定义质量正则"
-      case .resolution: "自定义分辨率正则"
-      case .effect: "自定义特效正则"
-      case .savePath: "自定义保存路径"
-      case .episodeGroup: "指定剧集组 ID"
-      case .season: "输入指定季号"
-      case .mediaCategory: "自定义媒体类别"
+      case .quality: L10n.text("自定义质量正则")
+      case .resolution: L10n.text("自定义分辨率正则")
+      case .effect: L10n.text("自定义特效正则")
+      case .savePath: L10n.text("自定义保存路径")
+      case .episodeGroup: L10n.text("指定剧集组 ID")
+      case .season: L10n.text("输入指定季号")
+      case .mediaCategory: L10n.text("自定义媒体类别")
       }
     }
 
     var placeholder: String {
       switch self {
-      case .quality: "如 Blu-?Ray|REMUX"
-      case .resolution: "如 2160p|1080p"
-      case .effect: "如 DV|HDR10\\+"
-      case .savePath: "留空跟随系统下载目录"
+      case .quality: L10n.text("如 Blu-?Ray|REMUX")
+      case .resolution: L10n.text("如 2160p|1080p")
+      case .effect: L10n.text("如 DV|HDR10\\+")
+      case .savePath: L10n.text("留空跟随系统下载目录")
       case .episodeGroup: "TMDB Episode Group ID"
-      case .season: "0（特别篇）~ 100"
-      case .mediaCategory: "留空自动按规则分类"
+      case .season: L10n.text("0（特别篇）~ 100")
+      case .mediaCategory: L10n.text("留空自动按规则分类")
       }
     }
   }
@@ -150,7 +150,7 @@ struct NativeSubscribeEditorSheet: View {
     case .subscribe(_, let title):
       return L10n.format("编辑订阅 · %@", "\(title)")
     case .create(let seed):
-      return "\(seed.upgrade ? "洗版订阅" : "添加订阅") · \(seed.name)"
+      return L10n.format("%@ · %@", "\(seed.upgrade ? L10n.text("洗版订阅") : L10n.text("添加订阅"))", "\(seed.name)")
     case .defaultRule(let mediaType):
       return L10n.format("默认订阅规则 · %@", "\(mediaType)")
     }
@@ -205,7 +205,7 @@ struct NativeSubscribeEditorSheet: View {
                 HStack(spacing: 8) {
                   Image(systemName: "exclamationmark.triangle.fill")
                     .foregroundStyle(NativeTheme.danger)
-                  Text(errorMessage)
+                  Text(L10n.text(errorMessage))
                     .font(.caption)
                     .foregroundStyle(.primary)
                   Spacer(minLength: 0)
@@ -278,7 +278,7 @@ struct NativeSubscribeEditorSheet: View {
           Button {
             Task { await save() }
           } label: {
-            Text(isSaving ? "保存中…" : "保存").fontWeight(.semibold)
+            Text(isSaving ? L10n.text("保存中…") : L10n.text("保存")).fontWeight(.semibold)
           }
           .tint(.primary)
           .disabled(isSaving || loaded == nil || !hasChanges || !validNumbers)
@@ -294,14 +294,14 @@ struct NativeSubscribeEditorSheet: View {
         }
       }
       .alert(
-        activeCustomPrompt?.title ?? "自定义设置",
+        activeCustomPrompt?.title ?? L10n.text("自定义设置"),
         isPresented: Binding(
           get: { activeCustomPrompt != nil },
           set: { if !$0 { activeCustomPrompt = nil } }
         ),
         presenting: activeCustomPrompt
       ) { prompt in
-        TextField(prompt.placeholder, text: $customInputBuffer)
+        TextField(L10n.text(prompt.placeholder), text: $customInputBuffer)
           .textInputAutocapitalization(.never)
           .autocorrectionDisabled()
         Button(L10n.text("确定")) {
@@ -388,7 +388,7 @@ struct NativeSubscribeEditorSheet: View {
             Image(systemName: "trash")
               .font(.subheadline.weight(.semibold))
           }
-          Text(isDeleting ? "正在取消订阅…" : "取消订阅")
+          Text(isDeleting ? L10n.text("正在取消订阅…") : L10n.text("取消订阅"))
             .font(.subheadline.weight(.semibold))
         }
         .foregroundStyle(NativeTheme.danger)
@@ -407,11 +407,11 @@ struct NativeSubscribeEditorSheet: View {
   private var basicIdentityAndEpisodesSection: some View {
     groupedSection(
       policyStore.isResourceSearchEnabled
-        ? (isTvSubscribe ? "搜索与集数范围" : "搜索关键词") : "集数范围"
+        ? (isTvSubscribe ? L10n.text("搜索与集数范围") : L10n.text("搜索关键词")) : L10n.text("集数范围")
     ) {
       if policyStore.isResourceSearchEnabled {
         inputRow(
-          "搜索关键词",
+          L10n.text("搜索关键词"),
           text: $draft.keyword,
           placeholder: L10n.text("默认使用片名"),
           id: "keyword"
@@ -424,16 +424,16 @@ struct NativeSubscribeEditorSheet: View {
         episodeNumberRow(
           label: L10n.text("总集数"),
           text: $draft.totalText,
-          emptyPlaceholder: "自动获取",
-          unitSuffix: "集",
+          emptyPlaceholder: L10n.text("自动获取"),
+          unitSuffix: L10n.text("集"),
           id: "total-episode"
         )
         CinematicFormDivider()
         episodeNumberRow(
           label: L10n.text("开始集数"),
           text: $draft.startText,
-          emptyPlaceholder: "从第 1 集起",
-          unitSuffix: "集",
+          emptyPlaceholder: L10n.text("从第 1 集起"),
+          unitSuffix: L10n.text("集"),
           id: "start-episode"
         )
       }
@@ -445,7 +445,7 @@ struct NativeSubscribeEditorSheet: View {
   private var videoQualitySection: some View {
     groupedSection(L10n.text("画质与洗版")) {
       presetOrCustomMenuRow(
-        "质量",
+        L10n.text("质量"),
         selection: $draft.quality,
         options: Self.qualityOptions,
         customTarget: .quality,
@@ -453,7 +453,7 @@ struct NativeSubscribeEditorSheet: View {
       )
       CinematicFormDivider()
       presetOrCustomMenuRow(
-        "分辨率",
+        L10n.text("分辨率"),
         selection: $draft.resolution,
         options: Self.resolutionOptions,
         customTarget: .resolution,
@@ -461,25 +461,25 @@ struct NativeSubscribeEditorSheet: View {
       )
       CinematicFormDivider()
       presetOrCustomMenuRow(
-        "特效",
+        L10n.text("特效"),
         selection: $draft.effect,
         options: Self.effectOptions,
         customTarget: .effect,
         id: "effect"
       )
       CinematicFormDivider()
-      toggleRow("自动洗版", isOn: $draft.bestVersion, id: "best-version")
+      toggleRow(L10n.text("自动洗版"), isOn: $draft.bestVersion, id: "best-version")
       if draft.bestVersion && isTvSubscribe {
         CinematicFormDivider()
-        toggleRow("全集洗版（仅整季合集包）", isOn: $draft.bestVersionFull, id: "best-version-full")
+        toggleRow(L10n.text("全集洗版（仅整季合集包）"), isOn: $draft.bestVersionFull, id: "best-version-full")
       }
       if policyStore.isResourceSearchEnabled {
         CinematicFormDivider()
-        toggleRow("使用 IMDB ID 精确搜索", isOn: $draft.searchImdbID, id: "search-imdb")
+        toggleRow(L10n.text("使用 IMDB ID 精确搜索"), isOn: $draft.searchImdbID, id: "search-imdb")
       }
       if isDefaultMode {
         CinematicFormDivider()
-        toggleRow("订阅时弹出更多规则编辑框", isOn: $draft.showEditDialog, id: "show-edit-dialog")
+        toggleRow(L10n.text("订阅时弹出更多规则编辑框"), isOn: $draft.showEditDialog, id: "show-edit-dialog")
       }
     }
   }
@@ -488,33 +488,33 @@ struct NativeSubscribeEditorSheet: View {
   private var musicQualitySection: some View {
     groupedSection(L10n.text("音乐音质与洗版")) {
       presetMenuRow(
-        "音质等级",
+        L10n.text("音质等级"),
         selection: $draft.audioQuality,
         options: Self.audioQualityOptions,
         id: "audio-quality"
       )
       CinematicFormDivider()
       presetMenuRow(
-        "音频格式",
+        L10n.text("音频格式"),
         selection: $draft.audioFormat,
         options: Self.audioFormatOptions,
         id: "audio-format"
       )
       CinematicFormDivider()
       intMenuRow(
-        "最低码率", selection: $draft.minBitrate, options: Self.audioBitrateOptions, id: "bitrate")
+        L10n.text("最低码率"), selection: $draft.minBitrate, options: Self.audioBitrateOptions, id: "bitrate")
       CinematicFormDivider()
       intMenuRow(
-        "最低位深", selection: $draft.minBitDepth, options: Self.audioBitDepthOptions, id: "bit-depth")
+        L10n.text("最低位深"), selection: $draft.minBitDepth, options: Self.audioBitDepthOptions, id: "bit-depth")
       CinematicFormDivider()
       intMenuRow(
-        "最低采样率", selection: $draft.minSampleRate, options: Self.audioSampleRateOptions,
+        L10n.text("最低采样率"), selection: $draft.minSampleRate, options: Self.audioSampleRateOptions,
         id: "sample-rate")
       CinematicFormDivider()
-      toggleRow("自动洗版（升级更高音质）", isOn: $draft.bestVersion, id: "best-version")
+      toggleRow(L10n.text("自动洗版（升级更高音质）"), isOn: $draft.bestVersion, id: "best-version")
       if isDefaultMode {
         CinematicFormDivider()
-        toggleRow("订阅时弹出更多规则编辑框", isOn: $draft.showEditDialog, id: "show-edit-dialog")
+        toggleRow(L10n.text("订阅时弹出更多规则编辑框"), isOn: $draft.showEditDialog, id: "show-edit-dialog")
       }
     }
   }
@@ -526,7 +526,7 @@ struct NativeSubscribeEditorSheet: View {
       NavigationLink {
         NativeSubSiteSelectorView(session: session, sites: sites, selection: $draft.sites)
       } label: {
-        disclosureRow("订阅站点", value: draft.sites.isEmpty ? "跟随系统设置" : "已选 \(draft.sites.count) 站")
+        disclosureRow(L10n.text("订阅站点"), value: draft.sites.isEmpty ? L10n.text("跟随系统设置") : L10n.format("已选 %@ 站", "\(draft.sites.count)"))
       }
       .buttonStyle(.plain)
 
@@ -563,7 +563,7 @@ struct NativeSubscribeEditorSheet: View {
       } label: {
         menuRowLabel(
           L10n.text("搜索间隔"),
-          value: draft.intervalText == nil ? "跟随系统" : "自定义"
+          value: draft.intervalText == nil ? L10n.text("跟随系统") : L10n.text("自定义")
         )
       }
       .buttonStyle(.plain)
@@ -628,7 +628,7 @@ struct NativeSubscribeEditorSheet: View {
           }
         }
       } label: {
-        menuRowLabel(L10n.text("下载器"), value: draft.downloader.isEmpty ? "默认" : draft.downloader)
+        menuRowLabel(L10n.text("下载器"), value: draft.downloader.isEmpty ? L10n.text("默认") : draft.downloader)
       }
       .buttonStyle(.plain)
       .accessibilityIdentifier("native-subscribe-editor-downloader")
@@ -654,9 +654,9 @@ struct NativeSubscribeEditorSheet: View {
                 draft.savePath = option.path
               } label: {
                 if draft.savePath == option.path {
-                  Label(option.displayTitle, systemImage: "checkmark")
+                  Label(L10n.text(option.displayTitle), systemImage: "checkmark")
                 } else {
-                  Text(option.displayTitle)
+                  Text(L10n.text(option.displayTitle))
                 }
               }
             }
@@ -671,7 +671,7 @@ struct NativeSubscribeEditorSheet: View {
           HStack(spacing: 10) {
             Text(L10n.text("保存路径")).font(.body).foregroundStyle(.primary)
             Spacer(minLength: 8)
-            Text(draft.savePath.isEmpty ? "跟随系统目录" : draft.savePath)
+            Text(draft.savePath.isEmpty ? L10n.text("跟随系统目录") : draft.savePath)
               .font(!draft.savePath.isEmpty ? .caption.monospaced() : .subheadline)
               .foregroundStyle(.secondary)
               .lineLimit(1)
@@ -699,16 +699,16 @@ struct NativeSubscribeEditorSheet: View {
 
   private var advancedRulesSection: some View {
     groupedSection(L10n.text("进阶过滤与识别规则")) {
-      inputRow("包含规则", text: $draft.include, placeholder: L10n.text("关键词或正则，如 中字|简繁"), id: "include")
+      inputRow(L10n.text("包含规则"), text: $draft.include, placeholder: L10n.text("关键词或正则，如 中字|简繁"), id: "include")
       CinematicFormDivider()
-      inputRow("排除规则", text: $draft.exclude, placeholder: L10n.text("关键词或正则，如 枪版|CAM"), id: "exclude")
+      inputRow(L10n.text("排除规则"), text: $draft.exclude, placeholder: L10n.text("关键词或正则，如 枪版|CAM"), id: "exclude")
       CinematicFormDivider()
       NavigationLink {
         NativeSubRuleGroupSelectorView(options: ruleGroups, selection: $draft.filterGroups)
       } label: {
         disclosureRow(
-          "优先级规则组",
-          value: draft.filterGroups.isEmpty ? "跟随系统设置" : "已选 \(draft.filterGroups.count) 组"
+          L10n.text("优先级规则组"),
+          value: draft.filterGroups.isEmpty ? L10n.text("跟随系统设置") : L10n.format("已选 %@ 组", "\(draft.filterGroups.count)")
         )
       }
       .buttonStyle(.plain)
@@ -752,9 +752,9 @@ struct NativeSubscribeEditorSheet: View {
             } label: {
               let labelText = L10n.format("%@（%@ 季 · %@ 集）", "\(group.name)", "\(group.groupCount)", "\(group.episodeCount)")
               if draft.episodeGroup == group.id {
-                Label(labelText, systemImage: "checkmark")
+                Label(L10n.text(labelText), systemImage: "checkmark")
               } else {
-                Text(labelText)
+                Text(L10n.text(labelText))
               }
             }
           }
@@ -770,7 +770,7 @@ struct NativeSubscribeEditorSheet: View {
         HStack(spacing: 10) {
           Text(L10n.text("指定剧集组")).font(.body).foregroundStyle(.primary)
           Spacer(minLength: 8)
-          Text(draft.episodeGroup.isEmpty ? "不指定" : (matchedName ?? draft.episodeGroup))
+          Text(draft.episodeGroup.isEmpty ? L10n.text("不指定") : (matchedName ?? draft.episodeGroup))
             .font(
               matchedName == nil && !draft.episodeGroup.isEmpty
                 ? .caption.monospaced() : .subheadline
@@ -837,7 +837,7 @@ struct NativeSubscribeEditorSheet: View {
     } label: {
       menuRowLabel(
         L10n.text("指定季"),
-        value: draft.season.map { $0 == 0 ? "第 0 季（特别篇）" : "第 \($0) 季" } ?? "默认"
+        value: draft.season.map { $0 == 0 ? L10n.text("第 0 季（特别篇）") : L10n.format("第 %@ 季", "\($0)") } ?? L10n.text("默认")
       )
     }
     .buttonStyle(.plain)
@@ -879,7 +879,7 @@ struct NativeSubscribeEditorSheet: View {
           HStack(spacing: 10) {
             Text(L10n.text("自定义类别")).font(.body).foregroundStyle(.primary)
             Spacer(minLength: 8)
-            Text(draft.mediaCategory.isEmpty ? "自动识别" : draft.mediaCategory)
+            Text(draft.mediaCategory.isEmpty ? L10n.text("自动识别") : draft.mediaCategory)
               .font(.subheadline)
               .foregroundStyle(.secondary)
               .lineLimit(1)
@@ -949,7 +949,7 @@ struct NativeSubscribeEditorSheet: View {
     _ header: String, @ViewBuilder content: () -> Content
   ) -> some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text(header)
+      Text(L10n.text(header))
         .font(.subheadline.weight(.medium))
         .foregroundStyle(.secondary)
         .padding(.horizontal, 8)
@@ -962,11 +962,11 @@ struct NativeSubscribeEditorSheet: View {
   /// 生成显示字段标题与当前值的统一菜单标签。
   private func menuRowLabel(_ title: String, value: String, monospaced: Bool = false) -> some View {
     HStack(spacing: 10) {
-      Text(title)
+      Text(L10n.text(title))
         .font(.body)
         .foregroundStyle(.primary)
       Spacer(minLength: 8)
-      Text(value)
+      Text(L10n.text(value))
         .font(monospaced ? .caption.monospaced() : .subheadline)
         .foregroundStyle(.secondary)
         .lineLimit(1)
@@ -994,9 +994,9 @@ struct NativeSubscribeEditorSheet: View {
 
   private func disclosureRow(_ title: String, value: String) -> some View {
     HStack {
-      Text(title).font(.body).foregroundStyle(.primary)
+      Text(L10n.text(title)).font(.body).foregroundStyle(.primary)
       Spacer()
-      Text(value)
+      Text(L10n.text(value))
         .font(.subheadline)
         .foregroundStyle(.secondary)
       Image(systemName: "chevron.right")
@@ -1009,7 +1009,7 @@ struct NativeSubscribeEditorSheet: View {
   }
 
   private func toggleRow(_ title: String, isOn: Binding<Bool>, id: String) -> some View {
-    Toggle(title, isOn: isOn)
+    Toggle(L10n.text(title), isOn: isOn)
       .font(.body)
       .foregroundStyle(.primary)
       .tint(appearance.accentColor)
@@ -1027,16 +1027,16 @@ struct NativeSubscribeEditorSheet: View {
     id: String
   ) -> some View {
     let matchedTitle = options.first(where: { $0.value == selection.wrappedValue })?.title
-    let displayTitle = matchedTitle ?? "自定义 (\(selection.wrappedValue))"
+    let displayTitle = matchedTitle ?? L10n.format("自定义 (%@)", "\(selection.wrappedValue)")
     return Menu {
       ForEach(options, id: \.value) { item in
         Button {
           selection.wrappedValue = item.value
         } label: {
           if selection.wrappedValue == item.value {
-            Label(item.title, systemImage: "checkmark")
+            Label(L10n.text(item.title), systemImage: "checkmark")
           } else {
-            Text(item.title)
+            Text(L10n.text(item.title))
           }
         }
       }
@@ -1062,16 +1062,16 @@ struct NativeSubscribeEditorSheet: View {
   ) -> some View {
     let matchedTitle = options.first(where: { $0.value == selection.wrappedValue })?.title
     let displayTitle =
-      matchedTitle ?? (selection.wrappedValue.isEmpty ? "全部" : selection.wrappedValue)
+      matchedTitle ?? (selection.wrappedValue.isEmpty ? L10n.text("全部") : selection.wrappedValue)
     return Menu {
       ForEach(options, id: \.value) { item in
         Button {
           selection.wrappedValue = item.value
         } label: {
           if selection.wrappedValue == item.value {
-            Label(item.title, systemImage: "checkmark")
+            Label(L10n.text(item.title), systemImage: "checkmark")
           } else {
-            Text(item.title)
+            Text(L10n.text(item.title))
           }
         }
       }
@@ -1098,9 +1098,9 @@ struct NativeSubscribeEditorSheet: View {
           selection.wrappedValue = item.value
         } label: {
           if selection.wrappedValue == item.value {
-            Label(item.title, systemImage: "checkmark")
+            Label(L10n.text(item.title), systemImage: "checkmark")
           } else {
-            Text(item.title)
+            Text(L10n.text(item.title))
           }
         }
       }
@@ -1122,7 +1122,7 @@ struct NativeSubscribeEditorSheet: View {
     let valid = Self.validNumber(text.wrappedValue)
     return HStack(spacing: 8) {
       VStack(alignment: .leading, spacing: 2) {
-        Text(label).font(.body).foregroundStyle(.primary)
+        Text(L10n.text(label)).font(.body).foregroundStyle(.primary)
         if !valid {
           Text(L10n.text("请填写非负整数")).font(.caption2).foregroundStyle(NativeTheme.danger)
         }
@@ -1159,9 +1159,9 @@ struct NativeSubscribeEditorSheet: View {
     _ label: String, text: Binding<String>, placeholder: String, id: String
   ) -> some View {
     HStack(spacing: 8) {
-      Text(label).font(.body).foregroundStyle(.primary)
+      Text(L10n.text(label)).font(.body).foregroundStyle(.primary)
       Spacer(minLength: 8)
-      TextField(placeholder, text: text)
+      TextField(L10n.text(placeholder), text: text)
         .textFieldStyle(.plain)
         .font(.subheadline)
         .foregroundStyle(.primary)
@@ -1458,8 +1458,8 @@ struct NativeSubscribeEditorSheet: View {
 
   // 对齐 Web `constants.ts` 真实正则映射
   private static let qualityOptions: [(String, String)] = [
-    ("", "全部"),
-    ("Blu-?Ray.+VC-?1|Blu-?Ray.+AVC|UHD.+blu-?ray.+HEVC|MiniBD", "蓝光原盘"),
+    ("", L10n.text("全部")),
+    ("Blu-?Ray.+VC-?1|Blu-?Ray.+AVC|UHD.+blu-?ray.+HEVC|MiniBD", L10n.text("蓝光原盘")),
     ("Remux", "REMUX"),
     ("Blu-?Ray", "BluRay"),
     ("UHD|UltraHD", "UHD"),
@@ -1470,43 +1470,43 @@ struct NativeSubscribeEditorSheet: View {
   ]
 
   private static let resolutionOptions: [(String, String)] = [
-    ("", "全部"),
+    ("", L10n.text("全部")),
     ("4K|2160p|x2160", "4K"),
     ("1080[pi]|x1080", "1080p"),
     ("720[pi]|x720", "720p"),
   ]
 
   private static let effectOptions: [(String, String)] = [
-    ("", "全部"),
-    ("Dolby[\\s.]+Vision|DOVI|[\\s.]+DV[\\s.]+", "杜比视界"),
-    ("Dolby[\\s.]*\\+?Atmos|Atmos", "杜比全景声"),
+    ("", L10n.text("全部")),
+    ("Dolby[\\s.]+Vision|DOVI|[\\s.]+DV[\\s.]+", L10n.text("杜比视界")),
+    ("Dolby[\\s.]*\\+?Atmos|Atmos", L10n.text("杜比全景声")),
     ("[\\s.]+HDR[\\s.]+|HDR10|HDR10\\+", "HDR"),
     ("[\\s.]+SDR[\\s.]+", "SDR"),
   ]
 
   private static let audioQualityOptions: [(String, String)] = [
-    ("", "全部"), ("hires", "Hi-Res"), ("hires|lossless", "无损及以上"), ("lossy", "有损"),
+    ("", L10n.text("全部")), ("hires", "Hi-Res"), ("hires|lossless", L10n.text("无损及以上")), ("lossy", L10n.text("有损")),
   ]
 
   private static let audioFormatOptions: [(String, String)] = [
-    ("", "全部"),
-    ("DSD|FLAC|ALAC|APE|WAV|AIFF|PCM", "无损格式"),
+    ("", L10n.text("全部")),
+    ("DSD|FLAC|ALAC|APE|WAV|AIFF|PCM", L10n.text("无损格式")),
     ("DSD", "DSD"), ("FLAC", "FLAC"), ("ALAC", "ALAC"), ("APE", "APE"),
     ("WAV", "WAV"), ("AIFF", "AIFF"), ("PCM", "PCM"),
     ("MP3", "MP3"), ("AAC", "AAC"), ("OGG", "OGG"), ("OPUS", "OPUS"), ("WMA", "WMA"),
   ]
 
   private static let audioBitrateOptions: [(Int, String)] = [
-    (0, "不限"), (128000, "128 kbps"), (192000, "192 kbps"), (256000, "256 kbps"),
+    (0, L10n.text("不限")), (128000, "128 kbps"), (192000, "192 kbps"), (256000, "256 kbps"),
     (320000, "320 kbps"),
   ]
 
   private static let audioBitDepthOptions: [(Int, String)] = [
-    (0, "不限"), (16, "16-bit"), (24, "24-bit"), (32, "32-bit"),
+    (0, L10n.text("不限")), (16, "16-bit"), (24, "24-bit"), (32, "32-bit"),
   ]
 
   private static let audioSampleRateOptions: [(Int, String)] = [
-    (0, "不限"), (44100, "44.1 kHz"), (48000, "48 kHz"), (88200, "88.2 kHz"),
+    (0, L10n.text("不限")), (44100, "44.1 kHz"), (48000, "48 kHz"), (88200, "88.2 kHz"),
     (96000, "96 kHz"), (176400, "176.4 kHz"), (192000, "192 kHz"),
   ]
 }
@@ -1537,7 +1537,7 @@ private struct NativeSubSiteSelectorView: View {
               } label: {
                 HStack(spacing: 12) {
                   NativeSiteIconView(session: session, siteID: site.id, size: 28, active: true)
-                  Text(site.name).font(.subheadline).foregroundStyle(.primary)
+                  Text(L10n.text(site.name)).font(.subheadline).foregroundStyle(.primary)
                   Spacer()
                   if selection.contains(site.id) {
                     Image(systemName: "checkmark").font(.subheadline.weight(.semibold))
@@ -1559,7 +1559,7 @@ private struct NativeSubSiteSelectorView: View {
     .nativeTopNavigationBar()
     .toolbar {
       ToolbarItem(placement: .topBarTrailing) {
-        Button(selection.isEmpty ? "全选" : "清空") {
+        Button(selection.isEmpty ? L10n.text("全选") : L10n.text("清空")) {
           if selection.isEmpty { selection = Set(sites.map(\.id)) } else { selection.removeAll() }
         }
         .tint(.primary)
@@ -1590,7 +1590,7 @@ private struct NativeSubRuleGroupSelectorView: View {
                 }
               } label: {
                 HStack {
-                  Text(name).font(.subheadline).foregroundStyle(.primary)
+                  Text(L10n.text(name)).font(.subheadline).foregroundStyle(.primary)
                   Spacer()
                   if selection.contains(name) {
                     Image(systemName: "checkmark").font(.subheadline.weight(.semibold))
@@ -1629,7 +1629,7 @@ private struct NativeSubSiteOption: Decodable, Sendable, Identifiable {
   init(from decoder: Decoder) throws {
     let c = try decoder.container(keyedBy: CodingKeys.self)
     id = try c.decode(Int.self, forKey: .id)
-    name = (try? c.decode(String.self, forKey: .name)) ?? "站点 #\(id)"
+    name = (try? c.decode(String.self, forKey: .name)) ?? L10n.format("站点 #%@", "\(id)")
     isActive = (try? c.decode(Bool.self, forKey: .isActive)) ?? true
   }
 }
@@ -2025,7 +2025,7 @@ private struct NativeSubscribeDetailDraft: Equatable {
     switch field {
     case "quality":
       switch lower {
-      case "蓝光原盘", "藍光原盤", "blu-ray original", "bluray original":
+      case "蓝光原盘", L10n.text("藍光原盤"), "blu-ray original", "bluray original":
         return "Blu-?Ray.+VC-?1|Blu-?Ray.+AVC|UHD.+blu-?ray.+HEVC|MiniBD"
       case "remux": return "Remux"
       case "bluray", "blu-ray": return "Blu-?Ray"
@@ -2045,9 +2045,9 @@ private struct NativeSubscribeDetailDraft: Equatable {
       }
     case "effect":
       switch lower {
-      case "杜比视界", "杜比視界", "dolby vision", "dovi", "dv":
+      case "杜比视界", L10n.text("杜比視界"), "dolby vision", "dovi", "dv":
         return "Dolby[\\s.]+Vision|DOVI|[\\s.]+DV[\\s.]+"
-      case "杜比全景声", "杜比全景聲", "dolby atmos", "atmos":
+      case "杜比全景声", L10n.text("杜比全景聲"), "dolby atmos", "atmos":
         return "Dolby[\\s.]*\\+?Atmos|Atmos"
       case "hdr": return "[\\s.]+HDR[\\s.]+|HDR10|HDR10\\+"
       case "sdr": return "[\\s.]+SDR[\\s.]+"

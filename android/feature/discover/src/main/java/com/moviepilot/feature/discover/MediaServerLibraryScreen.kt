@@ -1,5 +1,6 @@
 package com.moviepilot.feature.discover
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.moviePilotText
 
 import androidx.compose.foundation.background
@@ -397,7 +398,7 @@ fun MediaServerLibraryScreen(
                 ) {
                     Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text(if (isRefreshing || isLoading || isLoadingLibraries) "刷新中…" else "刷新")
+                    Text(if (isRefreshing || isLoading || isLoadingLibraries) moviePilotText("刷新中…") else moviePilotText("刷新"))
                 }
             }
         } else null,
@@ -607,7 +608,7 @@ fun MediaServerLibraryScreen(
                                 )
                             } else {
                                 Text(
-                                    text = if (totalCount > 0) "共 $totalCount 项 · $activeServer" else activeServer,
+                                    text = if (totalCount > 0) moviePilotText("共 %@ 项 · %@", totalCount, activeServer) else activeServer,
                                     color = colors.textSecondary,
                                     fontSize = 12.sp,
                                 )
@@ -843,7 +844,7 @@ private fun MediaLibraryAlphabet(
     val colors = LocalMoviePilotColors.current
     val letters = remember { listOf("#") + ('A'..'Z').map(Char::toString) }
     val currentSelect by rememberUpdatedState(onSelect)
-    val label = rememberMoviePilotStrings().text("媒体库首字母索引")
+    val label = rememberMoviePilotStrings().text(moviePilotCoreText("媒体库首字母索引"))
     BoxWithConstraints(
         modifier = modifier.width(18.dp).semantics { contentDescription = label },
         contentAlignment = Alignment.Center,

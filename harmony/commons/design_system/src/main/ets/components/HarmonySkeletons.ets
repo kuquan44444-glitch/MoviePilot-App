@@ -1,4 +1,5 @@
 import { HarmonyAppearanceStore } from '../store/AppearanceStore';
+import { harmonyCoreText, harmonyText } from '../store/HarmonyAppLanguage';
 import { HarmonyAdaptiveLayout } from './AdaptiveBreakpoints';
 import { CinematicPanel } from './CinematicSurfaces';
 import { HarmonyMotionTokens, HarmonyThemeColors } from './HarmonyDynamicLight';
@@ -35,6 +36,7 @@ const TREND_SKELETON_HEIGHTS: number[] = [34, 58, 44, 78, 62, 48, 70];
  */
 @Component
 export struct HarmonySkeletonHost {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_ANIMATE_BG) @Watch('onAnimatePrefChanged') animateBg: boolean = true;
   @Prop loadingLabel: string = '正在加载内容';
   @Prop fillHeight: boolean = false;
@@ -90,7 +92,7 @@ export struct HarmonySkeletonHost {
     .height(this.fillHeight ? '100%' : undefined)
     .opacity(this.pulseOpacity)
     .accessibilityGroup(true)
-    .accessibilityText(this.loadingLabel)
+    .accessibilityText(harmonyText(this.locale, this.getUIContext(), this.loadingLabel))
     .transition(
       TransitionEffect.OPACITY.animation({
         duration: HarmonyMotionTokens.DURATION_LOCAL,
@@ -448,7 +450,7 @@ export struct HarmonyDiscoverSkeleton {
   }
 
   build() {
-    HarmonySkeletonHost({ loadingLabel: '正在加载发现推荐内容' }) {
+    HarmonySkeletonHost({ loadingLabel: harmonyCoreText('正在加载发现推荐内容') }) {
       Column({ space: this.isShortLandscape() ? 16 : 22 }) {
         HarmonyHeroSkeleton({ mode: 'discover' })
 
@@ -533,7 +535,7 @@ export struct HarmonyMediaDetailBodySkeleton {
   @Prop showStreamCards: boolean = false;
 
   build() {
-    HarmonySkeletonHost({ loadingLabel: '正在同步媒体详情与元数据' }) {
+    HarmonySkeletonHost({ loadingLabel: harmonyCoreText('正在同步媒体详情与元数据') }) {
       Column({ space: 18 }) {
         // 剧情简介（与正式详情页保持裸排样式）
         Column({ space: 8 }) {
@@ -690,7 +692,7 @@ export struct HarmonyPosterGridSkeleton {
 
   @Builder
   gridBody() {
-    HarmonySkeletonHost({ loadingLabel: '正在加载海报列表' }) {
+    HarmonySkeletonHost({ loadingLabel: harmonyCoreText('正在加载海报列表') }) {
       Grid() {
         ForEach(skeletonIndices(this.resolvedCount()), (idx: number) => {
           GridItem() {
@@ -760,7 +762,7 @@ export struct HarmonyAlbumGridSkeleton {
 
   @Builder
   gridBody() {
-    HarmonySkeletonHost({ loadingLabel: '正在加载音乐专辑' }) {
+    HarmonySkeletonHost({ loadingLabel: harmonyCoreText('正在加载音乐专辑') }) {
       Grid() {
         ForEach(skeletonIndices(this.resolvedCount()), (idx: number) => {
           GridItem() {
@@ -925,7 +927,7 @@ export struct HarmonyPosterRowCardGridSkeleton {
 
   @Builder
   gridBody() {
-    HarmonySkeletonHost({ loadingLabel: '正在加载条目列表' }) {
+    HarmonySkeletonHost({ loadingLabel: harmonyCoreText('正在加载条目列表') }) {
       Grid() {
         ForEach(skeletonIndices(this.resolvedCount()), (idx: number) => {
           GridItem() {
@@ -1151,7 +1153,7 @@ export struct HarmonyCardGridSkeleton {
 
   @Builder
   gridBody() {
-    HarmonySkeletonHost({ loadingLabel: '正在加载卡片列表' }) {
+    HarmonySkeletonHost({ loadingLabel: harmonyCoreText('正在加载卡片列表') }) {
       Grid() {
         ForEach(skeletonIndices(this.resolvedCount()), (idx: number) => {
           GridItem() {
@@ -1190,7 +1192,7 @@ export struct HarmonyWorkflowCanvasSkeleton {
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
 
   build() {
-    HarmonySkeletonHost({ loadingLabel: '正在加载工作流节点拓扑' }) {
+    HarmonySkeletonHost({ loadingLabel: harmonyCoreText('正在加载工作流节点拓扑') }) {
       CinematicPanel({ panelPadding: 14, cornerRadius: 20 }) {
         Column({ space: 8 }) {
           Row() {
@@ -1260,7 +1262,7 @@ export struct HarmonyBentoDashboardSkeleton {
   @StorageLink(HarmonyAppearanceStore.KEY_WINDOW_WIDTH_VP) windowWidthVp: number = 412;
 
   build() {
-    HarmonySkeletonHost({ loadingLabel: '正在加载仪表盘统计数据' }) {
+    HarmonySkeletonHost({ loadingLabel: harmonyCoreText('正在加载仪表盘统计数据') }) {
       Column({ space: 18 }) {
         // 0. 顶部用户头像与身份概览卡骨架
         CinematicPanel({ panelPadding: 16, cornerRadius: 20 }) {
@@ -1492,7 +1494,7 @@ export struct HarmonySubscribeFilesSheetSkeleton {
   @Prop episodeCount: number = 3;
 
   build() {
-    HarmonySkeletonHost({ loadingLabel: '正在查询订阅文件明细' }) {
+    HarmonySkeletonHost({ loadingLabel: harmonyCoreText('正在查询订阅文件明细') }) {
       Column({ space: 12 }) {
         if (this.showStatTiles) {
           Row({ space: 8 }) {
@@ -1559,7 +1561,7 @@ export struct HarmonyAgentChatSkeleton {
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
 
   build() {
-    HarmonySkeletonHost({ loadingLabel: '正在同步会话消息记录' }) {
+    HarmonySkeletonHost({ loadingLabel: harmonyCoreText('正在同步会话消息记录') }) {
       Column({ space: 14 }) {
         // 用户气泡 1
         Row() {
@@ -1630,7 +1632,7 @@ export struct HarmonyPluginSheetSkeleton {
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
 
   build() {
-    HarmonySkeletonHost({ loadingLabel: '正在加载插件配置与数据视图' }) {
+    HarmonySkeletonHost({ loadingLabel: harmonyCoreText('正在加载插件配置与数据视图') }) {
       Column({ space: 12 }) {
         Row({ space: 10 }) {
           ForEach(skeletonIndices(2), (idx: number) => {

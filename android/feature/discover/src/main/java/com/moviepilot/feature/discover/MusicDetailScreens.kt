@@ -1,5 +1,6 @@
 package com.moviepilot.feature.discover
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -354,7 +355,7 @@ fun MusicAlbumDetailScreen(
                             NativeAdaptiveBadge(albumKind, tint = colors.accent)
                         }
                         if (totalTrackCount > 0) {
-                            NativeAdaptiveBadge("$totalTrackCount 首曲目", tint = colors.info)
+                            NativeAdaptiveBadge(moviePilotCoreText("%@ 首曲目", totalTrackCount), tint = colors.info)
                         }
                         if (seed.voteAverage > 0.0) {
                             NativeAdaptiveBadge("★ %.1f".format(seed.voteAverage), tint = colors.warning)
@@ -390,7 +391,7 @@ fun MusicAlbumDetailScreen(
                         }
                         Spacer(Modifier.width(6.dp))
                         Text(
-                            text = if (resolvingTrackIndex == 0) "匹配音轨中…" else "播放全部",
+                            text = if (resolvingTrackIndex == 0) moviePilotText("匹配音轨中…") else moviePilotText("播放全部"),
                             fontWeight = FontWeight.Bold,
                             fontSize = 15.sp,
                         )
@@ -446,7 +447,7 @@ fun MusicAlbumDetailScreen(
                             )
                             Spacer(Modifier.width(6.dp))
                             Text(
-                                text = if (isSubscribed) "已订阅专辑" else "订阅专辑",
+                                text = if (isSubscribed) moviePilotText("已订阅专辑") else moviePilotText("订阅专辑"),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.5.sp,
                             )
@@ -496,7 +497,7 @@ fun MusicAlbumDetailScreen(
                     item(key = "album_disc_$discNum") {
                         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text(
-                                text = if (hasMultipleDiscs) "曲目列表 · Disc $discNum" else "曲目列表 (${tracks.size})",
+                                text = if (hasMultipleDiscs) moviePilotText("曲目列表 · Disc %@", discNum) else moviePilotText("曲目列表 (%@)", tracks.size),
                                 color = colors.textPrimary,
                                 fontSize = 16.5.sp,
                                 fontWeight = FontWeight.Bold,
@@ -692,7 +693,7 @@ fun MusicArtistDetailScreen(
 
     ExpressiveTintedScaffold(
         title = displayName,
-        subtitle = metaLine.ifBlank { "音乐人" },
+        subtitle = metaLine.ifBlank { moviePilotCoreText("音乐人") },
         onBack = onBack,
     ) {
         if (isLoading && detail == null) {
@@ -941,7 +942,7 @@ fun QuickSeriesEpisodePickerSheet(
                 onDismiss()
                 onPlayEpisode(activeReq)
             } else {
-                errorMsg = "暂无法拉取该集播放流"
+                errorMsg = moviePilotCoreText("暂无法拉取该集播放流")
             }
         }
     }
@@ -989,7 +990,7 @@ fun QuickSeriesEpisodePickerSheet(
                     itemsIndexed(seasons) { idx, sea ->
                         val sNum = sea.seasonNumber ?: (idx + 1)
                         NativeAdaptivePill(
-                            title = sea.title.ifBlank { "第 $sNum 季" },
+                            title = sea.title.ifBlank { moviePilotCoreText("第 %@ 季", sNum) },
                             selected = idx == selectedSeasonIdx,
                             onClick = {
                                 if (selectedSeasonIdx != idx) {
@@ -1039,7 +1040,7 @@ fun QuickSeriesEpisodePickerSheet(
                             )
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = ep.title.ifBlank { "第 $epNum 集" },
+                                    text = ep.title.ifBlank { moviePilotText("第 %@ 集", epNum) },
                                     color = colors.textPrimary,
                                     fontSize = 14.sp,
                                     fontWeight = if (recommended) FontWeight.Bold else FontWeight.Medium,

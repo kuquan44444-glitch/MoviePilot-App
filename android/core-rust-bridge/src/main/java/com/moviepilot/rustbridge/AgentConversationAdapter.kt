@@ -704,7 +704,7 @@ class AgentConversationAdapter(
     ) {
         val status = text(value["status"]) ?: "running"
         val name = identity(value["tool_name"])
-        val content = (text(value["message"]) ?: name ?: "调用工具").replace(Regex("^=>\\s*"), "").trim()
+        val content = (text(value["message"]) ?: name ?: moviePilotCoreText("调用工具")).replace(Regex("^=>\\s*"), "").trim()
         if (toolId != null) {
             val normalized = if (status == "done" || status == "error") status else "running"
             val old = message.tools.indexOfFirst { it.id == toolId }
@@ -817,7 +817,7 @@ class AgentConversationAdapter(
 
     /** 错误反馈只接纳规范字符串，不把任意对象公开展示。 */
     private fun errorText(value: JsonObject): String =
-        text(value["message"]) ?: text(value["error"]) ?: "智能助手执行出错。"
+        text(value["message"]) ?: text(value["error"]) ?: moviePilotCoreText("智能助手执行出错。")
 
     /** 单调本地序号避免同一时钟值产生重复工具或秘密条目身份。 */
     private fun localIdentity(kind: String): String = "agent-local-$kind-${nextLocalIdentity++}"
