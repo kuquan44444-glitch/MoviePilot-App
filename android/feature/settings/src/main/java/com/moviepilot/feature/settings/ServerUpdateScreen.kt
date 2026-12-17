@@ -1,5 +1,7 @@
 package com.moviepilot.feature.settings
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -196,10 +198,10 @@ internal fun formatServerUpdateEntrySummary(
         "downloading" -> "${text("正在下载更新")} ${plan.progress}%"
         "ready" -> {
             val target = plan.targetVersion?.takeIf { it.isNotBlank() }
-            if (target != null) "${text("待安装")} · ${formatServerVersionLabel(target)}" else text("更新包已就绪 · 待安装")
+            if (target != null) "${text("待安装")} · ${formatServerVersionLabel(target)}" else text(moviePilotCoreText("更新包已就绪 · 待安装"))
         }
-        "installing" -> text("正在安装更新…")
-        "failed" -> text("更新失败 · 点击查看")
+        "installing" -> text(moviePilotCoreText("正在安装更新…"))
+        "failed" -> text(moviePilotCoreText("更新失败 · 点击查看"))
         else -> "$ver · ${text("已是最新")}"
     }
 }

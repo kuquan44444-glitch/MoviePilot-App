@@ -1,5 +1,7 @@
 package com.moviepilot.feature.settings
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -1545,7 +1547,9 @@ fun PluginsCenterScreen(
                     val q = searchQuery.trim().lowercase()
                     val searched = if (q.isEmpty()) raw else raw.filter { p ->
                         p.name.lowercase().contains(q) ||
+                            p.displayName.lowercase().contains(q) ||
                             p.desc.lowercase().contains(q) ||
+                            p.displayDesc.lowercase().contains(q) ||
                             p.author.lowercase().contains(q) ||
                             p.labels.any { it.lowercase().contains(q) }
                     }
@@ -1730,7 +1734,7 @@ fun PluginsCenterScreen(
                         cornerRadius = 12.dp,
                     )
                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(plugin.name, color = colors.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(plugin.displayName, color = colors.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(
                             "v${plugin.version} · ${plugin.author.ifBlank { "MoviePilot" }}",
                             color = colors.textSecondary,
@@ -1949,20 +1953,20 @@ fun PluginsCenterScreen(
                         cornerRadius = 14.dp,
                     )
                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(target.name, color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                        Text(target.displayName, color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                         Text(
-                            "v${target.version} · 作者 ${target.author.ifBlank { "MoviePilot" }}",
+                            moviePilotCoreText("v%@ · 作者 %@", target.version, target.author.ifBlank { "MoviePilot" }),
                             color = colors.textSecondary,
                             fontSize = 12.5.sp,
                         )
                     }
                 }
-                if (target.desc.isNotBlank()) {
-                    Text(target.desc, color = colors.textSecondary, fontSize = 13.5.sp)
+                if (target.displayDesc.isNotBlank()) {
+                    Text(target.displayDesc, color = colors.textSecondary, fontSize = 13.5.sp)
                 }
-                if (target.labels.isNotEmpty()) {
+                if (target.displayLabels.isNotEmpty()) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        target.labels.forEach { lbl -> NativeAdaptiveBadge(lbl) }
+                        target.displayLabels.forEach { lbl -> NativeAdaptiveBadge(lbl) }
                     }
                 }
                 Button(
@@ -2065,7 +2069,7 @@ fun PluginsCenterScreen(
         AlertDialog(
             onDismissRequest = { pendingResetPlugin = null },
             title = { Text(moviePilotText("确认重置插件数据？")) },
-            text = { Text(moviePilotText("确定要重置「%@」的配置与缓存数据吗？此操作不可撤销。", "${target.name}")) },
+            text = { Text(moviePilotText("确定要重置「%@」的配置与缓存数据吗？此操作不可撤销。", "${target.displayName}")) },
             dismissButton = {
                 TextButton(onClick = { pendingResetPlugin = null }) { Text(moviePilotText("取消")) }
             },
@@ -2089,7 +2093,7 @@ fun PluginsCenterScreen(
         AlertDialog(
             onDismissRequest = { pendingUninstallPlugin = null },
             title = { Text(moviePilotText("确认卸载插件？")) },
-            text = { Text(moviePilotText("卸载后将从 MoviePilot 实例移除「%@」。", "${target.name}")) },
+            text = { Text(moviePilotText("卸载后将从 MoviePilot 实例移除「%@」。", "${target.displayName}")) },
             dismissButton = {
                 TextButton(onClick = { pendingUninstallPlugin = null }) { Text(moviePilotText("取消")) }
             },
@@ -2220,7 +2224,7 @@ private fun PluginCardItem(
                             )
                         }
                         Text(
-                            text = plugin.name,
+                            text = plugin.displayName,
                             color = if (isInactive) colors.textSecondary else colors.textPrimary,
                             fontSize = 15.5.sp,
                             fontWeight = FontWeight.Bold,
@@ -2262,9 +2266,9 @@ private fun PluginCardItem(
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        if (plugin.desc.isNotBlank()) {
+                        if (plugin.displayDesc.isNotBlank()) {
                             Text(
-                                text = plugin.desc,
+                                text = plugin.displayDesc,
                                 color = colors.textSecondary,
                                 fontSize = 12.5.sp,
                                 lineHeight = 18.sp,
@@ -2272,12 +2276,12 @@ private fun PluginCardItem(
                                 overflow = TextOverflow.Ellipsis,
                             )
                         }
-                        if (plugin.labels.isNotEmpty()) {
+                        if (plugin.displayLabels.isNotEmpty()) {
                             FlowRow(
                                 horizontalArrangement = Arrangement.spacedBy(5.dp),
                                 verticalArrangement = Arrangement.spacedBy(4.dp),
                             ) {
-                                plugin.labels.take(3).forEach { lbl ->
+                                plugin.displayLabels.take(3).forEach { lbl ->
                                     Box(
                                         modifier = Modifier
                                             .clip(RoundedCornerShape(6.dp))
@@ -2521,7 +2525,7 @@ private fun PluginDetailContent(
     var showResetConfirm by remember { mutableStateOf(false) }
     var showUninstallConfirm by remember { mutableStateOf(false) }
     var showPluginLogSheet by remember { mutableStateOf(false) }
-    val vueChrome = remember(plugin.id) { VuePluginChromeController(plugin.name) }
+    val vueChrome = remember(plugin.id) { VuePluginChromeController(plugin.displayName) }
 
     /** 请求下一代刷新；由详情自己的生命周期执行，不挂在即将更新的表单协程上。 */
     fun requestPluginRefresh() {
@@ -2621,7 +2625,7 @@ private fun PluginDetailContent(
     val resolvedTopTitle = if (openInVueWebView && vueChrome.title.isNotBlank()) {
         vueChrome.title
     } else {
-        plugin.name
+        plugin.displayName
     }
 
     if (hideAppTopBar) {
@@ -2840,20 +2844,20 @@ private fun PluginDetailContent(
                                     cornerRadius = 16.dp,
                                 )
                                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Text(plugin.name, color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                                    Text(plugin.displayName, color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                                     Text(
-                                        "v${plugin.version} · 作者 ${plugin.author.ifBlank { "MoviePilot" }}",
+                                        moviePilotCoreText("v%@ · 作者 %@", plugin.version, plugin.author.ifBlank { "MoviePilot" }),
                                         color = colors.textSecondary,
                                         fontSize = 12.5.sp,
                                     )
                                 }
                             }
-                            if (plugin.desc.isNotBlank()) {
-                                Text(plugin.desc, color = colors.textSecondary, fontSize = 13.5.sp)
+                            if (plugin.displayDesc.isNotBlank()) {
+                                Text(plugin.displayDesc, color = colors.textSecondary, fontSize = 13.5.sp)
                             }
-                            if (plugin.labels.isNotEmpty()) {
+                            if (plugin.displayLabels.isNotEmpty()) {
                                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    plugin.labels.forEach { lbl -> NativeAdaptiveBadge(lbl) }
+                                    plugin.displayLabels.forEach { lbl -> NativeAdaptiveBadge(lbl) }
                                 }
                             }
                             Button(
@@ -3030,7 +3034,7 @@ private fun PluginDetailContent(
         AlertDialog(
             onDismissRequest = { showResetConfirm = false },
             title = { Text(moviePilotText("确认重置插件数据？")) },
-            text = { Text(moviePilotText("确定要重置「%@」的配置与缓存数据吗？此操作不可撤销。", "${plugin.name}")) },
+            text = { Text(moviePilotText("确定要重置「%@」的配置与缓存数据吗？此操作不可撤销。", "${plugin.displayName}")) },
             dismissButton = {
                 TextButton(onClick = { showResetConfirm = false }) { Text(moviePilotText("取消")) }
             },
@@ -3067,7 +3071,7 @@ private fun PluginDetailContent(
         AlertDialog(
             onDismissRequest = { showUninstallConfirm = false },
             title = { Text(moviePilotText("确认卸载插件？")) },
-            text = { Text(moviePilotText("卸载后将从 MoviePilot 实例移除「%@」。", "${plugin.name}")) },
+            text = { Text(moviePilotText("卸载后将从 MoviePilot 实例移除「%@」。", "${plugin.displayName}")) },
             dismissButton = {
                 TextButton(onClick = { showUninstallConfirm = false }) { Text(moviePilotText("取消")) }
             },
@@ -3126,7 +3130,7 @@ private fun PluginDetailContent(
         AlertDialog(
             onDismissRequest = { showDiscardDialog = false },
             title = { Text(moviePilotText("放弃未保存的配置？")) },
-            text = { Text(moviePilotText("您对「%@」所做的参数修改尚未保存，离开页面将丢失这些更改。", "${plugin.name}")) },
+            text = { Text(moviePilotText("您对「%@」所做的参数修改尚未保存，离开页面将丢失这些更改。", "${plugin.displayName}")) },
             dismissButton = {
                 TextButton(onClick = { showDiscardDialog = false }) {
                     Text(moviePilotText("继续编辑"))
@@ -3215,7 +3219,7 @@ private fun PluginLogsSheet(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(strings.text("%@ · 运行日志", "${plugin.name}"), color = colors.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(strings.text("%@ · 运行日志", "${plugin.displayName}"), color = colors.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text("plugins/${plugin.id.lowercase()}.log", color = colors.textMuted, fontSize = 11.5.sp, fontFamily = FontFamily.Monospace)
                 }
                 NativeAdaptivePill(

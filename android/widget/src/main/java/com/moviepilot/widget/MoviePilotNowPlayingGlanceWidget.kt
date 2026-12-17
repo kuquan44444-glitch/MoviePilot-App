@@ -1,5 +1,7 @@
 package com.moviepilot.widget
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -266,7 +268,7 @@ private fun NowPlayingWidgetContent(
             verticalAlignment = Alignment.Vertical.CenterVertically,
         ) {
             Text(
-                text = "MoviePilot 正在播放",
+                text = moviePilotCoreText("MoviePilot 正在播放"),
                 maxLines = 1,
                 style = TextStyle(
                     color = ColorProvider(palette.accent),
@@ -477,7 +479,7 @@ private fun NowPlayingWidgetContent(
 
             if (cleanLyrics.isEmpty()) {
                 Text(
-                    text = "暂无同步歌词",
+                    text = moviePilotCoreText("暂无同步歌词"),
                     style = TextStyle(color = ColorProvider(palette.textSecondary), fontSize = 12.sp),
                 )
             } else {
@@ -511,7 +513,7 @@ private fun ArtworkBox(
     if (artwork != null) {
         Image(
             provider = ImageProvider(artwork),
-            contentDescription = "专辑封面",
+            contentDescription = moviePilotCoreText("专辑封面"),
             contentScale = ContentScale.Crop,
             modifier = GlanceModifier
                 .size(sizeDp.dp)

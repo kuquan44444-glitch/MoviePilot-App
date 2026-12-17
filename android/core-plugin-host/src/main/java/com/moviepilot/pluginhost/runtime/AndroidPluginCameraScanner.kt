@@ -1,5 +1,7 @@
 package com.moviepilot.pluginhost.runtime
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
@@ -114,7 +116,7 @@ class AndroidPluginCameraScanner(private val context: Context) : AndroidPluginSc
         fun cameraFailure(code: Int): AndroidPluginScanOutcome.Failed = when (code) {
             CameraState.ERROR_CAMERA_DISABLED -> AndroidPluginScanOutcome.Failed("PERMISSION_DENIED", 403, "系统限制了相机访问")
             CameraState.ERROR_CAMERA_IN_USE, CameraState.ERROR_MAX_CAMERAS_IN_USE -> AndroidPluginScanOutcome.Failed("SCAN_BUSY", 409, "相机正在使用")
-            else -> AndroidPluginScanOutcome.Failed(message = "相机无法继续扫码")
+            else -> AndroidPluginScanOutcome.Failed(message = moviePilotCoreText("相机无法继续扫码"))
         }
     }
 }

@@ -1,5 +1,7 @@
 package com.moviepilot.feature.settings
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.rustbridge.PluginItemDto
 import java.net.URI
 
@@ -31,7 +33,7 @@ fun pluginMarketAuthorOptions(items: List<PluginItemDto>): List<String> =
 /** 从当前完整市场快照生成标签筛选选项。 */
 fun pluginMarketLabelOptions(items: List<PluginItemDto>): List<String> =
     items.asSequence()
-        .flatMap { it.labels.asSequence().flatMap(::pluginMarketLabelValues) }
+        .flatMap { it.displayLabels.asSequence().flatMap(::pluginMarketLabelValues) }
         .distinct()
         .sortedWith(String.CASE_INSENSITIVE_ORDER)
         .toList()
@@ -42,7 +44,7 @@ fun pluginMarketRepositoryKey(raw: String): String = raw.trim().trimEnd('/')
 /** 为仓库 URL 生成紧凑且可读的筛选菜单标签。 */
 fun pluginMarketRepositoryLabel(raw: String): String {
     val value = raw.trim()
-    if (value.startsWith("local://", ignoreCase = true)) return "本地插件"
+    if (value.startsWith("local://", ignoreCase = true)) return moviePilotCoreText("本地插件")
     val uri = runCatching { URI(value) }.getOrNull() ?: return value
     val segments = uri.path.orEmpty().split('/').filter(String::isNotBlank)
     val host = uri.host.orEmpty().lowercase()
@@ -84,6 +86,6 @@ fun filterPluginMarketItems(
     repositories: Set<String> = emptySet(),
 ): List<PluginItemDto> = items.filter { item ->
     (authors.isEmpty() || pluginMarketAuthorValues(item.author).any(authors::contains)) &&
-        (labels.isEmpty() || pluginMarketLabelValues(item.labels.joinToString(",")).any(labels::contains)) &&
+        (labels.isEmpty() || pluginMarketLabelValues(item.displayLabels.joinToString(",")).any(labels::contains)) &&
         (repositories.isEmpty() || pluginMarketRepositoryKey(item.repoUrl) in repositories)
 }

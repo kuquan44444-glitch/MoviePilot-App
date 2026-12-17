@@ -2,6 +2,8 @@
 
 package com.moviepilot.feature.settings
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -179,7 +181,7 @@ internal fun PluginInstanceManagementSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
-                PluginAdvancedHeader("实例管理", plugin.name.ifBlank { plugin.id }, state.busy, state::refresh) {
+                PluginAdvancedHeader("实例管理", plugin.displayName.ifBlank { plugin.id }, state.busy, state::refresh) {
                     session.close(); onDismiss()
                 }
                 Text(moviePilotText("源插件：%@", "${sourceId}"), style = MaterialTheme.typography.bodySmall)
@@ -231,7 +233,7 @@ private class PluginAdvancedSession(
 
     suspend fun ensureCurrent() {
         currentCoroutineContext().ensureActive()
-        if (!isCurrent) throw CancellationException("插件面板会话已结束")
+        if (!isCurrent) throw CancellationException(moviePilotCoreText("插件面板会话已结束"))
     }
 
     fun launch(block: suspend () -> Unit) {
@@ -311,7 +313,7 @@ private fun <T> PluginAdvancedReadSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
-                PluginAdvancedHeader(title, plugin.name.ifBlank { plugin.id }, reader.loading, reader::refresh) {
+                PluginAdvancedHeader(title, plugin.displayName.ifBlank { plugin.id }, reader.loading, reader::refresh) {
                     session.close(); onDismiss()
                 }
                 Text(description, style = MaterialTheme.typography.bodyMedium)
@@ -455,7 +457,7 @@ private class PluginInstanceManagementState(
             session.ensureCurrent()
             failed = true
             overview = null
-            message = (if (afterWrite) "变更请求已结束，但刷新失败，当前默认目标及日志状态尚未确认，已隐藏旧置位。\n" else "实例清单读取失败，旧置位已隐藏。\n") +
+            message = (if (afterWrite) moviePilotCoreText("变更请求已结束，但刷新失败，当前默认目标及日志状态尚未确认，已隐藏旧置位。\n") else moviePilotCoreText("实例清单读取失败，旧置位已隐藏。\n")) +
                 pluginAdvancedFailureMessage(error)
         } finally {
             if (session.isCurrent) loading = false
@@ -615,7 +617,7 @@ private val pluginAdvancedLocalTimeFormat = DateTimeFormatter.ofPattern("uuuu-MM
 internal fun pluginAdvancedExpiryToIso(raw: String, zone: ZoneId = ZoneId.systemDefault()): String? {
     if (raw.isBlank()) return null
     val local = try { LocalDateTime.parse(raw.trim(), pluginAdvancedLocalTimeFormat) }
-    catch (error: java.time.DateTimeException) { throw IllegalArgumentException("无效本地日期时间", error) }
+    catch (error: java.time.DateTimeException) { throw IllegalArgumentException(moviePilotCoreText("无效本地日期时间"), error) }
     val offsets = zone.rules.getValidOffsets(local)
     require(offsets.size == 1) { "本地时间不存在或存在歧义" }
     return local.atOffset(offsets.single()).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)

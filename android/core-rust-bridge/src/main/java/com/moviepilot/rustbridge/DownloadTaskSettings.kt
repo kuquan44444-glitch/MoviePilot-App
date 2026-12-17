@@ -182,7 +182,7 @@ internal object DownloadTaskSettingsProtocol {
         return if (obj?.containsKey("success") == true) obj["data"] ?: error(response, obj) else raw
     }
     private fun array(response: NativeHttpResponse): JsonArray = checked(response) as? JsonArray
-        ?: throw IllegalStateException("下载设置响应缺少任务或下载器数组，请重试")
+        ?: throw IllegalStateException(moviePilotCoreText("下载设置响应缺少任务或下载器数组，请重试"))
     private fun sameIdentity(obj: JsonObject, identity: DownloadTaskSettingsIdentity): Boolean =
         text(obj, "hash") == identity.hash && text(obj, "downloader") == identity.downloader
     private fun identity(obj: JsonObject, expected: DownloadTaskSettingsIdentity) {
@@ -192,7 +192,7 @@ internal object DownloadTaskSettingsProtocol {
         val entries = array(response).mapNotNull { it as? JsonObject }.filter { text(it, "name") == expected.downloader }
         check(entries.size == 1) { "无法确认此任务的下载器类型，请检查下载器配置后重试" }
         val type = text(entries.single(), "type")?.takeIf { it.isNotBlank() }
-            ?: throw IllegalStateException("下载器未返回类型，无法安全编辑设置")
+            ?: throw IllegalStateException(moviePilotCoreText("下载器未返回类型，无法安全编辑设置"))
         return DownloadTaskSettingsCapabilities(type)
     }
     fun snapshot(response: NativeHttpResponse, expected: DownloadTaskSettingsIdentity, capabilities: DownloadTaskSettingsCapabilities): DownloadTaskSettingsSnapshot {
@@ -203,7 +203,7 @@ internal object DownloadTaskSettingsProtocol {
         check((LIMIT_KEYS + listOf("save_path", "category", "tags")).any { it in task }) { "服务器未返回任务设置快照，当前版本不能安全编辑；请升级服务器后重试" }
         fun optionalText(key: String): String {
             if (task[key] == null || task[key] == JsonNull) return ""
-            return text(task, key) ?: throw IllegalStateException("任务设置字段 $key 格式无效，请重试")
+            return text(task, key) ?: throw IllegalStateException(moviePilotCoreText("任务设置字段 %@ 格式无效，请重试", key))
         }
         fun optionalNumber(key: String): String {
             val value = task[key]
@@ -220,15 +220,15 @@ internal object DownloadTaskSettingsProtocol {
     }
     /** Keep acknowledged operations even in a business-failure envelope (including non-2xx). */
     fun mutation(response: NativeHttpResponse, expected: DownloadTaskSettingsIdentity, patch: DownloadTaskSettingsPatch): DownloadTaskSettingsMutation {
-        val envelope = root(response) as? JsonObject ?: throw IllegalStateException("下载设置保存响应格式无效")
+        val envelope = root(response) as? JsonObject ?: throw IllegalStateException(moviePilotCoreText("下载设置保存响应格式无效"))
         val data = envelope["data"] as? JsonObject ?: error(response, envelope)
         identity(data, expected)
-        val rows = data["results"] as? JsonArray ?: throw IllegalStateException("保存响应缺少逐项结果，请重新读取设置确认状态")
+        val rows = data["results"] as? JsonArray ?: throw IllegalStateException(moviePilotCoreText("保存响应缺少逐项结果，请重新读取设置确认状态"))
         val results = rows.map { row ->
-            val obj = row as? JsonObject ?: throw IllegalStateException("保存响应的逐项结果无效")
+            val obj = row as? JsonObject ?: throw IllegalStateException(moviePilotCoreText("保存响应的逐项结果无效"))
             DownloadTaskSettingsOperation(
-                text(obj, "operation") ?: throw IllegalStateException("保存结果缺少操作名称"),
-                bool(obj, "success") ?: throw IllegalStateException("保存结果缺少成功状态"),
+                text(obj, "operation") ?: throw IllegalStateException(moviePilotCoreText("保存结果缺少操作名称")),
+                bool(obj, "success") ?: throw IllegalStateException(moviePilotCoreText("保存结果缺少成功状态")),
                 text(obj, "message").orEmpty())
         }.toMutableList()
         check(results.map { it.operation }.distinct().size == results.size) { "保存结果包含重复操作，请重新读取设置确认状态" }
@@ -241,15 +241,15 @@ internal object DownloadTaskSettingsProtocol {
             text(envelope, "message")?.takeIf { it.isNotBlank() } ?: if (success) "设置已保存" else "部分设置未保存；成功项已保留，仅重试未成功的修改")
     }
     fun classification(response: NativeHttpResponse, expected: DownloadTaskSettingsIdentity, mediaCategory: String, execute: Boolean): DownloadTaskSourceClassification {
-        val data = checked(response) as? JsonObject ?: throw IllegalStateException("资源目录分类响应格式无效")
+        val data = checked(response) as? JsonObject ?: throw IllegalStateException(moviePilotCoreText("资源目录分类响应格式无效"))
         identity(data, expected)
-        val changed = bool(data, "changed") ?: throw IllegalStateException("目录分类缺少变更状态")
-        val executed = bool(data, "executed") ?: throw IllegalStateException("目录分类缺少执行状态")
+        val changed = bool(data, "changed") ?: throw IllegalStateException(moviePilotCoreText("目录分类缺少变更状态"))
+        val executed = bool(data, "executed") ?: throw IllegalStateException(moviePilotCoreText("目录分类缺少执行状态"))
         check(execute || !executed) { "预览响应意外报告已执行，请刷新任务确认状态" }
         check(!execute || !changed || executed) { "目录分类尚未执行，已保留预览，请重试" }
         return DownloadTaskSourceClassification(expected, mediaCategory.trim(), text(data, "category").orEmpty(),
-            text(data, "current_save_path") ?: throw IllegalStateException("目录分类缺少当前保存路径"),
-            text(data, "target_save_path") ?: throw IllegalStateException("目录分类缺少目标保存路径"),
+            text(data, "current_save_path") ?: throw IllegalStateException(moviePilotCoreText("目录分类缺少当前保存路径")),
+            text(data, "target_save_path") ?: throw IllegalStateException(moviePilotCoreText("目录分类缺少目标保存路径")),
             text(data, "current_content_path"), text(data, "proposed_root_name"), changed, executed)
     }
 }

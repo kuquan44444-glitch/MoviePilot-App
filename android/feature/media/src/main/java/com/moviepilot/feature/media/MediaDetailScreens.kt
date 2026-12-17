@@ -1,5 +1,7 @@
 package com.moviepilot.feature.media
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -1808,7 +1810,7 @@ fun MediaSeasonDetailScreen(
             } else {
                 val maxEp = maxOf(seasonInfo.episodeCount, existingSet.maxOrNull() ?: 0)
                 if (maxEp > 0) {
-                    (1..maxEp).map { num -> MediaEpisodeDto(episodeNumber = num, name = "第 $num 集") }
+                    (1..maxEp).map { num -> MediaEpisodeDto(episodeNumber = num, name = moviePilotCoreText("第 %@ 集", num.toString())) }
                 } else {
                     emptyList()
                 }
@@ -1963,7 +1965,7 @@ fun MediaSeasonDetailScreen(
                         onPlayFirst = {
                             val num = firstPlayableNum ?: return@SeasonDetailActionRow
                             val ep = episodes.firstOrNull { it.episodeNumber == num }
-                                ?: MediaEpisodeDto(episodeNumber = num, name = "第 $num 集")
+                                ?: MediaEpisodeDto(episodeNumber = num, name = moviePilotCoreText("第 %@ 集", num.toString()))
                             launchEpisodePlayback(ep)
                         },
                         onToggleSubscribe = {

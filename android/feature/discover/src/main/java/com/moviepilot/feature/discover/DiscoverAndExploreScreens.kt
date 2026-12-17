@@ -1,5 +1,7 @@
 package com.moviepilot.feature.discover
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import android.content.Context
 import androidx.compose.animation.Crossfade
@@ -266,7 +268,7 @@ private fun mergeDiscoverModules(
         val extra = extraById[id]
         // 旧偏好只保存 ID 与开关；关闭期间无法判定已隐藏插件的类型，等重新开启后再清理失效项。
         if (extra == null && !musicEnabled && id.startsWith(PLUGIN_RECOMMEND_PREFIX) && seen.add(id)) {
-            result += DiscoverModuleToggle(id, "推荐榜单", enabled, subtitle = "音乐", apiPath = id.removePrefix(PLUGIN_RECOMMEND_PREFIX))
+            result += DiscoverModuleToggle(id, "推荐榜单", enabled, subtitle = moviePilotCoreText("音乐"), apiPath = id.removePrefix(PLUGIN_RECOMMEND_PREFIX))
         }
         if (extra != null && seen.add(id)) {
             result += DiscoverModuleToggle(
@@ -3681,7 +3683,7 @@ fun MusicDiscoveryScreen(
                 } else if (!isLoading && filteredAlbums.isEmpty()) {
                     Box(modifier = Modifier.fillMaxSize().padding(horizontal = margin, vertical = 20.dp), contentAlignment = Alignment.TopCenter) {
                         CinematicPanel(padding = 24.dp, showsShadow = false) {
-                            Text("暂无匹配的音乐专辑，可切换上方榜单或${if (isTelevision) "点击刷新按钮" else "下拉刷新"}。", color = colors.textSecondary, fontSize = 14.sp)
+                            Text(moviePilotCoreText("暂无匹配的音乐专辑，可切换上方榜单或%@。", if (isTelevision) moviePilotCoreText("点击刷新按钮") else moviePilotCoreText("下拉刷新")), color = colors.textSecondary, fontSize = 14.sp)
                         }
                     }
                 } else {

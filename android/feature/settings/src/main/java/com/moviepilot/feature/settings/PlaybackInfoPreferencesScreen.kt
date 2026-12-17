@@ -1,6 +1,7 @@
 package com.moviepilot.feature.settings
 
 import com.moviepilot.designsystem.moviePilotText
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -102,7 +103,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
 
     ExpressiveTintedScaffold(
         title = moviePilotText("播放信息面板"),
-        subtitle = store.infoSummaryText,
+        subtitle = store.infoSummaryText(rememberMoviePilotStrings()),
         onBack = onBack,
     ) {
         LazyColumn(
@@ -210,7 +211,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                         }
                     }
                     Text(
-                        moviePilotText("当前：%@ · 背景 %@%% · ", "${store.infoSummaryText}", "${store.infoBackgroundOpacity}") +
+                        moviePilotText("当前：%@ · 背景 %@%% · ", store.infoSummaryText(rememberMoviePilotStrings()), "${store.infoBackgroundOpacity}") +
                             if (splashVisible) "开播徽章开" else "开播徽章关",
                         color = colors.textMuted,
                         fontSize = 12.sp,

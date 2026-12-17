@@ -1,5 +1,7 @@
 package com.moviepilot.media
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.content.Context
 import android.content.Intent
 import android.app.PendingIntent
@@ -343,7 +345,7 @@ object LocalMediaMetadataExtractor {
                 return MediaPlaybackRequest(
                     url = spec.url,
                     title = cleanStem,
-                    subtitle = "STRM 直链播放",
+                    subtitle = moviePilotCoreText("STRM 直链播放"),
                     isAudio = spec.mediaKind == "audio",
                     streamHeaders = spec.headers,
                     isSessionBound = false,

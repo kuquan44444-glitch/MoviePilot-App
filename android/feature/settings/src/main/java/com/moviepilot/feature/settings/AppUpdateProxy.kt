@@ -1,5 +1,7 @@
 package com.moviepilot.feature.settings
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import java.net.InetSocketAddress
 import java.net.Proxy
 import java.net.URI
@@ -14,7 +16,7 @@ internal object AppUpdateProxy {
         val uri = try {
             URI(value)
         } catch (_: Exception) {
-            throw IllegalArgumentException("代理地址格式无效，请使用 http://host:port 或 socks5://host:port")
+            throw IllegalArgumentException(moviePilotCoreText("代理地址格式无效，请使用 http://host:port 或 socks5://host:port"))
         }
         require(uri.rawUserInfo == null && '@' !in (uri.rawAuthority ?: "")) {
             "更新代理不支持用户名或密码，请移除认证信息"

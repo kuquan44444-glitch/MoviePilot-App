@@ -227,9 +227,9 @@ object SubscribeAirSchedule {
 
     /** 同年格式化为 `M月d日 周X`，跨年为 `yyyy年M月d日`。 */
     fun formatDay(day: LocalDate, today: LocalDate): String {
-        if (day.year != today.year) return "${day.year}年${day.monthValue}月${day.dayOfMonth}日"
+        if (day.year != today.year) return moviePilotCoreText("%@年%@月%@日", day.year.toString(), day.monthValue.toString(), day.dayOfMonth.toString())
         val weekday = listOf("周一", "周二", "周三", "周四", "周五", "周六", "周日")[day.dayOfWeek.value - 1]
-        return "${day.monthValue}月${day.dayOfMonth}日 $weekday"
+        return moviePilotCoreText("%@月%@日 %@", day.monthValue.toString(), day.dayOfMonth.toString(), weekday)
     }
 
     /** 集号短码（`E05` / `E108`）。 */

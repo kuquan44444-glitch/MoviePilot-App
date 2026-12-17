@@ -206,7 +206,7 @@ class NativeSecretStore internal constructor(
     internal fun recoverAuthentication(): Boolean = synchronized(credentialLock) {
         try {
             val record = authenticationJournal.read()
-            if (authenticationRecoveryUncertain) throw IOException("认证提交状态需重启后恢复")
+            if (authenticationRecoveryUncertain) throw IOException(moviePilotCoreText("认证提交状态需重启后恢复"))
             if (record == null) {
                 authenticationRecoveryBlocked = false
                 return@synchronized true

@@ -1,5 +1,7 @@
 package com.moviepilot.feature.settings
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
@@ -46,7 +48,7 @@ internal object AppUpdateUrls {
 
     /** 在 URL 解析器可能抹去空 userinfo 前拒绝认证信息；也适用于相对 Location。 */
     fun requireNoCredentials(raw: String) {
-        val uri = try { URI(raw) } catch (_: Exception) { throw IllegalArgumentException("GitHub Release 地址格式无效") }
+        val uri = try { URI(raw) } catch (_: Exception) { throw IllegalArgumentException(moviePilotCoreText("GitHub Release 地址格式无效")) }
         require(uri.rawUserInfo == null && '@' !in uri.rawAuthority.orEmpty()) { "GitHub Release 地址不能包含认证信息" }
     }
 

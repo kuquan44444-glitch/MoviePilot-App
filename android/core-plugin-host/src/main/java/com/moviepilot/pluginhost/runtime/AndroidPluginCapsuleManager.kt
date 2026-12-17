@@ -1,5 +1,7 @@
 package com.moviepilot.pluginhost.runtime
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.moviePilotText
 import android.annotation.SuppressLint
 import android.content.Context
@@ -1148,7 +1150,7 @@ object AndroidPluginCapsuleManager {
         pillRow.addView(coverView)
 
         if (isSuperMini) {
-            pillRow.contentDescription = "展开最小化胶囊"
+            pillRow.contentDescription = moviePilotCoreText("展开最小化胶囊")
             pillRow.setOnClickListener {
                 it.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
                 expandSuperMinimized(appContext)
@@ -1242,7 +1244,7 @@ object AndroidPluginCapsuleManager {
                 text = "✕"
                 setTextColor(AndroidColor.parseColor("#B0FFFFFF"))
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
-                contentDescription = "关闭悬浮胶囊"
+                contentDescription = moviePilotCoreText("关闭悬浮胶囊")
                 setOnClickListener {
                     performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
                     closeAndRelease(appContext)

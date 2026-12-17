@@ -1,5 +1,7 @@
 package com.moviepilot.feature.agent
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -195,7 +197,7 @@ internal fun readAgentAttachmentStream(
             }
             output.write(buffer, 0, count)
         }
-    } ?: throw IllegalStateException("无法读取所选文件")
+    } ?: throw IllegalStateException(moviePilotCoreText("无法读取所选文件"))
     val bytes = output.toByteArray()
     if (!MoviePilotRepository.isAgentAttachmentSizeAllowed(bytes.size.toLong())) {
         throw IllegalArgumentException(agentAttachmentSizeError(bytes.size.toLong()))

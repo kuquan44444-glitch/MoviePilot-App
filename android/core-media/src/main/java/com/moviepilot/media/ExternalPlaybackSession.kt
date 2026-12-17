@@ -1,5 +1,7 @@
 package com.moviepilot.media
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.media.engine.LoopbackAuthProxy
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -44,7 +46,7 @@ internal class ExternalPlaybackSession private constructor(
             try {
                 return withContext(Dispatchers.IO) {
                     val name = request.fileName.orEmpty().substringBefore('?').lowercase()
-                    if (name.endsWith(".iso") || name.endsWith(".bdmv")) throw IOException("不支持外部播放的光盘源")
+                    if (name.endsWith(".iso") || name.endsWith(".bdmv")) throw IOException(moviePilotCoreText("不支持外部播放的光盘源"))
                     val origin = request.originUrl.ifBlank { request.url }
                     val originHeaders = request.sameOriginHeaders.ifEmpty {
                         request.headers.takeIf { PlaybackHttpDataSource.isSameOriginHostPort(origin, request.url) }.orEmpty()
@@ -80,7 +82,7 @@ internal class ExternalPlaybackSession private constructor(
                             if (!adopted) releaseClient(client)
                         }
                     }
-                    throw IOException("没有可交接的外部播放流")
+                    throw IOException(moviePilotCoreText("没有可交接的外部播放流"))
                 }
             } catch (error: Throwable) {
                 // withContext 返回资源时也可能因取消而丢弃结果，必须从外层回收已创建的会话。

@@ -1,5 +1,7 @@
 package com.moviepilot.app
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -147,7 +149,7 @@ class MoviePilotKeepAliveService : Service() {
                     "MoviePilot 消息保活",
                     NotificationManager.IMPORTANCE_LOW,
                 ).apply {
-                    description = "锁屏或后台期间持续同步消息的常驻通知，可在设置中关闭锁屏后台保活后移除"
+                    description = moviePilotCoreText("锁屏或后台期间持续同步消息的常驻通知，可在设置中关闭锁屏后台保活后移除")
                     setShowBadge(false)
                 }
                 manager.createNotificationChannel(channel)
@@ -165,7 +167,7 @@ class MoviePilotKeepAliveService : Service() {
             return NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(android.R.drawable.ic_menu_recent_history)
                 .setContentTitle("MoviePilot 消息保活运行中")
-                .setContentText("锁屏或后台期间持续同步消息，可在设置中关闭")
+                .setContentText(moviePilotCoreText("锁屏或后台期间持续同步消息，可在设置中关闭"))
                 .setOngoing(true)
                 .setPriority(NotificationCompat.PRIORITY_LOW)
                 .setSilent(true)

@@ -1,5 +1,7 @@
 package com.moviepilot.app
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import android.Manifest
 import android.app.Activity
@@ -95,6 +97,7 @@ import com.moviepilot.designsystem.LocalNativeAppLanguage
 import com.moviepilot.designsystem.LocalNativeAppLanguageSelection
 import com.moviepilot.designsystem.LocalSnackbarHostState
 import com.moviepilot.designsystem.NativeLanguagePreferences
+import com.moviepilot.designsystem.moviePilotStringsFor
 import com.moviepilot.designsystem.nativeSystemLanguage
 import com.moviepilot.designsystem.MainTab
 import com.moviepilot.designsystem.MediaZoomDismissContainer
@@ -188,6 +191,7 @@ import com.moviepilot.rustbridge.MediaCardItem
 import com.moviepilot.rustbridge.MediaPersonDto
 import com.moviepilot.rustbridge.MediaSeasonDto
 import com.moviepilot.rustbridge.MediaServerLibraryDto
+import com.moviepilot.rustbridge.MoviePilotCoreText
 import com.moviepilot.rustbridge.MoviePilotRepository
 import com.moviepilot.rustbridge.NativeSecretStore
 import com.moviepilot.rustbridge.MusicAlbumDto
@@ -330,9 +334,9 @@ internal fun checkRoutePermission(
     resourceSearchEnabled: Boolean = true,
     musicEnabled: Boolean = true,
 ): String? {
-    if (!musicEnabled && isMusicRoute(route)) return "当前服务器已关闭音乐功能"
+    if (!musicEnabled && isMusicRoute(route)) return moviePilotCoreText("当前服务器已关闭音乐功能")
     if (!resourceSearchEnabled && isResourceSearchGatedRoute(route)) {
-        return "当前服务器已关闭 APP 资源搜索功能"
+        return moviePilotCoreText("当前服务器已关闭 APP 资源搜索功能")
     }
     if (perms.admin) return null
     return when (route) {
@@ -434,6 +438,13 @@ fun MoviePilotRootShell(
     val currentLanguage = if (isChoosingServer) languages.pending() ?: activeLanguage else activeLanguage
     LaunchedEffect(localeInstanceId, activeLanguage) {
         repository.transport.setRequestLanguage(activeLanguage.tag)
+    }
+    // 非 Compose 层（仓库/插件宿主/通知）固定文案随当前界面语言注册；
+    // 在子组合前同步注册，语言切换当帧即可读到新译文。
+    remember(context, currentLanguage) {
+        val coreStrings = moviePilotStringsFor(context, currentLanguage)
+        MoviePilotCoreText.register { key, arguments -> coreStrings.text(key, *arguments) }
+        coreStrings
     }
     var selectedTabId by rememberSaveable { mutableStateOf(MainTab.Discover.id) }
     val selectedTab = MainTab.entries.firstOrNull { it.id == selectedTabId } ?: MainTab.Discover
@@ -1126,7 +1137,7 @@ fun MoviePilotRootShell(
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Throwable) {
-                snackbarHostState.showSnackbar("无法启动播放「${req.title}」：${e.message ?: "播放器初始化失败"}")
+                snackbarHostState.showSnackbar(moviePilotCoreText("无法启动播放「%@」：%@", req.title, e.message ?: moviePilotCoreText("播放器初始化失败")))
             } finally {
                 if (activePlayerRequest?.blurayMainPlayback !== req.blurayMainPlayback) req.blurayMainPlayback?.close()
             }
@@ -1596,7 +1607,7 @@ fun MoviePilotRootShell(
                     "mediaDetail" -> pushRoute(
                         AppRoute.MediaDetail(
                             MediaCardItem(
-                                title = "媒体详情 #${obj["media_id"]?.jsonPrimitive?.content.orEmpty()}",
+                                title = moviePilotCoreText("媒体详情 #%@", obj["media_id"]?.jsonPrimitive?.content.orEmpty()),
                                 source = obj["source"]?.jsonPrimitive?.content ?: "themoviedb",
                                 mediaId = obj["media_id"]?.jsonPrimitive?.content,
                                 type = obj["media_type"]?.jsonPrimitive?.content ?: "电影",

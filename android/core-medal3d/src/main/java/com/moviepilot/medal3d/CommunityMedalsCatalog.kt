@@ -1,5 +1,7 @@
 package com.moviepilot.medal3d
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.content.Context
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -100,7 +102,11 @@ data class CommunityMedalSpec(
     val thresholds: List<Int> = emptyList(),
     val thresholdLabels: List<String> = emptyList(),
 ) {
-    val howLabel: String get() = if (isAutomatic) "自动认定" else "维护团队颁发"
+    val displayName: String get() = moviePilotCoreText(name)
+    val displaySummary: String get() = moviePilotCoreText(summary)
+    val displayRule: String get() = moviePilotCoreText(rule)
+    val displayThresholdLabels: List<String> get() = thresholdLabels.map { moviePilotCoreText(it) }
+    val howLabel: String get() = if (isAutomatic) moviePilotCoreText("自动认定") else moviePilotCoreText("维护团队颁发")
 }
 
 /** 阶梯勋章金属铭牌配色（1 青铜初光、2 白银共建、3 流金卓越、4 黑金核心）。 */
@@ -111,7 +117,9 @@ data class CommunityTierStyle(
     val darkInkHex: String,
     val lightInkHex: String,
     val isObsidianGold: Boolean,
-)
+) {
+    val displayName: String get() = moviePilotCoreText(name)
+}
 
 /** 阶梯勋章四档进度计算投影。 */
 data class CommunityMedalTierProgress(
@@ -279,20 +287,20 @@ object CommunityMedalCatalog {
     }
 
     fun areaName(area: String?): String? = when (area) {
-        "backend" -> "主程序"
-        "frontend" -> "前端界面"
-        "plugins" -> "官方插件"
-        "performance" -> "Rust 扩展"
-        "resources" -> "构建与资源"
-        "services" -> "外围服务"
-        "website" -> "官方网站"
-        "docs" -> "社区文档"
+        "backend" -> moviePilotCoreText("主程序")
+        "frontend" -> moviePilotCoreText("前端界面")
+        "plugins" -> moviePilotCoreText("官方插件")
+        "performance" -> moviePilotCoreText("Rust 扩展")
+        "resources" -> moviePilotCoreText("构建与资源")
+        "services" -> moviePilotCoreText("外围服务")
+        "website" -> moviePilotCoreText("官方网站")
+        "docs" -> moviePilotCoreText("社区文档")
         else -> null
     }
 
     fun tierLine(record: CommunityMedalRecord): String? {
         val tier = record.normalizedTier ?: return null
-        val tierName = tierStyle(tier).name
+        val tierName = tierStyle(tier).displayName
         if (record.key == "code") {
             val sp = specialtyName(record.specialty)
             if (sp != null) return "$tierName · $sp"
@@ -305,8 +313,8 @@ object CommunityMedalCatalog {
         if (raw.isEmpty()) return null
         val dotted = raw.replace("-", ".")
         return when (record.basis) {
-            "reached" -> "达成 $dotted"
-            "recognized" -> "认定 $dotted"
+            "reached" -> moviePilotCoreText("达成 %@", dotted)
+            "recognized" -> moviePilotCoreText("认定 %@", dotted)
             else -> dotted
         }
     }
@@ -314,9 +322,9 @@ object CommunityMedalCatalog {
     fun engraving(record: CommunityMedalRecord, login: String?): CommunityMedalEngraving {
         val cleanLogin = login?.trim().orEmpty()
         return CommunityMedalEngraving(
-            title = record.spec?.name ?: record.key,
+            title = record.spec?.displayName ?: record.key,
             tierLine = tierLine(record),
-            recipientLine = if (cleanLogin.isNotEmpty()) "授予 @$cleanLogin" else null,
+            recipientLine = if (cleanLogin.isNotEmpty()) moviePilotCoreText("授予 @%@", cleanLogin) else null,
             timeLine = timeLine(record),
             makerMark = "MoviePilot",
         )
@@ -345,7 +353,7 @@ object CommunityMedalCatalog {
                 toThreshold = null,
                 fractionToNext = 1.0,
                 trackFill = 1.0,
-                statusText = "已达最高档",
+                statusText = moviePilotCoreText("已达最高档"),
             )
         }
         val nextTier = tier + 1
@@ -354,11 +362,11 @@ object CommunityMedalCatalog {
         val fraction = ((value - fromThreshold).toDouble() / span.toDouble()).coerceIn(0.0, 1.0)
         val trackFill = (((tier - 1) + fraction) / 3.0).coerceIn(0.0, 1.0)
         val remaining = (toThreshold - value).coerceAtLeast(0)
-        val nextName = tierStyle(nextTier).name
+        val nextName = tierStyle(nextTier).displayName
         val statusText = if (record.key == "code") {
-            "距${nextName}还差 ${formatCount(remaining)} 次贡献"
+            moviePilotCoreText("距%@还差 %@ 次贡献", nextName, formatCount(remaining))
         } else {
-            "距${nextName}还差 ${formatCount(remaining)} 次安装"
+            moviePilotCoreText("距%@还差 %@ 次安装", nextName, formatCount(remaining))
         }
         return CommunityMedalTierProgress(
             currentTier = tier,

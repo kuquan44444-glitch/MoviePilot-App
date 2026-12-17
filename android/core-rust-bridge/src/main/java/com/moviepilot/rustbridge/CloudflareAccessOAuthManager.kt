@@ -181,7 +181,7 @@ class CloudflareAccessOAuthManager(
             }
             val parsed = RustCoreBridge.parseOAuthCallbackUrl(callbackUri, pkce.state)
             if (!parsed.valid || parsed.code.isNullOrBlank()) {
-                val detail = parsed.errorDescription ?: parsed.error ?: "回调校验失败，请重试"
+                val detail = parsed.errorDescription ?: parsed.error ?: moviePilotCoreText("回调校验失败，请重试")
                 error(detail)
             }
             val session = exchangeCodeForToken(

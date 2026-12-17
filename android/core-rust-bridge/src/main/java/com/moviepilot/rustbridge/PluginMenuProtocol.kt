@@ -35,7 +35,7 @@ internal object PluginMenuProtocol {
         if (status !in 200..299 || (envelope && obj?.let { boolean(it, "success") } != true) ||
             (obj?.containsKey("success") == true && boolean(obj, "success") != true)
         ) throw failure(status, obj)
-        if (root == null || root == JsonNull) throw PluginApiException("插件接口响应格式异常", status)
+        if (root == null || root == JsonNull) throw PluginApiException(moviePilotCoreText("插件接口响应格式异常"), status)
         return if (obj?.containsKey("success") == true) obj["data"] ?: JsonNull else root
     }
 
@@ -59,22 +59,22 @@ internal object PluginMenuProtocol {
     }
 
     fun objectData(data: JsonElement): JsonObject = data as? JsonObject
-        ?: throw PluginApiException("插件接口响应格式异常")
+        ?: throw PluginApiException(moviePilotCoreText("插件接口响应格式异常"))
 
     fun capabilities(data: JsonElement): PluginRuntimeCapabilitiesDto {
         val obj = objectData(data)
         return PluginRuntimeCapabilitiesDto(
             commands = objects(obj, "commands").mapNotNull {
-                PluginRuntimeCommandDto(text(it, "cmd") ?: return@mapNotNull null, text(it, "desc"), text(it, "plugin_id"))
+                PluginRuntimeCommandDto(text(it, "cmd") ?: return@mapNotNull null, text(it, "desc_i18n") ?: text(it, "desc"), text(it, "plugin_id"))
             },
             actions = objects(obj, "actions").map { group ->
-                PluginRuntimeActionGroupDto(text(group, "plugin_id"), text(group, "plugin_name"),
+                PluginRuntimeActionGroupDto(text(group, "plugin_id"), text(group, "plugin_name_i18n") ?: text(group, "plugin_name"),
                     objects(group, "actions").mapNotNull {
-                        PluginRuntimeActionDto(text(it, "id") ?: return@mapNotNull null, text(it, "name"))
+                        PluginRuntimeActionDto(text(it, "id") ?: return@mapNotNull null, text(it, "name_i18n") ?: text(it, "name"))
                     })
             },
             services = objects(obj, "services").mapNotNull {
-                PluginRuntimeServiceDto(text(it, "id") ?: return@mapNotNull null, text(it, "name"), text(it, "trigger"))
+                PluginRuntimeServiceDto(text(it, "id") ?: return@mapNotNull null, text(it, "name_i18n") ?: text(it, "name"), text(it, "trigger"))
             },
         )
     }
@@ -87,7 +87,7 @@ internal object PluginMenuProtocol {
             val type = text(it, "value_type")?.takeIf { t -> t in valueTypes } ?: return@mapNotNull null
             PluginDataKeySummaryDto(key, type, count(it, "serialized_chars"), boolean(it, "sensitive") == true)
         }
-        return PluginDataSummaryDto(text(obj, "plugin_id") ?: pluginId, text(obj, "plugin_name"),
+        return PluginDataSummaryDto(text(obj, "plugin_id") ?: pluginId, text(obj, "plugin_name_i18n") ?: text(obj, "plugin_name"),
             text(obj, "plugin_version"), boolean(obj, "state"), count(obj, "count") ?: keys.size.toLong(),
             count(obj, "total_chars") ?: 0L, keys, boolean(obj, "keys_truncated") == true)
     }
@@ -106,7 +106,7 @@ internal object PluginMenuProtocol {
             val restorable = restorableInstances?.firstOrNull { old -> old.instanceId.equals(id, ignoreCase = true) }
             // 恢复列表存在只能证明停用；未出现在该列表不能反推启用，尤其是旧后端或部分列表失败。
             val enabled = if (restorable != null) false else display?.let { row -> boolean(row, "is_enabled") }
-            PluginInstanceDto(id, display?.let { row -> text(row, "plugin_name") } ?: restorable?.pluginName ?: id,
+            PluginInstanceDto(id, display?.let { row -> text(row, "plugin_name_i18n") ?: text(row, "plugin_name") } ?: restorable?.pluginName ?: id,
                 id.equals(sourceId, ignoreCase = true), enabled == true && display?.let { row -> boolean(row, "is_default_target") } == true,
                 enabled == true,
                 text(it, "configured_level"), text(it, "expires_at"), text(it, "effective_level") ?: "INFO",
@@ -115,11 +115,11 @@ internal object PluginMenuProtocol {
     }
 
     fun restorable(data: JsonElement): List<PluginRestorableInstanceDto> {
-        val list = data as? JsonArray ?: throw PluginApiException("可恢复分身列表响应格式异常")
+        val list = data as? JsonArray ?: throw PluginApiException(moviePilotCoreText("可恢复分身列表响应格式异常"))
         return list.mapNotNull { entry ->
             val obj = entry as? JsonObject ?: return@mapNotNull null
             PluginRestorableInstanceDto(text(obj, "instance_id") ?: return@mapNotNull null,
-                text(obj, "suffix") ?: return@mapNotNull null, text(obj, "plugin_name"), text(obj, "plugin_desc"),
+                text(obj, "suffix") ?: return@mapNotNull null, text(obj, "plugin_name_i18n") ?: text(obj, "plugin_name"), text(obj, "plugin_desc_i18n") ?: text(obj, "plugin_desc"),
                 boolean(obj, "has_config") == true)
         }
     }
@@ -131,10 +131,10 @@ internal object PluginMenuProtocol {
         val success = obj?.let { boolean(it, "success") }
         if (status !in 200..299 || success == null || id == null) {
             checked(status, body, envelope = true)
-            throw PluginApiException("分身回执缺少实例 ID，请刷新插件列表确认结果", status)
+            throw PluginApiException(moviePilotCoreText("分身回执缺少实例 ID，请刷新插件列表确认结果"), status)
         }
         return PluginCloneOutcomeDto(id, partialSuccess = !success,
-            message = text(obj, "message") ?: if (success) "插件分身创建成功"
+            message = text(obj, "message") ?: if (success) moviePilotCoreText("插件分身创建成功")
             else "分身 $id 已创建，但宿主注册未完成；请检查配置并重载，不要再次创建")
     }
 
@@ -153,9 +153,16 @@ internal object PluginMenuProtocol {
         val history = (obj["history"] as? JsonObject)?.mapNotNull { (version, notes) ->
             (notes as? JsonPrimitive)?.takeIf { it.isString }?.content?.let { version to it }
         }?.toMap().orEmpty()
-        return PluginAboutDto(text(obj, "id") ?: pluginId, text(obj, "plugin_name"), text(obj, "plugin_desc"),
+        // 版本记录展示优先译文表，逐版本缺失时回退原文。
+        val historyI18n = (obj["history_i18n"] as? JsonObject)?.mapNotNull { (version, notes) ->
+            (notes as? JsonPrimitive)?.takeIf { it.isString }?.content
+                ?.takeIf { it.isNotBlank() }?.let { version to it }
+        }?.toMap().orEmpty()
+        return PluginAboutDto(text(obj, "id") ?: pluginId,
+            text(obj, "plugin_name_i18n") ?: text(obj, "plugin_name"),
+            text(obj, "plugin_desc_i18n") ?: text(obj, "plugin_desc"),
             text(obj, "plugin_version"), text(obj, "plugin_author"), safeUrl(text(obj, "author_url")),
-            safeUrl(readmeUrl) ?: safeUrl(text(obj, "plugin_readme")), history, unavailable)
+            safeUrl(readmeUrl) ?: safeUrl(text(obj, "plugin_readme")), history + historyI18n, unavailable)
     }
 
     fun releases(data: JsonElement): PluginReleasesDto {

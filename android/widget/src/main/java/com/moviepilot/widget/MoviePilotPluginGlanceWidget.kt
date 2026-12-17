@@ -1,5 +1,7 @@
 package com.moviepilot.widget
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
@@ -753,7 +755,7 @@ object PluginDesktopWidgetStore {
                     ?.serverUrl?.substringAfter("://")?.substringBefore("/").orEmpty().ifBlank { "MoviePilot" }
                 val updated = current.copy(
                     pluginName = server,
-                    badgeText = "实时下载 $speed",
+                    badgeText = moviePilotCoreText("实时下载 %@", speed),
                     lines = listOf("电影入库：$movies 部", "剧集入库：$tvs 部"),
                     updatedAt = nowStr,
                 )
@@ -993,7 +995,7 @@ private fun PluginWidgetCardContent(
     ) {
         if (config == null) {
             GlanceText(
-                text = "MoviePilot 插件",
+                text = moviePilotCoreText("MoviePilot 插件"),
                 style = TextStyle(
                     color = ColorProvider(palette.accent),
                     fontSize = 13.sp,
@@ -1002,7 +1004,7 @@ private fun PluginWidgetCardContent(
             )
             GlanceSpacer(GlanceModifier.glanceHeight(6.dp))
             GlanceText(
-                text = "点击选择要固定到桌面的插件卡片、自定义布局或插件直达入口",
+                text = moviePilotCoreText("点击选择要固定到桌面的插件卡片、自定义布局或插件直达入口"),
                 style = TextStyle(
                     color = ColorProvider(palette.textSecondary),
                     fontSize = 12.sp,
@@ -1156,7 +1158,7 @@ private fun PluginWidgetCardContent(
             val displayLines = config.lines.take(maxLinesToShow)
             if (displayLines.isEmpty()) {
                 GlanceText(
-                    text = "点击打开「${config.pluginName.ifBlank { config.pluginId }}」查看详情",
+                    text = moviePilotCoreText("点击打开「%@」查看详情", config.pluginName.ifBlank { config.pluginId }),
                     maxLines = 2,
                     style = TextStyle(
                         color = ColorProvider(palette.textSecondary),
@@ -1872,19 +1874,19 @@ private fun PluginWidgetConfigureScreen(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "配置 MoviePilot 插件小组件",
+                        text = moviePilotCoreText("配置 MoviePilot 插件小组件"),
                         color = colors.textPrimary,
                         fontSize = 20.sp,
                         fontWeight = ComposeFontWeight.Bold,
                     )
                     Text(
-                        text = "支持插件专属卡片、声明式自定义布局、运行态实时组件与快捷入口",
+                        text = moviePilotCoreText("支持插件专属卡片、声明式自定义布局、运行态实时组件与快捷入口"),
                         color = colors.textSecondary,
                         fontSize = 12.5.sp,
                     )
                 }
                 IconButton(onClick = onCancel) {
-                    Icon(Icons.Rounded.Close, contentDescription = "取消", tint = colors.textSecondary)
+                    Icon(Icons.Rounded.Close, contentDescription = moviePilotCoreText("取消"), tint = colors.textSecondary)
                 }
             }
 
@@ -1910,13 +1912,13 @@ private fun PluginWidgetConfigureScreen(
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             Text(
-                                text = "请先在 MoviePilot App 中登录实例",
+                                text = moviePilotCoreText("请先在 MoviePilot App 中登录实例"),
                                 color = colors.textPrimary,
                                 fontSize = 16.sp,
                                 fontWeight = ComposeFontWeight.Bold,
                             )
                             Text(
-                                text = "登录后即可将任意已安装插件的数据卡片、自定义组件或快捷入口固定到桌面。",
+                                text = moviePilotCoreText("登录后即可将任意已安装插件的数据卡片、自定义组件或快捷入口固定到桌面。"),
                                 color = colors.textSecondary,
                                 fontSize = 13.sp,
                             )
@@ -1943,13 +1945,13 @@ private fun PluginWidgetConfigureScreen(
                                     CinematicPanel(padding = 20.dp, showsShadow = false) {
                                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                             Text(
-                                                text = "当前暂无提供桌面数据卡片的已启用插件",
+                                                text = moviePilotCoreText("当前暂无提供桌面数据卡片的已启用插件"),
                                                 color = colors.textPrimary,
                                                 fontSize = 15.sp,
                                                 fontWeight = ComposeFontWeight.Bold,
                                             )
                                             Text(
-                                                text = "可切换到「插件直达」页签，将任意已安装插件添加为点击即达的桌面快捷小部件。",
+                                                text = moviePilotCoreText("可切换到「插件直达」页签，将任意已安装插件添加为点击即达的桌面快捷小部件。"),
                                                 color = colors.textSecondary,
                                                 fontSize = 12.5.sp,
                                             )
@@ -2043,7 +2045,7 @@ private fun PluginWidgetConfigureScreen(
                                         Icon(Icons.Rounded.Search, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(18.dp))
                                         Box(modifier = Modifier.weight(1f)) {
                                             if (searchQuery.isEmpty()) {
-                                                Text("搜索已安装插件…", color = colors.textMuted, fontSize = 13.5.sp)
+                                                Text(moviePilotCoreText("搜索已安装插件…"), color = colors.textMuted, fontSize = 13.5.sp)
                                             }
                                             BasicTextField(
                                                 value = searchQuery,
@@ -2060,14 +2062,14 @@ private fun PluginWidgetConfigureScreen(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 ) {
-                                    Text("点击小部件打开：", color = colors.textSecondary, fontSize = 12.5.sp)
+                                    Text(moviePilotCoreText("点击小部件打开："), color = colors.textSecondary, fontSize = 12.5.sp)
                                     NativeAdaptivePill(
-                                        title = "插件页面 / 弹窗",
+                                        title = moviePilotCoreText("插件页面 / 弹窗"),
                                         selected = launchSurface == "data",
                                         onClick = { launchSurface = "data" },
                                     )
                                     NativeAdaptivePill(
-                                        title = "参数配置",
+                                        title = moviePilotCoreText("参数配置"),
                                         selected = launchSurface == "config",
                                         onClick = { launchSurface = "config" },
                                     )
@@ -2186,14 +2188,14 @@ private fun PluginWidgetConfigureScreen(
                                     )
                                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                         Text(
-                                            text = "实例媒体库与下载速览",
+                                            text = moviePilotCoreText("实例媒体库与下载速览"),
                                             color = colors.textPrimary,
                                             fontSize = 15.5.sp,
                                             fontWeight = ComposeFontWeight.Bold,
                                         )
                                         HorizontalDivider(color = colors.divider)
                                         Text(
-                                            text = "在桌面实时展示当前实例的电影/剧集入库总量与下载速率，点击进入主界面。",
+                                            text = moviePilotCoreText("在桌面实时展示当前实例的电影/剧集入库总量与下载速率，点击进入主界面。"),
                                             color = colors.textSecondary,
                                             fontSize = 12.5.sp,
                                         )

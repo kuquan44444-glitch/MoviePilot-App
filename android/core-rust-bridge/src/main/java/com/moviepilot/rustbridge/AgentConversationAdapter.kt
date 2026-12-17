@@ -402,7 +402,7 @@ class AgentConversationAdapter(
 
     /** HTTP EOF 不能冒充业务终态；保留部分内容并明确连接中断。 */
     fun finishRequest(context: AgentConversationRunContext): AgentConversationApplyResult =
-        failRequest("智能助手连接中断，请重新打开会话记录。", context)
+        failRequest(moviePilotCoreText("智能助手连接中断，请重新打开会话记录。"), context)
 
     /** 失败只结束所属请求的助手和工具，不影响另一条并行主流。 */
     fun failRequest(message: String, context: AgentConversationRunContext): AgentConversationApplyResult {
@@ -593,7 +593,7 @@ class AgentConversationAdapter(
             val id = identity(value["message_id"])
             if (text(value["status"]) == "queued" && id != null && state.userUiId.isNotEmpty()) {
                 mergeQueuedUser(id, state.userUiId)
-                feedback("已将追问补充传达给正在执行的智能助手。", false)
+                feedback(moviePilotCoreText("已将追问补充传达给正在执行的智能助手。"), false)
             } else result("ignored")
         }
         "done" -> {
@@ -755,7 +755,7 @@ class AgentConversationAdapter(
         unconfirmed.add(continuation)
         state.currentAssistantId = continuation
         state.ownedAssistantIds.add(continuation)
-        return feedback("智能助手已接收你的实时补充指令。", false)
+        return feedback(moviePilotCoreText("智能助手已接收你的实时补充指令。"), false)
     }
 
     /** queued 和 applied 乱序时只通过稳定消息身份合并，不按相同正文猜测。 */

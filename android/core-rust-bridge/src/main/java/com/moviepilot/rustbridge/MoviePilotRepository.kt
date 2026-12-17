@@ -3661,7 +3661,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                 expectedSettingsOwner = owner,
             ).getOrThrow()
             synchronized(sessionLock) {
-                if (_globalSearchSession.value !== owner) throw CancellationException("资源搜索所属会话已变更")
+                if (_globalSearchSession.value !== owner) throw CancellationException(moviePilotCoreText("资源搜索所属会话已变更"))
                 check(response.status in 200..299) { "资源搜索失败（HTTP ${response.status}）" }
                 val payload = json.parseToJsonElement(response.body)
                 val envelope = payload.asObj()
@@ -4808,7 +4808,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                 url = target.address,
                 ok = false,
                 latencyMs = null,
-                message = "连接失败或超时",
+                message = moviePilotCoreText("连接失败或超时"),
             )
         }
         val obj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
@@ -4824,7 +4824,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             url = target.address,
             ok = ok,
             latencyMs = ms,
-            message = if (ok) "连通正常 · ${ms ?: elapsed} ms" else errMsg,
+            message = if (ok) moviePilotCoreText("连通正常 · %@ ms", (ms ?: elapsed).toString()) else errMsg,
         )
     }
 
@@ -4844,7 +4844,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                 proxy = proxy,
                 ok = false,
                 latencyMs = null,
-                message = "请求超时或网络不可达",
+                message = moviePilotCoreText("请求超时或网络不可达"),
             )
         }
         val obj = runCatching { json.parseToJsonElement(resp.body).asObj() }.getOrNull()
@@ -4871,10 +4871,10 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             val obj = el.asObj() ?: return@mapNotNull null
             ScheduledServiceDto(
                 id = obj.str("id") ?: return@mapNotNull null,
-                name = obj.str("name") ?: "",
-                provider = obj.str("provider") ?: "",
-                status = obj.str("status") ?: "等待",
-                nextRun = obj.str("next_run") ?: "",
+                name = obj.str("name_i18n") ?: obj.str("name") ?: "",
+                provider = obj.str("provider_i18n") ?: obj.str("provider") ?: "",
+                status = obj.str("status_i18n") ?: obj.str("status") ?: "等待",
+                nextRun = obj.str("next_run_i18n") ?: obj.str("next_run") ?: "",
             )
         }
     }
@@ -4887,7 +4887,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             PluginDashboardMetaDto(
                 id = obj.str("id") ?: return@mapNotNull null,
                 key = obj.str("key") ?: "",
-                name = obj.str("name") ?: "",
+                name = obj.str("name_i18n") ?: obj.str("name") ?: "",
             )
         }
     }
@@ -4916,15 +4916,16 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             val parsed = extractArray(resp.body).mapNotNull { el ->
                 val obj = el.asObj() ?: return@mapNotNull null
                 val pid = obj.str("plugin_id") ?: obj.str("pluginId") ?: obj.str("id") ?: return@mapNotNull null
-                val pname = obj.str("plugin_name") ?: obj.str("pluginName") ?: pid
+                val pname = obj.str("plugin_name_i18n") ?: obj.str("plugin_name")
+                    ?: obj.str("pluginName") ?: pid
                 val wkey = obj.str("key") ?: obj.str("widgetKey") ?: ""
-                val wname = obj.str("name") ?: pname
+                val wname = obj.str("name_i18n") ?: obj.str("name") ?: pname
                 PluginWidgetMetaDto(
                     pluginId = pid,
                     pluginName = pname,
                     widgetKey = wkey,
                     name = wname,
-                    description = obj.str("description") ?: "",
+                    description = obj.str("description_i18n") ?: obj.str("description") ?: "",
                     kind = obj.str("kind") ?: "metrics",
                     source = obj.str("source") ?: "widget",
                     hasPage = obj.bool("has_page") ?: obj.bool("hasPage") ?: false,
@@ -5962,7 +5963,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         val serverMsg = root?.str("detail")?.takeIf { it.isNotBlank() }
             ?: root?.str("message")?.takeIf { it.isNotBlank() }
         if (resp.status == 409) {
-            throw ChannelApiConflictException(serverMsg ?: "配置已被其他操作修改，请刷新后重试")
+            throw ChannelApiConflictException(serverMsg ?: moviePilotCoreText("配置已被其他操作修改，请刷新后重试"))
         }
         if (resp.status !in 200..299) {
             error(serverMsg ?: "$defaultError（HTTP ${resp.status}）")
@@ -7483,6 +7484,8 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             }
             val labelRaw = obj.str("plugin_label").orEmpty()
             val labels = labelRaw.split(",", "，", " ").map { it.trim() }.filter { it.isNotBlank() }
+            val labelsI18n = obj.str("plugin_label_i18n").orEmpty()
+                .split(",", "，", " ").map { it.trim() }.filter { it.isNotBlank() }
             val rawDownloads = obj.int("install_count") ?: 0
             val mergedDownloads = maxOf(
                 rawDownloads,
@@ -7522,6 +7525,9 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                 isEnabled = obj.bool("is_enabled") ?: true,
                 logLevelEffective = obj.str("log_level_effective"),
                 releaseSupported = obj.bool("release") ?: false,
+                nameI18n = obj.str("plugin_name_i18n").orEmpty(),
+                descI18n = obj.str("plugin_desc_i18n").orEmpty(),
+                labelsI18n = labelsI18n,
             )
         }.distinctBy { it.id }
         return synchronized(sessionLock) {
@@ -7814,8 +7820,8 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                 ?: obj.str("poster")?.takeIf { it.isNotBlank() }
             SystemMessageDto(
                 id = obj.str("id") ?: obj.str("reg_time") ?: "${obj.str("title")}_${obj.str("date")}",
-                title = obj.str("title") ?: "系统消息",
-                text = obj.str("text") ?: obj.str("content") ?: "",
+                title = obj.str("title_i18n") ?: obj.str("title") ?: "系统消息",
+                text = obj.str("text_i18n") ?: obj.str("text") ?: obj.str("content") ?: "",
                 date = obj.str("reg_time") ?: obj.str("date") ?: "",
                 category = obj.str("mtype") ?: "系统",
                 image = resolveImageUrl(rawImg),
@@ -7884,8 +7890,9 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             SentNotificationItemDto(
                 numericId = numId,
                 stableKey = stableKey,
-                title = title.ifBlank { "MoviePilot 通知" },
-                text = text,
+                // 展示优先译文字段，稳定键仍用原文避免语言切换后重复通知。
+                title = (obj.str("title_i18n") ?: title).ifBlank { "MoviePilot 通知" },
+                text = obj.str("text_i18n") ?: text,
                 category = obj.str("mtype")?.takeIf { it.isNotBlank() } ?: "系统",
                 source = obj.str("source").orEmpty(),
                 channel = obj.str("channel").orEmpty(),
@@ -9289,7 +9296,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             requiredHistoryVersion = if (versioned) "2" else null,
         ).collect { frame ->
             currentCoroutineContext().ensureActive()
-            if (!isAgentConversationSessionCurrent(snapshot)) throw CancellationException("Agent 认证资格已撤销")
+            if (!isAgentConversationSessionCurrent(snapshot)) throw CancellationException(moviePilotCoreText("Agent 认证资格已撤销"))
             emit(frame)
         }
     }
@@ -9298,7 +9305,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     private fun captureAgentConversationAuth(
         snapshot: AgentConversationSessionSnapshot,
     ): Triple<SessionState.Authenticated, () -> Unit, NativeCookieRequest> = synchronized(sessionLock) {
-        val auth = agentConversationAuth(snapshot) ?: throw CancellationException("Agent 认证资格已撤销")
+        val auth = agentConversationAuth(snapshot) ?: throw CancellationException(moviePilotCoreText("Agent 认证资格已撤销"))
         val onAuthFailure: () -> Unit = {
             synchronized(sessionLock) {
                 if (agentConversationAuth(snapshot) != null) logout("登录状态已过期，请重新登录")
@@ -9327,7 +9334,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             authFailureHandlerOverride = onAuthFailure, cookieRequest = cookieRequest,
         )
         currentCoroutineContext().ensureActive()
-        if (!isAgentConversationSessionCurrent(snapshot)) throw CancellationException("Agent 认证资格已撤销")
+        if (!isAgentConversationSessionCurrent(snapshot)) throw CancellationException(moviePilotCoreText("Agent 认证资格已撤销"))
         if (versioned && response.headers.entries.singleOrNull {
                 it.key.equals("X-MoviePilot-Agent-History", ignoreCase = true)
             }?.value != "2") error("智能助手历史版本确认无效")
@@ -9349,7 +9356,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     suspend fun fetchAgentCommands(
         snapshot: AgentConversationSessionSnapshot? = agentConversationSession.value,
     ): List<AgentCommandDto> {
-        val pinned = snapshot ?: throw CancellationException("Agent 认证资格已撤销")
+        val pinned = snapshot ?: throw CancellationException(moviePilotCoreText("Agent 认证资格已撤销"))
         val data = agentConversationData(agentConversationRequest(pinned, listOf("commands"))) as? JsonArray
             ?: error("智能助手指令格式无效")
         return data.map { el ->
@@ -9365,7 +9372,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         count: Int = 30,
         snapshot: AgentConversationSessionSnapshot? = agentConversationSession.value,
     ): List<AgentSessionSummaryDto> {
-        val pinned = snapshot ?: throw CancellationException("Agent 认证资格已撤销")
+        val pinned = snapshot ?: throw CancellationException(moviePilotCoreText("Agent 认证资格已撤销"))
         val data = agentConversationData(agentConversationRequest(
             pinned, listOf("sessions"), query = listOf("page" to page.toString(), "count" to count.toString()),
         )) as? JsonArray ?: error("会话目录格式无效")
@@ -9387,7 +9394,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         sessionId: String,
         snapshot: AgentConversationSessionSnapshot? = agentConversationSession.value,
     ): Boolean {
-        val pinned = snapshot ?: throw CancellationException("Agent 认证资格已撤销")
+        val pinned = snapshot ?: throw CancellationException(moviePilotCoreText("Agent 认证资格已撤销"))
         val response = agentConversationRequest(pinned, listOf("sessions", sessionId), "DELETE")
         val envelope = Json.parseToJsonElement(response.body) as? JsonObject ?: return false
         val success = envelope["success"] as? JsonPrimitive ?: return false
@@ -9403,7 +9410,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         snapshot: AgentConversationSessionSnapshot? = agentConversationSession.value,
     ): AgentAttachmentDto? {
         if (!isAgentAttachmentSizeAllowed(bytes.size.toLong())) return null
-        val pinned = snapshot ?: throw CancellationException("Agent 认证资格已撤销")
+        val pinned = snapshot ?: throw CancellationException(moviePilotCoreText("Agent 认证资格已撤销"))
         val (auth, onAuthFailure, cookieRequest) = captureAgentConversationAuth(pinned)
         val url = RustCoreBridge.buildEndpointUrl(auth.serverUrl, listOf("message", "agent", "upload"))
         val resp = try {
@@ -9414,11 +9421,11 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             )
         } catch (failure: Exception) {
             currentCoroutineContext().ensureActive()
-            if (!isAgentConversationSessionCurrent(pinned)) throw CancellationException("Agent 认证资格已撤销")
+            if (!isAgentConversationSessionCurrent(pinned)) throw CancellationException(moviePilotCoreText("Agent 认证资格已撤销"))
             return null
         }
         currentCoroutineContext().ensureActive()
-        if (!isAgentConversationSessionCurrent(pinned)) throw CancellationException("Agent 认证资格已撤销")
+        if (!isAgentConversationSessionCurrent(pinned)) throw CancellationException(moviePilotCoreText("Agent 认证资格已撤销"))
         if (resp.status !in 200..299) return null
         return runCatching {
             val raw = agentConversationData(resp)
@@ -9442,7 +9449,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
         snapshot: AgentConversationSessionSnapshot? = agentConversationSession.value,
         declaredSize: Long? = attachment.size,
     ): ByteArray? {
-        val pinned = snapshot ?: throw CancellationException("Agent 认证资格已撤销")
+        val pinned = snapshot ?: throw CancellationException(moviePilotCoreText("Agent 认证资格已撤销"))
         val (auth, onAuthFailure, cookieRequest) = captureAgentConversationAuth(pinned)
         val rawUrl = attachment.downloadUrl.ifBlank { attachment.url.ifBlank { attachment.ref } }
         val url = resolveAgentAttachmentUrl(rawUrl, auth)
@@ -9472,7 +9479,7 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             }
         }
         currentCoroutineContext().ensureActive()
-        if (!isAgentConversationSessionCurrent(pinned)) throw CancellationException("Agent 认证资格已撤销")
+        if (!isAgentConversationSessionCurrent(pinned)) throw CancellationException(moviePilotCoreText("Agent 认证资格已撤销"))
         // 老会话可缺少大小，但真实响应仍受流式上限和摘要约束。
         if (bytes == null || bytes.isEmpty() || (declaredSize != null && bytes.size.toLong() != declaredSize)) return null
         val expectedSha256 = attachment.sha256.trim()
@@ -9519,10 +9526,12 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             AgentPetDeclarationDto(
                 pluginId = pid,
                 sourcePluginId = o.str("source_plugin_id")?.takeIf { it.isNotBlank() } ?: pid,
-                pluginName = o.str("plugin_name")?.takeIf { it.isNotBlank() } ?: pid,
+                pluginName = o.str("plugin_name_i18n")?.takeIf { it.isNotBlank() }
+                    ?: o.str("plugin_name")?.takeIf { it.isNotBlank() } ?: pid,
                 key = key,
-                name = o.str("name")?.takeIf { it.isNotBlank() } ?: key,
-                description = o.str("description").orEmpty(),
+                name = o.str("name_i18n")?.takeIf { it.isNotBlank() }
+                    ?: o.str("name")?.takeIf { it.isNotBlank() } ?: key,
+                description = o.str("description_i18n") ?: o.str("description").orEmpty(),
                 mode = mode,
                 component = o.str("component")?.trim()?.removePrefix("./")?.ifBlank { "AgentPet" } ?: "AgentPet",
                 apiVersion = apiVer,

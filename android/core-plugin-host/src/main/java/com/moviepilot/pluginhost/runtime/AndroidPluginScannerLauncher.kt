@@ -1,5 +1,7 @@
 package com.moviepilot.pluginhost.runtime
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -58,7 +60,7 @@ class AndroidPluginScannerLauncher(
         pending = current
         val host = activity()
         if (!context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) { finish(current, AndroidPluginScanOutcome.Failed("UNSUPPORTED", 501, "当前设备没有可用相机")); return }
-        if (host == null || host.isFinishing || host.isDestroyed) { finish(current, AndroidPluginScanOutcome.Failed(message = "当前界面无法扫码")); return }
+        if (host == null || host.isFinishing || host.isDestroyed) { finish(current, AndroidPluginScanOutcome.Failed(message = moviePilotCoreText("当前界面无法扫码"))); return }
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) show(current)
         else try {
             current.permission = host.activityResultRegistry.register("plugin-scan-${UUID.randomUUID()}", ActivityResultContracts.RequestPermission()) { granted ->
@@ -73,7 +75,7 @@ class AndroidPluginScannerLauncher(
             current.permission!!.launch(Manifest.permission.CAMERA)
         } catch (_: Exception) {
             current.permissionPending = false
-            finish(current, AndroidPluginScanOutcome.Failed(message = "无法申请相机权限"))
+            finish(current, AndroidPluginScanOutcome.Failed(message = moviePilotCoreText("无法申请相机权限")))
         }
     }
 
@@ -93,7 +95,7 @@ class AndroidPluginScannerLauncher(
         if (current.presentation !== session || current.result != null) return null
         session.attached = true
         return session.camera ?: try { cameraFactory().also { session.camera = it } } catch (_: Exception) {
-            finish(current, AndroidPluginScanOutcome.Failed(message = "无法配置扫码相机")); null
+            finish(current, AndroidPluginScanOutcome.Failed(message = moviePilotCoreText("无法配置扫码相机"))); null
         }
     }
 
@@ -107,7 +109,7 @@ class AndroidPluginScannerLauncher(
             if (event == Lifecycle.Event.ON_STOP || event == Lifecycle.Event.ON_DESTROY) outcome(session, AndroidPluginScanOutcome.Failed("SCAN_INTERRUPTED", 409, "扫码已离开前台"))
         }.also { lifecycleOwner.lifecycle.addObserver(it) }
         try { camera.start(preview, lifecycleOwner) { outcome(session, it) } }
-        catch (_: Exception) { outcome(session, AndroidPluginScanOutcome.Failed(message = "无法启动扫码")) }
+        catch (_: Exception) { outcome(session, AndroidPluginScanOutcome.Failed(message = moviePilotCoreText("无法启动扫码"))) }
     }
 
     /** driver、按钮和系统生命周期走同一入口，迟到和重复结果无权结算。 */
@@ -140,7 +142,7 @@ class AndroidPluginScannerLauncher(
     /** 先冻结唯一结果，再停止系统和隐藏 UI；关闭超时只报失败，租约仍保持。 */
     private fun finish(current: Pending, result: AndroidPluginScanOutcome) {
         if (pending !== current || current.result != null) return
-        current.result = if (result is AndroidPluginScanOutcome.Decoded && (result.value.isEmpty() || result.format !in AndroidPluginScanOptions.formats)) AndroidPluginScanOutcome.Failed(message = "扫码结果无效") else result
+        current.result = if (result is AndroidPluginScanOutcome.Decoded && (result.value.isEmpty() || result.format !in AndroidPluginScanOptions.formats)) AndroidPluginScanOutcome.Failed(message = moviePilotCoreText("扫码结果无效")) else result
         // Android 不提供主动关闭权限对话框的 API；仅保留本 key 等实际 result 关闭 ACK，失效请求不能展示 UI。
         if (!current.permissionPending) { current.permission?.unregister(); current.permission = null }
         current.lifecycleObserver?.let { current.lifecycleOwner?.lifecycle?.removeObserver(it) }
@@ -155,7 +157,7 @@ class AndroidPluginScannerLauncher(
         main.postDelayed({
             if (pending === current && !current.cameraClosed && !current.replied) {
                 current.replied = true
-                current.callback(AndroidPluginScanOutcome.Failed(message = "相机关闭尚未确认"))
+                current.callback(AndroidPluginScanOutcome.Failed(message = moviePilotCoreText("相机关闭尚未确认")))
             }
         }, 5000)
         complete(current)

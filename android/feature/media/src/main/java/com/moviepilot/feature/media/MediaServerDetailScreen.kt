@@ -1,5 +1,7 @@
 package com.moviepilot.feature.media
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import android.content.Intent
 import android.net.Uri
@@ -1566,7 +1568,7 @@ fun MediaServerDetailScreen(
                                     )
                                     if (!nativeClientScheme.isNullOrBlank() || !d.playUrl.isNullOrBlank()) {
                                         NativeAdaptivePill(
-                                            title = "在 ${activeServerName.ifBlank { "媒体客户端" }} 打开",
+                                            title = moviePilotCoreText("在 %@ 打开", activeServerName.ifBlank { moviePilotCoreText("媒体客户端") }),
                                             selected = false,
                                             icon = Icons.Rounded.Link,
                                             onClick = {
@@ -1696,7 +1698,7 @@ fun MediaServerDetailScreen(
                                     }
                                     if (d.studios.isNotEmpty()) {
                                         Text(
-                                            text = "出品：${d.studios.take(3).joinToString(" / ")}",
+                                            text = moviePilotCoreText("出品：%@", d.studios.take(3).joinToString(" / ")),
                                             color = colors.textMuted,
                                             fontSize = 12.sp,
                                         )
@@ -2635,7 +2637,7 @@ private fun BoxScope.MediaServerDetailTopBar(
                     },
                 )
                 DropdownMenuItem(
-                    text = { Text("在 ${activeServerName.ifBlank { "客户端" }} 打开") },
+                    text = { Text(moviePilotCoreText("在 %@ 打开", activeServerName.ifBlank { moviePilotCoreText("客户端") })) },
                     onClick = {
                         onShowMoreMenuChange(false)
                         val ep = episodes.firstOrNull { it.itemId == selectedEpisodeId }

@@ -1,5 +1,7 @@
 package com.moviepilot.medal3d
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -535,7 +537,7 @@ object CommunityMedalAssetEngine {
             typeface = Typeface.DEFAULT_BOLD
             textAlign = Paint.Align.CENTER
         }
-        canvas.drawText(record.spec?.name ?: record.key, w * 0.5f, 1110f, titlePaint)
+        canvas.drawText(record.spec?.displayName ?: record.key, w * 0.5f, 1110f, titlePaint)
 
         val metaParts = buildList {
             CommunityMedalCatalog.tierLine(record)?.let { add(it) }

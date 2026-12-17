@@ -1,5 +1,7 @@
 package com.moviepilot.medal3d
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import com.moviepilot.designsystem.moviePilotText
 import android.content.ClipData
@@ -276,7 +278,7 @@ private fun MedalDashboardTile(
             if (artwork != null) {
                 Image(
                     bitmap = artwork.asImageBitmap(),
-                    contentDescription = spec?.name ?: record.key,
+                    contentDescription = spec?.displayName ?: record.key,
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.size(58.dp),
                 )
@@ -310,7 +312,7 @@ private fun MedalDashboardTile(
 
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(
-                text = spec?.name ?: record.key,
+                text = spec?.displayName ?: record.key,
                 color = colors.textPrimary,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -321,7 +323,7 @@ private fun MedalDashboardTile(
             if (tier != null) {
                 NativeMedalTierNameplate(
                     tier = tier,
-                    text = CommunityMedalCatalog.tierStyle(tier).name,
+                    text = CommunityMedalCatalog.tierStyle(tier).displayName,
                     compact = true,
                 )
             } else {
@@ -432,7 +434,7 @@ fun NativeCommunityMedalShowcaseOverlay(
                         )
                     }
                     Text(
-                        text = item.spec?.name ?: item.key,
+                        text = item.spec?.displayName ?: item.key,
                         color = colors.textPrimary.copy(alpha = if (selected) 0.98f else 0.76f),
                         fontSize = 12.sp,
                         fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
@@ -535,7 +537,7 @@ fun NativeCommunityMedalShowcaseOverlay(
                                 onClick = {
                                     showMenu = false
                                     store.toggleWear(activeRecord.key, currentProfile.userId)
-                                    noticeText = if (isWorn) "已取消佩戴勋章" else "已佩戴「${spec?.name ?: activeRecord.key}」勋章"
+                                    noticeText = if (isWorn) moviePilotCoreText("已取消佩戴勋章") else moviePilotCoreText("已佩戴「%@」勋章", spec?.displayName ?: activeRecord.key)
                                 },
                             )
                             DropdownMenuItem(
@@ -554,7 +556,7 @@ fun NativeCommunityMedalShowcaseOverlay(
                                             if (savedUri != null) {
                                                 noticeText = strings.text("已保存 1080×1350 荣誉海报至相册")
                                                 runCatching {
-                                                    val caption = "我在 MoviePilot 获得了「${spec?.name ?: activeRecord.key}」社区勋章！"
+                                                    val caption = moviePilotCoreText("我在 MoviePilot 获得了「%@」社区勋章！", spec?.displayName ?: activeRecord.key)
                                                     val shareIntent = Intent(Intent.ACTION_SEND).apply {
                                                         type = "image/png"
                                                         putExtra(Intent.EXTRA_STREAM, savedUri)
@@ -666,7 +668,7 @@ fun NativeCommunityMedalShowcaseOverlay(
                                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                             ) {
                                 Text(
-                                    text = spec?.name ?: activeRecord.key,
+                                    text = spec?.displayName ?: activeRecord.key,
                                     color = colors.textPrimary,
                                     fontSize = 22.sp,
                                     fontWeight = FontWeight.Bold,
@@ -681,7 +683,7 @@ fun NativeCommunityMedalShowcaseOverlay(
                             if (activeRecord.normalizedTier == null && timeLine != null) {
                                 Text(timeLine, color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                             }
-                            spec?.summary?.let {
+                            spec?.displaySummary?.let {
                                 Text(
                                     text = it,
                                     color = colors.textSecondary,
@@ -700,7 +702,7 @@ fun NativeCommunityMedalShowcaseOverlay(
                                     tint = tone,
                                     onClick = {
                                         store.toggleWear(activeRecord.key, currentProfile.userId)
-                                        noticeText = if (isWorn) "已取消佩戴勋章" else "已佩戴「${spec?.name ?: activeRecord.key}」勋章"
+                                        noticeText = if (isWorn) moviePilotCoreText("已取消佩戴勋章") else moviePilotCoreText("已佩戴「%@」勋章", spec?.displayName ?: activeRecord.key)
                                     },
                                 )
                                 NativeAdaptivePill(
@@ -764,7 +766,7 @@ fun NativeCommunityMedalShowcaseOverlay(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Text(
-                            text = spec?.name ?: activeRecord.key,
+                            text = spec?.displayName ?: activeRecord.key,
                             color = colors.textPrimary,
                             fontSize = 24.sp,
                             fontWeight = FontWeight.Bold,
@@ -777,7 +779,7 @@ fun NativeCommunityMedalShowcaseOverlay(
                         } else if (timeLine != null) {
                             Text(timeLine, color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                         }
-                        spec?.summary?.let {
+                        spec?.displaySummary?.let {
                             Text(
                                 text = it,
                                 color = colors.textSecondary,
@@ -872,7 +874,7 @@ private fun NativeCommunityMedalDetailSheet(
                     }
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text(spec?.name ?: record.key, color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                            Text(spec?.displayName ?: record.key, color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                             val tier = record.normalizedTier
                             val tierLine = CommunityMedalCatalog.tierLine(record)
                             if (tier != null && tierLine != null) {
@@ -893,7 +895,7 @@ private fun NativeCommunityMedalDetailSheet(
                     Text(strings.text("规则"), color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                     CinematicPanel(padding = 14.dp) {
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text(it.rule, color = colors.textPrimary.copy(alpha = 0.90f), fontSize = 14.sp)
+                            Text(it.displayRule, color = colors.textPrimary.copy(alpha = 0.90f), fontSize = 14.sp)
                             record.note?.takeIf { n -> n.isNotBlank() }?.let { note ->
                                 Text(strings.text("贡献 · %@", "${note}"), color = tone, fontSize = 12.sp)
                             }
@@ -940,13 +942,13 @@ private fun NativeCommunityMedalDetailSheet(
                                     val reached = t <= progress.currentTier
                                     Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                                         Text(
-                                            CommunityMedalCatalog.tierStyle(t).name,
+                                            CommunityMedalCatalog.tierStyle(t).displayName,
                                             color = if (reached) colors.textPrimary else colors.textSecondary,
                                             fontSize = 12.sp,
                                             fontWeight = if (reached) FontWeight.SemiBold else FontWeight.Normal,
                                         )
                                         Text(
-                                            spec.thresholdLabels.getOrElse(t - 1) { "" },
+                                            spec.displayThresholdLabels.getOrElse(t - 1) { "" },
                                             color = colors.textMuted,
                                             fontSize = 11.sp,
                                         )

@@ -1,5 +1,7 @@
 package com.moviepilot.media.playinfo
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.app.ActivityManager
 import android.content.Context
 import android.content.pm.PackageManager
@@ -730,7 +732,7 @@ private fun containerLabel(
     isMpvActive: Boolean,
     embyInfo: EmbyStreamInfo?,
 ): String? {
-    if (request.isBlurayDisc) return "蓝光原盘"
+    if (request.isBlurayDisc) return moviePilotCoreText("蓝光原盘")
     // 优先级：mpv 的 file-format → Emby 的 Container → Media3 容器 MIME → URL 后缀。
     if (isMpvActive) normalizeContainer(mpv["file-format"])?.let { return it }
     normalizeContainer(embyInfo?.container)?.let { return it }

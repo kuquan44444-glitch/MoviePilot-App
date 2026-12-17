@@ -1,5 +1,7 @@
 package com.moviepilot.pluginhost.runtime
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.Manifest
 import android.app.Notification
 import android.app.NotificationChannel
@@ -159,10 +161,10 @@ class AndroidPluginNativeCapabilities(
             try {
                 NotificationManagerCompat.from(appContext).notify(tag, id, notification)
             } catch (error: SecurityException) {
-                throw IllegalStateException("系统通知权限已关闭", error)
+                throw IllegalStateException(moviePilotCoreText("系统通知权限已关闭"), error)
             }
         } else {
-            throw SecurityException("系统通知权限已关闭")
+            throw SecurityException(moviePilotCoreText("系统通知权限已关闭"))
         }
     },
 ) {
@@ -3091,11 +3093,11 @@ class AndroidPluginNativeCapabilities(
         counter: IntArray,
     ): JsonObject {
         if (depth > MAX_WIDGET_LAYOUT_DEPTH) {
-            throw IllegalArgumentException("小组件 layout 嵌套深度不能超过 $MAX_WIDGET_LAYOUT_DEPTH 层")
+            throw IllegalArgumentException(moviePilotCoreText("小组件 layout 嵌套深度不能超过 %@ 层", MAX_WIDGET_LAYOUT_DEPTH.toString()))
         }
         counter[0] += 1
         if (counter[0] > MAX_WIDGET_LAYOUT_NODES) {
-            throw IllegalArgumentException("小组件 layout 节点总数不能超过 $MAX_WIDGET_LAYOUT_NODES 个")
+            throw IllegalArgumentException(moviePilotCoreText("小组件 layout 节点总数不能超过 %@ 个", MAX_WIDGET_LAYOUT_NODES.toString()))
         }
         val type = node["type"]?.strOrNull()?.trim().orEmpty()
         return buildJsonObject {
@@ -3106,7 +3108,7 @@ class AndroidPluginNativeCapabilities(
                         buildJsonArray {
                             v.forEach { child ->
                                 val childObj = child as? JsonObject
-                                    ?: throw IllegalArgumentException("小组件 layout 子节点必须为对象")
+                                    ?: throw IllegalArgumentException(moviePilotCoreText("小组件 layout 子节点必须为对象"))
                                 add(validateAndTransformWidgetLayout(childObj, filePrefix, depth + 1, counter))
                             }
                         },
@@ -3380,7 +3382,7 @@ class AndroidPluginNativeCapabilities(
                 }
             }
         }
-        throw IllegalStateException("当前存储暂不支持在线流式播放，请检查存储配置或升级后端")
+        throw IllegalStateException(moviePilotCoreText("当前存储暂不支持在线流式播放，请检查存储配置或升级后端"))
     }
 
     // MARK: - Full-Screen Native Media Player (`media.playNative`)

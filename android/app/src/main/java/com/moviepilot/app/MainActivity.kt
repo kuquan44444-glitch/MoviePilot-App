@@ -33,6 +33,9 @@ import com.moviepilot.designsystem.LocalMoviePilotColors
 import com.moviepilot.designsystem.MoviePilotTheme
 import com.moviepilot.designsystem.NativeAppearanceMode
 import com.moviepilot.designsystem.NativeAppearanceStore
+import com.moviepilot.designsystem.NativeAppLanguage
+import com.moviepilot.designsystem.NativeLanguagePreferences
+import com.moviepilot.designsystem.moviePilotStringsFor
 import com.moviepilot.feature.settings.AppUpdateDialogHost
 import com.moviepilot.feature.settings.AppUpdatePromptCoordinator
 import com.moviepilot.feature.settings.AppUpdateRepository
@@ -41,6 +44,7 @@ import com.moviepilot.media.MediaPlaybackRequest
 import com.moviepilot.media.PlaybackPipBridge
 import com.moviepilot.pluginhost.runtime.AndroidPluginCapsuleManager
 import com.moviepilot.rustbridge.CloudflareAccessOAuthManager
+import com.moviepilot.rustbridge.MoviePilotCoreText
 import com.moviepilot.rustbridge.MoviePilotRepository
 import com.moviepilot.rustbridge.SessionState
 import kotlinx.coroutines.Dispatchers
@@ -78,6 +82,15 @@ class MainActivity : ComponentActivity() {
         )
         super.onCreate(savedInstanceState)
 
+        // 进程早期先按已保存语言注册核心文案，界面壳挂载后按活动实例语言校正。
+        val earlyLanguage = NativeLanguagePreferences(this).storedOrPending()
+            ?: NativeAppLanguage.preferredIn(
+                List(resources.configuration.locales.size()) {
+                    resources.configuration.locales[it].toLanguageTag()
+                },
+            )
+        val earlyStrings = moviePilotStringsFor(this, earlyLanguage)
+        MoviePilotCoreText.register { key, arguments -> earlyStrings.text(key, *arguments) }
         AndroidPushProvider.ensureChannels(this)
         AndroidAppUpdateSyncManager.observeForeground(applicationContext)
         repository = (application as MoviePilotApplication).repository

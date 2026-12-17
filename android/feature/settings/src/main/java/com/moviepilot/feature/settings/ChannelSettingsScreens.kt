@@ -1,5 +1,7 @@
 package com.moviepilot.feature.settings
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import android.content.Intent
 import android.net.Uri
@@ -186,18 +188,18 @@ private fun providerConnectionFields(provider: String, wechatMode: String = "app
     when (provider.trim().lowercase()) {
         "wechat" -> if (wechatMode == "bot") {
             listOf(
-                ChannelFieldSpec("WECHAT_BOT_ID", "机器人 ID", placeholder = "企业微信机器人 Bot ID"),
-                ChannelFieldSpec("WECHAT_BOT_SECRET", "机器人 Secret", ChannelFieldKind.SECRET, placeholder = "输入机器人密钥"),
+                ChannelFieldSpec("WECHAT_BOT_ID", "机器人 ID", placeholder = moviePilotCoreText("企业微信机器人 Bot ID")),
+                ChannelFieldSpec("WECHAT_BOT_SECRET", "机器人 Secret", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("输入机器人密钥")),
                 ChannelFieldSpec("WECHAT_BOT_WS_URL", "WebSocket 地址", placeholder = "wss://openws.work.weixin.qq.com", defaultValue = "wss://openws.work.weixin.qq.com"),
             )
         } else {
             listOf(
                 ChannelFieldSpec("WECHAT_CORPID", "企业 ID (CorpID)", placeholder = "ww..."),
                 ChannelFieldSpec("WECHAT_APP_ID", "应用 AgentId", placeholder = "1000002"),
-                ChannelFieldSpec("WECHAT_APP_SECRET", "应用 Secret", ChannelFieldKind.SECRET, placeholder = "输入应用 Secret"),
+                ChannelFieldSpec("WECHAT_APP_SECRET", "应用 Secret", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("输入应用 Secret")),
                 ChannelFieldSpec("WECHAT_PROXY", "代理地址（可选）", placeholder = "https://qyapi.weixin.qq.com"),
-                ChannelFieldSpec("WECHAT_TOKEN", "回调 Token（可选）", ChannelFieldKind.SECRET, placeholder = "回调验证 Token"),
-                ChannelFieldSpec("WECHAT_ENCODING_AESKEY", "EncodingAESKey（可选）", ChannelFieldKind.SECRET, placeholder = "43 位加密密钥"),
+                ChannelFieldSpec("WECHAT_TOKEN", "回调 Token（可选）", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("回调验证 Token")),
+                ChannelFieldSpec("WECHAT_ENCODING_AESKEY", "EncodingAESKey（可选）", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("43 位加密密钥")),
             )
         }
         "wechatclawbot" -> listOf(
@@ -206,7 +208,7 @@ private fun providerConnectionFields(provider: String, wechatMode: String = "app
         )
         "feishu" -> listOf(
             ChannelFieldSpec("FEISHU_APP_ID", "App ID", placeholder = "cli_..."),
-            ChannelFieldSpec("FEISHU_APP_SECRET", "App Secret", ChannelFieldKind.SECRET, placeholder = "输入飞书 App Secret"),
+            ChannelFieldSpec("FEISHU_APP_SECRET", "App Secret", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("输入飞书 App Secret")),
         )
         "telegram" -> listOf(
             ChannelFieldSpec("TELEGRAM_TOKEN", "Bot Token", ChannelFieldKind.SECRET, placeholder = "123456:ABC..."),
@@ -217,28 +219,28 @@ private fun providerConnectionFields(provider: String, wechatMode: String = "app
             ChannelFieldSpec("SLACK_APP_TOKEN", "App-Level Token（可选）", ChannelFieldKind.SECRET, placeholder = "xapp-..."),
         )
         "discord" -> listOf(
-            ChannelFieldSpec("DISCORD_BOT_TOKEN", "Bot Token", ChannelFieldKind.SECRET, placeholder = "输入 Discord Bot Token"),
+            ChannelFieldSpec("DISCORD_BOT_TOKEN", "Bot Token", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("输入 Discord Bot Token")),
         )
         "synologychat" -> listOf(
             ChannelFieldSpec("SYNOLOGYCHAT_WEBHOOK", "Incoming Webhook 地址", placeholder = "https://nas/webapi/entry.cgi?..."),
-            ChannelFieldSpec("SYNOLOGYCHAT_TOKEN", "Outgoing Token（可选）", ChannelFieldKind.SECRET, placeholder = "输入验证令牌"),
+            ChannelFieldSpec("SYNOLOGYCHAT_TOKEN", "Outgoing Token（可选）", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("输入验证令牌")),
             ChannelFieldSpec("SYNOLOGYCHAT_DETAIL_LINK", "消息附带详情链接", ChannelFieldKind.BOOLEAN, defaultValue = "false"),
         )
         "dingtalk" -> listOf(
-            ChannelFieldSpec("DINGTALK_WEBHOOK", "Webhook / AppKey", placeholder = "输入钉钉机器人 Webhook 或 AppKey"),
-            ChannelFieldSpec("DINGTALK_SECRET", "加签密钥 / AppSecret", ChannelFieldKind.SECRET, placeholder = "输入密钥"),
+            ChannelFieldSpec("DINGTALK_WEBHOOK", "Webhook / AppKey", placeholder = moviePilotCoreText("输入钉钉机器人 Webhook 或 AppKey")),
+            ChannelFieldSpec("DINGTALK_SECRET", "加签密钥 / AppSecret", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("输入密钥")),
         )
         "vocechat" -> listOf(
             ChannelFieldSpec("VOCECHAT_HOST", "VoceChat 服务地址", placeholder = "https://chat.example.com"),
-            ChannelFieldSpec("VOCECHAT_API_KEY", "Bot API Key", ChannelFieldKind.SECRET, placeholder = "输入 Bot API Key"),
+            ChannelFieldSpec("VOCECHAT_API_KEY", "Bot API Key", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("输入 Bot API Key")),
         )
         "qqbot" -> listOf(
-            ChannelFieldSpec("QQ_APP_ID", "QQ 机器人 AppID", placeholder = "输入 QQ 开放平台 AppID"),
-            ChannelFieldSpec("QQ_APP_SECRET", "QQ 机器人 AppSecret", ChannelFieldKind.SECRET, placeholder = "输入 AppSecret"),
+            ChannelFieldSpec("QQ_APP_ID", "QQ 机器人 AppID", placeholder = moviePilotCoreText("输入 QQ 开放平台 AppID")),
+            ChannelFieldSpec("QQ_APP_SECRET", "QQ 机器人 AppSecret", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("输入 AppSecret")),
         )
         "apppush" -> listOf(
-            ChannelFieldSpec("PUSH_SERVER_URL", "推送中继地址（可选）", placeholder = "留空使用官方默认中继"),
-            ChannelFieldSpec("PUSH_RELAY_KEY", "中继密钥（可选）", ChannelFieldKind.SECRET, placeholder = "自定义中继密钥"),
+            ChannelFieldSpec("PUSH_SERVER_URL", "推送中继地址（可选）", placeholder = moviePilotCoreText("留空使用官方默认中继")),
+            ChannelFieldSpec("PUSH_RELAY_KEY", "中继密钥（可选）", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("自定义中继密钥")),
         )
         "webpush" -> emptyList()
         else -> emptyList()
@@ -811,7 +813,7 @@ private fun GlobalNotificationSettingsSheet(
                 Text(strings.text("读取全局通知设置失败"), color = colors.danger)
                 TextButton(onClick = { attempt++ }) { Text(moviePilotText("重试")) }
             } else {
-                Text("全局消息通知范围（共 ${switches.count { resourceSearchEnabled || it.type != "站点" }} 类）", color = colors.textSecondary, fontSize = 13.sp)
+                Text(moviePilotCoreText("全局消息通知范围（共 %@ 类）", switches.count { resourceSearchEnabled || it.type != "站点" }.toString()), color = colors.textSecondary, fontSize = 13.sp)
                 switches.forEachIndexed { idx, item ->
                     if (!resourceSearchEnabled && item.type == "站点") return@forEachIndexed
                     val selected = if (item.action == "admin,user") "user,admin" else item.action
@@ -2117,7 +2119,7 @@ private fun WechatClawBotLoginPanel(
                     }
                 } else if (resolvedLink.isNotBlank()) {
                     Text(
-                        "请打开下方微信授权链接或复制后在微信中确认登录（状态：${qrcodeStatus.ifBlank { "等待扫码" }}）。",
+                        moviePilotCoreText("请打开下方微信授权链接或复制后在微信中确认登录（状态：%@）。", qrcodeStatus.ifBlank { moviePilotCoreText("等待扫码") }),
                         color = colors.textSecondary,
                         fontSize = 12.5.sp,
                     )

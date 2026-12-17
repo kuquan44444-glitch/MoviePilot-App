@@ -106,17 +106,17 @@ private fun PluginAboutSheet(
     NativeGlassSheet(onDismissRequest = onDismiss) {
         LazyColumn(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
-                Text(if (historyOnly) "版本历史 · ${plugin.name}" else "关于 · ${plugin.name}", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
+                Text(if (historyOnly) "版本历史 · ${plugin.displayName}" else "关于 · ${plugin.displayName}", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
             }
             if (!historyOnly) {
                 item {
                     CinematicPanel(padding = 16.dp, showsShadow = false) {
                         SelectionContainer {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text(if (isInstance) plugin.name else about?.name?.ifBlank { plugin.name } ?: plugin.name, fontWeight = FontWeight.Bold, color = colors.textPrimary)
+                                Text(if (isInstance) plugin.displayName else about?.name?.ifBlank { plugin.displayName } ?: plugin.displayName, fontWeight = FontWeight.Bold, color = colors.textPrimary)
                                 Text(strings.text("版本：%@", "${about?.version ?: plugin.version}"), color = colors.textSecondary)
                                 Text(strings.text("作者：%@", "${about?.author?.ifBlank { plugin.author } ?: plugin.author}"), color = colors.textSecondary)
-                                Text(if (isInstance) plugin.desc else about?.description?.ifBlank { plugin.desc } ?: plugin.desc, color = colors.textSecondary)
+                                Text(if (isInstance) plugin.displayDesc else about?.description?.ifBlank { plugin.displayDesc } ?: plugin.displayDesc, color = colors.textSecondary)
                                 Text(strings.text("插件 ID：%@", "${plugin.id}"), fontSize = 12.sp, color = colors.textMuted)
                                 if (plugin.sourcePluginId.isNotBlank() && plugin.sourcePluginId != plugin.id) Text(strings.text("源插件：%@", "${plugin.sourcePluginId}"), fontSize = 12.sp, color = colors.textMuted)
                                 if (!plugin.runtimeState.isNullOrBlank()) Text(strings.text("运行状态：%@", "${plugin.runtimeState}"), fontSize = 12.sp, color = colors.textSecondary)
@@ -125,7 +125,7 @@ private fun PluginAboutSheet(
                         }
                     }
                 }
-                if (plugin.labels.isNotEmpty()) item { Text("标签：${plugin.labels.joinToString(" · ")}", color = colors.textSecondary) }
+                if (plugin.displayLabels.isNotEmpty()) item { Text("标签：${plugin.displayLabels.joinToString(" · ")}", color = colors.textSecondary) }
                 item {
                     Column {
                         PluginExternalLink("使用说明", about?.readmeUrl ?: plugin.readmeUrl)
@@ -213,7 +213,7 @@ private fun PluginCloneSheet(
     LaunchedEffect(plugin.id) { if (!isClone) loadRestorable() }
     NativeGlassSheet(onDismissRequest = { if (!busy) onDismiss() }) {
         LazyColumn(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            item { Text(moviePilotText("分身 · %@", "${plugin.name}"), fontSize = 19.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary) }
+            item { Text(moviePilotText("分身 · %@", "${plugin.displayName}"), fontSize = 19.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary) }
             if (isClone) {
                 item { Text(moviePilotText("分身不能再次创建分身，请回到源插件「%@」操作。", "${pluginManagementSourceId(plugin)}"), color = colors.warning) }
             } else if (completed != null) {

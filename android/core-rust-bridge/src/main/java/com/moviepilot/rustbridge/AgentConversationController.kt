@@ -572,7 +572,7 @@ class AgentConversationController(
                     val sent = historyVersion2 == false || request.versioned
                     if (sent && request.channel != "steering" && adapter.isRequestOpen(context)) requireProcessingRecovery()
                     if (!sent) unconfirmedStart = adapter.pendingRows().firstOrNull()?.uiId
-                    val message = if (sent) "智能助手请求中断，请检查网络或服务端状态。" else "未能确认会话版本，消息未发送。"
+                    val message = if (sent) moviePilotCoreText("智能助手请求中断，请检查网络或服务端状态。") else moviePilotCoreText("未能确认会话版本，消息未发送。")
                     adapter.failRequest(message, context)
                     setNotice(message, true)
                     contentRevision++; changed()
@@ -624,7 +624,7 @@ class AgentConversationController(
             if (!request.failed) {
                 request.failed = true
                 if (adapter.isRequestOpen(request.context)) rememberChoice(request)
-                showResult(adapter.failRequest("智能助手响应格式无效，已停止接收本次回复。", request.context))
+                showResult(adapter.failRequest(moviePilotCoreText("智能助手响应格式无效，已停止接收本次回复。"), request.context))
             }
             contentRevision++; changed()
             throw failure

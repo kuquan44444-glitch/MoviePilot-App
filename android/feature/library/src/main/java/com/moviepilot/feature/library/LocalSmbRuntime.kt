@@ -1,5 +1,7 @@
 package com.moviepilot.feature.library
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.content.Context
 import com.moviepilot.rustbridge.NativeSecretStore
 import com.moviepilot.rustbridge.StorageFileDto
@@ -276,7 +278,7 @@ object LocalSmbRuntime {
 
     private fun openFile(source: LocalSmbSource, path: String): SmbFile {
         val segments = path.trim('/').split('/').filter { it.isNotBlank() }
-        if (segments.isEmpty()) throw LocalSmbException("文件路径无效：$path")
+        if (segments.isEmpty()) throw LocalSmbException(moviePilotCoreText("文件路径无效：%@", path))
         var current = SmbFile(serverUrl(source), contextFor(source))
         segments.forEachIndexed { index, segment ->
             current = if (index == segments.lastIndex) {
@@ -388,9 +390,9 @@ object LocalSmbRuntime {
             }
             val segments = clean.trim('/').split('/').filter { it.isNotBlank() }
             val share = segments.firstOrNull()
-                ?: throw LocalSmbException("共享路径无效：$path")
+                ?: throw LocalSmbException(moviePilotCoreText("共享路径无效：%@", path))
             if (source.shares.none { it.equals(share, ignoreCase = true) }) {
-                throw LocalSmbException("共享「$share」不在当前 NAS 配置中")
+                throw LocalSmbException(moviePilotCoreText("共享「%@」不在当前 NAS 配置中", share))
             }
             val relative = segments.drop(1).joinToString("/")
             val directoryPath = if (relative.isBlank()) "/$share" else "/$share/$relative"
@@ -486,7 +488,7 @@ object LocalSmbRuntime {
     ): String = withContext(Dispatchers.IO) {
         val cleanName = newName.trim()
         if (cleanName.isEmpty() || cleanName.contains('/') || cleanName.contains('\\')) {
-            throw LocalSmbException("名称不能为空，也不能包含路径分隔符")
+            throw LocalSmbException(moviePilotCoreText("名称不能为空，也不能包含路径分隔符"))
         }
         val cleanPath = path.trimEnd('/')
         val parentPath = cleanPath.substringBeforeLast('/', "")
@@ -1203,7 +1205,7 @@ object LocalBlurayResolver {
             "${parsed.share}:${parsed.password.hashCode()}"
         val source = LocalSmbSource(
             id = id,
-            name = "Emby 路径",
+            name = moviePilotCoreText("Emby 路径"),
             host = parsed.host,
             port = parsed.port,
             username = parsed.username,

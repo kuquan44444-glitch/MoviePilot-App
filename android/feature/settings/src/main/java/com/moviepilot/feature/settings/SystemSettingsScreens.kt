@@ -3063,7 +3063,7 @@ fun PlaybackPreferencesScreen(
                                 fontWeight = FontWeight.Medium,
                             )
                             Text(
-                                store.infoSummaryText,
+                                store.infoSummaryText(strings),
                                 color = colors.textMuted,
                                 fontSize = 12.sp,
                             )

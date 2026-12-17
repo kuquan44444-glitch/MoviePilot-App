@@ -566,7 +566,7 @@ object AgentConversationCodec {
         if (left.length == right.length) left.compareTo(right) else left.length.compareTo(right.length)
 
     /** 统一返回脱敏协议错误，不携带输入中的私密内容。 */
-    private fun invalid(reason: String): Nothing = throw IllegalArgumentException("Agent 会话合同：$reason")
+    private fun invalid(reason: String): Nothing = throw IllegalArgumentException(moviePilotCoreText("Agent 会话合同：%@", reason))
 
     /** 已知事件在任何状态修改前完整预检，未知事件保留给归约器安全忽略。 */
     fun validateEvent(type: String, value: JsonObject, versioned: Boolean = false): AgentConversationValidatedEvent {

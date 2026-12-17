@@ -1,5 +1,7 @@
 package com.moviepilot.feature.automation
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -662,7 +664,7 @@ fun WorkflowsScreen(
                                                 verticalAlignment = Alignment.CenterVertically,
                                             ) {
                                                 Column(modifier = Modifier.weight(1f)) {
-                                                    Text("作者：${sh.shareUser.ifBlank { "社区用户" }}", color = colors.textMuted, fontSize = 12.sp)
+                                                    Text(moviePilotCoreText("作者：%@", sh.shareUser.ifBlank { moviePilotCoreText("社区用户") }), color = colors.textMuted, fontSize = 12.sp)
                                                     if (sh.date.isNotBlank()) {
                                                         Text(sh.date.take(10), color = colors.textMuted, fontSize = 11.sp)
                                                     }

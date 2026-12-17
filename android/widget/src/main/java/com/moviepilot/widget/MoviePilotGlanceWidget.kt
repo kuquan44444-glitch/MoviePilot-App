@@ -1,5 +1,7 @@
 package com.moviepilot.widget
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
@@ -331,7 +333,7 @@ object AppDesktopWidgetStore {
                     if (showMediaNames) {
                         AppWidgetItemEntry(id = id, title = rawTitle, subtitle = rawSub, progress = prog)
                     } else {
-                        AppWidgetItemEntry(id = id, title = "项目 ${idx + 1}", subtitle = "", progress = prog)
+                        AppWidgetItemEntry(id = id, title = moviePilotCoreText("项目 %@", (idx + 1).toString()), subtitle = "", progress = prog)
                     }
                 }.orEmpty()
                 return AppWidgetSectionSnapshot(
@@ -652,7 +654,7 @@ private fun MoviePilotMainWidgetCard(
 
                 if (section.items.isEmpty()) {
                     GlanceText(
-                        text = "当前暂无近期记录",
+                        text = moviePilotCoreText("当前暂无近期记录"),
                         style = TextStyle(
                             color = ColorProvider(palette.textSecondary),
                             fontSize = 11.5.sp,
@@ -858,19 +860,19 @@ private fun AppWidgetConfigureScreen(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "配置 MoviePilot 小组件",
+                        text = moviePilotCoreText("配置 MoviePilot 小组件"),
                         color = colors.textPrimary,
                         fontSize = 20.sp,
                         fontWeight = ComposeFontWeight.Bold,
                     )
                     Text(
-                        text = "选择桌面卡片展示的核心模块与媒体名称隐私偏好",
+                        text = moviePilotCoreText("选择桌面卡片展示的核心模块与媒体名称隐私偏好"),
                         color = colors.textSecondary,
                         fontSize = 12.5.sp,
                     )
                 }
                 IconButton(onClick = onCancel) {
-                    Icon(Icons.Rounded.Close, contentDescription = "关闭", tint = colors.textSecondary)
+                    Icon(Icons.Rounded.Close, contentDescription = moviePilotCoreText("关闭"), tint = colors.textSecondary)
                 }
             }
 
@@ -893,13 +895,13 @@ private fun AppWidgetConfigureScreen(
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "显示媒体名称",
+                                        text = moviePilotCoreText("显示媒体名称"),
                                         color = colors.textPrimary,
                                         fontSize = 15.sp,
                                         fontWeight = ComposeFontWeight.SemiBold,
                                     )
                                     Text(
-                                        text = "关闭后大尺寸明细将隐藏影视片名，显示为「项目 1 / 项目 2」",
+                                        text = moviePilotCoreText("关闭后大尺寸明细将隐藏影视片名，显示为「项目 1 / 项目 2」"),
                                         color = colors.textSecondary,
                                         fontSize = 12.sp,
                                     )

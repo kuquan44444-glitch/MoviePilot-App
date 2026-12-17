@@ -801,15 +801,15 @@ class NativeHttpTransport(
                     }
                     if (requireEventStream && response.header("Content-Type")
                             ?.substringBefore(';')?.trim()?.equals("text/event-stream", ignoreCase = true) != true) {
-                        throw IllegalStateException("智能助手返回了非流式响应，请重新打开会话记录。")
+                        throw IllegalStateException(moviePilotCoreText("智能助手返回了非流式响应，请重新打开会话记录。"))
                     }
                     val historyHeader = response.headers("X-MoviePilot-Agent-History").singleOrNull()
                     if (requiredHistoryVersion != null && historyHeader != requiredHistoryVersion) {
-                        throw IllegalStateException("智能助手历史版本确认无效，请重新打开会话记录。")
+                        throw IllegalStateException(moviePilotCoreText("智能助手历史版本确认无效，请重新打开会话记录。"))
                     }
                     val controlHeader = response.headers("X-MoviePilot-Agent-Control").singleOrNull()
                     val bodyStream = response.body?.byteStream()
-                        ?: throw IllegalStateException("SSE 响应缺少正文")
+                        ?: throw IllegalStateException(moviePilotCoreText("SSE 响应缺少正文"))
                     RustCoreBridge.createSseParser().use { parser ->
                         BufferedReader(InputStreamReader(bodyStream, Charsets.UTF_8)).use { reader ->
                             while (true) {

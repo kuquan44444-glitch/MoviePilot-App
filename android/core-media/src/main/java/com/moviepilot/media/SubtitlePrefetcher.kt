@@ -1,5 +1,7 @@
 package com.moviepilot.media
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.content.Context
 import android.net.Uri
 import androidx.annotation.OptIn
@@ -167,22 +169,22 @@ class SubtitlePrefetcher(
     private fun loadAndSniffSubtitle(key: String, sub: SubtitleTrackItem): PrefetchedSubtitle {
         val rawUrl = sub.url.trim()
         if (rawUrl.isBlank()) {
-            throw IOException("外挂字幕地址为空")
+            throw IOException(moviePilotCoreText("外挂字幕地址为空"))
         }
         if (rawUrl.startsWith("file://", ignoreCase = true)) {
             val path = Uri.parse(rawUrl).path?.takeIf { it.isNotBlank() }
-                ?: throw IOException("无效的本地字幕路径")
+                ?: throw IOException(moviePilotCoreText("无效的本地字幕路径"))
             return inspectExistingLocalFile(key, sub, File(path))
         }
         if (rawUrl.startsWith("/")) {
             return inspectExistingLocalFile(key, sub, File(rawUrl))
         }
         if (!rawUrl.startsWith("http://", ignoreCase = true) && !rawUrl.startsWith("https://", ignoreCase = true)) {
-            throw IOException("不支持的外挂字幕协议")
+            throw IOException(moviePilotCoreText("不支持的外挂字幕协议"))
         }
 
         if (!cacheDir.exists() && !cacheDir.mkdirs() && !cacheDir.exists()) {
-            throw IOException("无法创建外挂字幕缓存目录")
+            throw IOException(moviePilotCoreText("无法创建外挂字幕缓存目录"))
         }
 
         val hashHex = sha256ShortHex(key)
@@ -205,14 +207,14 @@ class SubtitlePrefetcher(
         try {
             call.execute().use { resp ->
                 if (!resp.isSuccessful) {
-                    throw IOException("外挂字幕响应异常 (${resp.code})")
+                    throw IOException(moviePilotCoreText("外挂字幕响应异常 (%@)", resp.code.toString()))
                 }
                 val declaredLen = resp.body?.contentLength() ?: -1L
                 if (declaredLen > MAX_SUBTITLE_BYTES) {
-                    throw IOException("外挂字幕体积超出 64MB 安全上限")
+                    throw IOException(moviePilotCoreText("外挂字幕体积超出 64MB 安全上限"))
                 }
                 val bodyStream = resp.body?.byteStream()
-                    ?: throw IOException("外挂字幕响应体为空")
+                    ?: throw IOException(moviePilotCoreText("外挂字幕响应体为空"))
                 val contentType = resp.header("Content-Type")
                 val streamed = streamToTempFileWithSniff(
                     input = bodyStream,
@@ -257,10 +259,10 @@ class SubtitlePrefetcher(
         localFile: File,
     ): PrefetchedSubtitle {
         if (!localFile.exists() || !localFile.isFile || localFile.length() <= 0L) {
-            throw IOException("本地外挂字幕文件不存在或为空")
+            throw IOException(moviePilotCoreText("本地外挂字幕文件不存在或为空"))
         }
         if (localFile.length() > MAX_SUBTITLE_BYTES) {
-            throw IOException("本地外挂字幕超出 64MB 上限")
+            throw IOException(moviePilotCoreText("本地外挂字幕超出 64MB 上限"))
         }
         var format = DetectedSubtitleFormat.SRT
         var hasFonts = false
@@ -321,7 +323,7 @@ class SubtitlePrefetcher(
                 if (read == 0) continue
                 totalBytes += read
                 if (totalBytes > MAX_SUBTITLE_BYTES) {
-                    throw IOException("外挂字幕体积超出 64MB 安全上限")
+                    throw IOException(moviePilotCoreText("外挂字幕体积超出 64MB 安全上限"))
                 }
                 fos.write(chunk, 0, read)
 
@@ -349,10 +351,10 @@ class SubtitlePrefetcher(
         }
 
         if (closed.get()) {
-            throw IOException("字幕预取已取消")
+            throw IOException(moviePilotCoreText("字幕预取已取消"))
         }
         if (totalBytes <= 0L) {
-            throw IOException("外挂字幕内容为空")
+            throw IOException(moviePilotCoreText("外挂字幕内容为空"))
         }
 
         val format = sniffSubtitleFormat(

@@ -32,7 +32,7 @@ internal class FileWidgetSessionJournal(
 
     /** 始终先检查 pending，禁止使用其旁边可能仍存在的旧激活记录。 */
     override fun read(): WidgetSessionRecord? {
-        if (exists(pending)) throw IOException("桌面会话读闸尚未完成提交")
+        if (exists(pending)) throw IOException(moviePilotCoreText("桌面会话读闸尚未完成提交"))
         if (!exists(file)) return null
         val lines = file.readLines(Charsets.UTF_8)
         check(lines.firstOrNull() == "MoviePilot widget read gate v1") { "桌面会话读闸损坏" }

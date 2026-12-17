@@ -1,5 +1,7 @@
 package com.moviepilot.app
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -110,8 +112,8 @@ object AndroidNotificationSyncManager {
         val sample = SentNotificationItemDto(
             numericId = System.currentTimeMillis(),
             stableKey = "test_${System.currentTimeMillis()}",
-            title = "MoviePilot 手机通知栏已连接",
-            text = "插件通知与 MoviePilot 系统消息将自动推送至安卓手机状态栏。",
+            title = moviePilotCoreText("MoviePilot 手机通知栏已连接"),
+            text = moviePilotCoreText("插件通知与 MoviePilot 系统消息将自动推送至安卓手机状态栏。"),
             category = "系统与插件",
             route = "/?shotcut=message",
         )

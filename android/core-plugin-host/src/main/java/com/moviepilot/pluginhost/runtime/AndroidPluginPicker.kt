@@ -1,5 +1,7 @@
 package com.moviepilot.pluginhost.runtime
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.content.ContentResolver
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -147,17 +149,17 @@ class AndroidPluginPickedFileReader(private val access: AndroidPluginPickedFileA
     /** 执行与系统 UI 相同的过滤语义，元数据模式不会打开内容流。 */
     fun read(uris: List<Uri>, options: AndroidPluginPickerOptions, isCurrent: () -> Boolean): JsonArray {
         val selected = options.limit(uris)
-        if (selected.isEmpty()) throw AndroidPluginPickerException("READ_FAILED", 500, "选择器未返回已选择的文件")
+        if (selected.isEmpty()) throw AndroidPluginPickerException("READ_FAILED", 500, moviePilotCoreText("选择器未返回已选择的文件"))
         return buildJsonArray {
             for (uri in selected) {
-                if (!isCurrent()) throw AndroidPluginPickerException("HOST_DISPOSED", 409, "插件宿主已释放")
+                if (!isCurrent()) throw AndroidPluginPickerException("HOST_DISPOSED", 409, moviePilotCoreText("插件宿主已释放"))
                 val metadata = access.metadata(uri)
                 val mime = actualMime(metadata)
-                if (!matches(metadata.name, mime, options)) throw AndroidPluginPickerException("TYPE_MISMATCH", 400, "所选文件类型与请求不符")
+                if (!matches(metadata.name, mime, options)) throw AndroidPluginPickerException("TYPE_MISMATCH", 400, moviePilotCoreText("所选文件类型与请求不符"))
                 val bytes = if (options.includeBase64) readBytes(uri, metadata.size, isCurrent) else null
-                val size = bytes?.size?.toLong() ?: metadata.size ?: throw AndroidPluginPickerException("READ_FAILED", 500, "无法获取所选文件大小")
-                if (size < 0) throw AndroidPluginPickerException("READ_FAILED", 500, "文件长度无效")
-                if (!isCurrent()) throw AndroidPluginPickerException("HOST_DISPOSED", 409, "插件宿主已释放")
+                val size = bytes?.size?.toLong() ?: metadata.size ?: throw AndroidPluginPickerException("READ_FAILED", 500, moviePilotCoreText("无法获取所选文件大小"))
+                if (size < 0) throw AndroidPluginPickerException("READ_FAILED", 500, moviePilotCoreText("文件长度无效"))
+                if (!isCurrent()) throw AndroidPluginPickerException("HOST_DISPOSED", 409, moviePilotCoreText("插件宿主已释放"))
                 add(buildJsonObject {
                     put("name", metadata.name)
                     put("mimeType", mime)
@@ -174,7 +176,7 @@ class AndroidPluginPickedFileReader(private val access: AndroidPluginPickedFileA
         val extension = metadata.name.substringAfterLast('.', "").lowercase(Locale.ROOT)
         val extensionMime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(extension)
         val provided = metadata.mimeType?.substringBefore(';')?.trim()?.lowercase(Locale.ROOT)?.takeIf { it.isNotBlank() && it != "application/octet-stream" }
-        if (provided != null && extensionMime != null && provided != extensionMime) throw AndroidPluginPickerException("TYPE_MISMATCH", 400, "文件名称与提供者媒体类型冲突")
+        if (provided != null && extensionMime != null && provided != extensionMime) throw AndroidPluginPickerException("TYPE_MISMATCH", 400, moviePilotCoreText("文件名称与提供者媒体类型冲突"))
         return provided ?: extensionMime ?: "application/octet-stream"
     }
 
@@ -196,20 +198,20 @@ class AndroidPluginPickedFileReader(private val access: AndroidPluginPickedFileA
     /** 最多读取 15 MiB 加一个探测字节；提前 EOF、增长和零进展均不得返回虚假成功。 */
     private fun readBytes(uri: Uri, expected: Long?, isCurrent: () -> Boolean): ByteArray {
         val limit = AndroidPluginNativeCapabilities.MAX_BASE64_BYTES
-        if (expected != null && expected > limit) throw AndroidPluginPickerException("FILE_TOO_LARGE", 413, "所选文件超过 15 MiB")
+        if (expected != null && expected > limit) throw AndroidPluginPickerException("FILE_TOO_LARGE", 413, moviePilotCoreText("所选文件超过 15 MiB"))
         val output = ByteArrayOutputStream()
-        (access.open(uri) ?: throw AndroidPluginPickerException("READ_FAILED", 500, "无法打开所选文件")).use { input ->
+        (access.open(uri) ?: throw AndroidPluginPickerException("READ_FAILED", 500, moviePilotCoreText("无法打开所选文件"))).use { input ->
             val buffer = ByteArray(8192)
             while (true) {
-                if (!isCurrent()) throw AndroidPluginPickerException("HOST_DISPOSED", 409, "插件宿主已释放")
+                if (!isCurrent()) throw AndroidPluginPickerException("HOST_DISPOSED", 409, moviePilotCoreText("插件宿主已释放"))
                 val count = input.read(buffer, 0, minOf(buffer.size, limit + 1 - output.size()))
                 if (count == -1) break
-                if (count <= 0) throw AndroidPluginPickerException("READ_FAILED", 500, "文件读取没有进展")
+                if (count <= 0) throw AndroidPluginPickerException("READ_FAILED", 500, moviePilotCoreText("文件读取没有进展"))
                 output.write(buffer, 0, count)
-                if (output.size() > limit) throw AndroidPluginPickerException("FILE_TOO_LARGE", 413, "所选文件超过 15 MiB")
+                if (output.size() > limit) throw AndroidPluginPickerException("FILE_TOO_LARGE", 413, moviePilotCoreText("所选文件超过 15 MiB"))
             }
         }
-        if (expected != null && expected != output.size().toLong()) throw AndroidPluginPickerException("READ_FAILED", 500, "文件长度在读取时发生变化")
+        if (expected != null && expected != output.size().toLong()) throw AndroidPluginPickerException("READ_FAILED", 500, moviePilotCoreText("文件长度在读取时发生变化"))
         return output.toByteArray()
     }
 }

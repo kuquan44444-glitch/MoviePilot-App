@@ -1,5 +1,7 @@
 package com.moviepilot.feature.settings
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import android.content.Intent
 import android.graphics.BitmapFactory
@@ -129,13 +131,13 @@ private fun Map<String, JsonElement>.strListValue(key: String): List<String>? =
 
 /** 校验 SMB 多共享目录名称列表，返回中文错误提示或 null。 */
 internal fun validateSmbShares(shares: List<String>): String? {
-    if (shares.isEmpty()) return "请至少填写一个共享目录名称（每行一个）"
+    if (shares.isEmpty()) return moviePilotCoreText("请至少填写一个共享目录名称（每行一个）")
     val invalid = shares.firstOrNull { name ->
         name == "." || name == ".." || name.any { it == '/' || it == '\\' || it == ':' || it == '\u0000' }
     }
-    if (invalid != null) return "共享名称「$invalid」包含非法路径字符"
+    if (invalid != null) return moviePilotCoreText("共享名称「%@」包含非法路径字符", invalid)
     if (shares.map { it.lowercase() }.distinct().size != shares.size) {
-        return "共享目录名称存在重复，请去重后保存"
+        return moviePilotCoreText("共享目录名称存在重复，请去重后保存")
     }
     return null
 }

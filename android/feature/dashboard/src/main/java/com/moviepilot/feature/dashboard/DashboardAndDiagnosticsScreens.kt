@@ -1,5 +1,7 @@
 package com.moviepilot.feature.dashboard
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -2149,7 +2151,7 @@ fun ShortcutsDiagnosticsScreen(
                                 )
                                 NativeFormDivider()
                                 NativeFormMultilineRow(
-                                    label = "规则内容",
+                                    label = moviePilotCoreText("规则内容"),
                                     value = wordEditorText,
                                     onValueChange = { wordEditorText = it },
                                     placeholder = currentWordMeta.placeholder,
@@ -2201,7 +2203,7 @@ fun ShortcutsDiagnosticsScreen(
                         } else if (services.isEmpty()) {
                             item {
                                 CinematicPanel(padding = 20.dp) {
-                                    Text("暂无已注册的后台定时服务", color = colors.textSecondary, fontSize = 13.5.sp)
+                                    Text(moviePilotCoreText("暂无已注册的后台定时服务"), color = colors.textSecondary, fontSize = 13.5.sp)
                                 }
                             }
                         } else {
@@ -2210,7 +2212,7 @@ fun ShortcutsDiagnosticsScreen(
                                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                                         Column(modifier = Modifier.weight(1f)) {
                                             Text(svc.name, color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                                            Text("${svc.provider} · 下次：${svc.nextRun.ifBlank { svc.status }}", color = colors.textMuted, fontSize = 12.sp)
+                                            Text(moviePilotCoreText("%@ · 下次：%@", svc.provider, svc.nextRun.ifBlank { svc.status }), color = colors.textMuted, fontSize = 12.sp)
                                         }
                                         NativeAdaptivePill("触发", selected = false, icon = Icons.Rounded.PlayArrow, onClick = {
                                             scope.launch {
@@ -2238,10 +2240,10 @@ fun ShortcutsDiagnosticsScreen(
                             item {
                                 CinematicPanel(padding = 20.dp) {
                                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        Text("未获取到系统模块列表", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                                        Text("请检查当前账号是否具备管理员权限，或点击下方重新拉取。", color = colors.textSecondary, fontSize = 13.sp)
+                                        Text(moviePilotCoreText("未获取到系统模块列表"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                                        Text(moviePilotCoreText("请检查当前账号是否具备管理员权限，或点击下方重新拉取。"), color = colors.textSecondary, fontSize = 13.sp)
                                         NativeAdaptivePill(
-                                            title = "重新加载模块",
+                                            title = moviePilotCoreText("重新加载模块"),
                                             selected = true,
                                             icon = Icons.Rounded.Refresh,
                                             onClick = {
@@ -2266,8 +2268,8 @@ fun ShortcutsDiagnosticsScreen(
                                         verticalAlignment = Alignment.CenterVertically,
                                     ) {
                                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                            Text("共 ${systemModules.size} 个系统组件", color = colors.textPrimary, fontSize = 14.5.sp, fontWeight = FontWeight.Bold)
-                                            Text("点击右上角「全部自检」或单项「检测」调用服务端 moduletest", color = colors.textMuted, fontSize = 12.sp)
+                                            Text(moviePilotCoreText("共 %@ 个系统组件", systemModules.size.toString()), color = colors.textPrimary, fontSize = 14.5.sp, fontWeight = FontWeight.Bold)
+                                            Text(moviePilotCoreText("点击右上角「全部自检」或单项「检测」调用服务端 moduletest"), color = colors.textMuted, fontSize = 12.sp)
                                         }
                                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                             if (passCount > 0) NativeAdaptiveBadge("通过 $passCount", tint = colors.success)
@@ -2355,24 +2357,24 @@ fun ShortcutsDiagnosticsScreen(
                         item(key = "recognize_input_card") {
                             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                 NativeFormSection(
-                                    title = "媒体名称与种子元数据识别",
-                                    footer = "调用服务端 /api/v1/media/recognize 实时验证识别词、剧集季集号与 TMDB 匹配结果。",
+                                    title = moviePilotCoreText("媒体名称与种子元数据识别"),
+                                    footer = moviePilotCoreText("调用服务端 /api/v1/media/recognize 实时验证识别词、剧集季集号与 TMDB 匹配结果。"),
                                 ) {
                                     NativeFormMultilineRow(
-                                        label = "种子标题 / 文件名",
+                                        label = moviePilotCoreText("种子标题 / 文件名"),
                                         value = recognizeTitle,
                                         onValueChange = { recognizeTitle = it },
-                                        placeholder = "例如：Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.DV.Atmos",
+                                        placeholder = moviePilotCoreText("例如：Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.DV.Atmos"),
                                         minLines = 2,
                                         maxLines = 4,
                                         monospace = true,
                                     )
                                     NativeFormDivider()
                                     NativeFormInputRow(
-                                        label = "副标题 / 描述",
+                                        label = moviePilotCoreText("副标题 / 描述"),
                                         value = recognizeSubtitle,
                                         onValueChange = { recognizeSubtitle = it },
-                                        placeholder = "例如：第1-12集 全集（可选）",
+                                        placeholder = moviePilotCoreText("例如：第1-12集 全集（可选）"),
                                     )
                                 }
                                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -2419,7 +2421,7 @@ fun ShortcutsDiagnosticsScreen(
                                         }
                                         if (recognizeTitle.isNotBlank() || recognizeResult != null) {
                                             NativeAdaptivePill(
-                                                title = "清空",
+                                                title = moviePilotCoreText("清空"),
                                                 selected = false,
                                                 onClick = {
                                                     recognizeTitle = ""
@@ -2498,7 +2500,7 @@ fun ShortcutsDiagnosticsScreen(
                                         if (res.tmdbId != null) {
                                             Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {
                                                 NativeAdaptivePill(
-                                                    title = "打开影视详情",
+                                                    title = moviePilotCoreText("打开影视详情"),
                                                     selected = true,
                                                     onClick = { onOpenMedia(res.toMediaCardItem()) },
                                                 )
@@ -2524,7 +2526,7 @@ fun ShortcutsDiagnosticsScreen(
                                             strokeWidth = 2.dp,
                                             color = colors.accent,
                                         )
-                                        Text("正在加载服务端网络测试目标…", color = colors.textSecondary, fontSize = 13.5.sp)
+                                        Text(moviePilotCoreText("正在加载服务端网络测试目标…"), color = colors.textSecondary, fontSize = 13.5.sp)
                                     }
                                 }
                             }
@@ -2532,7 +2534,7 @@ fun ShortcutsDiagnosticsScreen(
                             item(key = "nettest_empty") {
                                 CinematicPanel(padding = 18.dp) {
                                     Text(
-                                        text = "暂无网络测试目标",
+                                        text = moviePilotCoreText("暂无网络测试目标"),
                                         color = colors.textSecondary,
                                         fontSize = 14.sp,
                                         modifier = Modifier.fillMaxWidth(),
@@ -2571,7 +2573,7 @@ fun ShortcutsDiagnosticsScreen(
                                 NativeFormSearchBar(
                                     value = logKeyword,
                                     onValueChange = { logKeyword = it },
-                                    placeholder = "过滤日志关键字（模块名 / 异常信息）",
+                                    placeholder = moviePilotCoreText("过滤日志关键字（模块名 / 异常信息）"),
                                 )
                             }
                         }

@@ -1,5 +1,7 @@
 package com.moviepilot.pluginhost.runtime
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.BinaryBitmap
 import com.google.zxing.DecodeHintType
@@ -24,8 +26,8 @@ class AndroidPluginBarcodeDecoder {
         val (bytes, width, height) = copyLuma(frame)
         return try {
             val result = reader.decodeWithState(BinaryBitmap(HybridBinarizer(PlanarYUVLuminanceSource(bytes, width, height, 0, 0, width, height, false))))
-            val format = nativeFormats[result.barcodeFormat] ?: throw AndroidPluginScanException("SCAN_FAILED", 500, "扫码格式无效")
-            if (result.text.isNullOrEmpty()) throw AndroidPluginScanException("SCAN_FAILED", 500, "扫码内容为空")
+            val format = nativeFormats[result.barcodeFormat] ?: throw AndroidPluginScanException("SCAN_FAILED", 500, moviePilotCoreText("扫码格式无效"))
+            if (result.text.isNullOrEmpty()) throw AndroidPluginScanException("SCAN_FAILED", 500, moviePilotCoreText("扫码内容为空"))
             AndroidPluginScanOutcome.Decoded(result.text, format)
         } catch (_: NotFoundException) { null } finally { reader.reset() }
     }
@@ -81,7 +83,7 @@ class AndroidPluginScanFrameProcessor(
                 val result = decode(frame())
                 if (active && result != null) outcome(result)
             }
-        } catch (_: Exception) { if (active) outcome(AndroidPluginScanOutcome.Failed(message = "无法处理扫码图像")) }
+        } catch (_: Exception) { if (active) outcome(AndroidPluginScanOutcome.Failed(message = moviePilotCoreText("无法处理扫码图像"))) }
         finally { release() }
     }
 }

@@ -1,5 +1,7 @@
 package com.moviepilot.pluginhost.runtime
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
@@ -41,7 +43,7 @@ data class AndroidPluginScanOptions(val prompt: String = "将条码放入取景�
         private fun isContractWhitespace(value: Int): Boolean = value in 0x09..0x0D || value == 0x20 || value == 0x85 || value == 0xA0 || value == 0x1680 || value in 0x2000..0x200A || value in listOf(0x2028, 0x2029, 0x202F, 0x205F, 0x3000, 0xFEFF)
 
         /** 解析失败不泄漏扫码原文。 */
-        private fun invalid(): Nothing = throw AndroidPluginScanException("INVALID_REQUEST", 400, "扫码参数无效")
+        private fun invalid(): Nothing = throw AndroidPluginScanException("INVALID_REQUEST", 400, moviePilotCoreText("扫码参数无效"))
     }
 }
 

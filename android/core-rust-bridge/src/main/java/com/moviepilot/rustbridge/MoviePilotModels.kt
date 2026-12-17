@@ -746,7 +746,20 @@ data class PluginItemDto(
     @SerialName("is_enabled") val isEnabled: Boolean = true,
     @SerialName("log_level_effective") val logLevelEffective: String? = null,
     @SerialName("release") val releaseSupported: Boolean = false,
-)
+    /** 后端并行译文字段，仅供展示；name/desc/labels 原文保留供匹配与检索。 */
+    @SerialName("plugin_name_i18n") val nameI18n: String = "",
+    @SerialName("plugin_desc_i18n") val descI18n: String = "",
+    val labelsI18n: List<String> = emptyList(),
+) {
+    /** 展示名优先译文，缺失时回退原文。 */
+    val displayName: String get() = nameI18n.ifBlank { name }
+
+    /** 展示摘要优先译文，缺失时回退原文。 */
+    val displayDesc: String get() = descI18n.ifBlank { desc }
+
+    /** 展示标签优先译文，缺失时回退原文标签。 */
+    val displayLabels: List<String> get() = labelsI18n.ifEmpty { labels }
+}
 
 /** 消息中心通知条目。 */
 @Serializable

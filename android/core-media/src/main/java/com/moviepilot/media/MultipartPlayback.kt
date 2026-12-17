@@ -1,5 +1,7 @@
 package com.moviepilot.media
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.rustbridge.MediaServerItemDetailDto
 import com.moviepilot.rustbridge.MediaServerMultipart
 import com.moviepilot.rustbridge.MoviePilotRepository
@@ -22,7 +24,7 @@ suspend fun expandMultipartPlayback(request: MediaPlaybackRequest, loadDetail: s
     val entries = parts.mapIndexed { index, part ->
         request.copy(
             url = "", itemId = part.itemId, server = server, mediaSourceId = part.mediaSourceId.orEmpty(),
-            title = "${request.title} · 第 ${index + 1} 段", subtitle = part.name,
+            title = moviePilotCoreText("%@ · 第 %@ 段", request.title, (index + 1).toString()), subtitle = part.name,
             partGroupId = "$server:$detailId", partDurationMs = part.durationMs,
             queue = emptyList(), queueIndex = 0, requestedPartItemId = null,
             resumePositionMs = 0, initialPositionMsOverride = 0,

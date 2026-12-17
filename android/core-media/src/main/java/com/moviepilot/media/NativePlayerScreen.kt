@@ -1,5 +1,7 @@
 package com.moviepilot.media
 
+
+import com.moviepilot.rustbridge.moviePilotCoreText
 import com.moviepilot.designsystem.rememberMoviePilotStrings
 import com.moviepilot.media.subtitle.SubtitleFontStore
 import com.moviepilot.rustbridge.PlaybackChapterDto
@@ -1920,7 +1922,7 @@ private fun resolveSubtitleChoices(
         embeddedTracks.forEachIndexed { idx, track ->
             val enriched = embeddedLabels.getOrNull(idx)?.takeIf { it.isNotBlank() } ?: track.label
             list += ResolvedTrackChoice(
-                label = "内封 · $enriched",
+                label = moviePilotCoreText("内封 · %@", enriched),
                 language = track.language,
                 trackId = track.id,
                 group = null,
@@ -1979,7 +1981,7 @@ private fun resolveSubtitleChoices(
                     fmt.language?.takeIf { it.isNotBlank() && it != "und" },
                 ).joinToString(" · ").ifBlank { "字幕轨道 ${gIdx + 1}" }
                 embeddedExoItems += ResolvedTrackChoice(
-                    label = "内封 · $baseLabel",
+                    label = moviePilotCoreText("内封 · %@", baseLabel),
                     language = fmt.language,
                     trackId = fmt.id,
                     group = grp,
@@ -5918,7 +5920,7 @@ private fun VideoTopBarOverlay(
                             pickingQuality = true
                             ui.bumpInteraction()
                         }
-                        DropdownMenuItem(text = { Text("实际解码 · ${session.decodedSize.ifEmpty { "等待画面" }}") },
+                        DropdownMenuItem(text = { Text(moviePilotCoreText("实际解码 · %@", session.decodedSize.ifEmpty { moviePilotCoreText("等待画面") })) },
                             enabled = false, onClick = {})
                         if (session.qualityError.isNotEmpty()) {
                             DropdownMenuItem(text = { Text(session.qualityError) }, enabled = false, onClick = {})
