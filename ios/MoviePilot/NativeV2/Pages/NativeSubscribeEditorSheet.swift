@@ -699,9 +699,9 @@ struct NativeSubscribeEditorSheet: View {
 
   private var advancedRulesSection: some View {
     groupedSection("进阶过滤与识别规则") {
-      inputRow("包含规则", text: $draft.include, placeholder: "关键词或正则，如 中字|简繁", id: "include")
+      inputRow("包含规则", text: $draft.include, placeholder: L10n.text("关键词或正则，如 中字|简繁"), id: "include")
       CinematicFormDivider()
-      inputRow("排除规则", text: $draft.exclude, placeholder: "关键词或正则，如 枪版|CAM", id: "exclude")
+      inputRow("排除规则", text: $draft.exclude, placeholder: L10n.text("关键词或正则，如 枪版|CAM"), id: "exclude")
       CinematicFormDivider()
       NavigationLink {
         NativeSubRuleGroupSelectorView(options: ruleGroups, selection: $draft.filterGroups)
@@ -1433,7 +1433,7 @@ struct NativeSubscribeEditorSheet: View {
     } catch is CancellationError {
       return
     } catch {
-      errorMessage = "保存订阅规则失败，请稍后重试。"
+      errorMessage = L10n.text("保存订阅规则失败，请稍后重试。")
     }
   }
 
