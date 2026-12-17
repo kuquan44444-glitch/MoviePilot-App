@@ -796,7 +796,7 @@ export struct NativeCommunityMedalsWidget {
               .fontSize(16)
               .fontWeight(FontWeight.Bold)
               .fontColor(mpPrimaryText(this.isDark))
-            Text(`@${this.githubLogin} · 已解锁 ${this.earnedCount}/${this.totalCount}`)
+            Text(harmonyText(this.locale, this.getUIContext(), '@%@ · 已解锁 %@/%@', `${this.githubLogin}`, `${this.earnedCount}`, `${this.totalCount}`))
               .fontSize(11)
               .fontColor(mpSecondaryText(this.isDark))
           }

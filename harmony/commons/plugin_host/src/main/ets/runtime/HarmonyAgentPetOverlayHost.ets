@@ -1085,7 +1085,7 @@ export struct HarmonyAgentPetPickerSheet {
                 Row({ space: 10 }) {
                   Column({ space: 3 }) {
                     Row({ space: 6 }) {
-                      Text(`跟随默认（${this.mgr().getAdminDefaultDeclaration()?.name ?? '内置机器人'}）`)
+                      Text(harmonyText(this.locale, this.getUIContext(), '跟随默认（%@）', `${this.mgr().getAdminDefaultDeclaration()?.name ?? '内置机器人'}`))
                         .fontSize(14).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
                       NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '系统默认'), tintHex: this.accentHex })
                     }
@@ -1134,7 +1134,7 @@ export struct HarmonyAgentPetPickerSheet {
           })
 
           Row() {
-            Text(`插件形象（${this.mgr().getDeclarations().length}）`)
+            Text(harmonyText(this.locale, this.getUIContext(), '插件形象（%@）', `${this.mgr().getDeclarations().length}`))
               .fontSize(12)
               .fontWeight(FontWeight.Medium)
               .fontColor(mpSecondaryText(this.isDark))

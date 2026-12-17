@@ -1,5 +1,6 @@
 package com.moviepilot.feature.subscribe
 
+import com.moviepilot.designsystem.rememberMoviePilotStrings
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -206,6 +207,7 @@ fun SubscriptionsScreen(
     onPlayMedia: ((MediaPlaybackRequest) -> Unit)? = null,
     onOpenServerItem: ((itemId: String, server: String, fallbackTitle: String) -> Unit)? = null,
 ) {
+    val strings = rememberMoviePilotStrings()
     val musicFeatureEnabled by repository.musicEnabled.collectAsState()
     val colors = LocalMoviePilotColors.current
     val haptic = LocalHapticFeedback.current
@@ -379,8 +381,8 @@ fun SubscriptionsScreen(
             repository.toggleSubscriptionState(sub.id, nextState)
             items = items.map { if (it.id == sub.id) it.copy(state = nextState) else it }
             val result = snackbar?.showSnackbar(
-                message = if (nextState == "S") "已暂停订阅「${sub.name}」" else "已恢复订阅「${sub.name}」",
-                actionLabel = "撤销",
+                message = if (nextState == "S") strings.text("已暂停订阅「%@」", "${sub.name}") else strings.text("已恢复订阅「%@」", "${sub.name}"),
+                actionLabel = strings.text("撤销"),
                 duration = SnackbarDuration.Short,
             )
             if (result == SnackbarResult.ActionPerformed) {
@@ -418,7 +420,7 @@ fun SubscriptionsScreen(
                     DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                         editor.defaultTypes.forEach { type ->
                             DropdownMenuItem(
-                                text = { Text("${type}默认订阅规则") },
+                                text = { Text(strings.text("%@默认订阅规则", "${type}")) },
                                 onClick = {
                                     expanded = false
                                     openRules(type)
@@ -693,7 +695,7 @@ fun SubscriptionsScreen(
 
                                         if (sub.type == "电视剧" && sub.totalEpisode > 0) {
                                             Text(
-                                                "已更新 ${progress.completed} / ${progress.total} 集",
+                                                strings.text("已更新 %@ / %@ 集", "${progress.completed}", "${progress.total}"),
                                                 color = onMediaPrimary.copy(alpha = 0.86f),
                                                 fontSize = 12.sp,
                                                 style = TextStyle(
@@ -930,7 +932,7 @@ fun SubscriptionsScreen(
     confirmDeleteItem?.let { target ->
         AlertDialog(
             onDismissRequest = { confirmDeleteItem = null },
-            title = { Text("删除订阅「${target.name}」？") },
+            title = { Text(strings.text("删除订阅「%@」？", "${target.name}")) },
             text = { Text(moviePilotText("删除后将停止自动追更该媒体，已下载到媒体库的文件不会受影响。")) },
             dismissButton = {
                 TextButton(onClick = { confirmDeleteItem = null }) { Text(moviePilotText("取消")) }
@@ -941,7 +943,7 @@ fun SubscriptionsScreen(
                     scope.launch {
                         repository.deleteSubscription(target.id)
                         items = items.filterNot { it.id == target.id }
-                        snackbar?.showSnackbar("已删除订阅「${target.name}」")
+                        snackbar?.showSnackbar(strings.text("已删除订阅「%@」", "${target.name}"))
                     }
                 }) {
                     Text(moviePilotText("确认删除"), color = colors.danger)
@@ -1620,6 +1622,7 @@ private fun EditorMappedPickerRow(
     options: List<Pair<String, String>>,
     onSelect: (String) -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     var expanded by remember { mutableStateOf(false) }
     val displayTitle = options.firstOrNull { it.first == value }?.second ?: "自定义 ($value)"
@@ -1643,7 +1646,7 @@ private fun EditorMappedPickerRow(
                 DropdownMenuItem(text = { Text(optionTitle) }, onClick = { onSelect(optionValue); expanded = false })
             }
             if (value.isNotEmpty() && options.none { it.first == value }) {
-                DropdownMenuItem(text = { Text("自定义 ($value)") }, onClick = { expanded = false })
+                DropdownMenuItem(text = { Text(strings.text("自定义 (%@)", "${value}")) }, onClick = { expanded = false })
             }
         }
     }
@@ -1727,6 +1730,7 @@ fun CalendarScreen(
     onBack: () -> Unit,
     onOpenMedia: (MediaCardItem) -> Unit = {},
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val bottomOverlayInset = LocalBottomOverlayInset.current
     val margin = AdaptiveDeviceLayout.horizontalMargin()
@@ -1768,12 +1772,12 @@ fun CalendarScreen(
     val dayItems = entriesByDate[selectedDate.format(dateFmt)].orEmpty()
 
     ExpressiveTintedScaffold(
-        title = "追剧日历 · ${selectedDate.monthValue}月",
+        title = strings.text("追剧日历 · %@月", "${selectedDate.monthValue}"),
         subtitle = if (calendarEntries.isNotEmpty()) "近期共 ${calendarEntries.size} 集待播/更新" else null,
         onBack = onBack,
         actions = {
             NativeAdaptivePill(
-                title = "今天",
+                title = strings.text("今天"),
                 selected = selectedDate == today,
                 onClick = { selectedDateStr = today.toString() },
             )
@@ -1852,7 +1856,7 @@ fun CalendarScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "${selectedDate.format(dateFmt)} 播出",
+                    text = strings.text("%@ 播出", "${selectedDate.format(dateFmt)}"),
                     color = colors.textPrimary,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold,
@@ -1993,12 +1997,13 @@ fun SubscribeCommunityScreen(
     onBack: () -> Unit,
     onOpenMedia: (MediaCardItem) -> Unit = {},
 ) {
+    val strings = rememberMoviePilotStrings()
     val bottomOverlayInset = LocalBottomOverlayInset.current
     val tabLabels = listOf(moviePilotText("热门电影"), moviePilotText("热门剧集"), moviePilotText("社区分享"))
     var selectedIdx by rememberSaveable { mutableIntStateOf(0) }
 
     ExpressiveTintedScaffold(
-        title = "订阅广场",
+        title = strings.text("订阅广场"),
         onBack = onBack,
         headerExtra = {
             ExpressivePillTabRow(
@@ -2643,6 +2648,7 @@ fun SubscribeFilesSheet(
     onOpenServerItem: ((itemId: String, server: String, fallbackTitle: String) -> Unit)? = null,
     onOpenMediaDetail: (() -> Unit)? = null,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val context = LocalContext.current
     val snackbar = LocalSnackbarHostState.current
@@ -2739,10 +2745,10 @@ fun SubscribeFilesSheet(
 
     fun copyPathToClipboard(path: String) {
         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-        cm?.setPrimaryClip(ClipData.newPlainText("MoviePilot 文件路径", path))
+        cm?.setPrimaryClip(ClipData.newPlainText(moviePilotText("MoviePilot 文件路径"), path))
         inlineFeedback = "已复制路径：$path"
         scope.launch {
-            snackbar?.showSnackbar("已复制文件路径")
+            snackbar?.showSnackbar(strings.text("已复制文件路径"))
         }
     }
 
@@ -2757,7 +2763,7 @@ fun SubscribeFilesSheet(
         ) {
             NativeAdaptivePill("关闭", selected = false, onClick = onDismiss)
             Text(
-                text = "订阅文件详情",
+                text = strings.text("订阅文件详情"),
                 color = colors.textPrimary,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
@@ -2904,21 +2910,21 @@ fun SubscribeFilesSheet(
                                 }
                             } else {
                                 SubscribeProgressStatCard(
-                                    label = "已下载",
+                                    label = strings.text("已下载"),
                                     valueText = "$downloadedCount/$totalCount",
                                     ratio = downloadedCount.toFloat() / totalCount.toFloat(),
                                     tint = colors.info,
                                     modifier = Modifier.weight(1f),
                                 )
                                 SubscribeProgressStatCard(
-                                    label = "已入库",
+                                    label = strings.text("已入库"),
                                     valueText = "$libraryCount/$totalCount",
                                     ratio = libraryCount.toFloat() / totalCount.toFloat(),
                                     tint = Color(0xFF1F9D55),
                                     modifier = Modifier.weight(1f),
                                 )
                                 SubscribeProgressStatCard(
-                                    label = "缺失",
+                                    label = strings.text("缺失"),
                                     valueText = "$missingCount",
                                     ratio = missingCount.toFloat() / totalCount.toFloat(),
                                     tint = colors.warning,
@@ -2992,7 +2998,7 @@ fun SubscribeFilesSheet(
                 item(key = "sub_files_empty") {
                     CinematicPanel(padding = 20.dp, showsShadow = false) {
                         Text(
-                            text = "当前筛选条件下暂无匹配的分集记录",
+                            text = strings.text("当前筛选条件下暂无匹配的分集记录"),
                             color = colors.textMuted,
                             fontSize = 14.sp,
                         )
@@ -3487,6 +3493,7 @@ fun SubscribeHistoryScreen(
     onBack: () -> Unit,
     onOpenMedia: (MediaCardItem) -> Unit = {},
 ) {
+    val strings = rememberMoviePilotStrings()
     val musicFeatureEnabled by repository.musicEnabled.collectAsState()
     val colors = LocalMoviePilotColors.current
     val haptic = LocalHapticFeedback.current
@@ -3576,7 +3583,7 @@ fun SubscribeHistoryScreen(
     }
 
     ExpressiveTintedScaffold(
-        title = "订阅历史",
+        title = strings.text("订阅历史"),
         onBack = onBack,
         actions = {
             ExpressiveHeaderActionButton(
@@ -3621,8 +3628,8 @@ fun SubscribeHistoryScreen(
                     SubscribeHistoryStatusList(
                         margin = margin,
                         bottomPadding = bottomOverlayInset + 20.dp,
-                        headline = "暂时无法载入订阅历史",
-                        description = "请检查网络连接或稍后重试。",
+                        headline = strings.text("暂时无法载入订阅历史"),
+                        description = strings.text("请检查网络连接或稍后重试。"),
                         retryLabel = "重试",
                         onRetry = { reloadTrigger += 1 },
                     )
@@ -3632,8 +3639,8 @@ fun SubscribeHistoryScreen(
                     SubscribeHistoryStatusList(
                         margin = margin,
                         bottomPadding = bottomOverlayInset + 20.dp,
-                        headline = "没有已完成的订阅",
-                        description = "完成的订阅会显示在这里",
+                        headline = strings.text("没有已完成的订阅"),
+                        description = strings.text("完成的订阅会显示在这里"),
                     )
                 }
 
@@ -3698,7 +3705,7 @@ fun SubscribeHistoryScreen(
         AlertDialog(
             onDismissRequest = { confirmDeleteItem = null },
             title = { Text(moviePilotText("删除订阅历史")) },
-            text = { Text("确认删除「${target.historyDisplayTitle()}」的订阅历史记录吗？") },
+            text = { Text(strings.text("确认删除「%@」的订阅历史记录吗？", "${target.historyDisplayTitle()}")) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -3709,9 +3716,9 @@ fun SubscribeHistoryScreen(
                                 items = items.filterNot { it.id == target.id }
                                 generation += 1
                                 currentPage = (items.size / SUBSCRIBE_HISTORY_PAGE_SIZE) + 1
-                                snackbar?.showSnackbar("已删除「${target.historyDisplayTitle()}」的订阅历史记录")
+                                snackbar?.showSnackbar(strings.text("已删除「%@」的订阅历史记录", "${target.historyDisplayTitle()}"))
                             } else {
-                                snackbar?.showSnackbar("删除订阅历史失败，请稍后重试")
+                                snackbar?.showSnackbar(strings.text("删除订阅历史失败，请稍后重试"))
                             }
                         }
                     },
@@ -3796,6 +3803,7 @@ private fun SubscribeHistoryItemCard(
     onReSubscribe: () -> Unit,
     onDelete: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val isMusic = item.type == "音乐"
     val canOpenDetail = item.toHistoryMediaCardOrNull() != null
@@ -3849,7 +3857,7 @@ private fun SubscribeHistoryItemCard(
                     )
                     if (item.type == "电视剧" && (item.season ?: -1) >= 0) {
                         NativeAdaptiveBadge(
-                            text = "第 ${item.season} 季",
+                            text = strings.text("第 %@ 季", "${item.season}"),
                             tint = colors.accent,
                         )
                     }

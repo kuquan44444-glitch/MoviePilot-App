@@ -2938,7 +2938,7 @@ export struct NativeMediaPlayerView {
             .width(42)
             .height(42)
             .borderRadius(21)
-            .accessibilityText(`切换循环模式，当前${this.repeatModeLabel()}`)
+            .accessibilityText(harmonyText(this.locale, this.getUIContext(), '切换循环模式，当前%@', `${this.repeatModeLabel()}`))
             .onClick(() => {
               const nextMode = HarmonyAudioSession.shared().cycleRepeatMode();
               this.audioRepeatMode = nextMode;
@@ -3728,7 +3728,7 @@ export struct NativeMediaPlayerView {
                 .maxLines(2)
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
                 .width('100%')
-              Text(`当前已加载 ${this.danmakuTotalCount} 条弹幕${this.danmakuFromBinding ? ' · 已手动绑定' : ''}`)
+              Text(harmonyText(this.locale, this.getUIContext(), '当前已加载 %@ 条弹幕%@', `${this.danmakuTotalCount}`, `${this.danmakuFromBinding ? ' · 已手动绑定' : ''}`))
                 .fontSize(12)
                 .fontColor('#99FFFFFF')
                 .width('100%')
@@ -3841,7 +3841,7 @@ export struct NativeMediaPlayerView {
             Text(harmonyText(this.locale, this.getUIContext(), '同屏弹幕上限')).fontSize(13).fontColor('#CCFFFFFF').width('100%')
             Row({ space: 8 }) {
               ForEach([20, 40, 60, 100], (cap: number) => {
-                Text(`${cap} 条`)
+                Text(harmonyText(this.locale, this.getUIContext(), '%@ 条', `${cap}`))
                   .fontSize(12)
                   .fontColor(this.danmakuMaxOnScreen === cap ? Color.White : '#B3FFFFFF')
                   .padding({ left: 10, right: 10, top: 6, bottom: 6 })
@@ -3901,7 +3901,7 @@ export struct NativeMediaPlayerView {
 
             // 时间轴偏移微调
             Row() {
-              Text(`时间偏移：${this.danmakuShiftMs >= 0 ? '+' : ''}${(this.danmakuShiftMs / 1000).toFixed(1)}s`)
+              Text(harmonyText(this.locale, this.getUIContext(), '时间偏移：%@%@s', `${this.danmakuShiftMs >= 0 ? '+' : ''}`, `${(this.danmakuShiftMs / 1000).toFixed(1)}`))
                 .fontSize(13).fontColor('#CCFFFFFF').layoutWeight(1)
               if (this.danmakuEpisodeId > 0) {
                 Text(harmonyText(this.locale, this.getUIContext(), '保存偏移到服务端'))
@@ -4370,7 +4370,7 @@ export struct NativeMediaPlayerView {
         // 5 秒「即将播放下一集」悬浮玻璃卡
         if (this.videoReadyForControls && this.showUpNextCard && this.videoQueueIdx + 1 < this.videoQueue.length && !this.isLocked) {
           Column({ space: 8 }) {
-            Text(`即将播放下一集（${this.upNextCountdownSec}s）`)
+            Text(harmonyText(this.locale, this.getUIContext(), '即将播放下一集（%@s）', `${this.upNextCountdownSec}`))
               .fontSize(11.5)
               .fontColor('#B3FFFFFF')
             Text(this.videoQueue[this.videoQueueIdx + 1].title)

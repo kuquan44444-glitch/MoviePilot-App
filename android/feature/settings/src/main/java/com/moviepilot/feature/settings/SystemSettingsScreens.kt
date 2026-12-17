@@ -227,7 +227,7 @@ fun UsersManagementScreen(
                 if (admins.isNotEmpty()) {
                     item(key = "users_admins") {
                         UserGroupSection(
-                            header = "管理员 (${admins.size})",
+                            header = moviePilotText("管理员 (%@)", "${admins.size}"),
                             users = admins,
                             currentUserName = currentUserName,
                             currentId = currentId,
@@ -239,7 +239,7 @@ fun UsersManagementScreen(
                 if (members.isNotEmpty()) {
                     item(key = "users_members") {
                         UserGroupSection(
-                            header = "普通成员 (${members.size})",
+                            header = moviePilotText("普通成员 (%@)", "${members.size}"),
                             users = members,
                             currentUserName = currentUserName,
                             currentId = currentId,
@@ -266,7 +266,7 @@ fun UsersManagementScreen(
         AlertDialog(
             onDismissRequest = { confirmDeleteUser = null },
             title = { Text(moviePilotText("确认删除用户")) },
-            text = { Text("确定要永久删除账号「${target.identity.name}」吗？") },
+            text = { Text(moviePilotText("确定要永久删除账号「%@」吗？", "${target.identity.name}")) },
             dismissButton = {
                 TextButton(onClick = { confirmDeleteUser = null }) { Text(moviePilotText("取消")) }
             },
@@ -473,7 +473,7 @@ private fun UserGroupSection(
                             ) {
                                 Icon(
                                     Icons.Rounded.Delete,
-                                    contentDescription = "删除用户 ${user.name}",
+                                    contentDescription = moviePilotText("删除用户 %@", "${user.name}"),
                                     tint = colors.danger,
                                     modifier = Modifier.size(18.dp),
                                 )
@@ -1337,6 +1337,7 @@ fun DownloadersSettingsScreen(
     repository: MoviePilotRepository,
     onBack: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val margin = AdaptiveDeviceLayout.horizontalMargin()
     val bottomOverlayInset = LocalBottomOverlayInset.current
@@ -1565,7 +1566,7 @@ fun DownloadersSettingsScreen(
                                 }
                                 editingItem = null
                                 reload()
-                                if (repository.isGlobalSearchSessionCurrent(owner)) snackbar?.showSnackbar("已保存下载器「$name」")
+                                if (repository.isGlobalSearchSessionCurrent(owner)) snackbar?.showSnackbar(strings.text("已保存下载器「%@」", "${name}"))
                             }
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
@@ -1584,7 +1585,7 @@ fun DownloadersSettingsScreen(
         AlertDialog(
             onDismissRequest = { confirmDelete = null },
             title = { Text(moviePilotText("确认删除下载器")) },
-            text = { Text("确定要删除「${target.service.name}」吗？") },
+            text = { Text(moviePilotText("确定要删除「%@」吗？", "${target.service.name}")) },
             confirmButton = {
                 TextButton(onClick = {
                     val deleting = target
@@ -1600,7 +1601,7 @@ fun DownloadersSettingsScreen(
                         }
                         editingItem = null
                         reload()
-                        if (repository.isGlobalSearchSessionCurrent(owner)) snackbar?.showSnackbar("已删除下载器「${deleting.service.name}」")
+                        if (repository.isGlobalSearchSessionCurrent(owner)) snackbar?.showSnackbar(strings.text("已删除下载器「%@」", "${deleting.service.name}"))
                     }
                 }) { Text(moviePilotText("删除"), color = colors.danger) }
             },
@@ -1648,6 +1649,7 @@ fun MediaServersSettingsScreen(
     repository: MoviePilotRepository,
     onBack: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val musicFeatureEnabled by repository.musicEnabled.collectAsState()
     val colors = LocalMoviePilotColors.current
     val margin = AdaptiveDeviceLayout.horizontalMargin()
@@ -1685,7 +1687,7 @@ fun MediaServersSettingsScreen(
             if (ok) {
                 editingItem = null
                 reload()
-                snackbar?.showSnackbar(if (draft == null) "已删除媒体服务器" else "已保存媒体服务器")
+                snackbar?.showSnackbar(if (draft == null) strings.text("已删除媒体服务器") else strings.text("已保存媒体服务器"))
             } else feedback = "操作失败，请检查配置或重新加载"
         }
     }
@@ -1885,7 +1887,7 @@ fun MediaServersSettingsScreen(
     }
     confirmDelete?.let { target ->
         AlertDialog(onDismissRequest = { confirmDelete = null }, title = { Text(moviePilotText("确认删除媒体服务器")) },
-            text = { Text("确定要删除「${target.service.name}」吗？") },
+            text = { Text(moviePilotText("确定要删除「%@」吗？", "${target.service.name}")) },
             confirmButton = { TextButton(onClick = { confirmDelete = null; save(target, null) }, enabled = !saving) {
                 Text(moviePilotText("删除"), color = colors.danger)
             } }, dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text(moviePilotText("取消")) } })
@@ -1980,6 +1982,7 @@ fun DirectoriesStorageSettingsScreen(
     repository: MoviePilotRepository,
     onBack: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val musicFeatureEnabled by repository.musicEnabled.collectAsState()
     val owner by repository.globalSearchSession.collectAsState()
     var editingScraping by remember(owner) { mutableStateOf(false) }
@@ -2065,7 +2068,7 @@ fun DirectoriesStorageSettingsScreen(
                     snackbar?.showSnackbar(successMsg)
                 }
                 .onFailure { err ->
-                    snackbar?.showSnackbar(err.message ?: "保存存储实例失败")
+                    snackbar?.showSnackbar(err.message ?: strings.text("保存存储实例失败"))
                 }
         }
     }
@@ -2090,7 +2093,7 @@ fun DirectoriesStorageSettingsScreen(
                         onClick = {
                             showAddMenu = false
                             if (isLoading || directoryFailed || storages.isEmpty()) {
-                                scope.launch { snackbar?.showSnackbar("请先加载目录和存储选项") }
+                                scope.launch { snackbar?.showSnackbar(strings.text("请先加载目录和存储选项")) }
                             } else {
                                 isCreateMode = true
                                 editingDir = DirectoryConfigDto(
@@ -2143,7 +2146,7 @@ fun DirectoriesStorageSettingsScreen(
                                 NativeSkeletonBlock(cornerRadius = 4.dp, role = SkeletonSurfaceRole.Bar, modifier = Modifier.size(width = 36.dp, height = 12.dp))
                             }
                         } else {
-                            Text("${dirs.size} 项", color = colors.textMuted, fontSize = 12.sp)
+                            Text(moviePilotText("%@ 项", "${dirs.size}"), color = colors.textMuted, fontSize = 12.sp)
                         }
                     }
                     if (isLoading && dirs.isEmpty()) {
@@ -2242,7 +2245,7 @@ fun DirectoriesStorageSettingsScreen(
                                     NativeSkeletonBlock(cornerRadius = 4.dp, role = SkeletonSurfaceRole.Bar, modifier = Modifier.size(width = 36.dp, height = 12.dp))
                                 }
                             } else {
-                                Text("${adminStorages.size} 项", color = colors.textMuted, fontSize = 12.sp)
+                                Text(moviePilotText("%@ 项", "${adminStorages.size}"), color = colors.textMuted, fontSize = 12.sp)
                             }
                         }
                         NativeAdaptivePill(
@@ -2397,12 +2400,12 @@ fun DirectoriesStorageSettingsScreen(
                                                     horizontalArrangement = Arrangement.SpaceBetween,
                                                 ) {
                                                     Text(
-                                                        "已用 ${formatStorageBytes(usage.used)} / 共 ${formatStorageBytes(usage.total)}",
+                                                        moviePilotText("已用 %@ / 共 %@", "${formatStorageBytes(usage.used)}", "${formatStorageBytes(usage.total)}"),
                                                         color = colors.textSecondary,
                                                         fontSize = 11.5.sp,
                                                     )
                                                     Text(
-                                                        "可用 ${formatStorageBytes(usage.available)}",
+                                                        moviePilotText("可用 %@", "${formatStorageBytes(usage.available)}"),
                                                         color = colors.textMuted,
                                                         fontSize = 11.5.sp,
                                                     )
@@ -2486,7 +2489,7 @@ fun DirectoriesStorageSettingsScreen(
         AlertDialog(
             onDismissRequest = { confirmResetStorage = null },
             title = { Text(moviePilotText("重置存储配置")) },
-            text = { Text("确定要清除「${target.name}」的认证凭据与连接参数吗？") },
+            text = { Text(moviePilotText("确定要清除「%@」的认证凭据与连接参数吗？", "${target.name}")) },
             confirmButton = {
                 TextButton(onClick = {
                     val resetting = target
@@ -2509,7 +2512,7 @@ fun DirectoriesStorageSettingsScreen(
         AlertDialog(
             onDismissRequest = { confirmDeleteStorage = null },
             title = { Text(moviePilotText("确认删除存储")) },
-            text = { Text("确定要删除存储实例「${target.name}」吗？引用该存储的整理目录需同步调整。") },
+            text = { Text(moviePilotText("确定要删除存储实例「%@」吗？引用该存储的整理目录需同步调整。", "${target.name}")) },
             confirmButton = {
                 TextButton(onClick = {
                     val deleting = target
@@ -2728,7 +2731,7 @@ fun DirectoriesStorageSettingsScreen(
                                 if (!ok) { saveFailed = true; return@launch }
                                 editingDir = null
                                 reload()
-                                snackbar?.showSnackbar(if (ok) "已保存目录「$name」" else "保存失败，请检查配置")
+                                snackbar?.showSnackbar(if (ok) strings.text("已保存目录「%@」", "${name}") else strings.text("保存失败，请检查配置"))
                             }
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
@@ -2747,7 +2750,7 @@ fun DirectoriesStorageSettingsScreen(
         AlertDialog(
             onDismissRequest = { confirmDelete = null },
             title = { Text(moviePilotText("确认删除目录")) },
-            text = { Text("确定要删除目录配置「${target.name}」吗？") },
+            text = { Text(moviePilotText("确定要删除目录配置「%@」吗？", "${target.name}")) },
             confirmButton = {
                 TextButton(onClick = {
                     val deleting = target
@@ -2756,7 +2759,7 @@ fun DirectoriesStorageSettingsScreen(
                     scope.launch {
                         val ok = repository.deleteDirectory(deleting, owner)
                         reload()
-                        snackbar?.showSnackbar(if (ok) "已删除目录「${deleting.name}」" else "删除失败")
+                        snackbar?.showSnackbar(if (ok) strings.text("已删除目录「%@」", "${deleting.name}") else strings.text("删除失败"))
                     }
                 }) { Text(moviePilotText("删除"), color = colors.danger) }
             },
@@ -2776,6 +2779,7 @@ fun PlaybackPreferencesScreen(
     onOpenSubtitleFonts: () -> Unit = {},
     onOpenPlaybackInfo: () -> Unit = {},
 ) {
+    val strings = rememberMoviePilotStrings()
     val musicFeatureEnabled = repository?.musicEnabled?.collectAsState()?.value ?: true
     val colors = LocalMoviePilotColors.current
     val context = LocalContext.current
@@ -2871,7 +2875,7 @@ fun PlaybackPreferencesScreen(
     val fontSummary = subtitleFontSummary()
 
     ExpressiveTintedScaffold(
-        title = "播放偏好",
+        title = strings.text("播放偏好"),
         subtitle = store.summaryText(rememberMoviePilotStrings()),
         onBack = onBack,
     ) {
@@ -2888,7 +2892,7 @@ fun PlaybackPreferencesScreen(
             item(key = "playback_engine_section") {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        "播放内核与解码",
+                        strings.text("播放内核与解码"),
                         color = colors.textSecondary,
                         fontSize = 13.5.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -2932,13 +2936,13 @@ fun PlaybackPreferencesScreen(
                                 }
                                 if (store.videoEngine == "native" && store.decodeMode == "sw_force") {
                                     Text(
-                                        "仅全能增强内核（MPV）支持视频软解；当前已固定系统原生内核，建议切为自动选择或全能增强内核。",
+                                        strings.text("仅全能增强内核（MPV）支持视频软解；当前已固定系统原生内核，建议切为自动选择或全能增强内核。"),
                                         color = colors.warning,
                                         fontSize = 12.sp,
                                     )
                                 } else {
                                     Text(
-                                        "遇到异常片源花屏或黑屏时可切换强制软件解码，自动模式下将优先交由 MPV 软解。",
+                                        strings.text("遇到异常片源花屏或黑屏时可切换强制软件解码，自动模式下将优先交由 MPV 软解。"),
                                         color = colors.textMuted,
                                         fontSize = 12.sp,
                                     )
@@ -2962,7 +2966,7 @@ fun PlaybackPreferencesScreen(
                             }
                             HorizontalDivider(color = colors.divider)
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text("渲染视图（Media3）", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                Text(strings.text("渲染视图（Media3）"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                                 FlowRow(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -2976,7 +2980,7 @@ fun PlaybackPreferencesScreen(
                                     }
                                 }
                                 Text(
-                                    "SurfaceView 功耗更低且支持 HDR 直通；折叠屏切换动画黑闪时可改用 TextureView。",
+                                    strings.text("SurfaceView 功耗更低且支持 HDR 直通；折叠屏切换动画黑闪时可改用 TextureView。"),
                                     color = colors.textMuted,
                                     fontSize = 12.sp,
                                 )
@@ -3015,7 +3019,7 @@ fun PlaybackPreferencesScreen(
                             verticalArrangement = Arrangement.spacedBy(3.dp),
                         ) {
                             Text(
-                                "字幕字体",
+                                strings.text("字幕字体"),
                                 color = colors.textPrimary,
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Medium,
@@ -3053,7 +3057,7 @@ fun PlaybackPreferencesScreen(
                             verticalArrangement = Arrangement.spacedBy(3.dp),
                         ) {
                             Text(
-                                "播放信息面板",
+                                strings.text("播放信息面板"),
                                 color = colors.textPrimary,
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Medium,
@@ -3083,7 +3087,7 @@ fun PlaybackPreferencesScreen(
                         ) {
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                 Text(moviePilotText("夜间模式 / 人声增强"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                                Text("开启轻量动态范围压缩，抬升人物对白并压低爆炸尖峰音量", color = colors.textMuted, fontSize = 12.sp)
+                                Text(strings.text("开启轻量动态范围压缩，抬升人物对白并压低爆炸尖峰音量"), color = colors.textMuted, fontSize = 12.sp)
                             }
                             Switch(
                                 checked = store.audioNightMode,
@@ -3099,7 +3103,7 @@ fun PlaybackPreferencesScreen(
                         ) {
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                 Text(moviePilotText("忽略 ASS 字幕特效样式"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                                Text("剥离 ASS/SSA 字幕花字与定位特效，统一按简洁样式显示", color = colors.textMuted, fontSize = 12.sp)
+                                Text(strings.text("剥离 ASS/SSA 字幕花字与定位特效，统一按简洁样式显示"), color = colors.textMuted, fontSize = 12.sp)
                             }
                             Switch(
                                 checked = store.ignoreAssStyle,
@@ -3115,7 +3119,7 @@ fun PlaybackPreferencesScreen(
                         ) {
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                 Text(moviePilotText("默认调用外部播放器"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                                Text("点播影片时优先使用外部播放器；鉴权由本机转发，外部观看进度不回传", color = colors.textMuted, fontSize = 12.sp)
+                                Text(strings.text("点播影片时优先使用外部播放器；鉴权由本机转发，外部观看进度不回传"), color = colors.textMuted, fontSize = 12.sp)
                             }
                             Switch(
                                 checked = store.defaultExternalPlayer,
@@ -3129,7 +3133,7 @@ fun PlaybackPreferencesScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                Text("已记住的外部播放器", color = colors.textPrimary, fontSize = 15.sp)
+                                Text(strings.text("已记住的外部播放器"), color = colors.textPrimary, fontSize = 15.sp)
                                 Text(
                                     store.preferredExternalPlayerLabel.ifBlank { "每次播放时选择" },
                                     color = colors.textMuted, fontSize = 12.sp,
@@ -3147,8 +3151,8 @@ fun PlaybackPreferencesScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                Text("切后台自动画中画（PiP）", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                                Text("视频播放中返回桌面时按画面比例自动进入悬浮小窗", color = colors.textMuted, fontSize = 12.sp)
+                                Text(strings.text("切后台自动画中画（PiP）"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                                Text(strings.text("视频播放中返回桌面时按画面比例自动进入悬浮小窗"), color = colors.textMuted, fontSize = 12.sp)
                             }
                             Switch(
                                 checked = store.autoPip,
@@ -3163,8 +3167,8 @@ fun PlaybackPreferencesScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                Text("STRM 直链播放", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                                Text("开启后遇到 .strm 条目直接连接源站 HTTP(S) 直链，不可达时自动回退代理", color = colors.textMuted, fontSize = 12.sp)
+                                Text(strings.text("STRM 直链播放"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                                Text(strings.text("开启后遇到 .strm 条目直接连接源站 HTTP(S) 直链，不可达时自动回退代理"), color = colors.textMuted, fontSize = 12.sp)
                             }
                             Switch(
                                 checked = store.strmDirectPlay,
@@ -3196,7 +3200,7 @@ fun PlaybackPreferencesScreen(
                         ) {
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                 Text(moviePilotText("蓝光原盘"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                                Text("总开关：关闭后不检测蓝光碟，也不显示蓝光原盘与蓝光菜单入口，一切按普通视频播放", color = colors.textMuted, fontSize = 12.sp)
+                                Text(strings.text("总开关：关闭后不检测蓝光碟，也不显示蓝光原盘与蓝光菜单入口，一切按普通视频播放"), color = colors.textMuted, fontSize = 12.sp)
                             }
                             Switch(
                                 checked = store.blurayDiscEnabled,
@@ -3211,8 +3215,8 @@ fun PlaybackPreferencesScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                Text("优先匹配中文字幕", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                                Text("自动检测并启用简体/繁体中文内嵌与外挂字幕轨道", color = colors.textMuted, fontSize = 12.sp)
+                                Text(strings.text("优先匹配中文字幕"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                                Text(strings.text("自动检测并启用简体/繁体中文内嵌与外挂字幕轨道"), color = colors.textMuted, fontSize = 12.sp)
                             }
                             Switch(
                                 checked = store.preferChineseSub,
@@ -3227,8 +3231,8 @@ fun PlaybackPreferencesScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                Text("移动数据网络播放提醒", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                                Text("使用蜂窝移动数据在线播放音视频流前弹窗确认", color = colors.textMuted, fontSize = 12.sp)
+                                Text(strings.text("移动数据网络播放提醒"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                                Text(strings.text("使用蜂窝移动数据在线播放音视频流前弹窗确认"), color = colors.textMuted, fontSize = 12.sp)
                             }
                             Switch(
                                 checked = store.cellularWarn,
@@ -3244,8 +3248,8 @@ fun PlaybackPreferencesScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                    Text("音乐返回保留迷你播控条", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                                    Text("音频全屏页按返回键收起为底部悬浮迷你条，关闭则直接停止", color = colors.textMuted, fontSize = 12.sp)
+                                    Text(strings.text("音乐返回保留迷你播控条"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                                    Text(strings.text("音频全屏页按返回键收起为底部悬浮迷你条，关闭则直接停止"), color = colors.textMuted, fontSize = 12.sp)
                                 }
                                 Switch(
                                     checked = store.keepMusicMiniBar,
@@ -3261,7 +3265,7 @@ fun PlaybackPreferencesScreen(
                 CinematicPanel(padding = 16.dp) {
                     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("默认清晰度", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                            Text(strings.text("默认清晰度"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 qualities.forEach { q ->
                                     NativeAdaptivePill(
@@ -3274,8 +3278,8 @@ fun PlaybackPreferencesScreen(
                         }
                         HorizontalDivider(color = colors.divider)
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text("默认视频倍速", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                            Text("默认播放速度仅对视频生效", color = colors.textMuted, fontSize = 12.sp)
+                            Text(strings.text("默认视频倍速"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                            Text(strings.text("默认播放速度仅对视频生效"), color = colors.textMuted, fontSize = 12.sp)
                             Spacer(Modifier.height(2.dp))
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 speeds.forEach { (spd, label) ->
@@ -3289,7 +3293,7 @@ fun PlaybackPreferencesScreen(
                         }
                         HorizontalDivider(color = colors.divider)
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("默认画面比例", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                            Text(strings.text("默认画面比例"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 resizeModes.forEach { (modeIdx, label) ->
                                     NativeAdaptivePill(
@@ -3312,7 +3316,7 @@ fun PlaybackPreferencesScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                "媒体服务器进度同步",
+                                strings.text("媒体服务器进度同步"),
                                 color = colors.textSecondary,
                                 fontSize = 13.5.sp,
                                 fontWeight = FontWeight.SemiBold,
@@ -3324,7 +3328,7 @@ fun PlaybackPreferencesScreen(
                             ) {
                                 Icon(
                                     Icons.Rounded.Refresh,
-                                    contentDescription = "刷新媒体服务器绑定状态",
+                                    contentDescription = strings.text("刷新媒体服务器绑定状态"),
                                     tint = colors.textMuted,
                                     modifier = Modifier.size(18.dp),
                                 )
@@ -3359,7 +3363,7 @@ fun PlaybackPreferencesScreen(
                                 }
                                 bindings.isEmpty() -> {
                                     Text(
-                                        "暂无已启用的媒体服务器",
+                                        strings.text("暂无已启用的媒体服务器"),
                                         color = colors.textMuted,
                                         fontSize = 14.sp,
                                         modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -3386,7 +3390,7 @@ fun PlaybackPreferencesScreen(
                             }
                         }
                         Text(
-                            "绑定 Emby、Jellyfin 或 Plex 个人账号后，播放进度将实时同步到媒体服务器「正在播放」仪表盘；密码仅用于一次性换取令牌，绝不保存在设备或服务端。",
+                            strings.text("绑定 Emby、Jellyfin 或 Plex 个人账号后，播放进度将实时同步到媒体服务器「正在播放」仪表盘；密码仅用于一次性换取令牌，绝不保存在设备或服务端。"),
                             color = colors.textMuted,
                             fontSize = 12.sp,
                             modifier = Modifier.padding(horizontal = 4.dp),
@@ -3397,7 +3401,7 @@ fun PlaybackPreferencesScreen(
                     item(key = "danmaku_admin_service_config") {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
-                                "弹幕服务（管理员）",
+                                strings.text("弹幕服务（管理员）"),
                                 color = colors.textSecondary,
                                 fontSize = 13.5.sp,
                                 fontWeight = FontWeight.SemiBold,
@@ -3429,7 +3433,7 @@ fun PlaybackPreferencesScreen(
                                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                                         ) {
                                             Text(
-                                                "弹幕服务配置",
+                                                strings.text("弹幕服务配置"),
                                                 color = colors.textPrimary,
                                                 fontSize = 15.sp,
                                                 fontWeight = FontWeight.Medium,
@@ -3484,7 +3488,7 @@ fun PlaybackPreferencesScreen(
                 bindings = bindings.map { if (it.server == updated.server) updated else it }
                 activeBindTarget = null
                 scope.launch {
-                    snackbar?.showSnackbar("已绑定 ${updated.server}，实时会话同步已启用")
+                    snackbar?.showSnackbar(strings.text("已绑定 %@，实时会话同步已启用", "${updated.server}"))
                 }
             },
         )
@@ -3494,8 +3498,8 @@ fun PlaybackPreferencesScreen(
     if (repository != null && unbindTarget != null) {
         AlertDialog(
             onDismissRequest = { if (!isUnbinding) pendingUnbindTarget = null },
-            title = { Text("解除 ${unbindTarget.server} 绑定？") },
-            text = { Text("解绑后将清除已保存的个人同步令牌，恢复为服务器默认进度同步模式。") },
+            title = { Text(strings.text("解除 %@ 绑定？", "${unbindTarget.server}")) },
+            text = { Text(strings.text("解绑后将清除已保存的个人同步令牌，恢复为服务器默认进度同步模式。")) },
             dismissButton = {
                 TextButton(
                     onClick = { pendingUnbindTarget = null },
@@ -3515,12 +3519,12 @@ fun PlaybackPreferencesScreen(
                                 reloadBindings()
                                 snackbar?.showSnackbar(msg)
                             }.onFailure { err ->
-                                snackbar?.showSnackbar(err.message ?: "解绑失败")
+                                snackbar?.showSnackbar(err.message ?: strings.text("解绑失败"))
                             }
                         }
                     },
                 ) {
-                    Text("确认解绑", color = colors.danger)
+                    Text(strings.text("确认解绑"), color = colors.danger)
                 }
             },
         )
@@ -3536,6 +3540,7 @@ private fun DanmakuAdminConfigSheet(
     onUpdated: (DanmakuConfigDto) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     val scope = rememberCoroutineScope()
     val snackbar = LocalSnackbarHostState.current
@@ -3658,7 +3663,7 @@ private fun DanmakuAdminConfigSheet(
         ) {
             Text(moviePilotText("弹幕服务配置"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             Text(
-                "仅管理员可配置。MoviePilot 不内置默认弹幕接口，请填写您自建或经授权的 DandanPlay 协议兼容弹幕服务地址。",
+                strings.text("仅管理员可配置。MoviePilot 不内置默认弹幕接口，请填写您自建或经授权的 DandanPlay 协议兼容弹幕服务地址。"),
                 color = colors.textSecondary,
                 fontSize = 12.sp,
             )
@@ -3670,7 +3675,7 @@ private fun DanmakuAdminConfigSheet(
                     modifier = Modifier.padding(vertical = 12.dp),
                 ) {
                     CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = colors.accent)
-                    Text("正在加载服务端弹幕配置…", color = colors.textSecondary, fontSize = 13.5.sp)
+                    Text(strings.text("正在加载服务端弹幕配置…"), color = colors.textSecondary, fontSize = 13.5.sp)
                 }
             } else {
                 Row(
@@ -3679,8 +3684,8 @@ private fun DanmakuAdminConfigSheet(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("启用弹幕服务", color = colors.textPrimary, fontSize = 14.5.sp, fontWeight = FontWeight.SemiBold)
-                        Text("关闭后播放器不展示弹幕按钮，也不发起任何上游请求", color = colors.textMuted, fontSize = 11.5.sp)
+                        Text(strings.text("启用弹幕服务"), color = colors.textPrimary, fontSize = 14.5.sp, fontWeight = FontWeight.SemiBold)
+                        Text(strings.text("关闭后播放器不展示弹幕按钮，也不发起任何上游请求"), color = colors.textMuted, fontSize = 11.5.sp)
                     }
                     Switch(
                         checked = enabled,
@@ -3689,9 +3694,9 @@ private fun DanmakuAdminConfigSheet(
                     )
                 }
 
-                NativeFormSection(title = "上游服务") {
+                NativeFormSection(title = strings.text("上游服务")) {
                     NativeFormInputRow(
-                        label = "弹幕服务 Base URL",
+                        label = strings.text("弹幕服务 Base URL"),
                         value = apiBaseUrl,
                         onValueChange = { apiBaseUrl = it },
                         placeholder = "https://danmaku.example.com",
@@ -3716,12 +3721,12 @@ private fun DanmakuAdminConfigSheet(
                 }
 
                 if (authMode == "dandanplay_v2") {
-                    NativeFormSection(title = "鉴权凭据") {
+                    NativeFormSection(title = strings.text("鉴权凭据")) {
                         NativeFormInputRow(
                             label = "AppId",
                             value = appId,
                             onValueChange = { appId = it },
-                            placeholder = "输入 AppId",
+                            placeholder = strings.text("输入 AppId"),
                             monospace = true,
                         )
                         NativeFormDivider()
@@ -3753,9 +3758,9 @@ private fun DanmakuAdminConfigSheet(
                         }
                     }
                 } else if (authMode == "header_token") {
-                    NativeFormSection(title = "鉴权凭据") {
+                    NativeFormSection(title = strings.text("鉴权凭据")) {
                         NativeFormInputRow(
-                            label = "请求头名称",
+                            label = strings.text("请求头名称"),
                             value = tokenHeader,
                             onValueChange = { tokenHeader = it },
                             placeholder = "Authorization",
@@ -3763,15 +3768,15 @@ private fun DanmakuAdminConfigSheet(
                         )
                         NativeFormDivider()
                         NativeFormInputRow(
-                            label = "前缀",
+                            label = strings.text("前缀"),
                             value = tokenPrefix,
                             onValueChange = { tokenPrefix = it },
-                            placeholder = "Bearer （可留空）",
+                            placeholder = strings.text("Bearer （可留空）"),
                             monospace = true,
                         )
                         NativeFormDivider()
                         NativeFormInputRow(
-                            label = "Token 密钥",
+                            label = strings.text("Token 密钥"),
                             value = tokenValue,
                             onValueChange = {
                                 tokenValue = it
@@ -3807,8 +3812,8 @@ private fun DanmakuAdminConfigSheet(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("聚合第三方关联弹幕", color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
-                        Text("拉取弹幕时附加 withRelated=true", color = colors.textMuted, fontSize = 11.5.sp)
+                        Text(strings.text("聚合第三方关联弹幕"), color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                        Text(strings.text("拉取弹幕时附加 withRelated=true"), color = colors.textMuted, fontSize = 11.5.sp)
                     }
                     Switch(
                         checked = withRelated,
@@ -3833,9 +3838,9 @@ private fun DanmakuAdminConfigSheet(
                     }
                 }
 
-                NativeFormSection(title = "缓存与超时") {
+                NativeFormSection(title = strings.text("缓存与超时")) {
                     NativeFormInputRow(
-                        label = "缓存时长（小时）",
+                        label = strings.text("缓存时长（小时）"),
                         value = cacheTtlHoursText,
                         onValueChange = { cacheTtlHoursText = it.filter(Char::isDigit) },
                         placeholder = "24",
@@ -3843,7 +3848,7 @@ private fun DanmakuAdminConfigSheet(
                     )
                     NativeFormDivider()
                     NativeFormInputRow(
-                        label = "缓存上限（MB）",
+                        label = strings.text("缓存上限（MB）"),
                         value = cacheMaxMbText,
                         onValueChange = { cacheMaxMbText = it.filter(Char::isDigit) },
                         placeholder = "200",
@@ -3851,7 +3856,7 @@ private fun DanmakuAdminConfigSheet(
                     )
                     NativeFormDivider()
                     NativeFormInputRow(
-                        label = "请求超时（秒）",
+                        label = strings.text("请求超时（秒）"),
                         value = timeoutSecondsText,
                         onValueChange = { timeoutSecondsText = it.filter(Char::isDigit) },
                         placeholder = "15",
@@ -3864,7 +3869,7 @@ private fun DanmakuAdminConfigSheet(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("经系统代理访问上游", color = colors.textPrimary, fontSize = 14.sp)
+                    Text(strings.text("经系统代理访问上游"), color = colors.textPrimary, fontSize = 14.sp)
                     Switch(
                         checked = useProxy,
                         onCheckedChange = { useProxy = it },
@@ -3877,7 +3882,7 @@ private fun DanmakuAdminConfigSheet(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("严格校验 TLS 证书", color = colors.textPrimary, fontSize = 14.sp)
+                    Text(strings.text("严格校验 TLS 证书"), color = colors.textPrimary, fontSize = 14.sp)
                     Switch(
                         checked = verifyTls,
                         onCheckedChange = { verifyTls = it },
@@ -3894,8 +3899,8 @@ private fun DanmakuAdminConfigSheet(
                 ) {
                     val mbUsed = "%.2f".format(cacheBytes / (1024.0 * 1024.0))
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("服务端弹幕缓存", color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
-                        Text("已缓存 $cacheFiles 集 · $mbUsed / $cacheMaxMbStat MB", color = colors.textMuted, fontSize = 12.sp)
+                        Text(strings.text("服务端弹幕缓存"), color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                        Text(strings.text("已缓存 %@ 集 · %@ / %@ MB", "${cacheFiles}", "${mbUsed}", "${cacheMaxMbStat}"), color = colors.textMuted, fontSize = 12.sp)
                     }
                     TextButton(
                         enabled = !busy,
@@ -3922,7 +3927,7 @@ private fun DanmakuAdminConfigSheet(
                             }
                         },
                     ) {
-                        Text("清空缓存", color = colors.danger)
+                        Text(strings.text("清空缓存"), color = colors.danger)
                     }
                 }
 
@@ -3976,7 +3981,7 @@ private fun DanmakuAdminConfigSheet(
                                         onUpdated(saved)
                                         feedbackIsError = false
                                         feedback = "配置已保存"
-                                        snackbar?.showSnackbar("弹幕服务配置已保存")
+                                        snackbar?.showSnackbar(strings.text("弹幕服务配置已保存"))
                                     }
                                     .onFailure {
                                         feedbackIsError = true
@@ -4007,6 +4012,7 @@ fun MediaServerAccountBindingsScreen(
     repository: MoviePilotRepository,
     onBack: () -> Unit,
 ) {
+    val strings = rememberMoviePilotStrings()
     val musicFeatureEnabled by repository.musicEnabled.collectAsState()
     val colors = LocalMoviePilotColors.current
     val margin = AdaptiveDeviceLayout.horizontalMargin()
@@ -4146,7 +4152,7 @@ fun MediaServerAccountBindingsScreen(
                 bindings = bindings.map { if (it.server == updated.server) updated else it }
                 activeBindTarget = null
                 scope.launch {
-                    snackbar?.showSnackbar("已绑定 ${updated.server}，实时会话同步已启用")
+                    snackbar?.showSnackbar(strings.text("已绑定 %@，实时会话同步已启用", "${updated.server}"))
                 }
             },
         )
@@ -4156,7 +4162,7 @@ fun MediaServerAccountBindingsScreen(
     if (unbindTarget != null) {
         AlertDialog(
             onDismissRequest = { if (!isUnbinding) pendingUnbindTarget = null },
-            title = { Text("解除 ${unbindTarget.server} 绑定？") },
+            title = { Text(moviePilotText("解除 %@ 绑定？", "${unbindTarget.server}")) },
             text = { Text(moviePilotText("解绑后将清除已保存的个人同步令牌，恢复为服务器默认进度同步模式。")) },
             dismissButton = {
                 TextButton(
@@ -4177,7 +4183,7 @@ fun MediaServerAccountBindingsScreen(
                                 reloadBindings()
                                 snackbar?.showSnackbar(msg)
                             }.onFailure { err ->
-                                snackbar?.showSnackbar(err.message ?: "解绑失败")
+                                snackbar?.showSnackbar(err.message ?: strings.text("解绑失败"))
                             }
                         }
                     },
@@ -4316,7 +4322,7 @@ private fun MediaServerAccountBindSheet(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Text(
-                text = "绑定 ${target.server}",
+                text = moviePilotText("绑定 %@", "${target.server}"),
                 color = colors.textPrimary,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
