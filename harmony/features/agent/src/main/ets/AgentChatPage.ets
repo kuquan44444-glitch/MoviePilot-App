@@ -392,7 +392,7 @@ struct AgentMessageItemView {
         }).id('native-agent-recover-choice-' + card.id)
       }
       if (card.status === 'selected') {
-        Text(`已选择：${card.selected_label ?? card.selected_value ?? ''}`).fontSize(12).fontColor(this.accentHex).width('100%')
+        Text(harmonyText(this.locale, this.getUIContext(), '已选择：%@', `${card.selected_label ?? card.selected_value ?? ''}`)).fontSize(12).fontColor(this.accentHex).width('100%')
         if (card.selected_value && card.selected_value !== card.selected_label) {
           Text(card.selected_value).fontSize(11).fontColor(mpSecondaryText(this.isDark)).width('100%')
         }
@@ -1230,7 +1230,7 @@ export struct HarmonyAgentChatPage {
         Column({ space: 10 }) {
           ForEach(this.pendingSessionIDs, (sessionID: string, index: number) => {
             if (!this.sessions.some((item: MpAgentSessionSummary) => item.sessionId === sessionID)) {
-              NativeAdaptivePill({ title: `未确认对话 ${index + 1}`, onTap: () => this.reopenPending(sessionID) })
+              NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '未确认对话 %@', `${index + 1}`), onTap: () => this.reopenPending(sessionID) })
             }
           }, (sessionID: string) => sessionID)
           if (this.failedSessionPage === 1) {
@@ -1266,7 +1266,7 @@ export struct HarmonyAgentChatPage {
                           NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '当前'), tintHex: this.accentHex })
                         }
                       }.width('100%')
-                      Text(`${s.messageCount} 条消息${s.updatedAt ? ' · ' + s.updatedAt : ''}`)
+                      Text(harmonyText(this.locale, this.getUIContext(), '%@ 条消息%@', `${s.messageCount}`, `${s.updatedAt ? ' · ' + s.updatedAt : ''}`))
                         .fontSize(11.5).fontColor(mpSecondaryText(this.isDark))
                     }
                     .alignItems(HorizontalAlign.Start).layoutWeight(1)
@@ -1540,7 +1540,7 @@ export struct HarmonyAgentChatPage {
       if (this.pendingAttachments.length > 0 || this.uploading || this.recording) {
         Row({ space: 8 }) {
           if (this.recording) {
-            NativeAdaptiveBadge({ text: `🎙 正在录音 ${this.recordSeconds}s（点击麦克风停止上传）`, tintHex: '#E84855', filled: true })
+            NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '🎙 正在录音 %@s（点击麦克风停止上传）', `${this.recordSeconds}`), tintHex: '#E84855', filled: true })
           }
           if (this.uploading) {
             NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '正在上传附件…'), tintHex: this.accentHex })

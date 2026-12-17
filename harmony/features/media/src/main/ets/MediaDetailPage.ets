@@ -142,14 +142,14 @@ export struct HarmonyMediaDetailPage {
 
   private primarySubscribeLabel(): string {
     if (this.isTvMedia() && this.seasons.length > 0) {
-      return `订阅第 ${this.activeSeasonNumber} 季`;
+      return harmonyText(this.locale, this.getUIContext(), '订阅第 %@ 季', `${this.activeSeasonNumber}`);
     }
     return harmonyText(this.locale, this.getUIContext(), '添加订阅');
   }
 
   private primarySubscribedLabel(): string {
     if (this.isTvMedia() && this.seasons.length > 0 && this.subscribedSeasons.includes(this.activeSeasonNumber)) {
-      return `第 ${this.activeSeasonNumber} 季已订阅`;
+      return harmonyText(this.locale, this.getUIContext(), '第 %@ 季已订阅', `${this.activeSeasonNumber}`);
     }
     return harmonyText(this.locale, this.getUIContext(), '已订阅');
   }
@@ -479,7 +479,7 @@ export struct HarmonyMediaDetailPage {
 
     this.getUIContext().showAlertDialog({
       title: harmonyText(this.locale, this.getUIContext(), '取消订阅'),
-      message: `确定要取消订阅「${media.title}${seasonLabel ? ' · ' + seasonLabel : ''}」吗？`,
+      message: harmonyText(this.locale, this.getUIContext(), '确定要取消订阅「%@%@」吗？', `${media.title}`, `${seasonLabel ? ' · ' + seasonLabel : ''}`),
       autoCancel: true,
       primaryButton: {
         value: harmonyText(this.locale, this.getUIContext(), '保留订阅'),
@@ -565,7 +565,7 @@ export struct HarmonyMediaDetailPage {
       .backgroundColor('#34C759')
       .enabled(!this.mutatingSubscribe)
       .opacity(this.mutatingSubscribe ? 0.72 : 1)
-      .accessibilityText(`${this.primarySubscribedLabel()}，点击取消订阅`)
+      .accessibilityText(harmonyText(this.locale, this.getUIContext(), '%@，点击取消订阅', `${this.primarySubscribedLabel()}`))
       .onClick(() => this.confirmCancelSubscribe())
     } else {
       Button() {
@@ -596,13 +596,13 @@ export struct HarmonyMediaDetailPage {
   seasonsSectionBuilder() {
     Column({ space: 12 }) {
       Row() {
-        Text(`分季 (${this.seasons.length})`)
+        Text(harmonyText(this.locale, this.getUIContext(), '分季 (%@)', `${this.seasons.length}`))
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
           .fontColor(mpPrimaryText(this.isDark))
           .layoutWeight(1)
         if (this.subscribedSeasons.length > 0) {
-          Text(`已订 ${this.subscribedSeasons.length} 季`)
+          Text(harmonyText(this.locale, this.getUIContext(), '已订 %@ 季', `${this.subscribedSeasons.length}`))
             .fontSize(12)
             .fontWeight(FontWeight.Medium)
             .fontColor('#34C759')
@@ -753,7 +753,7 @@ export struct HarmonyMediaDetailPage {
       } else if (this.tmdbEpisodes.length > 0) {
         Column({ space: 10 }) {
           Row() {
-            Text(`剧集 · 第 ${this.activeSeasonNumber} 季 (${this.tmdbEpisodes.length})`)
+            Text(harmonyText(this.locale, this.getUIContext(), '剧集 · 第 %@ 季 (%@)', `${this.activeSeasonNumber}`, `${this.tmdbEpisodes.length}`))
               .fontSize(16)
               .fontWeight(FontWeight.Bold)
               .fontColor(mpPrimaryText(this.isDark))
@@ -809,7 +809,7 @@ export struct HarmonyMediaDetailPage {
                           .margin({ right: ep.runtimeMinutes > 0 ? 5 : 0 })
                       }
                       if (ep.runtimeMinutes > 0) {
-                        Text(`${ep.runtimeMinutes} 分钟`)
+                        Text(harmonyText(this.locale, this.getUIContext(), '%@ 分钟', `${ep.runtimeMinutes}`))
                           .fontSize(10.5)
                           .fontColor('#E6FFFFFF')
                           .padding({ left: 6, right: 6, top: 2, bottom: 2 })
@@ -1615,7 +1615,7 @@ export struct HarmonyMediaSeasonDetailPage {
             id: `fallback_${sNum}_${num}`,
             seasonNumber: sNum,
             episodeNumber: num,
-            title: `第 ${num} 集`,
+            title: harmonyText(this.locale, this.getUIContext(), '第 %@ 集', `${num}`),
             overview: '',
             airDate: '',
             runtimeMinutes: 0,
@@ -1725,7 +1725,7 @@ export struct HarmonyMediaSeasonDetailPage {
     if (this.isSubscribed) {
       this.getUIContext().showAlertDialog({
         title: harmonyText(this.locale, this.getUIContext(), '取消订阅'),
-        message: `确认取消《${this.seriesItem.title}》${this.seasonDisplayTitle()}的订阅吗？`,
+        message: harmonyText(this.locale, this.getUIContext(), '确认取消《%@》%@的订阅吗？', `${this.seriesItem.title}`, `${this.seasonDisplayTitle()}`),
         autoCancel: true,
         primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '保留'), action: () => {} },
         secondaryButton: {
@@ -1828,7 +1828,7 @@ export struct HarmonyMediaSeasonDetailPage {
                       .fontColor(mpSecondaryText(this.isDark))
                   }
                   if (Math.max(this.seasonInfo.episodeCount, this.episodes.length) > 0) {
-                    Text(`共 ${Math.max(this.seasonInfo.episodeCount, this.episodes.length)} 集`)
+                    Text(harmonyText(this.locale, this.getUIContext(), '共 %@ 集', `${Math.max(this.seasonInfo.episodeCount, this.episodes.length)}`))
                       .fontSize(12)
                       .fontColor(mpSecondaryText(this.isDark))
                   }
@@ -2096,7 +2096,7 @@ export struct HarmonyMediaSeasonDetailPage {
                                   .fontColor(mpSecondaryText(this.isDark))
                               }
                               if (ep.runtimeMinutes > 0) {
-                                Text(`${ep.runtimeMinutes} 分钟`)
+                                Text(harmonyText(this.locale, this.getUIContext(), '%@ 分钟', `${ep.runtimeMinutes}`))
                                   .fontSize(11.5)
                                   .fontColor(mpSecondaryText(this.isDark))
                               }

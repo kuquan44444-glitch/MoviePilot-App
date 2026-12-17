@@ -522,7 +522,7 @@ export struct HarmonyResourceSearchPage {
         const s = this.sites.find((x: MpSiteItem) => x.id === this.selectedSiteIds[0]);
         return `${s ? s.name : '1站'} ▾`;
       }
-      return `${this.selectedSiteIds.length}站 ▾`;
+      return harmonyText(this.locale, this.getUIContext(), '%@站 ▾', `${this.selectedSiteIds.length}`);
     }
     return harmonyText(this.locale, this.getUIContext(), '默认 ▾');
   }
@@ -689,7 +689,7 @@ export struct HarmonyResourceSearchPage {
       if (this.facetSelectionFor(dimKey).length > 0) {
         Divider().color(HarmonyThemeColors.chipFill(this.isDark)).margin({ top: 2, bottom: 2 })
         Row() {
-          Text(`清空${dimTitle}`)
+          Text(harmonyText(this.locale, this.getUIContext(), '清空%@', `${dimTitle}`))
             .fontSize(13)
             .fontColor('#E84855')
             .fontWeight(FontWeight.Medium)
@@ -879,12 +879,12 @@ export struct HarmonyResourceSearchPage {
             if (this.facetOptionsFor(this.computeFacetOptions(), dim.key).length > 0) {
               Column({ space: 8 }) {
                 Row() {
-                  Text(`${dim.sheetTitle}（可多选）`)
+                  Text(harmonyText(this.locale, this.getUIContext(), '%@（可多选）', `${dim.sheetTitle}`))
                     .fontSize(13)
                     .fontColor(mpSecondaryText(this.isDark))
                     .layoutWeight(1)
                   if (this.facetSelectionFor(dim.key).length > 0) {
-                    Text(`清空 (${this.facetSelectionFor(dim.key).length})`)
+                    Text(harmonyText(this.locale, this.getUIContext(), '清空 (%@)', `${this.facetSelectionFor(dim.key).length}`))
                       .fontSize(12)
                       .fontColor('#E84855')
                       .fontWeight(FontWeight.Medium)
@@ -964,7 +964,7 @@ export struct HarmonyResourceSearchPage {
                     logoSize: 15,
                     cornerRadius: 4
                   })
-                  Text(`${this.selectedItem.siteName} · ${formatByteSize(this.selectedItem.sizeBytes)} · 做种 ${this.selectedItem.seeders}`)
+                  Text(harmonyText(this.locale, this.getUIContext(), '%@ · %@ · 做种 %@', `${this.selectedItem.siteName}`, `${formatByteSize(this.selectedItem.sizeBytes)}`, `${this.selectedItem.seeders}`))
                     .fontSize(12).fontColor(mpSecondaryText(this.isDark))
                 }.width('100%')
               }.alignItems(HorizontalAlign.Start)
@@ -973,7 +973,7 @@ export struct HarmonyResourceSearchPage {
 
           if (this.sameSpecVariants.length > 1) {
             Row() {
-              Text(`选择同规格站点源（已选 ${this.selectedVariantKeys.length}/${this.sameSpecVariants.length}）`)
+              Text(harmonyText(this.locale, this.getUIContext(), '选择同规格站点源（已选 %@/%@）', `${this.selectedVariantKeys.length}`, `${this.sameSpecVariants.length}`))
                 .fontSize(12.5).fontWeight(FontWeight.Medium).fontColor(mpSecondaryText(this.isDark))
               Blank()
               NativeAdaptivePill({
@@ -1003,7 +1003,7 @@ export struct HarmonyResourceSearchPage {
                   Column({ space: 2 }) {
                     Text(`${variant.siteName}${variant.volumeFactor ? ' · ' + variant.volumeFactor : ''}`)
                       .fontSize(13).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
-                    Text(`${formatByteSize(variant.sizeBytes)} · 做种 ${variant.seeders}`)
+                    Text(harmonyText(this.locale, this.getUIContext(), '%@ · 做种 %@', `${formatByteSize(variant.sizeBytes)}`, `${variant.seeders}`))
                       .fontSize(11.5).fontColor(mpSecondaryText(this.isDark))
                   }.alignItems(HorizontalAlign.Start).layoutWeight(1)
                   Text(this.selectedVariantKeys.includes(this.variantKeyOf(variant)) ? '✓' : '○')
@@ -1175,7 +1175,7 @@ export struct HarmonyResourceSearchPage {
         Row({ space: 8 }) {
           Row({ space: 5 }) {
             SymbolGlyph($r('sys.symbol.sort')).fontSize(13).fontColor([mpPrimaryText(this.isDark)])
-            Text(`排序 · ${this.sortLabel()}`).fontSize(12.5).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark))
+            Text(harmonyText(this.locale, this.getUIContext(), '排序 · %@', `${this.sortLabel()}`)).fontSize(12.5).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark))
           }
           .padding({ left: 12, right: 12, top: 8, bottom: 8 })
           .borderRadius(16)

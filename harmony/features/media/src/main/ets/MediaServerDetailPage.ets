@@ -624,9 +624,9 @@ export struct HarmonyMediaServerDetailPage {
         ?? this.episodes[this.nextPlayableEpisodeIndex()];
       const epTag = targetEp.episodeNumber > 0 ? ` E${String(targetEp.episodeNumber).padStart(2, '0')}` : '';
       if (targetEp.resumePositionMs > 30000 && !targetEp.played) {
-        return `继续播放${epTag}`;
+        return harmonyText(this.locale, this.getUIContext(), '继续播放%@', `${epTag}`);
       }
-      return `播放${epTag}`;
+      return harmonyText(this.locale, this.getUIContext(), '播放%@', `${epTag}`);
     }
     if (this.detail && this.detail.resumePositionMs > 30000) {
       return harmonyText(this.locale, this.getUIContext(), '继续播放');
@@ -801,7 +801,7 @@ export struct HarmonyMediaServerDetailPage {
     if (this.isPrimarySubscribed()) {
       this.getUIContext().showAlertDialog({
         title: harmonyText(this.locale, this.getUIContext(), '取消订阅'),
-        message: `确定要取消订阅「${proxy.title}${sn !== undefined && this.seasons.length > 0 ? ' · 第 ' + sn + ' 季' : ''}」吗？`,
+        message: harmonyText(this.locale, this.getUIContext(), '确定要取消订阅「%@%@」吗？', `${proxy.title}`, `${sn !== undefined && this.seasons.length > 0 ? ' · 第 ' + sn + ' 季' : ''}`),
         autoCancel: true,
         primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '保留订阅'), action: () => {} },
         secondaryButton: {
@@ -1114,7 +1114,7 @@ export struct HarmonyMediaServerDetailPage {
                 .fontColor(mpPrimaryText(this.isDark))
                 .width('100%')
               if (this.subscribeSeason !== undefined) {
-                Text(`第 ${this.subscribeSeason} 季`)
+                Text(harmonyText(this.locale, this.getUIContext(), '第 %@ 季', `${this.subscribeSeason}`))
                   .fontSize(12.5)
                   .fontColor(mpSecondaryText(this.isDark))
                   .width('100%')
@@ -1193,7 +1193,7 @@ export struct HarmonyMediaServerDetailPage {
             .fontColor(mpPrimaryText(this.isDark))
             .layoutWeight(1)
           if (this.episodes.length > 0) {
-            Text(`共 ${this.episodes.length} 首`)
+            Text(harmonyText(this.locale, this.getUIContext(), '共 %@ 首', `${this.episodes.length}`))
               .fontSize(12)
               .fontColor(mpSecondaryText(this.isDark))
           }
@@ -1266,7 +1266,7 @@ export struct HarmonyMediaServerDetailPage {
             .fontColor(mpPrimaryText(this.isDark))
             .layoutWeight(1)
           if (!this.loadingEpisodes && this.episodes.length > 0) {
-            Text(`共 ${this.episodes.length} 集`)
+            Text(harmonyText(this.locale, this.getUIContext(), '共 %@ 集', `${this.episodes.length}`))
               .fontSize(12)
               .fontColor(mpSecondaryText(this.isDark))
           }
@@ -1562,7 +1562,7 @@ export struct HarmonyMediaServerDetailPage {
                 radius: 18
               })
               .hoverEffect(HoverEffect.Highlight)
-              .accessibilityText(`打开 ${lnk.label} 外部链接`)
+              .accessibilityText(harmonyText(this.locale, this.getUIContext(), '打开 %@ 外部链接', `${lnk.label}`))
               .onClick(() => this.openExternalUrl(lnk.url))
             }, (lnk: ExternalLinkChipItem) => lnk.id)
           }
@@ -1828,12 +1828,12 @@ export struct HarmonyMediaServerDetailPage {
 
             if (this.selectedParts().length > 1) {
               Column({ space: 8 }) {
-                Text(`选段 · ${this.partDetail?.partCount || this.selectedParts().length} 段`)
+                Text(harmonyText(this.locale, this.getUIContext(), '选段 · %@ 段', `${this.partDetail?.partCount || this.selectedParts().length}`))
                   .fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
                 ForEach(this.selectedParts(), (part: MpMediaServerPart, index: number) => {
                   Button() {
                     Row({ space: 8 }) {
-                      Text(`第 ${index + 1} 段 · ${part.name}`).layoutWeight(1).maxLines(1)
+                      Text(harmonyText(this.locale, this.getUIContext(), '第 %@ 段 · %@', `${index + 1}`, `${part.name}`)).layoutWeight(1).maxLines(1)
                       if ((part.durationMs ?? 0) > 0) { Text(formatMediaDurationMs(part.durationMs ?? 0)).fontSize(12) }
                     }
                   }

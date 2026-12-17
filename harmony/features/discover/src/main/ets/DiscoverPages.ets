@@ -451,7 +451,7 @@ struct PosterCard {
           try { promptAction.showToast({ message: msg, duration: 2000 }); } catch { /* ignore */ }
         },
         onDeleted: (deleted: MpSubscribeItem) => {
-          try { promptAction.showToast({ message: `已取消订阅「${deleted.name}」`, duration: 2000 }); } catch { /* ignore */ }
+          try { promptAction.showToast({ message: harmonyText(this.locale, this.getUIContext(), '已取消订阅「%@」', `${deleted.name}`), duration: 2000 }); } catch { /* ignore */ }
         }
       })
     }
@@ -2014,7 +2014,7 @@ export struct HarmonyMediaServerLibraryPage {
                     .fontSize(17)
                     .fontColor([mpSecondaryText(this.isDark)])
                     .margin({ left: 8 })
-                  TextInput({ placeholder: `搜索「${this.activeLib()?.name ?? '媒体库'}」…`, text: this.keyword })
+                  TextInput({ placeholder: harmonyText(this.locale, this.getUIContext(), '搜索「%@」…', `${this.activeLib()?.name ?? '媒体库'}`), text: this.keyword })
                     .layoutWeight(1)
                     .fontColor(mpPrimaryText(this.isDark))
                     .placeholderColor(mpSecondaryText(this.isDark))
@@ -2077,7 +2077,7 @@ export struct HarmonyMediaServerLibraryPage {
                   .layoutWeight(1)
                   .alignItems(HorizontalAlign.Start)
                 } else {
-                  Text(`共 ${this.totalCount} 项${this.activeLib()?.serverName ? ' · ' + this.activeLib()!.serverName : ''}`)
+                  Text(harmonyText(this.locale, this.getUIContext(), '共 %@ 项%@', `${this.totalCount}`, `${this.activeLib()?.serverName ? ' · ' + this.activeLib()!.serverName : ''}`))
                     .fontSize(12)
                     .fontColor(mpSecondaryText(this.isDark))
                     .layoutWeight(1)
@@ -3204,7 +3204,7 @@ export struct HarmonyGlobalSearchPage {
       } else {
         Column({ space: 8 }) {
           SymbolGlyph($r('sys.symbol.magnifyingglass')).fontSize(36).fontColor([mpSecondaryText(this.isDark)])
-          Text(`未找到与「${this.query}」相关的内容`)
+          Text(harmonyText(this.locale, this.getUIContext(), '未找到与「%@」相关的内容', `${this.query}`))
             .fontSize(14)
             .fontColor(mpSecondaryText(this.isDark))
         }

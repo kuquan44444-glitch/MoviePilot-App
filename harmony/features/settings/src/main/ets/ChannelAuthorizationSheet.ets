@@ -531,7 +531,7 @@ export struct ChannelAuthorizationSheet {
                 Text(`${auth.source || auth.channel}${auth.senderId ? ' · ' + auth.senderId : ''}`)
                   .fontSize(11.5).fontColor(mpSecondaryText(this.isDark)).maxLines(1)
                 if (auth.linkedUsername && auth.linkedUsername.length > 0) {
-                  Text(`已关联账号：${auth.linkedUsername}`).fontSize(11.5).fontColor('#34C759')
+                  Text(harmonyText(this.locale, this.getUIContext(), '已关联账号：%@', `${auth.linkedUsername}`)).fontSize(11.5).fontColor('#34C759')
                 }
               }
               .alignItems(HorizontalAlign.Start)

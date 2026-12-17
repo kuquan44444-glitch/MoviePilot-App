@@ -671,7 +671,7 @@ export struct HarmonyDashboardPage {
 
   private monthlyBadgeText(delta: number | undefined, fallback: string): string {
     if (delta !== undefined && delta > 0) {
-      return `本月 +${this.formatCount(delta)}`;
+      return harmonyText(this.locale, this.getUIContext(), '本月 +%@', `${this.formatCount(delta)}`);
     }
     return fallback;
   }
@@ -766,7 +766,7 @@ export struct HarmonyDashboardPage {
                 SymbolGlyph($r('sys.symbol.star_circle'))
                   .fontSize(12)
                   .fontColor(['#E8C678'])
-                Text(`${this.community.earnedCount} 枚勋章`)
+                Text(harmonyText(this.locale, this.getUIContext(), '%@ 枚勋章', `${this.community.earnedCount}`))
                   .fontSize(11)
                   .fontWeight(FontWeight.Medium)
                   .fontColor('#E8C678')
@@ -1293,7 +1293,7 @@ export struct HarmonyDashboardPage {
               Text(`${formatByteSize(this.stats.storageUsedBytes)} / ${formatByteSize(this.stats.storageTotalBytes)}`)
                 .fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
               Text(harmonyText(this.locale, this.getUIContext(), '已用 / 总容量')).fontSize(12).fontColor(mpSecondaryText(this.isDark))
-              Text(`剩余 ${formatByteSize(Math.max(0, this.stats.storageTotalBytes - this.stats.storageUsedBytes))}`)
+              Text(harmonyText(this.locale, this.getUIContext(), '剩余 %@', `${formatByteSize(Math.max(0, this.stats.storageTotalBytes - this.stats.storageUsedBytes))}`))
                 .fontSize(13).fontColor(GeneratedDesignTokens.semanticColor('success', this.isDark))
             }.alignItems(HorizontalAlign.Start)
           }.width('100%')
@@ -1470,7 +1470,7 @@ export struct HarmonyDashboardPage {
         Row() {
           Text(harmonyText(this.locale, this.getUIContext(), '后台服务')).fontSize(18).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
           Blank()
-          Text(`${this.schedulers.length > 0 ? this.schedulers.length : this.stats.scheduleCount} 项`)
+          Text(harmonyText(this.locale, this.getUIContext(), '%@ 项', `${this.schedulers.length > 0 ? this.schedulers.length : this.stats.scheduleCount}`))
             .fontSize(12.5)
             .fontColor(mpSecondaryText(this.isDark))
           Text(harmonyText(this.locale, this.getUIContext(), '全部'))
@@ -1486,7 +1486,7 @@ export struct HarmonyDashboardPage {
             CinematicPanel({ panelPadding: 14, cornerRadius: 18, interactive: true }) {
               Row({ space: 10 }) {
                 SymbolGlyph($r('sys.symbol.clock')).fontSize(18).fontColor([this.accentHex])
-                Text(`当前共有 ${this.stats.scheduleCount} 项后台定时服务`)
+                Text(harmonyText(this.locale, this.getUIContext(), '当前共有 %@ 项后台定时服务', `${this.stats.scheduleCount}`))
                   .fontSize(13.5).fontColor(mpSecondaryText(this.isDark)).layoutWeight(1)
                 SymbolGlyph($r('sys.symbol.chevron_forward')).fontSize(13).fontColor([mpMutedText(this.isDark)])
               }.width('100%')
@@ -2546,7 +2546,7 @@ export struct HarmonyDiagnosticsPage {
           .scrollBar(BarState.Off)
           .layoutWeight(1)
 
-          Text(`${this.filteredLogEntries().length} 条`)
+          Text(harmonyText(this.locale, this.getUIContext(), '%@ 条', `${this.filteredLogEntries().length}`))
             .fontSize(11.5)
             .fontWeight(FontWeight.Medium)
             .fontColor(mpSecondaryText(this.isDark))
@@ -2964,7 +2964,7 @@ export struct HarmonyDiagnosticsPage {
         if ((result.applyWords ?? []).length > 0) {
           Divider().color(HarmonyThemeColors.divider(this.isDark))
           Column({ space: 6 }) {
-            Text(`已命中识别词（${(result.applyWords ?? []).length}）`)
+            Text(harmonyText(this.locale, this.getUIContext(), '已命中识别词（%@）', `${(result.applyWords ?? []).length}`))
               .fontSize(12)
               .fontWeight(FontWeight.Medium)
               .fontColor(mpSecondaryText(this.isDark))
@@ -3017,7 +3017,7 @@ export struct HarmonyDiagnosticsPage {
           .layoutWeight(1)
 
           if (result.matched && result.priority !== null) {
-            NativeAdaptiveBadge({ text: `优先级 P${result.priority}`, tintHex: '#34C759', filled: true })
+            NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '优先级 P%@', `${result.priority}`), tintHex: '#34C759', filled: true })
           }
         }
         .width('100%')
@@ -3102,7 +3102,7 @@ export struct HarmonyDiagnosticsPage {
                           HarmonySkeletonBlock({ blockWidth: 46, blockHeight: 20, cornerRadius: 10, tone: 'subtle' })
                         }
                       } else {
-                        NativeAdaptiveBadge({ text: `${this.wordLineCount()} 条`, tintHex: this.accentHex })
+                        NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '%@ 条', `${this.wordLineCount()}`), tintHex: this.accentHex })
                       }
                     }.width('100%')
 
@@ -3288,7 +3288,7 @@ export struct HarmonyDiagnosticsPage {
                   Row({ space: 10 }) {
                     Column({ space: 3 }) {
                       Text(s.name).fontSize(14.5).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
-                      Text(`${s.provider} · 下次 ${s.nextRun || '等待调度'}`).fontSize(11.5).fontColor(mpSecondaryText(this.isDark))
+                      Text(harmonyText(this.locale, this.getUIContext(), '%@ · 下次 %@', `${s.provider}`, `${s.nextRun || '等待调度'}`)).fontSize(11.5).fontColor(mpSecondaryText(this.isDark))
                     }.alignItems(HorizontalAlign.Start).layoutWeight(1)
                     Button(harmonyText(this.locale, this.getUIContext(), '运行'))
                       .height(32).padding({ left: 12, right: 12 }).borderRadius(16)
