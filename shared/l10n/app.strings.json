@@ -13054,8 +13054,8 @@
     "用户读取失败，重新加载": {
       "zh-Hans": "用户读取失败，重新加载",
       "zh-Hant": "使用者讀取失敗，重新載入",
-      "en": "Failed to load users. Reload.",
-      "vi": "Đọc người dùng thất bại, tải lại"
+      "en": "Failed to load users. Try again.",
+      "vi": "Không thể tải danh sách người dùng. Thử lại."
     },
     "暂无匹配的用户": {
       "zh-Hans": "暂无匹配的用户",
@@ -13680,6 +13680,5826 @@
       "zh-Hant": "目前偏移",
       "en": "Current offset",
       "vi": "Độ lệch hiện tại"
+    },
+    "+ 新增规则": {
+      "zh-Hans": "+ 新增规则",
+      "zh-Hant": "+ 新增規則",
+      "en": "+ Add rule",
+      "vi": "+ Thêm quy tắc"
+    },
+    "10分钟": {
+      "zh-Hans": "10分钟",
+      "zh-Hant": "10分鐘",
+      "en": "10 minutes",
+      "vi": "10 phút"
+    },
+    "115 网盘 OAuth 授权": {
+      "zh-Hans": "115 网盘 OAuth 授权",
+      "zh-Hant": "115 網盤 OAuth 授權",
+      "en": "115 Drive OAuth authorization",
+      "vi": "Ủy quyền OAuth 115 Drive"
+    },
+    "12小时": {
+      "zh-Hans": "12小时",
+      "zh-Hant": "12小時",
+      "en": "12 hours",
+      "vi": "12 giờ"
+    },
+    "15秒": {
+      "zh-Hans": "15秒",
+      "zh-Hant": "15秒",
+      "en": "15 seconds",
+      "vi": "15 giây"
+    },
+    "1分钟": {
+      "zh-Hans": "1分钟",
+      "zh-Hant": "1分鐘",
+      "en": "1 minute",
+      "vi": "1 phút"
+    },
+    "1周": {
+      "zh-Hans": "1周",
+      "zh-Hant": "1周",
+      "en": "1 week",
+      "vi": "1 tuần"
+    },
+    "1天": {
+      "zh-Hans": "1天",
+      "zh-Hant": "1天",
+      "en": "1 day",
+      "vi": "1 ngày"
+    },
+    "1小时": {
+      "zh-Hans": "1小时",
+      "zh-Hant": "1小時",
+      "en": "1 hour",
+      "vi": "1 giờ"
+    },
+    "2X免费": {
+      "zh-Hans": "2X免费",
+      "zh-Hant": "2X免費",
+      "en": "2X free",
+      "vi": "Miễn phí 2X"
+    },
+    "30分钟": {
+      "zh-Hans": "30分钟",
+      "zh-Hant": "30分鐘",
+      "en": "30 minutes",
+      "vi": "30 phút"
+    },
+    "30天": {
+      "zh-Hans": "30天",
+      "zh-Hant": "30天",
+      "en": "30 days",
+      "vi": "30 ngày"
+    },
+    "3小时": {
+      "zh-Hans": "3小时",
+      "zh-Hant": "3小時",
+      "en": "3 hours",
+      "vi": "3 giờ"
+    },
+    "4K背景": {
+      "zh-Hans": "4K背景",
+      "zh-Hant": "4K背景",
+      "en": "4K backdrop",
+      "vi": "Ảnh nền 4K"
+    },
+    "5分钟": {
+      "zh-Hans": "5分钟",
+      "zh-Hant": "5分鐘",
+      "en": "5 minutes",
+      "vi": "5 phút"
+    },
+    "6小时": {
+      "zh-Hans": "6小时",
+      "zh-Hant": "6小時",
+      "en": "6 hours",
+      "vi": "6 giờ"
+    },
+    "AMLL地址": {
+      "zh-Hans": "AMLL地址",
+      "zh-Hant": "AMLL位址",
+      "en": "AMLL URL",
+      "vi": "Địa chỉ AMLL"
+    },
+    "API 地址": {
+      "zh-Hans": "API 地址",
+      "zh-Hant": "API 位址",
+      "en": "API URL",
+      "vi": "Địa chỉ API"
+    },
+    "API令牌（至少16字符）": {
+      "zh-Hans": "API令牌（至少16字符）",
+      "zh-Hant": "API權杖（至少16字元）",
+      "en": "API token (at least 16 characters)",
+      "vi": "Token API (tối thiểu 16 ký tự)"
+    },
+    "API协议": {
+      "zh-Hans": "API协议",
+      "zh-Hant": "API協議",
+      "en": "API protocol",
+      "vi": "Giao thức API"
+    },
+    "AcoustID密钥": {
+      "zh-Hans": "AcoustID密钥",
+      "zh-Hant": "AcoustID金鑰",
+      "en": "AcoustID key",
+      "vi": "Khóa AcoustID"
+    },
+    "Bangumi图片域名": {
+      "zh-Hans": "Bangumi图片域名",
+      "zh-Hant": "Bangumi圖片域名",
+      "en": "Bangumi image domain",
+      "vi": "Tên miền ảnh Bangumi"
+    },
+    "Bangumi接口域名": {
+      "zh-Hans": "Bangumi接口域名",
+      "zh-Hant": "Bangumi介面域名",
+      "en": "Bangumi API domain",
+      "vi": "Tên miền API Bangumi"
+    },
+    "Bearer （可留空）": {
+      "zh-Hans": "Bearer （可留空）",
+      "zh-Hant": "Bearer （可留空）",
+      "en": "Bearer (optional)",
+      "vi": "Bearer (có thể để trống)"
+    },
+    "CPU 占用": {
+      "zh-Hans": "CPU 占用",
+      "zh-Hant": "CPU 佔用",
+      "en": "CPU usage",
+      "vi": "Mức dùng CPU"
+    },
+    "Cron 表达式": {
+      "zh-Hans": "Cron 表达式",
+      "zh-Hant": "Cron 表示式",
+      "en": "Cron expression",
+      "vi": "Biểu thức Cron"
+    },
+    "Emby · Jellyfin · Plex 实时播放会话同步": {
+      "zh-Hans": "Emby · Jellyfin · Plex 实时播放会话同步",
+      "zh-Hant": "Emby · Jellyfin · Plex 實時播放會話同步",
+      "en": "Real-time playback session sync for Emby · Jellyfin · Plex",
+      "vi": "Đồng bộ phiên phát trực tiếp Emby · Jellyfin · Plex"
+    },
+    "FlareSolverr 地址": {
+      "zh-Hans": "FlareSolverr 地址",
+      "zh-Hant": "FlareSolverr 位址",
+      "en": "FlareSolverr URL",
+      "vi": "Địa chỉ FlareSolverr"
+    },
+    "GitHub代理": {
+      "zh-Hans": "GitHub代理",
+      "zh-Hant": "GitHub代理",
+      "en": "GitHub proxy",
+      "vi": "Proxy GitHub"
+    },
+    "LRCLIB地址": {
+      "zh-Hans": "LRCLIB地址",
+      "zh-Hant": "LRCLIB位址",
+      "en": "LRCLIB URL",
+      "vi": "Địa chỉ LRCLIB"
+    },
+    "MoviePilot 智能助手": {
+      "zh-Hans": "MoviePilot 智能助手",
+      "zh-Hant": "MoviePilot 智慧助手",
+      "en": "MoviePilot AI assistant",
+      "vi": "Trợ lý thông minh MoviePilot"
+    },
+    "NFO 元数据": {
+      "zh-Hans": "NFO 元数据",
+      "zh-Hant": "NFO 後設資料",
+      "en": "NFO metadata",
+      "vi": "Siêu dữ liệu NFO"
+    },
+    "OCR 服务地址": {
+      "zh-Hans": "OCR 服务地址",
+      "zh-Hant": "OCR 服務位址",
+      "en": "OCR service URL",
+      "vi": "Địa chỉ dịch vụ OCR"
+    },
+    "PIP镜像源": {
+      "zh-Hans": "PIP镜像源",
+      "zh-Hant": "PIP映象源",
+      "en": "PIP mirror",
+      "vi": "Nguồn mirror PIP"
+    },
+    "QQ 机器人 AppID": {
+      "zh-Hans": "QQ 机器人 AppID",
+      "zh-Hant": "QQ 機器人 AppID",
+      "en": "QQ bot AppID",
+      "vi": "AppID bot QQ"
+    },
+    "RSS 订阅": {
+      "zh-Hans": "RSS 订阅",
+      "zh-Hant": "RSS 訂閱",
+      "en": "RSS subscription",
+      "vi": "Đăng ký RSS"
+    },
+    "Rust加速": {
+      "zh-Hans": "Rust加速",
+      "zh-Hant": "Rust加速",
+      "en": "Rust acceleration",
+      "vi": "Tăng tốc Rust"
+    },
+    "SEC...（可选）": {
+      "zh-Hans": "SEC...（可选）",
+      "zh-Hant": "SEC...（可選）",
+      "en": "SEC... (optional)",
+      "vi": "SEC... (tùy chọn)"
+    },
+    "SQLiteWAL模式": {
+      "zh-Hans": "SQLiteWAL模式",
+      "zh-Hant": "SQLiteWAL模式",
+      "en": "SQLite WAL mode",
+      "vi": "Chế độ SQLite WAL"
+    },
+    "SurfaceView 功耗更低且支持 HDR 直通；折叠屏切换动画黑闪时可改用 TextureView。": {
+      "zh-Hans": "SurfaceView 功耗更低且支持 HDR 直通；折叠屏切换动画黑闪时可改用 TextureView。",
+      "zh-Hant": "SurfaceView 功耗更低且支援 HDR 直通；摺疊屏切換動畫黑閃時可改用 TextureView。",
+      "en": "SurfaceView uses less power and supports HDR passthrough; switch to TextureView if foldable transition animations flash black.",
+      "vi": "SurfaceView tốn ít điện hơn và hỗ trợ HDR passthrough; nếu màn hình gập bị chớp đen khi chuyển cảnh, hãy dùng TextureView."
+    },
+    "TMDB图片域名": {
+      "zh-Hans": "TMDB图片域名",
+      "zh-Hant": "TMDB圖片域名",
+      "en": "TMDB image domain",
+      "vi": "Tên miền ảnh TMDB"
+    },
+    "TMDB密钥": {
+      "zh-Hans": "TMDB密钥",
+      "zh-Hant": "TMDB金鑰",
+      "en": "TMDB key",
+      "vi": "Khóa TMDB"
+    },
+    "TMDB接口域名": {
+      "zh-Hans": "TMDB接口域名",
+      "zh-Hant": "TMDB介面域名",
+      "en": "TMDB API domain",
+      "vi": "Tên miền API TMDB"
+    },
+    "TMDB语言": {
+      "zh-Hans": "TMDB语言",
+      "zh-Hant": "TMDB語言",
+      "en": "TMDB language",
+      "vi": "Ngôn ngữ TMDB"
+    },
+    "TheAudioDB密钥": {
+      "zh-Hans": "TheAudioDB密钥",
+      "zh-Hant": "TheAudioDB金鑰",
+      "en": "TheAudioDB key",
+      "vi": "Khóa TheAudioDB"
+    },
+    "Token 密钥": {
+      "zh-Hans": "Token 密钥",
+      "zh-Hant": "Token 金鑰",
+      "en": "Token key",
+      "vi": "Khóa Token"
+    },
+    "Webhook 地址": {
+      "zh-Hans": "Webhook 地址",
+      "zh-Hant": "Webhook 位址",
+      "en": "Webhook URL",
+      "vi": "Địa chỉ Webhook"
+    },
+    "app 或 bot": {
+      "zh-Hans": "app 或 bot",
+      "zh-Hant": "app 或 bot",
+      "en": "app or bot",
+      "vi": "app hoặc bot"
+    },
+    "上游服务": {
+      "zh-Hans": "上游服务",
+      "zh-Hant": "上游服務",
+      "en": "Upstream service",
+      "vi": "Dịch vụ nguồn"
+    },
+    "下载历史保留天数（0停用）": {
+      "zh-Hans": "下载历史保留天数（0停用）",
+      "zh-Hant": "下載歷史保留天數（0停用）",
+      "en": "Download history retention days (0 = off)",
+      "vi": "Số ngày giữ lịch sử tải xuống (0 = tắt)"
+    },
+    "下载器监控": {
+      "zh-Hans": "下载器监控",
+      "zh-Hant": "下載器監控",
+      "en": "Downloader monitoring",
+      "vi": "Giám sát trình tải xuống"
+    },
+    "下载失败保留天数（0停用）": {
+      "zh-Hans": "下载失败保留天数（0停用）",
+      "zh-Hant": "下載失敗保留天數（0停用）",
+      "en": "Failed download retention days (0 = off)",
+      "vi": "Số ngày giữ bản ghi tải thất bại (0 = tắt)"
+    },
+    "下载按分类建子目录": {
+      "zh-Hans": "下载按分类建子目录",
+      "zh-Hant": "下載按分類建子目錄",
+      "en": "Create subfolders by category for downloads",
+      "vi": "Tạo thư mục con theo danh mục khi tải"
+    },
+    "下载按类型建子目录": {
+      "zh-Hans": "下载按类型建子目录",
+      "zh-Hant": "下載按型別建子目錄",
+      "en": "Create subfolders by type for downloads",
+      "vi": "Tạo thư mục con theo loại khi tải"
+    },
+    "下载更新": {
+      "zh-Hans": "下载更新",
+      "zh-Hant": "下載更新",
+      "en": "Download update",
+      "vi": "Tải bản cập nhật"
+    },
+    "下载源存储": {
+      "zh-Hans": "下载源存储",
+      "zh-Hant": "下載源儲存",
+      "en": "Download source storage",
+      "vi": "Lưu trữ nguồn tải"
+    },
+    "下载目录路径": {
+      "zh-Hans": "下载目录路径",
+      "zh-Hant": "下載目錄路徑",
+      "en": "Download folder path",
+      "vi": "Đường dẫn thư mục tải xuống"
+    },
+    "下载站点字幕": {
+      "zh-Hans": "下载站点字幕",
+      "zh-Hant": "下載站點字幕",
+      "en": "Download subtitles from sites",
+      "vi": "Tải phụ đề từ trang nguồn"
+    },
+    "下载选项": {
+      "zh-Hans": "下载选项",
+      "zh-Hant": "下載選項",
+      "en": "Download options",
+      "vi": "Tùy chọn tải xuống"
+    },
+    "不轮换": {
+      "zh-Hans": "不轮换",
+      "zh-Hant": "不輪換",
+      "en": "No rotation",
+      "vi": "Không luân phiên"
+    },
+    "不限": {
+      "zh-Hans": "不限",
+      "zh-Hant": "不限",
+      "en": "Unlimited",
+      "vi": "Không giới hạn"
+    },
+    "严格匹配": {
+      "zh-Hans": "严格匹配",
+      "zh-Hant": "嚴格匹配",
+      "en": "Strict match",
+      "vi": "Khớp nghiêm ngặt"
+    },
+    "严格校验 TLS 证书": {
+      "zh-Hans": "严格校验 TLS 证书",
+      "zh-Hant": "嚴格校驗 TLS 憑證",
+      "en": "Strictly verify TLS certificates",
+      "vi": "Kiểm tra nghiêm ngặt chứng chỉ TLS"
+    },
+    "中文优先": {
+      "zh-Hans": "中文优先",
+      "zh-Hant": "中文優先",
+      "en": "Prefer Chinese",
+      "vi": "Ưu tiên tiếng Trung"
+    },
+    "中继密钥": {
+      "zh-Hans": "中继密钥",
+      "zh-Hant": "中繼金鑰",
+      "en": "Relay key",
+      "vi": "Khóa chuyển tiếp"
+    },
+    "为该插件打分": {
+      "zh-Hans": "为该插件打分",
+      "zh-Hant": "為該外掛打分",
+      "en": "Rate this plugin",
+      "vi": "Đánh giá plugin này"
+    },
+    "主机地址": {
+      "zh-Hans": "主机地址",
+      "zh-Hant": "主機位址",
+      "en": "Host address",
+      "vi": "Địa chỉ máy chủ"
+    },
+    "事件标识": {
+      "zh-Hans": "事件标识",
+      "zh-Hant": "事件標識",
+      "en": "Event ID",
+      "vi": "Mã định danh sự kiện"
+    },
+    "事件触发": {
+      "zh-Hans": "事件触发",
+      "zh-Hant": "事件觸發",
+      "en": "Event trigger",
+      "vi": "Kích hoạt theo sự kiện"
+    },
+    "交互管理": {
+      "zh-Hans": "交互管理",
+      "zh-Hant": "互動管理",
+      "en": "Interaction management",
+      "vi": "Quản lý tương tác"
+    },
+    "仅全能增强内核（MPV）支持视频软解；当前已固定系统原生内核，建议切为自动选择或全能增强内核。": {
+      "zh-Hans": "仅全能增强内核（MPV）支持视频软解；当前已固定系统原生内核，建议切为自动选择或全能增强内核。",
+      "zh-Hant": "僅全能增強核心（MPV）支援影片軟解；當前已固定系統原生核心，建議切為自動選擇或全能增強核心。",
+      "en": "Only the enhanced engine (MPV) supports software video decoding; the system engine is currently fixed, so switch to Auto or the enhanced engine.",
+      "vi": "Chỉ lõi tăng cường toàn năng (MPV) hỗ trợ giải mã video bằng phần mềm; hiện đang cố định lõi gốc hệ thống, nên chuyển sang tự động chọn hoặc lõi tăng cường toàn năng."
+    },
+    "仅展示后端已支持的媒体数据源模块；关闭或启用底层插件模块可在插件中心与 Web 高级设置中调整。": {
+      "zh-Hans": "仅展示后端已支持的媒体数据源模块；关闭或启用底层插件模块可在插件中心与 Web 高级设置中调整。",
+      "zh-Hant": "僅展示後端已支援的媒體資料來源模組；關閉或啟用底層外掛模組可在外掛中心與 Web 高階設定中調整。",
+      "en": "Only media data source modules supported by the server are shown; underlying plugin modules can be enabled or disabled in Plugin Center and Web advanced settings.",
+      "vi": "Chỉ hiển thị các module nguồn dữ liệu media mà máy chủ đã hỗ trợ; bật/tắt module plugin nền có thể chỉnh trong Trung tâm plugin và Cài đặt nâng cao trên Web."
+    },
+    "仅管理员可访问下载器管理。": {
+      "zh-Hans": "仅管理员可访问下载器管理。",
+      "zh-Hant": "僅管理員可訪問下載器管理。",
+      "en": "Only administrators can access downloader management.",
+      "vi": "Chỉ quản trị viên mới truy cập được quản lý trình tải xuống."
+    },
+    "仅管理员可访问媒体服务器管理。": {
+      "zh-Hans": "仅管理员可访问媒体服务器管理。",
+      "zh-Hant": "僅管理員可訪問媒體伺服器管理。",
+      "en": "Only administrators can access media server management.",
+      "vi": "Chỉ quản trị viên mới truy cập được quản lý máy chủ media."
+    },
+    "仅管理员可访问媒体源设置。": {
+      "zh-Hans": "仅管理员可访问媒体源设置。",
+      "zh-Hant": "僅管理員可訪問媒體源設定。",
+      "en": "Only administrators can access media source settings.",
+      "vi": "Chỉ quản trị viên mới truy cập được cài đặt nguồn media."
+    },
+    "仅管理员可访问插件中心。": {
+      "zh-Hans": "仅管理员可访问插件中心。",
+      "zh-Hant": "僅管理員可訪問外掛中心。",
+      "en": "Only administrators can access Plugin Center.",
+      "vi": "Chỉ quản trị viên mới truy cập được Trung tâm plugin."
+    },
+    "仅管理员可访问用户管理。": {
+      "zh-Hans": "仅管理员可访问用户管理。",
+      "zh-Hant": "僅管理員可訪問使用者管理。",
+      "en": "Only administrators can access user management.",
+      "vi": "Chỉ quản trị viên mới truy cập được quản lý người dùng."
+    },
+    "仅管理员可访问系统模块设置。": {
+      "zh-Hans": "仅管理员可访问系统模块设置。",
+      "zh-Hant": "僅管理員可訪問系統模組設定。",
+      "en": "Only administrators can access system module settings.",
+      "vi": "Chỉ quản trị viên mới truy cập được cài đặt module hệ thống."
+    },
+    "仅管理员可访问系统设置。": {
+      "zh-Hans": "仅管理员可访问系统设置。",
+      "zh-Hant": "僅管理員可訪問系統設定。",
+      "en": "Only administrators can access system settings.",
+      "vi": "Chỉ quản trị viên mới truy cập được cài đặt hệ thống."
+    },
+    "仅管理员可访问系统诊断工具。": {
+      "zh-Hans": "仅管理员可访问系统诊断工具。",
+      "zh-Hant": "僅管理員可訪問系統診斷工具。",
+      "en": "Only administrators can access system diagnostics.",
+      "vi": "Chỉ quản trị viên mới truy cập được công cụ chẩn đoán hệ thống."
+    },
+    "仅管理员可访问订阅与搜索设置。": {
+      "zh-Hans": "仅管理员可访问订阅与搜索设置。",
+      "zh-Hant": "僅管理員可訪問訂閱與搜尋設定。",
+      "en": "Only administrators can access subscription and search settings.",
+      "vi": "Chỉ quản trị viên mới truy cập được cài đặt đăng ký theo dõi và tìm kiếm."
+    },
+    "仅补缺": {
+      "zh-Hans": "仅补缺",
+      "zh-Hant": "僅補缺",
+      "en": "Fill missing only",
+      "vi": "Chỉ bổ sung phần thiếu"
+    },
+    "今天": {
+      "zh-Hans": "今天",
+      "zh-Hant": "今天",
+      "en": "Today",
+      "vi": "Hôm nay"
+    },
+    "从头运行": {
+      "zh-Hans": "从头运行",
+      "zh-Hant": "從頭執行",
+      "en": "Run from start",
+      "vi": "Chạy lại từ đầu"
+    },
+    "仓库": {
+      "zh-Hans": "仓库",
+      "zh-Hant": "倉庫",
+      "en": "Repository",
+      "vi": "Kho lưu trữ"
+    },
+    "代理地址": {
+      "zh-Hans": "代理地址",
+      "zh-Hant": "代理位址",
+      "en": "Proxy address",
+      "vi": "Địa chỉ proxy"
+    },
+    "代理服务器": {
+      "zh-Hans": "代理服务器",
+      "zh-Hant": "代理伺服器",
+      "en": "Proxy server",
+      "vi": "Máy chủ proxy"
+    },
+    "令牌 Token": {
+      "zh-Hans": "令牌 Token",
+      "zh-Hant": "權杖 Token",
+      "en": "Token",
+      "vi": "Token"
+    },
+    "任务检查周期": {
+      "zh-Hans": "任务检查周期",
+      "zh-Hant": "任務檢查週期",
+      "en": "Task check interval",
+      "vi": "Chu kỳ kiểm tra tác vụ"
+    },
+    "任务记录保留天数（0停用）": {
+      "zh-Hans": "任务记录保留天数（0停用）",
+      "zh-Hant": "任務記錄保留天數（0停用）",
+      "en": "Task record retention days (0 = off)",
+      "vi": "Số ngày giữ bản ghi tác vụ (0 = tắt)"
+    },
+    "企业 ID": {
+      "zh-Hans": "企业 ID",
+      "zh-Hant": "企業 ID",
+      "en": "Enterprise ID",
+      "vi": "ID doanh nghiệp"
+    },
+    "企业微信": {
+      "zh-Hans": "企业微信",
+      "zh-Hant": "企業微信",
+      "en": "WeCom",
+      "vi": "WeCom"
+    },
+    "优先匹配中文字幕": {
+      "zh-Hans": "优先匹配中文字幕",
+      "zh-Hant": "優先匹配中文字幕",
+      "en": "Prefer Chinese subtitles",
+      "vi": "Ưu tiên khớp phụ đề tiếng Trung"
+    },
+    "优先级": {
+      "zh-Hans": "优先级",
+      "zh-Hant": "優先順序",
+      "en": "Priority",
+      "vi": "Mức ưu tiên"
+    },
+    "优先级规则": {
+      "zh-Hans": "优先级规则",
+      "zh-Hant": "優先順序規則",
+      "en": "Priority rules",
+      "vi": "Quy tắc ưu tiên"
+    },
+    "作者": {
+      "zh-Hans": "作者",
+      "zh-Hant": "作者",
+      "en": "Author",
+      "vi": "Tác giả"
+    },
+    "佩戴勋章": {
+      "zh-Hans": "佩戴勋章",
+      "zh-Hant": "佩戴勳章",
+      "en": "Equip medal",
+      "vi": "Đeo huy chương"
+    },
+    "使用代理": {
+      "zh-Hans": "使用代理",
+      "zh-Hant": "使用代理",
+      "en": "Use proxy",
+      "vi": "Dùng proxy"
+    },
+    "使用全部音乐站点": {
+      "zh-Hans": "使用全部音乐站点",
+      "zh-Hant": "使用全部音樂站點",
+      "en": "Use all music sites",
+      "vi": "Dùng tất cả trang nhạc"
+    },
+    "使用原始语种图片": {
+      "zh-Hans": "使用原始语种图片",
+      "zh-Hant": "使用原始語種圖片",
+      "en": "Use original-language images",
+      "vi": "Dùng ảnh theo ngôn ngữ gốc"
+    },
+    "使用管理员配置的默认助手形象": {
+      "zh-Hans": "使用管理员配置的默认助手形象",
+      "zh-Hant": "使用管理員配置的預設助手形象",
+      "en": "Use the default assistant avatar configured by the administrator",
+      "vi": "Dùng hình tượng trợ lý mặc định do quản trị viên cấu hình"
+    },
+    "使用蜂窝移动数据在线播放音视频流前弹窗确认": {
+      "zh-Hans": "使用蜂窝移动数据在线播放音视频流前弹窗确认",
+      "zh-Hant": "使用蜂窩移動資料線上播放音影片流前彈窗確認",
+      "en": "Confirm before streaming audio/video over mobile data",
+      "vi": "Hiện xác nhận trước khi phát trực tuyến âm thanh/video bằng dữ liệu di động"
+    },
+    "使用说明与 README": {
+      "zh-Hans": "使用说明与 README",
+      "zh-Hant": "使用說明與 README",
+      "en": "Usage guide and README",
+      "vi": "Hướng dẫn sử dụng và README"
+    },
+    "例如：Emby": {
+      "zh-Hans": "例如：Emby",
+      "zh-Hant": "例如：Emby",
+      "en": "Example: Emby",
+      "vi": "Ví dụ: Emby"
+    },
+    "例如：qBittorrent": {
+      "zh-Hans": "例如：qBittorrent",
+      "zh-Hant": "例如：qBittorrent",
+      "en": "Example: qBittorrent",
+      "vi": "Ví dụ: qBittorrent"
+    },
+    "例如：家庭通知群": {
+      "zh-Hans": "例如：家庭通知群",
+      "zh-Hant": "例如：家庭通知群",
+      "en": "Example: Family notifications",
+      "vi": "Ví dụ: Nhóm thông báo gia đình"
+    },
+    "例如：电影下载": {
+      "zh-Hans": "例如：电影下载",
+      "zh-Hant": "例如：電影下載",
+      "en": "Example: Movie downloads",
+      "vi": "Ví dụ: Tải phim"
+    },
+    "例如：电影目录": {
+      "zh-Hans": "例如：电影目录",
+      "zh-Hant": "例如：電影目錄",
+      "en": "Example: Movie folder",
+      "vi": "Ví dụ: Thư mục phim"
+    },
+    "促销": {
+      "zh-Hans": "促销",
+      "zh-Hant": "促銷",
+      "en": "Promotion",
+      "vi": "Khuyến mãi"
+    },
+    "保存中": {
+      "zh-Hans": "保存中",
+      "zh-Hant": "儲存中",
+      "en": "Saving",
+      "vi": "Đang lưu"
+    },
+    "保存中...": {
+      "zh-Hans": "保存中...",
+      "zh-Hant": "儲存中...",
+      "en": "Saving...",
+      "vi": "Đang lưu..."
+    },
+    "保存后将清除已存储 Token": {
+      "zh-Hans": "保存后将清除已存储 Token",
+      "zh-Hant": "儲存後將清除已儲存 Token",
+      "en": "Saving will clear the stored token",
+      "vi": "Lưu sẽ xóa Token đã lưu"
+    },
+    "保存后将清除已存储密钥": {
+      "zh-Hans": "保存后将清除已存储密钥",
+      "zh-Hant": "儲存後將清除已儲存金鑰",
+      "en": "Saving will clear the stored key",
+      "vi": "Lưu sẽ xóa khóa đã lưu"
+    },
+    "保存后重新打开可选择媒体库": {
+      "zh-Hans": "保存后重新打开可选择媒体库",
+      "zh-Hant": "儲存後重新開啟可選擇媒體庫",
+      "en": "Save and reopen to select a library",
+      "vi": "Lưu rồi mở lại để chọn thư viện media"
+    },
+    "保存失败，草稿已保留，请重试": {
+      "zh-Hans": "保存失败，草稿已保留，请重试",
+      "zh-Hant": "儲存失敗，草稿已保留，請重試",
+      "en": "Save failed; draft kept. Try again.",
+      "vi": "Lưu thất bại, bản nháp đã được giữ, hãy thử lại"
+    },
+    "保存失败，请核对服务端变化后重试": {
+      "zh-Hans": "保存失败，请核对服务端变化后重试",
+      "zh-Hant": "儲存失敗，請核對服務端變化後重試",
+      "en": "Save failed. Check server-side changes and try again.",
+      "vi": "Lưu thất bại, hãy kiểm tra thay đổi phía máy chủ rồi thử lại"
+    },
+    "保存失败，请核对目录和分类后重试": {
+      "zh-Hans": "保存失败，请核对目录和分类后重试",
+      "zh-Hant": "儲存失敗，請核對目錄和分類後重試",
+      "en": "Save failed. Check the folder and category, then try again.",
+      "vi": "Lưu thất bại, hãy kiểm tra thư mục và danh mục rồi thử lại"
+    },
+    "保存失败，请检查服务端状态": {
+      "zh-Hans": "保存失败，请检查服务端状态",
+      "zh-Hant": "儲存失敗，請檢查服務端狀態",
+      "en": "Save failed. Check server status.",
+      "vi": "Lưu thất bại, hãy kiểm tra trạng thái máy chủ"
+    },
+    "保存失败，请检查配置": {
+      "zh-Hans": "保存失败，请检查配置",
+      "zh-Hant": "儲存失敗，請檢查配置",
+      "en": "Save failed. Check settings.",
+      "vi": "Lưu thất bại, hãy kiểm tra cấu hình"
+    },
+    "保存失败，请检查配置或重新读取列表": {
+      "zh-Hans": "保存失败，请检查配置或重新读取列表",
+      "zh-Hant": "儲存失敗，請檢查配置或重新讀取列表",
+      "en": "Save failed. Check settings or reload the list.",
+      "vi": "Lưu thất bại, hãy kiểm tra cấu hình hoặc đọc lại danh sách"
+    },
+    "保存存储实例失败": {
+      "zh-Hans": "保存存储实例失败",
+      "zh-Hant": "儲存儲存實例失敗",
+      "en": "Failed to save storage instance",
+      "vi": "Lưu thực thể lưu trữ thất bại"
+    },
+    "保存工作流失败，请检查节点配置后重试。": {
+      "zh-Hans": "保存工作流失败，请检查节点配置后重试。",
+      "zh-Hant": "儲存工作流程失敗，請檢查節點配置後重試。",
+      "en": "Failed to save workflow. Check node settings and try again.",
+      "vi": "Lưu quy trình thất bại, hãy kiểm tra cấu hình nút rồi thử lại."
+    },
+    "保存目录": {
+      "zh-Hans": "保存目录",
+      "zh-Hant": "儲存目錄",
+      "en": "Save folder",
+      "vi": "Thư mục lưu"
+    },
+    "保存通知渠道失败": {
+      "zh-Hans": "保存通知渠道失败",
+      "zh-Hant": "儲存通知頻道失敗",
+      "en": "Failed to save notification channel",
+      "vi": "Lưu kênh thông báo thất bại"
+    },
+    "保存配置失败": {
+      "zh-Hans": "保存配置失败",
+      "zh-Hant": "儲存配置失敗",
+      "en": "Failed to save settings",
+      "vi": "Lưu cấu hình thất bại"
+    },
+    "保留原名": {
+      "zh-Hans": "保留原名",
+      "zh-Hant": "保留原名",
+      "en": "Keep original name",
+      "vi": "Giữ tên gốc"
+    },
+    "做种中": {
+      "zh-Hans": "做种中",
+      "zh-Hant": "做種中",
+      "en": "Seeding",
+      "vi": "Đang seed"
+    },
+    "元信息解析链路": {
+      "zh-Hans": "元信息解析链路",
+      "zh-Hant": "元資訊解析鏈路",
+      "en": "Metadata parsing chain",
+      "vi": "Chuỗi phân tích siêu thông tin"
+    },
+    "元数据、图片和歌词": {
+      "zh-Hans": "元数据、图片和歌词",
+      "zh-Hant": "後設資料、圖片和歌詞",
+      "en": "Metadata, images, and lyrics",
+      "vi": "Siêu dữ liệu, ảnh và lời bài hát"
+    },
+    "元数据与图片": {
+      "zh-Hans": "元数据与图片",
+      "zh-Hant": "後設資料與圖片",
+      "en": "Metadata and images",
+      "vi": "Siêu dữ liệu và ảnh"
+    },
+    "元数据刮削数据源": {
+      "zh-Hans": "元数据刮削数据源",
+      "zh-Hant": "後設資料刮削資料來源",
+      "en": "Metadata scraping source",
+      "vi": "Nguồn dữ liệu quét siêu dữ liệu"
+    },
+    "元数据缓存（小时）": {
+      "zh-Hans": "元数据缓存（小时）",
+      "zh-Hant": "後設資料快取（小時）",
+      "en": "Metadata cache (hours)",
+      "vi": "Bộ nhớ đệm siêu dữ liệu (giờ)"
+    },
+    "元数据转简体": {
+      "zh-Hans": "元数据转简体",
+      "zh-Hant": "後設資料轉簡體",
+      "en": "Convert metadata to Simplified Chinese",
+      "vi": "Chuyển siêu dữ liệu sang tiếng Trung giản thể"
+    },
+    "光盘图": {
+      "zh-Hans": "光盘图",
+      "zh-Hant": "光碟圖",
+      "en": "Disc art",
+      "vi": "Ảnh đĩa"
+    },
+    "免费": {
+      "zh-Hans": "免费",
+      "zh-Hant": "免費",
+      "en": "Free",
+      "vi": "Miễn phí"
+    },
+    "入库状态同步": {
+      "zh-Hans": "入库状态同步",
+      "zh-Hant": "入庫狀態同步",
+      "en": "Library status sync",
+      "vi": "Đồng bộ trạng thái vào thư viện"
+    },
+    "全体": {
+      "zh-Hans": "全体",
+      "zh-Hant": "全體",
+      "en": "Everyone",
+      "vi": "Tất cả"
+    },
+    "全局助手": {
+      "zh-Hans": "全局助手",
+      "zh-Hant": "全域性助手",
+      "en": "Global assistant",
+      "vi": "Trợ lý toàn cục"
+    },
+    "全局图片缓存": {
+      "zh-Hans": "全局图片缓存",
+      "zh-Hant": "全域性圖片快取",
+      "en": "Global image cache",
+      "vi": "Bộ nhớ đệm ảnh toàn cục"
+    },
+    "全局通知设置": {
+      "zh-Hans": "全局通知设置",
+      "zh-Hant": "全域性通知設定",
+      "en": "Global notification settings",
+      "vi": "Cài đặt thông báo toàn cục"
+    },
+    "全能增强内核（IJK FFmpeg），原生补齐 MKV / TS / FLV 与 DTS / TrueHD / AC3 / EAC3 音轨及软解。": {
+      "zh-Hans": "全能增强内核（IJK FFmpeg），原生补齐 MKV / TS / FLV 与 DTS / TrueHD / AC3 / EAC3 音轨及软解。",
+      "zh-Hant": "全能增強核心（IJK FFmpeg），原生補齊 MKV / TS / FLV 與 DTS / TrueHD / AC3 / EAC3 音軌及軟解。",
+      "en": "Enhanced engine (IJK FFmpeg) with native MKV / TS / FLV, DTS / TrueHD / AC3 / EAC3 audio, and software decoding.",
+      "vi": "Lõi tăng cường toàn năng (IJK FFmpeg), bổ sung gốc MKV / TS / FLV cùng âm thanh DTS / TrueHD / AC3 / EAC3 và giải mã phần mềm."
+    },
+    "全部媒体库": {
+      "zh-Hans": "全部媒体库",
+      "zh-Hant": "全部媒體庫",
+      "en": "All libraries",
+      "vi": "Tất cả thư viện media"
+    },
+    "全部站点": {
+      "zh-Hans": "全部站点",
+      "zh-Hant": "全部站點",
+      "en": "All sites",
+      "vi": "Tất cả trang nguồn"
+    },
+    "全部筛选条件": {
+      "zh-Hans": "全部筛选条件",
+      "zh-Hant": "全部篩選條件",
+      "en": "All filters",
+      "vi": "Tất cả điều kiện lọc"
+    },
+    "全部管理权限": {
+      "zh-Hans": "全部管理权限",
+      "zh-Hant": "全部管理許可權",
+      "en": "All admin permissions",
+      "vi": "Toàn bộ quyền quản trị"
+    },
+    "全部音乐站点": {
+      "zh-Hans": "全部音乐站点",
+      "zh-Hant": "全部音樂站點",
+      "en": "All music sites",
+      "vi": "Tất cả trang nhạc"
+    },
+    "全量": {
+      "zh-Hans": "全量",
+      "zh-Hant": "全量",
+      "en": "Full",
+      "vi": "Toàn bộ"
+    },
+    "共享使用统计": {
+      "zh-Hans": "共享使用统计",
+      "zh-Hant": "共享使用統計",
+      "en": "Share usage statistics",
+      "vi": "Chia sẻ thống kê sử dụng"
+    },
+    "共享媒体识别": {
+      "zh-Hans": "共享媒体识别",
+      "zh-Hant": "共享媒體識別",
+      "en": "Share media recognition",
+      "vi": "Chia sẻ nhận diện media"
+    },
+    "共享工作流统计": {
+      "zh-Hans": "共享工作流统计",
+      "zh-Hant": "共享工作流程統計",
+      "en": "Share workflow statistics",
+      "vi": "Chia sẻ thống kê quy trình"
+    },
+    "共享插件统计": {
+      "zh-Hans": "共享插件统计",
+      "zh-Hant": "共享外掛統計",
+      "en": "Share plugin statistics",
+      "vi": "Chia sẻ thống kê plugin"
+    },
+    "共享订阅统计": {
+      "zh-Hans": "共享订阅统计",
+      "zh-Hant": "共享訂閱統計",
+      "en": "Share subscription statistics",
+      "vi": "Chia sẻ thống kê đăng ký theo dõi"
+    },
+    "关于与源管理": {
+      "zh-Hans": "关于与源管理",
+      "zh-Hant": "關於與源管理",
+      "en": "About and source management",
+      "vi": "Giới thiệu và quản lý nguồn"
+    },
+    "关闭后将失去本次修改。": {
+      "zh-Hans": "关闭后将失去本次修改。",
+      "zh-Hant": "關閉後將失去本次修改。",
+      "en": "Closing will discard these changes.",
+      "vi": "Đóng sẽ làm mất các thay đổi lần này."
+    },
+    "关闭后播放器不展示弹幕按钮，也不发起任何上游请求": {
+      "zh-Hans": "关闭后播放器不展示弹幕按钮，也不发起任何上游请求",
+      "zh-Hant": "關閉後播放器不展示彈幕按鈕，也不發起任何上游請求",
+      "en": "When off, the player hides the danmaku button and makes no upstream requests",
+      "vi": "Khi tắt, trình phát không hiện nút bình luận chạy và không gửi bất kỳ yêu cầu nào lên nguồn"
+    },
+    "关闭后播放器不显示弹幕按钮，也不发起上游请求": {
+      "zh-Hans": "关闭后播放器不显示弹幕按钮，也不发起上游请求",
+      "zh-Hant": "關閉後播放器不顯示彈幕按鈕，也不發起上游請求",
+      "en": "When off, the player hides the danmaku button and makes no upstream requests",
+      "vi": "Khi tắt, trình phát không hiện nút bình luận chạy và không gửi yêu cầu lên nguồn"
+    },
+    "关闭插件胶囊": {
+      "zh-Hans": "关闭插件胶囊",
+      "zh-Hant": "關閉外掛膠囊",
+      "en": "Close plugin capsule",
+      "vi": "Đóng viên nang plugin"
+    },
+    "兼容弹窗配置": {
+      "zh-Hans": "兼容弹窗配置",
+      "zh-Hant": "相容彈窗配置",
+      "en": "Compatible popup settings",
+      "vi": "Cấu hình cửa sổ bật lên tương thích"
+    },
+    "兼容模式": {
+      "zh-Hans": "兼容模式",
+      "zh-Hant": "相容模式",
+      "en": "Compatibility mode",
+      "vi": "Chế độ tương thích"
+    },
+    "内置": {
+      "zh-Hans": "内置",
+      "zh-Hant": "內建",
+      "en": "Built-in",
+      "vi": "Tích hợp sẵn"
+    },
+    "内置机器人": {
+      "zh-Hans": "内置机器人",
+      "zh-Hant": "內建機器人",
+      "en": "Built-in bot",
+      "vi": "Bot tích hợp sẵn"
+    },
+    "再次输入密码": {
+      "zh-Hans": "再次输入密码",
+      "zh-Hant": "再次輸入密碼",
+      "en": "Re-enter password",
+      "vi": "Nhập lại mật khẩu"
+    },
+    "出错": {
+      "zh-Hans": "出错",
+      "zh-Hant": "出錯",
+      "en": "Something went wrong",
+      "vi": "Đã xảy ra lỗi"
+    },
+    "分享到社区": {
+      "zh-Hans": "分享到社区",
+      "zh-Hant": "分享到社群",
+      "en": "Share to community",
+      "vi": "Chia sẻ lên cộng đồng"
+    },
+    "分类读取失败，重试": {
+      "zh-Hans": "分类读取失败，重试",
+      "zh-Hant": "分類讀取失敗，重試",
+      "en": "Failed to load categories. Retry.",
+      "vi": "Không thể tải danh mục. Thử lại."
+    },
+    "分身名称": {
+      "zh-Hans": "分身名称",
+      "zh-Hant": "分身名稱",
+      "en": "Clone name",
+      "vi": "Tên bản sao"
+    },
+    "分身后缀": {
+      "zh-Hans": "分身后缀",
+      "zh-Hant": "分身字尾",
+      "en": "Clone suffix",
+      "vi": "Hậu tố bản sao"
+    },
+    "分身描述": {
+      "zh-Hans": "分身描述",
+      "zh-Hant": "分身描述",
+      "en": "Clone description",
+      "vi": "Mô tả bản sao"
+    },
+    "分集": {
+      "zh-Hans": "分集",
+      "zh-Hant": "分集",
+      "en": "Episodes",
+      "vi": "Tập phim"
+    },
+    "切后台自动画中画（PiP）": {
+      "zh-Hans": "切后台自动画中画（PiP）",
+      "zh-Hant": "切後臺自動畫中畫（PiP）",
+      "en": "Auto picture-in-picture (PiP) in background",
+      "vi": "Tự động hình trong hình (PiP) khi chuyển nền"
+    },
+    "切换其他日期查看，或在媒体详情中添加订阅追剧。": {
+      "zh-Hans": "切换其他日期查看，或在媒体详情中添加订阅追剧。",
+      "zh-Hant": "切換其他日期檢視，或在媒體詳情中新增訂閱追劇。",
+      "en": "Switch to another date, or add a subscription from media details.",
+      "vi": "Chuyển sang ngày khác để xem, hoặc thêm đăng ký theo dõi trong chi tiết media."
+    },
+    "切换到所选在线源": {
+      "zh-Hans": "切换到所选在线源",
+      "zh-Hant": "切換到所選線上源",
+      "en": "Switch to selected online source",
+      "vi": "Chuyển sang nguồn trực tuyến đã chọn"
+    },
+    "切换插件源失败。": {
+      "zh-Hans": "切换插件源失败。",
+      "zh-Hant": "切換外掛源失敗。",
+      "en": "Failed to switch plugin source.",
+      "vi": "Chuyển nguồn plugin thất bại."
+    },
+    "创建分身": {
+      "zh-Hans": "创建分身",
+      "zh-Hant": "建立分身",
+      "en": "Create clone",
+      "vi": "Tạo bản sao"
+    },
+    "创建插件分身": {
+      "zh-Hans": "创建插件分身",
+      "zh-Hant": "建立外掛分身",
+      "en": "Create plugin clone",
+      "vi": "Tạo bản sao plugin"
+    },
+    "创建插件分身失败。": {
+      "zh-Hans": "创建插件分身失败。",
+      "zh-Hant": "建立外掛分身失敗。",
+      "en": "Failed to create plugin clone.",
+      "vi": "Tạo bản sao plugin thất bại."
+    },
+    "删除会话": {
+      "zh-Hans": "删除会话",
+      "zh-Hant": "刪除會話",
+      "en": "Delete conversation",
+      "vi": "Xóa cuộc trò chuyện"
+    },
+    "删除失败，请刷新后重试": {
+      "zh-Hans": "删除失败，请刷新后重试",
+      "zh-Hant": "刪除失敗，請重新整理後重試",
+      "en": "Delete failed. Refresh and try again.",
+      "vi": "Xóa thất bại, hãy làm mới rồi thử lại"
+    },
+    "删除失败，请重新读取列表": {
+      "zh-Hans": "删除失败，请重新读取列表",
+      "zh-Hant": "刪除失敗，請重新讀取列表",
+      "en": "Delete failed. Reload the list.",
+      "vi": "Xóa thất bại, hãy đọc lại danh sách"
+    },
+    "删除存储": {
+      "zh-Hans": "删除存储",
+      "zh-Hant": "刪除儲存",
+      "en": "Delete storage",
+      "vi": "Xóa lưu trữ"
+    },
+    "删除工作流": {
+      "zh-Hans": "删除工作流",
+      "zh-Hant": "刪除工作流程",
+      "en": "Delete workflow",
+      "vi": "Xóa quy trình"
+    },
+    "删除此站点": {
+      "zh-Hans": "删除此站点",
+      "zh-Hant": "刪除此站點",
+      "en": "Delete this site",
+      "vi": "Xóa trang nguồn này"
+    },
+    "删除渠道连接": {
+      "zh-Hans": "删除渠道连接",
+      "zh-Hant": "刪除頻道連接",
+      "en": "Delete channel connection",
+      "vi": "Xóa kết nối kênh"
+    },
+    "删除用户": {
+      "zh-Hans": "删除用户",
+      "zh-Hant": "刪除使用者",
+      "en": "Delete user",
+      "vi": "Xóa người dùng"
+    },
+    "删除站点": {
+      "zh-Hans": "删除站点",
+      "zh-Hant": "刪除站點",
+      "en": "Delete site",
+      "vi": "Xóa trang nguồn"
+    },
+    "删除订阅历史失败，请稍后重试": {
+      "zh-Hans": "删除订阅历史失败，请稍后重试",
+      "zh-Hant": "刪除訂閱歷史失敗，請稍後重試",
+      "en": "Failed to delete subscription history. Try again later.",
+      "vi": "Xóa lịch sử đăng ký theo dõi thất bại, hãy thử lại sau"
+    },
+    "删除该规则": {
+      "zh-Hans": "删除该规则",
+      "zh-Hant": "刪除該規則",
+      "en": "Delete this rule",
+      "vi": "Xóa quy tắc này"
+    },
+    "删除通知渠道": {
+      "zh-Hans": "删除通知渠道",
+      "zh-Hant": "刪除通知頻道",
+      "en": "Delete notification channel",
+      "vi": "Xóa kênh thông báo"
+    },
+    "刮削策略": {
+      "zh-Hans": "刮削策略",
+      "zh-Hant": "刮削策略",
+      "en": "Scraping strategy",
+      "vi": "Chiến lược quét siêu dữ liệu"
+    },
+    "刮削策略已保存": {
+      "zh-Hans": "刮削策略已保存",
+      "zh-Hant": "刮削策略已儲存",
+      "en": "Scraping strategy saved",
+      "vi": "Đã lưu chiến lược quét siêu dữ liệu"
+    },
+    "刮削跟随TMDB": {
+      "zh-Hans": "刮削跟随TMDB",
+      "zh-Hant": "刮削跟隨TMDB",
+      "en": "Scraping follows TMDB",
+      "vi": "Quét siêu dữ liệu theo TMDB"
+    },
+    "刷新中": {
+      "zh-Hans": "刷新中",
+      "zh-Hant": "重新整理中",
+      "en": "Refreshing",
+      "vi": "Đang làm mới"
+    },
+    "刷新二维码": {
+      "zh-Hans": "刷新二维码",
+      "zh-Hant": "重新整理二維碼",
+      "en": "Refresh QR code",
+      "vi": "Làm mới mã QR"
+    },
+    "刷新列表": {
+      "zh-Hans": "刷新列表",
+      "zh-Hant": "重新整理列表",
+      "en": "Refresh list",
+      "vi": "Làm mới danh sách"
+    },
+    "刷新勋章": {
+      "zh-Hans": "刷新勋章",
+      "zh-Hant": "重新整理勳章",
+      "en": "Refresh medals",
+      "vi": "Làm mới huy chương"
+    },
+    "刷新周期": {
+      "zh-Hans": "刷新周期",
+      "zh-Hant": "重新整理週期",
+      "en": "Refresh interval",
+      "vi": "Chu kỳ làm mới"
+    },
+    "刷新日历": {
+      "zh-Hans": "刷新日历",
+      "zh-Hant": "重新整理日曆",
+      "en": "Refresh calendar",
+      "vi": "Làm mới lịch"
+    },
+    "刷新设置失败": {
+      "zh-Hans": "刷新设置失败",
+      "zh-Hant": "重新整理設定失敗",
+      "en": "Failed to refresh settings",
+      "vi": "Làm mới cài đặt thất bại"
+    },
+    "前往插件市场探索": {
+      "zh-Hans": "前往插件市场探索",
+      "zh-Hant": "前往外掛市場探索",
+      "en": "Explore the plugin marketplace",
+      "vi": "Đến chợ plugin để khám phá"
+    },
+    "前缀": {
+      "zh-Hans": "前缀",
+      "zh-Hant": "字首",
+      "en": "Prefix",
+      "vi": "Tiền tố"
+    },
+    "剥离 ASS/SSA 字幕花字与定位特效，统一按简洁样式显示": {
+      "zh-Hans": "剥离 ASS/SSA 字幕花字与定位特效，统一按简洁样式显示",
+      "zh-Hant": "剝離 ASS/SSA 字幕花字與定位特效，統一按簡潔樣式顯示",
+      "en": "Strip ASS/SSA subtitle styling and positioning effects; show in a clean uniform style",
+      "vi": "Loại bỏ hiệu ứng chữ và định vị của phụ đề ASS/SSA, hiển thị thống nhất theo kiểu đơn giản"
+    },
+    "剧集单集": {
+      "zh-Hans": "剧集单集",
+      "zh-Hant": "劇集單集",
+      "en": "Single episode",
+      "vi": "Tập lẻ"
+    },
+    "加密密码": {
+      "zh-Hans": "加密密码",
+      "zh-Hant": "加密密碼",
+      "en": "Encryption password",
+      "vi": "Mật khẩu mã hóa"
+    },
+    "加签密钥": {
+      "zh-Hans": "加签密钥",
+      "zh-Hant": "加簽金鑰",
+      "en": "Signing key",
+      "vi": "Khóa ký"
+    },
+    "加载中": {
+      "zh-Hans": "加载中",
+      "zh-Hant": "載入中",
+      "en": "Loading",
+      "vi": "Đang tải"
+    },
+    "加载媒体服务器同步状态失败": {
+      "zh-Hans": "加载媒体服务器同步状态失败",
+      "zh-Hant": "載入媒體伺服器同步狀態失敗",
+      "en": "Failed to load media server sync status",
+      "vi": "Tải trạng thái đồng bộ máy chủ media thất bại"
+    },
+    "加载智能助手设置失败，请重试": {
+      "zh-Hans": "加载智能助手设置失败，请重试",
+      "zh-Hant": "載入智慧助手設定失敗，請重試",
+      "en": "Failed to load AI assistant settings. Try again.",
+      "vi": "Tải cài đặt trợ lý thông minh thất bại, hãy thử lại"
+    },
+    "加载高级系统设置失败，请重试": {
+      "zh-Hans": "加载高级系统设置失败，请重试",
+      "zh-Hant": "載入高階系統設定失敗，請重試",
+      "en": "Failed to load advanced system settings. Try again.",
+      "vi": "Tải cài đặt hệ thống nâng cao thất bại, hãy thử lại"
+    },
+    "助手会话保留天数（0停用）": {
+      "zh-Hans": "助手会话保留天数（0停用）",
+      "zh-Hant": "助手會話保留天數（0停用）",
+      "en": "Assistant conversation retention days (0 = off)",
+      "vi": "Số ngày giữ cuộc trò chuyện với trợ lý (0 = tắt)"
+    },
+    "助手形象ID": {
+      "zh-Hans": "助手形象ID",
+      "zh-Hant": "助手形象ID",
+      "en": "Assistant avatar ID",
+      "vi": "ID hình tượng trợ lý"
+    },
+    "勋章操作菜单": {
+      "zh-Hans": "勋章操作菜单",
+      "zh-Hant": "勳章操作選單",
+      "en": "Medal actions menu",
+      "vi": "Menu thao tác huy chương"
+    },
+    "勋章详情": {
+      "zh-Hans": "勋章详情",
+      "zh-Hant": "勳章詳情",
+      "en": "Medal details",
+      "vi": "Chi tiết huy chương"
+    },
+    "包含规则": {
+      "zh-Hans": "包含规则",
+      "zh-Hant": "包含規則",
+      "en": "Include rules",
+      "vi": "Quy tắc bao gồm"
+    },
+    "升序": {
+      "zh-Hans": "升序",
+      "zh-Hant": "升序",
+      "en": "Ascending",
+      "vi": "Tăng dần"
+    },
+    "升级前备份": {
+      "zh-Hans": "升级前备份",
+      "zh-Hant": "升級前備份",
+      "en": "Back up before upgrade",
+      "vi": "Sao lưu trước khi nâng cấp"
+    },
+    "单个文件上限（MB）": {
+      "zh-Hans": "单个文件上限（MB）",
+      "zh-Hant": "單個檔案上限（MB）",
+      "en": "Per-file limit (MB)",
+      "vi": "Giới hạn mỗi file (MB)"
+    },
+    "单次操作时限（秒）": {
+      "zh-Hans": "单次操作时限（秒）",
+      "zh-Hant": "單次操作時限（秒）",
+      "en": "Per-operation time limit (seconds)",
+      "vi": "Giới hạn thời gian mỗi thao tác (giây)"
+    },
+    "单页": {
+      "zh-Hans": "单页",
+      "zh-Hant": "單頁",
+      "en": "Single page",
+      "vi": "Một trang"
+    },
+    "卸载失败，请先卸载关联分身。": {
+      "zh-Hans": "卸载失败，请先卸载关联分身。",
+      "zh-Hant": "解除安裝失敗，請先解除安裝關聯分身。",
+      "en": "Uninstall failed. Uninstall related clones first.",
+      "vi": "Gỡ cài đặt thất bại, hãy gỡ bản sao liên quan trước."
+    },
+    "卸载插件": {
+      "zh-Hans": "卸载插件",
+      "zh-Hant": "解除安裝外掛",
+      "en": "Uninstall plugin",
+      "vi": "Gỡ cài đặt plugin"
+    },
+    "卸载插件失败，请稍后重试。": {
+      "zh-Hans": "卸载插件失败，请稍后重试。",
+      "zh-Hant": "解除安裝外掛失敗，請稍後重試。",
+      "en": "Failed to uninstall plugin. Try again later.",
+      "vi": "Gỡ cài đặt plugin thất bại, hãy thử lại sau."
+    },
+    "历史会话": {
+      "zh-Hans": "历史会话",
+      "zh-Hant": "歷史會話",
+      "en": "Past conversations",
+      "vi": "Cuộc trò chuyện trước đây"
+    },
+    "历史记录": {
+      "zh-Hans": "历史记录",
+      "zh-Hant": "歷史記錄",
+      "en": "History",
+      "vi": "Lịch sử"
+    },
+    "原生视图": {
+      "zh-Hans": "原生视图",
+      "zh-Hant": "原生檢視",
+      "en": "Native view",
+      "vi": "Chế độ xem gốc"
+    },
+    "发行地区优先级": {
+      "zh-Hans": "发行地区优先级",
+      "zh-Hant": "發行地區優先順序",
+      "en": "Release region priority",
+      "vi": "Ưu tiên khu vực phát hành"
+    },
+    "发行文字优先级": {
+      "zh-Hans": "发行文字优先级",
+      "zh-Hant": "發行文字優先順序",
+      "en": "Release language priority",
+      "vi": "Ưu tiên ngôn ngữ phát hành"
+    },
+    "发送图片": {
+      "zh-Hans": "发送图片",
+      "zh-Hant": "傳送圖片",
+      "en": "Send image",
+      "vi": "Gửi ảnh"
+    },
+    "发送文件": {
+      "zh-Hans": "发送文件",
+      "zh-Hant": "傳送檔案",
+      "en": "Send file",
+      "vi": "Gửi file"
+    },
+    "取消佩戴": {
+      "zh-Hans": "取消佩戴",
+      "zh-Hant": "取消佩戴",
+      "en": "Unequip",
+      "vi": "Bỏ đeo"
+    },
+    "取消订阅失败，请稍后重试。": {
+      "zh-Hans": "取消订阅失败，请稍后重试。",
+      "zh-Hant": "取消訂閱失敗，請稍後重試。",
+      "en": "Failed to cancel subscription. Try again later.",
+      "vi": "Hủy đăng ký theo dõi thất bại, hãy thử lại sau."
+    },
+    "取消选中": {
+      "zh-Hans": "取消选中",
+      "zh-Hant": "取消選中",
+      "en": "Deselect",
+      "vi": "Bỏ chọn"
+    },
+    "取消默认目标": {
+      "zh-Hans": "取消默认目标",
+      "zh-Hant": "取消預設目標",
+      "en": "Unset default target",
+      "vi": "Bỏ mục tiêu mặc định"
+    },
+    "受信图片域名（逗号分隔）": {
+      "zh-Hans": "受信图片域名（逗号分隔）",
+      "zh-Hant": "受信圖片域名（逗號分隔）",
+      "en": "Trusted image domains (comma-separated)",
+      "vi": "Tên miền ảnh tin cậy (cách nhau bằng dấu phẩy)"
+    },
+    "可填 0–100，0 为特别篇": {
+      "zh-Hans": "可填 0–100，0 为特别篇",
+      "zh-Hant": "可填 0–100，0 為特別篇",
+      "en": "Enter 0–100; 0 means specials",
+      "vi": "Điền 0–100, 0 là tập đặc biệt"
+    },
+    "可恢复的已停用分身": {
+      "zh-Hans": "可恢复的已停用分身",
+      "zh-Hant": "可恢復的已停用分身",
+      "en": "Recoverable disabled clones",
+      "vi": "Bản sao đã tắt có thể khôi phục"
+    },
+    "可选图标名或链接": {
+      "zh-Hans": "可选图标名或链接",
+      "zh-Hant": "可選圖示名或連結",
+      "en": "Icon name or link (optional)",
+      "vi": "Tên biểu tượng hoặc liên kết (tùy chọn)"
+    },
+    "可选备注": {
+      "zh-Hans": "可选备注",
+      "zh-Hant": "可選備註",
+      "en": "Note (optional)",
+      "vi": "Ghi chú (tùy chọn)"
+    },
+    "可选描述说明": {
+      "zh-Hans": "可选描述说明",
+      "zh-Hant": "可選描述說明",
+      "en": "Description (optional)",
+      "vi": "Mô tả (tùy chọn)"
+    },
+    "可选说明": {
+      "zh-Hans": "可选说明",
+      "zh-Hant": "可選說明",
+      "en": "Description (optional)",
+      "vi": "Mô tả (tùy chọn)"
+    },
+    "合成密钥": {
+      "zh-Hans": "合成密钥",
+      "zh-Hant": "合成金鑰",
+      "en": "Speech synthesis key",
+      "vi": "Khóa tổng hợp giọng nói"
+    },
+    "合成接口地址": {
+      "zh-Hans": "合成接口地址",
+      "zh-Hant": "合成介面位址",
+      "en": "Speech synthesis API URL",
+      "vi": "Địa chỉ API tổng hợp giọng nói"
+    },
+    "合成模型": {
+      "zh-Hans": "合成模型",
+      "zh-Hant": "合成模型",
+      "en": "Speech synthesis model",
+      "vi": "Mô hình tổng hợp giọng nói"
+    },
+    "同时下载更新": {
+      "zh-Hans": "同时下载更新",
+      "zh-Hant": "同時下載更新",
+      "en": "Download both updates",
+      "vi": "Tải cả hai bản cập nhật"
+    },
+    "同步媒体服务器入库状态": {
+      "zh-Hans": "同步媒体服务器入库状态",
+      "zh-Hant": "同步媒體伺服器入庫狀態",
+      "en": "Sync media server library status",
+      "vi": "Đồng bộ trạng thái vào thư viện của máy chủ media"
+    },
+    "同步最新市场索引": {
+      "zh-Hans": "同步最新市场索引",
+      "zh-Hant": "同步最新市場索引",
+      "en": "Sync latest marketplace index",
+      "vi": "Đồng bộ chỉ mục chợ mới nhất"
+    },
+    "同步黑名单": {
+      "zh-Hans": "同步黑名单",
+      "zh-Hant": "同步黑名單",
+      "en": "Sync blocklist",
+      "vi": "Đồng bộ danh sách chặn"
+    },
+    "名称与其他存储重复": {
+      "zh-Hans": "名称与其他存储重复",
+      "zh-Hant": "名稱與其他儲存重複",
+      "en": "Name duplicates another storage",
+      "vi": "Tên trùng với lưu trữ khác"
+    },
+    "名称已存在": {
+      "zh-Hans": "名称已存在",
+      "zh-Hant": "名稱已存在",
+      "en": "Name already exists",
+      "vi": "Tên đã tồn tại"
+    },
+    "后台服务": {
+      "zh-Hans": "后台服务",
+      "zh-Hant": "後臺服務",
+      "en": "Background service",
+      "vi": "Dịch vụ nền"
+    },
+    "后缀仅允许英文字母或数字（A-Z, a-z, 0-9）": {
+      "zh-Hans": "后缀仅允许英文字母或数字（A-Z, a-z, 0-9）",
+      "zh-Hant": "字尾僅允許英文字母或數字（A-Z, a-z, 0-9）",
+      "en": "Suffix may only contain letters or digits (A-Z, a-z, 0-9)",
+      "vi": "Hậu tố chỉ gồm chữ cái hoặc số (A-Z, a-z, 0-9)"
+    },
+    "后缀仅允许英文字母或数字（A-Z, a-z, 0-9），最长 20 位，留空自动分配。": {
+      "zh-Hans": "后缀仅允许英文字母或数字（A-Z, a-z, 0-9），最长 20 位，留空自动分配。",
+      "zh-Hant": "字尾僅允許英文字母或數字（A-Z, a-z, 0-9），最長 20 位，留空自動分配。",
+      "en": "Suffix may only contain letters or digits (A-Z, a-z, 0-9), up to 20 characters. Leave blank to auto-assign.",
+      "vi": "Hậu tố chỉ gồm chữ cái hoặc số (A-Z, a-z, 0-9), tối đa 20 ký tự; để trống để tự cấp."
+    },
+    "后缀最长 20 个字符": {
+      "zh-Hans": "后缀最长 20 个字符",
+      "zh-Hant": "字尾最長 20 個字元",
+      "en": "Suffix up to 20 characters",
+      "vi": "Hậu tố tối đa 20 ký tự"
+    },
+    "启用API文档": {
+      "zh-Hans": "启用API文档",
+      "zh-Hant": "啟用API文件",
+      "en": "Enable API docs",
+      "vi": "Bật tài liệu API"
+    },
+    "启用Bangumi代理": {
+      "zh-Hans": "启用Bangumi代理",
+      "zh-Hant": "啟用Bangumi代理",
+      "en": "Enable Bangumi proxy",
+      "vi": "Bật proxy Bangumi"
+    },
+    "启用DoH解析": {
+      "zh-Hans": "启用DoH解析",
+      "zh-Hant": "啟用DoH解析",
+      "en": "Enable DoH resolution",
+      "vi": "Bật phân giải DoH"
+    },
+    "启用Fanart": {
+      "zh-Hans": "启用Fanart",
+      "zh-Hant": "啟用Fanart",
+      "en": "Enable Fanart",
+      "vi": "Bật Fanart"
+    },
+    "启用失败，请确认管理员权限并更新服务端后重试。": {
+      "zh-Hans": "启用失败，请确认管理员权限并更新服务端后重试。",
+      "zh-Hant": "啟用失敗，請確認管理員許可權並更新服務端後重試。",
+      "en": "Enable failed. Confirm administrator permission and update the server, then try again.",
+      "vi": "Bật thất bại, hãy xác nhận quyền quản trị viên và cập nhật máy chủ rồi thử lại."
+    },
+    "启用弹幕服务": {
+      "zh-Hans": "启用弹幕服务",
+      "zh-Hant": "啟用彈幕服務",
+      "en": "Enable danmaku service",
+      "vi": "Bật dịch vụ bình luận chạy"
+    },
+    "启用当前地址": {
+      "zh-Hans": "启用当前地址",
+      "zh-Hant": "啟用當前位址",
+      "en": "Enable current address",
+      "vi": "Bật địa chỉ hiện tại"
+    },
+    "启用文件系统代理": {
+      "zh-Hans": "启用文件系统代理",
+      "zh-Hant": "啟用檔案系統代理",
+      "en": "Enable filesystem proxy",
+      "vi": "Bật proxy hệ thống file"
+    },
+    "启用智能助手": {
+      "zh-Hans": "启用智能助手",
+      "zh-Hant": "啟用智慧助手",
+      "en": "Enable AI assistant",
+      "vi": "Bật trợ lý thông minh"
+    },
+    "启用本地服务": {
+      "zh-Hans": "启用本地服务",
+      "zh-Hant": "啟用本地服務",
+      "en": "Enable local service",
+      "vi": "Bật dịch vụ cục bộ"
+    },
+    "启用机器人交互": {
+      "zh-Hans": "启用机器人交互",
+      "zh-Hant": "啟用機器人互動",
+      "en": "Enable bot interaction",
+      "vi": "Bật tương tác bot"
+    },
+    "启用此下载器": {
+      "zh-Hans": "启用此下载器",
+      "zh-Hant": "啟用此下載器",
+      "en": "Enable this downloader",
+      "vi": "Bật trình tải xuống này"
+    },
+    "启用此共享连接": {
+      "zh-Hans": "启用此共享连接",
+      "zh-Hant": "啟用此共享連接",
+      "en": "Enable this shared connection",
+      "vi": "Bật kết nối chia sẻ này"
+    },
+    "启用此服务器": {
+      "zh-Hans": "启用此服务器",
+      "zh-Hant": "啟用此伺服器",
+      "en": "Enable this server",
+      "vi": "Bật máy chủ này"
+    },
+    "启用此规则": {
+      "zh-Hans": "启用此规则",
+      "zh-Hant": "啟用此規則",
+      "en": "Enable this rule",
+      "vi": "Bật quy tắc này"
+    },
+    "启用此通知渠道": {
+      "zh-Hans": "启用此通知渠道",
+      "zh-Hant": "啟用此通知頻道",
+      "en": "Enable this notification channel",
+      "vi": "Bật kênh thông báo này"
+    },
+    "启用规则": {
+      "zh-Hans": "启用规则",
+      "zh-Hant": "啟用規則",
+      "en": "Enable rule",
+      "vi": "Bật quy tắc"
+    },
+    "启用账号": {
+      "zh-Hans": "启用账号",
+      "zh-Hant": "啟用帳號",
+      "en": "Enable account",
+      "vi": "Bật tài khoản"
+    },
+    "启用音乐": {
+      "zh-Hans": "启用音乐",
+      "zh-Hant": "啟用音樂",
+      "en": "Enable music",
+      "vi": "Bật nhạc"
+    },
+    "回到今天": {
+      "zh-Hans": "回到今天",
+      "zh-Hant": "回到今天",
+      "en": "Back to today",
+      "vi": "Về hôm nay"
+    },
+    "回调 Token": {
+      "zh-Hans": "回调 Token",
+      "zh-Hant": "回撥 Token",
+      "en": "Callback token",
+      "vi": "Token gọi lại"
+    },
+    "图片代理私网范围（逗号分隔）": {
+      "zh-Hans": "图片代理私网范围（逗号分隔）",
+      "zh-Hant": "圖片代理私網範圍（逗號分隔）",
+      "en": "Image proxy private network ranges (comma-separated)",
+      "vi": "Dải mạng riêng của proxy ảnh (cách nhau bằng dấu phẩy)"
+    },
+    "图片别名": {
+      "zh-Hans": "图片别名",
+      "zh-Hant": "圖片別名",
+      "en": "Image alias",
+      "vi": "Tên thay thế của ảnh"
+    },
+    "图片语言优先级": {
+      "zh-Hans": "图片语言优先级",
+      "zh-Hant": "圖片語言優先順序",
+      "en": "Image language priority",
+      "vi": "Ưu tiên ngôn ngữ ảnh"
+    },
+    "图片输入": {
+      "zh-Hans": "图片输入",
+      "zh-Hant": "圖片輸入",
+      "en": "Image input",
+      "vi": "Đầu vào ảnh"
+    },
+    "在发现与探索卡片上实时展示媒体库已入库标记": {
+      "zh-Hans": "在发现与探索卡片上实时展示媒体库已入库标记",
+      "zh-Hant": "在發現與探索卡片上實時展示媒體庫已入庫標記",
+      "en": "Show in-library badges live on Discover cards",
+      "vi": "Hiển thị trực tiếp dấu đã có trong thư viện trên thẻ Khám phá"
+    },
+    "基本信息": {
+      "zh-Hans": "基本信息",
+      "zh-Hant": "基本資訊",
+      "en": "Basic info",
+      "vi": "Thông tin cơ bản"
+    },
+    "壁纸图片地址": {
+      "zh-Hans": "壁纸图片地址",
+      "zh-Hant": "桌布圖片位址",
+      "en": "Wallpaper image URL",
+      "vi": "Địa chỉ ảnh hình nền"
+    },
+    "壁纸接口": {
+      "zh-Hans": "壁纸接口",
+      "zh-Hant": "桌布介面",
+      "en": "Wallpaper API",
+      "vi": "API hình nền"
+    },
+    "处理中…": {
+      "zh-Hans": "处理中…",
+      "zh-Hant": "處理中…",
+      "en": "Processing…",
+      "vi": "Đang xử lý…"
+    },
+    "备份与清理": {
+      "zh-Hans": "备份与清理",
+      "zh-Hant": "備份與清理",
+      "en": "Backup and cleanup",
+      "vi": "Sao lưu và dọn dẹp"
+    },
+    "备份保留天数": {
+      "zh-Hans": "备份保留天数",
+      "zh-Hant": "備份保留天數",
+      "en": "Backup retention days",
+      "vi": "Số ngày giữ bản sao lưu"
+    },
+    "备份周期（Cron）": {
+      "zh-Hans": "备份周期（Cron）",
+      "zh-Hant": "備份週期（Cron）",
+      "en": "Backup schedule (Cron)",
+      "vi": "Chu kỳ sao lưu (Cron)"
+    },
+    "备份文件数": {
+      "zh-Hans": "备份文件数",
+      "zh-Hant": "備份檔案數",
+      "en": "Backup file count",
+      "vi": "Số file sao lưu"
+    },
+    "备份目录": {
+      "zh-Hans": "备份目录",
+      "zh-Hant": "備份目錄",
+      "en": "Backup folder",
+      "vi": "Thư mục sao lưu"
+    },
+    "外网播放地址": {
+      "zh-Hans": "外网播放地址",
+      "zh-Hant": "外網播放位址",
+      "en": "External playback URL",
+      "vi": "Địa chỉ phát từ mạng ngoài"
+    },
+    "外网访问域名": {
+      "zh-Hans": "外网访问域名",
+      "zh-Hant": "外網訪問域名",
+      "en": "External access domain",
+      "vi": "Tên miền truy cập từ mạng ngoài"
+    },
+    "多名称搜索": {
+      "zh-Hans": "多名称搜索",
+      "zh-Hant": "多名稱搜尋",
+      "en": "Multi-name search",
+      "vi": "Tìm kiếm nhiều tên"
+    },
+    "多站检索": {
+      "zh-Hans": "多站检索",
+      "zh-Hant": "多站檢索",
+      "en": "Multi-site search",
+      "vi": "Tìm kiếm nhiều trang nguồn"
+    },
+    "大内存模式": {
+      "zh-Hans": "大内存模式",
+      "zh-Hant": "大記憶體模式",
+      "en": "Large memory mode",
+      "vi": "Chế độ bộ nhớ lớn"
+    },
+    "失败后忽略时长": {
+      "zh-Hans": "失败后忽略时长",
+      "zh-Hant": "失敗後忽略時長",
+      "en": "Ignore duration after failure",
+      "vi": "Thời gian bỏ qua sau thất bại"
+    },
+    "失败重试上限": {
+      "zh-Hans": "失败重试上限",
+      "zh-Hant": "失敗重試上限",
+      "en": "Failure retry limit",
+      "vi": "Giới hạn thử lại khi thất bại"
+    },
+    "媒体与元数据": {
+      "zh-Hans": "媒体与元数据",
+      "zh-Hant": "媒體與後設資料",
+      "en": "Media and metadata",
+      "vi": "Media và siêu dữ liệu"
+    },
+    "媒体库同步间隔（小时）": {
+      "zh-Hans": "媒体库同步间隔（小时）",
+      "zh-Hant": "媒體庫同步間隔（小時）",
+      "en": "Library sync interval (hours)",
+      "vi": "Khoảng đồng bộ thư viện media (giờ)"
+    },
+    "媒体库按分类建子目录": {
+      "zh-Hans": "媒体库按分类建子目录",
+      "zh-Hant": "媒體庫按分類建子目錄",
+      "en": "Library subfolders by category",
+      "vi": "Thư viện media tạo thư mục con theo danh mục"
+    },
+    "媒体库按类型建子目录": {
+      "zh-Hans": "媒体库按类型建子目录",
+      "zh-Hant": "媒體庫按型別建子目錄",
+      "en": "Library subfolders by type",
+      "vi": "Thư viện media tạo thư mục con theo loại"
+    },
+    "媒体库播放": {
+      "zh-Hans": "媒体库播放",
+      "zh-Hant": "媒體庫播放",
+      "en": "Library playback",
+      "vi": "Phát từ thư viện media"
+    },
+    "媒体库目录路径": {
+      "zh-Hans": "媒体库目录路径",
+      "zh-Hant": "媒體庫目錄路徑",
+      "en": "Library folder path",
+      "vi": "Đường dẫn thư mục thư viện media"
+    },
+    "媒体库目标存储": {
+      "zh-Hans": "媒体库目标存储",
+      "zh-Hant": "媒體庫目標儲存",
+      "en": "Library target storage",
+      "vi": "Lưu trữ đích của thư viện media"
+    },
+    "媒体库路径": {
+      "zh-Hans": "媒体库路径",
+      "zh-Hant": "媒體庫路徑",
+      "en": "Library path",
+      "vi": "Đường dẫn thư viện media"
+    },
+    "媒体搜索数据源与优先级（可多选排序）": {
+      "zh-Hans": "媒体搜索数据源与优先级（可多选排序）",
+      "zh-Hant": "媒體搜尋資料來源與優先順序（可多選排序）",
+      "en": "Media search sources and priority (multi-select, reorderable)",
+      "vi": "Nguồn dữ liệu tìm kiếm media và mức ưu tiên (chọn nhiều và sắp xếp)"
+    },
+    "媒体服务器密码": {
+      "zh-Hans": "媒体服务器密码",
+      "zh-Hant": "媒體伺服器密碼",
+      "en": "Media server password",
+      "vi": "Mật khẩu máy chủ media"
+    },
+    "媒体服务器用户名": {
+      "zh-Hans": "媒体服务器用户名",
+      "zh-Hant": "媒體伺服器使用者名稱",
+      "en": "Media server username",
+      "vi": "Tên đăng nhập máy chủ media"
+    },
+    "媒体识别数据源": {
+      "zh-Hans": "媒体识别数据源",
+      "zh-Hant": "媒體識別資料來源",
+      "en": "Media recognition source",
+      "vi": "Nguồn dữ liệu nhận diện media"
+    },
+    "存储管理": {
+      "zh-Hans": "存储管理",
+      "zh-Hant": "儲存管理",
+      "en": "Storage management",
+      "vi": "Quản lý lưu trữ"
+    },
+    "存储路径": {
+      "zh-Hans": "存储路径",
+      "zh-Hant": "儲存路徑",
+      "en": "Storage path",
+      "vi": "Đường dẫn lưu trữ"
+    },
+    "季图片复制到根目录": {
+      "zh-Hans": "季图片复制到根目录",
+      "zh-Hant": "季圖片複製到根目錄",
+      "en": "Copy season artwork to root folder",
+      "vi": "Sao chép ảnh mùa vào thư mục gốc"
+    },
+    "安装": {
+      "zh-Hans": "安装",
+      "zh-Hant": "安裝",
+      "en": "Install",
+      "vi": "Cài đặt"
+    },
+    "安装中…": {
+      "zh-Hans": "安装中…",
+      "zh-Hant": "安裝中…",
+      "en": "Installing…",
+      "vi": "Đang cài đặt…"
+    },
+    "安装后可参与社区评分": {
+      "zh-Hans": "安装后可参与社区评分",
+      "zh-Hant": "安裝後可參與社群評分",
+      "en": "Install to join community ratings",
+      "vi": "Cài đặt xong có thể tham gia đánh giá cộng đồng"
+    },
+    "安装失败": {
+      "zh-Hans": "安装失败",
+      "zh-Hant": "安裝失敗",
+      "en": "Install failed",
+      "vi": "Cài đặt thất bại"
+    },
+    "安装指定版本": {
+      "zh-Hans": "安装指定版本",
+      "zh-Hant": "安裝指定版本",
+      "en": "Install specific version",
+      "vi": "Cài đặt phiên bản chỉ định"
+    },
+    "安装指定版本失败。": {
+      "zh-Hans": "安装指定版本失败。",
+      "zh-Hant": "安裝指定版本失敗。",
+      "en": "Failed to install specified version.",
+      "vi": "Cài đặt phiên bản chỉ định thất bại."
+    },
+    "安装插件": {
+      "zh-Hans": "安装插件",
+      "zh-Hant": "安裝外掛",
+      "en": "Install plugin",
+      "vi": "Cài đặt plugin"
+    },
+    "安装插件失败。": {
+      "zh-Hans": "安装插件失败。",
+      "zh-Hant": "安裝外掛失敗。",
+      "en": "Failed to install plugin.",
+      "vi": "Cài đặt plugin thất bại."
+    },
+    "安装更新": {
+      "zh-Hans": "安装更新",
+      "zh-Hant": "安裝更新",
+      "en": "Install update",
+      "vi": "Cài đặt bản cập nhật"
+    },
+    "安装此版": {
+      "zh-Hans": "安装此版",
+      "zh-Hant": "安裝此版",
+      "en": "Install this version",
+      "vi": "Cài đặt bản này"
+    },
+    "安装量最高": {
+      "zh-Hans": "安装量最高",
+      "zh-Hant": "安裝量最高",
+      "en": "Most installed",
+      "vi": "Lượt cài cao nhất"
+    },
+    "定时任务": {
+      "zh-Hans": "定时任务",
+      "zh-Hant": "定時任務",
+      "en": "Scheduled tasks",
+      "vi": "Tác vụ định kỳ"
+    },
+    "定时搜索": {
+      "zh-Hans": "定时搜索",
+      "zh-Hant": "定時搜尋",
+      "en": "Scheduled search",
+      "vi": "Tìm kiếm định kỳ"
+    },
+    "实例管理": {
+      "zh-Hans": "实例管理",
+      "zh-Hant": "實例管理",
+      "en": "Instance management",
+      "vi": "Quản lý thực thể"
+    },
+    "封面代理": {
+      "zh-Hans": "封面代理",
+      "zh-Hant": "封面代理",
+      "en": "Cover proxy",
+      "vi": "Proxy ảnh bìa"
+    },
+    "将清空站点数据及影视、音乐的订阅和搜索站点范围，随后重新同步 CookieCloud。此操作无法撤销。": {
+      "zh-Hans": "将清空站点数据及影视、音乐的订阅和搜索站点范围，随后重新同步 CookieCloud。此操作无法撤销。",
+      "zh-Hant": "將清空站點資料及影視、音樂的訂閱和搜尋站點範圍，隨後重新同步 CookieCloud。此操作無法撤銷。",
+      "en": "This clears site data and the subscription/search site scopes for video and music, then re-syncs CookieCloud. This cannot be undone.",
+      "vi": "Sẽ xóa dữ liệu trang nguồn cùng phạm vi trang đăng ký theo dõi và tìm kiếm phim, nhạc, rồi đồng bộ lại CookieCloud. Thao tác này không thể hoàn tác."
+    },
+    "将重启服务并一次性安装主程序与站点资源更新，重启期间会短暂断连。": {
+      "zh-Hans": "将重启服务并一次性安装主程序与站点资源更新，重启期间会短暂断连。",
+      "zh-Hant": "將重啟服務並一次性安裝主程式與站點資源更新，重啟期間會短暫斷連。",
+      "en": "The service will restart and install main program and site resource updates together; connection will briefly drop during restart.",
+      "vi": "Sẽ khởi động lại dịch vụ và cài đặt cập nhật chương trình chính cùng tài nguyên trang nguồn trong một lần; kết nối sẽ gián đoạn ngắn khi khởi động lại."
+    },
+    "将重启服务并安装主程序更新，重启期间会短暂断连。": {
+      "zh-Hans": "将重启服务并安装主程序更新，重启期间会短暂断连。",
+      "zh-Hant": "將重啟服務並安裝主程式更新，重啟期間會短暫斷連。",
+      "en": "The service will restart and install the main program update; connection will briefly drop during restart.",
+      "vi": "Sẽ khởi động lại dịch vụ và cài đặt cập nhật chương trình chính; kết nối sẽ gián đoạn ngắn khi khởi động lại."
+    },
+    "将重启服务并安装站点资源更新，重启期间会短暂断连。": {
+      "zh-Hans": "将重启服务并安装站点资源更新，重启期间会短暂断连。",
+      "zh-Hant": "將重啟服務並安裝站點資源更新，重啟期間會短暫斷連。",
+      "en": "The service will restart and install site resource updates; connection will briefly drop during restart.",
+      "vi": "Sẽ khởi động lại dịch vụ và cài đặt cập nhật tài nguyên trang nguồn; kết nối sẽ gián đoạn ngắn khi khởi động lại."
+    },
+    "小组件只读授权": {
+      "zh-Hans": "小组件只读授权",
+      "zh-Hant": "小元件只讀授權",
+      "en": "Widget read-only authorization",
+      "vi": "Ủy quyền chỉ đọc cho widget"
+    },
+    "小组件名称": {
+      "zh-Hans": "小组件名称",
+      "zh-Hant": "小元件名稱",
+      "en": "Widget name",
+      "vi": "Tên widget"
+    },
+    "尚未入库媒体库": {
+      "zh-Hans": "尚未入库媒体库",
+      "zh-Hant": "尚未入庫媒體庫",
+      "en": "Not in library yet",
+      "vi": "Chưa vào thư viện media"
+    },
+    "尚未安装任何插件": {
+      "zh-Hans": "尚未安装任何插件",
+      "zh-Hant": "尚未安裝任何外掛",
+      "en": "No plugins installed yet",
+      "vi": "Chưa cài plugin nào"
+    },
+    "尝试写时复制": {
+      "zh-Hans": "尝试写时复制",
+      "zh-Hant": "嘗試寫時複製",
+      "en": "Try copy-on-write",
+      "vi": "Thử sao chép khi ghi (copy-on-write)"
+    },
+    "已下载": {
+      "zh-Hans": "已下载",
+      "zh-Hant": "已下載",
+      "en": "Downloaded",
+      "vi": "Đã tải xuống"
+    },
+    "已保存媒体搜索数据源": {
+      "zh-Hans": "已保存媒体搜索数据源",
+      "zh-Hant": "已儲存媒體搜尋資料來源",
+      "en": "Media search sources saved",
+      "vi": "Đã lưu nguồn dữ liệu tìm kiếm media"
+    },
+    "已保存媒体数据源配置": {
+      "zh-Hans": "已保存媒体数据源配置",
+      "zh-Hant": "已儲存媒體資料來源配置",
+      "en": "Media source settings saved",
+      "vi": "Đã lưu cấu hình nguồn dữ liệu media"
+    },
+    "已保存媒体服务器": {
+      "zh-Hans": "已保存媒体服务器",
+      "zh-Hant": "已儲存媒體伺服器",
+      "en": "Media server saved",
+      "vi": "Đã lưu máy chủ media"
+    },
+    "已保存智能助手设置": {
+      "zh-Hans": "已保存智能助手设置",
+      "zh-Hant": "已儲存智慧助手設定",
+      "en": "AI assistant settings saved",
+      "vi": "Đã lưu cài đặt trợ lý thông minh"
+    },
+    "已保存订阅与搜索设置": {
+      "zh-Hans": "已保存订阅与搜索设置",
+      "zh-Hant": "已儲存訂閱與搜尋設定",
+      "en": "Subscription and search settings saved",
+      "vi": "Đã lưu cài đặt đăng ký theo dõi và tìm kiếm"
+    },
+    "已保存高级系统设置": {
+      "zh-Hans": "已保存高级系统设置",
+      "zh-Hant": "已儲存高階系統設定",
+      "en": "Advanced system settings saved",
+      "vi": "Đã lưu cài đặt hệ thống nâng cao"
+    },
+    "已停止": {
+      "zh-Hans": "已停止",
+      "zh-Hant": "已停止",
+      "en": "Stopped",
+      "vi": "Đã dừng"
+    },
+    "已停用": {
+      "zh-Hans": "已停用",
+      "zh-Hant": "已停用",
+      "en": "Disabled",
+      "vi": "Đã tắt"
+    },
+    "已删除媒体服务器": {
+      "zh-Hans": "已删除媒体服务器",
+      "zh-Hant": "已刪除媒體伺服器",
+      "en": "Media server deleted",
+      "vi": "Đã xóa máy chủ media"
+    },
+    "已加密保存，留空不变": {
+      "zh-Hans": "已加密保存，留空不变",
+      "zh-Hant": "已加密儲存，留空不變",
+      "en": "Saved encrypted; leave blank to keep",
+      "vi": "Đã lưu mã hóa, để trống để giữ nguyên"
+    },
+    "已发消息保留天数（0停用）": {
+      "zh-Hans": "已发消息保留天数（0停用）",
+      "zh-Hant": "已發訊息保留天數（0停用）",
+      "en": "Sent message retention days (0 = off)",
+      "vi": "Số ngày giữ tin nhắn đã gửi (0 = tắt)"
+    },
+    "已取消专辑订阅。": {
+      "zh-Hans": "已取消专辑订阅。",
+      "zh-Hant": "已取消專輯訂閱。",
+      "en": "Album subscription cancelled.",
+      "vi": "Đã hủy đăng ký theo dõi album."
+    },
+    "已启用": {
+      "zh-Hans": "已启用",
+      "zh-Hant": "已啟用",
+      "en": "Enabled",
+      "vi": "Đã bật"
+    },
+    "已启用（尚未填写上游地址）": {
+      "zh-Hans": "已启用（尚未填写上游地址）",
+      "zh-Hant": "已啟用（尚未填寫上游位址）",
+      "en": "Enabled (upstream URL not set)",
+      "vi": "Đã bật (chưa điền địa chỉ nguồn)"
+    },
+    "已复制文件路径": {
+      "zh-Hans": "已复制文件路径",
+      "zh-Hant": "已複製檔案路徑",
+      "en": "File path copied",
+      "vi": "Đã sao chép đường dẫn file"
+    },
+    "已拒绝": {
+      "zh-Hans": "已拒绝",
+      "zh-Hant": "已拒絕",
+      "en": "Rejected",
+      "vi": "Đã từ chối"
+    },
+    "已有下载文件记录，等待整理入库": {
+      "zh-Hans": "已有下载文件记录，等待整理入库",
+      "zh-Hant": "已有下載檔案記錄，等待整理入庫",
+      "en": "Download records exist; waiting for library transfer",
+      "vi": "Đã có bản ghi file tải xuống, chờ sắp xếp vào thư viện"
+    },
+    "已有打开或正在关闭的相机或选择器": {
+      "zh-Hans": "已有打开或正在关闭的相机或选择器",
+      "zh-Hant": "已有開啟或正在關閉的相機或選擇器",
+      "en": "A camera or picker is already open or closing",
+      "vi": "Đã có máy ảnh hoặc bộ chọn đang mở hoặc đang đóng"
+    },
+    "已解锁": {
+      "zh-Hans": "已解锁",
+      "zh-Hant": "已解鎖",
+      "en": "Unlocked",
+      "vi": "Đã mở khóa"
+    },
+    "已触发重启安装": {
+      "zh-Hans": "已触发重启安装",
+      "zh-Hant": "已觸發重啟安裝",
+      "en": "Restart-and-install triggered",
+      "vi": "Đã kích hoạt khởi động lại để cài đặt"
+    },
+    "已记住的外部播放器": {
+      "zh-Hans": "已记住的外部播放器",
+      "zh-Hant": "已記住的外部播放器",
+      "en": "Remembered external player",
+      "vi": "Trình phát ngoài đã ghi nhớ"
+    },
+    "已选": {
+      "zh-Hans": "已选",
+      "zh-Hant": "已選",
+      "en": "Selected",
+      "vi": "Đã chọn"
+    },
+    "已配置": {
+      "zh-Hans": "已配置",
+      "zh-Hant": "已配置",
+      "en": "Configured",
+      "vi": "Đã cấu hình"
+    },
+    "市场筛选": {
+      "zh-Hans": "市场筛选",
+      "zh-Hant": "市場篩選",
+      "en": "Marketplace filters",
+      "vi": "Lọc chợ plugin"
+    },
+    "市场筛选与排序": {
+      "zh-Hans": "市场筛选与排序",
+      "zh-Hant": "市場篩選與排序",
+      "en": "Marketplace filters and sorting",
+      "vi": "Lọc và sắp xếp chợ plugin"
+    },
+    "常用下载目录预设": {
+      "zh-Hans": "常用下载目录预设",
+      "zh-Hant": "常用下載目錄預設",
+      "en": "Common download folder presets",
+      "vi": "Mẫu thư mục tải xuống thường dùng"
+    },
+    "常规与更新": {
+      "zh-Hans": "常规与更新",
+      "zh-Hant": "常規與更新",
+      "en": "General and updates",
+      "vi": "Chung và cập nhật"
+    },
+    "应用 AgentId": {
+      "zh-Hans": "应用 AgentId",
+      "zh-Hant": "應用 AgentId",
+      "en": "App AgentId",
+      "vi": "AgentId của ứng dụng"
+    },
+    "应用 Secret": {
+      "zh-Hans": "应用 Secret",
+      "zh-Hant": "應用 Secret",
+      "en": "App Secret",
+      "vi": "Secret của ứng dụng"
+    },
+    "开启两步验证（2FA）的 Plex 账号请直接粘贴 X-Plex-Token 完成绑定。": {
+      "zh-Hans": "开启两步验证（2FA）的 Plex 账号请直接粘贴 X-Plex-Token 完成绑定。",
+      "zh-Hant": "開啟兩步驗證（2FA）的 Plex 帳號請直接貼上 X-Plex-Token 完成繫結。",
+      "en": "For Plex accounts with two-step verification (2FA), paste the X-Plex-Token directly to finish binding.",
+      "vi": "Tài khoản Plex bật xác thực hai bước (2FA) hãy dán trực tiếp X-Plex-Token để hoàn tất liên kết."
+    },
+    "开启轻量动态范围压缩，抬升人物对白并压低爆炸尖峰音量": {
+      "zh-Hans": "开启轻量动态范围压缩，抬升人物对白并压低爆炸尖峰音量",
+      "zh-Hant": "開啟輕量動態範圍壓縮，抬升人物對白並壓低爆炸尖峰音量",
+      "en": "Enable light dynamic range compression to lift dialogue and tame explosion peaks",
+      "vi": "Bật nén dải động nhẹ, nâng lời thoại và giảm đỉnh âm thanh nổ"
+    },
+    "开始集数": {
+      "zh-Hans": "开始集数",
+      "zh-Hant": "開始集數",
+      "en": "Start episode",
+      "vi": "Tập bắt đầu"
+    },
+    "异常": {
+      "zh-Hans": "异常",
+      "zh-Hant": "異常",
+      "en": "Abnormal",
+      "vi": "Bất thường"
+    },
+    "弹幕服务 Base URL": {
+      "zh-Hans": "弹幕服务 Base URL",
+      "zh-Hant": "彈幕服務 Base URL",
+      "en": "Danmaku service Base URL",
+      "vi": "Base URL dịch vụ bình luận chạy"
+    },
+    "弹幕服务地址": {
+      "zh-Hans": "弹幕服务地址",
+      "zh-Hant": "彈幕服務位址",
+      "en": "Danmaku service URL",
+      "vi": "Địa chỉ dịch vụ bình luận chạy"
+    },
+    "弹幕服务配置已保存": {
+      "zh-Hans": "弹幕服务配置已保存",
+      "zh-Hant": "彈幕服務配置已儲存",
+      "en": "Danmaku service settings saved",
+      "vi": "Đã lưu cấu hình dịch vụ bình luận chạy"
+    },
+    "当前佩戴": {
+      "zh-Hans": "当前佩戴",
+      "zh-Hant": "當前佩戴",
+      "en": "Currently equipped",
+      "vi": "Đang đeo"
+    },
+    "当前地址尚未启用，请管理员确认，或切换到已启用的实例地址。": {
+      "zh-Hans": "当前地址尚未启用，请管理员确认，或切换到已启用的实例地址。",
+      "zh-Hant": "當前位址尚未啟用，請管理員確認，或切換到已啟用的實例位址。",
+      "en": "The current address is not enabled. Ask an administrator to confirm it, or switch to an enabled instance address.",
+      "vi": "Địa chỉ hiện tại chưa được bật, hãy nhờ quản trị viên xác nhận hoặc chuyển sang địa chỉ thực thể đã bật."
+    },
+    "当前无活跃会话": {
+      "zh-Hans": "当前无活跃会话",
+      "zh-Hant": "當前無活躍會話",
+      "en": "No active conversation",
+      "vi": "Hiện không có cuộc trò chuyện đang hoạt động"
+    },
+    "当前无活跃插件上下文": {
+      "zh-Hans": "当前无活跃插件上下文",
+      "zh-Hant": "當前無活躍外掛上下文",
+      "en": "No active plugin context",
+      "vi": "Hiện không có ngữ cảnh plugin đang hoạt động"
+    },
+    "当前暂无可筛选结果，请先输入关键词或选择站点浏览。": {
+      "zh-Hans": "当前暂无可筛选结果，请先输入关键词或选择站点浏览。",
+      "zh-Hant": "當前暫無可篩選結果，請先輸入關鍵詞或選擇站點瀏覽。",
+      "en": "No results to filter yet. Enter a keyword or pick a site to browse.",
+      "vi": "Hiện chưa có kết quả để lọc, hãy nhập từ khóa hoặc chọn trang nguồn để duyệt."
+    },
+    "当前服务器已关闭 APP 资源搜索功能。": {
+      "zh-Hans": "当前服务器已关闭 APP 资源搜索功能。",
+      "zh-Hant": "當前伺服器已關閉 APP 資源搜尋功能。",
+      "en": "This server has disabled in-app torrent search.",
+      "vi": "Máy chủ hiện tại đã tắt tính năng tìm kiếm tài nguyên trong ứng dụng."
+    },
+    "当前未在录音": {
+      "zh-Hans": "当前未在录音",
+      "zh-Hant": "當前未在錄音",
+      "en": "Not recording",
+      "vi": "Hiện không ghi âm"
+    },
+    "当前未检测到多源配置，将使用默认市场源安装。": {
+      "zh-Hans": "当前未检测到多源配置，将使用默认市场源安装。",
+      "zh-Hant": "當前未檢測到多源配置，將使用預設市場源安裝。",
+      "en": "No multi-source configuration detected; the default marketplace source will be used.",
+      "vi": "Chưa phát hiện cấu hình nhiều nguồn, sẽ cài đặt bằng nguồn chợ mặc định."
+    },
+    "当前筛选条件下没有匹配的插件": {
+      "zh-Hans": "当前筛选条件下没有匹配的插件",
+      "zh-Hant": "當前篩選條件下沒有匹配的外掛",
+      "en": "No plugins match the current filters",
+      "vi": "Không có plugin phù hợp với bộ lọc hiện tại"
+    },
+    "当前绑定源": {
+      "zh-Hans": "当前绑定源",
+      "zh-Hant": "當前繫結源",
+      "en": "Currently bound source",
+      "vi": "Nguồn đang liên kết"
+    },
+    "当前设备无法打开外部浏览器": {
+      "zh-Hans": "当前设备无法打开外部浏览器",
+      "zh-Hant": "當前裝置無法開啟外部瀏覽器",
+      "en": "This device cannot open an external browser",
+      "vi": "Thiết bị hiện tại không mở được trình duyệt ngoài"
+    },
+    "当前设备没有可用扫码相机": {
+      "zh-Hans": "当前设备没有可用扫码相机",
+      "zh-Hant": "當前裝置沒有可用掃碼相機",
+      "en": "No camera available for scanning on this device",
+      "vi": "Thiết bị hiện tại không có máy ảnh quét mã khả dụng"
+    },
+    "当前账号没有搜索站点资源的权限。": {
+      "zh-Hans": "当前账号没有搜索站点资源的权限。",
+      "zh-Hant": "當前帳號沒有搜尋站點資源的許可權。",
+      "en": "This account cannot search site torrents.",
+      "vi": "Tài khoản hiện tại không có quyền tìm kiếm tài nguyên trên trang nguồn."
+    },
+    "当前账号没有播放媒体库条目的权限。": {
+      "zh-Hans": "当前账号没有播放媒体库条目的权限。",
+      "zh-Hant": "當前帳號沒有播放媒體庫條目的許可權。",
+      "en": "This account cannot play library items.",
+      "vi": "Tài khoản hiện tại không có quyền phát mục trong thư viện media."
+    },
+    "当前账号没有播放存储文件的权限。": {
+      "zh-Hans": "当前账号没有播放存储文件的权限。",
+      "zh-Hant": "當前帳號沒有播放儲存檔案的許可權。",
+      "en": "This account cannot play storage files.",
+      "vi": "Tài khoản hiện tại không có quyền phát file trong lưu trữ."
+    },
+    "当前账号没有访问下载管理的权限。": {
+      "zh-Hans": "当前账号没有访问下载管理的权限。",
+      "zh-Hant": "當前帳號沒有訪問下載管理的許可權。",
+      "en": "This account cannot access download management.",
+      "vi": "Tài khoản hiện tại không có quyền truy cập quản lý tải xuống."
+    },
+    "当前账号没有访问发现页的权限。": {
+      "zh-Hans": "当前账号没有访问发现页的权限。",
+      "zh-Hant": "當前帳號沒有訪問發現頁的許可權。",
+      "en": "This account cannot access Discover.",
+      "vi": "Tài khoản hiện tại không có quyền truy cập trang Khám phá."
+    },
+    "当前账号没有访问工作流的权限。": {
+      "zh-Hans": "当前账号没有访问工作流的权限。",
+      "zh-Hant": "當前帳號沒有訪問工作流程的許可權。",
+      "en": "This account cannot access workflows.",
+      "vi": "Tài khoản hiện tại không có quyền truy cập quy trình làm việc."
+    },
+    "当前账号没有访问影视详情的权限。": {
+      "zh-Hans": "当前账号没有访问影视详情的权限。",
+      "zh-Hant": "當前帳號沒有訪問影視詳情的許可權。",
+      "en": "This account cannot access media details.",
+      "vi": "Tài khoản hiện tại không có quyền truy cập chi tiết phim."
+    },
+    "当前账号没有访问探索页的权限。": {
+      "zh-Hans": "当前账号没有访问探索页的权限。",
+      "zh-Hant": "當前帳號沒有訪問探索頁的許可權。",
+      "en": "This account cannot access Explore.",
+      "vi": "Tài khoản hiện tại không có quyền truy cập trang Khám phá."
+    },
+    "当前账号没有访问搜索页的权限。": {
+      "zh-Hans": "当前账号没有访问搜索页的权限。",
+      "zh-Hant": "當前帳號沒有訪問搜尋頁的許可權。",
+      "en": "This account cannot access Search.",
+      "vi": "Tài khoản hiện tại không có quyền truy cập trang tìm kiếm."
+    },
+    "当前账号没有访问整理历史的权限。": {
+      "zh-Hans": "当前账号没有访问整理历史的权限。",
+      "zh-Hant": "當前帳號沒有訪問整理歷史的許可權。",
+      "en": "This account cannot access transfer history.",
+      "vi": "Tài khoản hiện tại không có quyền truy cập lịch sử sắp xếp."
+    },
+    "当前账号没有访问文件管理的权限。": {
+      "zh-Hans": "当前账号没有访问文件管理的权限。",
+      "zh-Hant": "當前帳號沒有訪問檔案管理的許可權。",
+      "en": "This account cannot access file management.",
+      "vi": "Tài khoản hiện tại không có quyền truy cập quản lý file."
+    },
+    "当前账号没有访问站点管理的权限。": {
+      "zh-Hans": "当前账号没有访问站点管理的权限。",
+      "zh-Hant": "當前帳號沒有訪問站點管理的許可權。",
+      "en": "This account cannot access site management.",
+      "vi": "Tài khoản hiện tại không có quyền truy cập quản lý trang nguồn."
+    },
+    "当前账号没有访问订阅中心的权限。": {
+      "zh-Hans": "当前账号没有访问订阅中心的权限。",
+      "zh-Hant": "當前帳號沒有訪問訂閱中心的許可權。",
+      "en": "This account cannot access the subscription center.",
+      "vi": "Tài khoản hiện tại không có quyền truy cập trung tâm đăng ký theo dõi."
+    },
+    "当前账号没有访问订阅分享的权限。": {
+      "zh-Hans": "当前账号没有访问订阅分享的权限。",
+      "zh-Hant": "當前帳號沒有訪問訂閱分享的許可權。",
+      "en": "This account cannot access subscription sharing.",
+      "vi": "Tài khoản hiện tại không có quyền truy cập chia sẻ đăng ký theo dõi."
+    },
+    "当前账号没有访问订阅日历的权限。": {
+      "zh-Hans": "当前账号没有访问订阅日历的权限。",
+      "zh-Hant": "當前帳號沒有訪問訂閱日曆的許可權。",
+      "en": "This account cannot access the subscription calendar.",
+      "vi": "Tài khoản hiện tại không có quyền truy cập lịch đăng ký theo dõi."
+    },
+    "当前账号没有访问音乐中心的权限。": {
+      "zh-Hans": "当前账号没有访问音乐中心的权限。",
+      "zh-Hant": "當前帳號沒有訪問音樂中心的許可權。",
+      "en": "This account cannot access the music center.",
+      "vi": "Tài khoản hiện tại không có quyền truy cập trung tâm nhạc."
+    },
+    "当天暂无订阅排期": {
+      "zh-Hans": "当天暂无订阅排期",
+      "zh-Hant": "當天暫無訂閱排期",
+      "en": "No subscription schedule that day",
+      "vi": "Hôm đó chưa có lịch đăng ký theo dõi"
+    },
+    "待入库": {
+      "zh-Hans": "待入库",
+      "zh-Hant": "待入庫",
+      "en": "Pending library import",
+      "vi": "Chờ vào thư viện"
+    },
+    "待处理": {
+      "zh-Hans": "待处理",
+      "zh-Hant": "待處理",
+      "en": "Pending",
+      "vi": "Chờ xử lý"
+    },
+    "待解锁": {
+      "zh-Hans": "待解锁",
+      "zh-Hant": "待解鎖",
+      "en": "Locked",
+      "vi": "Chờ mở khóa"
+    },
+    "微信 ClawBot": {
+      "zh-Hans": "微信 ClawBot",
+      "zh-Hant": "微信 ClawBot",
+      "en": "WeChat ClawBot",
+      "vi": "WeChat ClawBot"
+    },
+    "必填": {
+      "zh-Hans": "必填",
+      "zh-Hant": "必填",
+      "en": "Required",
+      "vi": "Bắt buộc"
+    },
+    "必应": {
+      "zh-Hans": "必应",
+      "zh-Hant": "必應",
+      "en": "Bing",
+      "vi": "Bing"
+    },
+    "思考强度": {
+      "zh-Hans": "思考强度",
+      "zh-Hant": "思考強度",
+      "en": "Reasoning effort",
+      "vi": "Mức suy luận"
+    },
+    "性能模式": {
+      "zh-Hans": "性能模式",
+      "zh-Hant": "效能模式",
+      "en": "Performance mode",
+      "vi": "Chế độ hiệu năng"
+    },
+    "总字符估算": {
+      "zh-Hans": "总字符估算",
+      "zh-Hant": "總字元估算",
+      "en": "Estimated total characters",
+      "vi": "Ước tính tổng số ký tự"
+    },
+    "总开关：关闭后不检测蓝光碟，也不显示蓝光原盘与蓝光菜单入口，一切按普通视频播放": {
+      "zh-Hans": "总开关：关闭后不检测蓝光碟，也不显示蓝光原盘与蓝光菜单入口，一切按普通视频播放",
+      "zh-Hant": "總開關：關閉後不檢測藍光碟，也不顯示藍光原盤與藍光選單入口，一切按普通影片播放",
+      "en": "Master switch: when off, Blu-ray discs are not detected and Blu-ray disc/menu entries are hidden; everything plays as regular video",
+      "vi": "Công tắc tổng: khi tắt sẽ không phát hiện đĩa Blu-ray, không hiện lối vào đĩa gốc và menu Blu-ray, mọi thứ phát như video thường"
+    },
+    "总计": {
+      "zh-Hans": "总计",
+      "zh-Hant": "總計",
+      "en": "Total",
+      "vi": "Tổng cộng"
+    },
+    "总集数": {
+      "zh-Hans": "总集数",
+      "zh-Hant": "總集數",
+      "en": "Total episodes",
+      "vi": "Tổng số tập"
+    },
+    "恢复全局日志等级": {
+      "zh-Hans": "恢复全局日志等级",
+      "zh-Hant": "恢復全域性日誌等級",
+      "en": "Restore global log level",
+      "vi": "Khôi phục cấp nhật ký toàn cục"
+    },
+    "恢复历史配置": {
+      "zh-Hans": "恢复历史配置",
+      "zh-Hant": "恢復歷史配置",
+      "en": "Restore previous settings",
+      "vi": "Khôi phục cấu hình cũ"
+    },
+    "恢复订阅": {
+      "zh-Hans": "恢复订阅",
+      "zh-Hant": "恢復訂閱",
+      "en": "Resume subscription",
+      "vi": "Khôi phục đăng ký theo dõi"
+    },
+    "悬浮入口": {
+      "zh-Hans": "悬浮入口",
+      "zh-Hant": "懸浮入口",
+      "en": "Floating entry",
+      "vi": "Lối vào nổi"
+    },
+    "所选分段已不可用，请刷新详情后重试。": {
+      "zh-Hans": "所选分段已不可用，请刷新详情后重试。",
+      "zh-Hant": "所選分段已不可用，請重新整理詳情後重試。",
+      "en": "The selected segment is unavailable. Refresh details and try again.",
+      "vi": "Đoạn đã chọn không còn khả dụng, hãy làm mới chi tiết rồi thử lại."
+    },
+    "手动触发": {
+      "zh-Hans": "手动触发",
+      "zh-Hant": "手動觸發",
+      "en": "Manual trigger",
+      "vi": "Kích hoạt thủ công"
+    },
+    "打开智能助手": {
+      "zh-Hans": "打开智能助手",
+      "zh-Hant": "開啟智慧助手",
+      "en": "Open AI assistant",
+      "vi": "Mở trợ lý thông minh"
+    },
+    "打开项目主页": {
+      "zh-Hans": "打开项目主页",
+      "zh-Hant": "開啟專案主頁",
+      "en": "Open project homepage",
+      "vi": "Mở trang chủ dự án"
+    },
+    "扫码 / 授权": {
+      "zh-Hans": "扫码 / 授权",
+      "zh-Hant": "掃碼 / 授權",
+      "en": "Scan / Authorize",
+      "vi": "Quét mã / Ủy quyền"
+    },
+    "批准": {
+      "zh-Hans": "批准",
+      "zh-Hant": "批准",
+      "en": "Approve",
+      "vi": "Phê duyệt"
+    },
+    "拉丁文字优先": {
+      "zh-Hans": "拉丁文字优先",
+      "zh-Hant": "拉丁文字優先",
+      "en": "Prefer Latin script",
+      "vi": "Ưu tiên chữ Latinh"
+    },
+    "拉取弹幕失败": {
+      "zh-Hans": "拉取弹幕失败",
+      "zh-Hant": "拉取彈幕失敗",
+      "en": "Failed to load danmaku",
+      "vi": "Tải bình luận chạy thất bại"
+    },
+    "拉取弹幕时附加 withRelated=true": {
+      "zh-Hans": "拉取弹幕时附加 withRelated=true",
+      "zh-Hant": "拉取彈幕時附加 withRelated=true",
+      "en": "Append withRelated=true when fetching danmaku",
+      "vi": "Thêm withRelated=true khi tải bình luận chạy"
+    },
+    "持久化键总数": {
+      "zh-Hans": "持久化键总数",
+      "zh-Hant": "持久化鍵總數",
+      "en": "Total persistent keys",
+      "vi": "Tổng số khóa lưu trữ bền vững"
+    },
+    "按媒体分类建子目录": {
+      "zh-Hans": "按媒体分类建子目录",
+      "zh-Hant": "按媒體分類建子目錄",
+      "en": "Subfolders by media category",
+      "vi": "Tạo thư mục con theo danh mục media"
+    },
+    "按媒体类型建子目录": {
+      "zh-Hans": "按媒体类型建子目录",
+      "zh-Hant": "按媒體型別建子目錄",
+      "en": "Subfolders by media type",
+      "vi": "Tạo thư mục con theo loại media"
+    },
+    "按用户名或邮箱筛选": {
+      "zh-Hans": "按用户名或邮箱筛选",
+      "zh-Hant": "按使用者名稱或郵箱篩選",
+      "en": "Filter by username or email",
+      "vi": "Lọc theo tên đăng nhập hoặc email"
+    },
+    "排序": {
+      "zh-Hans": "排序",
+      "zh-Hant": "排序",
+      "en": "Sort",
+      "vi": "Sắp xếp"
+    },
+    "排队中": {
+      "zh-Hans": "排队中",
+      "zh-Hant": "排隊中",
+      "en": "Queued",
+      "vi": "Đang xếp hàng"
+    },
+    "排除规则": {
+      "zh-Hans": "排除规则",
+      "zh-Hant": "排除規則",
+      "en": "Exclude rules",
+      "vi": "Quy tắc loại trừ"
+    },
+    "接入方式": {
+      "zh-Hans": "接入方式",
+      "zh-Hant": "接入方式",
+      "en": "Connection method",
+      "vi": "Cách kết nối"
+    },
+    "接入模式": {
+      "zh-Hans": "接入模式",
+      "zh-Hant": "接入模式",
+      "en": "Connection mode",
+      "vi": "Chế độ kết nối"
+    },
+    "接口地址": {
+      "zh-Hans": "接口地址",
+      "zh-Hant": "介面位址",
+      "en": "API URL",
+      "vi": "Địa chỉ API"
+    },
+    "接口预设": {
+      "zh-Hans": "接口预设",
+      "zh-Hant": "介面預設",
+      "en": "API preset",
+      "vi": "Mẫu API"
+    },
+    "接收用户 Open ID": {
+      "zh-Hans": "接收用户 Open ID",
+      "zh-Hant": "接收使用者 Open ID",
+      "en": "Recipient user Open ID",
+      "vi": "Open ID người dùng nhận"
+    },
+    "接收用户名": {
+      "zh-Hans": "接收用户名",
+      "zh-Hant": "接收使用者名稱",
+      "en": "Recipient username",
+      "vi": "Tên đăng nhập người nhận"
+    },
+    "接收群组 Chat ID": {
+      "zh-Hans": "接收群组 Chat ID",
+      "zh-Hant": "接收群組 Chat ID",
+      "en": "Recipient group Chat ID",
+      "vi": "Chat ID nhóm nhận"
+    },
+    "推荐": {
+      "zh-Hans": "推荐",
+      "zh-Hant": "推薦",
+      "en": "Recommended",
+      "vi": "Đề xuất"
+    },
+    "推荐偏好": {
+      "zh-Hans": "推荐偏好",
+      "zh-Hant": "推薦偏好",
+      "en": "Recommendation preferences",
+      "vi": "Ưu tiên đề xuất"
+    },
+    "推荐数量": {
+      "zh-Hans": "推荐数量",
+      "zh-Hant": "推薦數量",
+      "en": "Number of recommendations",
+      "vi": "Số lượng đề xuất"
+    },
+    "推送中继地址": {
+      "zh-Hans": "推送中继地址",
+      "zh-Hant": "推送中繼位址",
+      "en": "Push relay URL",
+      "vi": "Địa chỉ chuyển tiếp đẩy"
+    },
+    "描述": {
+      "zh-Hans": "描述",
+      "zh-Hant": "描述",
+      "en": "Description",
+      "vi": "Mô tả"
+    },
+    "插件优先识别": {
+      "zh-Hans": "插件优先识别",
+      "zh-Hant": "外掛優先識別",
+      "en": "Plugin-first recognition",
+      "vi": "Nhận diện ưu tiên plugin"
+    },
+    "插件日志": {
+      "zh-Hans": "插件日志",
+      "zh-Hant": "外掛日誌",
+      "en": "Plugin logs",
+      "vi": "Nhật ký plugin"
+    },
+    "插件标识": {
+      "zh-Hans": "插件标识",
+      "zh-Hant": "外掛標識",
+      "en": "Plugin ID",
+      "vi": "Mã định danh plugin"
+    },
+    "插件源与仓库绑定": {
+      "zh-Hans": "插件源与仓库绑定",
+      "zh-Hant": "外掛源與倉庫繫結",
+      "en": "Plugin sources and repository binding",
+      "vi": "Nguồn plugin và liên kết kho lưu trữ"
+    },
+    "插件详情": {
+      "zh-Hans": "插件详情",
+      "zh-Hant": "外掛詳情",
+      "en": "Plugin details",
+      "vi": "Chi tiết plugin"
+    },
+    "插件配置已保存至 MoviePilot": {
+      "zh-Hans": "插件配置已保存至 MoviePilot",
+      "zh-Hant": "外掛配置已儲存至 MoviePilot",
+      "en": "Plugin settings saved to MoviePilot",
+      "vi": "Đã lưu cấu hình plugin vào MoviePilot"
+    },
+    "搜索与集数范围": {
+      "zh-Hans": "搜索与集数范围",
+      "zh-Hant": "搜尋與集數範圍",
+      "en": "Search and episode range",
+      "vi": "Tìm kiếm và phạm vi tập"
+    },
+    "搜索优先级规则": {
+      "zh-Hans": "搜索优先级规则",
+      "zh-Hant": "搜尋優先順序規則",
+      "en": "Search priority rules",
+      "vi": "Quy tắc ưu tiên tìm kiếm"
+    },
+    "搜索周期": {
+      "zh-Hans": "搜索周期",
+      "zh-Hant": "搜尋週期",
+      "en": "Search interval",
+      "vi": "Chu kỳ tìm kiếm"
+    },
+    "搜索已安装插件、作者或标签": {
+      "zh-Hans": "搜索已安装插件、作者或标签",
+      "zh-Hant": "搜尋已安裝外掛、作者或標籤",
+      "en": "Search installed plugins, authors, or tags",
+      "vi": "Tìm plugin đã cài, tác giả hoặc thẻ"
+    },
+    "搜索插件名称、作者或标签…": {
+      "zh-Hans": "搜索插件名称、作者或标签…",
+      "zh-Hant": "搜尋外掛名稱、作者或標籤…",
+      "en": "Search plugin name, author, or tag…",
+      "vi": "Tìm tên plugin, tác giả hoặc thẻ…"
+    },
+    "搜索用户名、昵称或邮箱": {
+      "zh-Hans": "搜索用户名、昵称或邮箱",
+      "zh-Hant": "搜尋使用者名稱、暱稱或郵箱",
+      "en": "Search username, nickname, or email",
+      "vi": "Tìm tên đăng nhập, biệt danh hoặc email"
+    },
+    "搜索社区工作流": {
+      "zh-Hans": "搜索社区工作流",
+      "zh-Hant": "搜尋社群工作流程",
+      "en": "Search community workflows",
+      "vi": "Tìm quy trình cộng đồng"
+    },
+    "搜索站点名称或域名": {
+      "zh-Hans": "搜索站点名称或域名",
+      "zh-Hant": "搜尋站點名稱或域名",
+      "en": "Search site name or domain",
+      "vi": "Tìm tên trang nguồn hoặc tên miền"
+    },
+    "搜索资源页数": {
+      "zh-Hans": "搜索资源页数",
+      "zh-Hant": "搜尋資源頁數",
+      "en": "Torrent search pages",
+      "vi": "Số trang kết quả tìm kiếm tài nguyên"
+    },
+    "搜索资源页数应为正整数": {
+      "zh-Hans": "搜索资源页数应为正整数",
+      "zh-Hant": "搜尋資源頁數應為正整數",
+      "en": "Torrent search pages must be a positive integer",
+      "vi": "Số trang tìm kiếm tài nguyên phải là số nguyên dương"
+    },
+    "撤销清除": {
+      "zh-Hans": "撤销清除",
+      "zh-Hant": "撤銷清除",
+      "en": "Undo clear",
+      "vi": "Hoàn tác xóa"
+    },
+    "操作失败，请检查配置或重新加载": {
+      "zh-Hans": "操作失败，请检查配置或重新加载",
+      "zh-Hant": "操作失敗，請檢查配置或重新載入",
+      "en": "Operation failed. Check settings or reload.",
+      "vi": "Thao tác thất bại, hãy kiểm tra cấu hình hoặc tải lại"
+    },
+    "支持 @global 替换规则": {
+      "zh-Hans": "支持 @global 替换规则",
+      "zh-Hant": "支援 @global 替換規則",
+      "en": "Supports @global replacement rules",
+      "vi": "Hỗ trợ quy tắc thay thế @global"
+    },
+    "支持正则，如 中字|HDR": {
+      "zh-Hans": "支持正则，如 中字|HDR",
+      "zh-Hant": "支援正則，如 中字|HDR",
+      "en": "Regex supported, e.g. 中字|HDR",
+      "vi": "Hỗ trợ biểu thức chính quy, ví dụ 中字|HDR"
+    },
+    "支持正则，如 国语|CAM": {
+      "zh-Hans": "支持正则，如 国语|CAM",
+      "zh-Hant": "支援正則，如 國語|CAM",
+      "en": "Regex supported, e.g. 国语|CAM",
+      "vi": "Hỗ trợ biểu thức chính quy, ví dụ 国语|CAM"
+    },
+    "放弃": {
+      "zh-Hans": "放弃",
+      "zh-Hant": "放棄",
+      "en": "Discard",
+      "vi": "Từ bỏ"
+    },
+    "放弃当前修改？": {
+      "zh-Hans": "放弃当前修改？",
+      "zh-Hant": "放棄當前修改？",
+      "en": "Discard current changes?",
+      "vi": "Từ bỏ các thay đổi hiện tại?"
+    },
+    "放弃未确认内容，仅看服务器记录": {
+      "zh-Hans": "放弃未确认内容，仅看服务器记录",
+      "zh-Hant": "放棄未確認內容，僅看伺服器記錄",
+      "en": "Discard unconfirmed content, view server records only",
+      "vi": "Bỏ nội dung chưa xác nhận, chỉ xem bản ghi máy chủ"
+    },
+    "数据刷新间隔": {
+      "zh-Hans": "数据刷新间隔",
+      "zh-Hant": "資料重新整理間隔",
+      "en": "Data refresh interval",
+      "vi": "Khoảng làm mới dữ liệu"
+    },
+    "数据摘要": {
+      "zh-Hans": "数据摘要",
+      "zh-Hant": "資料摘要",
+      "en": "Data summary",
+      "vi": "Tóm tắt dữ liệu"
+    },
+    "整理与实验功能": {
+      "zh-Hans": "整理与实验功能",
+      "zh-Hant": "整理與實驗功能",
+      "en": "Transfer and experimental features",
+      "vi": "Sắp xếp và tính năng thử nghiệm"
+    },
+    "整理入库": {
+      "zh-Hans": "整理入库",
+      "zh-Hant": "整理入庫",
+      "en": "Transfer to library",
+      "vi": "Sắp xếp vào thư viện"
+    },
+    "整理历史保留天数（0停用）": {
+      "zh-Hans": "整理历史保留天数（0停用）",
+      "zh-Hant": "整理歷史保留天數（0停用）",
+      "en": "Transfer history retention days (0 = off)",
+      "vi": "Số ngày giữ lịch sử sắp xếp (0 = tắt)"
+    },
+    "整理失败时重试": {
+      "zh-Hans": "整理失败时重试",
+      "zh-Hant": "整理失敗時重試",
+      "en": "Retry on transfer failure",
+      "vi": "Thử lại khi sắp xếp thất bại"
+    },
+    "整理完成发送通知": {
+      "zh-Hans": "整理完成发送通知",
+      "zh-Hant": "整理完成傳送通知",
+      "en": "Notify when transfer completes",
+      "vi": "Gửi thông báo khi sắp xếp xong"
+    },
+    "整理完成通知": {
+      "zh-Hans": "整理完成通知",
+      "zh-Hant": "整理完成通知",
+      "en": "Transfer completion notification",
+      "vi": "Thông báo sắp xếp hoàn tất"
+    },
+    "整理并发线程": {
+      "zh-Hans": "整理并发线程",
+      "zh-Hant": "整理併發執行緒",
+      "en": "Concurrent transfer threads",
+      "vi": "Luồng sắp xếp đồng thời"
+    },
+    "整理方式读取失败，重试": {
+      "zh-Hans": "整理方式读取失败，重试",
+      "zh-Hant": "整理方式讀取失敗，重試",
+      "en": "Failed to load transfer method. Retry.",
+      "vi": "Không thể tải cách sắp xếp. Thử lại."
+    },
+    "整理目录": {
+      "zh-Hans": "整理目录",
+      "zh-Hant": "整理目錄",
+      "en": "Transfer folder",
+      "vi": "Thư mục sắp xếp"
+    },
+    "整理选项": {
+      "zh-Hans": "整理选项",
+      "zh-Hant": "整理選項",
+      "en": "Transfer options",
+      "vi": "Tùy chọn sắp xếp"
+    },
+    "文档与源码": {
+      "zh-Hans": "文档与源码",
+      "zh-Hant": "文件與原始碼",
+      "en": "Docs and source code",
+      "vi": "Tài liệu và mã nguồn"
+    },
+    "新增": {
+      "zh-Hans": "新增",
+      "zh-Hant": "新增",
+      "en": "Add",
+      "vi": "Thêm mới"
+    },
+    "新增存储": {
+      "zh-Hans": "新增存储",
+      "zh-Hant": "新增儲存",
+      "en": "Add storage",
+      "vi": "Thêm lưu trữ"
+    },
+    "新增工作流": {
+      "zh-Hans": "新增工作流",
+      "zh-Hant": "新增工作流程",
+      "en": "Add workflow",
+      "vi": "Thêm quy trình"
+    },
+    "新增整理目录": {
+      "zh-Hans": "新增整理目录",
+      "zh-Hant": "新增整理目錄",
+      "en": "Add transfer folder",
+      "vi": "Thêm thư mục sắp xếp"
+    },
+    "新增用户": {
+      "zh-Hans": "新增用户",
+      "zh-Hant": "新增使用者",
+      "en": "Add user",
+      "vi": "Thêm người dùng"
+    },
+    "新增目录": {
+      "zh-Hans": "新增目录",
+      "zh-Hant": "新增目錄",
+      "en": "Add folder",
+      "vi": "Thêm thư mục"
+    },
+    "新增目录或存储": {
+      "zh-Hans": "新增目录或存储",
+      "zh-Hant": "新增目錄或儲存",
+      "en": "Add folder or storage",
+      "vi": "Thêm thư mục hoặc lưu trữ"
+    },
+    "新增站点": {
+      "zh-Hans": "新增站点",
+      "zh-Hant": "新增站點",
+      "en": "Add site",
+      "vi": "Thêm trang nguồn"
+    },
+    "新增规则": {
+      "zh-Hans": "新增规则",
+      "zh-Hant": "新增規則",
+      "en": "Add rule",
+      "vi": "Thêm quy tắc"
+    },
+    "新增通知渠道": {
+      "zh-Hans": "新增通知渠道",
+      "zh-Hant": "新增通知頻道",
+      "en": "Add notification channel",
+      "vi": "Thêm kênh thông báo"
+    },
+    "新建工作流": {
+      "zh-Hans": "新建工作流",
+      "zh-Hant": "新建工作流程",
+      "en": "New workflow",
+      "vi": "Tạo quy trình mới"
+    },
+    "新建渠道连接": {
+      "zh-Hans": "新建渠道连接",
+      "zh-Hant": "新建頻道連接",
+      "en": "New channel connection",
+      "vi": "Tạo kết nối kênh mới"
+    },
+    "新订阅": {
+      "zh-Hans": "新订阅",
+      "zh-Hant": "新訂閱",
+      "en": "New subscription",
+      "vi": "Đăng ký theo dõi mới"
+    },
+    "无": {
+      "zh-Hans": "无",
+      "zh-Hant": "無",
+      "en": "None",
+      "vi": "Không có"
+    },
+    "无响应时限（秒）": {
+      "zh-Hans": "无响应时限（秒）",
+      "zh-Hant": "無響應時限（秒）",
+      "en": "No-response timeout (seconds)",
+      "vi": "Thời gian chờ không phản hồi (giây)"
+    },
+    "无损及以上": {
+      "zh-Hans": "无损及以上",
+      "zh-Hant": "無損及以上",
+      "en": "Lossless and above",
+      "vi": "Không mất dữ liệu trở lên"
+    },
+    "无损格式": {
+      "zh-Hans": "无损格式",
+      "zh-Hant": "無損格式",
+      "en": "Lossless formats",
+      "vi": "Định dạng không mất dữ liệu"
+    },
+    "无操作用户时": {
+      "zh-Hans": "无操作用户时",
+      "zh-Hant": "無操作使用者時",
+      "en": "When user is idle",
+      "vi": "Khi người dùng không thao tác"
+    },
+    "无法加载存储选项，请刷新后重试": {
+      "zh-Hans": "无法加载存储选项，请刷新后重试",
+      "zh-Hant": "無法載入儲存選項，請重新整理後重試",
+      "en": "Cannot load storage options. Refresh and try again.",
+      "vi": "Không tải được tùy chọn lưu trữ, hãy làm mới rồi thử lại"
+    },
+    "无法打开该插件的配置表单。": {
+      "zh-Hans": "无法打开该插件的配置表单。",
+      "zh-Hant": "無法開啟該外掛的配置表單。",
+      "en": "Cannot open this plugin's settings form.",
+      "vi": "Không mở được biểu mẫu cấu hình của plugin này."
+    },
+    "无法获取所选文件大小": {
+      "zh-Hans": "无法获取所选文件大小",
+      "zh-Hant": "無法獲取所選檔案大小",
+      "en": "Cannot get selected file size",
+      "vi": "Không lấy được kích thước file đã chọn"
+    },
+    "无法读取字幕文件": {
+      "zh-Hans": "无法读取字幕文件",
+      "zh-Hant": "無法讀取字幕檔案",
+      "en": "Cannot read subtitle file",
+      "vi": "Không đọc được file phụ đề"
+    },
+    "无法读取完整站点配置": {
+      "zh-Hans": "无法读取完整站点配置",
+      "zh-Hant": "無法讀取完整站點配置",
+      "en": "Cannot read full site settings",
+      "vi": "Không đọc được cấu hình trang nguồn đầy đủ"
+    },
+    "无法读取智能助手设置，请重试": {
+      "zh-Hans": "无法读取智能助手设置，请重试",
+      "zh-Hant": "無法讀取智慧助手設定，請重試",
+      "en": "Cannot load AI assistant settings. Try again.",
+      "vi": "Không đọc được cài đặt trợ lý thông minh, hãy thử lại"
+    },
+    "无法读取高级设置，请重试": {
+      "zh-Hans": "无法读取高级设置，请重试",
+      "zh-Hant": "無法讀取高階設定，請重試",
+      "en": "Cannot load advanced settings. Try again.",
+      "vi": "Không đọc được cài đặt nâng cao, hãy thử lại"
+    },
+    "无法连接服务器": {
+      "zh-Hans": "无法连接服务器",
+      "zh-Hant": "無法連接伺服器",
+      "en": "Cannot connect to server",
+      "vi": "Không kết nối được máy chủ"
+    },
+    "日志与统计": {
+      "zh-Hans": "日志与统计",
+      "zh-Hant": "日誌與統計",
+      "en": "Logs and statistics",
+      "vi": "Nhật ký và thống kê"
+    },
+    "日志文件格式": {
+      "zh-Hans": "日志文件格式",
+      "zh-Hant": "日誌檔案格式",
+      "en": "Log file format",
+      "vi": "Định dạng file nhật ký"
+    },
+    "日志级别": {
+      "zh-Hans": "日志级别",
+      "zh-Hant": "日誌級別",
+      "en": "Log level",
+      "vi": "Cấp nhật ký"
+    },
+    "日语": {
+      "zh-Hans": "日语",
+      "zh-Hant": "日語",
+      "en": "Japanese",
+      "vi": "Tiếng Nhật"
+    },
+    "昵称": {
+      "zh-Hans": "昵称",
+      "zh-Hant": "暱稱",
+      "en": "Nickname",
+      "vi": "Biệt danh"
+    },
+    "昵称与渠道标识": {
+      "zh-Hans": "昵称与渠道标识",
+      "zh-Hant": "暱稱與頻道標識",
+      "en": "Nickname and channel ID",
+      "vi": "Biệt danh và mã định danh kênh"
+    },
+    "显示详细过程": {
+      "zh-Hans": "显示详细过程",
+      "zh-Hant": "顯示詳細過程",
+      "en": "Show detailed process",
+      "vi": "Hiển thị quá trình chi tiết"
+    },
+    "智能": {
+      "zh-Hans": "智能",
+      "zh-Hant": "智慧",
+      "en": "Smart",
+      "vi": "Thông minh"
+    },
+    "智能助手设置已保存": {
+      "zh-Hans": "智能助手设置已保存",
+      "zh-Hant": "智慧助手設定已儲存",
+      "en": "AI assistant settings saved",
+      "vi": "Đã lưu cài đặt trợ lý thông minh"
+    },
+    "智能推荐": {
+      "zh-Hans": "智能推荐",
+      "zh-Hant": "智慧推薦",
+      "en": "Smart recommendations",
+      "vi": "Đề xuất thông minh"
+    },
+    "智能重命名": {
+      "zh-Hans": "智能重命名",
+      "zh-Hant": "智慧重新命名",
+      "en": "Smart renaming",
+      "vi": "Đổi tên thông minh"
+    },
+    "暂不支持": {
+      "zh-Hans": "暂不支持",
+      "zh-Hant": "暫不支援",
+      "en": "Not supported yet",
+      "vi": "Chưa hỗ trợ"
+    },
+    "暂停订阅": {
+      "zh-Hans": "暂停订阅",
+      "zh-Hant": "暫停訂閱",
+      "en": "Pause subscription",
+      "vi": "Tạm dừng đăng ký theo dõi"
+    },
+    "暂无下载任务或历史记录": {
+      "zh-Hans": "暂无下载任务或历史记录",
+      "zh-Hant": "暫無下載任務或歷史記錄",
+      "en": "No download tasks or history yet",
+      "vi": "Chưa có tác vụ tải xuống hoặc lịch sử"
+    },
+    "暂无匹配的已安装插件": {
+      "zh-Hans": "暂无匹配的已安装插件",
+      "zh-Hant": "暫無匹配的已安裝外掛",
+      "en": "No matching installed plugins",
+      "vi": "Không có plugin đã cài phù hợp"
+    },
+    "暂无匹配的市场插件": {
+      "zh-Hans": "暂无匹配的市场插件",
+      "zh-Hant": "暫無匹配的市場外掛",
+      "en": "No matching marketplace plugins",
+      "vi": "Không có plugin chợ phù hợp"
+    },
+    "暂无匹配的插件条目": {
+      "zh-Hans": "暂无匹配的插件条目",
+      "zh-Hant": "暫無匹配的外掛條目",
+      "en": "No matching plugin entries",
+      "vi": "Không có mục plugin phù hợp"
+    },
+    "暂无版本更新历史记录": {
+      "zh-Hans": "暂无版本更新历史记录",
+      "zh-Hant": "暫無版本更新歷史記錄",
+      "en": "No version update history yet",
+      "vi": "Chưa có lịch sử cập nhật phiên bản"
+    },
+    "暂无用户": {
+      "zh-Hans": "暂无用户",
+      "zh-Hant": "暫無使用者",
+      "en": "No users yet",
+      "vi": "Chưa có người dùng"
+    },
+    "暂时无法载入插件列表": {
+      "zh-Hans": "暂时无法载入插件列表",
+      "zh-Hant": "暫時無法載入外掛列表",
+      "en": "Cannot load plugin list right now",
+      "vi": "Tạm thời không tải được danh sách plugin"
+    },
+    "暂时无法载入插件市场": {
+      "zh-Hans": "暂时无法载入插件市场",
+      "zh-Hant": "暫時無法載入外掛市場",
+      "en": "Cannot load plugin marketplace right now",
+      "vi": "Tạm thời không tải được chợ plugin"
+    },
+    "暂时无法载入社区工作流": {
+      "zh-Hans": "暂时无法载入社区工作流",
+      "zh-Hant": "暫時無法載入社群工作流程",
+      "en": "Cannot load community workflows right now",
+      "vi": "Tạm thời không tải được quy trình cộng đồng"
+    },
+    "暂时无法载入追剧日历": {
+      "zh-Hans": "暂时无法载入追剧日历",
+      "zh-Hant": "暫時無法載入追劇日曆",
+      "en": "Cannot load subscription calendar right now",
+      "vi": "Tạm thời không tải được lịch theo dõi phim"
+    },
+    "暂未接入媒体服务器": {
+      "zh-Hans": "暂未接入媒体服务器",
+      "zh-Hant": "暫未接入媒體伺服器",
+      "en": "No media server connected yet",
+      "vi": "Chưa kết nối máy chủ media"
+    },
+    "暂未添加存储实例，点击「新增存储」可挂载本地、阿里云盘、115网盘、RClone、OpenList、AList 或 SMB 共享。": {
+      "zh-Hans": "暂未添加存储实例，点击「新增存储」可挂载本地、阿里云盘、115网盘、RClone、OpenList、AList 或 SMB 共享。",
+      "zh-Hant": "暫未新增儲存實例，點選「新增儲存」可掛載本地、阿里雲盤、115網盤、RClone、OpenList、AList 或 SMB 共享。",
+      "en": "No storage instance yet. Tap \"Add storage\" to mount local storage, Aliyun Drive, 115 Drive, RClone, OpenList, AList, or an SMB share.",
+      "vi": "Chưa thêm thực thể lưu trữ. Nhấn \"Thêm lưu trữ\" để gắn bộ nhớ cục bộ, Aliyun Drive, 115 Drive, RClone, OpenList, AList hoặc chia sẻ SMB."
+    },
+    "暂未读取到插件数据摘要": {
+      "zh-Hans": "暂未读取到插件数据摘要",
+      "zh-Hant": "暫未讀取到外掛資料摘要",
+      "en": "No plugin data summary yet",
+      "vi": "Chưa đọc được tóm tắt dữ liệu plugin"
+    },
+    "暂未读取到插件运行能力": {
+      "zh-Hans": "暂未读取到插件运行能力",
+      "zh-Hant": "暫未讀取到外掛執行能力",
+      "en": "No plugin runtime capability yet",
+      "vi": "Chưa đọc được khả năng vận hành plugin"
+    },
+    "暂未配置下载器": {
+      "zh-Hans": "暂未配置下载器",
+      "zh-Hant": "暫未配置下載器",
+      "en": "No downloader configured yet",
+      "vi": "Chưa cấu hình trình tải xuống"
+    },
+    "暂未配置整理目录，点击右上角「+」即可新增下载与媒体库映射目录。": {
+      "zh-Hans": "暂未配置整理目录，点击右上角「+」即可新增下载与媒体库映射目录。",
+      "zh-Hant": "暫未配置整理目錄，點選右上角「+」即可新增下載與媒體庫對映目錄。",
+      "en": "No transfer folders configured. Tap \"+\" at top right to add download-to-library folder mappings.",
+      "vi": "Chưa cấu hình thư mục sắp xếp. Nhấn \"+\" ở góc trên bên phải để thêm thư mục ánh xạ tải xuống và thư viện media."
+    },
+    "曲目匹配": {
+      "zh-Hans": "曲目匹配",
+      "zh-Hant": "曲目匹配",
+      "en": "Track matching",
+      "vi": "Khớp bài hát"
+    },
+    "更换助手形象": {
+      "zh-Hans": "更换助手形象",
+      "zh-Hant": "更換助手形象",
+      "en": "Change assistant avatar",
+      "vi": "Đổi hình tượng trợ lý"
+    },
+    "更新": {
+      "zh-Hans": "更新",
+      "zh-Hant": "更新",
+      "en": "Update",
+      "vi": "Cập nhật"
+    },
+    "更新中…": {
+      "zh-Hans": "更新中…",
+      "zh-Hant": "更新中…",
+      "en": "Updating…",
+      "vi": "Đang cập nhật…"
+    },
+    "更新失败": {
+      "zh-Hans": "更新失败",
+      "zh-Hant": "更新失敗",
+      "en": "Update failed",
+      "vi": "Cập nhật thất bại"
+    },
+    "更新插件": {
+      "zh-Hans": "更新插件",
+      "zh-Hant": "更新外掛",
+      "en": "Update plugin",
+      "vi": "Cập nhật plugin"
+    },
+    "更新插件失败。": {
+      "zh-Hans": "更新插件失败。",
+      "zh-Hant": "更新外掛失敗。",
+      "en": "Failed to update plugin.",
+      "vi": "Cập nhật plugin thất bại."
+    },
+    "更新插件失败，请检查仓库连通性后重试。": {
+      "zh-Hans": "更新插件失败，请检查仓库连通性后重试。",
+      "zh-Hant": "更新外掛失敗，請檢查倉庫連通性後重試。",
+      "en": "Failed to update plugin. Check repository connectivity and try again.",
+      "vi": "Cập nhật plugin thất bại, hãy kiểm tra kết nối kho lưu trữ rồi thử lại."
+    },
+    "最多保留份数": {
+      "zh-Hans": "最多保留份数",
+      "zh-Hant": "最多保留份數",
+      "en": "Maximum copies to keep",
+      "vi": "Số bản giữ tối đa"
+    },
+    "最大上下文（K）": {
+      "zh-Hans": "最大上下文（K）",
+      "zh-Hant": "最大上下文（K）",
+      "en": "Max context (K)",
+      "vi": "Ngữ cảnh tối đa (K)"
+    },
+    "最新": {
+      "zh-Hans": "最新",
+      "zh-Hant": "最新",
+      "en": "Latest",
+      "vi": "Mới nhất"
+    },
+    "最新发布": {
+      "zh-Hans": "最新发布",
+      "zh-Hant": "最新發布",
+      "en": "Latest release",
+      "vi": "Phát hành mới nhất"
+    },
+    "最近入库": {
+      "zh-Hans": "最近入库",
+      "zh-Hant": "最近入庫",
+      "en": "Recently added to library",
+      "vi": "Mới vào thư viện gần đây"
+    },
+    "有损": {
+      "zh-Hans": "有损",
+      "zh-Hant": "有損",
+      "en": "Lossy",
+      "vi": "Có mất dữ liệu"
+    },
+    "有更新": {
+      "zh-Hans": "有更新",
+      "zh-Hant": "有更新",
+      "en": "Update available",
+      "vi": "Có cập nhật"
+    },
+    "服务器": {
+      "zh-Hans": "服务器",
+      "zh-Hant": "伺服器",
+      "en": "Server",
+      "vi": "Máy chủ"
+    },
+    "服务器 Guild ID": {
+      "zh-Hans": "服务器 Guild ID",
+      "zh-Hant": "伺服器 Guild ID",
+      "en": "Server Guild ID",
+      "vi": "Guild ID của máy chủ"
+    },
+    "服务器信息": {
+      "zh-Hans": "服务器信息",
+      "zh-Hant": "伺服器資訊",
+      "en": "Server info",
+      "vi": "Thông tin máy chủ"
+    },
+    "服务器地址": {
+      "zh-Hans": "服务器地址",
+      "zh-Hant": "伺服器位址",
+      "en": "Server address",
+      "vi": "Địa chỉ máy chủ"
+    },
+    "服务器密码": {
+      "zh-Hans": "服务器密码",
+      "zh-Hant": "伺服器密碼",
+      "en": "Server password",
+      "vi": "Mật khẩu máy chủ"
+    },
+    "服务器更新操作失败": {
+      "zh-Hans": "服务器更新操作失败",
+      "zh-Hant": "伺服器更新操作失敗",
+      "en": "Server update operation failed",
+      "vi": "Thao tác cập nhật máy chủ thất bại"
+    },
+    "服务器未确认部分消息，已保留本地内容。": {
+      "zh-Hans": "服务器未确认部分消息，已保留本地内容。",
+      "zh-Hant": "伺服器未確認部分訊息，已保留本地內容。",
+      "en": "The server did not confirm some messages; local content was kept.",
+      "vi": "Máy chủ chưa xác nhận một số tin nhắn; nội dung cục bộ đã được giữ lại."
+    },
+    "服务器用户名": {
+      "zh-Hans": "服务器用户名",
+      "zh-Hant": "伺服器使用者名稱",
+      "en": "Server username",
+      "vi": "Tên đăng nhập máy chủ"
+    },
+    "服务端已加密保存 AppSecret": {
+      "zh-Hans": "服务端已加密保存 AppSecret",
+      "zh-Hant": "服務端已加密儲存 AppSecret",
+      "en": "AppSecret saved encrypted on server",
+      "vi": "Máy chủ đã lưu mã hóa AppSecret"
+    },
+    "服务端已加密保存 Token": {
+      "zh-Hans": "服务端已加密保存 Token",
+      "zh-Hant": "服務端已加密儲存 Token",
+      "en": "Token saved encrypted on server",
+      "vi": "Máy chủ đã lưu mã hóa Token"
+    },
+    "服务端未启用智能助手。": {
+      "zh-Hans": "服务端未启用智能助手。",
+      "zh-Hant": "服務端未啟用智慧助手。",
+      "en": "The server has not enabled the AI assistant.",
+      "vi": "Máy chủ chưa bật trợ lý thông minh."
+    },
+    "未保存": {
+      "zh-Hans": "未保存",
+      "zh-Hant": "未儲存",
+      "en": "Unsaved",
+      "vi": "Chưa lưu"
+    },
+    "未启用": {
+      "zh-Hans": "未启用",
+      "zh-Hant": "未啟用",
+      "en": "Not enabled",
+      "vi": "Chưa bật"
+    },
+    "未启用 · 点击配置自定义弹幕服务与鉴权凭据": {
+      "zh-Hans": "未启用 · 点击配置自定义弹幕服务与鉴权凭据",
+      "zh-Hant": "未啟用 · 點選配置自定義彈幕服務與鑑權憑據",
+      "en": "Not enabled · Tap to configure a custom danmaku service and credentials",
+      "vi": "Chưa bật · Nhấn để cấu hình dịch vụ bình luận chạy tùy chỉnh và thông tin xác thực"
+    },
+    "未完成文件添加 .!qB": {
+      "zh-Hans": "未完成文件添加 .!qB",
+      "zh-Hant": "未完成檔案新增 .!qB",
+      "en": "Add .!qB to incomplete files",
+      "vi": "Thêm .!qB cho file chưa hoàn tất"
+    },
+    "未完成文件添加 .part": {
+      "zh-Hans": "未完成文件添加 .part",
+      "zh-Hant": "未完成檔案新增 .part",
+      "en": "Add .part to incomplete files",
+      "vi": "Thêm .part cho file chưa hoàn tất"
+    },
+    "未找到匹配的站点": {
+      "zh-Hans": "未找到匹配的站点",
+      "zh-Hant": "未找到匹配的站點",
+      "en": "No matching site found",
+      "vi": "Không tìm thấy trang nguồn phù hợp"
+    },
+    "未能保存全部设置，请检查输入后重试": {
+      "zh-Hans": "未能保存全部设置，请检查输入后重试",
+      "zh-Hant": "未能儲存全部設定，請檢查輸入後重試",
+      "en": "Could not save all settings. Check your input and try again.",
+      "vi": "Không lưu được toàn bộ cài đặt, hãy kiểm tra dữ liệu nhập rồi thử lại"
+    },
+    "未能保存全部设置，请检查输入和服务端变化后重试": {
+      "zh-Hans": "未能保存全部设置，请检查输入和服务端变化后重试",
+      "zh-Hant": "未能儲存全部設定，請檢查輸入和服務端變化後重試",
+      "en": "Could not save all settings. Check your input and server-side changes, then try again.",
+      "vi": "Không lưu được toàn bộ cài đặt, hãy kiểm tra dữ liệu nhập và thay đổi phía máy chủ rồi thử lại"
+    },
+    "未获取到媒体库，保留原选择": {
+      "zh-Hans": "未获取到媒体库，保留原选择",
+      "zh-Hant": "未獲取到媒體庫，保留原選擇",
+      "en": "No library retrieved; keeping previous selection",
+      "vi": "Chưa lấy được thư viện media, giữ nguyên lựa chọn cũ"
+    },
+    "未配置": {
+      "zh-Hans": "未配置",
+      "zh-Hant": "未配置",
+      "en": "Not configured",
+      "vi": "Chưa cấu hình"
+    },
+    "本周排期": {
+      "zh-Hans": "本周排期",
+      "zh-Hant": "本週排期",
+      "en": "This week's schedule",
+      "vi": "Lịch tuần này"
+    },
+    "本地上传验证值": {
+      "zh-Hans": "本地上传验证值",
+      "zh-Hant": "本地上傳驗證值",
+      "en": "Local upload verification value",
+      "vi": "Giá trị xác thực tải lên cục bộ"
+    },
+    "本地存储无需额外连接配置": {
+      "zh-Hans": "本地存储无需额外连接配置",
+      "zh-Hant": "本地儲存無需額外連接配置",
+      "en": "Local storage needs no extra connection settings",
+      "vi": "Lưu trữ cục bộ không cần cấu hình kết nối bổ sung"
+    },
+    "本地封面": {
+      "zh-Hans": "本地封面",
+      "zh-Hant": "本地封面",
+      "en": "Local cover",
+      "vi": "Ảnh bìa cục bộ"
+    },
+    "本地插件目录": {
+      "zh-Hans": "本地插件目录",
+      "zh-Hant": "本地外掛目錄",
+      "en": "Local plugin folder",
+      "vi": "Thư mục plugin cục bộ"
+    },
+    "本月无新增": {
+      "zh-Hans": "本月无新增",
+      "zh-Hant": "本月無新增",
+      "en": "Nothing new this month",
+      "vi": "Tháng này không có mục mới"
+    },
+    "机器人密钥": {
+      "zh-Hans": "机器人密钥",
+      "zh-Hant": "機器人金鑰",
+      "en": "Bot key",
+      "vi": "Khóa bot"
+    },
+    "权限": {
+      "zh-Hans": "权限",
+      "zh-Hant": "許可權",
+      "en": "Permissions",
+      "vi": "Quyền"
+    },
+    "杜比全景声": {
+      "zh-Hans": "杜比全景声",
+      "zh-Hant": "杜比全景聲",
+      "en": "Dolby Atmos",
+      "vi": "Dolby Atmos"
+    },
+    "杜比视界": {
+      "zh-Hans": "杜比视界",
+      "zh-Hant": "杜比視界",
+      "en": "Dolby Vision",
+      "vi": "Dolby Vision"
+    },
+    "来源": {
+      "zh-Hans": "来源",
+      "zh-Hant": "來源",
+      "en": "Source",
+      "vi": "Nguồn"
+    },
+    "查看": {
+      "zh-Hans": "查看",
+      "zh-Hant": "檢視",
+      "en": "View",
+      "vi": "Xem"
+    },
+    "查看关联文件": {
+      "zh-Hans": "查看关联文件",
+      "zh-Hant": "檢視關聯檔案",
+      "en": "View related files",
+      "vi": "Xem file liên quan"
+    },
+    "查看数据": {
+      "zh-Hans": "查看数据",
+      "zh-Hant": "檢視資料",
+      "en": "View data",
+      "vi": "Xem dữ liệu"
+    },
+    "查看日志": {
+      "zh-Hans": "查看日志",
+      "zh-Hant": "檢視日誌",
+      "en": "View logs",
+      "vi": "Xem nhật ký"
+    },
+    "校验中": {
+      "zh-Hans": "校验中",
+      "zh-Hant": "校驗中",
+      "en": "Verifying",
+      "vi": "Đang kiểm tra"
+    },
+    "检查本地媒体库": {
+      "zh-Hans": "检查本地媒体库",
+      "zh-Hant": "檢查本地媒體庫",
+      "en": "Check local library",
+      "vi": "Kiểm tra thư viện media cục bộ"
+    },
+    "检查稳定版本更新": {
+      "zh-Hans": "检查稳定版本更新",
+      "zh-Hant": "檢查穩定版本更新",
+      "en": "Check for stable updates",
+      "vi": "Kiểm tra cập nhật bản ổn định"
+    },
+    "检查站点资源更新": {
+      "zh-Hans": "检查站点资源更新",
+      "zh-Hant": "檢查站點資源更新",
+      "en": "Check for site resource updates",
+      "vi": "Kiểm tra cập nhật tài nguyên trang nguồn"
+    },
+    "模型与音频": {
+      "zh-Hans": "模型与音频",
+      "zh-Hant": "模型與音訊",
+      "en": "Models and audio",
+      "vi": "Mô hình và âm thanh"
+    },
+    "模型供应商": {
+      "zh-Hans": "模型供应商",
+      "zh-Hant": "模型供應商",
+      "en": "Model provider",
+      "vi": "Nhà cung cấp mô hình"
+    },
+    "模型名称": {
+      "zh-Hans": "模型名称",
+      "zh-Hant": "模型名稱",
+      "en": "Model name",
+      "vi": "Tên mô hình"
+    },
+    "模型密钥": {
+      "zh-Hans": "模型密钥",
+      "zh-Hant": "模型金鑰",
+      "en": "Model key",
+      "vi": "Khóa mô hình"
+    },
+    "横幅图": {
+      "zh-Hans": "横幅图",
+      "zh-Hant": "橫幅圖",
+      "en": "Banner",
+      "vi": "Ảnh biểu ngữ"
+    },
+    "横版缩略图": {
+      "zh-Hans": "横版缩略图",
+      "zh-Hant": "橫版縮圖",
+      "en": "Landscape thumbnail",
+      "vi": "Ảnh thu nhỏ ngang"
+    },
+    "歌词": {
+      "zh-Hans": "歌词",
+      "zh-Hant": "歌詞",
+      "en": "Lyrics",
+      "vi": "Lời bài hát"
+    },
+    "歌词查询时限（秒）": {
+      "zh-Hans": "歌词查询时限（秒）",
+      "zh-Hant": "歌詞查詢時限（秒）",
+      "en": "Lyrics lookup timeout (seconds)",
+      "vi": "Thời gian chờ tra lời bài hát (giây)"
+    },
+    "歌词转简体": {
+      "zh-Hans": "歌词转简体",
+      "zh-Hant": "歌詞轉簡體",
+      "en": "Convert lyrics to Simplified Chinese",
+      "vi": "Chuyển lời bài hát sang tiếng Trung giản thể"
+    },
+    "歌词重试等待上限（秒）": {
+      "zh-Hans": "歌词重试等待上限（秒）",
+      "zh-Hant": "歌詞重試等待上限（秒）",
+      "en": "Max lyrics retry wait (seconds)",
+      "vi": "Thời gian chờ thử lại lời bài hát tối đa (giây)"
+    },
+    "正在停止后台任务，请稍后发送。": {
+      "zh-Hans": "正在停止后台任务，请稍后发送。",
+      "zh-Hant": "正在停止後臺任務，請稍後傳送。",
+      "en": "Stopping background tasks. Send again shortly.",
+      "vi": "Đang dừng tác vụ nền, hãy gửi lại sau."
+    },
+    "正在安装": {
+      "zh-Hans": "正在安装",
+      "zh-Hant": "正在安裝",
+      "en": "Installing",
+      "vi": "Đang cài đặt"
+    },
+    "正在更新…": {
+      "zh-Hans": "正在更新…",
+      "zh-Hant": "正在更新…",
+      "en": "Updating…",
+      "vi": "Đang cập nhật…"
+    },
+    "正在查询可用插件源…": {
+      "zh-Hans": "正在查询可用插件源…",
+      "zh-Hant": "正在查詢可用外掛源…",
+      "en": "Looking up available plugin sources…",
+      "vi": "Đang tra nguồn plugin khả dụng…"
+    },
+    "正在检测…": {
+      "zh-Hans": "正在检测…",
+      "zh-Hant": "正在檢測…",
+      "en": "Checking…",
+      "vi": "Đang kiểm tra…"
+    },
+    "正在读取整理方式": {
+      "zh-Hans": "正在读取整理方式",
+      "zh-Hant": "正在讀取整理方式",
+      "en": "Loading transfer method",
+      "vi": "Đang đọc cách sắp xếp"
+    },
+    "正在读取智能助手配置…": {
+      "zh-Hans": "正在读取智能助手配置…",
+      "zh-Hant": "正在讀取智慧助手配置…",
+      "en": "Loading AI assistant settings…",
+      "vi": "Đang đọc cấu hình trợ lý thông minh…"
+    },
+    "正在读取系统环境配置…": {
+      "zh-Hans": "正在读取系统环境配置…",
+      "zh-Hant": "正在讀取系統環境配置…",
+      "en": "Loading system environment settings…",
+      "vi": "Đang đọc cấu hình môi trường hệ thống…"
+    },
+    "正在读取默认订阅规则…": {
+      "zh-Hans": "正在读取默认订阅规则…",
+      "zh-Hant": "正在讀取預設訂閱規則…",
+      "en": "Loading default subscription rules…",
+      "vi": "Đang đọc quy tắc đăng ký theo dõi mặc định…"
+    },
+    "正在重试…": {
+      "zh-Hans": "正在重试…",
+      "zh-Hant": "正在重試…",
+      "en": "Retrying…",
+      "vi": "Đang thử lại…"
+    },
+    "正常": {
+      "zh-Hans": "正常",
+      "zh-Hant": "正常",
+      "en": "Normal",
+      "vi": "Bình thường"
+    },
+    "正整数": {
+      "zh-Hans": "正整数",
+      "zh-Hant": "正整數",
+      "en": "Positive integer",
+      "vi": "Số nguyên dương"
+    },
+    "正片": {
+      "zh-Hans": "正片",
+      "zh-Hant": "正片",
+      "en": "Main feature",
+      "vi": "Phim chính"
+    },
+    "死信保留天数（0停用）": {
+      "zh-Hans": "死信保留天数（0停用）",
+      "zh-Hant": "死信保留天數（0停用）",
+      "en": "Dead-letter retention days (0 = off)",
+      "vi": "Số ngày giữ thư chết (0 = tắt)"
+    },
+    "每 12 小时": {
+      "zh-Hans": "每 12 小时",
+      "zh-Hant": "每 12 小時",
+      "en": "Every 12 hours",
+      "vi": "Mỗi 12 giờ"
+    },
+    "每 6 小时": {
+      "zh-Hans": "每 6 小时",
+      "zh-Hant": "每 6 小時",
+      "en": "Every 6 hours",
+      "vi": "Mỗi 6 giờ"
+    },
+    "每周": {
+      "zh-Hans": "每周",
+      "zh-Hant": "每週",
+      "en": "Weekly",
+      "vi": "Hàng tuần"
+    },
+    "每天": {
+      "zh-Hans": "每天",
+      "zh-Hant": "每天",
+      "en": "Daily",
+      "vi": "Hàng ngày"
+    },
+    "每月": {
+      "zh-Hans": "每月",
+      "zh-Hant": "每月",
+      "en": "Monthly",
+      "vi": "Hàng tháng"
+    },
+    "汇总整理失败通知": {
+      "zh-Hans": "汇总整理失败通知",
+      "zh-Hant": "彙總整理失敗通知",
+      "en": "Summary notification for transfer failures",
+      "vi": "Thông báo tổng hợp sắp xếp thất bại"
+    },
+    "汇总整理成功通知": {
+      "zh-Hans": "汇总整理成功通知",
+      "zh-Hant": "彙總整理成功通知",
+      "en": "Summary notification for transfer successes",
+      "vi": "Thông báo tổng hợp sắp xếp thành công"
+    },
+    "没有匹配的用户": {
+      "zh-Hans": "没有匹配的用户",
+      "zh-Hant": "沒有匹配的使用者",
+      "en": "No matching users",
+      "vi": "Không có người dùng phù hợp"
+    },
+    "没有符合所选筛选条件的插件": {
+      "zh-Hans": "没有符合所选筛选条件的插件",
+      "zh-Hant": "沒有符合所選篩選條件的外掛",
+      "en": "No plugins match the selected filters",
+      "vi": "Không có plugin phù hợp với bộ lọc đã chọn"
+    },
+    "洗版": {
+      "zh-Hans": "洗版",
+      "zh-Hant": "洗版",
+      "en": "Quality upgrade",
+      "vi": "Nâng cấp chất lượng"
+    },
+    "洗版优先级规则": {
+      "zh-Hans": "洗版优先级规则",
+      "zh-Hant": "洗版優先順序規則",
+      "en": "Quality-upgrade priority rules",
+      "vi": "Quy tắc ưu tiên nâng cấp chất lượng"
+    },
+    "测试连接失败": {
+      "zh-Hans": "测试连接失败",
+      "zh-Hant": "測試連接失敗",
+      "en": "Connection test failed",
+      "vi": "Kiểm tra kết nối thất bại"
+    },
+    "浏览器仿真": {
+      "zh-Hans": "浏览器仿真",
+      "zh-Hant": "瀏覽器模擬",
+      "en": "Browser emulation",
+      "vi": "Mô phỏng trình duyệt"
+    },
+    "消息保留天数（0停用）": {
+      "zh-Hans": "消息保留天数（0停用）",
+      "zh-Hant": "訊息保留天數（0停用）",
+      "en": "Message retention days (0 = off)",
+      "vi": "Số ngày giữ tin nhắn (0 = tắt)"
+    },
+    "添加下载器": {
+      "zh-Hans": "添加下载器",
+      "zh-Hant": "新增下載器",
+      "en": "Add downloader",
+      "vi": "Thêm trình tải xuống"
+    },
+    "添加动作节点": {
+      "zh-Hans": "添加动作节点",
+      "zh-Hant": "新增動作節點",
+      "en": "Add action node",
+      "vi": "Thêm nút hành động"
+    },
+    "添加媒体服务器": {
+      "zh-Hans": "添加媒体服务器",
+      "zh-Hant": "新增媒體伺服器",
+      "en": "Add media server",
+      "vi": "Thêm máy chủ media"
+    },
+    "添加时段": {
+      "zh-Hans": "添加时段",
+      "zh-Hant": "新增時段",
+      "en": "Add time slot",
+      "vi": "Thêm khung giờ"
+    },
+    "添加规则": {
+      "zh-Hans": "添加规则",
+      "zh-Hant": "新增規則",
+      "en": "Add rule",
+      "vi": "Thêm quy tắc"
+    },
+    "清空全部": {
+      "zh-Hans": "清空全部",
+      "zh-Hant": "清空全部",
+      "en": "Clear all",
+      "vi": "Xóa toàn bộ"
+    },
+    "清空关键词": {
+      "zh-Hans": "清空关键词",
+      "zh-Hant": "清空關鍵詞",
+      "en": "Clear keyword",
+      "vi": "Xóa từ khóa"
+    },
+    "清空本维度": {
+      "zh-Hans": "清空本维度",
+      "zh-Hant": "清空本維度",
+      "en": "Clear this dimension",
+      "vi": "Xóa chiều này"
+    },
+    "清空缓存失败": {
+      "zh-Hans": "清空缓存失败",
+      "zh-Hant": "清空快取失敗",
+      "en": "Failed to clear cache",
+      "vi": "Xóa bộ nhớ đệm thất bại"
+    },
+    "清除全部市场筛选": {
+      "zh-Hans": "清除全部市场筛选",
+      "zh-Hant": "清除全部市場篩選",
+      "en": "Clear all marketplace filters",
+      "vi": "Xóa toàn bộ lọc chợ plugin"
+    },
+    "清除全部筛选": {
+      "zh-Hans": "清除全部筛选",
+      "zh-Hant": "清除全部篩選",
+      "en": "Clear all filters",
+      "vi": "Xóa toàn bộ bộ lọc"
+    },
+    "清除密钥": {
+      "zh-Hans": "清除密钥",
+      "zh-Hant": "清除金鑰",
+      "en": "Clear key",
+      "vi": "Xóa khóa"
+    },
+    "渠道实例名称": {
+      "zh-Hans": "渠道实例名称",
+      "zh-Hant": "頻道實例名稱",
+      "en": "Channel instance name",
+      "vi": "Tên thực thể kênh"
+    },
+    "渠道已变化，请重新打开核对": {
+      "zh-Hans": "渠道已变化，请重新打开核对",
+      "zh-Hant": "頻道已變化，請重新開啟核對",
+      "en": "The channel has changed. Reopen it to verify.",
+      "vi": "Kênh đã thay đổi, hãy mở lại để kiểm tra"
+    },
+    "渠道用户标识": {
+      "zh-Hans": "渠道用户标识",
+      "zh-Hant": "頻道使用者標識",
+      "en": "Channel user ID",
+      "vi": "Mã định danh người dùng kênh"
+    },
+    "渠道配置": {
+      "zh-Hans": "渠道配置",
+      "zh-Hant": "頻道配置",
+      "en": "Channel settings",
+      "vi": "Cấu hình kênh"
+    },
+    "温度（0至2）": {
+      "zh-Hans": "温度（0至2）",
+      "zh-Hant": "溫度（0至2）",
+      "en": "Temperature (0 to 2)",
+      "vi": "Nhiệt độ (0 đến 2)"
+    },
+    "渲染视图（Media3）": {
+      "zh-Hans": "渲染视图（Media3）",
+      "zh-Hant": "渲染檢視（Media3）",
+      "en": "Render view (Media3)",
+      "vi": "Chế độ xem kết xuất (Media3)"
+    },
+    "点击右上角「+」即可接入 qBittorrent、Transmission 或 rTorrent 下载客户端。": {
+      "zh-Hans": "点击右上角「+」即可接入 qBittorrent、Transmission 或 rTorrent 下载客户端。",
+      "zh-Hant": "點選右上角「+」即可接入 qBittorrent、Transmission 或 rTorrent 下載客戶端。",
+      "en": "Tap \"+\" at top right to connect qBittorrent, Transmission, or rTorrent.",
+      "vi": "Nhấn \"+\" ở góc trên bên phải để kết nối ứng dụng tải qBittorrent, Transmission hoặc rTorrent."
+    },
+    "点击右上角「+」添加媒体服务器。": {
+      "zh-Hans": "点击右上角「+」添加媒体服务器。",
+      "zh-Hant": "點選右上角「+」新增媒體伺服器。",
+      "en": "Tap \"+\" at top right to add a media server.",
+      "vi": "Nhấn \"+\" ở góc trên bên phải để thêm máy chủ media."
+    },
+    "点播影片时优先使用外部播放器；鉴权由本机转发，外部观看进度不回传": {
+      "zh-Hans": "点播影片时优先使用外部播放器；鉴权由本机转发，外部观看进度不回传",
+      "zh-Hant": "點播影片時優先使用外部播放器；鑑權由本機轉發，外部觀看進度不回傳",
+      "en": "Prefer external player for on-demand playback; authentication is relayed locally and external progress is not reported back",
+      "vi": "Khi phát phim theo yêu cầu ưu tiên dùng trình phát ngoài; xác thực do thiết bị chuyển tiếp, tiến độ xem bên ngoài không gửi về"
+    },
+    "点选已有记录可快速填入对应后缀与名称。": {
+      "zh-Hans": "点选已有记录可快速填入对应后缀与名称。",
+      "zh-Hant": "點選已有記錄可快速填入對應字尾與名稱。",
+      "en": "Select an existing record to quickly fill in its suffix and name.",
+      "vi": "Chọn bản ghi có sẵn để điền nhanh hậu tố và tên tương ứng."
+    },
+    "版本": {
+      "zh-Hans": "版本",
+      "zh-Hant": "版本",
+      "en": "Version",
+      "vi": "Phiên bản"
+    },
+    "状态与角色": {
+      "zh-Hans": "状态与角色",
+      "zh-Hant": "狀態與角色",
+      "en": "Status and role",
+      "vi": "Trạng thái và vai trò"
+    },
+    "状态过滤": {
+      "zh-Hans": "状态过滤",
+      "zh-Hant": "狀態過濾",
+      "en": "Status filter",
+      "vi": "Lọc trạng thái"
+    },
+    "用户": {
+      "zh-Hans": "用户",
+      "zh-Hant": "使用者",
+      "en": "User",
+      "vi": "Người dùng"
+    },
+    "用户 Key": {
+      "zh-Hans": "用户 Key",
+      "zh-Hant": "使用者 Key",
+      "en": "User key",
+      "vi": "Key người dùng"
+    },
+    "用户 OpenID": {
+      "zh-Hans": "用户 OpenID",
+      "zh-Hant": "使用者 OpenID",
+      "en": "User OpenID",
+      "vi": "OpenID người dùng"
+    },
+    "用户或群组 ID": {
+      "zh-Hans": "用户或群组 ID",
+      "zh-Hant": "使用者或群組 ID",
+      "en": "User or group ID",
+      "vi": "ID người dùng hoặc nhóm"
+    },
+    "用户或群组匹配规则必须填写目标 ID": {
+      "zh-Hans": "用户或群组匹配规则必须填写目标 ID",
+      "zh-Hant": "使用者或群組匹配規則必須填寫目標 ID",
+      "en": "User/group matching rules require a target ID",
+      "vi": "Quy tắc khớp người dùng hoặc nhóm phải điền ID đích"
+    },
+    "电影正片": {
+      "zh-Hans": "电影正片",
+      "zh-Hant": "電影正片",
+      "en": "Main feature",
+      "vi": "Phim chính"
+    },
+    "电视剧订阅": {
+      "zh-Hans": "电视剧订阅",
+      "zh-Hant": "電視劇訂閱",
+      "en": "TV show subscriptions",
+      "vi": "Đăng ký theo dõi phim truyền hình"
+    },
+    "画布": {
+      "zh-Hans": "画布",
+      "zh-Hant": "畫布",
+      "en": "Canvas",
+      "vi": "Canvas"
+    },
+    "留空使用默认分组": {
+      "zh-Hans": "留空使用默认分组",
+      "zh-Hant": "留空使用預設分組",
+      "en": "Leave blank to use default group",
+      "vi": "Để trống để dùng nhóm mặc định"
+    },
+    "留空继承，0 关闭": {
+      "zh-Hans": "留空继承，0 关闭",
+      "zh-Hant": "留空繼承，0 關閉",
+      "en": "Blank inherits; 0 turns off",
+      "vi": "Để trống để kế thừa, 0 = tắt"
+    },
+    "留空自动分配，如 2 或 alt": {
+      "zh-Hans": "留空自动分配，如 2 或 alt",
+      "zh-Hant": "留空自動分配，如 2 或 alt",
+      "en": "Blank auto-assigns, e.g. 2 or alt",
+      "vi": "Để trống để tự cấp, ví dụ 2 hoặc alt"
+    },
+    "留空遵循目录配置": {
+      "zh-Hans": "留空遵循目录配置",
+      "zh-Hant": "留空遵循目錄配置",
+      "en": "Blank follows folder settings",
+      "vi": "Để trống để theo cấu hình thư mục"
+    },
+    "留空默认全部用户": {
+      "zh-Hans": "留空默认全部用户",
+      "zh-Hant": "留空預設全部使用者",
+      "en": "Leave blank for all users by default",
+      "vi": "Để trống mặc định tất cả người dùng"
+    },
+    "登录壁纸": {
+      "zh-Hans": "登录壁纸",
+      "zh-Hant": "登錄桌布",
+      "en": "Login wallpaper",
+      "vi": "Hình nền đăng nhập"
+    },
+    "登录方式": {
+      "zh-Hans": "登录方式",
+      "zh-Hant": "登錄方式",
+      "en": "Sign-in method",
+      "vi": "Cách đăng nhập"
+    },
+    "登录账号": {
+      "zh-Hans": "登录账号",
+      "zh-Hant": "登錄帳號",
+      "en": "Sign-in account",
+      "vi": "Tài khoản đăng nhập"
+    },
+    "监控方式": {
+      "zh-Hans": "监控方式",
+      "zh-Hant": "監控方式",
+      "en": "Monitoring method",
+      "vi": "Cách giám sát"
+    },
+    "监控模式": {
+      "zh-Hans": "监控模式",
+      "zh-Hant": "監控模式",
+      "en": "Monitoring mode",
+      "vi": "Chế độ giám sát"
+    },
+    "目录名称": {
+      "zh-Hans": "目录名称",
+      "zh-Hant": "目錄名稱",
+      "en": "Folder name",
+      "vi": "Tên thư mục"
+    },
+    "目录映射与多网盘挂载": {
+      "zh-Hans": "目录映射与多网盘挂载",
+      "zh-Hant": "目錄對映與多網盤掛載",
+      "en": "Folder mapping and multi-cloud-drive mounts",
+      "vi": "Ánh xạ thư mục và gắn nhiều ổ đĩa đám mây"
+    },
+    "目录监控": {
+      "zh-Hans": "目录监控",
+      "zh-Hant": "目錄監控",
+      "en": "Folder monitoring",
+      "vi": "Giám sát thư mục"
+    },
+    "目录读取失败，重新加载": {
+      "zh-Hans": "目录读取失败，重新加载",
+      "zh-Hant": "目錄讀取失敗，重新載入",
+      "en": "Failed to load folders. Reload.",
+      "vi": "Không thể tải thư mục. Tải lại."
+    },
+    "目录读取失败，重试": {
+      "zh-Hans": "目录读取失败，重试",
+      "zh-Hant": "目錄讀取失敗，重試",
+      "en": "Failed to load folders. Retry.",
+      "vi": "Không thể tải thư mục. Thử lại."
+    },
+    "目录路径": {
+      "zh-Hans": "目录路径",
+      "zh-Hant": "目錄路徑",
+      "en": "Folder path",
+      "vi": "Đường dẫn thư mục"
+    },
+    "目标媒体库存储": {
+      "zh-Hans": "目标媒体库存储",
+      "zh-Hant": "目標媒體庫儲存",
+      "en": "Target library storage",
+      "vi": "Lưu trữ thư viện media đích"
+    },
+    "目标规则组": {
+      "zh-Hans": "目标规则组",
+      "zh-Hant": "目標規則組",
+      "en": "Target rule group",
+      "vi": "Nhóm quy tắc đích"
+    },
+    "知识库": {
+      "zh-Hans": "知识库",
+      "zh-Hant": "知識庫",
+      "en": "Knowledge base",
+      "vi": "Cơ sở tri thức"
+    },
+    "确认切换": {
+      "zh-Hans": "确认切换",
+      "zh-Hant": "確認切換",
+      "en": "Confirm switch",
+      "vi": "Xác nhận chuyển"
+    },
+    "确认删除下载器": {
+      "zh-Hans": "确认删除下载器",
+      "zh-Hant": "確認刪除下載器",
+      "en": "Confirm downloader deletion",
+      "vi": "Xác nhận xóa trình tải xuống"
+    },
+    "确认删除媒体服务器": {
+      "zh-Hans": "确认删除媒体服务器",
+      "zh-Hant": "確認刪除媒體伺服器",
+      "en": "Confirm media server deletion",
+      "vi": "Xác nhận xóa máy chủ media"
+    },
+    "确认删除存储": {
+      "zh-Hans": "确认删除存储",
+      "zh-Hant": "確認刪除儲存",
+      "en": "Confirm storage deletion",
+      "vi": "Xác nhận xóa lưu trữ"
+    },
+    "确认删除用户": {
+      "zh-Hans": "确认删除用户",
+      "zh-Hant": "確認刪除使用者",
+      "en": "Confirm user deletion",
+      "vi": "Xác nhận xóa người dùng"
+    },
+    "确认删除目录": {
+      "zh-Hans": "确认删除目录",
+      "zh-Hant": "確認刪除目錄",
+      "en": "Confirm folder deletion",
+      "vi": "Xác nhận xóa thư mục"
+    },
+    "确认删除站点": {
+      "zh-Hans": "确认删除站点",
+      "zh-Hant": "確認刪除站點",
+      "en": "Confirm site deletion",
+      "vi": "Xác nhận xóa trang nguồn"
+    },
+    "确认卸载": {
+      "zh-Hans": "确认卸载",
+      "zh-Hant": "確認解除安裝",
+      "en": "Confirm uninstall",
+      "vi": "Xác nhận gỡ cài đặt"
+    },
+    "确认安装": {
+      "zh-Hans": "确认安装",
+      "zh-Hant": "確認安裝",
+      "en": "Confirm install",
+      "vi": "Xác nhận cài đặt"
+    },
+    "确认更新": {
+      "zh-Hans": "确认更新",
+      "zh-Hant": "確認更新",
+      "en": "Confirm update",
+      "vi": "Xác nhận cập nhật"
+    },
+    "确认绑定": {
+      "zh-Hans": "确认绑定",
+      "zh-Hant": "確認繫結",
+      "en": "Confirm binding",
+      "vi": "Xác nhận liên kết"
+    },
+    "确认解绑": {
+      "zh-Hans": "确认解绑",
+      "zh-Hant": "確認解綁",
+      "en": "Confirm unbinding",
+      "vi": "Xác nhận hủy liên kết"
+    },
+    "社区评分": {
+      "zh-Hans": "社区评分",
+      "zh-Hant": "社群評分",
+      "en": "Community rating",
+      "vi": "Điểm cộng đồng"
+    },
+    "私聊": {
+      "zh-Hans": "私聊",
+      "zh-Hant": "私聊",
+      "en": "Direct message",
+      "vi": "Trò chuyện riêng"
+    },
+    "移动数据网络播放提醒": {
+      "zh-Hans": "移动数据网络播放提醒",
+      "zh-Hant": "移動資料網路播放提醒",
+      "en": "Mobile data playback reminder",
+      "vi": "Nhắc phát bằng dữ liệu di động"
+    },
+    "移除时段": {
+      "zh-Hans": "移除时段",
+      "zh-Hant": "移除時段",
+      "en": "Remove time slot",
+      "vi": "Xóa khung giờ"
+    },
+    "立即同步 CookieCloud": {
+      "zh-Hans": "立即同步 CookieCloud",
+      "zh-Hant": "立即同步 CookieCloud",
+      "en": "Sync CookieCloud now",
+      "vi": "Đồng bộ CookieCloud ngay"
+    },
+    "站点": {
+      "zh-Hans": "站点",
+      "zh-Hant": "站點",
+      "en": "Sites",
+      "vi": "Trang nguồn"
+    },
+    "站点与优先级规则": {
+      "zh-Hans": "站点与优先级规则",
+      "zh-Hant": "站點與優先順序規則",
+      "en": "Sites and priority rules",
+      "vi": "Trang nguồn và quy tắc ưu tiên"
+    },
+    "站点地址": {
+      "zh-Hans": "站点地址",
+      "zh-Hant": "站點位址",
+      "en": "Site URL",
+      "vi": "Địa chỉ trang nguồn"
+    },
+    "站点流量保留天数（0停用）": {
+      "zh-Hans": "站点流量保留天数（0停用）",
+      "zh-Hant": "站點流量保留天數（0停用）",
+      "en": "Site traffic retention days (0 = off)",
+      "vi": "Số ngày giữ lưu lượng trang nguồn (0 = tắt)"
+    },
+    "站点范围、优先级规则组与刷新策略": {
+      "zh-Hans": "站点范围、优先级规则组与刷新策略",
+      "zh-Hant": "站點範圍、優先順序規則組與重新整理策略",
+      "en": "Site scope, priority rule groups, and refresh policy",
+      "vi": "Phạm vi trang nguồn, nhóm quy tắc ưu tiên và chính sách làm mới"
+    },
+    "站点设置": {
+      "zh-Hans": "站点设置",
+      "zh-Hant": "站點設定",
+      "en": "Site settings",
+      "vi": "Cài đặt trang nguồn"
+    },
+    "站点选项": {
+      "zh-Hans": "站点选项",
+      "zh-Hant": "站點選項",
+      "en": "Site options",
+      "vi": "Tùy chọn trang nguồn"
+    },
+    "筛选消息": {
+      "zh-Hans": "筛选消息",
+      "zh-Hant": "篩選訊息",
+      "en": "Filter messages",
+      "vi": "Lọc tin nhắn"
+    },
+    "管理": {
+      "zh-Hans": "管理",
+      "zh-Hant": "管理",
+      "en": "Manage",
+      "vi": "Quản lý"
+    },
+    "粘贴个人 Plex 访问令牌": {
+      "zh-Hans": "粘贴个人 Plex 访问令牌",
+      "zh-Hant": "貼上個人 Plex 訪問權杖",
+      "en": "Paste your personal Plex access token",
+      "vi": "Dán token truy cập Plex cá nhân"
+    },
+    "系统原生 AVPlayer，起播最快、省电且支持画中画小窗。": {
+      "zh-Hans": "系统原生 AVPlayer，起播最快、省电且支持画中画小窗。",
+      "zh-Hant": "系統原生 AVPlayer，起播最快、省電且支援畫中畫小窗。",
+      "en": "System AVPlayer: fastest start, power-efficient, with picture-in-picture.",
+      "vi": "AVPlayer gốc hệ thống, phát nhanh nhất, tiết kiệm điện và hỗ trợ cửa sổ hình trong hình."
+    },
+    "系统工具": {
+      "zh-Hans": "系统工具",
+      "zh-Hant": "系統工具",
+      "en": "System tools",
+      "vi": "Công cụ hệ thống"
+    },
+    "系统设置已保存": {
+      "zh-Hans": "系统设置已保存",
+      "zh-Hant": "系統設定已儲存",
+      "en": "System settings saved",
+      "vi": "Đã lưu cài đặt hệ thống"
+    },
+    "系统默认": {
+      "zh-Hans": "系统默认",
+      "zh-Hant": "系統預設",
+      "en": "System default",
+      "vi": "Mặc định hệ thống"
+    },
+    "经系统代理访问上游": {
+      "zh-Hans": "经系统代理访问上游",
+      "zh-Hant": "經系統代理訪問上游",
+      "en": "Access upstream via system proxy",
+      "vi": "Truy cập nguồn qua proxy hệ thống"
+    },
+    "绑定 Emby、Jellyfin 或 Plex 个人账号后，播放进度将实时同步到媒体服务器「正在播放」仪表盘；密码仅用于一次性换取令牌，绝不保存在设备或服务端。": {
+      "zh-Hans": "绑定 Emby、Jellyfin 或 Plex 个人账号后，播放进度将实时同步到媒体服务器「正在播放」仪表盘；密码仅用于一次性换取令牌，绝不保存在设备或服务端。",
+      "zh-Hant": "繫結 Emby、Jellyfin 或 Plex 個人帳號後，播放進度將實時同步到媒體伺服器「正在播放」儀表盤；密碼僅用於一次性換取權杖，絕不儲存在裝置或服務端。",
+      "en": "After binding a personal Emby, Jellyfin, or Plex account, playback progress syncs live to the media server's Now Playing dashboard; the password is used once to obtain a token and is never stored on device or server.",
+      "vi": "Sau khi liên kết tài khoản cá nhân Emby, Jellyfin hoặc Plex, tiến độ phát sẽ đồng bộ trực tiếp lên bảng điều khiển \"Đang phát\" của máy chủ media; mật khẩu chỉ dùng một lần để đổi token, tuyệt đối không lưu trên thiết bị hay máy chủ."
+    },
+    "绑定失败，请核对凭据": {
+      "zh-Hans": "绑定失败，请核对凭据",
+      "zh-Hant": "繫結失敗，請核對憑據",
+      "en": "Binding failed. Check credentials.",
+      "vi": "Liên kết thất bại, hãy kiểm tra thông tin xác thực"
+    },
+    "绑定并从所选在线源安装": {
+      "zh-Hans": "绑定并从所选在线源安装",
+      "zh-Hant": "繫結並從所選線上源安裝",
+      "en": "Bind and install from selected online source",
+      "vi": "Liên kết và cài đặt từ nguồn trực tuyến đã chọn"
+    },
+    "绑定插件源失败。": {
+      "zh-Hans": "绑定插件源失败。",
+      "zh-Hant": "繫結外掛源失敗。",
+      "en": "Failed to bind plugin source.",
+      "vi": "Liên kết nguồn plugin thất bại."
+    },
+    "绝对路径": {
+      "zh-Hans": "绝对路径",
+      "zh-Hant": "絕對路徑",
+      "en": "Absolute path",
+      "vi": "Đường dẫn tuyệt đối"
+    },
+    "继续运行": {
+      "zh-Hans": "继续运行",
+      "zh-Hant": "繼續執行",
+      "en": "Continue running",
+      "vi": "Tiếp tục chạy"
+    },
+    "缓存上限（MB）": {
+      "zh-Hans": "缓存上限（MB）",
+      "zh-Hant": "快取上限（MB）",
+      "en": "Cache limit (MB)",
+      "vi": "Giới hạn bộ nhớ đệm (MB)"
+    },
+    "缓存与超时": {
+      "zh-Hans": "缓存与超时",
+      "zh-Hant": "快取與超時",
+      "en": "Cache and timeout",
+      "vi": "Bộ nhớ đệm và thời gian chờ"
+    },
+    "缓存时长（小时）": {
+      "zh-Hans": "缓存时长（小时）",
+      "zh-Hant": "快取時長（小時）",
+      "en": "Cache duration (hours)",
+      "vi": "Thời gian lưu bộ nhớ đệm (giờ)"
+    },
+    "编码检测性能模式": {
+      "zh-Hans": "编码检测性能模式",
+      "zh-Hant": "編碼檢測效能模式",
+      "en": "Encoding detection performance mode",
+      "vi": "Chế độ hiệu năng phát hiện mã hóa"
+    },
+    "编辑下载器": {
+      "zh-Hans": "编辑下载器",
+      "zh-Hant": "編輯下載器",
+      "en": "Edit downloader",
+      "vi": "Chỉnh sửa trình tải xuống"
+    },
+    "编辑仪表盘组件": {
+      "zh-Hans": "编辑仪表盘组件",
+      "zh-Hant": "編輯儀表盤元件",
+      "en": "Edit dashboard widgets",
+      "vi": "Chỉnh sửa thành phần bảng điều khiển"
+    },
+    "编辑参数": {
+      "zh-Hans": "编辑参数",
+      "zh-Hant": "編輯引數",
+      "en": "Edit parameters",
+      "vi": "Chỉnh sửa tham số"
+    },
+    "编辑媒体服务器": {
+      "zh-Hans": "编辑媒体服务器",
+      "zh-Hant": "編輯媒體伺服器",
+      "en": "Edit media server",
+      "vi": "Chỉnh sửa máy chủ media"
+    },
+    "编辑工作流": {
+      "zh-Hans": "编辑工作流",
+      "zh-Hant": "編輯工作流程",
+      "en": "Edit workflow",
+      "vi": "Chỉnh sửa quy trình"
+    },
+    "编辑整理目录": {
+      "zh-Hans": "编辑整理目录",
+      "zh-Hant": "編輯整理目錄",
+      "en": "Edit transfer folder",
+      "vi": "Chỉnh sửa thư mục sắp xếp"
+    },
+    "编辑用户": {
+      "zh-Hans": "编辑用户",
+      "zh-Hant": "編輯使用者",
+      "en": "Edit user",
+      "vi": "Chỉnh sửa người dùng"
+    },
+    "编辑站点配置": {
+      "zh-Hans": "编辑站点配置",
+      "zh-Hant": "編輯站點配置",
+      "en": "Edit site settings",
+      "vi": "Chỉnh sửa cấu hình trang nguồn"
+    },
+    "编辑通知渠道": {
+      "zh-Hans": "编辑通知渠道",
+      "zh-Hant": "編輯通知頻道",
+      "en": "Edit notification channel",
+      "vi": "Chỉnh sửa kênh thông báo"
+    },
+    "缩略图": {
+      "zh-Hans": "缩略图",
+      "zh-Hant": "縮圖",
+      "en": "Thumbnail",
+      "vi": "Ảnh thu nhỏ"
+    },
+    "缺失": {
+      "zh-Hans": "缺失",
+      "zh-Hant": "缺失",
+      "en": "Missing",
+      "vi": "Thiếu"
+    },
+    "网络与代理": {
+      "zh-Hans": "网络与代理",
+      "zh-Hant": "網路與代理",
+      "en": "Network and proxy",
+      "vi": "Mạng và proxy"
+    },
+    "网络监控快速模式": {
+      "zh-Hans": "网络监控快速模式",
+      "zh-Hant": "網路監控快速模式",
+      "en": "Network monitoring fast mode",
+      "vi": "Chế độ nhanh giám sát mạng"
+    },
+    "网页视图": {
+      "zh-Hans": "网页视图",
+      "zh-Hant": "網頁檢視",
+      "en": "Web view",
+      "vi": "Chế độ xem web"
+    },
+    "群或好友 ID": {
+      "zh-Hans": "群或好友 ID",
+      "zh-Hant": "群或好友 ID",
+      "en": "Group or friend ID",
+      "vi": "ID nhóm hoặc bạn bè"
+    },
+    "群组": {
+      "zh-Hans": "群组",
+      "zh-Hant": "群組",
+      "en": "Groups",
+      "vi": "Nhóm"
+    },
+    "群组 OpenID": {
+      "zh-Hans": "群组 OpenID",
+      "zh-Hant": "群組 OpenID",
+      "en": "Group OpenID",
+      "vi": "OpenID nhóm"
+    },
+    "联网搜索": {
+      "zh-Hans": "联网搜索",
+      "zh-Hant": "聯網搜尋",
+      "en": "Web search",
+      "vi": "Tìm kiếm trực tuyến"
+    },
+    "聚合第三方关联弹幕": {
+      "zh-Hans": "聚合第三方关联弹幕",
+      "zh-Hant": "聚合第三方關聯彈幕",
+      "en": "Aggregate related third-party danmaku",
+      "vi": "Tổng hợp bình luận chạy liên quan từ bên thứ ba"
+    },
+    "背景图": {
+      "zh-Hans": "背景图",
+      "zh-Hant": "背景圖",
+      "en": "Backdrop",
+      "vi": "Ảnh nền"
+    },
+    "自动匹配目录": {
+      "zh-Hans": "自动匹配目录",
+      "zh-Hant": "自動匹配目錄",
+      "en": "Auto-match folders",
+      "vi": "Tự động khớp thư mục"
+    },
+    "自动同步间隔": {
+      "zh-Hans": "自动同步间隔",
+      "zh-Hant": "自動同步間隔",
+      "en": "Auto-sync interval",
+      "vi": "Khoảng đồng bộ tự động"
+    },
+    "自动备份数据库": {
+      "zh-Hans": "自动备份数据库",
+      "zh-Hant": "自動備份資料庫",
+      "en": "Auto-backup database",
+      "vi": "Tự động sao lưu cơ sở dữ liệu"
+    },
+    "自动检查已开启": {
+      "zh-Hans": "自动检查已开启",
+      "zh-Hant": "自動檢查已開啟",
+      "en": "Auto-check on",
+      "vi": "Đã bật kiểm tra tự động"
+    },
+    "自动检查未开启": {
+      "zh-Hans": "自动检查未开启",
+      "zh-Hant": "自動檢查未開啟",
+      "en": "Auto-check off",
+      "vi": "Chưa bật kiểm tra tự động"
+    },
+    "自动检测并启用简体/繁体中文内嵌与外挂字幕轨道": {
+      "zh-Hans": "自动检测并启用简体/繁体中文内嵌与外挂字幕轨道",
+      "zh-Hant": "自動檢測並啟用簡體/繁體中文內嵌與外掛字幕軌道",
+      "en": "Auto-detect and enable embedded and external Simplified/Traditional Chinese subtitle tracks",
+      "vi": "Tự động phát hiện và bật track phụ đề tiếng Trung giản thể/phồn thể nhúng và rời"
+    },
+    "自动清理数据": {
+      "zh-Hans": "自动清理数据",
+      "zh-Hant": "自動清理資料",
+      "en": "Auto-clean data",
+      "vi": "Tự động dọn dữ liệu"
+    },
+    "自动重载插件": {
+      "zh-Hans": "自动重载插件",
+      "zh-Hant": "自動過載外掛",
+      "en": "Auto-reload plugins",
+      "vi": "Tự động tải lại plugin"
+    },
+    "自定义User-Agent": {
+      "zh-Hans": "自定义User-Agent",
+      "zh-Hant": "自定義User-Agent",
+      "en": "Custom User-Agent",
+      "vi": "User-Agent tùy chỉnh"
+    },
+    "自定义图标": {
+      "zh-Hans": "自定义图标",
+      "zh-Hant": "自定義圖示",
+      "en": "Custom icon",
+      "vi": "Biểu tượng tùy chỉnh"
+    },
+    "自定义存储": {
+      "zh-Hans": "自定义存储",
+      "zh-Hant": "自定義儲存",
+      "en": "Custom storage",
+      "vi": "Lưu trữ tùy chỉnh"
+    },
+    "自定义存储信息": {
+      "zh-Hans": "自定义存储信息",
+      "zh-Hant": "自定義儲存資訊",
+      "en": "Custom storage info",
+      "vi": "Thông tin lưu trữ tùy chỉnh"
+    },
+    "自定义接口": {
+      "zh-Hans": "自定义接口",
+      "zh-Hant": "自定義介面",
+      "en": "Custom API",
+      "vi": "API tùy chỉnh"
+    },
+    "自定义搜索间隔": {
+      "zh-Hans": "自定义搜索间隔",
+      "zh-Hant": "自定義搜尋間隔",
+      "en": "Custom search interval",
+      "vi": "Khoảng tìm kiếm tùy chỉnh"
+    },
+    "艺人别名回退": {
+      "zh-Hans": "艺人别名回退",
+      "zh-Hant": "藝人別名回退",
+      "en": "Artist alias fallback",
+      "vi": "Dự phòng bí danh nghệ sĩ"
+    },
+    "艺人规范名": {
+      "zh-Hans": "艺人规范名",
+      "zh-Hant": "藝人規範名",
+      "en": "Canonical artist name",
+      "vi": "Tên chuẩn của nghệ sĩ"
+    },
+    "节点名称": {
+      "zh-Hans": "节点名称",
+      "zh-Hant": "節點名稱",
+      "en": "Node name",
+      "vi": "Tên nút"
+    },
+    "若该后缀留有已停用的历史配置，创建分身时自动恢复原配置。": {
+      "zh-Hans": "若该后缀留有已停用的历史配置，创建分身时自动恢复原配置。",
+      "zh-Hant": "若該字尾留有已停用的歷史配置，建立分身時自動恢復原配置。",
+      "en": "If this suffix has a disabled previous configuration, creating the clone restores it automatically.",
+      "vi": "Nếu hậu tố này còn cấu hình cũ đã tắt, khi tạo bản sao sẽ tự khôi phục cấu hình gốc."
+    },
+    "英语": {
+      "zh-Hans": "英语",
+      "zh-Hant": "英語",
+      "en": "English",
+      "vi": "Tiếng Anh"
+    },
+    "蓝光 ISO 镜像": {
+      "zh-Hans": "蓝光 ISO 镜像",
+      "zh-Hant": "藍光 ISO 映象",
+      "en": "Blu-ray ISO image",
+      "vi": "Ảnh ISO Blu-ray"
+    },
+    "蓝光原盘 · 检测到 BDMV": {
+      "zh-Hans": "蓝光原盘 · 检测到 BDMV",
+      "zh-Hant": "藍光原盤 · 檢測到 BDMV",
+      "en": "Blu-ray disc · BDMV detected",
+      "vi": "Đĩa Blu-ray gốc · Đã phát hiện BDMV"
+    },
+    "覆盖": {
+      "zh-Hans": "覆盖",
+      "zh-Hant": "覆蓋",
+      "en": "Overwrite",
+      "vi": "Ghi đè"
+    },
+    "覆盖模式": {
+      "zh-Hans": "覆盖模式",
+      "zh-Hant": "覆蓋模式",
+      "en": "Overwrite mode",
+      "vi": "Chế độ ghi đè"
+    },
+    "规则名称不能超过 80 个字符": {
+      "zh-Hans": "规则名称不能超过 80 个字符",
+      "zh-Hant": "規則名稱不能超過 80 個字元",
+      "en": "Rule name must not exceed 80 characters",
+      "vi": "Tên quy tắc không được quá 80 ký tự"
+    },
+    "规则组加载失败，请重试": {
+      "zh-Hans": "规则组加载失败，请重试",
+      "zh-Hant": "規則組載入失敗，請重試",
+      "en": "Failed to load rule groups. Try again.",
+      "vi": "Tải nhóm quy tắc thất bại, hãy thử lại"
+    },
+    "规则编写提示": {
+      "zh-Hans": "规则编写提示",
+      "zh-Hant": "規則編寫提示",
+      "en": "Rule writing tips",
+      "vi": "Gợi ý viết quy tắc"
+    },
+    "视频播放中返回桌面时按画面比例自动进入悬浮小窗": {
+      "zh-Hans": "视频播放中返回桌面时按画面比例自动进入悬浮小窗",
+      "zh-Hant": "影片播放中返回桌面時按畫面比例自動進入懸浮小窗",
+      "en": "When returning home during video playback, auto-enter floating mini-window at video aspect ratio",
+      "vi": "Khi đang phát video mà về màn hình chính sẽ tự vào cửa sổ nổi theo tỉ lệ hình"
+    },
+    "视频编码": {
+      "zh-Hans": "视频编码",
+      "zh-Hant": "影片編碼",
+      "en": "Video codec",
+      "vi": "Mã hóa video"
+    },
+    "解析域名": {
+      "zh-Hans": "解析域名",
+      "zh-Hant": "解析域名",
+      "en": "Resolver domain",
+      "vi": "Tên miền phân giải"
+    },
+    "解析服务器": {
+      "zh-Hans": "解析服务器",
+      "zh-Hant": "解析伺服器",
+      "en": "Resolver server",
+      "vi": "Máy chủ phân giải"
+    },
+    "解绑后将清除已保存的个人同步令牌，恢复为服务器默认进度同步模式。": {
+      "zh-Hans": "解绑后将清除已保存的个人同步令牌，恢复为服务器默认进度同步模式。",
+      "zh-Hant": "解綁後將清除已儲存的個人同步權杖，恢復為伺服器預設進度同步模式。",
+      "en": "Unbinding clears the saved personal sync token and restores the server's default progress sync mode.",
+      "vi": "Hủy liên kết sẽ xóa token đồng bộ cá nhân đã lưu và khôi phục chế độ đồng bộ tiến độ mặc định của máy chủ."
+    },
+    "解绑失败": {
+      "zh-Hans": "解绑失败",
+      "zh-Hant": "解綁失敗",
+      "en": "Unbinding failed",
+      "vi": "Hủy liên kết thất bại"
+    },
+    "触发方式": {
+      "zh-Hans": "触发方式",
+      "zh-Hant": "觸發方式",
+      "en": "Trigger type",
+      "vi": "Cách kích hoạt"
+    },
+    "触发订阅搜索失败，请稍后重试": {
+      "zh-Hans": "触发订阅搜索失败，请稍后重试",
+      "zh-Hant": "觸發訂閱搜尋失敗，請稍後重試",
+      "en": "Failed to trigger subscription search. Try again later.",
+      "vi": "Kích hoạt tìm kiếm đăng ký theo dõi thất bại, hãy thử lại sau"
+    },
+    "订阅中": {
+      "zh-Hans": "订阅中",
+      "zh-Hant": "訂閱中",
+      "en": "Subscribed",
+      "vi": "Đang đăng ký theo dõi"
+    },
+    "订阅优先级规则": {
+      "zh-Hans": "订阅优先级规则",
+      "zh-Hant": "訂閱優先順序規則",
+      "en": "Subscription priority rules",
+      "vi": "Quy tắc ưu tiên đăng ký theo dõi"
+    },
+    "订阅分享": {
+      "zh-Hans": "订阅分享",
+      "zh-Hant": "訂閱分享",
+      "en": "Subscription sharing",
+      "vi": "Chia sẻ đăng ký theo dõi"
+    },
+    "订阅历史保留天数（0停用）": {
+      "zh-Hans": "订阅历史保留天数（0停用）",
+      "zh-Hant": "訂閱歷史保留天數（0停用）",
+      "en": "Subscription history retention days (0 = off)",
+      "vi": "Số ngày giữ lịch sử đăng ký theo dõi (0 = tắt)"
+    },
+    "订阅文件播放": {
+      "zh-Hans": "订阅文件播放",
+      "zh-Hant": "訂閱檔案播放",
+      "en": "Subscription file playback",
+      "vi": "Phát file đăng ký theo dõi"
+    },
+    "订阅更新": {
+      "zh-Hans": "订阅更新",
+      "zh-Hant": "訂閱更新",
+      "en": "Subscription updates",
+      "vi": "Cập nhật đăng ký theo dõi"
+    },
+    "订阅规则已更新": {
+      "zh-Hans": "订阅规则已更新",
+      "zh-Hant": "訂閱規則已更新",
+      "en": "Subscription rules updated",
+      "vi": "Quy tắc đăng ký theo dõi đã cập nhật"
+    },
+    "订阅规则已更新。": {
+      "zh-Hans": "订阅规则已更新。",
+      "zh-Hant": "訂閱規則已更新。",
+      "en": "Subscription rules updated.",
+      "vi": "Quy tắc đăng ký theo dõi đã cập nhật."
+    },
+    "订阅请求失败，请稍后重试。": {
+      "zh-Hans": "订阅请求失败，请稍后重试。",
+      "zh-Hant": "訂閱請求失敗，請稍後重試。",
+      "en": "Subscription request failed. Try again later.",
+      "vi": "Yêu cầu đăng ký theo dõi thất bại, hãy thử lại sau."
+    },
+    "订阅配置失效": {
+      "zh-Hans": "订阅配置失效",
+      "zh-Hant": "訂閱配置失效",
+      "en": "Subscription settings invalid",
+      "vi": "Cấu hình đăng ký theo dõi không còn hiệu lực"
+    },
+    "认证凭据": {
+      "zh-Hans": "认证凭据",
+      "zh-Hant": "認證憑據",
+      "en": "Credentials",
+      "vi": "Thông tin xác thực"
+    },
+    "设为默认目标": {
+      "zh-Hans": "设为默认目标",
+      "zh-Hant": "設為預設目標",
+      "en": "Set as default target",
+      "vi": "Đặt làm mục tiêu mặc định"
+    },
+    "设置已在其他位置修改，请重新打开核对": {
+      "zh-Hans": "设置已在其他位置修改，请重新打开核对",
+      "zh-Hant": "設定已在其他位置修改，請重新開啟核對",
+      "en": "Settings were changed elsewhere. Reopen to verify.",
+      "vi": "Cài đặt đã bị sửa ở nơi khác, hãy mở lại để kiểm tra"
+    },
+    "访问凭据": {
+      "zh-Hans": "访问凭据",
+      "zh-Hant": "訪問憑據",
+      "en": "Access credentials",
+      "vi": "Thông tin truy cập"
+    },
+    "访问码": {
+      "zh-Hans": "访问码",
+      "zh-Hant": "訪問碼",
+      "en": "Access code",
+      "vi": "Mã truy cập"
+    },
+    "访问限制": {
+      "zh-Hans": "访问限制",
+      "zh-Hant": "訪問限制",
+      "en": "Access restrictions",
+      "vi": "Giới hạn truy cập"
+    },
+    "评分": {
+      "zh-Hans": "评分",
+      "zh-Hant": "評分",
+      "en": "Rating",
+      "vi": "Điểm"
+    },
+    "评分 ≥ 1": {
+      "zh-Hans": "评分 ≥ 1",
+      "zh-Hant": "評分 ≥ 1",
+      "en": "Rating ≥ 1",
+      "vi": "Điểm ≥ 1"
+    },
+    "评分 ≥ 10": {
+      "zh-Hans": "评分 ≥ 10",
+      "zh-Hant": "評分 ≥ 10",
+      "en": "Rating ≥ 10",
+      "vi": "Điểm ≥ 10"
+    },
+    "评分 ≥ 2": {
+      "zh-Hans": "评分 ≥ 2",
+      "zh-Hant": "評分 ≥ 2",
+      "en": "Rating ≥ 2",
+      "vi": "Điểm ≥ 2"
+    },
+    "评分 ≥ 3": {
+      "zh-Hans": "评分 ≥ 3",
+      "zh-Hant": "評分 ≥ 3",
+      "en": "Rating ≥ 3",
+      "vi": "Điểm ≥ 3"
+    },
+    "评分 ≥ 4": {
+      "zh-Hans": "评分 ≥ 4",
+      "zh-Hant": "評分 ≥ 4",
+      "en": "Rating ≥ 4",
+      "vi": "Điểm ≥ 4"
+    },
+    "评分 ≥ 5": {
+      "zh-Hans": "评分 ≥ 5",
+      "zh-Hant": "評分 ≥ 5",
+      "en": "Rating ≥ 5",
+      "vi": "Điểm ≥ 5"
+    },
+    "评分 ≥ 6": {
+      "zh-Hans": "评分 ≥ 6",
+      "zh-Hant": "評分 ≥ 6",
+      "en": "Rating ≥ 6",
+      "vi": "Điểm ≥ 6"
+    },
+    "评分 ≥ 7": {
+      "zh-Hans": "评分 ≥ 7",
+      "zh-Hant": "評分 ≥ 7",
+      "en": "Rating ≥ 7",
+      "vi": "Điểm ≥ 7"
+    },
+    "评分 ≥ 8": {
+      "zh-Hans": "评分 ≥ 8",
+      "zh-Hant": "評分 ≥ 8",
+      "en": "Rating ≥ 8",
+      "vi": "Điểm ≥ 8"
+    },
+    "评分 ≥ 9": {
+      "zh-Hans": "评分 ≥ 9",
+      "zh-Hant": "評分 ≥ 9",
+      "en": "Rating ≥ 9",
+      "vi": "Điểm ≥ 9"
+    },
+    "评分提交失败。": {
+      "zh-Hans": "评分提交失败。",
+      "zh-Hant": "評分提交失敗。",
+      "en": "Failed to submit rating.",
+      "vi": "Gửi đánh giá thất bại."
+    },
+    "评分最高": {
+      "zh-Hans": "评分最高",
+      "zh-Hant": "評分最高",
+      "en": "Highest rated",
+      "vi": "Điểm cao nhất"
+    },
+    "识别密钥": {
+      "zh-Hans": "识别密钥",
+      "zh-Hant": "識別金鑰",
+      "en": "Recognition key",
+      "vi": "Khóa nhận diện"
+    },
+    "识别接口地址": {
+      "zh-Hans": "识别接口地址",
+      "zh-Hant": "識別介面位址",
+      "en": "Recognition API URL",
+      "vi": "Địa chỉ API nhận diện"
+    },
+    "识别模型": {
+      "zh-Hans": "识别模型",
+      "zh-Hant": "識別模型",
+      "en": "Recognition model",
+      "vi": "Mô hình nhận diện"
+    },
+    "识别语言": {
+      "zh-Hans": "识别语言",
+      "zh-Hant": "識別語言",
+      "en": "Recognition language",
+      "vi": "Ngôn ngữ nhận diện"
+    },
+    "词表": {
+      "zh-Hans": "词表",
+      "zh-Hant": "詞表",
+      "en": "Vocabulary",
+      "vi": "Bảng từ"
+    },
+    "话题 ID（可选）": {
+      "zh-Hans": "话题 ID（可选）",
+      "zh-Hant": "話題 ID（可選）",
+      "en": "Topic ID (optional)",
+      "vi": "ID chủ đề (tùy chọn)"
+    },
+    "该条目已入库媒体库，可切换至「媒体库文件」查看或播放": {
+      "zh-Hans": "该条目已入库媒体库，可切换至「媒体库文件」查看或播放",
+      "zh-Hant": "該條目已入庫媒體庫，可切換至「媒體庫檔案」檢視或播放",
+      "en": "This item is in the library; switch to Library Files to view or play",
+      "vi": "Mục này đã vào thư viện media, có thể chuyển sang \"File thư viện media\" để xem hoặc phát"
+    },
+    "语音合成提供方": {
+      "zh-Hans": "语音合成提供方",
+      "zh-Hant": "語音合成提供方",
+      "en": "Speech synthesis provider",
+      "vi": "Nhà cung cấp tổng hợp giọng nói"
+    },
+    "语音识别提供方": {
+      "zh-Hans": "语音识别提供方",
+      "zh-Hant": "語音識別提供方",
+      "en": "Speech recognition provider",
+      "vi": "Nhà cung cấp nhận diện giọng nói"
+    },
+    "请先加载目录和存储选项": {
+      "zh-Hans": "请先加载目录和存储选项",
+      "zh-Hant": "請先載入目錄和儲存選項",
+      "en": "Load folder and storage options first",
+      "vi": "Hãy tải thư mục và tùy chọn lưu trữ trước"
+    },
+    "请刷新目录后重试": {
+      "zh-Hans": "请刷新目录后重试",
+      "zh-Hant": "請重新整理目錄後重試",
+      "en": "Refresh folders and try again",
+      "vi": "Hãy làm mới thư mục rồi thử lại"
+    },
+    "请求头 Token": {
+      "zh-Hans": "请求头 Token",
+      "zh-Hant": "請求頭 Token",
+      "en": "Header token",
+      "vi": "Token tiêu đề yêu cầu"
+    },
+    "请求头名称": {
+      "zh-Hans": "请求头名称",
+      "zh-Hant": "請求頭名稱",
+      "en": "Request header name",
+      "vi": "Tên tiêu đề yêu cầu"
+    },
+    "请求超时（秒）": {
+      "zh-Hans": "请求超时（秒）",
+      "zh-Hant": "請求超時（秒）",
+      "en": "Request timeout (seconds)",
+      "vi": "Thời gian chờ yêu cầu (giây)"
+    },
+    "请管理员在此确认当前地址，启用本实例的原生通行密钥。": {
+      "zh-Hans": "请管理员在此确认当前地址，启用本实例的原生通行密钥。",
+      "zh-Hant": "請管理員在此確認當前位址，啟用本實例的原生通行金鑰。",
+      "en": "Ask an administrator to confirm this address here to enable native passkeys for this instance.",
+      "vi": "Nhờ quản trị viên xác nhận địa chỉ hiện tại tại đây để bật khóa truy cập gốc của thực thể này."
+    },
+    "请输入当前账号密码": {
+      "zh-Hans": "请输入当前账号密码",
+      "zh-Hant": "請輸入當前帳號密碼",
+      "en": "Enter current account password",
+      "vi": "Nhập mật khẩu tài khoản hiện tại"
+    },
+    "读取CUE": {
+      "zh-Hans": "读取CUE",
+      "zh-Hant": "讀取CUE",
+      "en": "Read CUE",
+      "vi": "Đọc CUE"
+    },
+    "读取刮削策略失败": {
+      "zh-Hans": "读取刮削策略失败",
+      "zh-Hant": "讀取刮削策略失敗",
+      "en": "Failed to load scraping strategy",
+      "vi": "Đọc chiến lược quét siêu dữ liệu thất bại"
+    },
+    "读取失败": {
+      "zh-Hans": "读取失败",
+      "zh-Hant": "讀取失敗",
+      "en": "Load failed",
+      "vi": "Đọc thất bại"
+    },
+    "读取失败，重新加载": {
+      "zh-Hans": "读取失败，重新加载",
+      "zh-Hant": "讀取失敗，重新載入",
+      "en": "Failed to load. Reload.",
+      "vi": "Không thể tải. Tải lại."
+    },
+    "读取媒体服务器失败，点击重试": {
+      "zh-Hans": "读取媒体服务器失败，点击重试",
+      "zh-Hant": "讀取媒體伺服器失敗，點選重試",
+      "en": "Failed to load media server. Tap to retry.",
+      "vi": "Không thể tải máy chủ media, nhấn để thử lại"
+    },
+    "读取并发送站点消息": {
+      "zh-Hans": "读取并发送站点消息",
+      "zh-Hant": "讀取併傳送站點訊息",
+      "en": "Read and send site messages",
+      "vi": "Đọc và gửi tin nhắn trang nguồn"
+    },
+    "读取弹幕服务配置失败": {
+      "zh-Hans": "读取弹幕服务配置失败",
+      "zh-Hant": "讀取彈幕服務配置失敗",
+      "en": "Failed to load danmaku service settings",
+      "vi": "Đọc cấu hình dịch vụ bình luận chạy thất bại"
+    },
+    "读取服务器更新状态失败": {
+      "zh-Hans": "读取服务器更新状态失败",
+      "zh-Hant": "讀取伺服器更新狀態失敗",
+      "en": "Failed to load server update status",
+      "vi": "Không thể tải trạng thái cập nhật máy chủ"
+    },
+    "读取站点列表失败，点击重试": {
+      "zh-Hans": "读取站点列表失败，点击重试",
+      "zh-Hant": "讀取站點列表失敗，點選重試",
+      "en": "Failed to load site list. Tap to retry.",
+      "vi": "Không thể tải danh sách trang nguồn, nhấn để thử lại"
+    },
+    "读取订阅规则失败，请稍后重试": {
+      "zh-Hans": "读取订阅规则失败，请稍后重试",
+      "zh-Hant": "讀取訂閱規則失敗，請稍後重試",
+      "en": "Failed to load subscription rules. Try again later.",
+      "vi": "Đọc quy tắc đăng ký theo dõi thất bại, hãy thử lại sau"
+    },
+    "调整插件顺序": {
+      "zh-Hans": "调整插件顺序",
+      "zh-Hant": "調整外掛順序",
+      "en": "Reorder plugins",
+      "vi": "Điều chỉnh thứ tự plugin"
+    },
+    "调试模式": {
+      "zh-Hans": "调试模式",
+      "zh-Hant": "除錯模式",
+      "en": "Debug mode",
+      "vi": "Chế độ gỡ lỗi"
+    },
+    "豆瓣用户": {
+      "zh-Hans": "豆瓣用户",
+      "zh-Hant": "豆瓣使用者",
+      "en": "Douban user",
+      "vi": "Người dùng Douban"
+    },
+    "账号已停用": {
+      "zh-Hans": "账号已停用",
+      "zh-Hant": "帳號已停用",
+      "en": "Account disabled",
+      "vi": "Tài khoản đã tắt"
+    },
+    "账号已启用": {
+      "zh-Hans": "账号已启用",
+      "zh-Hant": "帳號已啟用",
+      "en": "Account enabled",
+      "vi": "Tài khoản đã bật"
+    },
+    "账号角色、权限分配与安全管理": {
+      "zh-Hans": "账号角色、权限分配与安全管理",
+      "zh-Hant": "帳號角色、許可權分配與安全管理",
+      "en": "Account roles, permission assignment, and security management",
+      "vi": "Vai trò tài khoản, phân quyền và quản lý bảo mật"
+    },
+    "账号资料": {
+      "zh-Hans": "账号资料",
+      "zh-Hant": "帳號資料",
+      "en": "Account profile",
+      "vi": "Hồ sơ tài khoản"
+    },
+    "质量升级": {
+      "zh-Hans": "质量升级",
+      "zh-Hant": "質量升級",
+      "en": "Quality upgrade",
+      "vi": "Nâng cấp chất lượng"
+    },
+    "质量版本": {
+      "zh-Hans": "质量版本",
+      "zh-Hant": "質量版本",
+      "en": "Quality version",
+      "vi": "Phiên bản chất lượng"
+    },
+    "资源搜索": {
+      "zh-Hans": "资源搜索",
+      "zh-Hant": "資源搜尋",
+      "en": "Torrent search",
+      "vi": "Tìm kiếm tài nguyên"
+    },
+    "超时（秒）": {
+      "zh-Hans": "超时（秒）",
+      "zh-Hant": "超時（秒）",
+      "en": "Timeout (seconds)",
+      "vi": "Thời gian chờ (giây)"
+    },
+    "越南语": {
+      "zh-Hans": "越南语",
+      "zh-Hant": "越南語",
+      "en": "Vietnamese",
+      "vi": "Tiếng Việt"
+    },
+    "跟踪开发版本": {
+      "zh-Hans": "跟踪开发版本",
+      "zh-Hant": "跟蹤開發版本",
+      "en": "Track development builds",
+      "vi": "Theo dõi bản phát triển"
+    },
+    "跳过": {
+      "zh-Hans": "跳过",
+      "zh-Hant": "跳過",
+      "en": "Skip",
+      "vi": "Bỏ qua"
+    },
+    "轮换间隔": {
+      "zh-Hans": "轮换间隔",
+      "zh-Hant": "輪換間隔",
+      "en": "Rotation interval",
+      "vi": "Khoảng luân phiên"
+    },
+    "轮询超时(秒)": {
+      "zh-Hans": "轮询超时(秒)",
+      "zh-Hant": "輪詢超時(秒)",
+      "en": "Polling timeout (seconds)",
+      "vi": "Thời gian chờ thăm dò (giây)"
+    },
+    "轻点翻面 · 拖动转动": {
+      "zh-Hans": "轻点翻面 · 拖动转动",
+      "zh-Hant": "輕點翻面 · 拖動轉動",
+      "en": "Tap to flip · Drag to rotate",
+      "vi": "Chạm để lật · Kéo để xoay"
+    },
+    "辅助认证": {
+      "zh-Hans": "辅助认证",
+      "zh-Hant": "輔助認證",
+      "en": "Auxiliary authentication",
+      "vi": "Xác thực phụ trợ"
+    },
+    "输入 AppSecret": {
+      "zh-Hans": "输入 AppSecret",
+      "zh-Hant": "輸入 AppSecret",
+      "en": "Enter AppSecret",
+      "vi": "Nhập AppSecret"
+    },
+    "输入 Token 密钥": {
+      "zh-Hans": "输入 Token 密钥",
+      "zh-Hant": "輸入 Token 金鑰",
+      "en": "Enter token key",
+      "vi": "Nhập khóa Token"
+    },
+    "输入关键词，留空可浏览站点": {
+      "zh-Hans": "输入关键词，留空可浏览站点",
+      "zh-Hant": "輸入關鍵詞，留空可瀏覽站點",
+      "en": "Enter a keyword, or leave blank to browse sites",
+      "vi": "Nhập từ khóa, để trống để duyệt trang nguồn"
+    },
+    "输入分身展示名": {
+      "zh-Hans": "输入分身展示名",
+      "zh-Hant": "輸入分身展示名",
+      "en": "Enter clone display name",
+      "vi": "Nhập tên hiển thị của bản sao"
+    },
+    "输入初始密码": {
+      "zh-Hans": "输入初始密码",
+      "zh-Hant": "輸入初始密碼",
+      "en": "Enter initial password",
+      "vi": "Nhập mật khẩu ban đầu"
+    },
+    "输入媒体服务器密码": {
+      "zh-Hans": "输入媒体服务器密码",
+      "zh-Hant": "輸入媒體伺服器密碼",
+      "en": "Enter media server password",
+      "vi": "Nhập mật khẩu máy chủ media"
+    },
+    "输入媒体服务器账号": {
+      "zh-Hans": "输入媒体服务器账号",
+      "zh-Hant": "輸入媒體伺服器帳號",
+      "en": "Enter media server account",
+      "vi": "Nhập tài khoản máy chủ media"
+    },
+    "输入存储名称": {
+      "zh-Hans": "输入存储名称",
+      "zh-Hant": "輸入儲存名稱",
+      "en": "Enter storage name",
+      "vi": "Nhập tên lưu trữ"
+    },
+    "输入密码": {
+      "zh-Hans": "输入密码",
+      "zh-Hant": "輸入密碼",
+      "en": "Enter password",
+      "vi": "Nhập mật khẩu"
+    },
+    "输入平台原始 ID": {
+      "zh-Hans": "输入平台原始 ID",
+      "zh-Hant": "輸入平臺原始 ID",
+      "en": "Enter original platform ID",
+      "vi": "Nhập ID gốc của nền tảng"
+    },
+    "输入用户名": {
+      "zh-Hans": "输入用户名",
+      "zh-Hant": "輸入使用者名稱",
+      "en": "Enter username",
+      "vi": "Nhập tên đăng nhập"
+    },
+    "输入精确平台 ID": {
+      "zh-Hans": "输入精确平台 ID",
+      "zh-Hant": "輸入精確平臺 ID",
+      "en": "Enter exact platform ID",
+      "vi": "Nhập ID nền tảng chính xác"
+    },
+    "输入访问令牌": {
+      "zh-Hans": "输入访问令牌",
+      "zh-Hant": "輸入訪問權杖",
+      "en": "Enter access token",
+      "vi": "Nhập token truy cập"
+    },
+    "输出语言": {
+      "zh-Hans": "输出语言",
+      "zh-Hant": "輸出語言",
+      "en": "Output language",
+      "vi": "Ngôn ngữ đầu ra"
+    },
+    "运行": {
+      "zh-Hans": "运行",
+      "zh-Hant": "執行",
+      "en": "Run",
+      "vi": "Chạy"
+    },
+    "运行能力": {
+      "zh-Hans": "运行能力",
+      "zh-Hant": "執行能力",
+      "en": "Runtime capability",
+      "vi": "Khả năng vận hành"
+    },
+    "近期暂无整理入库记录": {
+      "zh-Hans": "近期暂无整理入库记录",
+      "zh-Hant": "近期暫無整理入庫記錄",
+      "en": "No recent transfer-to-library records",
+      "vi": "Gần đây chưa có bản ghi sắp xếp vào thư viện"
+    },
+    "这天没有播出的剧": {
+      "zh-Hans": "这天没有播出的剧",
+      "zh-Hant": "這天沒有播出的劇",
+      "en": "No shows airing that day",
+      "vi": "Hôm đó không có phim phát sóng"
+    },
+    "连接参数": {
+      "zh-Hans": "连接参数",
+      "zh-Hant": "連接引數",
+      "en": "Connection parameters",
+      "vi": "Tham số kết nối"
+    },
+    "连接名称": {
+      "zh-Hans": "连接名称",
+      "zh-Hant": "連接名稱",
+      "en": "Connection name",
+      "vi": "Tên kết nối"
+    },
+    "连接显示名称": {
+      "zh-Hans": "连接显示名称",
+      "zh-Hant": "連接顯示名稱",
+      "en": "Connection display name",
+      "vi": "Tên hiển thị kết nối"
+    },
+    "连接测试失败": {
+      "zh-Hans": "连接测试失败",
+      "zh-Hant": "連接測試失敗",
+      "en": "Connection test failed",
+      "vi": "Kiểm tra kết nối thất bại"
+    },
+    "连接配置": {
+      "zh-Hans": "连接配置",
+      "zh-Hant": "連接配置",
+      "en": "Connection settings",
+      "vi": "Cấu hình kết nối"
+    },
+    "连线": {
+      "zh-Hans": "连线",
+      "zh-Hant": "連接",
+      "en": "Connector",
+      "vi": "Đường nối"
+    },
+    "适用范围": {
+      "zh-Hans": "适用范围",
+      "zh-Hant": "適用範圍",
+      "en": "Scope",
+      "vi": "Phạm vi áp dụng"
+    },
+    "选择下载器": {
+      "zh-Hans": "选择下载器",
+      "zh-Hant": "選擇下載器",
+      "en": "Select downloader",
+      "vi": "Chọn trình tải xuống"
+    },
+    "选择存储类型": {
+      "zh-Hans": "选择存储类型",
+      "zh-Hant": "選擇儲存型別",
+      "en": "Select storage type",
+      "vi": "Chọn loại lưu trữ"
+    },
+    "选择日期": {
+      "zh-Hans": "选择日期",
+      "zh-Hant": "選擇日期",
+      "en": "Select date",
+      "vi": "Chọn ngày"
+    },
+    "选择消息渠道类型": {
+      "zh-Hans": "选择消息渠道类型",
+      "zh-Hant": "選擇訊息頻道型別",
+      "en": "Select message channel type",
+      "vi": "Chọn loại kênh tin nhắn"
+    },
+    "选段": {
+      "zh-Hans": "选段",
+      "zh-Hant": "選段",
+      "en": "Select segment",
+      "vi": "Chọn đoạn"
+    },
+    "透明标志": {
+      "zh-Hans": "透明标志",
+      "zh-Hant": "透明標誌",
+      "en": "Clear logo",
+      "vi": "Logo trong suốt"
+    },
+    "透明艺术图": {
+      "zh-Hans": "透明艺术图",
+      "zh-Hant": "透明藝術圖",
+      "en": "Clear art",
+      "vi": "Ảnh nghệ thuật trong suốt"
+    },
+    "通知标识不能为空": {
+      "zh-Hans": "通知标识不能为空",
+      "zh-Hant": "通知標識不能為空",
+      "en": "Notification ID must not be empty",
+      "vi": "Mã định danh thông báo không được để trống"
+    },
+    "通知管理": {
+      "zh-Hans": "通知管理",
+      "zh-Hant": "通知管理",
+      "en": "Notification management",
+      "vi": "Quản lý thông báo"
+    },
+    "遇到异常片源花屏或黑屏时可切换强制软件解码，自动模式下将优先交由 MPV 软解。": {
+      "zh-Hans": "遇到异常片源花屏或黑屏时可切换强制软件解码，自动模式下将优先交由 MPV 软解。",
+      "zh-Hant": "遇到異常片源破圖或黑屏時可切換強制軟體解碼，自動模式下將優先交由 MPV 軟解。",
+      "en": "If an unusual source shows artifacts or a black screen, force software decoding; in Auto mode MPV software decoding is preferred.",
+      "vi": "Khi nguồn phim bất thường bị vỡ hình hoặc đen màn hình, có thể chuyển sang ép giải mã phần mềm; ở chế độ tự động sẽ ưu tiên giao cho MPV giải mã phần mềm."
+    },
+    "邮箱": {
+      "zh-Hans": "邮箱",
+      "zh-Hant": "郵箱",
+      "en": "Email",
+      "vi": "Email"
+    },
+    "部分设置尚未成功读取，仅可保存已读取并修改的字段": {
+      "zh-Hans": "部分设置尚未成功读取，仅可保存已读取并修改的字段",
+      "zh-Hant": "部分設定尚未成功讀取，僅可儲存已讀取並修改的欄位",
+      "en": "Some settings could not be loaded; only loaded, edited fields can be saved",
+      "vi": "Một số cài đặt chưa đọc được; chỉ lưu được các trường đã đọc và đã sửa"
+    },
+    "部分配置含自定义组件，可使用兼容弹窗完整编辑保存。": {
+      "zh-Hans": "部分配置含自定义组件，可使用兼容弹窗完整编辑保存。",
+      "zh-Hant": "部分配置含自定義元件，可使用相容彈窗完整編輯儲存。",
+      "en": "Some settings contain custom components; use the compatible popup to edit and save them fully.",
+      "vi": "Một số cấu hình chứa thành phần tùy chỉnh; có thể dùng cửa sổ bật lên tương thích để chỉnh sửa và lưu đầy đủ."
+    },
+    "配置兼容 DandanPlay 协议的第三方弹幕服务地址与缓存策略": {
+      "zh-Hans": "配置兼容 DandanPlay 协议的第三方弹幕服务地址与缓存策略",
+      "zh-Hant": "配置相容 DandanPlay 協議的第三方彈幕服務位址與快取策略",
+      "en": "Configure a third-party danmaku service compatible with the DandanPlay protocol and its cache policy",
+      "vi": "Cấu hình địa chỉ dịch vụ bình luận chạy bên thứ ba tương thích giao thức DandanPlay và chính sách bộ nhớ đệm"
+    },
+    "配置存储": {
+      "zh-Hans": "配置存储",
+      "zh-Hant": "配置儲存",
+      "en": "Configure storage",
+      "vi": "Cấu hình lưu trữ"
+    },
+    "配置恢复": {
+      "zh-Hans": "配置恢复",
+      "zh-Hant": "配置恢復",
+      "en": "Restore settings",
+      "vi": "Khôi phục cấu hình"
+    },
+    "配置文件路径": {
+      "zh-Hans": "配置文件路径",
+      "zh-Hant": "配置檔案路徑",
+      "en": "Config file path",
+      "vi": "Đường dẫn file cấu hình"
+    },
+    "重命名存储": {
+      "zh-Hans": "重命名存储",
+      "zh-Hant": "重新命名儲存",
+      "en": "Rename storage",
+      "vi": "Đổi tên lưu trữ"
+    },
+    "重新安装": {
+      "zh-Hans": "重新安装",
+      "zh-Hant": "重新安裝",
+      "en": "Reinstall",
+      "vi": "Cài đặt lại"
+    },
+    "重新检测": {
+      "zh-Hans": "重新检测",
+      "zh-Hant": "重新檢測",
+      "en": "Recheck",
+      "vi": "Kiểm tra lại"
+    },
+    "重新订阅中…": {
+      "zh-Hans": "重新订阅中…",
+      "zh-Hant": "重新訂閱中…",
+      "en": "Re-subscribing…",
+      "vi": "Đang đăng ký lại…"
+    },
+    "重绑": {
+      "zh-Hans": "重绑",
+      "zh-Hant": "重綁",
+      "en": "Rebind",
+      "vi": "Liên kết lại"
+    },
+    "重置 RClone 配置": {
+      "zh-Hans": "重置 RClone 配置",
+      "zh-Hant": "重置 RClone 配置",
+      "en": "Reset RClone settings",
+      "vi": "Đặt lại cấu hình RClone"
+    },
+    "重置 SMB 配置": {
+      "zh-Hans": "重置 SMB 配置",
+      "zh-Hant": "重置 SMB 配置",
+      "en": "Reset SMB settings",
+      "vi": "Đặt lại cấu hình SMB"
+    },
+    "重置失败": {
+      "zh-Hans": "重置失败",
+      "zh-Hant": "重置失敗",
+      "en": "Reset failed",
+      "vi": "Đặt lại thất bại"
+    },
+    "重置存储配置": {
+      "zh-Hans": "重置存储配置",
+      "zh-Hant": "重置儲存配置",
+      "en": "Reset storage settings",
+      "vi": "Đặt lại cấu hình lưu trữ"
+    },
+    "重置密码": {
+      "zh-Hans": "重置密码",
+      "zh-Hant": "重置密碼",
+      "en": "Reset password",
+      "vi": "Đặt lại mật khẩu"
+    },
+    "重置工作流状态": {
+      "zh-Hans": "重置工作流状态",
+      "zh-Hant": "重置工作流程狀態",
+      "en": "Reset workflow state",
+      "vi": "Đặt lại trạng thái quy trình"
+    },
+    "重置所有站点？": {
+      "zh-Hans": "重置所有站点？",
+      "zh-Hant": "重置所有站點？",
+      "en": "Reset all sites?",
+      "vi": "Đặt lại tất cả trang nguồn?"
+    },
+    "重置插件": {
+      "zh-Hans": "重置插件",
+      "zh-Hant": "重置外掛",
+      "en": "Reset plugin",
+      "vi": "Đặt lại plugin"
+    },
+    "重置插件失败": {
+      "zh-Hans": "重置插件失败",
+      "zh-Hant": "重置外掛失敗",
+      "en": "Failed to reset plugin",
+      "vi": "Đặt lại plugin thất bại"
+    },
+    "重置插件失败，请稍后重试。": {
+      "zh-Hans": "重置插件失败，请稍后重试。",
+      "zh-Hant": "重置外掛失敗，請稍後重試。",
+      "en": "Failed to reset plugin. Try again later.",
+      "vi": "Đặt lại plugin thất bại, hãy thử lại sau."
+    },
+    "重置状态": {
+      "zh-Hans": "重置状态",
+      "zh-Hant": "重置狀態",
+      "en": "Reset state",
+      "vi": "Đặt lại trạng thái"
+    },
+    "重置站点": {
+      "zh-Hans": "重置站点",
+      "zh-Hant": "重置站點",
+      "en": "Reset sites",
+      "vi": "Đặt lại trang nguồn"
+    },
+    "重置配置": {
+      "zh-Hans": "重置配置",
+      "zh-Hant": "重置配置",
+      "en": "Reset settings",
+      "vi": "Đặt lại cấu hình"
+    },
+    "重置配置失败，请稍后重试。": {
+      "zh-Hans": "重置配置失败，请稍后重试。",
+      "zh-Hant": "重置配置失敗，請稍後重試。",
+      "en": "Failed to reset settings. Try again later.",
+      "vi": "Đặt lại cấu hình thất bại, hãy thử lại sau."
+    },
+    "重置默认位置": {
+      "zh-Hans": "重置默认位置",
+      "zh-Hant": "重置預設位置",
+      "en": "Reset default position",
+      "vi": "Đặt lại vị trí mặc định"
+    },
+    "重试读取站点": {
+      "zh-Hans": "重试读取站点",
+      "zh-Hant": "重試讀取站點",
+      "en": "Retry loading sites",
+      "vi": "Thử đọc lại trang nguồn"
+    },
+    "重试读取默认订阅规则": {
+      "zh-Hans": "重试读取默认订阅规则",
+      "zh-Hant": "重試讀取預設訂閱規則",
+      "en": "Retry loading default subscription rules",
+      "vi": "Thử đọc lại quy tắc đăng ký theo dõi mặc định"
+    },
+    "重载插件失败，请查看插件日志。": {
+      "zh-Hans": "重载插件失败，请查看插件日志。",
+      "zh-Hant": "過載外掛失敗，請檢視外掛日誌。",
+      "en": "Failed to reload plugin. Check plugin logs.",
+      "vi": "Tải lại plugin thất bại, hãy xem nhật ký plugin."
+    },
+    "重载插件失败，请稍后重试。": {
+      "zh-Hans": "重载插件失败，请稍后重试。",
+      "zh-Hant": "過載外掛失敗，請稍後重試。",
+      "en": "Failed to reload plugin. Try again later.",
+      "vi": "Tải lại plugin thất bại, hãy thử lại sau."
+    },
+    "鉴权凭据": {
+      "zh-Hans": "鉴权凭据",
+      "zh-Hant": "鑑權憑據",
+      "en": "Authentication credentials",
+      "vi": "Thông tin xác thực"
+    },
+    "间隔（小时）": {
+      "zh-Hans": "间隔（小时）",
+      "zh-Hant": "間隔（小時）",
+      "en": "Interval (hours)",
+      "vi": "Khoảng cách (giờ)"
+    },
+    "附件超过 32 MB，无法发送给智能助手。": {
+      "zh-Hans": "附件超过 32 MB，无法发送给智能助手。",
+      "zh-Hant": "附件超過 32 MB，無法傳送給智慧助手。",
+      "en": "Attachment exceeds 32 MB and cannot be sent to the AI assistant.",
+      "vi": "Tệp đính kèm vượt quá 32 MB, không gửi được cho trợ lý thông minh."
+    },
+    "附带文字": {
+      "zh-Hans": "附带文字",
+      "zh-Hant": "附帶文字",
+      "en": "Attached text",
+      "vi": "Văn bản kèm theo"
+    },
+    "降序": {
+      "zh-Hans": "降序",
+      "zh-Hant": "降序",
+      "en": "Descending",
+      "vi": "Giảm dần"
+    },
+    "随主程序": {
+      "zh-Hans": "随主程序",
+      "zh-Hant": "隨主程式",
+      "en": "Follows main program",
+      "vi": "Theo chương trình chính"
+    },
+    "隐藏入口": {
+      "zh-Hans": "隐藏入口",
+      "zh-Hant": "隱藏入口",
+      "en": "Hide entry",
+      "vi": "Ẩn lối vào"
+    },
+    "隐藏浮动助手": {
+      "zh-Hans": "隐藏浮动助手",
+      "zh-Hant": "隱藏浮動助手",
+      "en": "Hide floating assistant",
+      "vi": "Ẩn trợ lý nổi"
+    },
+    "集数范围": {
+      "zh-Hans": "集数范围",
+      "zh-Hant": "集數範圍",
+      "en": "Episode range",
+      "vi": "Phạm vi tập"
+    },
+    "静态图片": {
+      "zh-Hans": "静态图片",
+      "zh-Hant": "靜態圖片",
+      "en": "Static image",
+      "vi": "Ảnh tĩnh"
+    },
+    "韩语": {
+      "zh-Hans": "韩语",
+      "zh-Hant": "韓語",
+      "en": "Korean",
+      "vi": "Tiếng Hàn"
+    },
+    "音乐与歌词": {
+      "zh-Hans": "音乐与歌词",
+      "zh-Hant": "音樂與歌詞",
+      "en": "Music and lyrics",
+      "vi": "Nhạc và lời bài hát"
+    },
+    "音乐搜索站点": {
+      "zh-Hans": "音乐搜索站点",
+      "zh-Hant": "音樂搜尋站點",
+      "en": "Music search sites",
+      "vi": "Trang nguồn tìm nhạc"
+    },
+    "音乐站点访问": {
+      "zh-Hans": "音乐站点访问",
+      "zh-Hant": "音樂站點訪問",
+      "en": "Music site access",
+      "vi": "Truy cập trang nhạc"
+    },
+    "音乐订阅站点": {
+      "zh-Hans": "音乐订阅站点",
+      "zh-Hant": "音樂訂閱站點",
+      "en": "Music subscription sites",
+      "vi": "Trang nguồn đăng ký nhạc"
+    },
+    "音乐返回保留迷你播控条": {
+      "zh-Hans": "音乐返回保留迷你播控条",
+      "zh-Hant": "音樂返回保留迷你播控條",
+      "en": "Keep mini player bar when returning from music",
+      "vi": "Quay lại từ nhạc giữ thanh điều khiển mini"
+    },
+    "音色": {
+      "zh-Hans": "音色",
+      "zh-Hant": "音色",
+      "en": "Voice",
+      "vi": "Giọng"
+    },
+    "音质与洗版": {
+      "zh-Hans": "音质与洗版",
+      "zh-Hant": "音質與洗版",
+      "en": "Audio quality and upgrade",
+      "vi": "Chất lượng âm thanh và nâng cấp"
+    },
+    "音频全屏页按返回键收起为底部悬浮迷你条，关闭则直接停止": {
+      "zh-Hans": "音频全屏页按返回键收起为底部悬浮迷你条，关闭则直接停止",
+      "zh-Hant": "音訊全屏頁按返回鍵收起為底部懸浮迷你條，關閉則直接停止",
+      "en": "On the full-screen audio page, Back collapses to a floating mini bar at the bottom; turning off stops playback",
+      "vi": "Ở trang âm thanh toàn màn hình, nhấn quay lại sẽ thu thành thanh mini nổi ở dưới; tắt thì dừng hẳn"
+    },
+    "音频编码": {
+      "zh-Hans": "音频编码",
+      "zh-Hant": "音訊編碼",
+      "en": "Audio codec",
+      "vi": "Mã hóa âm thanh"
+    },
+    "音频输入": {
+      "zh-Hans": "音频输入",
+      "zh-Hant": "音訊輸入",
+      "en": "Audio input",
+      "vi": "Đầu vào âm thanh"
+    },
+    "音频输出": {
+      "zh-Hans": "音频输出",
+      "zh-Hant": "音訊輸出",
+      "en": "Audio output",
+      "vi": "Đầu ra âm thanh"
+    },
+    "项目主页": {
+      "zh-Hans": "项目主页",
+      "zh-Hant": "專案主頁",
+      "en": "Project homepage",
+      "vi": "Trang chủ dự án"
+    },
+    "频道 Channel ID": {
+      "zh-Hans": "频道 Channel ID",
+      "zh-Hant": "頻道 Channel ID",
+      "en": "Channel ID",
+      "vi": "Channel ID của kênh"
+    },
+    "频道 ID": {
+      "zh-Hans": "频道 ID",
+      "zh-Hant": "頻道 ID",
+      "en": "Channel ID",
+      "vi": "ID kênh"
+    },
+    "频道名称": {
+      "zh-Hans": "频道名称",
+      "zh-Hant": "頻道名稱",
+      "en": "Channel name",
+      "vi": "Tên kênh"
+    },
+    "验证中": {
+      "zh-Hans": "验证中",
+      "zh-Hant": "驗證中",
+      "en": "Verifying",
+      "vi": "Đang xác thực"
+    },
+    "高级系统设置": {
+      "zh-Hans": "高级系统设置",
+      "zh-Hant": "高階系統設定",
+      "en": "Advanced system settings",
+      "vi": "Cài đặt hệ thống nâng cao"
+    },
+    "高级运维": {
+      "zh-Hans": "高级运维",
+      "zh-Hant": "高階運維",
+      "en": "Advanced operations",
+      "vi": "Vận hành nâng cao"
+    },
+    "默认 445": {
+      "zh-Hans": "默认 445",
+      "zh-Hant": "預設 445",
+      "en": "Default 445",
+      "vi": "Mặc định 445"
+    },
+    "默认 User-Agent": {
+      "zh-Hans": "默认 User-Agent",
+      "zh-Hant": "預設 User-Agent",
+      "en": "Default User-Agent",
+      "vi": "User-Agent mặc định"
+    },
+    "默认 ›": {
+      "zh-Hans": "默认 ›",
+      "zh-Hant": "預設 ›",
+      "en": "Default ›",
+      "vi": "Mặc định ›"
+    },
+    "默认 ▾": {
+      "zh-Hans": "默认 ▾",
+      "zh-Hant": "預設 ▾",
+      "en": "Default ▾",
+      "vi": "Mặc định ▾"
+    },
+    "默认下载器": {
+      "zh-Hans": "默认下载器",
+      "zh-Hant": "預設下載器",
+      "en": "Default downloader",
+      "vi": "Trình tải xuống mặc định"
+    },
+    "默认使用片名": {
+      "zh-Hans": "默认使用片名",
+      "zh-Hant": "預設使用片名",
+      "en": "Use title by default",
+      "vi": "Mặc định dùng tên phim"
+    },
+    "默认官方接口（可选）": {
+      "zh-Hans": "默认官方接口（可选）",
+      "zh-Hant": "預設官方介面（可選）",
+      "en": "Default official API (optional)",
+      "vi": "API chính thức mặc định (tùy chọn)"
+    },
+    "默认播放速度仅对视频生效": {
+      "zh-Hans": "默认播放速度仅对视频生效",
+      "zh-Hant": "預設播放速度僅對影片生效",
+      "en": "Default playback speed applies to video only",
+      "vi": "Tốc độ phát mặc định chỉ áp dụng cho video"
+    },
+    "默认清晰度": {
+      "zh-Hans": "默认清晰度",
+      "zh-Hant": "預設清晰度",
+      "en": "Default quality",
+      "vi": "Độ nét mặc định"
+    },
+    "默认目标": {
+      "zh-Hans": "默认目标",
+      "zh-Hant": "預設目標",
+      "en": "Default target",
+      "vi": "Mục tiêu mặc định"
+    },
+    "默认视频倍速": {
+      "zh-Hans": "默认视频倍速",
+      "zh-Hant": "預設影片倍速",
+      "en": "Default video speed",
+      "vi": "Tốc độ video mặc định"
+    },
+    "搜索…": {
+      "zh-Hans": "搜索…",
+      "zh-Hant": "搜尋…",
+      "en": "Search…",
+      "vi": "Tìm kiếm…"
+    },
+    "从不覆盖": {
+      "zh-Hans": "从不覆盖",
+      "zh-Hant": "從不覆蓋",
+      "en": "Never overwrite",
+      "vi": "Không bao giờ ghi đè"
+    },
+    "按大小覆盖": {
+      "zh-Hans": "按大小覆盖",
+      "zh-Hant": "按大小覆蓋",
+      "en": "Overwrite by size",
+      "vi": "Ghi đè theo kích thước"
+    },
+    "总是覆盖": {
+      "zh-Hans": "总是覆盖",
+      "zh-Hant": "總是覆蓋",
+      "en": "Always overwrite",
+      "vi": "Luôn ghi đè"
+    },
+    "仅保留最新": {
+      "zh-Hans": "仅保留最新",
+      "zh-Hant": "僅保留最新",
+      "en": "Keep latest only",
+      "vi": "Chỉ giữ bản mới nhất"
+    },
+    "章节 %d": {
+      "zh-Hans": "章节 %d",
+      "zh-Hant": "章節 %d",
+      "en": "Chapter %d",
+      "vi": "Chương %d"
+    },
+    "实际解码 · %@": {
+      "zh-Hans": "实际解码 · %@",
+      "zh-Hant": "實際解碼 · %@",
+      "en": "Actual decoding · %@",
+      "vi": "Giải mã thực tế · %@"
+    },
+    "Emby 画质 · %@": {
+      "zh-Hans": "Emby 画质 · %@",
+      "zh-Hant": "Emby 畫質 · %@",
+      "en": "Emby quality · %@",
+      "vi": "Chất lượng Emby · %@"
+    },
+    "正在切换至 %@": {
+      "zh-Hans": "正在切换至 %@",
+      "zh-Hant": "正在切換至 %@",
+      "en": "Switching to %@",
+      "vi": "Đang chuyển sang %@"
+    },
+    "画质 · %@": {
+      "zh-Hans": "画质 · %@",
+      "zh-Hant": "畫質 · %@",
+      "en": "Quality · %@",
+      "vi": "Chất lượng · %@"
+    },
+    "%d 秒后自动播放": {
+      "zh-Hans": "%d 秒后自动播放",
+      "zh-Hant": "%d 秒後自動播放",
+      "en": "Auto-play in %d seconds",
+      "vi": "Tự động phát sau %d giây"
+    },
+    "%dp 加载失败，已切回原画": {
+      "zh-Hans": "%dp 加载失败，已切回原画",
+      "zh-Hant": "%dp 載入失敗，已切回原畫",
+      "en": "%dp failed to load; switched back to original quality",
+      "vi": "Tải %dp thất bại, đã chuyển về chất lượng gốc"
+    },
+    "字幕：%@": {
+      "zh-Hans": "字幕：%@",
+      "zh-Hant": "字幕：%@",
+      "en": "Subtitles: %@",
+      "vi": "Phụ đề: %@"
+    },
+    "共 %d 个": {
+      "zh-Hans": "共 %d 个",
+      "zh-Hant": "共 %d 個",
+      "en": "%d in total",
+      "vi": "Tổng %d mục"
+    },
+    "当前第 %d 个": {
+      "zh-Hans": "当前第 %d 个",
+      "zh-Hant": "目前第 %d 個",
+      "en": "Item %d",
+      "vi": "Mục %d hiện tại"
     }
   }
 }
