@@ -1113,9 +1113,9 @@ export struct HarmonyAgentPetPickerSheet {
                 Column({ space: 3 }) {
                   Row({ space: 6 }) {
                     Text(harmonyText(this.locale, this.getUIContext(), '内置机器人')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
-                    NativeAdaptiveBadge({ text: '原生', tintHex: this.accentHex })
+                    NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '原生'), tintHex: this.accentHex })
                   }
-                  Text('原生矢量绘制，支持贴边探头、呼吸眨眼与 16 种动作，零额外内存')
+                  Text(harmonyText(this.locale, this.getUIContext(), '原生矢量绘制，支持贴边探头、呼吸眨眼与 16 种动作，零额外内存'))
                     .fontSize(12).fontColor(mpSecondaryText(this.isDark))
                 }.alignItems(HorizontalAlign.Start).layoutWeight(1)
                 if (this.draftKind === 'builtin' ||

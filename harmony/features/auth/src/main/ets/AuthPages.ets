@@ -443,7 +443,7 @@ export struct HarmonyServerConnectionPage {
       this.cfStatusText = 'Cloudflare Access 认证成功';
       this.tryConnect();
     } catch (e) {
-      this.errorText = (e as Error).message || 'Cloudflare Access 认证失败';
+      this.errorText = (e as Error).message || harmonyText(this.locale, this.getUIContext(), 'Cloudflare Access 认证失败');
     }
     this.cfBusy = false;
   }
@@ -566,7 +566,7 @@ export struct HarmonyLoginPage {
     } catch (error) {
       if (!valid()) { return; }
       const message = (error as Error).message || '';
-      this.notice = message.includes('保存') || message.includes('存储') ? message : '网络请求失败，请检查服务地址或局域网连通性';
+      this.notice = message.includes('保存') || message.includes('存储') ? message : harmonyText(this.locale, this.getUIContext(), '网络请求失败，请检查服务地址或局域网连通性');
       this.isError = true;
     } finally { if (valid()) { this.loading = false; } }
   }

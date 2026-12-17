@@ -19,15 +19,15 @@ final class CloudflareAccessAuthManager: NSObject {
     var errorDescription: String? {
       switch self {
       case .discoveryFailed:
-        return "未能发现 Cloudflare Access OAuth 元数据，请确认服务已开启 Cloudflare Access OAuth 认证。"
+        return L10n.text("未能发现 Cloudflare Access OAuth 元数据，请确认服务已开启 Cloudflare Access OAuth 认证。")
       case .registrationFailed:
-        return "Cloudflare Access 动态客户端注册失败，请检查 Access 应用策略。"
+        return L10n.text("Cloudflare Access 动态客户端注册失败，请检查 Access 应用策略。")
       case .cancelled:
-        return "已取消 Cloudflare Access 认证。"
+        return L10n.text("已取消 Cloudflare Access 认证。")
       case .callbackInvalid(let detail):
         return detail.isEmpty ? "Cloudflare Access 回调校验失败，请重试。" : detail
       case .tokenExchangeFailed:
-        return "未能换取 Cloudflare Access 访问令牌，请重试。"
+        return L10n.text("未能换取 Cloudflare Access 访问令牌，请重试。")
       }
     }
   }

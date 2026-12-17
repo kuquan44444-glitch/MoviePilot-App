@@ -67,7 +67,7 @@ struct NativeWorkflowsPage: View {
       .modifier(NativeSoftTopScrollEdge())
       .accessibilityIdentifier("native-workflows-scroll")
     }
-    .navigationTitle("我的工作流")
+    .navigationTitle(L10n.text("我的工作流"))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
     .toolbar {
@@ -121,7 +121,7 @@ struct NativeWorkflowsPage: View {
       }
     }
     .alert(
-      "重置工作流",
+      L10n.text("重置工作流"),
       isPresented: Binding(
         get: { pendingReset != nil },
         set: { if !$0 { pendingReset = nil } }
@@ -129,7 +129,7 @@ struct NativeWorkflowsPage: View {
       presenting: pendingReset
     ) { workflow in
       Button(L10n.text("确认重置"), role: .destructive) {
-        Task { await performAction(workflow, action: "reset", label: "已重置工作流状态。") }
+        Task { await performAction(workflow, action: "reset", label: L10n.text("已重置工作流状态。")) }
       }
       Button(L10n.text("取消"), role: .cancel) {}
     } message: { workflow in
@@ -256,7 +256,7 @@ struct NativeWorkflowsPage: View {
       Button {
         canvasWorkflow = workflow
       } label: {
-        Label("进入画布", systemImage: "flowchart")
+        Label(L10n.text("进入画布"), systemImage: "flowchart")
       }
       Button {
         editingWorkflow = workflow
@@ -335,7 +335,7 @@ struct NativeWorkflowsPage: View {
     CinematicPanel {
       VStack(spacing: 10) {
         Image(systemName: "flowchart").font(.largeTitle).foregroundStyle(.secondary)
-        Text("暂无已配置的工作流，点击右上角「+」新建").font(.subheadline).foregroundStyle(.secondary)
+        Text(L10n.text("暂无已配置的工作流，点击右上角「+」新建")).font(.subheadline).foregroundStyle(.secondary)
       }
       .frame(maxWidth: .infinity, minHeight: 150)
     }
@@ -344,7 +344,7 @@ struct NativeWorkflowsPage: View {
   private var failureCard: some View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
-        Label("暂时无法载入工作流", systemImage: "exclamationmark.triangle").font(.headline)
+        Label(L10n.text("暂时无法载入工作流"), systemImage: "exclamationmark.triangle").font(.headline)
         Button(L10n.text("重试")) { attempt += 1 }.frame(minHeight: 44)
           .accessibilityIdentifier("native-workflows-retry")
       }
@@ -394,7 +394,7 @@ struct NativeWorkflowsPage: View {
         message: fromBegin ? "已触发从头运行「\(workflow.name)」。" : "已触发继续运行「\(workflow.name)」。")
       await load(forceRefresh: true)
     } catch {
-      feedback = NativeWorkflowFeedback(isError: true, message: "触发运行失败，请稍后重试。")
+      feedback = NativeWorkflowFeedback(isError: true, message: L10n.text("触发运行失败，请稍后重试。"))
     }
   }
 
@@ -410,7 +410,7 @@ struct NativeWorkflowsPage: View {
       feedback = NativeWorkflowFeedback(isError: false, message: label)
       await load(forceRefresh: true)
     } catch {
-      feedback = NativeWorkflowFeedback(isError: true, message: "更新工作流状态失败。")
+      feedback = NativeWorkflowFeedback(isError: true, message: L10n.text("更新工作流状态失败。"))
     }
   }
 
@@ -424,7 +424,7 @@ struct NativeWorkflowsPage: View {
       NativePageDataCache.shared.remove("workflows|mine", session: session)
       feedback = NativeWorkflowFeedback(isError: false, message: "已删除工作流「\(workflow.name)」。")
     } catch {
-      feedback = NativeWorkflowFeedback(isError: true, message: "删除工作流失败。")
+      feedback = NativeWorkflowFeedback(isError: true, message: L10n.text("删除工作流失败。"))
     }
   }
 
@@ -442,7 +442,7 @@ struct NativeWorkflowsPage: View {
       try await session.perform(ep, requiring: .init(category: .manage))
       feedback = NativeWorkflowFeedback(isError: false, message: "已分享工作流「\(workflow.name)」到社区。")
     } catch {
-      feedback = NativeWorkflowFeedback(isError: true, message: "分享工作流失败，请稍后重试。")
+      feedback = NativeWorkflowFeedback(isError: true, message: L10n.text("分享工作流失败，请稍后重试。"))
     }
   }
 }
@@ -556,7 +556,7 @@ private struct NativeWorkflowEditorSheet: View {
                 } else if triggerType == "event" {
                   CinematicFormDivider()
                   rowField(
-                    "触发事件名", placeholder: "如 transfer.complete", text: $eventType,
+                    "触发事件名", placeholder: L10n.text("如 transfer.complete"), text: $eventType,
                     identifier: "event")
                 }
               }
@@ -934,7 +934,7 @@ private struct NativeWorkflowCommunityPage: View {
       }
     }
     .alert(
-      "复用工作流",
+      L10n.text("复用工作流"),
       isPresented: Binding(
         get: { pendingFork != nil }, set: { if !$0 { pendingFork = nil } }),
       presenting: pendingFork

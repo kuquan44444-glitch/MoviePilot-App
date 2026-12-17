@@ -21,9 +21,9 @@ public struct SubscribeProgressProjection: Equatable, Sendable {
     public var suffix: String {
       switch self {
       case .episode:
-        return "集"
+        return L10n.text("集")
       case .track:
-        return "首"
+        return L10n.text("首")
       }
     }
   }

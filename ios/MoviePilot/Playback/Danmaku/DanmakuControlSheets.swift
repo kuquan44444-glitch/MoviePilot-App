@@ -426,7 +426,7 @@ struct DanmakuManualMatchSheetView: View {
     do {
       results = try await repository.search(keyword: q)
       if results.isEmpty {
-        errorMessage = "未搜索到匹配作品，请尝试简化剧名关键词"
+        errorMessage = L10n.text("未搜索到匹配作品，请尝试简化剧名关键词")
       }
     } catch {
       errorMessage = error.localizedDescription

@@ -112,7 +112,7 @@ export struct NativePasskeySettingsSheet {
     if (!this.isCurrentSession() || this.busy || !this.canConfirmInstance()) { return; }
     this.getUIContext().showAlertDialog({
       title: harmonyText(this.locale, this.getUIContext(), '启用当前地址'),
-      message: '确认允许通过以下地址使用通行密钥登录当前实例：\n' + MoviePilotRepository.shared().baseUrl,
+      message: harmonyText(this.locale, this.getUIContext(), '确认允许通过以下地址使用通行密钥登录当前实例：\n') + MoviePilotRepository.shared().baseUrl,
       primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '取消'), action: () => {} },
       secondaryButton: { value: harmonyText(this.locale, this.getUIContext(), '启用'), action: () => { this.enableInstance(); } }
     });
@@ -196,7 +196,7 @@ export struct NativePasskeySettingsSheet {
               HarmonyFormInputRow({
                 label: harmonyText(this.locale, this.getUIContext(), '密钥名称'),
                 value: this.name,
-                placeholder: '如：HarmonyOS 设备',
+                placeholder: harmonyText(this.locale, this.getUIContext(), '如：HarmonyOS 设备'),
                 enabledInput: !this.busy,
                 onChange: (value: string) => { this.name = value.slice(0, 100); }
               })
@@ -227,7 +227,7 @@ export struct NativePasskeySettingsSheet {
           }, (key: NativePasskeyInfo) => key.id.toString())
           if (this.deletingID > 0) {
             Column({ space: 8 }) {
-              HarmonyFormSectionHeader({ title: '确认删除通行密钥' })
+              HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '确认删除通行密钥') })
               CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
                 Column() {
                   Text(harmonyText(this.locale, this.getUIContext(), '确认后仅删除当前实例中的记录，系统密码管理器中的密钥可另行移除。'))

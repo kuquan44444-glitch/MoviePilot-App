@@ -57,8 +57,8 @@ internal fun NativePluginChart(props: JsonObject) {
             when {
                 spec.kind == NativePluginChartKind.UNSUPPORTED -> Unit
                 spec.dataState == NativePluginChartDataState.NO_DATA -> Text(moviePilotText("暂无图表数据"), color = colors.textMuted, fontSize = 13.sp)
-                spec.dataState == NativePluginChartDataState.ALL_ZERO -> Text("数据均为 0", color = colors.textMuted, fontSize = 13.sp)
-                spec.pointCountExceeded -> Text("点数过多，已停止绘图；请展开查看完整数据明细。", color = colors.textMuted, fontSize = 13.sp)
+                spec.dataState == NativePluginChartDataState.ALL_ZERO -> Text(moviePilotText("数据均为 0"), color = colors.textMuted, fontSize = 13.sp)
+                spec.pointCountExceeded -> Text(moviePilotText("点数过多，已停止绘图；请展开查看完整数据明细。"), color = colors.textMuted, fontSize = 13.sp)
                 isCircular -> CircularChart(spec, modifier = Modifier.fillMaxWidth().height(spec.heightDp.coerceAtMost(320f).dp))
                 else -> CartesianChart(spec, modifier = Modifier.fillMaxWidth().height(spec.heightDp.dp))
             }
@@ -81,7 +81,7 @@ internal fun NativePluginChart(props: JsonObject) {
                     .padding(vertical = 4.dp),
             )
             if (detailsExpanded) {
-                if (chartValues.isEmpty()) Text("无数值", color = colors.textMuted, fontSize = 12.sp)
+                if (chartValues.isEmpty()) Text(moviePilotText("无数值"), color = colors.textMuted, fontSize = 12.sp)
                 else Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     chartValues.forEach { Text(it, color = colors.textSecondary, fontSize = 12.sp) }
                 }

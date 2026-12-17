@@ -33,13 +33,13 @@ public struct PluginDevicePickerOptions: Equatable, Sendable {
       ? ["requestId", "source", "mediaType", "multiple", "maxCount", "includeBase64"]
       : ["requestId", "accept", "multiple", "includeBase64"]
     guard Set(payload.keys).isSubset(of: allowed) else {
-      throw PluginDevicePickerFailure("INVALID_REQUEST", 400, "选择器包含未知参数")
+      throw PluginDevicePickerFailure("INVALID_REQUEST", 400, L10n.text("选择器包含未知参数"))
     }
     if let metadata = payload["requestId"] {
       guard let value = metadata as? String, !value.isEmpty, value.utf8.count <= 128,
         value.utf8.allSatisfy({ (33...126).contains($0) }), value == requestID
       else {
-        throw PluginDevicePickerFailure("INVALID_REQUEST", 400, "选择器请求标识不匹配")
+        throw PluginDevicePickerFailure("INVALID_REQUEST", 400, L10n.text("选择器请求标识不匹配"))
       }
     }
     self.isMedia = isMedia
@@ -53,21 +53,21 @@ public struct PluginDevicePickerOptions: Equatable, Sendable {
       guard let value = raw as? NSNumber, CFGetTypeID(value) != CFBooleanGetTypeID(),
         value.doubleValue.isFinite, value.doubleValue.rounded(.towardZero) == value.doubleValue,
         (1...20).contains(value.doubleValue)
-      else { throw PluginDevicePickerFailure("INVALID_REQUEST", 400, "maxCount 必须为 1 至 20 的整数") }
+      else { throw PluginDevicePickerFailure("INVALID_REQUEST", 400, L10n.text("maxCount 必须为 1 至 20 的整数")) }
       maxCount = multiple ? value.intValue : 1
     } else {
       maxCount = isMedia ? (multiple ? 9 : 1) : (multiple ? nil : 1)
     }
     if let raw = payload["accept"] {
       guard let items = raw as? [String] else {
-        throw PluginDevicePickerFailure("INVALID_REQUEST", 400, "accept 必须为字符串数组")
+        throw PluginDevicePickerFailure("INVALID_REQUEST", 400, L10n.text("accept 必须为字符串数组"))
       }
       accept = try items.map { item in
         let value = item.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         let pattern =
           #"^(\.[a-z0-9][a-z0-9._+\-]*|\*/\*|[a-z0-9!#$%&'+.^_`|~\-]+/(?:\*|[a-z0-9!#$%&'+.^_`|~\-]+))$"#
         guard value.range(of: pattern, options: .regularExpression) != nil else {
-          throw PluginDevicePickerFailure("INVALID_REQUEST", 400, "accept 必须为 MIME、MIME 通配符或扩展名")
+          throw PluginDevicePickerFailure("INVALID_REQUEST", 400, L10n.text("accept 必须为 MIME、MIME 通配符或扩展名"))
         }
         return value
       }
@@ -113,10 +113,10 @@ public struct PluginDevicePickerOptions: Equatable, Sendable {
   public func validate(name: String, mimeType: String) throws {
     let actual = mimeType.lowercased()
     if isMedia && !(actual.hasPrefix("image/") || actual.hasPrefix("video/")) {
-      throw PluginDevicePickerFailure("TYPE_MISMATCH", 400, "选择结果不是可识别的图片或视频")
+      throw PluginDevicePickerFailure("TYPE_MISMATCH", 400, L10n.text("选择结果不是可识别的图片或视频"))
     }
     if isMedia && mediaType != "any" && !actual.hasPrefix("\(mediaType)/") {
-      throw PluginDevicePickerFailure("TYPE_MISMATCH", 400, "选择结果不符合媒体类型")
+      throw PluginDevicePickerFailure("TYPE_MISMATCH", 400, L10n.text("选择结果不符合媒体类型"))
     }
     let ext = (name as NSString).pathExtension.lowercased()
     if let extensionType = UTType(filenameExtension: ext),
@@ -124,7 +124,7 @@ public struct PluginDevicePickerOptions: Equatable, Sendable {
       actual != "application/octet-stream",
       !extensionType.conforms(to: actualType), !actualType.conforms(to: extensionType)
     {
-      throw PluginDevicePickerFailure("TYPE_MISMATCH", 400, "文件名称与系统报告的类型不一致")
+      throw PluginDevicePickerFailure("TYPE_MISMATCH", 400, L10n.text("文件名称与系统报告的类型不一致"))
     }
     guard
       accept.isEmpty
@@ -134,7 +134,7 @@ public struct PluginDevicePickerOptions: Equatable, Sendable {
           if filter.hasSuffix("/*") { return actual.hasPrefix(String(filter.dropLast())) }
           return actual == filter
         })
-    else { throw PluginDevicePickerFailure("TYPE_MISMATCH", 400, "选择结果不符合 accept 过滤条件") }
+    else { throw PluginDevicePickerFailure("TYPE_MISMATCH", 400, L10n.text("选择结果不符合 accept 过滤条件")) }
   }
 
   /// 相机模式来自请求本身；不能把 video/any 静默转成只拍图片。
@@ -144,7 +144,7 @@ public struct PluginDevicePickerOptions: Equatable, Sendable {
       ? [UTType.image.identifier, UTType.movie.identifier]
       : [mediaType == "video" ? UTType.movie.identifier : UTType.image.identifier]
     guard requested.allSatisfy(available.contains) else {
-      throw PluginDevicePickerFailure("UNSUPPORTED_PARAMETER", 400, "相机不支持请求的拍摄类型")
+      throw PluginDevicePickerFailure("UNSUPPORTED_PARAMETER", 400, L10n.text("相机不支持请求的拍摄类型"))
     }
     return requested
   }
@@ -236,7 +236,7 @@ public enum PluginDevicePickerReader {
         name: name, mimeType: mimeType, sizeBytes: sizeBytes, base64: nil)
     }
     guard sizeBytes <= maxBase64Bytes else {
-      throw PluginDevicePickerFailure("FILE_TOO_LARGE", 413, "所选文件超过 15 MiB，可使用元数据模式")
+      throw PluginDevicePickerFailure("FILE_TOO_LARGE", 413, L10n.text("所选文件超过 15 MiB，可使用元数据模式"))
     }
     do {
       let stream = try open()
@@ -248,11 +248,11 @@ public enum PluginDevicePickerReader {
         if chunk.isEmpty { break }
         bytes.append(chunk)
         guard bytes.count <= maxBase64Bytes else {
-          throw PluginDevicePickerFailure("FILE_TOO_LARGE", 413, "所选文件超过 15 MiB")
+          throw PluginDevicePickerFailure("FILE_TOO_LARGE", 413, L10n.text("所选文件超过 15 MiB"))
         }
       }
       guard bytes.count == sizeBytes else {
-        throw PluginDevicePickerFailure("READ_FAILED", 500, "文件大小在读取期间变化或内容不完整")
+        throw PluginDevicePickerFailure("READ_FAILED", 500, L10n.text("文件大小在读取期间变化或内容不完整"))
       }
       closed = true
       try stream.close()
@@ -268,9 +268,9 @@ public enum PluginDevicePickerReader {
   public static func requireCamera(available: Bool, requestPermission: () async -> Bool)
     async throws
   {
-    guard available else { throw PluginDevicePickerFailure("UNSUPPORTED", 400, "当前设备不支持相机拍摄") }
+    guard available else { throw PluginDevicePickerFailure("UNSUPPORTED", 400, L10n.text("当前设备不支持相机拍摄")) }
     guard await requestPermission() else {
-      throw PluginDevicePickerFailure("PERMISSION_DENIED", 403, "未获得相机权限")
+      throw PluginDevicePickerFailure("PERMISSION_DENIED", 403, L10n.text("未获得相机权限"))
     }
   }
 
@@ -282,11 +282,11 @@ public enum PluginDevicePickerReader {
     if let failure { throw failure }
     if cancelled {
       guard files.isEmpty else {
-        throw PluginDevicePickerFailure("PICKER_FAILED", 500, "取消事件包含矛盾的文件结果")
+        throw PluginDevicePickerFailure("PICKER_FAILED", 500, L10n.text("取消事件包含矛盾的文件结果"))
       }
       return ["cancelled": true, "files": []]
     }
-    guard !files.isEmpty else { throw PluginDevicePickerFailure("READ_FAILED", 500, "系统没有返回所选文件") }
+    guard !files.isEmpty else { throw PluginDevicePickerFailure("READ_FAILED", 500, L10n.text("系统没有返回所选文件")) }
     return ["cancelled": false, "files": files.map(\.bridgePayload)]
   }
 
@@ -340,7 +340,7 @@ public final class PluginDevicePickerCoordinator: @unchecked Sendable {
     lock.lock()
     defer { lock.unlock() }
     guard pending == nil else {
-      throw PluginDevicePickerFailure("PICKER_BUSY", 409, "已有打开的媒体或文件选择器")
+      throw PluginDevicePickerFailure("PICKER_BUSY", 409, L10n.text("已有打开的媒体或文件选择器"))
     }
     let token = Token(id: UUID(), requestID: requestID, options: options)
     pending = token

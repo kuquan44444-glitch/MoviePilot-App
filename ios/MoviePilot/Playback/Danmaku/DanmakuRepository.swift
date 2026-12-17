@@ -206,7 +206,7 @@ final class DanmakuRepository {
       if let composed = comps.url { url = composed }
     }
     guard address.contains(url) else {
-      throw DanmakuRepositoryError.message("请求地址超出当前实例范围")
+      throw DanmakuRepositoryError.message(L10n.text("请求地址超出当前实例范围"))
     }
     return url
   }
@@ -262,7 +262,7 @@ final class DanmakuRepository {
       throw DanmakuRepositoryError.unauthorized
     }
     if http.statusCode == 404 {
-      throw DanmakuRepositoryError.message("当前后端版本暂不支持弹幕服务，请先升级 MoviePilot 后端")
+      throw DanmakuRepositoryError.message(L10n.text("当前后端版本暂不支持弹幕服务，请先升级 MoviePilot 后端"))
     }
     guard (200..<300).contains(http.statusCode) else {
       throw DanmakuRepositoryError.message(parseError(data, fallback: fallbackError))

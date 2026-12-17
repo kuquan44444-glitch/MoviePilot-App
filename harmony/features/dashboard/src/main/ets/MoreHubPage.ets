@@ -116,7 +116,7 @@ export struct HarmonyMoreHubPage {
       radius: 22
     })
     .hoverEffect(HoverEffect.Highlight)
-    .accessibilityText('站点资源，多站检索')
+    .accessibilityText(harmonyText(this.locale, this.getUIContext(), '站点资源，多站检索'))
     .onClick(() => this.onSelectRoute('resources'))
   }
 

@@ -288,7 +288,7 @@ fun ServerUpdateScreen(
 
     ExpressiveTintedScaffold(
         title = moviePilotText("服务器更新"),
-        subtitle = "状态由服务端检查",
+        subtitle = moviePilotText("状态由服务端检查"),
         onBack = onBack,
     ) {
         LazyColumn(
@@ -461,23 +461,23 @@ private fun UnifiedServerUpdateCard(
                 Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
                     val appCurrent = app?.currentVersion?.takeIf { it.isNotBlank() } ?: status.currentVersion
                     VersionRow(
-                        label = "主程序后端",
+                        label = moviePilotText("主程序后端"),
                         value = versionArrow(appCurrent, app?.version),
                         highlighted = hasVersionUpgrade(appCurrent, app?.version),
                     )
                     VersionRow(
-                        label = "配套前端",
+                        label = moviePilotText("配套前端"),
                         value = app?.frontendVersion?.takeIf { it.isNotBlank() } ?: "随主程序",
                         highlighted = !app?.frontendVersion.isNullOrBlank(),
                     )
                     if (resourceSearchEnabled) {
                         VersionRow(
-                            label = "认证资源",
+                            label = moviePilotText("认证资源"),
                             value = versionArrow(resources?.currentAuthVersion, resources?.authVersion),
                             highlighted = hasVersionUpgrade(resources?.currentAuthVersion, resources?.authVersion),
                         )
                         VersionRow(
-                            label = "索引资源",
+                            label = moviePilotText("索引资源"),
                             value = versionArrow(resources?.currentIndexerVersion, resources?.indexerVersion),
                             highlighted = hasVersionUpgrade(resources?.currentIndexerVersion, resources?.indexerVersion),
                         )

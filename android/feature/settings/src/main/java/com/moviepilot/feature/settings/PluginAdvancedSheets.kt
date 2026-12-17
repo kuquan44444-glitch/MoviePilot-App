@@ -71,7 +71,7 @@ internal fun PluginRuntimeCapabilitiesSheet(
     PluginAdvancedReadSheet(
         title = moviePilotText("运行能力"),
         plugin = plugin,
-        description = "仅列出插件公开注册的安全元数据，不显示调用参数、凭据或原始响应，也不会执行命令或动作。",
+        description = moviePilotText("仅列出插件公开注册的安全元数据，不显示调用参数、凭据或原始响应，也不会执行命令或动作。"),
         session = session,
         reader = reader,
         onDismiss = onDismiss,
@@ -123,7 +123,7 @@ internal fun PluginDataSummarySheet(
     PluginAdvancedReadSheet(
         title = moviePilotText("数据摘要"),
         plugin = plugin,
-        description = "只读诊断：仅获取键名、类型和大小，不获取或展示持久化数据的实际值。敏感键仅作标记。",
+        description = moviePilotText("只读诊断：仅获取键名、类型和大小，不获取或展示持久化数据的实际值。敏感键仅作标记。"),
         session = session,
         reader = reader,
         onDismiss = onDismiss,
@@ -183,7 +183,7 @@ internal fun PluginInstanceManagementSheet(
                     session.close(); onDismiss()
                 }
                 Text("源插件：$sourceId", style = MaterialTheme.typography.bodySmall)
-                Text("本体与在册分身各自独立设置，修改立即生效。注册启停与插件业务配置启用是两件事。", style = MaterialTheme.typography.bodyMedium)
+                Text(moviePilotText("本体与在册分身各自独立设置，修改立即生效。注册启停与插件业务配置启用是两件事。"), style = MaterialTheme.typography.bodyMedium)
             }
             if (!session.canWrite) item { PluginAdvancedNotice("当前账号不是管理员，仅可查看实例信息。") }
             if (state.loading) item { CircularProgressIndicator() }
@@ -209,7 +209,7 @@ internal fun PluginInstanceManagementSheet(
                     canWrite = session.canWrite,
                 )
             }
-            item { Text("同一插件最多有一个默认调用目标；本体不可在此停用。停用分身可在本面板重新启用；旧版后端若未列出停用实例，也可从“分身”入口恢复。", style = MaterialTheme.typography.bodySmall) }
+            item { Text(moviePilotText("同一插件最多有一个默认调用目标；本体不可在此停用。停用分身可在本面板重新启用；旧版后端若未列出停用实例，也可从“分身”入口恢复。"), style = MaterialTheme.typography.bodySmall) }
         }
     }
 }
@@ -659,7 +659,7 @@ private fun PluginAdvancedInstanceCard(
             )
             Text(row.instanceId, style = MaterialTheme.typography.bodySmall)
             if (!row.enabledStateKnown) {
-                Text("启用状态未知，请刷新。为避免误操作，该实例暂不开放写操作。", style = MaterialTheme.typography.bodyMedium)
+                Text(moviePilotText("启用状态未知，请刷新。为避免误操作，该实例暂不开放写操作。"), style = MaterialTheme.typography.bodyMedium)
             } else if (row.isEnabled) {
                 Text(
                     listOfNotNull(
@@ -674,17 +674,17 @@ private fun PluginAdvancedInstanceCard(
                         enabled = enabled && state.canEditDefault,
                         onClick = { state.toggleDefault(row) },
                     ) { Text(if (row.isDefaultTarget) "取消默认调用目标" else "设为默认调用目标") }
-                    OutlinedButton(enabled = enabled, onClick = { state.openEditor(row) }) { Text("日志等级") }
-                    if (!row.isHost) TextButton(enabled = enabled, onClick = { state.confirmDisable(row) }) { Text("停用分身") }
+                    OutlinedButton(enabled = enabled, onClick = { state.openEditor(row) }) { Text(moviePilotText("日志等级")) }
+                    if (!row.isHost) TextButton(enabled = enabled, onClick = { state.confirmDisable(row) }) { Text(moviePilotText("停用分身")) }
                 }
             } else {
-                Text("参数与展示信息仍保留；默认目标和日志覆盖已清除。", style = MaterialTheme.typography.bodyMedium)
-                if (!row.isHost) OutlinedButton(enabled = enabled && state.canEnable(row), onClick = { state.enable(row) }) { Text("重新启用此分身") }
-                else Text("本体启停请在网页版管理。", style = MaterialTheme.typography.bodySmall)
+                Text(moviePilotText("参数与展示信息仍保留；默认目标和日志覆盖已清除。"), style = MaterialTheme.typography.bodyMedium)
+                if (!row.isHost) OutlinedButton(enabled = enabled && state.canEnable(row), onClick = { state.enable(row) }) { Text(moviePilotText("重新启用此分身")) }
+                else Text(moviePilotText("本体启停请在网页版管理。"), style = MaterialTheme.typography.bodySmall)
             }
             if (state.editingId == row.instanceId && row.enabledStateKnown && row.isEnabled) {
                 HorizontalDivider()
-                Text("日志等级覆盖", style = MaterialTheme.typography.titleSmall)
+                Text(moviePilotText("日志等级覆盖"), style = MaterialTheme.typography.titleSmall)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     pluginAdvancedLogLevels.forEach { option ->
                         FilterChip(
@@ -699,7 +699,7 @@ private fun PluginAdvancedInstanceCard(
                     footer = "按设备时区 ${ZoneId.systemDefault().id} 输入；留空表示不过期。提交时自动附带时区，夏令时重复或不存在的时间不接受。",
                 ) {
                     NativeFormInputRow(
-                        label = "可选失效时间",
+                        label = moviePilotText("可选失效时间"),
                         value = state.expiry,
                         onValueChange = { state.expiry = it.take(32) },
                         placeholder = "2026-12-31 23:59",
@@ -709,21 +709,21 @@ private fun PluginAdvancedInstanceCard(
                     )
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(enabled = enabled, onClick = { state.saveLevel(row) }) { Text("保存覆盖") }
-                    if (row.configuredLevel != null) TextButton(enabled = enabled, onClick = { state.clearLevel(row) }) { Text("清除覆盖") }
+                    Button(enabled = enabled, onClick = { state.saveLevel(row) }) { Text(moviePilotText("保存覆盖")) }
+                    if (row.configuredLevel != null) TextButton(enabled = enabled, onClick = { state.clearLevel(row) }) { Text(moviePilotText("清除覆盖")) }
                     TextButton(enabled = !state.busy, onClick = state::closeEditor) { Text(moviePilotText("取消")) }
                 }
             }
             if (state.confirmingId == row.instanceId && !row.isHost && row.enabledStateKnown && row.isEnabled) {
                 HorizontalDivider()
                 Text("确认停用“${row.displayName.ifBlank { row.instanceId }}”？", style = MaterialTheme.typography.titleSmall)
-                Text("停用不是删除：业务参数与展示信息原样保留，重新启用即可恢复。默认调用目标置位与日志等级覆盖会清除，重新启用也不会自动恢复。", style = MaterialTheme.typography.bodyMedium)
-                Text("停用后它会离开在册清单；本次面板内保留一行便于撤销。", style = MaterialTheme.typography.bodySmall)
+                Text(moviePilotText("停用不是删除：业务参数与展示信息原样保留，重新启用即可恢复。默认调用目标置位与日志等级覆盖会清除，重新启用也不会自动恢复。"), style = MaterialTheme.typography.bodyMedium)
+                Text(moviePilotText("停用后它会离开在册清单；本次面板内保留一行便于撤销。"), style = MaterialTheme.typography.bodySmall)
                 if (row.isDefaultTarget) {
-                    Text("此分身是默认调用目标；停用仍保留分身登记，重新设置默认目标前，未指定实例的调用会失败。", color = MaterialTheme.colorScheme.error)
+                    Text(moviePilotText("此分身是默认调用目标；停用仍保留分身登记，重新设置默认目标前，未指定实例的调用会失败。"), color = MaterialTheme.colorScheme.error)
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(enabled = enabled, onClick = { state.disable(row) }) { Text("确认停用") }
+                    Button(enabled = enabled, onClick = { state.disable(row) }) { Text(moviePilotText("确认停用")) }
                     TextButton(enabled = !state.busy, onClick = state::cancelDisable) { Text(moviePilotText("取消")) }
                 }
             }

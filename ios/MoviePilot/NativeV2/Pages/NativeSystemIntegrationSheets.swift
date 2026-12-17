@@ -44,7 +44,7 @@ struct NativeNotificationSettingsSheet: View {
             CinematicPanel(padding: 16) {
               VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                  Label("APNs 系统推送", systemImage: "bell.badge.fill")
+                  Label(L10n.text("APNs 系统推送"), systemImage: "bell.badge.fill")
                     .font(.headline)
                     .foregroundStyle(.primary)
                   Spacer()
@@ -61,7 +61,7 @@ struct NativeNotificationSettingsSheet: View {
                       .background { Capsule().fill(.primary.opacity(0.10)) }
                   }
                 }
-                Text("通过 Apple APNs 接收推送通知。开启时会自动申请系统权限，并将本机 APNs 设备令牌注册到后端 AppPush 渠道。")
+                Text(L10n.text("通过 Apple APNs 接收推送通知。开启时会自动申请系统权限，并将本机 APNs 设备令牌注册到后端 AppPush 渠道。"))
                   .font(.caption)
                   .foregroundStyle(.secondary)
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -94,7 +94,7 @@ struct NativeNotificationSettingsSheet: View {
 
             if NotificationService.shared.environment == nil {
               CinematicPanel(padding: 14) {
-                Text("当前安装包签名未启用 APNs 推送能力，请使用支持推送能力的证书重新签名后开启。")
+                Text(L10n.text("当前安装包签名未启用 APNs 推送能力，请使用支持推送能力的证书重新签名后开启。"))
                   .font(.caption)
                   .foregroundStyle(.primary.opacity(0.76))
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -131,7 +131,7 @@ struct NativeNotificationSettingsSheet: View {
                       UIApplication.shared.open(url)
                     }
                   } label: {
-                    Text("前往系统设置开启通知")
+                    Text(L10n.text("前往系统设置开启通知"))
                       .font(.subheadline.weight(.semibold))
                       .foregroundStyle(.primary)
                       .frame(maxWidth: .infinity, minHeight: 44)
@@ -157,7 +157,7 @@ struct NativeNotificationSettingsSheet: View {
                   Button(role: .destructive) {
                     Task { await disablePush() }
                   } label: {
-                    Text("关闭本机推送")
+                    Text(L10n.text("关闭本机推送"))
                       .font(.subheadline.weight(.semibold))
                       .foregroundStyle(Color(red: 1.0, green: 0.58, blue: 0.60))
                       .frame(maxWidth: .infinity, minHeight: 44)
@@ -177,7 +177,7 @@ struct NativeNotificationSettingsSheet: View {
         }
         .accessibilityIdentifier("native-notification-settings-scroll")
       }
-      .navigationTitle("系统推送通知")
+      .navigationTitle(L10n.text("系统推送通知"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -311,10 +311,10 @@ struct NativeWidgetSettingsSheet: View {
             if !WidgetFeature.isEnabled {
               CinematicPanel(padding: 16) {
                 VStack(alignment: .leading, spacing: 8) {
-                  Label("当前构建未启用小组件扩展", systemImage: "square.grid.2x2")
+                  Label(L10n.text("当前构建未启用小组件扩展"), systemImage: "square.grid.2x2")
                     .font(.headline)
                     .foregroundStyle(.primary)
-                  Text("需在 iOS 17+ 且开启 App Group 共享容器的构建中使用桌面小组件。")
+                  Text(L10n.text("需在 iOS 17+ 且开启 App Group 共享容器的构建中使用桌面小组件。"))
                     .font(.caption)
                     .foregroundStyle(.primary.opacity(0.70))
                 }
@@ -365,7 +365,7 @@ struct NativeWidgetSettingsSheet: View {
                       .padding(.vertical, 3)
                       .background { Capsule().fill(.primary.opacity(0.10)) }
                   }
-                  Text("小组件使用独立 30 天只读凭据，不接触主登录令牌，退出登录时自动撤销。")
+                  Text(L10n.text("小组件使用独立 30 天只读凭据，不接触主登录令牌，退出登录时自动撤销。"))
                     .font(.caption)
                     .foregroundStyle(.primary.opacity(0.68))
 
@@ -375,7 +375,7 @@ struct NativeWidgetSettingsSheet: View {
                       .font(.subheadline)
                       .foregroundStyle(.primary)
                       .layoutPriority(1)
-                    TextField("本机小组件显示名称", text: $profileName)
+                    TextField(L10n.text("本机小组件显示名称"), text: $profileName)
                       .textFieldStyle(.plain)
                       .font(.subheadline)
                       .foregroundStyle(.primary)
@@ -425,7 +425,7 @@ struct NativeWidgetSettingsSheet: View {
                     Button {
                       Task { await refreshSnapshot(profile) }
                     } label: {
-                      Text("立即刷新快照")
+                      Text(L10n.text("立即刷新快照"))
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.primary)
                         .frame(maxWidth: .infinity, minHeight: 44)
@@ -438,7 +438,7 @@ struct NativeWidgetSettingsSheet: View {
                   Button(role: .destructive) {
                     Task { await disableWidgets() }
                   } label: {
-                    Text("停用并撤销本机小组件")
+                    Text(L10n.text("停用并撤销本机小组件"))
                       .font(.subheadline.weight(.semibold))
                       .foregroundStyle(Color(red: 1.0, green: 0.58, blue: 0.60))
                       .frame(maxWidth: .infinity, minHeight: 44)
@@ -452,7 +452,7 @@ struct NativeWidgetSettingsSheet: View {
             } else {
               CinematicPanel(padding: 16) {
                 VStack(spacing: 10) {
-                  Text("暂时无法读取小组件配置").font(.headline)
+                  Text(L10n.text("暂时无法读取小组件配置")).font(.headline)
                   Button(L10n.text("重试")) { Task { await load() } }
                 }
                 .frame(maxWidth: .infinity, minHeight: 120)

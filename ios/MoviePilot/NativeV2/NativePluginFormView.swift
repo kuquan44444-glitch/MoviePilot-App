@@ -157,7 +157,7 @@ struct NativePluginFormView: View {
                 if hasUnsupported {
                   CinematicFormDivider()
                   CinematicFormRow(symbol: "rectangle.portrait.and.arrow.right") {
-                    Button("打开兼容配置弹窗") {
+                    Button(L10n.text("打开兼容配置弹窗")) {
                       dismissAfterVueSheet = false
                       showsVueSheet = true
                     }
@@ -558,7 +558,7 @@ private struct NativePluginControlView: View {
         .buttonStyle(.plain)
         .disabled(api == nil)
         if webOnly {
-          Text("此快捷操作需在 Web 端使用").font(.caption2).foregroundStyle(.secondary)
+          Text(L10n.text("此快捷操作需在 Web 端使用")).font(.caption2).foregroundStyle(.secondary)
         }
       }
 
@@ -1104,7 +1104,7 @@ private struct ConditionalSearchableModifier: ViewModifier {
 
   func body(content: Content) -> some View {
     if enabled {
-      content.searchable(text: $text, prompt: "搜索选项")
+      content.searchable(text: $text, prompt: L10n.text("搜索选项"))
     } else {
       content
     }

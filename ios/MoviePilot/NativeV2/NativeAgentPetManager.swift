@@ -591,7 +591,7 @@ struct NativeAgentPetPickerSheet: View {
 
               petOptionCard(
                 title: L10n.text("内置机器人"),
-                subtitle: "原生矢量绘制，支持贴边探头、呼吸眨眼与 16 种动作，零额外内存占用",
+                subtitle: L10n.text("原生矢量绘制，支持贴边探头、呼吸眨眼与 16 种动作，零额外内存占用"),
                 badge: "原生",
                 isSelected: draftSelection == .builtin
                   || (draftSelection == .followDefault && petStore.adminDefaultPetID.isEmpty),
@@ -644,7 +644,7 @@ struct NativeAgentPetPickerSheet: View {
             if petStore.isLoading && petStore.declarations.isEmpty {
               HStack(spacing: 10) {
                 ProgressView().tint(appearance.accentColor)
-                Text("正在读取已安装插件形象…")
+                Text(L10n.text("正在读取已安装插件形象…"))
                   .font(.subheadline)
                   .foregroundStyle(.secondary)
               }
@@ -653,9 +653,9 @@ struct NativeAgentPetPickerSheet: View {
             } else if petStore.declarations.isEmpty {
               CinematicPanel {
                 VStack(alignment: .leading, spacing: 6) {
-                  Text("暂无可用的插件助手形象")
+                  Text(L10n.text("暂无可用的插件助手形象"))
                     .font(.subheadline.weight(.semibold))
-                  Text("安装并启用支持助手形象的 Vue 插件（如「助手形象 / AgentPets」）后，即可在 APP 全界面直接运行。")
+                  Text(L10n.text("安装并启用支持助手形象的 Vue 插件（如「助手形象 / AgentPets」）后，即可在 APP 全界面直接运行。"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 }

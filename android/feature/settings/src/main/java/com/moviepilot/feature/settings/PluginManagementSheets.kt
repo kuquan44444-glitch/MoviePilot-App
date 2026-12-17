@@ -223,14 +223,14 @@ private fun PluginCloneSheet(
                     TextButton(onClick = onDismiss) { Text(moviePilotText("关闭")) }
                 }
             } else {
-                item { Text("新建独立配置的插件实例；后缀留空由服务端分配。指定已停用实例的后缀可恢复该实例。", color = colors.textSecondary, fontSize = 13.sp) }
-                if (!canManage) item { Text("仅管理员可创建或恢复分身。", color = colors.warning) }
+                item { Text(moviePilotText("新建独立配置的插件实例；后缀留空由服务端分配。指定已停用实例的后缀可恢复该实例。"), color = colors.textSecondary, fontSize = 13.sp) }
+                if (!canManage) item { Text(moviePilotText("仅管理员可创建或恢复分身。"), color = colors.warning) }
                 if (loading) item { LinearProgressIndicator(modifier = Modifier.fillMaxWidth()) }
                 if (loadError != null) item {
                     Text("${loadError}。仍可新建；若填写旧后缀，默认保留已有配置。", color = colors.warning, fontSize = 12.sp)
-                    TextButton(enabled = !busy && !loading, onClick = { scope.launch { loadRestorable() } }) { Text("重新读取可恢复实例") }
+                    TextButton(enabled = !busy && !loading, onClick = { scope.launch { loadRestorable() } }) { Text(moviePilotText("重新读取可恢复实例")) }
                 }
-                if (restorable.isNotEmpty()) item { Text("可恢复实例", fontWeight = FontWeight.Bold, color = colors.textPrimary) }
+                if (restorable.isNotEmpty()) item { Text(moviePilotText("可恢复实例"), fontWeight = FontWeight.Bold, color = colors.textPrimary) }
                 items(restorable, key = { it.instanceId }) { target ->
                     TextButton(enabled = !busy, onClick = { suffix = target.suffix; fieldErrors = fieldErrors - "suffix"; error = null }) {
                         Text("${target.pluginName ?: target.instanceId} · ${target.suffix}")
@@ -238,14 +238,14 @@ private fun PluginCloneSheet(
                 }
                 item {
                     NativeFormSection(
-                        title = "分身信息",
-                        footer = "后缀仅支持英文字母或数字，最多 20 个字符；图标留空时使用源插件图标。",
+                        title = moviePilotText("分身信息"),
+                        footer = moviePilotText("后缀仅支持英文字母或数字，最多 20 个字符；图标留空时使用源插件图标。"),
                     ) {
                         NativeFormInputRow(
-                            label = "后缀（可留空）",
+                            label = moviePilotText("后缀（可留空）"),
                             value = suffix,
                             onValueChange = { suffix = it; fieldErrors = fieldErrors - "suffix"; error = null },
-                            placeholder = "留空自动分配",
+                            placeholder = moviePilotText("留空自动分配"),
                             errorText = suffixError,
                             enabled = !busy,
                         )
@@ -254,7 +254,7 @@ private fun PluginCloneSheet(
                             label = moviePilotText("分身名称"),
                             value = name,
                             onValueChange = { name = it; fieldErrors = fieldErrors - "name" },
-                            placeholder = "输入分身名称",
+                            placeholder = moviePilotText("输入分身名称"),
                             errorText = fieldErrors["name"]?.joinToString("；"),
                             enabled = !busy,
                         )
@@ -269,10 +269,10 @@ private fun PluginCloneSheet(
                         )
                         NativeFormDivider()
                         NativeFormInputRow(
-                            label = "图标",
+                            label = moviePilotText("图标"),
                             value = icon,
                             onValueChange = { icon = it; fieldErrors = fieldErrors - "icon" },
-                            placeholder = "留空使用源插件图标",
+                            placeholder = moviePilotText("留空使用源插件图标"),
                             errorText = fieldErrors["icon"]?.joinToString("；"),
                             enabled = !busy,
                         )
@@ -282,7 +282,7 @@ private fun PluginCloneSheet(
                     Text("将恢复：${matched.instanceId}", fontWeight = FontWeight.Bold, color = colors.accent)
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Checkbox(checked = restorePrevious, onCheckedChange = { restorePrevious = it }, enabled = !busy)
-                        Text("沿用该实例留存的业务配置；取消勾选将使用源插件重新建立配置。", color = colors.textSecondary, modifier = Modifier.weight(1f))
+                        Text(moviePilotText("沿用该实例留存的业务配置；取消勾选将使用源插件重新建立配置。"), color = colors.textSecondary, modifier = Modifier.weight(1f))
                     }
                 }
                 if (error != null) item { Text(error.orEmpty(), color = colors.danger) }

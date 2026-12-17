@@ -493,15 +493,15 @@ public enum CommunityMedalCatalog {
   public static func specialtyName(for specialty: String?) -> String? {
     guard let specialty else { return nil }
     switch specialty {
-    case "backend": return "主程序共建者"
-    case "frontend": return "界面共建者"
-    case "plugins": return "官方插件共建者"
-    case "performance": return "扩展共建者"
-    case "resources": return "资源共建者"
-    case "services": return "服务共建者"
-    case "website": return "官网共建者"
-    case "docs": return "文档共建者"
-    case "ecosystem": return "生态共建者"
+    case "backend": return L10n.text("主程序共建者")
+    case "frontend": return L10n.text("界面共建者")
+    case "plugins": return L10n.text("官方插件共建者")
+    case "performance": return L10n.text("扩展共建者")
+    case "resources": return L10n.text("资源共建者")
+    case "services": return L10n.text("服务共建者")
+    case "website": return L10n.text("官网共建者")
+    case "docs": return L10n.text("文档共建者")
+    case "ecosystem": return L10n.text("生态共建者")
     default: return nil
     }
   }
@@ -510,14 +510,14 @@ public enum CommunityMedalCatalog {
   public static func areaName(for area: String?) -> String? {
     guard let area else { return nil }
     switch area {
-    case "backend": return "主程序"
-    case "frontend": return "前端界面"
-    case "plugins": return "官方插件"
-    case "performance": return "Rust 扩展"
-    case "resources": return "构建与资源"
-    case "services": return "外围服务"
-    case "website": return "官方网站"
-    case "docs": return "社区文档"
+    case "backend": return L10n.text("主程序")
+    case "frontend": return L10n.text("前端界面")
+    case "plugins": return L10n.text("官方插件")
+    case "performance": return L10n.text("Rust 扩展")
+    case "resources": return L10n.text("构建与资源")
+    case "services": return L10n.text("外围服务")
+    case "website": return L10n.text("官方网站")
+    case "docs": return L10n.text("社区文档")
     default: return nil
     }
   }

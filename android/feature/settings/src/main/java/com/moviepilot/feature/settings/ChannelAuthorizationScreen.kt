@@ -146,7 +146,7 @@ fun ChannelAuthorizationScreen(
         } catch (error: CancellationException) {
             throw error
         } catch (error: Exception) {
-            snackbar?.showSnackbar(error.message ?: "加载渠道授权失败")
+            snackbar?.showSnackbar(error.message ?: moviePilotText("加载渠道授权失败"))
         } finally {
             isLoadingRecords = false
         }
@@ -195,7 +195,7 @@ fun ChannelAuthorizationScreen(
 
     ExpressiveTintedScaffold(
         title = moviePilotText("渠道授权"),
-        subtitle = "机器人 5 分钟绑定码与授权审批",
+        subtitle = moviePilotText("机器人 5 分钟绑定码与授权审批"),
         onBack = onBack,
         actions = {
             if (isAdmin) {
@@ -209,13 +209,13 @@ fun ChannelAuthorizationScreen(
                 )
                 ExpressiveHeaderActionButton(
                     icon = Icons.Rounded.Add,
-                    contentDescription = "直接添加渠道授权",
+                    contentDescription = moviePilotText("直接添加渠道授权"),
                     onClick = { showCreateSheet = true },
                 )
             }
             ExpressiveHeaderActionButton(
                 icon = Icons.Rounded.Refresh,
-                contentDescription = "刷新授权列表",
+                contentDescription = moviePilotText("刷新授权列表"),
                 onClick = { scope.launch { reloadRecords() } },
             )
         },
@@ -244,8 +244,8 @@ fun ChannelAuthorizationScreen(
                                 Icon(Icons.Rounded.Key, contentDescription = null, tint = colors.accent, modifier = Modifier.size(21.dp))
                             }
                             Column(modifier = Modifier.weight(1f)) {
-                                Text("5 分钟短效绑定授权码", color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                                Text("在机器人私聊中发送「绑定账号 授权码」即可关联当前 MoviePilot 账号", color = colors.textSecondary, fontSize = 12.sp)
+                                Text(moviePilotText("5 分钟短效绑定授权码"), color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                                Text(moviePilotText("在机器人私聊中发送「绑定账号 授权码」即可关联当前 MoviePilot 账号"), color = colors.textSecondary, fontSize = 12.sp)
                             }
                         }
 
@@ -298,7 +298,7 @@ fun ChannelAuthorizationScreen(
                                         },
                                     )
                                     NativeAdaptivePill(
-                                        title = "复制绑定指令",
+                                        title = moviePilotText("复制绑定指令"),
                                         selected = true,
                                         icon = Icons.Rounded.ContentCopy,
                                         onClick = {
@@ -374,7 +374,7 @@ fun ChannelAuthorizationScreen(
                                 keyword = it
                                 selectedIds = emptySet()
                             },
-                            placeholder = "搜索昵称、发送者 ID、关联账号或渠道…",
+                            placeholder = moviePilotText("搜索昵称、发送者 ID、关联账号或渠道…"),
                         )
                     }
                 }
@@ -415,25 +415,25 @@ fun ChannelAuthorizationScreen(
                                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                         if (statusFilter == "pending" || statusFilter == "all") {
                                             NativeAdaptivePill(
-                                                title = "批量通过",
+                                                title = moviePilotText("批量通过"),
                                                 selected = true,
                                                 onClick = { pendingBatchAction = "approve" to selectedRecords },
                                             )
                                             NativeAdaptivePill(
-                                                title = "批量拒绝",
+                                                title = moviePilotText("批量拒绝"),
                                                 selected = false,
                                                 onClick = { pendingBatchAction = "reject" to selectedRecords },
                                             )
                                         }
                                         if (statusFilter == "approved" || statusFilter == "all") {
                                             NativeAdaptivePill(
-                                                title = "批量停用",
+                                                title = moviePilotText("批量停用"),
                                                 selected = false,
                                                 onClick = { pendingBatchAction = "disable" to selectedRecords },
                                             )
                                         }
                                         NativeAdaptivePill(
-                                            title = "批量删除",
+                                            title = moviePilotText("批量删除"),
                                             selected = false,
                                             tint = colors.danger,
                                             onClick = { pendingBatchAction = "delete" to selectedRecords },
@@ -452,7 +452,7 @@ fun ChannelAuthorizationScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("渠道成员与审批记录", color = colors.textSecondary, fontSize = 13.sp)
+                    Text(moviePilotText("渠道成员与审批记录"), color = colors.textSecondary, fontSize = 13.sp)
                     if (isLoadingRecords && records.isEmpty()) {
                         ProvideSkeletonShimmer {
                             NativeSkeletonBlock(cornerRadius = 4.dp, role = SkeletonSurfaceRole.Bar, modifier = Modifier.size(width = 36.dp, height = 12.dp))
@@ -571,7 +571,7 @@ fun ChannelAuthorizationScreen(
                                         onClick = { editingMember = rec },
                                         modifier = Modifier.size(34.dp),
                                     ) {
-                                        Icon(Icons.Rounded.Edit, contentDescription = "编辑权限", tint = colors.accent, modifier = Modifier.size(18.dp))
+                                        Icon(Icons.Rounded.Edit, contentDescription = moviePilotText("编辑权限"), tint = colors.accent, modifier = Modifier.size(18.dp))
                                     }
                                     IconButton(
                                         onClick = { confirmHardDelete = rec },
@@ -675,7 +675,7 @@ fun ChannelAuthorizationScreen(
                             modifier = Modifier.clickable { confirmedApproved = !confirmedApproved },
                         ) {
                             Checkbox(checked = confirmedApproved, onCheckedChange = { confirmedApproved = it })
-                            Text("我确认永久删除此已授权成员", fontSize = 13.sp)
+                            Text(moviePilotText("我确认永久删除此已授权成员"), fontSize = 13.sp)
                         }
                     }
                 }
@@ -705,7 +705,7 @@ fun ChannelAuthorizationScreen(
                             }
                         }
                     },
-                ) { Text("永久删除", color = colors.danger) }
+                ) { Text(moviePilotText("永久删除"), color = colors.danger) }
             },
         )
     }
@@ -728,7 +728,7 @@ fun ChannelAuthorizationScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("将在同一事务中对已选中的 ${targets.size} 条渠道记录执行「$actionTitle」操作。")
                     if (action == "approve") {
-                        Text("批量通过授予普通成员权限：", fontSize = 12.5.sp, color = colors.textSecondary)
+                        Text(moviePilotText("批量通过授予普通成员权限："), fontSize = 12.5.sp, color = colors.textSecondary)
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             CHANNEL_INTERACTION_SCOPES.forEach { (sc, label) ->
                                 val sel = sc in approveScopes
@@ -746,7 +746,7 @@ fun ChannelAuthorizationScreen(
                             modifier = Modifier.clickable { confirmApproved = !confirmApproved },
                         ) {
                             Checkbox(checked = confirmApproved, onCheckedChange = { confirmApproved = it })
-                            Text("包含已授权成员，我确认永久删除", fontSize = 13.sp)
+                            Text(moviePilotText("包含已授权成员，我确认永久删除"), fontSize = 13.sp)
                         }
                     }
                 }

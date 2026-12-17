@@ -39,13 +39,14 @@ const DEFAULT_DIAL_RECT: MedalDialRect = {
  */
 @Component
 export struct HarmonyMedalTierNameplate {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @Prop tier: number = 1;
   @Prop isTiered: boolean = true;
   @Prop compact: boolean = false;
 
   private labelText(): string {
     if (!this.isTiered) {
-      return '荣耀';
+      return harmonyText(this.locale, this.getUIContext(), '荣耀');
     }
     switch (Math.max(1, Math.min(4, this.tier))) {
       case 1: return 'Tier 1';

@@ -170,7 +170,7 @@ final class NativeMediaPlaybackLauncher: ObservableObject {
           return L10n.text("所选分段已不可用，请刷新详情后重试。")
         }
       } else if partItemID != nil {
-        return "无法读取分段详情，请稍后重试。"
+        return L10n.text("无法读取分段详情，请稍后重试。")
       }
       let manifest = try await client.loadManifest(
         itemId: playID, server: server, mediaSourceId: selection?.mediaSourceID)
@@ -184,7 +184,7 @@ final class NativeMediaPlaybackLauncher: ObservableObject {
       session.handleExternalUnauthorized()
       return L10n.text("登录已过期，请重新登录。")
     } catch {
-      return "无法读取媒体服务器播放流，请确认影片仍在媒体库中并检查后台连接。"
+      return L10n.text("无法读取媒体服务器播放流，请确认影片仍在媒体库中并检查后台连接。")
     }
   }
 
@@ -265,7 +265,7 @@ final class NativeMediaPlaybackLauncher: ObservableObject {
     queueIndex: Int = 0
   ) async -> String? {
     let policy = await NativeGlobalUserPolicyStore.shared(for: session).ensureLoaded()
-    guard policy.isMusicEnabled else { return "当前服务器已关闭音乐功能。" }
+    guard policy.isMusicEnabled else { return L10n.text("当前服务器已关闭音乐功能。") }
     do {
       let auth = try session.playbackAuthorization()
       let client = MediaPlaybackClient(
@@ -280,7 +280,7 @@ final class NativeMediaPlaybackLauncher: ObservableObject {
       session.handleExternalUnauthorized()
       return L10n.text("登录已过期，请重新登录。")
     } catch {
-      return "当前曲目未在媒体服务器中匹配到可播放音频文件。"
+      return L10n.text("当前曲目未在媒体服务器中匹配到可播放音频文件。")
     }
   }
 
@@ -310,7 +310,7 @@ final class NativeMediaPlaybackLauncher: ObservableObject {
     } catch MediaPlaybackError.streamingUnsupported {
       return L10n.text("当前存储或后端版本暂不支持在线流式播放，请升级 MoviePilot 后端或检查存储配置。")
     } catch {
-      return "无法读取该存储文件的媒体内容，请检查存储挂载状态与权限。"
+      return L10n.text("无法读取该存储文件的媒体内容，请检查存储挂载状态与权限。")
     }
   }
 
@@ -698,7 +698,7 @@ final class NativeMediaPlaybackLauncher: ObservableObject {
   ) -> String? {
     dismissActivePlayer(animated: false)
     guard let presenter = Self.topViewController() else {
-      return "当前界面暂不支持拉起播放器。"
+      return L10n.text("当前界面暂不支持拉起播放器。")
     }
     let player = MediaPlaybackViewController(
       manifest: manifest,

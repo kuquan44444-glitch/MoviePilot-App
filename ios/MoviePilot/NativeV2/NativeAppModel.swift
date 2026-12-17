@@ -104,7 +104,7 @@ final class NativeAppModel: ObservableObject {
         }
       } catch let error as CloudflareAccessAuthManager.AuthError {
         if case .cancelled = error { return }
-        self.messageKey = error.errorDescription ?? "Cloudflare Access 认证失败，请重试。"
+        self.messageKey = error.errorDescription ?? L10n.text("Cloudflare Access 认证失败，请重试。")
       } catch {
         self.messageKey = "Cloudflare Access 认证失败，请确认服务已开启 Cloudflare Access OAuth。"
       }

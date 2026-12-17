@@ -262,7 +262,7 @@ fun BlurayMenuScreen(
                         titlesLoading = false
                     }
                 }) {
-                    Text("标题", color = Color.White, fontSize = 13.sp)
+                    Text(moviePilotText("标题"), color = Color.White, fontSize = 13.sp)
                 }
             }
         }
@@ -315,10 +315,10 @@ fun BlurayMenuScreen(
                             strokeWidth = 2.dp,
                             color = Color(0xFF7ED0FF),
                         )
-                        Text("正在读取蓝光标题…", color = Color(0xFFBDBDBD), fontSize = 14.sp)
+                        Text(moviePilotText("正在读取蓝光标题…"), color = Color(0xFFBDBDBD), fontSize = 14.sp)
                     }
                 } else if (titles.isEmpty()) {
-                    Text("没有可播放的标题", color = Color(0xFFBDBDBD), fontSize = 14.sp)
+                    Text(moviePilotText("没有可播放的标题"), color = Color(0xFFBDBDBD), fontSize = 14.sp)
                 } else {
                     LazyColumn(
                         modifier = Modifier.height(340.dp),
@@ -355,7 +355,7 @@ fun BlurayMenuScreen(
                                 ) {
                                     Icon(
                                         Icons.Rounded.PlayCircle,
-                                        contentDescription = "播放标题",
+                                        contentDescription = moviePilotText("播放标题"),
                                         tint = Color(0xFF7ED0FF),
                                         modifier = Modifier.size(24.dp),
                                     )

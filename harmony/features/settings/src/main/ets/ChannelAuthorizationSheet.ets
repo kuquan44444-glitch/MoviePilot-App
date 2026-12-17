@@ -416,22 +416,22 @@ export struct ChannelAuthorizationSheet {
   private buildBindingCard() {
     CinematicPanel({ panelPadding: 14, cornerRadius: 18 }) {
       Column({ space: 10 }) {
-        Text('外部机器人 / 渠道会话绑定')
+        Text(harmonyText(this.locale, this.getUIContext(), '外部机器人 / 渠道会话绑定'))
           .fontSize(14.5).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).width('100%')
-        Text('生成 5 分钟一次性关联码后，在本人渠道私聊中发送「绑定账号 关联码」即可完成身份关联。')
+        Text(harmonyText(this.locale, this.getUIContext(), '生成 5 分钟一次性关联码后，在本人渠道私聊中发送「绑定账号 关联码」即可完成身份关联。'))
           .fontSize(12).fontColor(mpSecondaryText(this.isDark)).lineHeight(18).width('100%')
 
         if (this.bindingCode.length > 0) {
           Row({ space: 10 }) {
             Column({ space: 2 }) {
-              Text('发送命令').fontSize(11).fontColor(mpSecondaryText(this.isDark))
+              Text(harmonyText(this.locale, this.getUIContext(), '发送命令')).fontSize(11).fontColor(mpSecondaryText(this.isDark))
               Text(formatBindingCommand(this.bindingCode))
                 .fontSize(17)
                 .fontWeight(FontWeight.Bold)
                 .fontColor(this.accentHex)
                 .maxLines(1)
             }.alignItems(HorizontalAlign.Start).layoutWeight(1)
-            Button('复制命令')
+            Button(harmonyText(this.locale, this.getUIContext(), '复制命令'))
               .height(34).padding({ left: 14, right: 14 }).borderRadius(17)
               .fontSize(12.5).fontWeight(FontWeight.Bold)
               .backgroundColor(this.accentHex).fontColor(Color.White)
@@ -456,7 +456,7 @@ export struct ChannelAuthorizationSheet {
   @Builder
   private buildMembersSection() {
     Row({ space: 8 }) {
-      Button('+ 直接授权')
+      Button(harmonyText(this.locale, this.getUIContext(), '+ 直接授权'))
         .layoutWeight(1).height(36).borderRadius(18).fontSize(12.5).fontWeight(FontWeight.Medium)
         .backgroundColor(this.accentHex).fontColor(Color.White)
         .onClick(() => { this.openCreateMember(); })
@@ -500,7 +500,7 @@ export struct ChannelAuthorizationSheet {
       })
     } else if (this.filteredMembers().length === 0) {
       CinematicPanel({ panelPadding: 20, cornerRadius: 16 }) {
-        Text('当前分类下没有渠道授权记录')
+        Text(harmonyText(this.locale, this.getUIContext(), '当前分类下没有渠道授权记录'))
           .fontSize(13).fontColor(mpSecondaryText(this.isDark)).width('100%').textAlign(TextAlign.Center)
       }
     } else {
@@ -593,10 +593,10 @@ export struct ChannelAuthorizationSheet {
   @Builder
   private buildMemberForm() {
     if (this.formMode === 'create') {
-      HarmonyFormSectionHeader({ title: '选择目标通知实例' })
+      HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '选择目标通知实例') })
       if (this.channels.length === 0) {
         CinematicPanel({ panelPadding: 14, cornerRadius: 16 }) {
-          Text('当前没有可用的交互通知实例，请先在通知渠道中启用交互功能。')
+          Text(harmonyText(this.locale, this.getUIContext(), '当前没有可用的交互通知实例，请先在通知渠道中启用交互功能。'))
             .fontSize(12.5).fontColor(mpSecondaryText(this.isDark))
         }
       } else {
@@ -616,16 +616,16 @@ export struct ChannelAuthorizationSheet {
       CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
         Column() {
           HarmonyFormInputRow({
-            label: '发送者 ID',
+            label: harmonyText(this.locale, this.getUIContext(), '发送者 ID'),
             value: this.draftSenderId,
-            placeholder: '完整平台用户 ID（非群 ID）',
+            placeholder: harmonyText(this.locale, this.getUIContext(), '完整平台用户 ID（非群 ID）'),
             onChange: (v: string) => { this.draftSenderId = v; }
           })
           HarmonyFormDivider()
           HarmonyFormInputRow({
-            label: '显示备注',
+            label: harmonyText(this.locale, this.getUIContext(), '显示备注'),
             value: this.draftDisplayName,
-            placeholder: '选填，便于核对的昵称',
+            placeholder: harmonyText(this.locale, this.getUIContext(), '选填，便于核对的昵称'),
             onChange: (v: string) => { this.draftDisplayName = v; }
           })
         }.width('100%')
@@ -639,13 +639,13 @@ export struct ChannelAuthorizationSheet {
       NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '已拒绝'), selected: this.draftStatus === 'rejected', onTap: () => { this.draftStatus = 'rejected'; } })
     }.width('100%')
 
-    HarmonyFormSectionHeader({ title: '成员角色' })
+    HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '成员角色') })
     Row({ space: 8 }) {
       NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '普通成员'), selected: this.draftRole === 'member', onTap: () => { this.draftRole = 'member'; } })
       NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '管理员'), selected: this.draftRole === 'admin', onTap: () => { this.draftRole = 'admin'; } })
     }.width('100%')
 
-    HarmonyFormSectionHeader({ title: '授权能力范围' })
+    HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '授权能力范围') })
     CinematicPanel({ panelPadding: 14, cornerRadius: 16 }) {
       Flex({ wrap: FlexWrap.Wrap, space: { main: { value: 8, unit: 1 }, cross: { value: 8, unit: 1 } } }) {
         ForEach(CHANNEL_SCOPE_OPTIONS, (sc: ChannelLabeledOption) => {

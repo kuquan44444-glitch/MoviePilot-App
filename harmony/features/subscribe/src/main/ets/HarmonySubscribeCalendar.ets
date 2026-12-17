@@ -102,10 +102,10 @@ export struct HarmonySubscribeCalendar {
 
   /** 保留特别篇的零季号，电影使用媒体类型标签。 */
   private episodeTag(item: MpCalendarEpisodeItem): string {
-    if (item.subscription.type === '电影') { return '电影'; }
+    if (item.subscription.type === '电影') { return harmonyText(this.locale, this.getUIContext(), '电影'); }
     const season = item.subscription.hasSeason ? `S${String(item.subscription.season).padStart(2, '0')}` : '';
     const episode = item.episodeNumber > 0 ? `E${String(item.episodeNumber).padStart(2, '0')}` : '';
-    return season + episode || '电视剧';
+    return season + episode || harmonyText(this.locale, this.getUIContext(), '电视剧');
   }
 
   /** 用原生日期选择器直接跳到另一个月份或年份。 */

@@ -65,7 +65,7 @@ struct NativeMoreHubPage: View {
         FeatureCardItem(
           id: "native-overflow-plugin-market",
           title: L10n.text("插件中心"),
-          subtitle: "已安装 · 市场",
+          subtitle: L10n.text("已安装 · 市场"),
           symbol: "puzzlepiece.extension.fill",
           tint: appearance.accentColor
         ) { onNavigate(.pluginMarket) }
@@ -76,7 +76,7 @@ struct NativeMoreHubPage: View {
         FeatureCardItem(
           id: "native-workspace-workflows",
           title: L10n.text("工作流"),
-          subtitle: "节点自动化",
+          subtitle: L10n.text("节点自动化"),
           symbol: "flowchart.fill",
           tint: Color(red: 0.43, green: 0.46, blue: 0.96)
         ) { onNavigate(.workflows) }
@@ -129,7 +129,7 @@ struct NativeMoreHubPage: View {
       list.append(
         ToolDockItem(
           id: "native-shortcut-识别与规则",
-          title: "识别规则",
+          title: L10n.text("识别规则"),
           accessibilitySummary: "名称识别与规则验证",
           symbol: "text.magnifyingglass",
           tint: NativeTheme.info

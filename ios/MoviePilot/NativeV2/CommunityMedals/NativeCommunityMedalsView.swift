@@ -500,7 +500,7 @@ struct NativeCommunityMedalShowcaseView: View {
                   }
               }
               .buttonStyle(.plain)
-              .accessibilityLabel("关闭勋章展示")
+              .accessibilityLabel(L10n.text("关闭勋章展示"))
               .accessibilityIdentifier("native-medal-showcase-close")
             }
             .padding(.horizontal, 20)
@@ -704,7 +704,7 @@ struct NativeCommunityMedalShowcaseView: View {
         .ignoresSafeArea()
     }
     .alert(
-      "图片生成失败",
+      L10n.text("图片生成失败"),
       isPresented: Binding(
         get: { shareErrorMessage != nil },
         set: { if !$0 { shareErrorMessage = nil } }
@@ -972,7 +972,7 @@ private struct NativeCommunityMedalDetailSheet: View {
 
           // 1. 规则与手工备注
           if let spec {
-            detailSection(title: "规则") {
+            detailSection(title: L10n.text("规则")) {
               VStack(alignment: .leading, spacing: 8) {
                 Text(spec.rule)
                   .font(.subheadline)
@@ -991,7 +991,7 @@ private struct NativeCommunityMedalDetailSheet: View {
 
           // 2. 四档进度（阶梯勋章）
           if let spec, let progress = CommunityMedalCatalog.tierProgress(for: record) {
-            detailSection(title: "档位进度") {
+            detailSection(title: L10n.text("档位进度")) {
               tierProgressView(spec: spec, progress: progress, tone: tone)
             }
           }
@@ -1003,7 +1003,7 @@ private struct NativeCommunityMedalDetailSheet: View {
               title: "已采纳贡献 \(CommunityMedalCatalog.formatCount(facts.total ?? 0)) 次"
             ) {
               VStack(alignment: .leading, spacing: 10) {
-                Text("仅列出有贡献的仓库。同一仓库的 PR 与提交，只按其中较多的一项计算。")
+                Text(L10n.text("仅列出有贡献的仓库。同一仓库的 PR 与提交，只按其中较多的一项计算。"))
                   .font(.caption)
                   .foregroundStyle(.secondary)
                 ForEach(sortedRepos) { repo in
@@ -1063,7 +1063,7 @@ private struct NativeCommunityMedalDetailSheet: View {
           CinematicPanel(padding: 12) {
             HStack(spacing: 10) {
               VStack(alignment: .leading, spacing: 3) {
-                Text("数据来自 MoviePilot Wiki 社区荣誉名单。")
+                Text(L10n.text("数据来自 MoviePilot Wiki 社区荣誉名单。"))
                   .font(.caption)
                   .foregroundStyle(.secondary)
                 if let checked = profile.checkedAt {
@@ -1073,7 +1073,7 @@ private struct NativeCommunityMedalDetailSheet: View {
                     .foregroundStyle(.secondary.opacity(0.85))
                 }
                 if profile.stale {
-                  Text("暂时无法获取最新数据，当前显示的是上次的结果。")
+                  Text(L10n.text("暂时无法获取最新数据，当前显示的是上次的结果。"))
                     .font(.caption2)
                     .foregroundStyle(NativeTheme.warning)
                 }

@@ -254,7 +254,7 @@ struct NativeUsersPage: View {
   private var failureCard: some View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
-        Label("暂时无法载入用户列表", systemImage: "exclamationmark.triangle").font(.headline)
+        Label(L10n.text("暂时无法载入用户列表"), systemImage: "exclamationmark.triangle").font(.headline)
         Button(L10n.text("重试")) { attempt += 1 }
           .frame(minHeight: 44)
           .accessibilityIdentifier("native-users-retry")
@@ -727,7 +727,7 @@ private struct NativeUserEditorSheet: View {
     } catch is CancellationError {
       return
     } catch {
-      errorMessage = "保存用户失败，请检查用户名是否重复后重试。"
+      errorMessage = L10n.text("保存用户失败，请检查用户名是否重复后重试。")
     }
   }
 }

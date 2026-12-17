@@ -130,7 +130,7 @@ fun SubtitleFontsScreen(onBack: () -> Unit) {
 
     ExpressiveTintedScaffold(
         title = moviePilotText("字幕字体"),
-        subtitle = "MPV 与原生内核共用的字幕字体",
+        subtitle = moviePilotText("MPV 与原生内核共用的字幕字体"),
         onBack = onBack,
     ) {
         Column(
@@ -150,7 +150,7 @@ fun SubtitleFontsScreen(onBack: () -> Unit) {
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             Text(
-                                text = "字库占用",
+                                text = moviePilotText("字库占用"),
                                 color = colors.textMuted,
                                 fontSize = 11.sp,
                             )
@@ -162,7 +162,7 @@ fun SubtitleFontsScreen(onBack: () -> Unit) {
                             )
                             if (fonts.isEmpty()) {
                                 Text(
-                                    text = "还没有导入自定义字体，当前使用系统字体",
+                                    text = moviePilotText("还没有导入自定义字体，当前使用系统字体"),
                                     color = colors.textMuted,
                                     fontSize = 12.sp,
                                 )
@@ -201,7 +201,7 @@ fun SubtitleFontsScreen(onBack: () -> Unit) {
                                         }
                                     }
                                     Text(
-                                        text = "色带长度 = 各字体体积占比",
+                                        text = moviePilotText("色带长度 = 各字体体积占比"),
                                         color = colors.textMuted,
                                         fontSize = 11.sp,
                                     )
@@ -215,7 +215,7 @@ fun SubtitleFontsScreen(onBack: () -> Unit) {
                     item(key = "mode") {
                         CinematicPanel(padding = 0.dp, showsShadow = false) {
                             NativeFormToggleRow(
-                                label = "使用自定义字幕字体",
+                                label = moviePilotText("使用自定义字幕字体"),
                                 subtitle = if (systemMode) {
                                     "当前使用系统字体；已导入字体保留，打开即恢复"
                                 } else {

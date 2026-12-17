@@ -420,7 +420,7 @@ private fun DeviceLine(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "设备",
+            text = moviePilotText("设备"),
             color = titleColor,
             fontSize = 10.sp,
             fontWeight = FontWeight.SemiBold,

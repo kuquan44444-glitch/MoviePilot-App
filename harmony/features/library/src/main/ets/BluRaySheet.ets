@@ -161,7 +161,7 @@ export struct HarmonyBluRaySheet {
         bytes.set(new Uint8Array(buffer, 0, count), offset);
         offset += count;
       }
-      if (await fileIo.read(file.fd, new ArrayBuffer(1)) !== 0) { throw new Error('字幕文件已变化'); }
+      if (await fileIo.read(file.fd, new ArrayBuffer(1)) !== 0) { throw new Error(harmonyText(this.locale, this.getUIContext(), '字幕文件已变化')); }
       return bytes;
     } finally {
       await fileIo.close(file);

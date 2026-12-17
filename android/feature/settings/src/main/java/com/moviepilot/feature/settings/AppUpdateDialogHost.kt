@@ -295,9 +295,9 @@ fun AppUpdateDialogHost(updateRepository: AppUpdateRepository) {
                         Text("${formatBytes(progress.downloadedBytes)} / ${formatBytes(progress.totalBytes!!)}（${(fraction * 100).toInt()}%）")
                     } else LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                 }
-                if (state.cancelling) Text("正在取消并清理临时文件…")
+                if (state.cancelling) Text(moviePilotText("正在取消并清理临时文件…"))
                 state.error?.let { Text(it, color = androidx.compose.material3.MaterialTheme.colorScheme.error) }
-                if (state.permissionId != null) Text("请在系统设置中允许安装应用；返回后继续。")
+                if (state.permissionId != null) Text(moviePilotText("请在系统设置中允许安装应用；返回后继续。"))
             }
         },
         confirmButton = {

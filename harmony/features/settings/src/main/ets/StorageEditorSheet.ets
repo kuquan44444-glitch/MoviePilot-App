@@ -570,7 +570,7 @@ export struct StorageEditorSheet {
     if (this.activeStorage) {
       return `${this.activeStorage.name} · ${storageTypeDisplayName(this.activeStorage.type, this.catalog)}`;
     }
-    return '存储配置';
+    return harmonyText(this.locale, this.getUIContext(), '存储配置');
   }
 
   private headerActionText(): string {
@@ -676,14 +676,14 @@ export struct StorageEditorSheet {
         }, (opt: MpStorageCatalogOption) => `add_st_${opt.type}`)
       }.width('100%')
 
-      HarmonyFormSectionHeader({ title: '自定义 / 插件存储' })
+      HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '自定义 / 插件存储') })
       CinematicPanel({ panelPadding: 14, cornerRadius: 16 }) {
         Row({ space: 12 }) {
           HarmonyEntityLogo({ kind: 'storage', value: 'custom', logoSize: 32, cornerRadius: 8 })
           Column({ space: 2 }) {
             Text(harmonyText(this.locale, this.getUIContext(), '自定义存储'))
               .fontSize(15).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark))
-            Text('自定义类型标识与名称，适配第三方存储插件')
+            Text(harmonyText(this.locale, this.getUIContext(), '自定义类型标识与名称，适配第三方存储插件'))
               .fontSize(12).fontColor(mpSecondaryText(this.isDark))
           }.alignItems(HorizontalAlign.Start).layoutWeight(1)
           SymbolGlyph($r('sys.symbol.chevron_forward')).fontSize(15).fontColor([mpSecondaryText(this.isDark)])
@@ -702,26 +702,26 @@ export struct StorageEditorSheet {
           HarmonyFormInputRow({
             label: harmonyText(this.locale, this.getUIContext(), '存储类型'),
             value: this.customType,
-            placeholder: '例如：custom1（创建后不可修改）',
+            placeholder: harmonyText(this.locale, this.getUIContext(), '例如：custom1（创建后不可修改）'),
             onChange: (v: string) => { this.customType = v; }
           })
           HarmonyFormDivider()
           HarmonyFormInputRow({
             label: harmonyText(this.locale, this.getUIContext(), '显示名称'),
             value: this.customName,
-            placeholder: '例如：插件网盘',
+            placeholder: harmonyText(this.locale, this.getUIContext(), '例如：插件网盘'),
             onChange: (v: string) => { this.customName = v; }
           })
         }.width('100%')
       }
-      Text('提示：存储类型仅在创建时可编辑，后续只能修改显示名称。')
+      Text(harmonyText(this.locale, this.getUIContext(), '提示：存储类型仅在创建时可编辑，后续只能修改显示名称。'))
         .fontSize(12).fontColor(mpSecondaryText(this.isDark)).width('100%')
     }
   }
 
   @Builder
   private buildRenameView() {
-    HarmonyFormSectionHeader({ title: '存储实例名称' })
+    HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '存储实例名称') })
     CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
       Column() {
         HarmonyFormInputRow({
@@ -747,7 +747,7 @@ export struct StorageEditorSheet {
             HarmonyEntityLogo({ kind: 'storage', value: 'local', logoSize: 28, cornerRadius: 6 })
             Text(harmonyText(this.locale, this.getUIContext(), '本地存储无需额外连接配置')).fontSize(14.5).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark))
           }.width('100%')
-          Text('可在此修改本地存储的显示名称，目录映射与整理均直接使用服务端本地路径。')
+          Text(harmonyText(this.locale, this.getUIContext(), '可在此修改本地存储的显示名称，目录映射与整理均直接使用服务端本地路径。'))
             .fontSize(12).fontColor(mpSecondaryText(this.isDark)).lineHeight(18).width('100%')
         }
       }
@@ -764,7 +764,7 @@ export struct StorageEditorSheet {
         Column({ space: 12 }) {
           Row({ space: 8 }) {
             HarmonyEntityLogo({ kind: 'storage', value: 'alipan', logoSize: 24, cornerRadius: 6 })
-            Text('阿里云盘扫码授权').fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
+            Text(harmonyText(this.locale, this.getUIContext(), '阿里云盘扫码授权')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
             NativeAdaptiveBadge({
               text: isStorageConfigured(item) ? '已配置' : '未配置',
               tintHex: isStorageConfigured(item) ? '#34C759' : '#F29B38'
@@ -829,7 +829,7 @@ export struct StorageEditorSheet {
             .onClick(() => { this.openU115AuthInBrowser(); })
 
           Row({ space: 10 }) {
-            Button('复制授权链接')
+            Button(harmonyText(this.locale, this.getUIContext(), '复制授权链接'))
               .layoutWeight(1).height(38).borderRadius(19)
               .backgroundColor(HarmonyThemeColors.chipFill(this.isDark))
               .fontColor(mpPrimaryText(this.isDark)).fontSize(13)
@@ -838,7 +838,7 @@ export struct StorageEditorSheet {
                 this.copyTextFallback(this.u115AuthUrl, '已复制 115 授权链接，完成后请返回此页');
                 this.startU115Polling(adminStorageReference(item));
               })
-            Button('重新获取')
+            Button(harmonyText(this.locale, this.getUIContext(), '重新获取'))
               .layoutWeight(1).height(38).borderRadius(19)
               .backgroundColor(HarmonyThemeColors.chipFill(this.isDark))
               .fontColor(this.accentHex).fontSize(13)
@@ -853,18 +853,18 @@ export struct StorageEditorSheet {
         }.width('100%')
       }
     } else if (item.type === 'rclone') {
-      HarmonyFormSectionHeader({ title: 'RClone 配置文件' })
+      HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), 'RClone 配置文件') })
       CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
         Column() {
           HarmonyFormInputRow({
-            label: '配置路径',
+            label: harmonyText(this.locale, this.getUIContext(), '配置路径'),
             value: this.rcloneFilepath,
             placeholder: '/moviepilot/.config/rclone/rclone.conf',
             onChange: (v: string) => { this.rcloneFilepath = v; }
           })
         }.width('100%')
       }
-      HarmonyFormSectionHeader({ title: '配置内容（INI）' })
+      HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '配置内容（INI）') })
       CinematicPanel({ panelPadding: 12, cornerRadius: 18 }) {
         TextArea({ text: this.rcloneContent, placeholder: '[MP]\ntype = webdav\n...' })
           .width('100%')
@@ -904,7 +904,7 @@ export struct StorageEditorSheet {
           onTap: () => { this.alistLoginMode = 'token'; }
         })
         NativeAdaptivePill({
-          title: '游客模式',
+          title: harmonyText(this.locale, this.getUIContext(), '游客模式'),
           selected: this.alistLoginMode === 'guest',
           onTap: () => { this.alistLoginMode = 'guest'; }
         })
@@ -947,7 +947,7 @@ export struct StorageEditorSheet {
         .fontColor('#E84855').fontWeight(FontWeight.Bold)
         .onClick(() => { this.confirmResetConfig(); })
     } else if (item.type === 'smb') {
-      HarmonyFormSectionHeader({ title: 'SMB 服务器与共享' })
+      HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), 'SMB 服务器与共享') })
       CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
         Column() {
           HarmonyFormInputRow({
@@ -958,14 +958,14 @@ export struct StorageEditorSheet {
           })
           HarmonyFormDivider()
           HarmonyFormInputRow({
-            label: '端口（选填）',
+            label: harmonyText(this.locale, this.getUIContext(), '端口（选填）'),
             value: this.smbPort,
             placeholder: harmonyText(this.locale, this.getUIContext(), '默认 445'),
             onChange: (v: string) => { this.smbPort = v; }
           })
           HarmonyFormDivider()
           HarmonyFormToggleRow({
-            label: '启用多共享目录模式',
+            label: harmonyText(this.locale, this.getUIContext(), '启用多共享目录模式'),
             checked: this.smbMultiShare,
             onChange: (v: boolean) => { this.smbMultiShare = v; }
           })
@@ -982,7 +982,7 @@ export struct StorageEditorSheet {
       }
 
       if (this.smbMultiShare) {
-        HarmonyFormSectionHeader({ title: '多共享目录名称（每行一个）' })
+        HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '多共享目录名称（每行一个）') })
         CinematicPanel({ panelPadding: 12, cornerRadius: 18 }) {
           Column({ space: 6 }) {
             TextArea({ text: this.smbSharesText, placeholder: 'video\ndownloads' })
@@ -1000,7 +1000,7 @@ export struct StorageEditorSheet {
         }
       }
 
-      HarmonyFormSectionHeader({ title: '身份凭据' })
+      HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '身份凭据') })
       CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
         Column() {
           HarmonyFormInputRow({
@@ -1019,7 +1019,7 @@ export struct StorageEditorSheet {
           })
           HarmonyFormDivider()
           HarmonyFormInputRow({
-            label: '域名（选填）',
+            label: harmonyText(this.locale, this.getUIContext(), '域名（选填）'),
             value: this.smbDomain,
             placeholder: 'WORKGROUP',
             onChange: (v: string) => { this.smbDomain = v; }
@@ -1050,7 +1050,7 @@ export struct StorageEditorSheet {
           })
         }.width('100%')
       }
-      Text('提示：自定义存储类型不可更改，高级参数请由对应存储插件配置。')
+      Text(harmonyText(this.locale, this.getUIContext(), '提示：自定义存储类型不可更改，高级参数请由对应存储插件配置。'))
         .fontSize(12).fontColor(mpSecondaryText(this.isDark)).width('100%')
     }
   }

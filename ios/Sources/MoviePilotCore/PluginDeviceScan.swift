@@ -66,7 +66,7 @@ public enum PluginDeviceScanResult: Equatable, Sendable {
   /// 只有完整的原文与已知格式才能从驱动成功进入公共协议。
   public static func completed(value: String, format: String) throws -> Self {
     guard !value.isEmpty, let known = PluginDeviceScanFormat(rawValue: format) else {
-      throw PluginDeviceScanFailure("SCAN_FAILED", 500, "扫码系统没有返回有效结果")
+      throw PluginDeviceScanFailure("SCAN_FAILED", 500, L10n.text("扫码系统没有返回有效结果"))
     }
     return .scanned(value: value, format: known)
   }

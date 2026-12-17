@@ -356,7 +356,7 @@ private final class NativeMascotInteractiveHostView: UIView, UIContextMenuIntera
     mascotBox.isOpaque = false
     mascotBox.clipsToBounds = false
     mascotBox.isAccessibilityElement = true
-    mascotBox.accessibilityLabel = "浮动智能助手"
+    mascotBox.accessibilityLabel = L10n.text("浮动智能助手")
     mascotBox.accessibilityTraits = .button
     mascotBox.accessibilityIdentifier = "native-agent-floating-mascot"
     addSubview(mascotBox)

@@ -291,49 +291,49 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             SectionToggle(
                                 title = moviePilotText("视频技术详情"),
-                                subtitle = "分辨率、编码、位深、帧率、码率、解码器",
+                                subtitle = moviePilotText("分辨率、编码、位深、帧率、码率、解码器"),
                                 checked = "video" in enabledSections,
                                 colors = colors,
                                 onCheckedChange = { store.updateInfoSection("video", it) },
                             )
                             SectionToggle(
                                 title = moviePilotText("HDR 深度"),
-                                subtitle = "HDR 徽章与色彩空间",
+                                subtitle = moviePilotText("HDR 徽章与色彩空间"),
                                 checked = "hdr" in enabledSections,
                                 colors = colors,
                                 onCheckedChange = { store.updateInfoSection("hdr", it) },
                             )
                             SectionToggle(
-                                title = "音频与声道图",
-                                subtitle = "编码、声道、Atmos/DTS:X、采样率、语言与布局图",
+                                title = moviePilotText("音频与声道图"),
+                                subtitle = moviePilotText("编码、声道、Atmos/DTS:X、采样率、语言与布局图"),
                                 checked = "audio" in enabledSections,
                                 colors = colors,
                                 onCheckedChange = { store.updateInfoSection("audio", it) },
                             )
                             SectionToggle(
                                 title = moviePilotText("实时状态"),
-                                subtitle = "丢帧、缓冲、实时码率、音画同步",
+                                subtitle = moviePilotText("丢帧、缓冲、实时码率、音画同步"),
                                 checked = "realtime" in enabledSections,
                                 colors = colors,
                                 onCheckedChange = { store.updateInfoSection("realtime", it) },
                             )
                             SectionToggle(
-                                title = "蓝光信息",
-                                subtitle = "播放列表、章节数、音轨与字幕条数",
+                                title = moviePilotText("蓝光信息"),
+                                subtitle = moviePilotText("播放列表、章节数、音轨与字幕条数"),
                                 checked = "bluray" in enabledSections,
                                 colors = colors,
                                 onCheckedChange = { store.updateInfoSection("bluray", it) },
                             )
                             SectionToggle(
                                 title = moviePilotText("设备状态"),
-                                subtitle = "热状态、本进程内存、设备 HDR 能力",
+                                subtitle = moviePilotText("热状态、本进程内存、设备 HDR 能力"),
                                 checked = "system" in enabledSections,
                                 colors = colors,
                                 onCheckedChange = { store.updateInfoSection("system", it) },
                             )
                             SectionToggle(
                                 title = moviePilotText("文件名"),
-                                subtitle = "面板底部居中显示当前片源文件名",
+                                subtitle = moviePilotText("面板底部居中显示当前片源文件名"),
                                 checked = "file" in enabledSections,
                                 colors = colors,
                                 onCheckedChange = { store.updateInfoSection("file", it) },
@@ -355,7 +355,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                             SectionToggle(
                                 title = moviePilotText("启用开播徽章"),
-                                subtitle = "起播 1 秒后在指定位置浮出编解码/HDR 徽章，数秒后淡出",
+                                subtitle = moviePilotText("起播 1 秒后在指定位置浮出编解码/HDR 徽章，数秒后淡出"),
                                 checked = store.infoSplashEnabled,
                                 colors = colors,
                                 onCheckedChange = { store.updateInfoSplashEnabled(it) },
@@ -409,8 +409,8 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                     CinematicPanel(padding = 16.dp) {
                         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                             SectionToggle(
-                                title = "在播放器「更多」菜单显示入口",
-                                subtitle = "关闭后播放器内不再出现「播放信息」",
+                                title = moviePilotText("在播放器「更多」菜单显示入口"),
+                                subtitle = moviePilotText("关闭后播放器内不再出现「播放信息」"),
                                 checked = store.infoMenuEnabled,
                                 colors = colors,
                                 onCheckedChange = { store.updateInfoMenuEnabled(it) },
@@ -418,7 +418,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                             HorizontalDivider(color = colors.divider)
                             SectionToggle(
                                 title = moviePilotText("数值变化高亮"),
-                                subtitle = "丢帧、缓冲、码率变化时短暂点亮强调色",
+                                subtitle = moviePilotText("丢帧、缓冲、码率变化时短暂点亮强调色"),
                                 checked = store.infoValueHighlight,
                                 colors = colors,
                                 onCheckedChange = {

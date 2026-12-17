@@ -281,12 +281,12 @@ enum MediaServerAccountBindingClient {
       guard !segment.isEmpty, segment != ".", segment != "..", !segment.contains("/"),
         !segment.contains("\\")
       else {
-        throw MediaServerAccountBindingError.message("媒体服务器名称格式无效")
+        throw MediaServerAccountBindingError.message(L10n.text("媒体服务器名称格式无效"))
       }
       url.appendPathComponent(segment, isDirectory: false)
     }
     guard address.contains(url) else {
-      throw MediaServerAccountBindingError.message("目标地址超出当前服务范围")
+      throw MediaServerAccountBindingError.message(L10n.text("目标地址超出当前服务范围"))
     }
     return url
   }
@@ -337,7 +337,7 @@ enum MediaServerAccountBindingClient {
     if let direct = try? decoder.decode([MediaServerAccountBindingDTO].self, from: data) {
       return direct
     }
-    throw MediaServerAccountBindingError.message("媒体服务器绑定响应格式异常")
+    throw MediaServerAccountBindingError.message(L10n.text("媒体服务器绑定响应格式异常"))
   }
 
   static func bind(
@@ -383,7 +383,7 @@ enum MediaServerAccountBindingClient {
     }
     let envelope = try JSONDecoder().decode(Envelope<MediaServerAccountBindingDTO>.self, from: data)
     guard envelope.success, let updated = envelope.data else {
-      throw MediaServerAccountBindingError.message(envelope.message ?? "绑定媒体服务器账号失败")
+      throw MediaServerAccountBindingError.message(envelope.message ?? L10n.text("绑定媒体服务器账号失败"))
     }
     return updated
   }

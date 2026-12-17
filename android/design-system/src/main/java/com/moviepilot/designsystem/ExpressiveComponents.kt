@@ -903,7 +903,7 @@ fun ExpressiveMixCollageHeader(
                 )
                 Spacer(Modifier.height(2.dp))
                 ExpressiveActionPill(
-                    label = "播放精选",
+                    label = moviePilotText("播放精选"),
                     icon = Icons.Rounded.PlayArrow,
                     onClick = onPlayClick,
                     containerColor = scheme.primary,

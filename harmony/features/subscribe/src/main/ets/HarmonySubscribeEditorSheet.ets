@@ -402,7 +402,7 @@ export struct HarmonySubscribeEditorSheet {
         })
       }, (option: MpSubscribeOption) => title + '_' + option.value + '_' + String(selected === option.value))
       if (selected.length > 0 && !hasEditorPreset(options, selected)) {
-        Text('自定义 (' + selected + ')').fontSize(13).fontColor(this.accentHex)
+        Text(harmonyText(this.locale, this.getUIContext(), '自定义 (') + selected + ')').fontSize(13).fontColor(this.accentHex)
       }
     }
   }

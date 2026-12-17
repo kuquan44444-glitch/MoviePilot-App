@@ -215,9 +215,9 @@ public enum AlistLoginMode: String, CaseIterable, Identifiable, Sendable {
   /// 中文展示标签。
   public var title: String {
     switch self {
-    case .username: return "用户名密码"
+    case .username: return L10n.text("用户名密码")
     case .token: return L10n.text("令牌 Token")
-    case .guest: return "访客模式"
+    case .guest: return L10n.text("访客模式")
     }
   }
 
