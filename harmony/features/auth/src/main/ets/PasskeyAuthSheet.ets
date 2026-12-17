@@ -33,7 +33,7 @@ export struct HarmonyPasskeyAuthSheet {
   /** 使用系统半模态的独立隐私浏览上下文显示认证页与关闭入口。 */
   build() {
     Column() {
-      HarmonySheetHeader({ title: '通行密钥认证', cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'), onCancel: this.onClose })
+      HarmonySheetHeader({ title: harmonyText(this.locale, this.getUIContext(), '通行密钥认证'), cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'), onCancel: this.onClose })
       Text(this.serverUrl).fontSize(12).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
         .padding({ left: 20, right: 20, bottom: 10 }).width('100%')
       Web({ src: this.authorizeUrl, controller: this.controller, incognitoMode: true })

@@ -918,7 +918,7 @@ fun AppearanceSettingsScreen(onBack: () -> Unit) {
                                 ) {
                                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                         Text(
-                                            text = "正在播放 · 交互预览",
+                                            text = moviePilotText("正在播放 · 交互预览"),
                                             color = Color.White,
                                             fontSize = 13.sp,
                                             fontWeight = FontWeight.Bold,
@@ -2969,7 +2969,7 @@ private fun PluginDetailContent(
                                                 onClick = { scope.launch { requestPluginRefresh() } },
                                             )
                                             NativeAdaptivePill(
-                                                title = "网页视图查看",
+                                                title = moviePilotText("网页视图查看"),
                                                 selected = false,
                                                 icon = Icons.Rounded.Language,
                                                 onClick = { forceVueWebMode = true },
