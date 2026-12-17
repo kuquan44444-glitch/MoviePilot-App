@@ -287,7 +287,7 @@ fun ServerUpdateScreen(
     }
 
     ExpressiveTintedScaffold(
-        title = "服务器更新",
+        title = moviePilotText("服务器更新"),
         subtitle = "状态由服务端检查",
         onBack = onBack,
     ) {

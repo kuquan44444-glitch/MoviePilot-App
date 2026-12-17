@@ -101,7 +101,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
     ).joinToString("|")
 
     ExpressiveTintedScaffold(
-        title = "播放信息面板",
+        title = moviePilotText("播放信息面板"),
         subtitle = store.infoSummaryText,
         onBack = onBack,
     ) {
@@ -125,12 +125,12 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         NativeAdaptivePill(
-                            title = "播放信息",
+                            title = moviePilotText("播放信息"),
                             selected = previewTab == 0,
                             onClick = { previewTab = 0 },
                         )
                         NativeAdaptivePill(
-                            title = "开播徽章",
+                            title = moviePilotText("开播徽章"),
                             selected = previewTab == 1,
                             onClick = { previewTab = 1 },
                         )
@@ -230,7 +230,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                     CinematicPanel(padding = 16.dp) {
                         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                             OptionRow(
-                                title = "面板尺寸",
+                                title = moviePilotText("面板尺寸"),
                                 options = listOf("compact" to "紧凑 60%", "standard" to "标准 84%", "wide" to "宽敞 90%"),
                                 selected = store.infoPanelSize,
                                 colors = colors,
@@ -238,7 +238,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                             )
                             HorizontalDivider(color = colors.divider)
                             OptionRow(
-                                title = "字号密度",
+                                title = moviePilotText("字号密度"),
                                 options = listOf("small" to "小", "standard" to "标准", "large" to "大"),
                                 selected = store.infoDensity,
                                 colors = colors,
@@ -246,7 +246,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                             )
                             HorizontalDivider(color = colors.divider)
                             OptionRow(
-                                title = "徽章样式",
+                                title = moviePilotText("徽章样式"),
                                 options = listOf("image" to "图形标", "text" to "文字胶囊", "off" to "关闭"),
                                 selected = store.infoBadgeStyle,
                                 colors = colors,
@@ -254,7 +254,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                             )
                             HorizontalDivider(color = colors.divider)
                             OptionRow(
-                                title = "背景不透明度",
+                                title = moviePilotText("背景不透明度"),
                                 options = listOf(
                                     "0" to "0%",
                                     "25" to "25%",
@@ -268,7 +268,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                             )
                             HorizontalDivider(color = colors.divider)
                             OptionRow(
-                                title = "自动关闭",
+                                title = moviePilotText("自动关闭"),
                                 options = listOf("0" to "不自动", "5" to "5 秒", "10" to "10 秒"),
                                 selected = store.infoAutoHideSeconds.toString(),
                                 colors = colors,
@@ -290,14 +290,14 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                     CinematicPanel(padding = 16.dp) {
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             SectionToggle(
-                                title = "视频技术详情",
+                                title = moviePilotText("视频技术详情"),
                                 subtitle = "分辨率、编码、位深、帧率、码率、解码器",
                                 checked = "video" in enabledSections,
                                 colors = colors,
                                 onCheckedChange = { store.updateInfoSection("video", it) },
                             )
                             SectionToggle(
-                                title = "HDR 深度",
+                                title = moviePilotText("HDR 深度"),
                                 subtitle = "HDR 徽章与色彩空间",
                                 checked = "hdr" in enabledSections,
                                 colors = colors,
@@ -311,7 +311,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                                 onCheckedChange = { store.updateInfoSection("audio", it) },
                             )
                             SectionToggle(
-                                title = "实时状态",
+                                title = moviePilotText("实时状态"),
                                 subtitle = "丢帧、缓冲、实时码率、音画同步",
                                 checked = "realtime" in enabledSections,
                                 colors = colors,
@@ -325,14 +325,14 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                                 onCheckedChange = { store.updateInfoSection("bluray", it) },
                             )
                             SectionToggle(
-                                title = "设备状态",
+                                title = moviePilotText("设备状态"),
                                 subtitle = "热状态、本进程内存、设备 HDR 能力",
                                 checked = "system" in enabledSections,
                                 colors = colors,
                                 onCheckedChange = { store.updateInfoSection("system", it) },
                             )
                             SectionToggle(
-                                title = "文件名",
+                                title = moviePilotText("文件名"),
                                 subtitle = "面板底部居中显示当前片源文件名",
                                 checked = "file" in enabledSections,
                                 colors = colors,
@@ -354,7 +354,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                     CinematicPanel(padding = 16.dp) {
                         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                             SectionToggle(
-                                title = "启用开播徽章",
+                                title = moviePilotText("启用开播徽章"),
                                 subtitle = "起播 1 秒后在指定位置浮出编解码/HDR 徽章，数秒后淡出",
                                 checked = store.infoSplashEnabled,
                                 colors = colors,
@@ -363,7 +363,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                             if (splashVisible) {
                                 HorizontalDivider(color = colors.divider)
                                 OptionRow(
-                                    title = "位置",
+                                    title = moviePilotText("位置"),
                                     options = listOf(
                                         "bottom_end" to "右下",
                                         "bottom_start" to "左下",
@@ -375,7 +375,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                                 ) { store.updateInfoSplashPosition(it) }
                                 HorizontalDivider(color = colors.divider)
                                 OptionRow(
-                                    title = "颜色",
+                                    title = moviePilotText("颜色"),
                                     options = listOf(
                                         "theme" to "跟随主题",
                                         "white" to "白",
@@ -387,7 +387,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                                 ) { store.updateInfoSplashColor(it) }
                                 HorizontalDivider(color = colors.divider)
                                 OptionRow(
-                                    title = "停留时长",
+                                    title = moviePilotText("停留时长"),
                                     options = listOf("3" to "3 秒", "4" to "4 秒", "6" to "6 秒"),
                                     selected = store.infoSplashSeconds.toString(),
                                     colors = colors,
@@ -417,7 +417,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                             )
                             HorizontalDivider(color = colors.divider)
                             SectionToggle(
-                                title = "数值变化高亮",
+                                title = moviePilotText("数值变化高亮"),
                                 subtitle = "丢帧、缓冲、码率变化时短暂点亮强调色",
                                 checked = store.infoValueHighlight,
                                 colors = colors,
@@ -441,7 +441,7 @@ fun PlaybackInfoPreferencesScreen(onBack: () -> Unit) {
                             }
                             HorizontalDivider(color = colors.divider)
                             NativeAdaptivePill(
-                                title = "恢复默认",
+                                title = moviePilotText("恢复默认"),
                                 selected = false,
                                 onClick = {
                                     store.updateInfoPanelSize("standard")

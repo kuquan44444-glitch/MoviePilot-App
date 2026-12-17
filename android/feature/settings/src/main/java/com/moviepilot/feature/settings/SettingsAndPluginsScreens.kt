@@ -809,7 +809,7 @@ fun AppearanceSettingsScreen(onBack: () -> Unit) {
     var previewProgress by remember { mutableStateOf(0.58f) }
 
     ExpressiveTintedScaffold(
-        title = "主题与外观",
+        title = moviePilotText("主题与外观"),
         subtitle = store.summaryText(strings),
         onBack = onBack,
         actions = {
@@ -1444,7 +1444,7 @@ fun PluginsCenterScreen(
     }
 
     ExpressiveTintedScaffold(
-        title = "插件中心",
+        title = moviePilotText("插件中心"),
         onBack = onBack,
         actions = {
             Box {
@@ -1748,14 +1748,14 @@ fun PluginsCenterScreen(
                     Column {
                         PluginSheetActionRow(
                             icon = Icons.Rounded.Info,
-                            title = "关于",
+                            title = moviePilotText("关于"),
                             onClick = { openManagement(PluginManagementPage.About) },
                         )
                         HorizontalDivider(color = colors.divider)
                         if (plugin.hasPage) {
                             PluginSheetActionRow(
                                 icon = Icons.Rounded.Extension,
-                                title = "打开数据页",
+                                title = moviePilotText("打开数据页"),
                                 tint = colors.accent,
                                 enabled = runtimeAvailable,
                                 onClick = {
@@ -1773,22 +1773,22 @@ fun PluginsCenterScreen(
                         if (advancedMenuExpanded) {
                             PluginSheetActionRow(
                                 icon = Icons.Rounded.Extension,
-                                title = "运行能力",
+                                title = moviePilotText("运行能力"),
                                 onClick = { openManagement(PluginManagementPage.Capabilities) },
                             )
                             PluginSheetActionRow(
                                 icon = Icons.Rounded.Description,
-                                title = "数据摘要",
+                                title = moviePilotText("数据摘要"),
                                 onClick = { openManagement(PluginManagementPage.DataSummary) },
                             )
                             PluginSheetActionRow(
                                 icon = Icons.Rounded.Tune,
-                                title = "实例管理",
+                                title = moviePilotText("实例管理"),
                                 onClick = { openManagement(PluginManagementPage.Instances) },
                             )
                             PluginSheetActionRow(
                                 icon = Icons.Rounded.Refresh,
-                                title = "重新加载插件",
+                                title = moviePilotText("重新加载插件"),
                                 enabled = canManage && !isInstalling,
                                 onClick = {
                                     actionSheetPlugin = null
@@ -1808,7 +1808,7 @@ fun PluginsCenterScreen(
                         HorizontalDivider(color = colors.divider)
                         PluginSheetActionRow(
                             icon = Icons.Rounded.Tune,
-                            title = "参数配置",
+                            title = moviePilotText("参数配置"),
                             enabled = canManage && runtimeAvailable,
                             onClick = {
                                 actionSheetPlugin = null
@@ -1818,7 +1818,7 @@ fun PluginsCenterScreen(
                         HorizontalDivider(color = colors.divider)
                         PluginSheetActionRow(
                             icon = Icons.Rounded.Description,
-                            title = "查看插件日志",
+                            title = moviePilotText("查看插件日志"),
                             onClick = {
                                 actionSheetPlugin = null
                                 logSheetPlugin = plugin
@@ -1827,7 +1827,7 @@ fun PluginsCenterScreen(
                         HorizontalDivider(color = colors.divider)
                         PluginSheetActionRow(
                             icon = Icons.Rounded.ContentCopy,
-                            title = "分身",
+                            title = moviePilotText("分身"),
                             enabled = canManage && runtimeAvailable,
                             onClick = { openManagement(PluginManagementPage.Clone) },
                         )
@@ -1835,7 +1835,7 @@ fun PluginsCenterScreen(
                             HorizontalDivider(color = colors.divider)
                             PluginSheetActionRow(
                                 icon = Icons.Rounded.Download,
-                                title = "更新插件版本",
+                                title = moviePilotText("更新插件版本"),
                                 tint = colors.warning,
                                 enabled = canManage && !isInstalling,
                                 onClick = {
@@ -1866,7 +1866,7 @@ fun PluginsCenterScreen(
                             HorizontalDivider(color = colors.divider)
                             PluginSheetActionRow(
                                 icon = Icons.Rounded.History,
-                                title = "版本历史",
+                                title = moviePilotText("版本历史"),
                                 onClick = { openManagement(PluginManagementPage.History) },
                             )
                         }
@@ -1874,7 +1874,7 @@ fun PluginsCenterScreen(
                             HorizontalDivider(color = colors.divider)
                             PluginSheetActionRow(
                                 icon = Icons.Rounded.OpenInNew,
-                                title = "项目主页",
+                                title = moviePilotText("项目主页"),
                                 onClick = {
                                     actionSheetPlugin = null
                                     runCatching {
@@ -1888,7 +1888,7 @@ fun PluginsCenterScreen(
                         HorizontalDivider(color = colors.divider)
                         PluginSheetActionRow(
                             icon = Icons.Rounded.RestartAlt,
-                            title = "重置插件数据",
+                            title = moviePilotText("重置插件数据"),
                             tint = colors.warning,
                             enabled = canManage && runtimeAvailable,
                             onClick = {
@@ -1899,7 +1899,7 @@ fun PluginsCenterScreen(
                         HorizontalDivider(color = colors.divider)
                         PluginSheetActionRow(
                             icon = Icons.Rounded.Delete,
-                            title = "卸载此插件",
+                            title = moviePilotText("卸载此插件"),
                             tint = colors.danger,
                             isDanger = true,
                             enabled = canManage && !isInstalling,
@@ -2963,7 +2963,7 @@ private fun PluginDetailContent(
                                         )
                                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                             NativeAdaptivePill(
-                                                title = "重新加载",
+                                                title = moviePilotText("重新加载"),
                                                 selected = true,
                                                 icon = Icons.Rounded.Refresh,
                                                 onClick = { scope.launch { requestPluginRefresh() } },

@@ -194,7 +194,7 @@ fun ChannelAuthorizationScreen(
     val inactiveCount = remember(records) { records.count { it.status == "disabled" || it.status == "rejected" } }
 
     ExpressiveTintedScaffold(
-        title = "渠道授权",
+        title = moviePilotText("渠道授权"),
         subtitle = "机器人 5 分钟绑定码与授权审批",
         onBack = onBack,
         actions = {
@@ -289,7 +289,7 @@ fun ChannelAuthorizationScreen(
                                 )
                                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                     NativeAdaptivePill(
-                                        title = "复制绑定码",
+                                        title = moviePilotText("复制绑定码"),
                                         selected = false,
                                         icon = Icons.Rounded.ContentCopy,
                                         onClick = {
@@ -556,7 +556,7 @@ fun ChannelAuthorizationScreen(
                                 if (isAdmin && !selectionMode) {
                                     if (rec.status == "pending") {
                                         NativeAdaptivePill(
-                                            title = "批准",
+                                            title = moviePilotText("批准"),
                                             selected = true,
                                             onClick = {
                                                 scope.launch {
@@ -577,7 +577,7 @@ fun ChannelAuthorizationScreen(
                                         onClick = { confirmHardDelete = rec },
                                         modifier = Modifier.size(34.dp),
                                     ) {
-                                        Icon(Icons.Rounded.Delete, contentDescription = "删除记录", tint = colors.danger, modifier = Modifier.size(18.dp))
+                                        Icon(Icons.Rounded.Delete, contentDescription = moviePilotText("删除记录"), tint = colors.danger, modifier = Modifier.size(18.dp))
                                     }
                                 }
                             }

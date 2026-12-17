@@ -1676,7 +1676,7 @@ fun PersonDetailScreen(
             if (works.isNotEmpty()) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     NativeSectionHeader(
-                        title = "参演作品",
+                        title = moviePilotText("参演作品"),
                         subtitle = "${works.size} 部",
                     )
                 }
@@ -1692,7 +1692,7 @@ fun PersonDetailScreen(
                 }
             } else if (isLoading) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
-                    NativeSectionHeader(title = "参演作品")
+                    NativeSectionHeader(title = moviePilotText("参演作品"))
                 }
                 nativePosterGridSkeletonItems(
                     columns = columns,
@@ -2327,7 +2327,7 @@ private fun SeasonDetailHeroCard(
                         NativeAdaptiveBadge(text = "已入库 $inLibraryCount 集$srvSuffix", tint = colors.success)
                     }
                     !isLoading -> {
-                        NativeAdaptiveBadge(text = "未入库", tint = colors.textMuted)
+                        NativeAdaptiveBadge(text = moviePilotText("未入库"), tint = colors.textMuted)
                     }
                 }
 

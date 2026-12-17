@@ -69,7 +69,7 @@ internal fun PluginRuntimeCapabilitiesSheet(
         PluginAdvancedReader(session) { repository.fetchPluginRuntimeCapabilities(plugin.id) }
     }
     PluginAdvancedReadSheet(
-        title = "运行能力",
+        title = moviePilotText("运行能力"),
         plugin = plugin,
         description = "仅列出插件公开注册的安全元数据，不显示调用参数、凭据或原始响应，也不会执行命令或动作。",
         session = session,
@@ -121,7 +121,7 @@ internal fun PluginDataSummarySheet(
         PluginAdvancedReader(session) { repository.fetchPluginDataSummary(plugin.id) }
     }
     PluginAdvancedReadSheet(
-        title = "数据摘要",
+        title = moviePilotText("数据摘要"),
         plugin = plugin,
         description = "只读诊断：仅获取键名、类型和大小，不获取或展示持久化数据的实际值。敏感键仅作标记。",
         session = session,

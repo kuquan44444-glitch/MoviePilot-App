@@ -129,7 +129,7 @@ fun SubtitleFontsScreen(onBack: () -> Unit) {
     }
 
     ExpressiveTintedScaffold(
-        title = "字幕字体",
+        title = moviePilotText("字幕字体"),
         subtitle = "MPV 与原生内核共用的字幕字体",
         onBack = onBack,
     ) {
@@ -281,7 +281,7 @@ fun SubtitleFontsScreen(onBack: () -> Unit) {
                                             )
                                             if (index == 0 && !systemMode) {
                                                 Text(
-                                                    text = "默认",
+                                                    text = moviePilotText("默认"),
                                                     color = colors.accent,
                                                     fontSize = 10.sp,
                                                     fontWeight = FontWeight.Bold,

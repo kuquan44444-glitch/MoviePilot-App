@@ -251,7 +251,7 @@ private fun PluginCloneSheet(
                         )
                         NativeFormDivider()
                         NativeFormInputRow(
-                            label = "分身名称",
+                            label = moviePilotText("分身名称"),
                             value = name,
                             onValueChange = { name = it; fieldErrors = fieldErrors - "name" },
                             placeholder = "输入分身名称",
@@ -260,10 +260,10 @@ private fun PluginCloneSheet(
                         )
                         NativeFormDivider()
                         NativeFormInputRow(
-                            label = "分身描述",
+                            label = moviePilotText("分身描述"),
                             value = description,
                             onValueChange = { description = it; fieldErrors = fieldErrors - "description" },
-                            placeholder = "可选描述说明",
+                            placeholder = moviePilotText("可选描述说明"),
                             errorText = fieldErrors["description"]?.joinToString("；"),
                             enabled = !busy,
                         )

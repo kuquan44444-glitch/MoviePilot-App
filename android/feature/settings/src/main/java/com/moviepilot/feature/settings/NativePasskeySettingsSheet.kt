@@ -82,7 +82,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
         } catch (error: CancellationException) {
             throw error
         } catch (error: Exception) {
-            message = "读取通行密钥失败，请稍后重试。"
+            message = moviePilotText("读取通行密钥失败，请稍后重试。")
         } finally {
             loading = false
         }
@@ -225,7 +225,7 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
     if (confirmingInstance) {
         AlertDialog(
             onDismissRequest = { confirmingInstance = false },
-            title = { Text("启用当前地址") },
+            title = { Text(moviePilotText("启用当前地址")) },
             text = { Text("确认允许通过以下地址使用通行密钥登录当前实例：\n${(repository.session.value as? com.moviepilot.rustbridge.SessionState.Authenticated)?.serverUrl.orEmpty()}") },
             dismissButton = { TextButton(onClick = { confirmingInstance = false }) { Text(moviePilotText("取消")) } },
             confirmButton = {
@@ -265,10 +265,10 @@ internal fun NativePasskeySettingsSheet(repository: MoviePilotRepository, onDism
                 )
                 NativeFormSection {
                     NativeFormInputRow(
-                        label = "登录密码",
+                        label = moviePilotText("登录密码"),
                         value = password,
                         onValueChange = { password = it },
-                        placeholder = "请输入当前账号密码",
+                        placeholder = moviePilotText("请输入当前账号密码"),
                         isPassword = true,
                     )
                 }

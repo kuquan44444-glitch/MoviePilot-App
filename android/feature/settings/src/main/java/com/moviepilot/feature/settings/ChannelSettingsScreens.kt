@@ -409,19 +409,19 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
     }
 
     ExpressiveTintedScaffold(
-        title = "通知渠道",
+        title = moviePilotText("通知渠道"),
         subtitle = if (isLoading && settings == null) "共享连接、投递规则与机器人交互"
         else "已配置 ${orderedConnections.size} 个共享渠道连接",
         onBack = onBack,
         actions = {
             ExpressiveHeaderActionButton(
                 icon = Icons.Rounded.Tune,
-                contentDescription = "全局通知设置",
+                contentDescription = moviePilotText("全局通知设置"),
                 onClick = { showGlobalSettings = true },
             )
             ExpressiveHeaderActionButton(
                 icon = Icons.Rounded.Add,
-                contentDescription = "新增通知渠道",
+                contentDescription = moviePilotText("新增通知渠道"),
                 onClick = { showAddSheet = true },
             )
         },
@@ -541,14 +541,14 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
                                         }
                                         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                                             DropdownMenuItem(
-                                                text = { Text("连接配置") },
+                                                text = { Text(moviePilotText("连接配置")) },
                                                 onClick = {
                                                     menuOpen = false
                                                     editorTarget = conn to 0
                                                 },
                                             )
                                             DropdownMenuItem(
-                                                text = { Text("通知管理") },
+                                                text = { Text(moviePilotText("通知管理")) },
                                                 onClick = {
                                                     menuOpen = false
                                                     editorTarget = conn to 1
@@ -556,7 +556,7 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
                                             )
                                             if (interaction != null) {
                                                 DropdownMenuItem(
-                                                    text = { Text("交互管理") },
+                                                    text = { Text(moviePilotText("交互管理")) },
                                                     onClick = {
                                                         menuOpen = false
                                                         editorTarget = conn to 2
@@ -699,7 +699,7 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
         val interRev = currentSettings?.interactionFor(conn.id)?.revision
         AlertDialog(
             onDismissRequest = { deletingTarget = null },
-            title = { Text("删除渠道连接") },
+            title = { Text(moviePilotText("删除渠道连接")) },
             text = {
                 val impact = if (refs != null) {
                     "当前连接关联了 ${refs.memberCount} 条授权成员记录和 ${refs.taskCount} 条历史任务。删除后将立即停止收发，历史记录保留。"
@@ -780,7 +780,7 @@ private fun GlobalNotificationSettingsSheet(
     if (discard) {
         AlertDialog(
             onDismissRequest = { discard = false },
-            title = { Text("放弃当前修改？") },
+            title = { Text(moviePilotText("放弃当前修改？")) },
             confirmButton = { TextButton(onClick = onDismiss) { Text(moviePilotText("确认")) } },
             dismissButton = { TextButton(onClick = { discard = false }) { Text(moviePilotText("取消")) } },
         )
@@ -1246,14 +1246,14 @@ private fun ChannelEditorSheet(
 
                     NativeFormSection(title = "基础状态") {
                         NativeFormInputRow(
-                            label = "连接名称",
+                            label = moviePilotText("连接名称"),
                             value = connName,
                             onValueChange = { connName = it },
                             placeholder = "输入连接名称",
                         )
                         NativeFormDivider()
                         NativeFormToggleRow(
-                            label = "启用此共享连接",
+                            label = moviePilotText("启用此共享连接"),
                             subtitle = "关闭后将同时暂停该连接的通知投递和机器人交互",
                             checked = connEnabled,
                             onCheckedChange = { connEnabled = it },
@@ -1319,7 +1319,7 @@ private fun ChannelEditorSheet(
                                     subtitle = if (latestConn.inboundTokenConfigured) "已配置，留空保持不变（32~256 字符）" else "可选，设置 32~256 字符专用回调令牌",
                                     value = inboundToken,
                                     onValueChange = { inboundToken = it },
-                                    placeholder = "留空不修改",
+                                    placeholder = moviePilotText("留空不修改"),
                                     isPassword = true,
                                     monospace = true,
                                 )
@@ -1496,7 +1496,7 @@ private fun ChannelEditorSheet(
                         ) {
                             Text("投递规则（${routeRules.size} / 100）", color = colors.textSecondary, fontSize = 13.sp)
                             NativeAdaptivePill(
-                                title = "新增规则",
+                                title = moviePilotText("新增规则"),
                                 selected = true,
                                 icon = Icons.Rounded.Add,
                                 onClick = {
@@ -1685,7 +1685,7 @@ private fun ChannelEditorSheet(
                         ) {
                             Text("准入规则（${admissionRules.size} / 100）", color = colors.textSecondary, fontSize = 13.sp)
                             NativeAdaptivePill(
-                                title = "新增规则",
+                                title = moviePilotText("新增规则"),
                                 selected = true,
                                 icon = Icons.Rounded.Add,
                                 onClick = {
@@ -1730,10 +1730,10 @@ private fun ChannelEditorSheet(
                                                     colors = SwitchDefaults.colors(checkedThumbColor = colors.primaryButtonFg, checkedTrackColor = colors.accent),
                                                 )
                                                 IconButton(onClick = { editingAdmissionRule = idx to rule }, modifier = Modifier.size(32.dp)) {
-                                                    Icon(Icons.Rounded.Edit, contentDescription = "编辑", tint = colors.accent, modifier = Modifier.size(18.dp))
+                                                    Icon(Icons.Rounded.Edit, contentDescription = moviePilotText("编辑"), tint = colors.accent, modifier = Modifier.size(18.dp))
                                                 }
                                                 IconButton(onClick = { admissionRules = admissionRules.toMutableList().also { it.removeAt(idx) } }, modifier = Modifier.size(32.dp)) {
-                                                    Icon(Icons.Rounded.Delete, contentDescription = "删除", tint = colors.danger, modifier = Modifier.size(18.dp))
+                                                    Icon(Icons.Rounded.Delete, contentDescription = moviePilotText("删除"), tint = colors.danger, modifier = Modifier.size(18.dp))
                                                 }
                                             }
                                             FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -1776,7 +1776,7 @@ private fun ChannelEditorSheet(
                         ) {
                             Text("自动下载规则（${autoDownloadRules.size} / 100）", color = colors.textSecondary, fontSize = 13.sp)
                             NativeAdaptivePill(
-                                title = "新增规则",
+                                title = moviePilotText("新增规则"),
                                 selected = true,
                                 icon = Icons.Rounded.Add,
                                 onClick = {
@@ -1819,10 +1819,10 @@ private fun ChannelEditorSheet(
                                                 colors = SwitchDefaults.colors(checkedThumbColor = colors.primaryButtonFg, checkedTrackColor = colors.accent),
                                             )
                                             IconButton(onClick = { editingDownloadRule = idx to rule }, modifier = Modifier.size(32.dp)) {
-                                                Icon(Icons.Rounded.Edit, contentDescription = "编辑", tint = colors.accent, modifier = Modifier.size(18.dp))
+                                                Icon(Icons.Rounded.Edit, contentDescription = moviePilotText("编辑"), tint = colors.accent, modifier = Modifier.size(18.dp))
                                             }
                                             IconButton(onClick = { autoDownloadRules = autoDownloadRules.toMutableList().also { it.removeAt(idx) } }, modifier = Modifier.size(32.dp)) {
-                                                Icon(Icons.Rounded.Delete, contentDescription = "删除", tint = colors.danger, modifier = Modifier.size(18.dp))
+                                                Icon(Icons.Rounded.Delete, contentDescription = moviePilotText("删除"), tint = colors.danger, modifier = Modifier.size(18.dp))
                                             }
                                         }
                                     }
@@ -1835,7 +1835,7 @@ private fun ChannelEditorSheet(
                     if (capabilities.interactionForm == "discord-command" || latestConn.provider == "discord") {
                         NativeFormSection(title = "Discord 指令作用域") {
                             NativeFormInputRow(
-                                label = "服务器 Guild ID",
+                                label = moviePilotText("服务器 Guild ID"),
                                 subtitle = "留空则注册全局斜杠指令；填写后仅在指定服务器即时生效",
                                 value = discordGuildId,
                                 onValueChange = { discordGuildId = it.filter(Char::isDigit) },
@@ -1905,7 +1905,7 @@ private fun ChannelEditorSheet(
                     admission = nextMode
                     admissionRules = emptyList()
                     pendingDiscardAdmission = null
-                }) { Text("确认切换", color = colors.danger) }
+                }) { Text(moviePilotText("确认切换"), color = colors.danger) }
             },
             dismissButton = { TextButton(onClick = { pendingDiscardAdmission = null }) { Text(moviePilotText("取消")) } },
         )
@@ -1921,7 +1921,7 @@ private fun ChannelEditorSheet(
                     autoDownload = nextMode
                     autoDownloadRules = emptyList()
                     pendingDiscardDownload = null
-                }) { Text("确认切换", color = colors.danger) }
+                }) { Text(moviePilotText("确认切换"), color = colors.danger) }
             },
             dismissButton = { TextButton(onClick = { pendingDiscardDownload = null }) { Text(moviePilotText("取消")) } },
         )

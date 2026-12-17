@@ -182,12 +182,12 @@ fun UsersManagementScreen(
 
     ExpressiveTintedScaffold(
         title = if (loading) "用户管理" else "用户管理 (${users.size})",
-        subtitle = "账号角色、权限分配与安全管理",
+        subtitle = moviePilotText("账号角色、权限分配与安全管理"),
         onBack = onBack,
         actions = {
             ExpressiveHeaderActionButton(
                 icon = Icons.Outlined.PersonAdd,
-                contentDescription = "新增用户",
+                contentDescription = moviePilotText("新增用户"),
                 onClick = { openEditor(null) },
             )
         },
@@ -215,13 +215,13 @@ fun UsersManagementScreen(
                 verticalArrangement = Arrangement.spacedBy(18.dp),
             ) {
                 if (failed) {
-                    item { TextButton(onClick = { refresh++ }) { Text("用户读取失败，重新加载") } }
+                    item { TextButton(onClick = { refresh++ }) { Text(moviePilotText("用户读取失败，重新加载")) } }
                 } else {
                     item(key = "user_search") {
-                        NativeFormSearchBar(value = query, onValueChange = { query = it }, placeholder = "搜索用户名、昵称或邮箱")
+                        NativeFormSearchBar(value = query, onValueChange = { query = it }, placeholder = moviePilotText("搜索用户名、昵称或邮箱"))
                     }
                     if (matches.isEmpty()) {
-                        item { Text(if (users.isEmpty()) "暂无用户" else "没有匹配的用户", color = colors.textSecondary) }
+                        item { Text(if (users.isEmpty()) moviePilotText("暂无用户") else moviePilotText("没有匹配的用户"), color = colors.textSecondary) }
                     }
                 }
                 if (admins.isNotEmpty()) {
@@ -265,7 +265,7 @@ fun UsersManagementScreen(
     confirmDeleteUser?.let { target ->
         AlertDialog(
             onDismissRequest = { confirmDeleteUser = null },
-            title = { Text("确认删除用户") },
+            title = { Text(moviePilotText("确认删除用户")) },
             text = { Text("确定要永久删除账号「${target.identity.name}」吗？") },
             dismissButton = {
                 TextButton(onClick = { confirmDeleteUser = null }) { Text(moviePilotText("取消")) }
@@ -325,35 +325,35 @@ private fun UserEditorSheet(
             modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text(if (creating) "新增用户" else "编辑用户", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-            NativeFormSection(title = "账号资料") {
-                NativeFormInputRow("用户名", name, { name = it }, placeholder = "必填", enabled = !saving)
+            Text(if (creating) moviePilotText("新增用户") else moviePilotText("编辑用户"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            NativeFormSection(title = moviePilotText("账号资料")) {
+                NativeFormInputRow(moviePilotText("用户名"), name, { name = it }, placeholder = moviePilotText("必填"), enabled = !saving)
                 NativeFormDivider()
-                NativeFormInputRow("昵称", profile["nickname"] ?: original?.profile("nickname").orEmpty(),
-                    { profile["nickname"] = it }, placeholder = "可选", enabled = !saving)
+                NativeFormInputRow(moviePilotText("昵称"), profile["nickname"] ?: original?.profile("nickname").orEmpty(),
+                    { profile["nickname"] = it }, placeholder = moviePilotText("可选"), enabled = !saving)
                 NativeFormDivider()
-                NativeFormInputRow("邮箱", email, { email = it }, placeholder = "可选", enabled = !saving)
+                NativeFormInputRow(moviePilotText("邮箱"), email, { email = it }, placeholder = moviePilotText("可选"), enabled = !saving)
                 NativeFormDivider()
                 NativeFormInputRow(if (creating) "密码" else "重置密码", password, { password = it },
-                    placeholder = if (creating) "输入初始密码" else "留空不修改", isPassword = true, enabled = !saving)
+                    placeholder = if (creating) moviePilotText("输入初始密码") else moviePilotText("留空不修改"), isPassword = true, enabled = !saving)
                 if (creating || password.isNotEmpty() || confirmation.isNotEmpty()) {
                     NativeFormDivider()
                     NativeFormInputRow("确认密码", confirmation, { confirmation = it }, isPassword = true, enabled = !saving,
-                        errorText = if (confirmation.isNotEmpty() && password != confirmation) "两次密码不一致" else null)
+                        errorText = if (confirmation.isNotEmpty() && password != confirmation) moviePilotText("两次密码不一致") else null)
                 }
             }
             if (!isCurrent) {
-                NativeFormSection(title = "状态与角色") {
+                NativeFormSection(title = moviePilotText("状态与角色")) {
                     NativeFormToggleRow("启用账号", active, { active = it }, enabled = !saving)
                     NativeFormDivider()
                     NativeFormToggleRow("超级管理员", superuser, { superuser = it }, enabled = !saving)
                 }
             }
-            NativeFormSection(title = "渠道用户标识") {
+            NativeFormSection(title = moviePilotText("渠道用户标识")) {
                 UserFormOptions.channels.entries.forEachIndexed { index, (key, label) ->
                     if (index > 0) NativeFormDivider()
                     NativeFormInputRow(label, profile[key] ?: original?.profile(key).orEmpty(), { profile[key] = it },
-                        placeholder = "可选", enabled = !saving)
+                        placeholder = moviePilotText("可选"), enabled = !saving)
                 }
             }
             if (!isCurrent && !superuser) {
@@ -405,7 +405,7 @@ private fun UserEditorSheet(
                 colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
                 shape = CircleShape,
                 modifier = Modifier.fillMaxWidth().height(48.dp),
-            ) { Text(if (saving) "保存中…" else "保存", fontWeight = FontWeight.Bold) }
+            ) { Text(if (saving) moviePilotText("保存中…") else moviePilotText("保存"), fontWeight = FontWeight.Bold) }
             Spacer(Modifier.height(16.dp))
         }
     }
@@ -507,7 +507,7 @@ private val SYSTEM_MULTILINE_FIELD_KEYS = setOf(
 fun SystemSettingsScreen(repository: MoviePilotRepository, onBack: () -> Unit) {
     SystemEnvSettingsScaffold(
         repository = repository,
-        title = "高级系统设置",
+        title = moviePilotText("高级系统设置"),
         isAdmin = true,
         assistantOnly = false,
         canShowFloatingAssistant = false,
@@ -525,7 +525,7 @@ fun AssistantSettingsScreen(
 ) {
     SystemEnvSettingsScaffold(
         repository = repository,
-        title = "智能助手",
+        title = moviePilotText("智能助手"),
         isAdmin = isAdmin,
         assistantOnly = true,
         canShowFloatingAssistant = canShowFloatingAssistant,
@@ -604,7 +604,7 @@ private fun SystemEnvSettingsScaffold(
                         }
                     }
                 }, enabled = changed && !saving, shape = CircleShape, color = colors.accent, contentColor = colors.primaryButtonFg) {
-                    Text(if (saving) "保存中" else "保存", modifier = Modifier.padding(horizontal = 16.dp, vertical = 9.dp))
+                    Text(if (saving) moviePilotText("保存中") else moviePilotText("保存"), modifier = Modifier.padding(horizontal = 16.dp, vertical = 9.dp))
                 }
             }
         },
@@ -618,9 +618,9 @@ private fun SystemEnvSettingsScaffold(
             ) {
                 if (assistantOnly && canShowFloatingAssistant) {
                     item(key = "assistant-floating-entry") {
-                        NativeFormSection(title = "悬浮入口") {
+                        NativeFormSection(title = moviePilotText("悬浮入口")) {
                             NativeFormToggleRow(
-                                label = "悬浮智能助手",
+                                label = moviePilotText("悬浮智能助手"),
                                 checked = appearance.showAgentMascot,
                                 onCheckedChange = { enabled ->
                                     if (AndroidAgentPetManager.canShowFloatingAssistant) {
@@ -634,7 +634,7 @@ private fun SystemEnvSettingsScaffold(
                     item(key = "assistant-floating-unavailable") {
                         NativeFormSection {
                             Text(
-                                "服务端当前未开启悬浮智能助手入口。",
+                                moviePilotText("服务端当前未开启悬浮智能助手入口。"),
                                 color = colors.textSecondary,
                                 fontSize = 13.5.sp,
                                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
@@ -662,12 +662,12 @@ private fun SystemEnvSettingsScaffold(
                                             field.options.isNotEmpty() -> SubscriptionChoice(field.title, value, field.options,
                                                 !saving, onChoose = edit)
                                             field.kind == "list" || field.key in SYSTEM_MULTILINE_FIELD_KEYS ->
-                                                NativeFormMultilineRow(field.title, value, edit, placeholder = "未设置", enabled = !saving)
+                                                NativeFormMultilineRow(field.title, value, edit, placeholder = moviePilotText("未设置"), enabled = !saving)
                                             else -> NativeFormInputRow(
                                                 field.title,
                                                 value,
                                                 edit,
-                                                placeholder = "未设置",
+                                                placeholder = moviePilotText("未设置"),
                                                 enabled = !saving,
                                                 isPassword = field.kind == "secret",
                                                 keyboardOptions = when (field.kind) {
@@ -695,12 +695,12 @@ private fun SubscriptionChoice(
 ) {
     var expanded by remember { mutableStateOf(false) }
     Box {
-        SimpleSettingRow(title, options[value] ?: value?.let { it + suffix } ?: "读取失败") {
+        SimpleSettingRow(moviePilotText(title), options[value]?.let { moviePilotText(it) } ?: value?.let { it + suffix } ?: moviePilotText("读取失败")) {
             if (enabled && value != null) expanded = true
         }
         DropdownMenu(expanded = expanded && enabled, onDismissRequest = { expanded = false }) {
             options.forEach { (id, label) ->
-                DropdownMenuItem(text = { Text(label) }, onClick = {
+                DropdownMenuItem(text = { Text(moviePilotText(label)) }, onClick = {
                     expanded = false
                     onChoose(id)
                 })
@@ -713,12 +713,12 @@ private fun SubscriptionChoice(
 @Composable
 private fun SubscriptionPolicyForm(settings: SubscribeSearchSettingsDto, enabled: Boolean, update: (SubscribeSearchSettingsDto) -> Unit) {
     val policy = settings.policy
-    NativeFormSection(title = "订阅与刷新") {
+    NativeFormSection(title = moviePilotText("订阅与刷新")) {
         SubscriptionChoice("订阅模式", policy.mode, mapOf("spider" to "自动", "rss" to "RSS 订阅"), enabled) {
             update(settings.copy(policy = policy.copy(mode = it)))
         }
         NativeFormDivider()
-        SubscriptionChoice("刷新周期", policy.refreshMinutes?.toString(),
+        SubscriptionChoice(moviePilotText("刷新周期"), policy.refreshMinutes?.toString(),
             listOf(5, 10, 20, 30, 60, 720, 1440).associate { it.toString() to "$it 分钟" }, enabled, " 分钟") {
             update(settings.copy(policy = policy.copy(refreshMinutes = it.toInt())))
         }
@@ -730,10 +730,10 @@ private fun SubscriptionPolicyForm(settings: SubscribeSearchSettingsDto, enabled
         NativeFormDivider()
         NativeFormToggleRow("定时搜索", policy.timedSearch == true,
             { update(settings.copy(policy = policy.copy(timedSearch = it))) },
-            enabled = enabled && policy.timedSearch != null, subtitle = "洗版订阅始终使用全量搜索")
+            enabled = enabled && policy.timedSearch != null, subtitle = moviePilotText("洗版订阅始终使用全量搜索"))
         if (policy.timedSearch == true) {
             NativeFormDivider()
-            SubscriptionChoice("搜索周期", policy.searchHours?.toString(),
+            SubscriptionChoice(moviePilotText("搜索周期"), policy.searchHours?.toString(),
                 listOf(24, 72, 168).associate { it.toString() to "$it 小时" }, enabled, " 小时") {
                 update(settings.copy(policy = policy.copy(searchHours = it.toInt())))
             }
@@ -742,7 +742,7 @@ private fun SubscriptionPolicyForm(settings: SubscribeSearchSettingsDto, enabled
         NativeFormToggleRow("检查本地媒体库", policy.checkLibrary == true,
             { update(settings.copy(policy = policy.copy(checkLibrary = it))) }, enabled = enabled && policy.checkLibrary != null)
     }
-    NativeFormSection(title = "搜索与下载") {
+    NativeFormSection(title = moviePilotText("搜索与下载")) {
         NativeFormInputRow("下载标签", policy.torrentTag.orEmpty(),
             { update(settings.copy(policy = policy.copy(torrentTag = it))) }, enabled = enabled && policy.torrentTag != null)
         NativeFormDivider()
@@ -847,8 +847,8 @@ fun SubscribeSearchSettingsScreen(
     }
 
     ExpressiveTintedScaffold(
-        title = "订阅与搜索",
-        subtitle = "站点范围、优先级规则组与刷新策略",
+        title = moviePilotText("订阅与搜索"),
+        subtitle = moviePilotText("站点范围、优先级规则组与刷新策略"),
         onBack = onBack,
         actions = {
             Surface(
@@ -873,7 +873,7 @@ fun SubscribeSearchSettingsScreen(
                 contentColor = colors.primaryButtonFg,
             ) {
                 Text(
-                    "保存",
+                    moviePilotText("保存"),
                     fontSize = 13.5.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 9.dp),
@@ -887,18 +887,18 @@ fun SubscribeSearchSettingsScreen(
             }
 
             if (defaultRuleType != null && defaultRuleReadFailed && !isLoadingDefaultRule) {
-                TextButton(onClick = { defaultRuleType?.let(::loadDefaultRule) }) { Text("重试读取默认订阅规则") }
+                TextButton(onClick = { defaultRuleType?.let(::loadDefaultRule) }) { Text(moviePilotText("重试读取默认订阅规则")) }
             }
             if (!isLoading && settings.needsReload(musicFeatureEnabled)) {
-                Text("部分设置尚未成功读取，仅可保存已读取并修改的字段", color = colors.danger, fontSize = 12.5.sp, modifier = Modifier.padding(horizontal = margin))
+                Text(moviePilotText("部分设置尚未成功读取，仅可保存已读取并修改的字段"), color = colors.danger, fontSize = 12.5.sp, modifier = Modifier.padding(horizontal = margin))
                 TextButton(onClick = { scope.launch { reloadSettings() } }, enabled = !isSaving) { Text(moviePilotText("重试读取设置")) }
             }
             siteReadError?.let { message ->
                 Text(message, color = colors.danger, fontSize = 12.5.sp, modifier = Modifier.padding(horizontal = margin))
-                TextButton(onClick = { scope.launch { loadSiteOptions() } }, enabled = !isSaving && !isLoadingSites) { Text("重试读取站点") }
+                TextButton(onClick = { scope.launch { loadSiteOptions() } }, enabled = !isSaving && !isLoadingSites) { Text(moviePilotText("重试读取站点")) }
             }
             if (isLoadingDefaultRule) {
-                Text("正在读取默认订阅规则…", color = colors.textSecondary, modifier = Modifier.padding(horizontal = margin))
+                Text(moviePilotText("正在读取默认订阅规则…"), color = colors.textSecondary, modifier = Modifier.padding(horizontal = margin))
             }
             if (isLoading) {
                 NativeCardListSkeleton(
@@ -925,7 +925,7 @@ fun SubscribeSearchSettingsScreen(
                 ) {
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("站点范围", color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
+                            Text(moviePilotText("站点范围"), color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
                             CinematicPanel(padding = 0.dp, showsShadow = false) {
                                 Column {
                                     SimpleSettingRow("订阅站点", if ("RssSites" in settings.loadedValues) "已选 ${settings.rssSiteIds.size} 站" else "读取失败") { if (!isSaving && sitesLoaded && "RssSites" in settings.loadedValues) pickerTarget = "rss" }
@@ -1029,9 +1029,9 @@ fun SubscribeSearchSettingsScreen(
         }
         NativeGlassSheet(onDismissRequest = { rulePickerTarget = null }) {
             Column(modifier = Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(when (target) { "subscribe" -> "订阅优先级规则"; "best" -> "洗版优先级规则"; else -> "搜索优先级规则" }, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
+                Text(when (target) { "subscribe" -> moviePilotText("订阅优先级规则"); "best" -> moviePilotText("洗版优先级规则"); else -> moviePilotText("搜索优先级规则") }, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
                 if (!settings.ruleGroupsLoaded) {
-                    Text("规则组加载失败，请重试", color = colors.textSecondary)
+                    Text(moviePilotText("规则组加载失败，请重试"), color = colors.textSecondary)
                     TextButton(onClick = { scope.launch { reloadSettings() } }) { Text(moviePilotText("重新加载")) }
                 } else {
                     val options = (settings.filterRuleGroups.map { it.name } + selected).distinct()
@@ -1073,7 +1073,7 @@ fun SubscribeSearchSettingsScreen(
                         settings = if (target == "musicRss") settings.copy(musicRssSiteIds = emptyList())
                         else settings.copy(musicIndexerSiteIds = emptyList())
                     }, enabled = !isSaving && currentIds.isNotEmpty()) {
-                        Text("使用全部音乐站点")
+                        Text(moviePilotText("使用全部音乐站点"))
                     }
                 }
                 if (isLoading && options.isEmpty()) {
@@ -1196,7 +1196,7 @@ fun MediaSourcesSettingsScreen(
     LaunchedEffect(Unit) { loadSources() }
 
     ExpressiveTintedScaffold(
-        title = "媒体数据源",
+        title = moviePilotText("媒体数据源"),
         subtitle = if (isLoading) "正在同步搜索与刮削来源…" else "已启用 ${selected.count { repository.allowsMediaSource(it) }} 个搜索与刮削来源",
         onBack = onBack,
         actions = {
@@ -1221,7 +1221,7 @@ fun MediaSourcesSettingsScreen(
                 contentColor = colors.primaryButtonFg,
             ) {
                 Text(
-                    "保存",
+                    moviePilotText("保存"),
                     fontSize = 13.5.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 9.dp),
@@ -1316,7 +1316,7 @@ fun MediaSourcesSettingsScreen(
                     }
                     item {
                         Text(
-                            "仅展示后端已支持的媒体数据源模块；关闭或启用底层插件模块可在插件中心与 Web 高级设置中调整。",
+                            moviePilotText("仅展示后端已支持的媒体数据源模块；关闭或启用底层插件模块可在插件中心与 Web 高级设置中调整。"),
                             color = colors.textMuted,
                             fontSize = 12.sp,
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp),
@@ -1372,13 +1372,13 @@ fun DownloadersSettingsScreen(
     }
 
     ExpressiveTintedScaffold(
-        title = "下载器",
+        title = moviePilotText("下载器"),
         subtitle = if (isLoading && list.isEmpty()) "qBittorrent · Transmission · rTorrent" else "已配置 ${list.size} 个下载客户端",
         onBack = onBack,
         actions = {
             if (!failed && !isLoading && !saving) ExpressiveHeaderActionButton(
                 icon = Icons.Rounded.Add,
-                contentDescription = "添加下载器",
+                contentDescription = moviePilotText("添加下载器"),
                 onClick = {
                     feedback = ""
                     editingItem = DownloaderSettings.create(list.isEmpty())
@@ -1409,13 +1409,13 @@ fun DownloadersSettingsScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 if (failed) {
-                    item { TextButton(onClick = { scope.launch { reload() } }) { Text("读取下载器失败，点击重试") } }
+                    item { TextButton(onClick = { scope.launch { reload() } }) { Text(moviePilotText("读取下载器失败，点击重试")) } }
                 } else if (list.isEmpty()) {
                     item(key = "dl_empty") {
                         CinematicPanel(padding = 20.dp) {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text("暂未配置下载器", color = colors.textPrimary, fontSize = 15.5.sp, fontWeight = FontWeight.Bold)
-                                Text("点击右上角「+」即可接入 qBittorrent、Transmission 或 rTorrent 下载客户端。", color = colors.textSecondary, fontSize = 13.sp)
+                                Text(moviePilotText("暂未配置下载器"), color = colors.textPrimary, fontSize = 15.5.sp, fontWeight = FontWeight.Bold)
+                                Text(moviePilotText("点击右上角「+」即可接入 qBittorrent、Transmission 或 rTorrent 下载客户端。"), color = colors.textSecondary, fontSize = 13.sp)
                             }
                         }
                     }
@@ -1493,7 +1493,7 @@ fun DownloadersSettingsScreen(
                     .padding(horizontal = 20.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                Text(if (isCreateMode) "新增下载器" else "编辑下载器", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Text(if (isCreateMode) moviePilotText("新增下载器") else moviePilotText("编辑下载器"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     downloaderTypes.forEach { (k, lbl) ->
                         NativeAdaptivePill(
@@ -1506,27 +1506,27 @@ fun DownloadersSettingsScreen(
                         )
                     }
                 }
-                NativeFormSection(title = "连接参数") {
-                    NativeFormInputRow(label = "名称", value = name, onValueChange = { name = it }, placeholder = "例如：qBittorrent", enabled = !saving, errorText = if (duplicate) "名称已存在" else null)
+                NativeFormSection(title = moviePilotText("连接参数")) {
+                    NativeFormInputRow(label = moviePilotText("名称"), value = name, onValueChange = { name = it }, placeholder = moviePilotText("例如：qBittorrent"), enabled = !saving, errorText = if (duplicate) moviePilotText("名称已存在") else null)
                     NativeFormDivider()
-                    NativeFormInputRow(label = "服务地址", value = host, onValueChange = { host = it }, placeholder = "http://127.0.0.1:8080", monospace = true, enabled = !saving)
+                    NativeFormInputRow(label = moviePilotText("服务地址"), value = host, onValueChange = { host = it }, placeholder = "http://127.0.0.1:8080", monospace = true, enabled = !saving)
                     NativeFormDivider()
                     if (type == "qbittorrent") {
-                        NativeFormInputRow("API Key", apiKey, { apiKey = it }, placeholder = "可选", isPassword = true, enabled = !saving)
+                        NativeFormInputRow("API Key", apiKey, { apiKey = it }, placeholder = moviePilotText("可选"), isPassword = true, enabled = !saving)
                         NativeFormDivider()
                     }
-                    NativeFormInputRow(label = "用户名", value = username, onValueChange = { username = it }, placeholder = "输入用户名", enabled = !saving && !apiKeyActive)
+                    NativeFormInputRow(label = moviePilotText("用户名"), value = username, onValueChange = { username = it }, placeholder = moviePilotText("输入用户名"), enabled = !saving && !apiKeyActive)
                     NativeFormDivider()
-                    NativeFormInputRow(label = "密码", value = password, onValueChange = { password = it }, placeholder = "输入密码", isPassword = true, enabled = !saving && !apiKeyActive)
+                    NativeFormInputRow(label = moviePilotText("密码"), value = password, onValueChange = { password = it }, placeholder = moviePilotText("输入密码"), isPassword = true, enabled = !saving && !apiKeyActive)
                 }
                 NativeFormSection {
-                    NativeFormToggleRow(label = "启用此下载器", checked = enabled, onCheckedChange = { enabled = it; if (!it) isDefault = false }, enabled = !saving)
+                    NativeFormToggleRow(label = moviePilotText("启用此下载器"), checked = enabled, onCheckedChange = { enabled = it; if (!it) isDefault = false }, enabled = !saving)
                     NativeFormDivider()
-                    NativeFormToggleRow(label = "设为默认下载器", checked = isDefault, onCheckedChange = { isDefault = it }, enabled = enabled && !saving)
+                    NativeFormToggleRow(label = moviePilotText("设为默认下载器"), checked = isDefault, onCheckedChange = { isDefault = it }, enabled = enabled && !saving)
                 }
                 val options = DownloaderSettings.options(type)
                 if (options.isNotEmpty()) {
-                    NativeFormSection(title = "下载选项") {
+                    NativeFormSection(title = moviePilotText("下载选项")) {
                         options.entries.forEachIndexed { index, (key, label) ->
                             if (index > 0) NativeFormDivider()
                             NativeFormToggleRow(label, switches.getValue(key), { switches = switches + (key to it) },
@@ -1583,7 +1583,7 @@ fun DownloadersSettingsScreen(
     confirmDelete?.let { target ->
         AlertDialog(
             onDismissRequest = { confirmDelete = null },
-            title = { Text("确认删除下载器") },
+            title = { Text(moviePilotText("确认删除下载器")) },
             text = { Text("确定要删除「${target.service.name}」吗？") },
             confirmButton = {
                 TextButton(onClick = {
@@ -1614,7 +1614,7 @@ fun DownloadersSettingsScreen(
 @Composable
 private fun DownloaderMappings(rows: List<DownloaderMapping>, storages: List<StorageConfigDto>, enabled: Boolean,
     onChange: (List<DownloaderMapping>) -> Unit) {
-    NativeFormSection(title = "路径映射") {
+    NativeFormSection(title = moviePilotText("路径映射")) {
         rows.forEachIndexed { index, row ->
             val current = StorageIdentity.find(storages, row.storage)?.reference ?: row.storage
             val options = (storages + StorageConfigDto("本地", "local") + StorageConfigDto(current, current)).distinctBy { it.reference }
@@ -1627,15 +1627,15 @@ private fun DownloaderMappings(rows: List<DownloaderMapping>, storages: List<Sto
             }
             NativeFormInputRow("存储路径", row.path, { value ->
                 onChange(rows.toMutableList().apply { set(index, row.copy(source = row.prefix + value)) })
-            }, enabled = enabled, placeholder = "绝对路径")
+            }, enabled = enabled, placeholder = moviePilotText("绝对路径"))
             NativeFormDivider()
             NativeFormInputRow("下载器路径", row.destination, { value ->
                 onChange(rows.toMutableList().apply { set(index, row.copy(destination = value)) })
-            }, enabled = enabled, placeholder = "绝对路径", errorText = if (row.valid) null else "请填写两侧绝对路径")
-            TextButton(enabled = enabled, onClick = { onChange(rows.filterIndexed { i, _ -> i != index }) }) { Text("移除映射") }
+            }, enabled = enabled, placeholder = moviePilotText("绝对路径"), errorText = if (row.valid) null else moviePilotText("请填写两侧绝对路径"))
+            TextButton(enabled = enabled, onClick = { onChange(rows.filterIndexed { i, _ -> i != index }) }) { Text(moviePilotText("移除映射")) }
             NativeFormDivider()
         }
-        TextButton(enabled = enabled, onClick = { onChange(rows + DownloaderMapping()) }) { Text("添加路径映射") }
+        TextButton(enabled = enabled, onClick = { onChange(rows + DownloaderMapping()) }) { Text(moviePilotText("添加路径映射")) }
     }
 }
 
@@ -1692,13 +1692,13 @@ fun MediaServersSettingsScreen(
     LaunchedEffect(owner) { reload() }
 
     ExpressiveTintedScaffold(
-        title = "媒体服务器",
+        title = moviePilotText("媒体服务器"),
         subtitle = if (isLoading && visible.isEmpty()) "正在加载" else "已接入 ${visible.size} 个播放服务端",
         onBack = onBack,
         actions = {
             if (!isLoading && !failed && !saving) ExpressiveHeaderActionButton(
                 icon = Icons.Rounded.Add,
-                contentDescription = "添加媒体服务器",
+                contentDescription = moviePilotText("添加媒体服务器"),
                 onClick = {
                     feedback = ""
                     editingItem = MediaServerDraft()
@@ -1729,13 +1729,13 @@ fun MediaServersSettingsScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 if (failed) {
-                    item { TextButton(onClick = { scope.launch { reload() } }) { Text("读取媒体服务器失败，点击重试") } }
+                    item { TextButton(onClick = { scope.launch { reload() } }) { Text(moviePilotText("读取媒体服务器失败，点击重试")) } }
                 } else if (visible.isEmpty()) {
                     item(key = "ms_empty") {
                         CinematicPanel(padding = 20.dp) {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text("暂未接入媒体服务器", color = colors.textPrimary, fontSize = 15.5.sp, fontWeight = FontWeight.Bold)
-                                Text("点击右上角「+」添加媒体服务器。", color = colors.textSecondary, fontSize = 13.sp)
+                                Text(moviePilotText("暂未接入媒体服务器"), color = colors.textPrimary, fontSize = 15.5.sp, fontWeight = FontWeight.Bold)
+                                Text(moviePilotText("点击右上角「+」添加媒体服务器。"), color = colors.textSecondary, fontSize = 13.sp)
                             }
                         }
                     }
@@ -1806,7 +1806,7 @@ fun MediaServersSettingsScreen(
                 modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                Text(if (isCreateMode) "新增媒体服务器" else "编辑媒体服务器", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Text(if (isCreateMode) moviePilotText("新增媒体服务器") else moviePilotText("编辑媒体服务器"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     MediaServerDraft.types.filterKeys { musicFeatureEnabled || it != "navidrome" }.forEach { (k, label) ->
                         NativeAdaptivePill(title = label, selected = type == k, leadingContent = {
@@ -1816,12 +1816,12 @@ fun MediaServersSettingsScreen(
                                 enabled = service.enabled), interval = draft.interval) else draft.switchType(k) })
                     }
                 }
-                NativeFormSection(title = "服务器信息") {
+                NativeFormSection(title = moviePilotText("服务器信息")) {
                     NativeFormInputRow("名称", service.name, { draft = draft.copy(service = service.copy(name = it)) }, enabled = !saving)
                     NativeFormDivider()
                     NativeFormInputRow("服务器地址", service.host, { draft = draft.copy(service = service.copy(host = it)) }, monospace = true, enabled = !saving)
                     NativeFormDivider()
-                    NativeFormInputRow("外网播放地址", service.playHost, { draft = draft.copy(service = service.copy(playHost = it)) }, placeholder = "可选", enabled = !saving)
+                    NativeFormInputRow(moviePilotText("外网播放地址"), service.playHost, { draft = draft.copy(service = service.copy(playHost = it)) }, placeholder = moviePilotText("可选"), enabled = !saving)
                     if (type == "emby" || draft.account) {
                         NativeFormDivider()
                         NativeFormInputRow("用户名", service.username, { draft = draft.copy(service = service.copy(username = it)) }, enabled = !saving)
@@ -1841,30 +1841,30 @@ fun MediaServersSettingsScreen(
                     }
                     if (type == "plex") {
                         NativeFormDivider()
-                        NativeFormInputRow("超时（秒）", draft.timeout, { draft = draft.copy(timeout = it) }, placeholder = "正整数", enabled = !saving)
+                        NativeFormInputRow(moviePilotText("超时（秒）"), draft.timeout, { draft = draft.copy(timeout = it) }, placeholder = moviePilotText("正整数"), enabled = !saving)
                     }
                     NativeFormDivider()
                     NativeFormToggleRow("启用此服务器", service.enabled, { draft = draft.copy(service = service.copy(enabled = it)) }, enabled = !saving)
                 }
                 if (type == "ugreen") {
-                    NativeFormSection(title = "连接方式") {
+                    NativeFormSection(title = moviePilotText("连接方式")) {
                         MediaServerDraft.modes.forEach { (key, label) ->
                             NativeFormToggleRow(label, draft.mode == key, { if (it) draft = draft.copy(mode = key) }, enabled = !saving)
                         }
                         NativeFormDivider()
                         NativeFormToggleRow("验证 SSL 证书", draft.verifySsl, { draft = draft.copy(verifySsl = it) }, enabled = !saving)
                     }
-                    if (draft.mode != "media_service") NativeFormSection(title = "扫描模式") {
+                    if (draft.mode != "media_service") NativeFormSection(title = moviePilotText("扫描模式")) {
                         MediaServerDraft.scans.forEach { (key, label) ->
                             NativeFormToggleRow(label, draft.scan == key, { if (it) draft = draft.copy(scan = key) }, enabled = !saving)
                         }
                     }
                 }
-                NativeFormSection(title = "媒体库同步") {
-                    NativeFormInputRow("间隔（小时）", draft.interval, { draft = draft.copy(interval = it) }, placeholder = "留空继承，0 关闭", enabled = !saving)
+                NativeFormSection(title = moviePilotText("媒体库同步")) {
+                    NativeFormInputRow(moviePilotText("间隔（小时）"), draft.interval, { draft = draft.copy(interval = it) }, placeholder = moviePilotText("留空继承，0 关闭"), enabled = !saving)
                     NativeFormDivider()
                     (listOf("all") + libraries.keys + draft.libraries).distinct().forEach { id ->
-                        NativeFormToggleRow(if (id == "all") "全部媒体库" else libraries[id] ?: id, id in draft.libraries,
+                        NativeFormToggleRow(if (id == "all") moviePilotText("全部媒体库") else libraries[id] ?: id, id in draft.libraries,
                             { draft = draft.toggleLibrary(id) }, enabled = !saving)
                     }
                 }
@@ -1876,7 +1876,7 @@ fun MediaServersSettingsScreen(
                     }
                     Button(enabled = !saving && draft.valid && (musicFeatureEnabled || type != "navidrome"),
                         onClick = { save(original, draft) }, modifier = Modifier.weight(1f).height(48.dp)) {
-                        Text(if (saving) "保存中…" else "保存配置", fontWeight = FontWeight.Bold)
+                        Text(if (saving) moviePilotText("保存中…") else moviePilotText("保存配置"), fontWeight = FontWeight.Bold)
                     }
                 }
                 Spacer(Modifier.height(18.dp))
@@ -1884,7 +1884,7 @@ fun MediaServersSettingsScreen(
         }
     }
     confirmDelete?.let { target ->
-        AlertDialog(onDismissRequest = { confirmDelete = null }, title = { Text("确认删除媒体服务器") },
+        AlertDialog(onDismissRequest = { confirmDelete = null }, title = { Text(moviePilotText("确认删除媒体服务器")) },
             text = { Text("确定要删除「${target.service.name}」吗？") },
             confirmButton = { TextButton(onClick = { confirmDelete = null; save(target, null) }, enabled = !saving) {
                 Text(moviePilotText("删除"), color = colors.danger)
@@ -1930,7 +1930,7 @@ private fun ScrapingPolicySheet(repository: MoviePilotRepository, owner: Any, mu
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = close, enabled = !saving) { Text(moviePilotText("关闭")) }
                 Spacer(Modifier.weight(1f))
-                Text("刮削策略", color = colors.textPrimary, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                Text(moviePilotText("刮削策略"), color = colors.textPrimary, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                 Spacer(Modifier.weight(1f))
                 TextButton(enabled = changed && !saving, onClick = {
                     if (policy != null && !saving) {
@@ -1945,7 +1945,7 @@ private fun ScrapingPolicySheet(repository: MoviePilotRepository, owner: Any, mu
                             } finally { saving = false }
                         }
                     }
-                }) { Text(if (saving) "保存中" else "保存") }
+                }) { Text(if (saving) moviePilotText("保存中") else moviePilotText("保存")) }
             }
             if (notice.isNotEmpty()) Text(notice, color = colors.textSecondary)
             if (policy == null) {
@@ -2071,14 +2071,14 @@ fun DirectoriesStorageSettingsScreen(
     }
 
     ExpressiveTintedScaffold(
-        title = "整理与目录",
-        subtitle = "目录映射与多网盘挂载",
+        title = moviePilotText("整理与目录"),
+        subtitle = moviePilotText("目录映射与多网盘挂载"),
         onBack = onBack,
         actions = {
             Box {
                 ExpressiveHeaderActionButton(
                     icon = Icons.Rounded.Add,
-                    contentDescription = "新增目录或存储",
+                    contentDescription = moviePilotText("新增目录或存储"),
                     onClick = { showAddMenu = true },
                 )
                 DropdownMenu(
@@ -2086,7 +2086,7 @@ fun DirectoriesStorageSettingsScreen(
                     onDismissRequest = { showAddMenu = false },
                 ) {
                     DropdownMenuItem(
-                        text = { Text("新增目录") },
+                        text = { Text(moviePilotText("新增目录")) },
                         onClick = {
                             showAddMenu = false
                             if (isLoading || directoryFailed || storages.isEmpty()) {
@@ -2105,7 +2105,7 @@ fun DirectoriesStorageSettingsScreen(
                         },
                     )
                     DropdownMenuItem(
-                        text = { Text("新增存储") },
+                        text = { Text(moviePilotText("新增存储")) },
                         onClick = {
                             showAddMenu = false
                             showAddStorageSheet = true
@@ -2137,7 +2137,7 @@ fun DirectoriesStorageSettingsScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("下载与媒体库整理目录", color = colors.textSecondary, fontSize = 13.sp)
+                        Text(moviePilotText("下载与媒体库整理目录"), color = colors.textSecondary, fontSize = 13.sp)
                         if (isLoading && dirs.isEmpty()) {
                             ProvideSkeletonShimmer {
                                 NativeSkeletonBlock(cornerRadius = 4.dp, role = SkeletonSurfaceRole.Bar, modifier = Modifier.size(width = 36.dp, height = 12.dp))
@@ -2154,10 +2154,10 @@ fun DirectoriesStorageSettingsScreen(
                             scrollable = false,
                         )
                     } else if (directoryFailed) {
-                        TextButton(onClick = { isLoading = true; scope.launch { reload() } }) { Text("目录读取失败，重新加载") }
+                        TextButton(onClick = { isLoading = true; scope.launch { reload() } }) { Text(moviePilotText("目录读取失败，重新加载")) }
                     } else if (dirs.isEmpty()) {
                         CinematicPanel(padding = 16.dp, showsShadow = false) {
-                            Text("暂未配置整理目录，点击右上角「+」即可新增下载与媒体库映射目录。", color = colors.textSecondary, fontSize = 13.sp)
+                            Text(moviePilotText("暂未配置整理目录，点击右上角「+」即可新增下载与媒体库映射目录。"), color = colors.textSecondary, fontSize = 13.sp)
                         }
                     } else {
                         dirs.filter { musicFeatureEnabled || repository.allowsDirectory(it) }.forEach { d ->
@@ -2236,7 +2236,7 @@ fun DirectoriesStorageSettingsScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("存储管理", color = colors.textSecondary, fontSize = 13.sp)
+                            Text(moviePilotText("存储管理"), color = colors.textSecondary, fontSize = 13.sp)
                             if (isLoading && adminStorages.isEmpty()) {
                                 ProvideSkeletonShimmer {
                                     NativeSkeletonBlock(cornerRadius = 4.dp, role = SkeletonSurfaceRole.Bar, modifier = Modifier.size(width = 36.dp, height = 12.dp))
@@ -2246,7 +2246,7 @@ fun DirectoriesStorageSettingsScreen(
                             }
                         }
                         NativeAdaptivePill(
-                            title = "新增存储",
+                            title = moviePilotText("新增存储"),
                             selected = true,
                             icon = Icons.Rounded.Add,
                             onClick = { showAddStorageSheet = true },
@@ -2262,7 +2262,7 @@ fun DirectoriesStorageSettingsScreen(
                     } else if (adminStorages.isEmpty()) {
                         CinematicPanel(padding = 18.dp, showsShadow = false) {
                             Text(
-                                "暂未添加存储实例，点击「新增存储」可挂载本地、阿里云盘、115网盘、RClone、OpenList、AList 或 SMB 共享。",
+                                moviePilotText("暂未添加存储实例，点击「新增存储」可挂载本地、阿里云盘、115网盘、RClone、OpenList、AList 或 SMB 共享。"),
                                 color = colors.textSecondary,
                                 fontSize = 13.sp,
                             )
@@ -2319,14 +2319,14 @@ fun DirectoriesStorageSettingsScreen(
                                                     onClick = { menuOpen = true },
                                                     modifier = Modifier.size(34.dp),
                                                 ) {
-                                                    Icon(Icons.Rounded.MoreVert, contentDescription = "更多操作", tint = colors.textSecondary, modifier = Modifier.size(20.dp))
+                                                    Icon(Icons.Rounded.MoreVert, contentDescription = moviePilotText("更多操作"), tint = colors.textSecondary, modifier = Modifier.size(20.dp))
                                                 }
                                                 DropdownMenu(
                                                     expanded = menuOpen,
                                                     onDismissRequest = { menuOpen = false },
                                                 ) {
                                                     DropdownMenuItem(
-                                                        text = { Text(if (st.type in setOf("alipan", "u115")) "扫码 / 授权" else "配置存储") },
+                                                        text = { Text(if (st.type in setOf("alipan", "u115")) moviePilotText("扫码 / 授权") else moviePilotText("配置存储")) },
                                                         onClick = {
                                                             menuOpen = false
                                                             configuringStorage = st
@@ -2371,7 +2371,7 @@ fun DirectoriesStorageSettingsScreen(
                                                     }
                                                     if (st.type != "local") {
                                                         DropdownMenuItem(
-                                                            text = { Text("重置配置") },
+                                                            text = { Text(moviePilotText("重置配置")) },
                                                             onClick = {
                                                                 menuOpen = false
                                                                 confirmResetStorage = st
@@ -2485,7 +2485,7 @@ fun DirectoriesStorageSettingsScreen(
     confirmResetStorage?.let { target ->
         AlertDialog(
             onDismissRequest = { confirmResetStorage = null },
-            title = { Text("重置存储配置") },
+            title = { Text(moviePilotText("重置存储配置")) },
             text = { Text("确定要清除「${target.name}」的认证凭据与连接参数吗？") },
             confirmButton = {
                 TextButton(onClick = {
@@ -2508,7 +2508,7 @@ fun DirectoriesStorageSettingsScreen(
     confirmDeleteStorage?.let { target ->
         AlertDialog(
             onDismissRequest = { confirmDeleteStorage = null },
-            title = { Text("确认删除存储") },
+            title = { Text(moviePilotText("确认删除存储")) },
             text = { Text("确定要删除存储实例「${target.name}」吗？引用该存储的整理目录需同步调整。") },
             confirmButton = {
                 TextButton(onClick = {
@@ -2579,13 +2579,13 @@ fun DirectoriesStorageSettingsScreen(
                     .padding(horizontal = 20.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                Text(if (isCreateMode) "新增整理目录" else "编辑整理目录", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                NativeFormSection(title = "基本信息") {
-                    NativeFormInputRow(label = "目录名称", value = name, onValueChange = { name = it }, placeholder = "例如：电影下载")
+                Text(if (isCreateMode) moviePilotText("新增整理目录") else moviePilotText("编辑整理目录"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                NativeFormSection(title = moviePilotText("基本信息")) {
+                    NativeFormInputRow(label = moviePilotText("目录名称"), value = name, onValueChange = { name = it }, placeholder = moviePilotText("例如：电影下载"))
                     NativeFormDivider()
-                    NativeFormInputRow(label = "优先级", value = priorityText, onValueChange = { priorityText = it.filter(Char::isDigit) }, placeholder = "0", monospace = true)
+                    NativeFormInputRow(label = moviePilotText("优先级"), value = priorityText, onValueChange = { priorityText = it.filter(Char::isDigit) }, placeholder = "0", monospace = true)
                 }
-                NativeFormSection(title = "适用范围") {
+                NativeFormSection(title = moviePilotText("适用范围")) {
                     SubscriptionChoice("媒体类型", mediaType, mapOf("" to "全部", "电影" to "电影", "电视剧" to "电视剧", "音乐" to "音乐")
                         .filterKeys { musicFeatureEnabled || it != "音乐" }, !saving) { type ->
                         if (mediaType != type) {
@@ -2597,19 +2597,19 @@ fun DirectoriesStorageSettingsScreen(
                     }
                     if (mediaType.isNotBlank() || hasReference) {
                         NativeFormDivider()
-                        SubscriptionChoice("媒体分类", selected?.id ?: categoryId.ifBlank { categoryPath },
-                            mapOf("" to "全部") + choices.associate { it.id to it.label }, !saving && categories != null) { id ->
+                        SubscriptionChoice(moviePilotText("媒体分类"), selected?.id ?: categoryId.ifBlank { categoryPath },
+                            mapOf("" to moviePilotText("全部")) + choices.associate { it.id to it.label }, !saving && categories != null) { id ->
                             if (selected?.id != id) {
                                 categoryId = id
                                 categoryPath = ""
                                 if (id.isNotBlank()) { downloadCategory = false; libraryCategory = false }
                             }
                         }
-                        if (categoryFailed) TextButton(onClick = { attempt++ }) { Text("分类读取失败，重试") }
+                        if (categoryFailed) TextButton(onClick = { attempt++ }) { Text(moviePilotText("分类读取失败，重试")) }
                         else if (unresolved && categories != null) Text(moviePilotText("分类已失效或不唯一，请重新选择"), color = colors.danger, modifier = Modifier.padding(14.dp))
                     }
                 }
-                Text("下载源存储", color = colors.textSecondary, fontSize = 12.5.sp)
+                Text(moviePilotText("下载源存储"), color = colors.textSecondary, fontSize = 12.5.sp)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     storageOpts.forEach { st ->
                         NativeAdaptivePill(
@@ -2622,7 +2622,7 @@ fun DirectoriesStorageSettingsScreen(
                         )
                     }
                 }
-                Text("媒体库目标存储", color = colors.textSecondary, fontSize = 12.5.sp)
+                Text(moviePilotText("媒体库目标存储"), color = colors.textSecondary, fontSize = 12.5.sp)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     storageOpts.forEach { st ->
                         NativeAdaptivePill(
@@ -2635,16 +2635,16 @@ fun DirectoriesStorageSettingsScreen(
                         )
                     }
                 }
-                NativeFormSection(title = "目录路径") {
-                    NativeFormInputRow(label = "下载目录路径", value = downloadPath, onValueChange = { downloadPath = it }, placeholder = "/downloads/movies", monospace = true)
+                NativeFormSection(title = moviePilotText("目录路径")) {
+                    NativeFormInputRow(label = moviePilotText("下载目录路径"), value = downloadPath, onValueChange = { downloadPath = it }, placeholder = "/downloads/movies", monospace = true)
                     NativeFormDivider()
-                    NativeFormInputRow(label = "媒体库目录路径", value = libraryPath, onValueChange = { libraryPath = it }, placeholder = "/media/movies", monospace = true)
+                    NativeFormInputRow(label = moviePilotText("媒体库目录路径"), value = libraryPath, onValueChange = { libraryPath = it }, placeholder = "/media/movies", monospace = true)
                 }
                 Text(moviePilotText("整理方式"), color = colors.textSecondary, fontSize = 12.5.sp)
                 if (transferFailed) {
-                    TextButton(onClick = { transferAttempt++ }) { Text("整理方式读取失败，重试") }
+                    TextButton(onClick = { transferAttempt++ }) { Text(moviePilotText("整理方式读取失败，重试")) }
                 } else if (modes == null) {
-                    Text("正在读取整理方式", color = colors.textSecondary)
+                    Text(moviePilotText("正在读取整理方式"), color = colors.textSecondary)
                 } else {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         modes.orEmpty().forEach { (key, label) ->
@@ -2652,13 +2652,13 @@ fun DirectoriesStorageSettingsScreen(
                         }
                     }
                 }
-                Text("监控方式", color = colors.textSecondary, fontSize = 12.5.sp)
+                Text(moviePilotText("监控方式"), color = colors.textSecondary, fontSize = 12.5.sp)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("downloader" to "下载器监控", "monitor" to "目录监控", "" to "不监控").forEach { (k, lbl) ->
                         NativeAdaptivePill(lbl, selected = monitorType == k, onClick = { monitorType = k })
                     }
                 }
-                NativeFormSection(title = "整理选项") {
+                NativeFormSection(title = moviePilotText("整理选项")) {
                     if (monitorType == "monitor") {
                         SubscriptionChoice("监控模式", monitorMode, mapOf("fast" to "性能模式", "compatibility" to "兼容模式"), !saving) { monitorMode = it }
                         NativeFormDivider()
@@ -2678,13 +2678,13 @@ fun DirectoriesStorageSettingsScreen(
                         NativeFormToggleRow("媒体库按分类建子目录", libraryCategory, { libraryCategory = it }, enabled = !saving)
                         NativeFormDivider()
                     }
-                    NativeFormToggleRow(label = "智能重命名", checked = renaming, onCheckedChange = { renaming = it })
+                    NativeFormToggleRow(label = moviePilotText("智能重命名"), checked = renaming, onCheckedChange = { renaming = it })
                     NativeFormDivider()
-                    NativeFormToggleRow(label = "自动刮削元数据", checked = scraping, onCheckedChange = { scraping = it })
+                    NativeFormToggleRow(label = moviePilotText("自动刮削元数据"), checked = scraping, onCheckedChange = { scraping = it })
                     NativeFormDivider()
-                    NativeFormToggleRow(label = "整理完成通知", checked = notify, onCheckedChange = { notify = it })
+                    NativeFormToggleRow(label = moviePilotText("整理完成通知"), checked = notify, onCheckedChange = { notify = it })
                 }
-                if (saveFailed) Text("保存失败，请核对目录和分类后重试", color = colors.danger)
+                if (saveFailed) Text(moviePilotText("保存失败，请核对目录和分类后重试"), color = colors.danger)
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (!isCreateMode) {
                         Button(
@@ -2746,7 +2746,7 @@ fun DirectoriesStorageSettingsScreen(
     confirmDelete?.let { target ->
         AlertDialog(
             onDismissRequest = { confirmDelete = null },
-            title = { Text("确认删除目录") },
+            title = { Text(moviePilotText("确认删除目录")) },
             text = { Text("确定要删除目录配置「${target.name}」吗？") },
             confirmButton = {
                 TextButton(onClick = {
@@ -3640,7 +3640,7 @@ private fun DanmakuAdminConfigSheet(
     val authModes = listOf(
         "none" to "无鉴权",
         "dandanplay_v2" to "弹弹play 签名",
-        "header_token" to "请求头 Token",
+        "header_token" to moviePilotText("请求头 Token"),
     )
     val chConvertModes = listOf(
         0 to "原文",
@@ -4026,7 +4026,7 @@ fun MediaServerAccountBindingsScreen(
         bindingsError = null
         repository.fetchMediaServerAccountBindings()
             .onSuccess { bindings = it }
-            .onFailure { bindingsError = it.message ?: "加载媒体服务器同步状态失败" }
+            .onFailure { bindingsError = it.message ?: moviePilotText("加载媒体服务器同步状态失败") }
         bindingsLoading = false
     }
 
@@ -4035,13 +4035,13 @@ fun MediaServerAccountBindingsScreen(
     }
 
     ExpressiveTintedScaffold(
-        title = "绑定媒体服务器账号",
-        subtitle = "Emby · Jellyfin · Plex 实时播放会话同步",
+        title = moviePilotText("绑定媒体服务器账号"),
+        subtitle = moviePilotText("Emby · Jellyfin · Plex 实时播放会话同步"),
         onBack = onBack,
         actions = {
             ExpressiveHeaderActionButton(
                 icon = Icons.Rounded.Refresh,
-                contentDescription = "刷新媒体服务器绑定状态",
+                contentDescription = moviePilotText("刷新媒体服务器绑定状态"),
                 onClick = {
                     if (!bindingsLoading) {
                         scope.launch { reloadBindings() }
@@ -4076,7 +4076,7 @@ fun MediaServerAccountBindingsScreen(
                                         color = colors.accent,
                                     )
                                     Text(
-                                        "正在加载媒体服务器同步状态…",
+                                        moviePilotText("正在加载媒体服务器同步状态…"),
                                         color = colors.textMuted,
                                         fontSize = 13.5.sp,
                                     )
@@ -4099,7 +4099,7 @@ fun MediaServerAccountBindingsScreen(
                             }
                             bindings.isEmpty() -> {
                                 Text(
-                                    "暂无已启用的媒体服务器",
+                                    moviePilotText("暂无已启用的媒体服务器"),
                                     color = colors.textMuted,
                                     fontSize = 13.5.sp,
                                     modifier = Modifier.padding(16.dp),
@@ -4126,7 +4126,7 @@ fun MediaServerAccountBindingsScreen(
                         }
                     }
                     Text(
-                        "绑定 Emby、Jellyfin 或 Plex 个人账号后，播放进度将实时显示在媒体服务器「正在播放」仪表盘中；密码仅用于一次性换取加密令牌，绝不保存在本地。",
+                        moviePilotText("绑定 Emby、Jellyfin 或 Plex 个人账号后，播放进度将实时显示在媒体服务器「正在播放」仪表盘中；密码仅用于一次性换取加密令牌，绝不保存在本地。"),
                         color = colors.textMuted,
                         fontSize = 12.sp,
                         modifier = Modifier.padding(horizontal = 6.dp),
@@ -4157,7 +4157,7 @@ fun MediaServerAccountBindingsScreen(
         AlertDialog(
             onDismissRequest = { if (!isUnbinding) pendingUnbindTarget = null },
             title = { Text("解除 ${unbindTarget.server} 绑定？") },
-            text = { Text("解绑后将清除已保存的个人同步令牌，恢复为服务器默认进度同步模式。") },
+            text = { Text(moviePilotText("解绑后将清除已保存的个人同步令牌，恢复为服务器默认进度同步模式。")) },
             dismissButton = {
                 TextButton(
                     onClick = { pendingUnbindTarget = null },
@@ -4182,7 +4182,7 @@ fun MediaServerAccountBindingsScreen(
                         }
                     },
                 ) {
-                    Text("确认解绑", color = colors.danger)
+                    Text(moviePilotText("确认解绑"), color = colors.danger)
                 }
             },
         )
@@ -4324,7 +4324,7 @@ private fun MediaServerAccountBindSheet(
             if (isPlex) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     NativeAdaptivePill(
-                        title = "账号密码",
+                        title = moviePilotText("账号密码"),
                         selected = !usePlexToken,
                         onClick = {
                             usePlexToken = false
@@ -4341,28 +4341,28 @@ private fun MediaServerAccountBindSheet(
                     )
                 }
             }
-            NativeFormSection(title = "认证凭据") {
+            NativeFormSection(title = moviePilotText("认证凭据")) {
                 if (isPlex && usePlexToken) {
                     NativeFormInputRow(
                         label = "X-Plex-Token",
                         value = plexToken,
                         onValueChange = { plexToken = it },
-                        placeholder = "粘贴个人 Plex 访问令牌",
+                        placeholder = moviePilotText("粘贴个人 Plex 访问令牌"),
                         isPassword = true,
                     )
                 } else {
                     NativeFormInputRow(
-                        label = "媒体服务器用户名",
+                        label = moviePilotText("媒体服务器用户名"),
                         value = username,
                         onValueChange = { username = it },
-                        placeholder = "输入用户名",
+                        placeholder = moviePilotText("输入用户名"),
                     )
                     NativeFormDivider()
                     NativeFormInputRow(
-                        label = "媒体服务器密码",
+                        label = moviePilotText("媒体服务器密码"),
                         value = password,
                         onValueChange = { password = it },
-                        placeholder = "输入密码",
+                        placeholder = moviePilotText("输入密码"),
                         isPassword = true,
                     )
                 }
@@ -4428,7 +4428,7 @@ private fun MediaServerAccountBindSheet(
                             color = colors.primaryButtonFg,
                         )
                     } else {
-                        Text("确认绑定")
+                        Text(moviePilotText("确认绑定"))
                     }
                 }
             }
@@ -4448,9 +4448,9 @@ private fun SimpleSettingRow(title: String, value: String, onClick: () -> Unit) 
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(title, color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+        Text(moviePilotText(title), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(value, color = colors.textSecondary, fontSize = 14.sp)
+            Text(moviePilotText(value), color = colors.textSecondary, fontSize = 14.sp)
             Spacer(Modifier.width(4.dp))
             Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(18.dp))
         }
@@ -4469,7 +4469,7 @@ private fun CheckCircleMark(selected: Boolean) {
         contentAlignment = Alignment.Center,
     ) {
         if (selected) {
-            Icon(Icons.Rounded.Check, contentDescription = "已选", tint = colors.primaryButtonFg, modifier = Modifier.size(15.dp))
+            Icon(Icons.Rounded.Check, contentDescription = moviePilotText("已选"), tint = colors.primaryButtonFg, modifier = Modifier.size(15.dp))
         }
     }
 }

@@ -1182,23 +1182,23 @@ fun SubscribeEditorSheet(
                                 HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
                             }
                             NativeFormInputRow(
-                                label = "总集数", value = totalEpText, placeholder = "留空自动获取",
+                                label = moviePilotText("总集数"), value = totalEpText, placeholder = "留空自动获取",
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                errorText = if (validTotal) null else "请填写非负整数",
+                                errorText = if (validTotal) null else moviePilotText("请填写非负整数"),
                                 onValueChange = { totalEpText = it },
                             )
                             HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
                             NativeFormInputRow(
-                                label = "开始集数", value = startEpText, placeholder = "从第几集开始订阅",
+                                label = moviePilotText("开始集数"), value = startEpText, placeholder = "从第几集开始订阅",
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                errorText = if (validStart) null else "请填写非负整数",
+                                errorText = if (validStart) null else moviePilotText("请填写非负整数"),
                                 onValueChange = { startEpText = it },
                             )
                             HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
                             NativeFormInputRow(
-                                label = "指定季号", value = seasonText, placeholder = "0(特别篇)~100，留空默认",
+                                label = moviePilotText("指定季号"), value = seasonText, placeholder = "0(特别篇)~100，留空默认",
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                errorText = if (validSeason) null else "可填 0–100，0 为特别篇",
+                                errorText = if (validSeason) null else moviePilotText("可填 0–100，0 为特别篇"),
                                 onValueChange = { seasonText = it },
                             )
                             HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
@@ -1287,7 +1287,7 @@ fun SubscribeEditorSheet(
                             Text(moviePilotText("下载器"), color = colors.textPrimary, fontSize = 15.sp)
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 NativeAdaptivePill(
-                                    title = "默认",
+                                    title = moviePilotText("默认"),
                                     leadingContent = { NativeEntityLogo("downloader", "default", size = 16.dp, cornerRadius = 4.dp) },
                                     selected = downloader == "默认",
                                     onClick = { downloader = "默认" },
@@ -1436,7 +1436,7 @@ fun SubscribeEditorSheet(
                     if (resourceSearchEnabled) {
                         HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
                         NativeFormToggleRow(
-                            label = "自定义搜索间隔",
+                            label = moviePilotText("自定义搜索间隔"),
                             subtitle = if (interval.text == null) "跟随系统" else null,
                             checked = interval.text != null,
                             enabled = !isSaving,
@@ -1445,10 +1445,10 @@ fun SubscribeEditorSheet(
                         interval.text?.let { text ->
                             HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
                             NativeFormInputRow(
-                                label = "搜索间隔（小时）",
+                                label = moviePilotText("搜索间隔（小时）"),
                                 value = text,
                                 placeholder = "1–8760",
-                                errorText = if (interval.valid) null else "请输入 1–8760 的整数小时",
+                                errorText = if (interval.valid) null else moviePilotText("请输入 1–8760 的整数小时"),
                                 enabled = !isSaving,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                 onValueChange = { interval = SubscriptionInterval(it) },
@@ -3243,7 +3243,7 @@ private fun DownloadFileEntryCard(
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 NativeAdaptivePill(
-                    title = "复制路径",
+                    title = moviePilotText("复制路径"),
                     selected = false,
                     icon = Icons.Rounded.ContentCopy,
                     onClick = { onCopyPath(dl.filePath) },
@@ -3333,14 +3333,14 @@ private fun LibraryFileEntryCard(
         ) {
             if (lib.filePath.isNotBlank()) {
                 NativeAdaptivePill(
-                    title = "复制路径",
+                    title = moviePilotText("复制路径"),
                     selected = false,
                     icon = Icons.Rounded.ContentCopy,
                     onClick = { onCopyPath(lib.filePath) },
                 )
                 if (isHttpUrl) {
                     NativeAdaptivePill(
-                        title = "打开链接",
+                        title = moviePilotText("打开链接"),
                         selected = false,
                         icon = Icons.Rounded.OpenInBrowser,
                         onClick = { onOpenBrowser(lib.filePath) },
@@ -3351,7 +3351,7 @@ private fun LibraryFileEntryCard(
             if (!lib.server.isNullOrBlank() && !lib.itemid.isNullOrBlank()) {
                 if (onPlayMedia != null) {
                     NativeAdaptivePill(
-                        title = "立即播放",
+                        title = moviePilotText("立即播放"),
                         selected = true,
                         icon = Icons.Rounded.PlayArrow,
                         tint = colors.accent,
@@ -3397,7 +3397,7 @@ private fun LibraryFileEntryCard(
                 }
                 if (onOpenServerItem != null) {
                     NativeAdaptivePill(
-                        title = "媒体库详情",
+                        title = moviePilotText("媒体库详情"),
                         selected = false,
                         icon = Icons.Rounded.VideoLibrary,
                         onClick = { onOpenServerItem(lib.itemid!!, lib.server!!, fallbackTitle) },

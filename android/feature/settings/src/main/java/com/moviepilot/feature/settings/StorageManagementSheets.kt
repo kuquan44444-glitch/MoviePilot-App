@@ -461,11 +461,11 @@ private fun LocalStorageInfoContent(
     }
     NativeFormSection(title = "存储名称") {
         NativeFormInputRow(
-            label = "显示名称",
+            label = moviePilotText("显示名称"),
             value = name,
             onValueChange = { name = it },
-            placeholder = "本地",
-            errorText = if (conflict) "名称与其他存储重复" else null,
+            placeholder = moviePilotText("本地"),
+            errorText = if (conflict) moviePilotText("名称与其他存储重复") else null,
         )
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -750,7 +750,7 @@ private fun U115StorageAuthContent(
             },
             shape = CircleShape,
             modifier = Modifier.height(46.dp),
-        ) { Text("重置配置") }
+        ) { Text(moviePilotText("重置配置")) }
         OutlinedButton(
             onClick = onDismiss,
             shape = CircleShape,
@@ -781,7 +781,7 @@ private fun RcloneStorageConfigContent(
 
     NativeFormSection(title = "RClone 配置") {
         NativeFormInputRow(
-            label = "配置文件路径",
+            label = moviePilotText("配置文件路径"),
             value = filepath,
             onValueChange = { filepath = it },
             placeholder = defaultPath,
@@ -881,7 +881,7 @@ private fun AlistStorageConfigContent(
             monospace = true,
         )
     }
-    Text("登录方式", color = colors.textSecondary, fontSize = 12.5.sp)
+    Text(moviePilotText("登录方式"), color = colors.textSecondary, fontSize = 12.5.sp)
     NativeSegmentedControl(
         options = listOf("账号密码", "令牌", "访客"),
         selectedIndex = loginModeIndex,
@@ -890,9 +890,9 @@ private fun AlistStorageConfigContent(
     when (loginModeIndex) {
         0 -> {
             NativeFormSection(title = "账号凭据") {
-                NativeFormInputRow(label = "用户名", value = username, onValueChange = { username = it }, placeholder = "admin")
+                NativeFormInputRow(label = moviePilotText("用户名"), value = username, onValueChange = { username = it }, placeholder = "admin")
                 NativeFormDivider()
-                NativeFormInputRow(label = "密码", value = password, onValueChange = { password = it }, placeholder = "输入密码", isPassword = true)
+                NativeFormInputRow(label = moviePilotText("密码"), value = password, onValueChange = { password = it }, placeholder = moviePilotText("输入密码"), isPassword = true)
             }
         }
         1 -> {
@@ -1004,7 +1004,7 @@ private fun SmbStorageConfigContent(
     }
 
     NativeFormSection(title = "服务器与共享") {
-        NativeFormInputRow(label = "主机地址", value = host, onValueChange = { host = it }, placeholder = "192.168.1.100", monospace = true)
+        NativeFormInputRow(label = moviePilotText("主机地址"), value = host, onValueChange = { host = it }, placeholder = "192.168.1.100", monospace = true)
         NativeFormDivider()
         NativeFormInputRow(label = "端口（可选）", value = port, onValueChange = { port = it.filter(Char::isDigit) }, placeholder = "445", monospace = true)
         NativeFormDivider()
@@ -1016,7 +1016,7 @@ private fun SmbStorageConfigContent(
         )
         NativeFormDivider()
         if (!multiShare) {
-            NativeFormInputRow(label = "共享名称", value = share, onValueChange = { share = it }, placeholder = "media", monospace = true)
+            NativeFormInputRow(label = moviePilotText("共享名称"), value = share, onValueChange = { share = it }, placeholder = "media", monospace = true)
         } else {
             NativeFormMultilineRow(
                 label = "共享目录列表（每行一个）",
@@ -1032,9 +1032,9 @@ private fun SmbStorageConfigContent(
     sharesError?.let { Text(it, color = colors.danger, fontSize = 12.sp) }
 
     NativeFormSection(title = "认证凭据（可选）") {
-        NativeFormInputRow(label = "用户名", value = username, onValueChange = { username = it }, placeholder = "guest")
+        NativeFormInputRow(label = moviePilotText("用户名"), value = username, onValueChange = { username = it }, placeholder = "guest")
         NativeFormDivider()
-        NativeFormInputRow(label = "密码", value = password, onValueChange = { password = it }, placeholder = "输入密码", isPassword = true)
+        NativeFormInputRow(label = moviePilotText("密码"), value = password, onValueChange = { password = it }, placeholder = moviePilotText("输入密码"), isPassword = true)
         NativeFormDivider()
         NativeFormInputRow(label = "工作组 / 域", value = domain, onValueChange = { domain = it }, placeholder = "WORKGROUP")
     }
@@ -1118,7 +1118,7 @@ private fun CustomStorageConfigContent(
     }
     NativeFormSection(title = "存储信息") {
         NativeFormInputRow(
-            label = "存储类型",
+            label = moviePilotText("存储类型"),
             value = storage.type,
             onValueChange = {},
             enabled = false,
@@ -1127,11 +1127,11 @@ private fun CustomStorageConfigContent(
         )
         NativeFormDivider()
         NativeFormInputRow(
-            label = "显示名称",
+            label = moviePilotText("显示名称"),
             value = name,
             onValueChange = { name = it },
             placeholder = "输入显示名称",
-            errorText = if (conflict) "名称与其他存储重复" else null,
+            errorText = if (conflict) moviePilotText("名称与其他存储重复") else null,
         )
     }
     Button(
