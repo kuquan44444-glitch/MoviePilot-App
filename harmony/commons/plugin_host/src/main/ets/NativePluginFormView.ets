@@ -1279,6 +1279,7 @@ export struct NativePluginDataBlocksView {
  */
 @Component
 export struct IsolatedVuePluginWebView {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @StorageLink(HarmonyAppearanceStore.KEY_WINDOW_WIDTH_VP) @Watch('onHostWindowResize') windowWidthVp: number = 412;
@@ -1608,7 +1609,7 @@ if(!window.MoviePilotNative&&window.__mpHarmonyChromeHost){
     this.activeConfirmationId = conf.id;
     this.getUIContext().showAlertDialog({
       title: conf.title,
-      message: conf.message.length > 0 ? conf.message : '请确认是否继续此操作？',
+      message: conf.message.length > 0 ? conf.message : harmonyText(this.locale, this.getUIContext(), '请确认是否继续此操作？'),
       autoCancel: true,
       primaryButton: {
         value: conf.cancelText,
@@ -2140,7 +2141,7 @@ export struct NativePluginHostView {
                   HarmonyFormDivider()
                   Row({ space: 8 }) {
                     NativeAdaptivePill({
-                      title: '每15分',
+                      title: harmonyText(this.locale, this.getUIContext(), '每15分'),
                       selected: String(this.draftModel[field.modelKey ?? ''] ?? '') === '*/15 * * * *',
                       onTap: () => this.setDraftValue(field.modelKey, '*/15 * * * *')
                     })
@@ -2150,7 +2151,7 @@ export struct NativePluginHostView {
                       onTap: () => this.setDraftValue(field.modelKey, '0 * * * *')
                     })
                     NativeAdaptivePill({
-                      title: '每天9点',
+                      title: harmonyText(this.locale, this.getUIContext(), '每天9点'),
                       selected: String(this.draftModel[field.modelKey ?? ''] ?? '') === '0 9 * * *',
                       onTap: () => this.setDraftValue(field.modelKey, '0 9 * * *')
                     })
