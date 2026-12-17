@@ -320,9 +320,9 @@ struct NativePluginMarketPage: View {
             installedFilter = option
           } label: {
             if installedFilter == option {
-              Label(option.rawValue, systemImage: "checkmark")
+              Label(L10n.text(option.rawValue), systemImage: "checkmark")
             } else {
-              Text(option.rawValue)
+              Text(L10n.text(option.rawValue))
             }
           }
         }
@@ -333,9 +333,9 @@ struct NativePluginMarketPage: View {
             sortMode = option
           } label: {
             if sortMode == option {
-              Label(option.rawValue, systemImage: "checkmark")
+              Label(L10n.text(option.rawValue), systemImage: "checkmark")
             } else {
-              Text(option.rawValue)
+              Text(L10n.text(option.rawValue))
             }
           }
         }
@@ -599,7 +599,7 @@ struct NativePluginMarketPage: View {
           systemName: feedback.isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
         )
         .foregroundStyle(feedback.isError ? NativeTheme.warning : NativeTheme.success)
-        Text(feedback.message).font(.subheadline).foregroundStyle(.primary)
+        Text(L10n.text(feedback.message)).font(.subheadline).foregroundStyle(.primary)
         Spacer(minLength: 0)
         Button {
           self.feedback = nil
@@ -1018,7 +1018,7 @@ struct NativePluginMarketPage: View {
       }
       feedback = NativePluginMarketFeedback(
         isError: false,
-        message: resp.message?.isEmpty == false ? resp.message! : "「\(plugin.displayName)」更新已完成。")
+        message: resp.message?.isEmpty == false ? resp.message! : L10n.format("「%@」更新已完成。", "\(plugin.displayName)"))
       recordPluginUpdated(id: plugin.id, sourcePluginID: plugin.sourcePluginID)
       reloadToken += 1
     } catch {
@@ -1108,7 +1108,7 @@ private struct NativeInstalledPluginOrderSheet: View {
         CinematicBackground()
         List {
           ForEach(items) { item in
-            Text(item.displayName)
+            Text(L10n.text(item.displayName))
               .listRowBackground(Color.clear)
               .deleteDisabled(true)
               .accessibilityIdentifier("native-plugin-order-\(item.id)")
@@ -1190,7 +1190,7 @@ private struct NativePluginStorePage: View {
                     ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
                 )
                 .foregroundStyle(feedback.isError ? NativeTheme.warning : NativeTheme.success)
-                Text(feedback.message).font(.subheadline).foregroundStyle(.primary)
+                Text(L10n.text(feedback.message)).font(.subheadline).foregroundStyle(.primary)
                 Spacer(minLength: 0)
                 Button {
                   self.feedback = nil
@@ -1305,9 +1305,9 @@ private struct NativePluginStorePage: View {
                 marketFilter = option
               } label: {
                 if marketFilter == option {
-                  Label(option.rawValue, systemImage: "checkmark")
+                  Label(L10n.text(option.rawValue), systemImage: "checkmark")
                 } else {
-                  Text(option.rawValue)
+                  Text(L10n.text(option.rawValue))
                 }
               }
             }
@@ -1318,9 +1318,9 @@ private struct NativePluginStorePage: View {
                 sortMode = option
               } label: {
                 if sortMode == option {
-                  Label(option.rawValue, systemImage: "checkmark")
+                  Label(L10n.text(option.rawValue), systemImage: "checkmark")
                 } else {
-                  Text(option.rawValue)
+                  Text(L10n.text(option.rawValue))
                 }
               }
             }
@@ -1448,7 +1448,7 @@ private struct NativePluginStorePage: View {
   ) -> some View {
     let selectedCount = selection.wrappedValue.count
     return Menu {
-      Section(title) {
+      Section(L10n.text(title)) {
         ForEach(values, id: \.self) { value in
           facetToggle(value: value, selection: selection, displayValue: displayValue)
         }
@@ -1738,7 +1738,7 @@ private struct NativePluginCardSurface: View {
               .fill(isInactive ? Color.secondary.opacity(0.42) : NativeTheme.success)
               .frame(width: 7, height: 7)
           }
-          Text(plugin.displayName)
+          Text(L10n.text(plugin.displayName))
             .font(.headline.weight(.semibold))
             .foregroundStyle(isInactive ? Color.secondary : Color.primary)
             .lineLimit(1)
@@ -1777,7 +1777,7 @@ private struct NativePluginCardSurface: View {
         HStack(alignment: .center, spacing: 12) {
           VStack(alignment: .leading, spacing: 6) {
             if !plugin.summary.isEmpty {
-              Text(plugin.summary)
+              Text(L10n.text(plugin.summary))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .lineLimit(3)
@@ -1786,7 +1786,7 @@ private struct NativePluginCardSurface: View {
             if !isInstalledContext && !plugin.labels.isEmpty {
               HStack(spacing: 5) {
                 ForEach(plugin.labels.prefix(3), id: \.self) { label in
-                  Text(label)
+                  Text(L10n.text(label))
                     .font(.caption2.weight(.medium))
                     .foregroundStyle(
                       isDark ? Color.white.opacity(0.90) : Color.primary.opacity(0.82)
@@ -1940,7 +1940,7 @@ private struct NativePluginCardSurface: View {
   }
 
   private func badgePill(_ text: String, tint: Color) -> some View {
-    Text(text)
+    Text(L10n.text(text))
       .font(.caption2.weight(.semibold))
       .foregroundStyle(tint)
       .padding(.horizontal, 7)
@@ -2022,7 +2022,7 @@ private struct NativePluginMarketDetailSheet: View {
                       ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
                   )
                   .foregroundStyle(bannerIsError ? NativeTheme.warning : NativeTheme.success)
-                  Text(bannerMessage).font(.caption).foregroundStyle(.primary)
+                  Text(L10n.text(bannerMessage)).font(.caption).foregroundStyle(.primary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
               }
@@ -2078,7 +2078,7 @@ private struct NativePluginMarketDetailSheet: View {
             inactive: false)
           VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 6) {
-              Text(plugin.displayName)
+              Text(L10n.text(plugin.displayName))
                 .font(.headline)
                 .foregroundStyle(.primary)
               if !plugin.version.isEmpty {
@@ -2112,7 +2112,7 @@ private struct NativePluginMarketDetailSheet: View {
           Spacer(minLength: 0)
         }
         if !plugin.summary.isEmpty {
-          Text(plugin.summary)
+          Text(L10n.text(plugin.summary))
             .font(.subheadline)
             .foregroundStyle(.primary)
         }
@@ -2120,7 +2120,7 @@ private struct NativePluginMarketDetailSheet: View {
           ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 6) {
               ForEach(plugin.labels, id: \.self) { label in
-                NativeAdaptiveBadge(label, tint: NativeTheme.brand)
+                NativeAdaptiveBadge(L10n.text(label), tint: NativeTheme.brand)
               }
             }
           }
@@ -2208,7 +2208,7 @@ private struct NativePluginMarketDetailSheet: View {
                     .foregroundStyle(isSelected ? NativeTheme.brand : Color.secondary)
                     VStack(alignment: .leading, spacing: 2) {
                       HStack(spacing: 6) {
-                        Text(candidate.displayLabel)
+                        Text(L10n.text(candidate.displayLabel))
                           .font(.caption.weight(.semibold))
                           .foregroundStyle(.primary)
                           .lineLimit(1)
@@ -2217,7 +2217,7 @@ private struct NativePluginMarketDetailSheet: View {
                           tint: candidate.sourceType == "official"
                             ? NativeTheme.success : NativeTheme.info)
                         if isBound {
-                          NativeAdaptiveBadge("已绑定", tint: NativeTheme.brand)
+                          NativeAdaptiveBadge(L10n.text("已绑定"), tint: NativeTheme.brand)
                         }
                       }
                       HStack(spacing: 6) {
@@ -2461,11 +2461,11 @@ private struct NativePluginMarketDetailSheet: View {
         }
       }
       let verSuffix = releaseVersion.map { " (\($0))" } ?? ""
-      onCompleted("「\(plugin.displayName)」\(verSuffix) 安装/更新已完成。")
+      onCompleted(L10n.format("「%@」%@ 安装/更新已完成。", "\(plugin.displayName)", "\(verSuffix)"))
       dismiss()
     } catch {
       bannerIsError = true
-      bannerMessage = "安装/更新失败：\(error.localizedDescription)"
+      bannerMessage = L10n.format("安装/更新失败：%@", "\(error.localizedDescription)")
     }
   }
 
@@ -2491,7 +2491,7 @@ private struct NativePluginMarketDetailSheet: View {
           bannerMessage = resp.message ?? L10n.text("切换插件源失败。")
           return
         }
-        onCompleted("已切换「\(plugin.displayName)」的插件源。")
+        onCompleted(L10n.format("已切换「%@」的插件源。", "\(plugin.displayName)"))
         dismiss()
       } else {
         let payload = NativePluginSourceInstallPayload(
@@ -2509,12 +2509,12 @@ private struct NativePluginMarketDetailSheet: View {
           bannerMessage = resp.message ?? L10n.text("绑定插件源失败。")
           return
         }
-        onCompleted("已为「\(plugin.displayName)」绑定在线插件源。")
+        onCompleted(L10n.format("已为「%@」绑定在线插件源。", "\(plugin.displayName)"))
         dismiss()
       }
     } catch {
       bannerIsError = true
-      bannerMessage = "来源操作失败：\(error.localizedDescription)"
+      bannerMessage = L10n.format("来源操作失败：%@", "\(error.localizedDescription)")
     }
   }
 
@@ -2538,10 +2538,10 @@ private struct NativePluginMarketDetailSheet: View {
       userStars = stars
       if let updated = resp.data { liveRating = updated }
       bannerIsError = false
-      bannerMessage = "已提交 \(stars) 星评分。"
+      bannerMessage = L10n.format("已提交 %@ 星评分。", "\(stars)")
     } catch {
       bannerIsError = true
-      bannerMessage = "评分提交失败：\(error.localizedDescription)"
+      bannerMessage = L10n.format("评分提交失败：%@", "\(error.localizedDescription)")
     }
   }
 
@@ -2635,12 +2635,12 @@ private struct NativePluginVersionHistorySheet: View {
                   session: session, iconReference: plugin.pluginIcon, size: 46, cornerRadius: 12,
                   inactive: false)
                 VStack(alignment: .leading, spacing: 3) {
-                  Text(plugin.displayName)
+                  Text(L10n.text(plugin.displayName))
                     .font(.headline)
                     .foregroundStyle(.primary)
                   HStack(spacing: 8) {
                     if !plugin.version.isEmpty {
-                      Text(plugin.installed ? "当前 v\(plugin.version)" : "最新 v\(plugin.version)")
+                      Text(plugin.installed ? L10n.format("当前 v%@", "\(plugin.version)") : L10n.format("最新 v%@", "\(plugin.version)"))
                         .font(.caption.monospacedDigit().weight(.semibold))
                         .foregroundStyle(appearance.accentColor)
                     }
@@ -2663,7 +2663,7 @@ private struct NativePluginVersionHistorySheet: View {
                       ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
                   )
                   .foregroundStyle(bannerIsError ? NativeTheme.warning : NativeTheme.success)
-                  Text(bannerMessage).font(.caption).foregroundStyle(.primary)
+                  Text(L10n.text(bannerMessage)).font(.caption).foregroundStyle(.primary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
               }
@@ -2713,9 +2713,9 @@ private struct NativePluginVersionHistorySheet: View {
                           .font(.subheadline.monospaced().weight(.semibold))
                           .foregroundStyle(.primary)
                         if row.isCurrent {
-                          NativeAdaptiveBadge("当前版本", tint: NativeTheme.success)
+                          NativeAdaptiveBadge(L10n.text("当前版本"), tint: NativeTheme.success)
                         } else if row.isLatest {
-                          NativeAdaptiveBadge("最新", tint: appearance.accentColor)
+                          NativeAdaptiveBadge(L10n.text("最新"), tint: appearance.accentColor)
                         }
                         Spacer(minLength: 4)
                         if let installVer = row.installVersion, !installVer.isEmpty, !row.isCurrent
@@ -2850,11 +2850,11 @@ private struct NativePluginVersionHistorySheet: View {
         bannerMessage = resp.message ?? L10n.text("安装指定版本失败。")
         return
       }
-      onCompleted("「\(plugin.displayName)」(\(version)) 安装已完成。")
+      onCompleted(L10n.format("「%@」(%@) 安装已完成。", "\(plugin.displayName)", "\(version)"))
       dismiss()
     } catch {
       bannerIsError = true
-      bannerMessage = "安装失败：\(error.localizedDescription)"
+      bannerMessage = L10n.format("安装失败：%@", "\(error.localizedDescription)")
     }
   }
 
@@ -2910,7 +2910,7 @@ private struct NativePluginCloneSheet: View {
     self.session = session
     self.plugin = plugin
     self.onCloned = onCloned
-    _name = State(initialValue: "\(plugin.displayName) 分身")
+    _name = State(initialValue: L10n.format("%@ 分身", "\(plugin.displayName)"))
     _descriptionText = State(initialValue: plugin.summary)
     _iconText = State(initialValue: plugin.pluginIcon ?? "")
   }
@@ -2937,7 +2937,7 @@ private struct NativePluginCloneSheet: View {
                 HStack(spacing: 8) {
                   Image(systemName: "exclamationmark.triangle.fill")
                     .foregroundStyle(NativeTheme.danger)
-                  Text(errorMessage).font(.caption).foregroundStyle(NativeTheme.danger)
+                  Text(L10n.text(errorMessage)).font(.caption).foregroundStyle(NativeTheme.danger)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
               }
@@ -3076,11 +3076,11 @@ private struct NativePluginCloneSheet: View {
     -> some View
   {
     HStack(spacing: 12) {
-      Text(title)
+      Text(L10n.text(title))
         .font(.body)
         .foregroundStyle(.primary)
         .frame(width: 88, alignment: .leading)
-      TextField(placeholder, text: text)
+      TextField(L10n.text(placeholder), text: text)
         .font(.subheadline)
         .multilineTextAlignment(.trailing)
         .autocorrectionDisabled()
@@ -3127,7 +3127,7 @@ private struct NativePluginCloneSheet: View {
         return
       }
       let newID = resp.data?.instanceID ?? ""
-      onCloned(newID.isEmpty ? "已成功创建「\(plugin.displayName)」的分身。" : "已创建分身：\(newID)。")
+      onCloned(newID.isEmpty ? L10n.format("已成功创建「%@」的分身。", "\(plugin.displayName)") : L10n.format("已创建分身：%@。", "\(newID)"))
       dismiss()
     } catch {
       errorMessage = L10n.format("创建插件分身失败：%@", "\(error.localizedDescription)")
@@ -3148,7 +3148,7 @@ private struct NativePluginLogSheet: View {
       NativeDiagnosticsToolsPage(
         session: session, initialTool: .liveLog,
         logfile: "plugins/\(plugin.id.lowercased()).log",
-        logTitle: "\(plugin.displayName) 日志"
+        logTitle: L10n.format("%@ 日志", "\(plugin.displayName)")
       )
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
@@ -3186,9 +3186,9 @@ private struct NativePluginCapabilitiesSheet: View {
           VStack(alignment: .leading, spacing: 14) {
             if isLoading {
               VStack(alignment: .leading, spacing: 14) {
-                ForEach(["注册命令", "定时服务", "工作流动作"], id: \.self) { sectionTitle in
+                ForEach([L10n.text("注册命令"), L10n.text("定时服务"), L10n.text("工作流动作")], id: \.self) { sectionTitle in
                   VStack(alignment: .leading, spacing: 6) {
-                    Text(sectionTitle)
+                    Text(L10n.text(sectionTitle))
                       .font(.caption.weight(.semibold))
                       .foregroundStyle(.secondary)
                       .padding(.horizontal, 4)
@@ -3250,7 +3250,7 @@ private struct NativePluginCapabilitiesSheet: View {
 
   private func capabilityCard(title: String, rows: [(String, String)]) -> some View {
     VStack(alignment: .leading, spacing: 6) {
-      Text(title).font(.caption.weight(.semibold)).foregroundStyle(.secondary).padding(
+      Text(L10n.text(title)).font(.caption.weight(.semibold)).foregroundStyle(.secondary).padding(
         .horizontal, 4)
       CinematicPanel(padding: 13) {
         if rows.isEmpty {
@@ -3261,10 +3261,10 @@ private struct NativePluginCapabilitiesSheet: View {
             ForEach(Array(rows.enumerated()), id: \.offset) { idx, row in
               if idx > 0 { Divider().overlay(NativeTheme.divider) }
               HStack {
-                Text(row.0).font(.subheadline.weight(.medium)).foregroundStyle(.primary)
+                Text(L10n.text(row.0)).font(.subheadline.weight(.medium)).foregroundStyle(.primary)
                 Spacer(minLength: 8)
                 if !row.1.isEmpty {
-                  Text(row.1).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                  Text(L10n.text(row.1)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 }
               }
             }
@@ -3441,7 +3441,7 @@ private struct NativePluginInstanceManageSheet: View {
           VStack(alignment: .leading, spacing: 12) {
             if let statusMessage {
               CinematicPanel(padding: 11) {
-                Text(statusMessage).font(.caption).foregroundStyle(.primary)
+                Text(L10n.text(statusMessage)).font(.caption).foregroundStyle(.primary)
                   .frame(maxWidth: .infinity, alignment: .leading)
               }
             }
@@ -3452,14 +3452,14 @@ private struct NativePluginInstanceManageSheet: View {
                   HStack {
                     VStack(alignment: .leading, spacing: 2) {
                       HStack(spacing: 6) {
-                        Text(inst.displayName).font(.subheadline.weight(.semibold))
+                        Text(L10n.text(inst.displayName)).font(.subheadline.weight(.semibold))
                         if !inst.isInstance {
-                          NativeAdaptiveBadge("本体", tint: NativeTheme.brand)
+                          NativeAdaptiveBadge(L10n.text("本体"), tint: NativeTheme.brand)
                         } else {
-                          NativeAdaptiveBadge("分身", tint: NativeTheme.info)
+                          NativeAdaptiveBadge(L10n.text("分身"), tint: NativeTheme.info)
                         }
                         if inst.isDefaultTarget {
-                          NativeAdaptiveBadge("默认目标", tint: NativeTheme.success)
+                          NativeAdaptiveBadge(L10n.text("默认目标"), tint: NativeTheme.success)
                         }
                       }
                       Text(inst.id).font(.caption2.monospaced()).foregroundStyle(.secondary)
@@ -3567,10 +3567,10 @@ private struct NativePluginInstanceManageSheet: View {
       let ep = try APIEndpoint(
         path: ["plugin", "loglevel", sourceID, instanceID], method: .put, body: body)
       try await session.perform(ep, requiring: PermissionRequirement(category: .admin))
-      statusMessage = "已将 \(instanceID) 日志等级设为 \(level)。"
+      statusMessage = L10n.format("已将 %@ 日志等级设为 %@。", "\(instanceID)", "\(level)")
       await loadLogLevels()
     } catch {
-      statusMessage = "设置日志等级失败：\(error.localizedDescription)"
+      statusMessage = L10n.format("设置日志等级失败：%@", "\(error.localizedDescription)")
     }
   }
 
@@ -3581,10 +3581,10 @@ private struct NativePluginInstanceManageSheet: View {
       let ep = try APIEndpoint(
         path: ["plugin", "loglevel", sourceID, instanceID], method: .delete)
       try await session.perform(ep, requiring: PermissionRequirement(category: .admin))
-      statusMessage = "已清除 \(instanceID) 的独立日志等级覆盖。"
+      statusMessage = L10n.format("已清除 %@ 的独立日志等级覆盖。", "\(instanceID)")
       await loadLogLevels()
     } catch {
-      statusMessage = "清除日志等级失败：\(error.localizedDescription)"
+      statusMessage = L10n.format("清除日志等级失败：%@", "\(error.localizedDescription)")
     }
   }
 
@@ -3596,10 +3596,10 @@ private struct NativePluginInstanceManageSheet: View {
         path: ["plugin", "instances", sourceID, instanceID, "default_target"],
         method: currentlyDefault ? .delete : .put)
       try await session.perform(ep, requiring: PermissionRequirement(category: .admin))
-      onUpdated(currentlyDefault ? "已取消 \(instanceID) 的默认调用目标。" : "已将 \(instanceID) 设为默认调用目标。")
+      onUpdated(currentlyDefault ? L10n.format("已取消 %@ 的默认调用目标。", "\(instanceID)") : L10n.format("已将 %@ 设为默认调用目标。", "\(instanceID)"))
       dismiss()
     } catch {
-      statusMessage = "更新默认调用目标失败：\(error.localizedDescription)"
+      statusMessage = L10n.format("更新默认调用目标失败：%@", "\(error.localizedDescription)")
     }
   }
 }
@@ -3819,9 +3819,9 @@ private struct NativePluginSourceCandidate: Decodable, Sendable {
 
   var sourceTypeLabel: String {
     switch sourceType {
-    case "official": "官方源"
-    case "local": "本地"
-    default: "第三方源"
+    case "official": L10n.text("官方源")
+    case "local": L10n.text("本地")
+    default: L10n.text("第三方源")
     }
   }
 

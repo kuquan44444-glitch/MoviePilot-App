@@ -525,7 +525,7 @@ final class NativeAgentChatStore: ObservableObject {
       unconfirmedStart = conversation.pendingRows(in: messages).first?.id
       if historyVersion == true {
         receiptAttempts += 1
-        if outcome != .ignored || receiptAttempts >= 4 { endReceiptChecks("会话版本或身份不匹配，已保留本地消息。") }
+        if outcome != .ignored || receiptAttempts >= 4 { endReceiptChecks(L10n.text("会话版本或身份不匹配，已保留本地消息。")) }
       }
       return false
     }
@@ -549,7 +549,7 @@ final class NativeAgentChatStore: ObservableObject {
     if conversation.hasPendingTurns && !detail.isProcessing {
       receiptAttempts += 1
       if snapshot.hasUnknownReceipt || receiptAttempts >= 4 {
-        endReceiptChecks("本轮输入尚未确认保存，请重新读取会话记录。")
+        endReceiptChecks(L10n.text("本轮输入尚未确认保存，请重新读取会话记录。"))
       } else {
         processingRecoveryNeeded = true
       }
@@ -628,7 +628,7 @@ final class NativeAgentChatStore: ObservableObject {
           do { try self.session.checkActive() } catch { return }
           self.receiptAttempts += 1
           if self.receiptAttempts >= 4 || self.rejectedHistoryRead(error) {
-            self.endReceiptChecks("无法确认最新会话记录，已保留本地消息。")
+            self.endReceiptChecks(L10n.text("无法确认最新会话记录，已保留本地消息。"))
             return
           }
           self.processingCheckFailed = true
@@ -768,7 +768,7 @@ final class NativeAgentChatStore: ObservableObject {
         mimeType: $0.mimeType, size: $0.size, sha256: $0.sha256, ref: $0.ref,
         localPath: $0.localPath)
     }
-    let userDisplay = displayText ?? (text.isEmpty ? "（已发送附件）" : text)
+    let userDisplay = displayText ?? (text.isEmpty ? L10n.text("（已发送附件）") : text)
     let userID = UUID().uuidString
     messages.append(
       NativeAgentMessage(
@@ -922,7 +922,7 @@ final class NativeAgentChatStore: ObservableObject {
       let text =
         dispatched
         ? ((error as? APIError)?.userVisibleDescription
-          ?? "智能助手连接中断，请检查服务状态或大模型配置。") : "未能确认会话版本，消息未发送。"
+          ?? L10n.text("智能助手连接中断，请检查服务状态或大模型配置。")) : L10n.text("未能确认会话版本，消息未发送。")
       publishConversationResult(
         conversation.failRequest(message: text, context: context, messages: &messages))
       contentRevision &+= 1
@@ -1152,7 +1152,7 @@ struct NativeAgentChatPage: View {
           .padding(.bottom, 10)
       }
     }
-    .navigationTitle(petStore.effectivePet?.name ?? "智能助手")
+    .navigationTitle(petStore.effectivePet?.name ?? L10n.text("智能助手"))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
     .toolbar {
@@ -1267,7 +1267,7 @@ struct NativeAgentChatPage: View {
         .padding(.top, 8)
     }
     if let status = store.processingStatus {
-      Text(status)
+      Text(L10n.text(status))
         .font(.caption)
         .foregroundStyle(.secondary)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -1352,7 +1352,7 @@ struct NativeAgentChatPage: View {
           if isSending {
             HStack(spacing: 6) {
               ProgressView().controlSize(.small).tint(appearance.accentColor)
-              Text(store.processingStatus ?? "思考中")
+              Text(store.processingStatus.map { L10n.text($0) } ?? L10n.text("思考中"))
                 .font(.caption.weight(.medium))
                 .foregroundStyle(.secondary)
             }
@@ -1575,7 +1575,7 @@ struct NativeAgentChatPage: View {
                             ? .secondary
                             : (tool.status == "error" ? NativeTheme.danger : NativeTheme.success))
                       }
-                      Text(tool.displayText)
+                      Text(L10n.text(tool.displayText))
                         .font(.caption.weight(.medium))
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -1612,7 +1612,7 @@ struct NativeAgentChatPage: View {
                 audioBridge.toggleSpeech(reply, id: message.id)
               } label: {
                 Label(
-                  reading ? "停止朗读" : "朗读", systemImage: reading ? "stop.circle" : "speaker.wave.2"
+                  reading ? L10n.text("停止朗读") : L10n.text("朗读"), systemImage: reading ? "stop.circle" : "speaker.wave.2"
                 )
                 .font(.caption.weight(.medium)).frame(minHeight: 32)
               }
@@ -1657,11 +1657,11 @@ struct NativeAgentChatPage: View {
                   .foregroundStyle(isUser ? .white : appearance.accentColor)
               }
               VStack(alignment: .leading, spacing: 1) {
-                Text(att.displayName)
+                Text(L10n.text(att.displayName))
                   .font(.caption.weight(.semibold))
                   .foregroundStyle(isUser ? .white : .primary)
                   .lineLimit(1)
-                Text(playing ? "播放中…" : "点击播放语音")
+                Text(playing ? L10n.text("播放中…") : L10n.text("点击播放语音"))
                   .font(.caption2)
                   .foregroundStyle(isUser ? .white.opacity(0.8) : .secondary)
               }
@@ -1673,7 +1673,7 @@ struct NativeAgentChatPage: View {
           }
           .buttonStyle(.plain)
           .disabled(audioBridge.isRecording)
-          .accessibilityLabel(att.displayName + (playing ? ", 播放中…" : ", 点击播放语音"))
+          .accessibilityLabel(L10n.format(playing ? "%@, 播放中…" : "%@, 点击播放语音", att.displayName))
           .accessibilityIdentifier("native-agent-audio-\(att.displayName)")
         } else {
           Button {
@@ -1684,7 +1684,7 @@ struct NativeAgentChatPage: View {
                 .font(.body)
                 .foregroundStyle(isUser ? .white : NativeTheme.info)
               VStack(alignment: .leading, spacing: 2) {
-                Text(att.displayName)
+                Text(L10n.text(att.displayName))
                   .font(.caption.weight(.semibold))
                   .foregroundStyle(isUser ? .white : .primary)
                   .lineLimit(1)
@@ -1720,7 +1720,7 @@ struct NativeAgentChatPage: View {
     let recovery = store.choiceRecovery(card.id, messageID: messageID)
     return VStack(alignment: .leading, spacing: 8) {
       if let title = card.title, !title.isEmpty {
-        Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(.primary)
+        Text(L10n.text(title)).font(.subheadline.weight(.semibold)).foregroundStyle(.primary)
       }
       if !card.prompt.isEmpty {
         Text(card.prompt).font(.caption).foregroundStyle(.secondary)
@@ -1735,7 +1735,7 @@ struct NativeAgentChatPage: View {
         .background(NativeTheme.success.opacity(0.12), in: Capsule())
       }
       if let recovery {
-        Button(recovery == .readOnly ? "查看最新记录" : "核对并继续") {
+        Button(recovery == .readOnly ? L10n.text("查看最新记录") : L10n.text("核对并继续")) {
           Task { await store.recoverChoice(card.id, messageID: messageID) }
         }
         .disabled(store.isSending || store.isLoadingHistory)
@@ -1753,11 +1753,11 @@ struct NativeAgentChatPage: View {
                   }
                 } label: {
                   VStack(alignment: .leading, spacing: 2) {
-                    Text(btn.label)
+                    Text(L10n.text(btn.label))
                       .font(.caption.weight(.semibold))
                       .foregroundStyle(appearance.accentColor)
                     if let desc = btn.description, !desc.isEmpty {
-                      Text(desc).font(.caption2).foregroundStyle(.secondary).lineLimit(2)
+                      Text(L10n.text(desc)).font(.caption2).foregroundStyle(.secondary).lineLimit(2)
                     }
                   }
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -1816,7 +1816,7 @@ struct NativeAgentChatPage: View {
             )
             .font(.caption2)
             .foregroundStyle(appearance.accentColor)
-            Text(item.name ?? "附件")
+            Text(item.name ?? L10n.text("附件"))
               .font(.caption2.weight(.medium))
               .lineLimit(1)
               .frame(maxWidth: 120)
@@ -1863,7 +1863,7 @@ struct NativeAgentChatPage: View {
       TextField(
         L10n.text("输入消息或 / 命令…"),
         text: $draftText,
-        prompt: Text(isSending ? "输入内容可实时追问补充…" : "输入消息或 / 命令…").foregroundColor(.secondary)
+        prompt: Text(isSending ? L10n.text("输入内容可实时追问补充…") : L10n.text("输入消息或 / 命令…")).foregroundColor(.secondary)
       )
       .font(.subheadline)
       .foregroundStyle(.primary)
@@ -1883,7 +1883,7 @@ struct NativeAgentChatPage: View {
           .foregroundStyle(audioBridge.isRecording ? NativeTheme.danger : .secondary)
       }
       .buttonStyle(.plain)
-      .accessibilityLabel(audioBridge.isRecording ? "停止并发送语音" : "语音输入")
+      .accessibilityLabel(audioBridge.isRecording ? L10n.text("停止并发送语音") : L10n.text("语音输入"))
 
       if isSending && !canSend {
         Button {
@@ -1978,7 +1978,7 @@ struct NativeAgentChatPage: View {
                     } label: {
                       HStack(spacing: 10) {
                         VStack(alignment: .leading, spacing: 4) {
-                          Text(item.displayTitle)
+                          Text(L10n.text(item.displayTitle))
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(.primary)
                             .lineLimit(1)
@@ -1988,7 +1988,7 @@ struct NativeAgentChatPage: View {
                         }
                         Spacer(minLength: 0)
                         if item.sessionID == activeSessionID {
-                          NativeAdaptiveBadge("当前", tint: appearance.accentColor)
+                          NativeAdaptiveBadge(L10n.text("当前"), tint: appearance.accentColor)
                         }
                         Image(systemName: "chevron.right")
                           .font(.caption2.weight(.semibold))
@@ -2014,7 +2014,7 @@ struct NativeAgentChatPage: View {
               ProgressView().frame(maxWidth: .infinity, minHeight: 44)
             } else if store.hasOlderSessions || store.failedSessionPage != nil {
               Button(
-                store.failedSessionPage != nil ? "目录读取失败，重试" : "查看更早会话"
+                store.failedSessionPage != nil ? L10n.text("目录读取失败，重试") : L10n.text("查看更早会话")
               ) {
                 Task { await store.loadSessions(older: store.failedSessionPage != 1) }
               }
@@ -2068,7 +2068,7 @@ struct NativeAgentChatPage: View {
           systemName: feedback.isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
         )
         .foregroundStyle(feedback.isError ? NativeTheme.warning : NativeTheme.success)
-        Text(feedback.message).font(.caption).foregroundStyle(.primary)
+        Text(L10n.text(feedback.message)).font(.caption).foregroundStyle(.primary)
           .accessibilityIdentifier("native-agent-feedback")
         Spacer(minLength: 0)
         Button {
@@ -2322,7 +2322,7 @@ struct NativeAgentChatPage: View {
     guard AgentAttachmentContract.accepts(size: data.count) else {
       store.feedback = NativeAgentFeedback(
         isError: true,
-        message: data.isEmpty ? "无法读取所选附件。" : "附件超过 32 MB，无法发送给智能助手。")
+        message: data.isEmpty ? L10n.text("无法读取所选附件。") : L10n.text("附件超过 32 MB，无法发送给智能助手。"))
       return
     }
     do {
@@ -2398,7 +2398,7 @@ struct NativeAgentChatPage: View {
       } catch {
         guard attachmentRequest == owner, activeSessionID == sessionID else { return }
         store.feedback = NativeAgentFeedback(
-          isError: true, message: play ? "加载语音附件失败。" : "下载附件失败。")
+          isError: true, message: play ? L10n.text("加载语音附件失败。") : L10n.text("下载附件失败。"))
       }
     }
   }
@@ -2406,10 +2406,10 @@ struct NativeAgentChatPage: View {
   /// 按当前全局资源搜索开关返回快捷提问提示词，关闭资源搜索时替换涉及站点的示例。
   private var quickPrompts: [String] {
     [
-      "看看我当前有哪些正在下载的任务",
-      "列出我最近添加的订阅状态",
-      "搜索最近热门的高分科幻电影",
-      policyStore.isResourceSearchEnabled ? "检查站点连通性与今日整理记录" : "查看今日整理记录与媒体库状态",
+      L10n.text("看看我当前有哪些正在下载的任务"),
+      L10n.text("列出我最近添加的订阅状态"),
+      L10n.text("搜索最近热门的高分科幻电影"),
+      policyStore.isResourceSearchEnabled ? L10n.text("检查站点连通性与今日整理记录") : L10n.text("查看今日整理记录与媒体库状态"),
     ]
   }
 }
@@ -2695,7 +2695,7 @@ private struct NativeAgentAttachmentImageTile: View {
             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(attachment.displayName)
+        .accessibilityLabel(L10n.text(attachment.displayName))
         .accessibilityIdentifier("native-agent-image-\(attachment.displayName)")
       } else {
         RoundedRectangle(cornerRadius: 12, style: .continuous)
@@ -2767,7 +2767,7 @@ private struct NativeAgentImagePreviewSheet: View {
         NativeImageView(asset: item.image, contentMode: .fit)
           .padding()
       }
-      .navigationTitle(item.title)
+      .navigationTitle(L10n.text(item.title))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -2777,7 +2777,7 @@ private struct NativeAgentImagePreviewSheet: View {
             .accessibilityIdentifier("native-agent-image-close")
         }
         ToolbarItem(placement: .topBarTrailing) {
-          Button(saved ? "已保存" : "保存相册") {
+          Button(saved ? L10n.text("已保存") : L10n.text("保存相册")) {
             UIImageWriteToSavedPhotosAlbum(item.image.firstFrame, nil, nil, nil)
             saved = true
           }
@@ -3076,12 +3076,12 @@ private struct NativeAgentSessionSummary: Decodable, Sendable, Identifiable {
 extension APIError {
   fileprivate var userVisibleDescription: String {
     switch self {
-    case .notFound: "服务端未启用智能助手接口，请检查 MoviePilot 版本与配置。"
-    case .forbidden: "当前账号无权访问智能助手。"
-    case .unauthorized: "登录会话已过期，请重新登录。"
-    case .timedOut: "智能助手响应超时，请稍后重试。"
-    case .rateLimited: "请求过于频繁，请稍后再试。"
-    default: "智能助手服务暂不可用，请检查大模型配置或网络连接。"
+    case .notFound: L10n.text("服务端未启用智能助手接口，请检查 MoviePilot 版本与配置。")
+    case .forbidden: L10n.text("当前账号无权访问智能助手。")
+    case .unauthorized: L10n.text("登录会话已过期，请重新登录。")
+    case .timedOut: L10n.text("智能助手响应超时，请稍后重试。")
+    case .rateLimited: L10n.text("请求过于频繁，请稍后再试。")
+    default: L10n.text("智能助手服务暂不可用，请检查大模型配置或网络连接。")
     }
   }
 }

@@ -531,7 +531,7 @@ struct NativeDashboardPage: View {
       repeating: GridItem(.flexible(), spacing: 12, alignment: .top),
       count: metricColumnsCount)
     return VStack(alignment: .leading, spacing: 10) {
-      sectionTitle("媒体库统计", detail: L10n.text("本月入库"))
+      sectionTitle(L10n.text("媒体库统计"), detail: L10n.text("本月入库"))
       LazyVGrid(columns: columns, alignment: .leading, spacing: 12) {
         metricCard(
           title: values.metricLabel(for: "movie") ?? L10n.text("电影"), count: values.movieCount,
@@ -577,7 +577,7 @@ struct NativeDashboardPage: View {
               )
               .minimumScaleFactor(0.72)
               .lineLimit(1)
-            Text(title).font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+            Text(L10n.text(title)).font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
           }
           Spacer(minLength: 6)
           Image(systemName: symbol)
@@ -601,7 +601,7 @@ struct NativeDashboardPage: View {
       .frame(maxWidth: .infinity, minHeight: 106, alignment: .leading)
     }
     .accessibilityElement(children: .ignore)
-    .accessibilityLabel(title)
+    .accessibilityLabel(L10n.text(title))
     .accessibilityValue(
       count.map {
         L10n.format("共 %@，本月新增 %@", $0.formatted(.number), added.formatted(.number))
@@ -619,7 +619,7 @@ struct NativeDashboardPage: View {
       ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14))
       : AnyLayout(HStackLayout(alignment: .center, spacing: 18))
     return VStack(alignment: .leading, spacing: 10) {
-      sectionTitle("存储空间", detail: L10n.text("服务器"))
+      sectionTitle(L10n.text("存储空间"), detail: L10n.text("服务器"))
       CinematicPanel(padding: 16) {
         layout {
           ZStack {
@@ -663,7 +663,7 @@ struct NativeDashboardPage: View {
   private var recentImportsSummary: some View {
     VStack(alignment: .leading, spacing: 10) {
       sectionTitle(
-        "最近入库",
+        L10n.text("最近入库"),
         detail: recentImports.isEmpty
           ? L10n.text("暂无记录") : L10n.format("%@ 条", "\(recentImports.count)"))
       if recentImports.isEmpty {
@@ -716,7 +716,7 @@ struct NativeDashboardPage: View {
       .nativeMediaZoomSource(id: zoomSourceID, in: detailZoomNamespace, cornerRadius: 7)
       VStack(alignment: .leading, spacing: 3) {
         HStack(spacing: 6) {
-          Text(item.displayTitle)
+          Text(L10n.text(item.displayTitle))
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(.primary)
             .lineLimit(1)
@@ -726,7 +726,7 @@ struct NativeDashboardPage: View {
         }
         HStack(spacing: 8) {
           if let mode = item.modeLabel {
-            Text(mode)
+            Text(L10n.text(mode))
               .font(.caption2.weight(.medium))
               .foregroundStyle(NativeTheme.info)
           }
@@ -759,7 +759,7 @@ struct NativeDashboardPage: View {
   private var downloaderSummary: some View {
     VStack(alignment: .leading, spacing: 10) {
       sectionTitle(
-        "下载器",
+        L10n.text("下载器"),
         detail: activeDownloads.isEmpty ? "" : L10n.format("%@ 个任务", "\(activeDownloads.count)")
       )
       CinematicPanel(padding: 15) {
@@ -771,7 +771,7 @@ struct NativeDashboardPage: View {
               ForEach(activeDownloads.prefix(4)) { task in
                 VStack(alignment: .leading, spacing: 4) {
                   HStack(spacing: 6) {
-                    Text(task.displayTitle)
+                    Text(L10n.text(task.displayTitle))
                       .font(.caption.weight(.semibold))
                       .foregroundStyle(.primary)
                       .lineLimit(1)
@@ -795,7 +795,7 @@ struct NativeDashboardPage: View {
                     }
                     Spacer()
                     if let stateLabel = task.localizedState, !stateLabel.isEmpty {
-                      Text(stateLabel)
+                      Text(L10n.text(stateLabel))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                     }
@@ -814,7 +814,7 @@ struct NativeDashboardPage: View {
 
   private var cpuSummary: some View {
     VStack(alignment: .leading, spacing: 10) {
-      sectionTitle("CPU 占用", detail: L10n.text("每 5 秒刷新"))
+      sectionTitle(L10n.text("CPU 占用"), detail: L10n.text("每 5 秒刷新"))
       CinematicPanel(padding: 15) {
         NativeDashboardCPUContent(model: realtime)
       }
@@ -838,7 +838,7 @@ struct NativeDashboardPage: View {
 
   private var networkSummary: some View {
     VStack(alignment: .leading, spacing: 10) {
-      sectionTitle("实时网络", detail: L10n.text("主机吞吐"))
+      sectionTitle(L10n.text("实时网络"), detail: L10n.text("主机吞吐"))
       CinematicPanel(padding: 15) {
         NativeDashboardNetworkContent(model: realtime)
       }
@@ -853,7 +853,7 @@ struct NativeDashboardPage: View {
     let peak = max(transferTrend.max() ?? 1, 1)
     let labels = Self.lastDayLabels(count: transferTrend.count)
     return VStack(alignment: .leading, spacing: 10) {
-      sectionTitle("整理趋势", detail: L10n.format("近 %@ 天共 %@ 项", "\(transferTrend.count)", "\(total)"))
+      sectionTitle(L10n.text("整理趋势"), detail: L10n.format("近 %@ 天共 %@ 项", "\(transferTrend.count)", "\(total)"))
       CinematicPanel(padding: 15) {
         HStack(alignment: .bottom, spacing: 8) {
           ForEach(Array(transferTrend.enumerated()), id: \.offset) { idx, count in
@@ -902,7 +902,7 @@ struct NativeDashboardPage: View {
     let visible = showsAllSchedules ? ordered : Array(ordered.prefix(collapsedLimit))
     return VStack(alignment: .leading, spacing: 10) {
       sectionTitle(
-        "后台服务",
+        L10n.text("后台服务"),
         detail: scheduleCoordinator.refreshFailed
           ? L10n.format("%@ 项 · 更新失败，显示缓存", "\(values.count)")
           : L10n.format("%@ 项", "\(values.count)"))
@@ -960,7 +960,7 @@ struct NativeDashboardPage: View {
   /// 没有可保留列表时仍显示后台服务卡片，并给出明确重试入口。
   private var serviceUnavailableSummary: some View {
     VStack(alignment: .leading, spacing: 10) {
-      sectionTitle("后台服务", detail: L10n.text("更新失败"))
+      sectionTitle(L10n.text("后台服务"), detail: L10n.text("更新失败"))
       CinematicPanel(padding: 14) {
         VStack(alignment: .leading, spacing: 8) {
           Label(L10n.text("暂时无法获取后台服务"), systemImage: "exclamationmark.triangle.fill")
@@ -1020,7 +1020,7 @@ struct NativeDashboardPage: View {
             NativeAdaptiveBadge(providerLabel, tint: visual.tint)
           }
         }
-        Text(service.summary)
+        Text(L10n.text(service.summary))
           .font(.caption)
           .foregroundStyle(.secondary)
           .lineLimit(1)
@@ -1040,16 +1040,16 @@ struct NativeDashboardPage: View {
 
   private func systemInfoSummary(_ info: NativeDashboardSystemInfo) -> some View {
     VStack(alignment: .leading, spacing: 10) {
-      sectionTitle("系统信息", detail: info.version)
+      sectionTitle(L10n.text("系统信息"), detail: info.version)
       CinematicPanel(padding: 0) {
         VStack(spacing: 0) {
-          infoRow("主机名称", value: info.hostname, symbol: "desktopcomputer")
+          infoRow(L10n.text("主机名称"), value: info.hostname, symbol: "desktopcomputer")
           CinematicFormDivider()
-          infoRow("操作系统", value: info.operatingSystem, symbol: "cpu")
+          infoRow(L10n.text("操作系统"), value: info.operatingSystem, symbol: "cpu")
           CinematicFormDivider()
-          infoRow("运行时间", value: Self.formatRuntime(info.runtime), symbol: "timer")
+          infoRow(L10n.text("运行时间"), value: Self.formatRuntime(info.runtime), symbol: "timer")
           CinematicFormDivider()
-          infoRow("后端版本", value: info.version, symbol: "tag")
+          infoRow(L10n.text("后端版本"), value: info.version, symbol: "tag")
         }
       }
     }
@@ -1066,7 +1066,7 @@ struct NativeDashboardPage: View {
         .font(.subheadline)
         .foregroundStyle(.secondary)
       Spacer(minLength: 8)
-      Text(value)
+      Text(L10n.text(value))
         .font(.subheadline.weight(.medium).monospacedDigit())
         .foregroundStyle(.primary)
         .lineLimit(1)
@@ -1205,8 +1205,8 @@ struct NativeDashboardPage: View {
     guard (try? session.checkActive()) != nil else { return }
 
     failedSections = []
-    if let newStats { statistics = newStats } else if !hadContent { failedSections.append("媒体库统计") }
-    if let newStorage { storage = newStorage } else if !hadContent { failedSections.append("存储空间") }
+    if let newStats { statistics = newStats } else if !hadContent { failedSections.append(L10n.text("媒体库统计")) }
+    if let newStorage { storage = newStorage } else if !hadContent { failedSections.append(L10n.text("存储空间")) }
     if let newRecent { recentImports = newRecent }
     if let newDownloads { activeDownloads = newDownloads }
     realtime.apply(
@@ -1572,9 +1572,9 @@ private struct NativeDashboardSectionTitle: View {
       ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
       : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
     layout {
-      Text(title).font(.title3.weight(.bold)).accessibilityAddTraits(.isHeader)
+      Text(L10n.text(title)).font(.title3.weight(.bold)).accessibilityAddTraits(.isHeader)
       if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 8) }
-      Text(detail).font(.caption).foregroundStyle(.secondary)
+      Text(L10n.text(detail)).font(.caption).foregroundStyle(.secondary)
     }
     .padding(.horizontal, 2)
   }
@@ -1594,16 +1594,16 @@ private struct NativeDashboardSpeedTile: View {
         .font(.title3)
         .foregroundStyle(tint)
       VStack(alignment: .leading, spacing: 2) {
-        Text(value)
+        Text(L10n.text(value))
           .font(.subheadline.monospacedDigit().weight(.bold))
           .foregroundStyle(.primary)
           .lineLimit(1)
           .minimumScaleFactor(0.8)
-        Text(title)
+        Text(L10n.text(title))
           .font(.caption2)
           .foregroundStyle(.secondary)
         if let status {
-          Text(status).font(.caption2).foregroundStyle(.orange)
+          Text(L10n.text(status)).font(.caption2).foregroundStyle(.orange)
         }
       }
       Spacer(minLength: 0)
@@ -1686,8 +1686,8 @@ private struct NativeDashboardCPUContent: View {
 
   private func miniStat(_ label: String, value: String) -> some View {
     VStack(alignment: .trailing, spacing: 1) {
-      Text(label).font(.caption2).foregroundStyle(.secondary)
-      Text(value).font(.caption.monospacedDigit().weight(.semibold)).foregroundStyle(.primary)
+      Text(L10n.text(label)).font(.caption2).foregroundStyle(.secondary)
+      Text(L10n.text(value)).font(.caption.monospacedDigit().weight(.semibold)).foregroundStyle(.primary)
     }
   }
 }
@@ -1762,7 +1762,7 @@ private struct NativeDashboardMemoryContent: View {
   private func legendItem(_ text: String, color: Color) -> some View {
     HStack(spacing: 4) {
       Circle().fill(color).frame(width: 6, height: 6)
-      Text(text).font(.caption2.monospacedDigit()).foregroundStyle(.secondary)
+      Text(L10n.text(text)).font(.caption2.monospacedDigit()).foregroundStyle(.secondary)
     }
   }
 }
@@ -2480,7 +2480,7 @@ private struct NativeDashboardWidgetsSheet: View {
                   .font(.body.weight(.medium))
                   .foregroundStyle(appearance.accentColor)
                   .frame(width: 24)
-                Text(item.title)
+                Text(L10n.text(item.title))
                   .font(.subheadline.weight(.medium))
                   .foregroundStyle(.primary)
                 Spacer(minLength: 8)
@@ -2606,7 +2606,7 @@ struct NativeDashboardUserProfileCard: View {
         }
 
         VStack(alignment: .leading, spacing: 6) {
-          Text(user.name)
+          Text(L10n.text(user.name))
             .font(.title3.weight(.bold))
             .foregroundStyle(.primary)
             .lineLimit(1)

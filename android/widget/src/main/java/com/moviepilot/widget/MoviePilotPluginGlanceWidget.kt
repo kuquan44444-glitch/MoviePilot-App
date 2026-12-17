@@ -1,6 +1,7 @@
 package com.moviepilot.widget
 
 
+import com.moviepilot.designsystem.moviePilotText
 import com.moviepilot.rustbridge.moviePilotCoreText
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
@@ -715,7 +716,7 @@ object PluginDesktopWidgetStore {
                     val updated = current.copy(
                         pluginName = matched.name,
                         subtitle = matched.desc.ifBlank { current.subtitle },
-                        badgeText = if (matched.state) "已启用 · v${matched.version}" else "未启用 · v${matched.version}",
+                        badgeText = if (matched.state) moviePilotCoreText("已启用 · v%@", matched.version) else moviePilotCoreText("未启用 · v%@", matched.version),
                         updatedAt = nowStr,
                     )
                     val committed = NativeWidgetSessionStore.commitIfCurrent(context, expectedScopeGeneration) {
@@ -1032,22 +1033,22 @@ private fun PluginWidgetCardContent(
                     ),
                 )
                 val tagLine = when (config.kind) {
-                    "plugin_launch" -> if (config.targetSurface == "config") "点击直达插件配置" else "点击直达插件页面"
-                    "overview" -> config.badgeText.ifBlank { "实例概览" }
+                    "plugin_launch" -> if (config.targetSurface == "config") moviePilotCoreText("点击直达插件配置") else moviePilotCoreText("点击直达插件页面")
+                    "overview" -> config.badgeText.ifBlank { moviePilotCoreText("实例概览") }
                     else -> buildString {
-                        append(config.pluginName.ifBlank { "插件小组件" })
+                        append(config.pluginName.ifBlank { moviePilotCoreText("插件小组件") })
                     when (config.freshness) {
-                        "expired" -> append(" · 数据已过期")
-                        "stale" -> append(" · 刷新失败，显示缓存")
+                        "expired" -> append(moviePilotCoreText(" · 数据已过期"))
+                        "stale" -> append(moviePilotCoreText(" · 刷新失败，显示缓存"))
                         else -> if (config.updatedAt.isNotBlank()) append(" · ${config.updatedAt}")
                     }
                     }
                 }
                 val visibleTagLine = if (config.freshness == "fresh") tagLine else when (config.freshness) {
-                    "logged_out" -> "已退出登录 · 登录后查看"
-                    "unavailable" -> "当前账号暂无快照 · 打开 App 刷新"
-                    "expired" -> "数据已过期 · 打开 App 刷新"
-                    "stale" -> "刷新失败 · 显示同账号缓存"
+                    "logged_out" -> moviePilotCoreText("已退出登录 · 登录后查看")
+                    "unavailable" -> moviePilotCoreText("当前账号暂无快照 · 打开 App 刷新")
+                    "expired" -> moviePilotCoreText("数据已过期 · 打开 App 刷新")
+                    "stale" -> moviePilotCoreText("刷新失败 · 显示同账号缓存")
                     else -> tagLine
                 }
                 GlanceText(
@@ -1087,11 +1088,11 @@ private fun PluginWidgetCardContent(
         if (config.freshness != "fresh") {
             GlanceText(
                 text = when (config.freshness) {
-                    "logged_out" -> "已退出登录 · 登录后查看插件卡片"
-                    "unavailable" -> "当前账号暂无插件快照 · 打开 App 刷新"
-                    "expired" -> "插件数据已过期 · 打开 App 重新连接"
-                    "stale" -> if (config.hasScopedSnapshot) "刷新失败 · 显示同账号缓存" else "刷新失败 · 暂无可用缓存"
-                    else -> "正在加载插件数据"
+                    "logged_out" -> moviePilotCoreText("已退出登录 · 登录后查看插件卡片")
+                    "unavailable" -> moviePilotCoreText("当前账号暂无插件快照 · 打开 App 刷新")
+                    "expired" -> moviePilotCoreText("插件数据已过期 · 打开 App 重新连接")
+                    "stale" -> if (config.hasScopedSnapshot) moviePilotCoreText("刷新失败 · 显示同账号缓存") else moviePilotCoreText("刷新失败 · 暂无可用缓存")
+                    else -> moviePilotCoreText("正在加载插件数据")
                 },
                 maxLines = 1,
                 style = TextStyle(
@@ -1194,7 +1195,7 @@ private fun RenderPresetMetricsPayload(
     val visible = payload.metrics.take(if (isSmall) 2 else if (isLarge) 6 else 4)
     if (visible.isEmpty() && payload.items.isEmpty()) {
         GlanceText(
-            text = payload.subtitle.ifBlank { "暂无小组件指标数据" },
+            text = payload.subtitle.ifBlank { moviePilotCoreText("暂无小组件指标数据") },
             maxLines = 2,
             style = TextStyle(color = ColorProvider(palette.textSecondary), fontSize = 12.sp),
         )
@@ -1563,7 +1564,7 @@ private fun RenderPluginCustomNode(
         }
 
         "button" -> {
-            val btnLabel = node.label.ifBlank { node.text.ifBlank { "执行" } }
+            val btnLabel = node.label.ifBlank { node.text.ifBlank { moviePilotCoreText("执行") } }
             val action = node.action
             val bgColor = if (node.filled) {
                 palette.toneColor(node.tone).takeIf { it != palette.textPrimary } ?: palette.accent
@@ -1964,12 +1965,12 @@ private fun PluginWidgetConfigureScreen(
                                     val ownerName = owner?.name ?: meta.pluginName.ifBlank { meta.pluginId }
                                     val cardTitle = meta.name.ifBlank { ownerName }
                                     val kindBadge = when {
-                                        meta.source == "runtime" -> "运行态实时"
-                                        meta.kind == "custom" -> "自定义布局"
-                                        meta.kind == "list" -> "进度列表"
-                                        meta.kind == "poster" -> "海报横幅"
-                                        meta.source == "dashboard" -> "仪表盘数据"
-                                        else -> "指标网格"
+                                        meta.source == "runtime" -> moviePilotCoreText("运行态实时")
+                                        meta.kind == "custom" -> moviePilotCoreText("自定义布局")
+                                        meta.kind == "list" -> moviePilotCoreText("进度列表")
+                                        meta.kind == "poster" -> moviePilotCoreText("海报横幅")
+                                        meta.source == "dashboard" -> moviePilotCoreText("仪表盘数据")
+                                        else -> moviePilotCoreText("指标网格")
                                     }
                                     CinematicPanel(
                                         padding = 14.dp,
@@ -2016,7 +2017,7 @@ private fun PluginWidgetConfigureScreen(
                                                     NativeAdaptiveBadge(kindBadge, tint = colors.accent)
                                                 }
                                                 Text(
-                                                    text = meta.description.ifBlank { "来自插件：$ownerName · 桌面实时查看并点击直达插件" },
+                                                    text = meta.description.ifBlank { moviePilotText("来自插件：%@ · 桌面实时查看并点击直达插件", ownerName) },
                                                     color = colors.textSecondary,
                                                     fontSize = 12.sp,
                                                     maxLines = 2,
@@ -2105,7 +2106,7 @@ private fun PluginWidgetConfigureScreen(
                                                     pluginName = plugin.name,
                                                     targetSurface = effectiveSurface,
                                                     subtitle = plugin.desc,
-                                                    badgeText = if (plugin.state) "已启用 · v${plugin.version}" else "未启用 · v${plugin.version}",
+                                                    badgeText = if (plugin.state) "已启用 · v${plugin.version}" else moviePilotCoreText("未启用 · v%@", plugin.version),
                                                 ),
                                             )
                                         },
@@ -2135,7 +2136,7 @@ private fun PluginWidgetConfigureScreen(
                                                         overflow = TextOverflow.Ellipsis,
                                                     )
                                                     NativeAdaptiveBadge(
-                                                        if (plugin.state) "已启用" else "未启用",
+                                                        if (plugin.state) moviePilotCoreText("已启用") else moviePilotCoreText("未启用"),
                                                         tint = if (plugin.state) colors.success else colors.textMuted,
                                                     )
                                                 }

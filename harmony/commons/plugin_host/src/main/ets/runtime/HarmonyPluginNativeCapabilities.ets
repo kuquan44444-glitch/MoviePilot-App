@@ -13,7 +13,8 @@ import { connection, http } from '@kit.NetworkKit';
 import { vibrator } from '@kit.SensorServiceKit';
 import { notificationManager } from '@kit.NotificationKit';
 import { userAuth } from '@kit.UserAuthenticationKit';
-import { RustCoreBridge, MoviePilotRepository, CloudflareAccessOAuthManager, moviePilotCoreText } from '@moviepilot/core_rust_bridge';
+import { RustCoreBridge, MoviePilotRepository, CloudflareAccessOAuthManager, moviePilotCoreText, moviePilotCurrentLocale,
+} from '@moviepilot/core_rust_bridge';
 import { HarmonyAppearanceStore } from '@moviepilot/design_system';
 import { HarmonyPluginCapsuleManager } from './HarmonyPluginCapsule';
 import { HarmonyPluginNotificationService } from './HarmonyPluginNotificationService';
@@ -684,12 +685,12 @@ export class HarmonyPluginNativeCapabilities {
   /** 复制文本或 URL 并准确反馈结果；无法消费的分享参数必须明确拒绝。 */
   private handleShare(requestId: string, payload: Record<string, Object>): void {
     if (payload['base64'] !== undefined) {
-      this.sendErr(requestId, 'UNSUPPORTED_PARAMETER', 400, '鸿蒙暂不支持二进制分享');
+      this.sendErr(requestId, 'UNSUPPORTED_PARAMETER', 400, moviePilotCoreText('鸿蒙暂不支持二进制分享'));
       return;
     }
     for (const key of ['title', 'mimeType', 'fileName']) {
       if (payload[key] !== undefined) {
-        this.sendErr(requestId, 'UNSUPPORTED_PARAMETER', 400, `鸿蒙剪贴板分享不支持参数 ${key}`);
+        this.sendErr(requestId, 'UNSUPPORTED_PARAMETER', 400, moviePilotCoreText('鸿蒙剪贴板分享不支持参数 %@', key));
         return;
       }
     }
@@ -697,14 +698,14 @@ export class HarmonyPluginNativeCapabilities {
     const url = typeof payload['url'] === 'string' ? (payload['url'] as string) : '';
     const combined = [text, url].filter((s: string) => s.length > 0).join('\n');
     if (combined.length === 0) {
-      this.sendErr(requestId, 'EMPTY_SHARE', 400, '缺少可分享的内容');
+      this.sendErr(requestId, 'EMPTY_SHARE', 400, moviePilotCoreText('缺少可分享的内容'));
       return;
     }
     try {
       this.writeShareClipboard(combined);
       this.sendOk(requestId, '{"outcome":"copied","completed":false,"cancelled":false}');
     } catch {
-      this.sendErr(requestId, 'SHARE_FAILED', 500, '复制分享内容失败');
+      this.sendErr(requestId, 'SHARE_FAILED', 500, moviePilotCoreText('复制分享内容失败'));
     }
   }
 
@@ -733,47 +734,47 @@ export class HarmonyPluginNativeCapabilities {
     // 正式桥传入的 payload 保留 requestId 元数据；只接纳与已解析请求一致的标识。
     const transportRequestId = payload['requestId'];
     if (transportRequestId !== undefined && (typeof transportRequestId !== 'string' || transportRequestId !== requestId)) {
-      this.sendErr(requestId, 'INVALID_REQUEST_ID', 400, '通知请求标识与桥接元数据不一致');
+      this.sendErr(requestId, 'INVALID_REQUEST_ID', 400, moviePilotCoreText('通知请求标识与桥接元数据不一致'));
       return;
     }
     const supportedParameters = ['title', 'body', 'id', 'delaySec', 'requestId'];
     const unsupportedParameter = Object.keys(payload).find(key => !supportedParameters.includes(key));
     if (unsupportedParameter !== undefined) {
-      this.sendErr(requestId, 'UNSUPPORTED_PARAMETER', 400, `鸿蒙通知不支持参数 ${unsupportedParameter}`);
+      this.sendErr(requestId, 'UNSUPPORTED_PARAMETER', 400, moviePilotCoreText('鸿蒙通知不支持参数 %@', unsupportedParameter));
       return;
     }
     const rawTitle = payload['title'];
     if (typeof rawTitle !== 'string') {
-      this.sendErr(requestId, 'INVALID_NOTIFICATION', 400, '通知标题必须是字符串');
+      this.sendErr(requestId, 'INVALID_NOTIFICATION', 400, moviePilotCoreText('通知标题必须是字符串'));
       return;
     }
     const title = rawTitle.trim();
     if (title.length === 0) {
-      this.sendErr(requestId, 'INVALID_NOTIFICATION', 400, '通知标题不能为空');
+      this.sendErr(requestId, 'INVALID_NOTIFICATION', 400, moviePilotCoreText('通知标题不能为空'));
       return;
     }
     const rawBody = payload['body'];
     if (rawBody !== undefined && typeof rawBody !== 'string') {
-      this.sendErr(requestId, 'INVALID_NOTIFICATION_BODY', 400, '通知内容必须是字符串');
+      this.sendErr(requestId, 'INVALID_NOTIFICATION_BODY', 400, moviePilotCoreText('通知内容必须是字符串'));
       return;
     }
     const body = typeof rawBody === 'string' ? rawBody.trim() : '';
     const rawId = payload['id'];
     if (rawId !== undefined && (typeof rawId !== 'string' || (rawId as string).length === 0)) {
-      this.sendErr(requestId, 'INVALID_NOTIFICATION_ID', 400, '通知标识必须是非空字符串');
+      this.sendErr(requestId, 'INVALID_NOTIFICATION_ID', 400, moviePilotCoreText('通知标识必须是非空字符串'));
       return;
     }
     const delaySec = payload['delaySec'];
     if (delaySec !== undefined && (typeof delaySec !== 'number' || !Number.isFinite(delaySec as number) || (delaySec as number) < 0)) {
-      this.sendErr(requestId, 'INVALID_NOTIFICATION_DELAY', 400, '通知延迟必须是非负有限数字');
+      this.sendErr(requestId, 'INVALID_NOTIFICATION_DELAY', 400, moviePilotCoreText('通知延迟必须是非负有限数字'));
       return;
     }
     if (typeof delaySec === 'number' && delaySec > 0 && !Number.isSafeInteger(delaySec)) {
-      this.sendErr(requestId, 'UNSUPPORTED_PARAMETER', 400, '鸿蒙系统提醒的正延迟只支持安全范围内的整数秒');
+      this.sendErr(requestId, 'UNSUPPORTED_PARAMETER', 400, moviePilotCoreText('鸿蒙系统提醒的正延迟只支持安全范围内的整数秒'));
       return;
     }
     if (typeof delaySec === 'number' && delaySec > 0 && !HarmonyPluginNotificationService.isReminderSupported()) {
-      this.sendErr(requestId, 'UNSUPPORTED_PARAMETER', 400, '当前系统没有提醒代理能力，请使用立即通知');
+      this.sendErr(requestId, 'UNSUPPORTED_PARAMETER', 400, moviePilotCoreText('当前系统没有提醒代理能力，请使用立即通知'));
       return;
     }
     try {
@@ -783,7 +784,7 @@ export class HarmonyPluginNativeCapabilities {
       const label = `${pluginId.length}:${pluginId}${idStr}`;
       const ctx = this.getContext();
       if (!ctx) {
-        this.sendErr(requestId, 'NO_CONTEXT', 500, '当前没有可提交系统通知的应用上下文');
+        this.sendErr(requestId, 'NO_CONTEXT', 500, moviePilotCoreText('当前没有可提交系统通知的应用上下文'));
         return;
       }
       let enabled = await this.notificationIsEnabled();
@@ -792,7 +793,7 @@ export class HarmonyPluginNativeCapabilities {
         enabled = await this.notificationIsEnabled();
       }
       if (!enabled) {
-        this.sendErr(requestId, 'PERMISSION_DENIED', 403, '未获得系统通知权限');
+        this.sendErr(requestId, 'PERMISSION_DENIED', 403, moviePilotCoreText('未获得系统通知权限'));
         return;
       }
       await HarmonyPluginNotificationService.submit(ctx, label, title, body,
@@ -801,14 +802,14 @@ export class HarmonyPluginNativeCapabilities {
     } catch (err) {
       const code = err ? (err as BusinessError).code : 0;
       if (code === 201 || code === 1700001 || code === 1600004 || code === 1600005 || code === 1600014 || code === 1600020) {
-        this.sendErr(requestId, 'PERMISSION_DENIED', 403, '系统通知或通知渠道权限未开启');
+        this.sendErr(requestId, 'PERMISSION_DENIED', 403, moviePilotCoreText('系统通知或通知渠道权限未开启'));
         return;
       }
       if (code === 1700002) {
-        this.sendErr(requestId, 'NOTIFY_LIMIT_REACHED', 429, '系统提醒数量已达上限，请清理已有提醒后重试');
+        this.sendErr(requestId, 'NOTIFY_LIMIT_REACHED', 429, moviePilotCoreText('系统提醒数量已达上限，请清理已有提醒后重试'));
         return;
       }
-      this.sendErr(requestId, 'NOTIFY_FAILED', 500, err ? String(err) : '发送本地通知失败');
+      this.sendErr(requestId, 'NOTIFY_FAILED', 500, err ? String(err) : moviePilotCoreText('发送本地通知失败'));
     }
   }
 
@@ -840,20 +841,20 @@ export class HarmonyPluginNativeCapabilities {
   private async handleSaveMedia(requestId: string, payload: Record<string, Object>): Promise<void> {
     const context = this.getContext();
     if (!context || !this.deviceOwnerCurrent()) {
-      this.sendErr(requestId, 'NO_CONTEXT', 409, '原设备会话已失效');
+      this.sendErr(requestId, 'NO_CONTEXT', 409, moviePilotCoreText('原设备会话已失效'));
       return;
     }
     const bytes = await this.resolveMediaBytes(payload);
     if (!this.deviceOwnerCurrent()) { return; }
     if (!bytes || bytes.byteLength === 0 || bytes.byteLength > HarmonyPluginNativeCapabilities.MAX_BASE64_BYTES) {
-      this.sendErr(requestId, 'INVALID_MEDIA', 400, '无法获取待保存的媒体内容');
+      this.sendErr(requestId, 'INVALID_MEDIA', 400, moviePilotCoreText('无法获取待保存的媒体内容'));
       return;
     }
     const data = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
     const format = await this.identifySaveMedia(data);
     if (!this.deviceOwnerCurrent()) { return; }
     if (!format) {
-      this.sendErr(requestId, 'INVALID_MEDIA', 400, '无法识别待保存的媒体格式');
+      this.sendErr(requestId, 'INVALID_MEDIA', 400, moviePilotCoreText('无法识别待保存的媒体格式'));
       return;
     }
     const fileName = typeof payload['fileName'] === 'string' ? (payload['fileName'] as string).trim() : '';
@@ -862,7 +863,7 @@ export class HarmonyPluginNativeCapabilities {
     const gate = HarmonyPluginDeviceUiGate.shared();
     const lease = gate.acquire(HarmonyPluginDeviceUiGate.ownerIdentity(), 'saveMedia');
     if (!lease) {
-      this.sendErr(requestId, 'PICKER_BUSY', 409, '已有设备界面正在使用');
+      this.sendErr(requestId, 'PICKER_BUSY', 409, moviePilotCoreText('已有设备界面正在使用'));
       return;
     }
     try {
@@ -885,7 +886,7 @@ export class HarmonyPluginNativeCapabilities {
       this.sendOk(requestId, JSON.stringify({ saved: true, mimeType: format.mimeType, destination: 'documents' }));
     } catch (err) {
       if (this.deviceOwnerCurrent()) {
-        this.sendErr(requestId, 'SAVE_MEDIA_FAILED', 500, err ? String(err) : '保存媒体失败');
+        this.sendErr(requestId, 'SAVE_MEDIA_FAILED', 500, err ? String(err) : moviePilotCoreText('保存媒体失败'));
       }
     } finally {
       gate.release(lease);
@@ -1011,7 +1012,7 @@ export class HarmonyPluginNativeCapabilities {
   private handleAuthenticate(requestId: string, payload: Record<string, Object>): void {
     const reason = typeof payload['reason'] === 'string' && (payload['reason'] as string).length > 0
       ? (payload['reason'] as string)
-      : '验证身份以继续插件操作';
+      : moviePilotCoreText('验证身份以继续插件操作');
     try {
       const authParam: userAuth.AuthParam = {
         challenge: new Uint8Array([49, 49, 49, 49, 49, 49]),
@@ -1037,17 +1038,17 @@ export class HarmonyPluginNativeCapabilities {
   /** 先检查录音容器；系统录音器的 AAC/M4A 结果保持原始媒体类型。 */
   private async handleRecordStart(requestId: string, payload: Record<string, Object>): Promise<void> {
     if (payload['format'] !== undefined && payload['format'] !== 'm4a') {
-      this.sendErr(requestId, 'UNSUPPORTED_PARAMETER', 400, '当前设备桥支持 M4A 录音');
+      this.sendErr(requestId, 'UNSUPPORTED_PARAMETER', 400, moviePilotCoreText('当前设备桥支持 M4A 录音'));
       return;
     }
     const granted = await this.checkOrRequestOhosPermission('ohos.permission.MICROPHONE', true);
     if (!granted) {
-      this.sendErr(requestId, 'PERMISSION_DENIED', 403, '未获得麦克风权限，请在系统设置中允许访问麦克风');
+      this.sendErr(requestId, 'PERMISSION_DENIED', 403, moviePilotCoreText('未获得麦克风权限，请在系统设置中允许访问麦克风'));
       return;
     }
     const ctx = this.getContext();
     if (!ctx) {
-      this.sendErr(requestId, 'NO_CONTEXT', 500, '无法获取录音上下文');
+      this.sendErr(requestId, 'NO_CONTEXT', 500, moviePilotCoreText('无法获取录音上下文'));
       return;
     }
     await this.cancelActiveRecording(false);
@@ -1103,13 +1104,13 @@ export class HarmonyPluginNativeCapabilities {
       this.sendOk(requestId, `{"recordingId":${JSON.stringify(recId)},"mimeType":"audio/mp4","format":"m4a","startedAt":${now}}`);
     } catch (err) {
       await this.cancelActiveRecording(false);
-      this.sendErr(requestId, 'RECORD_START_FAILED', 500, err ? String(err) : '无法启动鸿蒙原生录音');
+      this.sendErr(requestId, 'RECORD_START_FAILED', 500, err ? String(err) : moviePilotCoreText('无法启动鸿蒙原生录音'));
     }
   }
 
   private async handleRecordPause(requestId: string): Promise<void> {
     if (!this.avRecorder || this.recordingId.length === 0) {
-      this.sendErr(requestId, 'NOT_RECORDING', 400, '当前未在录音');
+      this.sendErr(requestId, 'NOT_RECORDING', 400, moviePilotCoreText('当前未在录音'));
       return;
     }
     if (!this.isRecordingPaused) {
@@ -1124,7 +1125,7 @@ export class HarmonyPluginNativeCapabilities {
 
   private async handleRecordResume(requestId: string): Promise<void> {
     if (!this.avRecorder || this.recordingId.length === 0) {
-      this.sendErr(requestId, 'NOT_RECORDING', 400, '当前未在录音');
+      this.sendErr(requestId, 'NOT_RECORDING', 400, moviePilotCoreText('当前未在录音'));
       return;
     }
     if (this.isRecordingPaused) {
@@ -1142,7 +1143,7 @@ export class HarmonyPluginNativeCapabilities {
 
   private async handleRecordStop(requestId: string, payload: Record<string, Object>): Promise<void> {
     if (!this.avRecorder || this.recordingId.length === 0) {
-      this.sendErr(requestId, 'NOT_RECORDING', 400, '当前没有进行中的录音');
+      this.sendErr(requestId, 'NOT_RECORDING', 400, moviePilotCoreText('当前没有进行中的录音'));
       return;
     }
     const includeBase64 = typeof payload['includeBase64'] === 'boolean' ? (payload['includeBase64'] as boolean) : true;
@@ -1291,7 +1292,7 @@ export class HarmonyPluginNativeCapabilities {
     const generation = this.playbackSequence;
     await stopping;
     if (generation !== this.playbackSequence) {
-      this.sendErr(requestId, 'AUDIO_PLAY_FAILED', 409, '播放请求已替换');
+      this.sendErr(requestId, 'AUDIO_PLAY_FAILED', 409, moviePilotCoreText('播放请求已替换'));
       return;
     }
 
@@ -1364,7 +1365,7 @@ export class HarmonyPluginNativeCapabilities {
         if (!normalized || origin.length === 0 || token.length === 0) {
           throw new Error(moviePilotCoreText('非法或未认证的 API 路径'));
         }
-        this.audioStream = { url: `${origin}${normalized}`, authHeader: `Bearer ${token}`, locale: 'zh-CN' };
+        this.audioStream = { url: `${origin}${normalized}`, authHeader: `Bearer ${token}`, locale: moviePilotCurrentLocale() };
       } else if (rawUrl.startsWith('http://') || rawUrl.startsWith('https://')) {
         this.audioStream = { url: rawUrl, authHeader: '' };
       } else {
@@ -1373,7 +1374,7 @@ export class HarmonyPluginNativeCapabilities {
       await this.openInlineAudio(playId, requestId);
     } catch (err) {
       if (this.playbackId === playId) { await this.stopInlinePlayback(false); }
-      this.sendErr(requestId, 'AUDIO_PLAY_FAILED', 500, err ? String(err) : '无法启动原生音频播放');
+      this.sendErr(requestId, 'AUDIO_PLAY_FAILED', 500, err ? String(err) : moviePilotCoreText('无法启动原生音频播放'));
     }
   }
 
@@ -1397,7 +1398,7 @@ export class HarmonyPluginNativeCapabilities {
       this.handleInlineAudioTerminal(playId, player, true);
     };
     const start = (): void => {
-      if (this.audioWantsPlayback) { player.play().catch(() => failed('无法继续播放')); }
+      if (this.audioWantsPlayback) { player.play().catch(() => failed(moviePilotCoreText('无法继续播放'))); }
     };
 
     player.on('bufferingUpdate', (infoType: media.BufferingInfoType) => {
@@ -1430,11 +1431,11 @@ export class HarmonyPluginNativeCapabilities {
       this.audioPreparing = false;
       start();
     });
-    player.on('error', () => failed('原生音频播放异常'));
+    player.on('error', () => failed(moviePilotCoreText('原生音频播放异常')));
     player.on('stateChange', (state: string) => {
       if (!isCurrent()) { return; }
       if (state === 'initialized') {
-        player.prepare().catch(() => failed('无法准备音频流'));
+        player.prepare().catch(() => failed(moviePilotCoreText('无法准备音频流')));
       } else if (state === 'prepared') {
         try {
           player.loop = this.playbackLoop && this.audioStream === null;
@@ -1447,7 +1448,7 @@ export class HarmonyPluginNativeCapabilities {
             start();
           }
         } catch {
-          failed('无法设置音频播放位置');
+          failed(moviePilotCoreText('无法设置音频播放位置'));
         }
       } else if (state === 'playing') {
         if (!this.audioWantsPlayback) {
@@ -1553,7 +1554,7 @@ export class HarmonyPluginNativeCapabilities {
     this.sendDeviceEvent('audio.play.error', JSON.stringify({
       playbackId: playId,
       code: started ? 'AUDIO_INTERRUPTED' : 'AVPLAYER_ERROR',
-      message: started ? '音频流读取中断，可继续播放' : '音频播放异常'
+      message: started ? moviePilotCoreText('音频流读取中断，可继续播放') : moviePilotCoreText('音频播放异常')
     }));
     this.emitPlaybackState();
   }
@@ -1838,7 +1839,7 @@ export class HarmonyPluginNativeCapabilities {
   private async handleAudioSetNowPlaying(requestId: string, payload: Record<string, Object>): Promise<void> {
     const title = typeof payload['title'] === 'string' ? (payload['title'] as string).trim() : '';
     if (title.length === 0) {
-      this.sendErr(requestId, 'INVALID_PARAMS', 400, 'title 不能为空');
+      this.sendErr(requestId, 'INVALID_PARAMS', 400, moviePilotCoreText('title 不能为空'));
       return;
     }
     const artist = typeof payload['artist'] === 'string' ? (payload['artist'] as string).trim() : '';
@@ -2542,8 +2543,8 @@ export class HarmonyPluginNativeCapabilities {
           formData['pluginId'] = String(payloadObj['pluginId'] ?? '');
           formData['pluginName'] = String(payloadObj['pluginName'] ?? '插件');
           formData['widgetKey'] = String(payloadObj['widgetKey'] ?? '');
-          formData['title'] = isRemoved ? 'MoviePilot 插件' : String(payloadObj['title'] ?? '插件');
-          formData['subtitle'] = isRemoved ? '已移除当前插件小组件缓存' : String(payloadObj['subtitle'] ?? '');
+          formData['title'] = isRemoved ? moviePilotCoreText('MoviePilot 插件') : String(payloadObj['title'] ?? '插件');
+          formData['subtitle'] = isRemoved ? moviePilotCoreText('已移除当前插件小组件缓存') : String(payloadObj['subtitle'] ?? '');
           formData['kind'] = String(payloadObj['kind'] ?? 'metrics');
           formData['accentHex'] = String(payloadObj['accentHex'] ?? '#317AF7');
           formData['metricsJson'] = Array.isArray(payloadObj['metrics']) ? JSON.stringify(payloadObj['metrics']) : '[]';
@@ -2637,17 +2638,17 @@ export class HarmonyPluginNativeCapabilities {
   private async handleWidgetUpdate(requestId: string, payload: Record<string, Object>): Promise<void> {
     const pluginId = this.activePluginId.trim();
     if (pluginId.length === 0) {
-      this.sendErr(requestId, 'NO_ACTIVE_PLUGIN', 400, '当前无活跃插件上下文');
+      this.sendErr(requestId, 'NO_ACTIVE_PLUGIN', 400, moviePilotCoreText('当前无活跃插件上下文'));
       return;
     }
     const title = typeof payload['title'] === 'string' ? (payload['title'] as string).trim() : '';
     if (title.length === 0) {
-      this.sendErr(requestId, 'INVALID_PARAMS', 400, '小组件 title 不能为空');
+      this.sendErr(requestId, 'INVALID_PARAMS', 400, moviePilotCoreText('小组件 title 不能为空'));
       return;
     }
     const ctx = this.getContext();
     if (!ctx) {
-      this.sendErr(requestId, 'NO_CONTEXT', 500, '无法访问小组件存储上下文');
+      this.sendErr(requestId, 'NO_CONTEXT', 500, moviePilotCoreText('无法访问小组件存储上下文'));
       return;
     }
 
@@ -2668,7 +2669,7 @@ export class HarmonyPluginNativeCapabilities {
           [0]
         );
       } catch (err) {
-        this.sendErr(requestId, 'INVALID_WIDGET_LAYOUT', 400, err ? String(err) : '小组件布局校验失败');
+        this.sendErr(requestId, 'INVALID_WIDGET_LAYOUT', 400, err ? String(err) : moviePilotCoreText('小组件布局校验失败'));
         return;
       }
     }
@@ -2717,7 +2718,7 @@ export class HarmonyPluginNativeCapabilities {
     const encodedEntry = JSON.stringify(entry);
     const byteLen = this.textEncoder.encodeInto(encodedEntry).byteLength;
     if (byteLen > HarmonyPluginNativeCapabilities.MAX_WIDGET_PAYLOAD_BYTES) {
-      this.sendErr(requestId, 'PAYLOAD_TOO_LARGE', 400, '小组件序列化数据超过 32 KiB 上限');
+      this.sendErr(requestId, 'PAYLOAD_TOO_LARGE', 400, moviePilotCoreText('小组件序列化数据超过 32 KiB 上限'));
       return;
     }
 
@@ -2730,7 +2731,7 @@ export class HarmonyPluginNativeCapabilities {
       );
       const envelope = await this.currentWidgetEnvelope(ctx);
       if (!envelope || !this.widgetEnvelopeStillCurrent(ctx, envelope)) {
-        this.sendErr(requestId, 'STALE_WIDGET_SESSION', 401, '小组件会话已失效');
+        this.sendErr(requestId, 'STALE_WIDGET_SESSION', 401, moviePilotCoreText('小组件会话已失效'));
         return;
       }
       let map: Record<string, Object> = {};
@@ -2776,7 +2777,7 @@ export class HarmonyPluginNativeCapabilities {
         `{"updated":true,"pluginId":${JSON.stringify(pluginId)},"widgetKey":${JSON.stringify(widgetKey)},"updatedAt":${nowSec}}`
       );
     } catch (err) {
-      this.sendErr(requestId, 'WIDGET_STORE_FAILED', 500, err ? String(err) : '写入小组件存储失败');
+      this.sendErr(requestId, 'WIDGET_STORE_FAILED', 500, err ? String(err) : moviePilotCoreText('写入小组件存储失败'));
     }
   }
 
@@ -2784,12 +2785,12 @@ export class HarmonyPluginNativeCapabilities {
   private async handleWidgetRemove(requestId: string, payload: Record<string, Object>): Promise<void> {
     const pluginId = this.activePluginId.trim();
     if (pluginId.length === 0) {
-      this.sendErr(requestId, 'NO_ACTIVE_PLUGIN', 400, '当前无活跃插件上下文');
+      this.sendErr(requestId, 'NO_ACTIVE_PLUGIN', 400, moviePilotCoreText('当前无活跃插件上下文'));
       return;
     }
     const ctx = this.getContext();
     if (!ctx) {
-      this.sendErr(requestId, 'NO_CONTEXT', 500, '无法访问小组件存储上下文');
+      this.sendErr(requestId, 'NO_CONTEXT', 500, moviePilotCoreText('无法访问小组件存储上下文'));
       return;
     }
     const widgetKey = this.normalizeWidgetKey(payload['widgetKey']);
@@ -2800,7 +2801,7 @@ export class HarmonyPluginNativeCapabilities {
       });
       const envelope = await this.currentWidgetEnvelope(ctx);
       if (!envelope || !this.widgetEnvelopeStillCurrent(ctx, envelope)) {
-        this.sendErr(requestId, 'STALE_WIDGET_SESSION', 401, '小组件会话已失效');
+        this.sendErr(requestId, 'STALE_WIDGET_SESSION', 401, moviePilotCoreText('小组件会话已失效'));
         return;
       }
       const existingRaw = String(
@@ -2854,7 +2855,7 @@ export class HarmonyPluginNativeCapabilities {
         `{"removed":true,"pluginId":${JSON.stringify(pluginId)},"widgetKey":${JSON.stringify(widgetKey)}}`
       );
     } catch (err) {
-      this.sendErr(requestId, 'WIDGET_STORE_FAILED', 500, err ? String(err) : '移除小组件缓存失败');
+      this.sendErr(requestId, 'WIDGET_STORE_FAILED', 500, err ? String(err) : moviePilotCoreText('移除小组件缓存失败'));
     }
   }
 

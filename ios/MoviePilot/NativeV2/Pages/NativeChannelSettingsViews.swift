@@ -378,7 +378,7 @@ struct NativeChannelCreateSheet: View {
 
   @Environment(\.dismiss) private var dismiss
   @State private var provider = "wechat"
-  @State private var name = "企业微信"
+  @State private var name = L10n.text("企业微信")
   @State private var wechatMode = "app"
   @State private var fieldValues: [String: String] = [:]
   @State private var isSubmitting = false
@@ -407,7 +407,7 @@ struct NativeChannelCreateSheet: View {
           VStack(alignment: .leading, spacing: 18) {
             if let errorMessage {
               CinematicPanel(padding: 12) {
-                Label(errorMessage, systemImage: "exclamationmark.triangle.fill")
+                Label(L10n.text(errorMessage), systemImage: "exclamationmark.triangle.fill")
                   .font(.footnote)
                   .foregroundStyle(NativeTheme.danger)
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -499,13 +499,11 @@ struct NativeChannelCreateSheet: View {
                     ForEach(Array(activeFields.enumerated()), id: \.element.id) { idx, spec in
                       if idx > 0 { CinematicFormDivider() }
                       VStack(alignment: .leading, spacing: 6) {
-                        Text(spec.label)
+                        Text(L10n.text(spec.label))
                           .font(.footnote.weight(.medium))
                           .foregroundStyle(.secondary)
                         if spec.isSecret {
-                          SecureField(
-                            spec.placeholder,
-                            text: Binding(
+                          SecureField(L10n.text(spec.placeholder), text: Binding(
                               get: { fieldValues[spec.key] ?? "" },
                               set: { fieldValues[spec.key] = $0 }
                             )
@@ -514,9 +512,7 @@ struct NativeChannelCreateSheet: View {
                           .autocorrectionDisabled()
                           .font(.body)
                         } else {
-                          TextField(
-                            spec.placeholder,
-                            text: Binding(
+                          TextField(L10n.text(spec.placeholder), text: Binding(
                               get: { fieldValues[spec.key] ?? "" },
                               set: { fieldValues[spec.key] = $0 }
                             )
@@ -620,7 +616,7 @@ struct NativeChannelCreateSheet: View {
         onCreated(created)
         dismiss()
       } else {
-        errorMessage = envelope.message.isEmpty ? "创建渠道连接失败，请核对名称与参数。" : envelope.message
+        errorMessage = envelope.message.isEmpty ? L10n.text("创建渠道连接失败，请核对名称与参数。") : envelope.message
       }
     } catch {
       if case APIError.httpStatus(422) = error {
@@ -824,7 +820,7 @@ struct NativeChannelEditorSheet: View {
             if availableTabs.count > 1 {
               Picker(L10n.text("管理分区"), selection: $activeTab) {
                 ForEach(availableTabs) { tab in
-                  Text(tab.rawValue).tag(tab)
+                  Text(L10n.text(tab.rawValue)).tag(tab)
                 }
               }
               .pickerStyle(.segmented)
@@ -839,7 +835,7 @@ struct NativeChannelEditorSheet: View {
                       ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
                   )
                   .foregroundStyle(banner.isError ? NativeTheme.warning : NativeTheme.success)
-                  Text(banner.text)
+                  Text(L10n.text(banner.text))
                     .font(.footnote)
                     .foregroundStyle(.primary.opacity(0.9))
                   Spacer(minLength: 0)
@@ -863,7 +859,7 @@ struct NativeChannelEditorSheet: View {
       }
       .disabled(editingLocked)
       .interactiveDismissDisabled(editingLocked)
-      .navigationTitle(connection?.name ?? "渠道设置")
+      .navigationTitle(connection?.name ?? L10n.text("渠道设置"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -1034,7 +1030,7 @@ struct NativeChannelEditorSheet: View {
   private var connectionTabContent: some View {
     VStack(alignment: .leading, spacing: 16) {
       if let conn = connection, conn.requiresVerification {
-        warningPanel("平台身份待核验，连接已暂停收发。请在下方重新核验凭据以恢复。")
+        warningPanel(L10n.text("平台身份待核验，连接已暂停收发。请在下方重新核验凭据以恢复。"))
       }
 
       if let conn = connection {
@@ -1058,7 +1054,7 @@ struct NativeChannelEditorSheet: View {
       }
 
       VStack(alignment: .leading, spacing: 8) {
-        sectionCaption("基础连接设置")
+        sectionCaption(L10n.text("基础连接设置"))
         CinematicPanel(padding: 0) {
           VStack(spacing: 0) {
             HStack(spacing: 12) {
@@ -1155,7 +1151,7 @@ struct NativeChannelEditorSheet: View {
       let editableSet = Set(editableFields)
       let hasLocked = fields.contains { !editableSet.contains($0.key) }
       VStack(alignment: .leading, spacing: 8) {
-        sectionCaption("平台连接参数")
+        sectionCaption(L10n.text("平台连接参数"))
         if hasLocked {
           Text(L10n.text("锁定字段受连接身份保护，如需更换请新建连接。"))
             .font(.caption)
@@ -1169,7 +1165,7 @@ struct NativeChannelEditorSheet: View {
               let isEditable = snapshot.canEditProviderConfig && editableSet.contains(spec.key)
               VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
-                  Text(spec.label)
+                  Text(L10n.text(spec.label))
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(.secondary)
                   if !isEditable {
@@ -1180,9 +1176,7 @@ struct NativeChannelEditorSheet: View {
                 }
                 if isEditable {
                   if spec.isSecret {
-                    SecureField(
-                      spec.placeholder,
-                      text: Binding(
+                    SecureField(L10n.text(spec.placeholder), text: Binding(
                         get: { draftProviderValues[spec.key] ?? "" },
                         set: { draftProviderValues[spec.key] = $0 }
                       )
@@ -1191,9 +1185,7 @@ struct NativeChannelEditorSheet: View {
                     .autocorrectionDisabled()
                     .font(.body)
                   } else {
-                    TextField(
-                      spec.placeholder,
-                      text: Binding(
+                    TextField(L10n.text(spec.placeholder), text: Binding(
                         get: { draftProviderValues[spec.key] ?? "" },
                         set: { draftProviderValues[spec.key] = $0 }
                       )
@@ -1205,7 +1197,7 @@ struct NativeChannelEditorSheet: View {
                   }
                 } else {
                   let val = draftProviderValues[spec.key] ?? ""
-                  Text(val.isEmpty ? "（已受保护 / 未回显）" : val)
+                  Text(val.isEmpty ? L10n.text("（已受保护 / 未回显）") : val)
                     .font(.body.monospaced())
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -1225,7 +1217,7 @@ struct NativeChannelEditorSheet: View {
     let tokenError = ChannelSettingsHelper.validateInboundToken(inboundTokenInput)
     return VStack(alignment: .leading, spacing: 8) {
       HStack {
-        sectionCaption("回调验证令牌")
+        sectionCaption(L10n.text("回调验证令牌"))
         Spacer()
         if connection?.inboundTokenConfigured == true {
           Text(L10n.text("已配置"))
@@ -1240,14 +1232,14 @@ struct NativeChannelEditorSheet: View {
         VStack(alignment: .leading, spacing: 6) {
           SecureField(
             connection?.inboundTokenConfigured == true
-              ? "留空保留现有令牌（32-256 字符）" : "输入 32 至 256 字符回调令牌",
+              ? L10n.text("留空保留现有令牌（32-256 字符）") : L10n.text("输入 32 至 256 字符回调令牌"),
             text: $inboundTokenInput
           )
           .textInputAutocapitalization(.never)
           .autocorrectionDisabled()
           .font(.body)
           if let tokenError {
-            Text(tokenError)
+            Text(L10n.text(tokenError))
               .font(.caption)
               .foregroundStyle(NativeTheme.danger)
           } else {
@@ -1264,15 +1256,15 @@ struct NativeChannelEditorSheet: View {
 
   private var credentialRotationSection: some View {
     let label = ChannelSettingsHelper.localizedCapabilityLabel(
-      key: capabilities.credentialLabel, fallback: "新的平台凭据")
+      key: capabilities.credentialLabel, fallback: L10n.text("新的平台凭据"))
     let actionTitle = ChannelSettingsHelper.localizedCapabilityLabel(
-      key: capabilities.credentialAction, fallback: "核验并轮换凭据")
+      key: capabilities.credentialAction, fallback: L10n.text("核验并轮换凭据"))
     return VStack(alignment: .leading, spacing: 8) {
-      sectionCaption("凭据核验与轮换")
+      sectionCaption(L10n.text("凭据核验与轮换"))
       CinematicPanel(padding: 14) {
         VStack(alignment: .leading, spacing: 12) {
           VStack(alignment: .leading, spacing: 6) {
-            Text(label)
+            Text(L10n.text(label))
               .font(.footnote.weight(.medium))
               .foregroundStyle(.secondary)
             SecureField(L10n.text("输入待核验的新凭据或密钥"), text: $newCredentialSecret)
@@ -1298,7 +1290,7 @@ struct NativeChannelEditorSheet: View {
               } else {
                 Image(systemName: "key.radiowaves.forward")
               }
-              Text(actionTitle)
+              Text(L10n.text(actionTitle))
                 .font(.subheadline.weight(.semibold))
             }
             .foregroundStyle(.white)
@@ -1317,7 +1309,7 @@ struct NativeChannelEditorSheet: View {
 
   private var clawBotLoginSection: some View {
     VStack(alignment: .leading, spacing: 8) {
-      sectionCaption("微信扫码登录管理")
+      sectionCaption(L10n.text("微信扫码登录管理"))
       CinematicPanel(padding: 14) {
         VStack(spacing: 14) {
           HStack(spacing: 10) {
@@ -1325,7 +1317,7 @@ struct NativeChannelEditorSheet: View {
               .fill(clawBotConnected ? NativeTheme.success : NativeTheme.warning)
               .frame(width: 9, height: 9)
             VStack(alignment: .leading, spacing: 2) {
-              Text(clawBotConnected ? "已连接微信客服账号" : "未连接，请扫码登录")
+              Text(clawBotConnected ? L10n.text("已连接微信客服账号") : L10n.text("未连接，请扫码登录"))
                 .font(.subheadline.weight(.semibold))
               if let accountID = clawBotAccountID, !accountID.isEmpty {
                 Text(L10n.format("账号 ID：%@", "\(accountID)"))
@@ -1384,7 +1376,7 @@ struct NativeChannelEditorSheet: View {
 
   private var appPushRelaySection: some View {
     VStack(alignment: .leading, spacing: 8) {
-      sectionCaption("AppPush 中继实例")
+      sectionCaption(L10n.text("AppPush 中继实例"))
       CinematicPanel(padding: 14) {
         VStack(alignment: .leading, spacing: 10) {
           Text(L10n.text("仅当使用自动管理中继且未手工填写中继密钥时，可轮换整个实例的推送中继凭据。"))
@@ -1422,9 +1414,9 @@ struct NativeChannelEditorSheet: View {
     VStack(alignment: .leading, spacing: 16) {
       if let conn = connection {
         if conn.requiresVerification {
-          warningPanel("平台身份待核验，连接已暂停。通知配置可正常保存，核验恢复后生效。")
+          warningPanel(L10n.text("平台身份待核验，连接已暂停。通知配置可正常保存，核验恢复后生效。"))
         } else if !conn.enabled {
-          warningPanel("连接总开关已关闭。可先保存通知设置，连接启用后自动生效。")
+          warningPanel(L10n.text("连接总开关已关闭。可先保存通知设置，连接启用后自动生效。"))
         }
       }
 
@@ -1440,7 +1432,7 @@ struct NativeChannelEditorSheet: View {
       if notificationRoute?.rules != nil {
         VStack(alignment: .leading, spacing: 10) {
           HStack {
-            sectionCaption("投递规则（\(draftNotifyRules.count) 条）")
+            sectionCaption(L10n.format("投递规则（%@ 条）", "\(draftNotifyRules.count)"))
             Spacer()
             Button {
               showsNewNotificationRule = true
@@ -1468,11 +1460,11 @@ struct NativeChannelEditorSheet: View {
       } else {
         VStack(alignment: .leading, spacing: 10) {
           HStack {
-            sectionCaption("消息类型")
+            sectionCaption(L10n.text("消息类型"))
             Spacer()
             Button(
               draftNotifyMessageTypes.isSuperset(of: ChannelSettingsHelper.allMessageTypes)
-                ? "清空" : "全选"
+                ? L10n.text("清空") : L10n.text("全选")
             ) {
               if draftNotifyMessageTypes.isSuperset(of: ChannelSettingsHelper.allMessageTypes) {
                 draftNotifyMessageTypes.subtract(ChannelSettingsHelper.allMessageTypes)
@@ -1496,7 +1488,7 @@ struct NativeChannelEditorSheet: View {
                     draftNotifyMessageTypes.insert(scene)
                   }
                 } label: {
-                  Text(scene)
+                  Text(L10n.text(scene))
                     .font(.footnote.weight(active ? .semibold : .regular))
                     .foregroundStyle(active ? appearance.accentColor : .secondary)
                     .lineLimit(1)
@@ -1546,12 +1538,12 @@ struct NativeChannelEditorSheet: View {
       CinematicPanel(padding: 13) {
         VStack(alignment: .leading, spacing: 8) {
           HStack(spacing: 8) {
-            Text(title)
+            Text(L10n.text(title))
               .font(.subheadline.weight(.semibold))
               .foregroundStyle(.primary)
               .lineLimit(1)
             Spacer()
-            Text(rule.enabled ? "已启用" : "已停用")
+            Text(rule.enabled ? L10n.text("已启用") : L10n.text("已停用"))
               .font(.caption2.weight(.semibold))
               .foregroundStyle(rule.enabled ? NativeTheme.success : .secondary)
               .padding(.horizontal, 7)
@@ -1578,7 +1570,7 @@ struct NativeChannelEditorSheet: View {
             ScrollView(.horizontal, showsIndicators: false) {
               HStack(spacing: 5) {
                 ForEach(rule.messageTypes, id: \.self) { type in
-                  Text(type)
+                  Text(L10n.text(type))
                     .font(.caption2.weight(.medium))
                     .foregroundStyle(NativeTheme.brand)
                     .padding(.horizontal, 7)
@@ -1601,9 +1593,9 @@ struct NativeChannelEditorSheet: View {
     VStack(alignment: .leading, spacing: 16) {
       if let conn = connection {
         if conn.requiresVerification {
-          warningPanel("平台身份待核验，连接已暂停。交互策略可先保存，核验恢复后生效。")
+          warningPanel(L10n.text("平台身份待核验，连接已暂停。交互策略可先保存，核验恢复后生效。"))
         } else if !conn.enabled {
-          warningPanel("连接总开关已关闭。可先保存交互策略，连接启用后自动生效。")
+          warningPanel(L10n.text("连接总开关已关闭。可先保存交互策略，连接启用后自动生效。"))
         }
       }
 
@@ -1617,7 +1609,7 @@ struct NativeChannelEditorSheet: View {
 
       if capabilities.interactionForm == "discord-command" {
         VStack(alignment: .leading, spacing: 8) {
-          sectionCaption("Discord 命令同步")
+          sectionCaption(L10n.text("Discord 命令同步"))
           CinematicPanel(padding: 0) {
             VStack(alignment: .leading, spacing: 6) {
               Text(L10n.text("命令同步服务器 ID（Guild ID）"))
@@ -1635,7 +1627,7 @@ struct NativeChannelEditorSheet: View {
       }
 
       VStack(alignment: .leading, spacing: 10) {
-        sectionCaption("首次使用接入策略")
+        sectionCaption(L10n.text("首次使用接入策略"))
         CinematicPanel(padding: 0) {
           Menu {
             ForEach(allowedAdmissionModes, id: \.self) { mode in
@@ -1669,13 +1661,13 @@ struct NativeChannelEditorSheet: View {
 
         if draftAdmission == "open" {
           warningPanel(
-            "能向机器人发消息的用户可以搜索、添加订阅和下载。启用智能助手后，还可进行公共 AI 对话。公开群成员也可能触发下载，请确认使用范围。"
+            L10n.text("能向机器人发消息的用户可以搜索、添加订阅和下载。启用智能助手后，还可进行公共 AI 对话。公开群成员也可能触发下载，请确认使用范围。")
           )
         }
 
         if draftAdmission == "manual_rules" || draftAdmission == "rules" {
           HStack {
-            sectionCaption("免审 / 准入规则（\(draftAdmissionRules.count) 条）")
+            sectionCaption(L10n.format("免审 / 准入规则（%@ 条）", "\(draftAdmissionRules.count)"))
             Spacer()
             Button {
               showsNewAdmissionRule = true
@@ -1710,7 +1702,7 @@ struct NativeChannelEditorSheet: View {
                       .font(.subheadline.weight(.semibold))
                       .foregroundStyle(.primary)
                       Spacer()
-                      Text(rule.enabled ? "已启用" : "已停用")
+                      Text(rule.enabled ? L10n.text("已启用") : L10n.text("已停用"))
                         .font(.caption2.weight(.medium))
                         .foregroundStyle(rule.enabled ? NativeTheme.success : .secondary)
                     }
@@ -1737,7 +1729,7 @@ struct NativeChannelEditorSheet: View {
       }
 
       VStack(alignment: .leading, spacing: 10) {
-        sectionCaption("搜索命中自动下载")
+        sectionCaption(L10n.text("搜索命中自动下载"))
         CinematicPanel(padding: 0) {
           Menu {
             ForEach(["off", "specified", "all"], id: \.self) { mode in
@@ -1771,7 +1763,7 @@ struct NativeChannelEditorSheet: View {
 
         if draftAutoDownload == "specified" {
           HStack {
-            sectionCaption("自动下载匹配规则（\(draftAutoDownloadRules.count) 条）")
+            sectionCaption(L10n.format("自动下载匹配规则（%@ 条）", "\(draftAutoDownloadRules.count)"))
             Spacer()
             Button {
               showsNewDownloadRule = true
@@ -1813,7 +1805,7 @@ struct NativeChannelEditorSheet: View {
                       .foregroundStyle(.secondary)
                     }
                     Spacer()
-                    Text(rule.enabled ? "已启用" : "已停用")
+                    Text(rule.enabled ? L10n.text("已启用") : L10n.text("已停用"))
                       .font(.caption2.weight(.medium))
                       .foregroundStyle(rule.enabled ? NativeTheme.success : .secondary)
                   }
@@ -1829,7 +1821,7 @@ struct NativeChannelEditorSheet: View {
 
   /// 显示渠道配置分组标题。
   private func sectionCaption(_ text: String) -> some View {
-    Text(text)
+    Text(L10n.text(text))
       .font(.footnote.weight(.medium))
       .foregroundStyle(.secondary)
       .padding(.horizontal, 4)
@@ -1841,7 +1833,7 @@ struct NativeChannelEditorSheet: View {
       HStack(alignment: .top, spacing: 8) {
         Image(systemName: "exclamationmark.triangle.fill")
           .foregroundStyle(NativeTheme.warning)
-        Text(text)
+        Text(L10n.text(text))
           .font(.caption)
           .foregroundStyle(.primary.opacity(0.88))
         Spacer(minLength: 0)
@@ -1861,7 +1853,7 @@ struct NativeChannelEditorSheet: View {
         connectionID: connectionID, session: session)
       guard !Task.isCancelled else { return }
       guard form.revision == connectionRevision else {
-        banner = (true, "连接已变化，请重新打开核对。")
+        banner = (true, L10n.text("连接已变化，请重新打开核对。"))
         return
       }
       editableFields = form.editableFields
@@ -1881,7 +1873,7 @@ struct NativeChannelEditorSheet: View {
     } catch is CancellationError {
       return
     } catch {
-      banner = (true, "读取连接详细配置失败，请重试。")
+      banner = (true, L10n.text("读取连接详细配置失败，请重试。"))
     }
   }
 
@@ -1904,7 +1896,7 @@ struct NativeChannelEditorSheet: View {
       guard let conn = latest.connections.first(where: { $0.id == connectionID }),
         conn.identityNamespace == connection?.identityNamespace
       else {
-        onSnapshotMutated("连接已发生变化，请重新打开。", false)
+        onSnapshotMutated(L10n.text("连接已发生变化，请重新打开。"), false)
         dismiss()
         return
       }
@@ -1916,7 +1908,7 @@ struct NativeChannelEditorSheet: View {
         case .interaction: readback = latest.interactionPolicy(for: connectionID)?.revision
         }
         guard let confirmedRevision, readback == confirmedRevision else {
-          banner = (true, "回读版本已变化，草稿已保留，请重新打开核对。")
+          banner = (true, L10n.text("回读版本已变化，草稿已保留，请重新打开核对。"))
           return
         }
       }
@@ -2005,7 +1997,7 @@ struct NativeChannelEditorSheet: View {
           receipt.identityNamespace == connection?.identityNamespace,
           receipt.revision >= connectionRevision
         else {
-          banner = (true, "回执与当前连接不符，草稿已保留。")
+          banner = (true, L10n.text("回执与当前连接不符，草稿已保留。"))
           return
         }
         inboundTokenInput = ""
@@ -2013,14 +2005,14 @@ struct NativeChannelEditorSheet: View {
           message: L10n.text("连接配置已保存。"), isError: false, saved: .connection,
           confirmedRevision: res.data?.revision)
       } else {
-        banner = (true, res.message.isEmpty ? "保存连接配置失败。" : res.message)
+        banner = (true, res.message.isEmpty ? L10n.text("保存连接配置失败。") : res.message)
       }
     } catch {
       if NativeChannelSettingsAPI.isConflict(error) {
         await reloadAllAfterConflictOrMutation(
           message: L10n.text("其他页面已更新此连接，草稿已保留，请返回后重新打开核对。"), isError: true)
       } else {
-        banner = (true, "保存连接配置失败，请检查名称或参数后重试。")
+        banner = (true, L10n.text("保存连接配置失败，请检查名称或参数后重试。"))
       }
     }
   }
@@ -2043,7 +2035,7 @@ struct NativeChannelEditorSheet: View {
           receipt.identityNamespace == connection?.identityNamespace,
           receipt.revision >= connectionRevision
         else {
-          banner = (true, "回执与当前连接不符，草稿已保留。")
+          banner = (true, L10n.text("回执与当前连接不符，草稿已保留。"))
           return
         }
       }
@@ -2053,18 +2045,18 @@ struct NativeChannelEditorSheet: View {
           confirmedRevision: res.data?.revision)
       } else if res.data?.requiresVerification == true {
         let msg =
-          res.message.isEmpty ? "平台身份待核验，连接已暂停。已刷新设置，请核对后重新核验。" : res.message
+          res.message.isEmpty ? L10n.text("平台身份待核验，连接已暂停。已刷新设置，请核对后重新核验。") : res.message
         await reloadAllAfterConflictOrMutation(
           message: msg, isError: true, saved: .connection, confirmedRevision: res.data?.revision)
       } else {
-        banner = (true, res.message.isEmpty ? "凭据核验失败，请检查密钥是否正确。" : res.message)
+        banner = (true, res.message.isEmpty ? L10n.text("凭据核验失败，请检查密钥是否正确。") : res.message)
       }
     } catch {
       if NativeChannelSettingsAPI.isConflict(error) {
         await reloadAllAfterConflictOrMutation(
           message: L10n.text("连接版本已变化，草稿已保留，请返回后重新打开核对。"), isError: true)
       } else {
-        banner = (true, "凭据轮换失败，请稍后重试。")
+        banner = (true, L10n.text("凭据轮换失败，请稍后重试。"))
       }
     }
   }
@@ -2079,12 +2071,12 @@ struct NativeChannelEditorSheet: View {
       let res = try await NativeChannelSettingsAPI.rotateAppPushInstance(
         sourceName: name, session: session)
       if res.success {
-        banner = (false, res.message.isEmpty ? "AppPush 中继实例凭据已轮换。" : res.message)
+        banner = (false, res.message.isEmpty ? L10n.text("AppPush 中继实例凭据已轮换。") : res.message)
       } else {
-        banner = (true, res.message.isEmpty ? "轮换 AppPush 中继实例失败。" : res.message)
+        banner = (true, res.message.isEmpty ? L10n.text("轮换 AppPush 中继实例失败。") : res.message)
       }
     } catch {
-      banner = (true, "轮换 AppPush 中继实例失败，请稍后重试。")
+      banner = (true, L10n.text("轮换 AppPush 中继实例失败，请稍后重试。"))
     }
   }
 
@@ -2110,17 +2102,17 @@ struct NativeChannelEditorSheet: View {
       let res = try await NativeChannelSettingsAPI.deleteConnection(
         connectionID: connectionID, payload: payload, session: session)
       if res.success {
-        onSnapshotMutated("已移除渠道连接「\(connection?.name ?? connectionID)」。", true)
+        onSnapshotMutated(L10n.format("已移除渠道连接「%@」。", "\(connection?.name ?? connectionID)"), true)
         dismiss()
       } else {
-        banner = (true, res.message.isEmpty ? "移除连接失败。" : res.message)
+        banner = (true, res.message.isEmpty ? L10n.text("移除连接失败。") : res.message)
       }
     } catch {
       if NativeChannelSettingsAPI.isConflict(error) {
         await reloadAllAfterConflictOrMutation(
           message: L10n.text("连接配置已在别处变更，已重新读取，请再次确认后再移除。"), isError: true)
       } else {
-        banner = (true, "移除连接失败，请稍后重试。")
+        banner = (true, L10n.text("移除连接失败，请稍后重试。"))
       }
     }
   }
@@ -2168,21 +2160,21 @@ struct NativeChannelEditorSheet: View {
           receipt.identityNamespace == connection?.identityNamespace,
           receipt.revision >= notifyRevision
         else {
-          banner = (true, "回执与当前连接不符，草稿已保留。")
+          banner = (true, L10n.text("回执与当前连接不符，草稿已保留。"))
           return
         }
         await reloadAllAfterConflictOrMutation(
           message: L10n.text("通知管理配置已保存。"), isError: false, saved: .notification,
           confirmedRevision: res.data?.revision)
       } else {
-        banner = (true, res.message.isEmpty ? "保存通知管理配置失败。" : res.message)
+        banner = (true, res.message.isEmpty ? L10n.text("保存通知管理配置失败。") : res.message)
       }
     } catch {
       if NativeChannelSettingsAPI.isConflict(error) {
         await reloadAllAfterConflictOrMutation(
           message: L10n.text("其他页面已更新通知路由，草稿已保留，请返回后重新打开核对。"), isError: true)
       } else {
-        banner = (true, "保存通知管理配置失败，请检查规则后重试。")
+        banner = (true, L10n.text("保存通知管理配置失败，请检查规则后重试。"))
       }
     }
   }
@@ -2264,21 +2256,21 @@ struct NativeChannelEditorSheet: View {
           receipt.identityNamespace == connection?.identityNamespace,
           receipt.revision >= interactRevision
         else {
-          banner = (true, "回执与当前连接不符，草稿已保留。")
+          banner = (true, L10n.text("回执与当前连接不符，草稿已保留。"))
           return
         }
         await reloadAllAfterConflictOrMutation(
           message: L10n.text("交互管理配置已保存。"), isError: false, saved: .interaction,
           confirmedRevision: res.data?.revision)
       } else {
-        banner = (true, res.message.isEmpty ? "保存交互管理配置失败。" : res.message)
+        banner = (true, res.message.isEmpty ? L10n.text("保存交互管理配置失败。") : res.message)
       }
     } catch {
       if NativeChannelSettingsAPI.isConflict(error) {
         await reloadAllAfterConflictOrMutation(
           message: L10n.text("其他页面已更新交互策略，草稿已保留，请返回后重新打开核对。"), isError: true)
       } else {
-        banner = (true, "保存交互管理配置失败，请检查规则后重试。")
+        banner = (true, L10n.text("保存交互管理配置失败，请检查规则后重试。"))
       }
     }
   }
@@ -2374,10 +2366,10 @@ struct NativeChannelEditorSheet: View {
         applyClawBotStatus(data)
         clawBotPollToken = UUID()
       } else {
-        banner = (true, res.message.isEmpty ? "刷新微信登录二维码失败。" : res.message)
+        banner = (true, res.message.isEmpty ? L10n.text("刷新微信登录二维码失败。") : res.message)
       }
     } catch {
-      banner = (true, "刷新微信登录二维码失败，请稍后重试。")
+      banner = (true, L10n.text("刷新微信登录二维码失败，请稍后重试。"))
     }
   }
 
@@ -2401,13 +2393,13 @@ struct NativeChannelEditorSheet: View {
         clawBotConnected = false
         clawBotAccountID = nil
         clawBotQRSource = ""
-        banner = (false, "已退出微信客服登录。")
+        banner = (false, L10n.text("已退出微信客服登录。"))
         clawBotPollToken = UUID()
       } else {
-        banner = (true, res.message.isEmpty ? "退出登录失败。" : res.message)
+        banner = (true, res.message.isEmpty ? L10n.text("退出登录失败。") : res.message)
       }
     } catch {
-      banner = (true, "退出登录失败，请稍后重试。")
+      banner = (true, L10n.text("退出登录失败，请稍后重试。"))
     }
   }
 }
@@ -2519,7 +2511,7 @@ private struct NativeNotificationRuleEditorSheet: View {
           VStack(alignment: .leading, spacing: 16) {
             if let validationError {
               CinematicPanel(padding: 12) {
-                Label(validationError, systemImage: "exclamationmark.triangle.fill")
+                Label(L10n.text(validationError), systemImage: "exclamationmark.triangle.fill")
                   .font(.caption)
                   .foregroundStyle(NativeTheme.warning)
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -2557,9 +2549,9 @@ private struct NativeNotificationRuleEditorSheet: View {
                       let title = ChannelSettingsHelper.targetKindLabel(
                         item, capabilities: capabilities)
                       if kind == item {
-                        Label(title, systemImage: "checkmark")
+                        Label(L10n.text(title), systemImage: "checkmark")
                       } else {
-                        Text(title)
+                        Text(L10n.text(title))
                       }
                     }
                   }
@@ -2588,9 +2580,9 @@ private struct NativeNotificationRuleEditorSheet: View {
                         target = account.identity
                       } label: {
                         if target == account.identity {
-                          Label(account.name, systemImage: "checkmark")
+                          Label(L10n.text(account.name), systemImage: "checkmark")
                         } else {
-                          Text(account.name)
+                          Text(L10n.text(account.name))
                         }
                       }
                     }
@@ -2600,7 +2592,7 @@ private struct NativeNotificationRuleEditorSheet: View {
                       Spacer()
                       Text(
                         accounts.first(where: { $0.identity == target })?.name
-                          ?? (target.isEmpty ? "请选择账号" : target)
+                          ?? (target.isEmpty ? L10n.text("请选择账号") : target)
                       )
                       .font(.subheadline)
                       .foregroundStyle(.secondary)
@@ -2616,7 +2608,7 @@ private struct NativeNotificationRuleEditorSheet: View {
                 } else if ["account", "user", "conversation", "webhook"].contains(kind) {
                   CinematicFormDivider()
                   VStack(alignment: .leading, spacing: 6) {
-                    Text(kind == "webhook" ? "Webhook 地址（可选）" : "接收对象 ID")
+                    Text(kind == "webhook" ? L10n.text("Webhook 地址（可选）") : L10n.text("接收对象 ID"))
                       .font(.footnote.weight(.medium))
                       .foregroundStyle(.secondary)
                     TextField(L10n.text("输入目标 ID 或地址"), text: $target)
@@ -2654,7 +2646,7 @@ private struct NativeNotificationRuleEditorSheet: View {
                 Spacer()
                 Button(
                   selectedMessageTypes.count == ChannelSettingsHelper.allMessageTypes.count
-                    ? "清空" : "全选"
+                    ? L10n.text("清空") : L10n.text("全选")
                 ) {
                   if selectedMessageTypes.count == ChannelSettingsHelper.allMessageTypes.count {
                     selectedMessageTypes.removeAll()
@@ -2679,7 +2671,7 @@ private struct NativeNotificationRuleEditorSheet: View {
                         selectedMessageTypes.insert(type)
                       }
                     } label: {
-                      Text(type)
+                      Text(L10n.text(type))
                         .font(.caption.weight(active ? .semibold : .regular))
                         .foregroundStyle(active ? appearance.accentColor : .secondary)
                         .frame(maxWidth: .infinity, minHeight: 34)
@@ -2804,7 +2796,7 @@ private struct NativeNotificationRuleEditorSheet: View {
           .padding(.vertical, 16)
         }
       }
-      .navigationTitle(initial == nil ? "新增投递规则" : "编辑投递规则")
+      .navigationTitle(initial == nil ? L10n.text("新增投递规则") : L10n.text("编辑投递规则"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -2909,7 +2901,7 @@ private struct NativeAdmissionRuleEditorSheet: View {
           VStack(alignment: .leading, spacing: 16) {
             if let err = builtRule.validationError {
               CinematicPanel(padding: 12) {
-                Label(err, systemImage: "exclamationmark.triangle.fill")
+                Label(L10n.text(err), systemImage: "exclamationmark.triangle.fill")
                   .font(.caption)
                   .foregroundStyle(NativeTheme.warning)
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -2935,9 +2927,9 @@ private struct NativeAdmissionRuleEditorSheet: View {
                       let title = ChannelSettingsHelper.ruleKindLabel(
                         item, capabilities: capabilities)
                       if kind == item {
-                        Label(title, systemImage: "checkmark")
+                        Label(L10n.text(title), systemImage: "checkmark")
                       } else {
-                        Text(title)
+                        Text(L10n.text(title))
                       }
                     }
                   }
@@ -2961,7 +2953,7 @@ private struct NativeAdmissionRuleEditorSheet: View {
                 if kind != "private" {
                   CinematicFormDivider()
                   VStack(alignment: .leading, spacing: 6) {
-                    Text(kind == "user" ? "平台用户 ID" : "群组或频道 ID")
+                    Text(kind == "user" ? L10n.text("平台用户 ID") : L10n.text("群组或频道 ID"))
                       .font(.footnote.weight(.medium))
                       .foregroundStyle(.secondary)
                     TextField(L10n.text("输入平台原始 ID"), text: $target)
@@ -3034,7 +3026,7 @@ private struct NativeAdmissionRuleEditorSheet: View {
           .padding(.vertical, 16)
         }
       }
-      .navigationTitle(initial == nil ? "新增准入规则" : "编辑准入规则")
+      .navigationTitle(initial == nil ? L10n.text("新增准入规则") : L10n.text("编辑准入规则"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -3110,7 +3102,7 @@ private struct NativeAutoDownloadRuleEditorSheet: View {
           VStack(alignment: .leading, spacing: 16) {
             if let err = builtRule.validationError {
               CinematicPanel(padding: 12) {
-                Label(err, systemImage: "exclamationmark.triangle.fill")
+                Label(L10n.text(err), systemImage: "exclamationmark.triangle.fill")
                   .font(.caption)
                   .foregroundStyle(NativeTheme.warning)
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -3136,9 +3128,9 @@ private struct NativeAutoDownloadRuleEditorSheet: View {
                       let title = ChannelSettingsHelper.ruleKindLabel(
                         item, capabilities: capabilities)
                       if kind == item {
-                        Label(title, systemImage: "checkmark")
+                        Label(L10n.text(title), systemImage: "checkmark")
                       } else {
-                        Text(title)
+                        Text(L10n.text(title))
                       }
                     }
                   }
@@ -3162,7 +3154,7 @@ private struct NativeAutoDownloadRuleEditorSheet: View {
                 if kind != "private" {
                   CinematicFormDivider()
                   VStack(alignment: .leading, spacing: 6) {
-                    Text(kind == "user" ? "平台用户 ID" : "群组或频道 ID")
+                    Text(kind == "user" ? L10n.text("平台用户 ID") : L10n.text("群组或频道 ID"))
                       .font(.footnote.weight(.medium))
                       .foregroundStyle(.secondary)
                     TextField(L10n.text("输入平台原始 ID"), text: $target)
@@ -3204,7 +3196,7 @@ private struct NativeAutoDownloadRuleEditorSheet: View {
           .padding(.vertical, 16)
         }
       }
-      .navigationTitle(initial == nil ? "新增自动下载规则" : "编辑自动下载规则")
+      .navigationTitle(initial == nil ? L10n.text("新增自动下载规则") : L10n.text("编辑自动下载规则"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -3253,15 +3245,15 @@ struct NativeGlobalNotificationSettingsSheet: View {
   @State private var feedback: (isError: Bool, text: String)?
 
   private static let actionOptions: [(value: String, label: String)] = [
-    ("all", "所有用户"),
-    ("admin", "仅管理员"),
-    ("user", "仅操作用户"),
-    ("user,admin", "操作用户与管理员"),
+    ("all", L10n.text("所有用户")),
+    ("admin", L10n.text("仅管理员")),
+    ("user", L10n.text("仅操作用户")),
+    ("user,admin", L10n.text("操作用户与管理员")),
   ]
 
   private static let missingUserOptions: [(value: String, label: String)] = [
-    ("admin", "回退通知管理员"),
-    ("skip", "跳过不发送"),
+    ("admin", L10n.text("回退通知管理员")),
+    ("skip", L10n.text("跳过不发送")),
   ]
 
   private var timeValid: Bool {
@@ -3282,7 +3274,7 @@ struct NativeGlobalNotificationSettingsSheet: View {
                       ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
                   )
                   .foregroundStyle(feedback.isError ? NativeTheme.warning : NativeTheme.success)
-                  Text(feedback.text).font(.footnote)
+                  Text(L10n.text(feedback.text)).font(.footnote)
                   Spacer(minLength: 0)
                 }
               }
@@ -3328,7 +3320,7 @@ struct NativeGlobalNotificationSettingsSheet: View {
                       if idx > 0 { CinematicFormDivider() }
                       VStack(alignment: .leading, spacing: 8) {
                         HStack {
-                          Text(switches[idx].type)
+                          Text(L10n.text(switches[idx].type))
                             .font(.body.weight(.medium))
                           Spacer()
                           Menu {
@@ -3337,9 +3329,9 @@ struct NativeGlobalNotificationSettingsSheet: View {
                                 switches[idx].action = opt.value
                               } label: {
                                 if normalizedScope(switches[idx].action) == opt.value {
-                                  Label(opt.label, systemImage: "checkmark")
+                                  Label(L10n.text(opt.label), systemImage: "checkmark")
                                 } else {
-                                  Text(opt.label)
+                                  Text(L10n.text(opt.label))
                                 }
                               }
                             }
@@ -3369,9 +3361,9 @@ struct NativeGlobalNotificationSettingsSheet: View {
                                   switches[idx].missingUser = opt.value
                                 } label: {
                                   if switches[idx].missingUser == opt.value {
-                                    Label(opt.label, systemImage: "checkmark")
+                                    Label(L10n.text(opt.label), systemImage: "checkmark")
                                   } else {
-                                    Text(opt.label)
+                                    Text(L10n.text(opt.label))
                                   }
                                 }
                               }
@@ -3379,7 +3371,7 @@ struct NativeGlobalNotificationSettingsSheet: View {
                               HStack(spacing: 4) {
                                 Text(
                                   switches[idx].missingUser == "skip"
-                                    ? "跳过不发送" : "回退通知管理员"
+                                    ? L10n.text("跳过不发送") : L10n.text("回退通知管理员")
                                 )
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
@@ -3449,7 +3441,7 @@ struct NativeGlobalNotificationSettingsSheet: View {
           let suffix = index == 0 ? "" : "-\(index)"
           if !start { CinematicFormDivider() }
           HStack {
-            Text(start ? "开始时间" : "结束时间").font(.body)
+            Text(start ? L10n.text("开始时间") : L10n.text("结束时间")).font(.body)
             Spacer()
             TextField(start ? "00:00" : "23:59", text: clockBinding(index, start: start))
               .accessibilityIdentifier("global-notice-\(key)\(suffix)")
@@ -3510,7 +3502,7 @@ struct NativeGlobalNotificationSettingsSheet: View {
     } catch is CancellationError {
       return
     } catch {
-      feedback = (true, "读取全局通知设置失败，请稍后重试。")
+      feedback = (true, L10n.text("读取全局通知设置失败，请稍后重试。"))
     }
   }
 
@@ -3526,15 +3518,15 @@ struct NativeGlobalNotificationSettingsSheet: View {
       try await GlobalNoticeService(session: session).save(base: original, draft: draft) {
         baseline = $0
       }
-      onSaved("全局通知设置已保存。")
+      onSaved(L10n.text("全局通知设置已保存。"))
       dismiss()
     } catch {
       if baseline != original {
-        feedback = (true, "通知范围已保存，发送时段未确认，请核对后重试。")
+        feedback = (true, L10n.text("通知范围已保存，发送时段未确认，请核对后重试。"))
       } else if case NoticeFailure.stale = error {
-        feedback = (true, "远端设置已变化，草稿已保留，请重新打开核对。")
+        feedback = (true, L10n.text("远端设置已变化，草稿已保留，请重新打开核对。"))
       } else {
-        feedback = (true, "保存未确认，草稿已保留，请核对后重试。")
+        feedback = (true, L10n.text("保存未确认，草稿已保留，请核对后重试。"))
       }
     }
   }

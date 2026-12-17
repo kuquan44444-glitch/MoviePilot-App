@@ -1,5 +1,6 @@
 package com.moviepilot.pluginhost
 
+import com.moviepilot.rustbridge.moviePilotCoreText
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
@@ -142,6 +143,7 @@ import com.moviepilot.pluginhost.runtime.AndroidPluginWebViewPool
 import com.moviepilot.pluginhost.runtime.LocalPluginShellWebView
 import com.moviepilot.pluginhost.runtime.PluginRemoteDiskCache
 import com.moviepilot.rustbridge.RustCoreBridge
+import com.moviepilot.rustbridge.MoviePilotCoreText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
@@ -934,7 +936,7 @@ fun NativePluginFormRenderer(
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
-                                Text(label.ifBlank { key ?: "开关" }, color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                                Text(label.ifBlank { key ?: moviePilotText("开关") }, color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                                 if (hint.isNotBlank()) {
                                     Text(hint, color = colors.textSecondary, fontSize = 12.sp)
                                 }
@@ -954,14 +956,14 @@ fun NativePluginFormRenderer(
                     CinematicPanel(padding = 0.dp, showsShadow = false) {
                         Column {
                             NativeFormInputRow(
-                                label = label.ifBlank { "执行周期 (Cron)" },
+                                label = label.ifBlank { moviePilotCoreText("执行周期 (Cron)") },
                                 value = expr,
                                 onValueChange = { updateField(key, it) },
                                 placeholder = "*/15 * * * *",
                                 monospace = true,
                                 trailing = {
                                     NativeAdaptiveBadge(
-                                        text = if (summary.isValidFiveField) "5 字段有效" else "自定义方言",
+                                        text = if (summary.isValidFiveField) moviePilotCoreText("5 字段有效") else moviePilotCoreText("自定义方言"),
                                         tint = if (summary.isValidFiveField) colors.success else colors.warning,
                                     )
                                 },
@@ -998,7 +1000,7 @@ fun NativePluginFormRenderer(
                     val selectedValues = (selectedValue as? JsonArray) ?: JsonArray(emptyList())
                     CinematicPanel(padding = 14.dp, showsShadow = false) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text(label.ifBlank { key ?: "选择器" }, color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                            Text(label.ifBlank { key ?: moviePilotText("选择器") }, color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 items.forEach { itEl ->
                                     val obj = itEl.safeObj()
@@ -1062,7 +1064,7 @@ fun NativePluginFormRenderer(
                         shape = RoundedCornerShape(16.dp),
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Text(text.ifBlank { label.ifBlank { "执行操作" } }, fontWeight = FontWeight.SemiBold)
+                        Text(text.ifBlank { label.ifBlank { moviePilotText("执行操作") } }, fontWeight = FontWeight.SemiBold)
                     }
                 }
 
@@ -1076,10 +1078,10 @@ fun NativePluginFormRenderer(
                     val value = draftValues[key].orEmpty()
                     CinematicPanel(padding = 0.dp, showsShadow = false) {
                         NativeFormMultilineRow(
-                            label = label.ifBlank { key ?: "脚本 / 文本" },
+                            label = label.ifBlank { key ?: moviePilotCoreText("脚本 / 文本") },
                             value = value,
                             onValueChange = { updateField(key, it) },
-                            placeholder = hint.ifBlank { "输入内容" },
+                            placeholder = hint.ifBlank { moviePilotCoreText("输入内容") },
                             minLines = 3,
                             maxLines = 8,
                             monospace = component == "VAceEditor",
@@ -1091,10 +1093,10 @@ fun NativePluginFormRenderer(
                     val value = draftValues[key].orEmpty()
                     CinematicPanel(padding = 0.dp, showsShadow = false) {
                         NativeFormInputRow(
-                            label = label.ifBlank { key ?: "输入项" },
+                            label = label.ifBlank { key ?: moviePilotCoreText("输入项") },
                             value = value,
                             onValueChange = { updateField(key, it) },
-                            placeholder = hint.ifBlank { "请输入" },
+                            placeholder = hint.ifBlank { moviePilotCoreText("请输入") },
                         )
                     }
                 }
@@ -1150,9 +1152,9 @@ fun NativePluginFormRenderer(
                             )
                             if (lifetime.isCurrent) {
                                 actionFeedback = success to when {
-                                    success && saveState.isDirty -> "本次配置已保存，仍有新的修改待保存。"
-                                    success -> "插件配置已保存。"
-                                    else -> "保存失败，草稿已保留，请重试。"
+                                    success && saveState.isDirty -> moviePilotText("本次配置已保存，仍有新的修改待保存。")
+                                    success -> moviePilotText("插件配置已保存。")
+                                    else -> moviePilotText("保存失败，草稿已保留，请重试。")
                                 }
                             }
                         } catch (cancelled: CancellationException) {
@@ -1160,7 +1162,7 @@ fun NativePluginFormRenderer(
                         } catch (_: Exception) {
                             currentCoroutineContext().ensureActive()
                             // 不展示异常原文，避免解析器错误片段泄露订阅地址或密钥。
-                            if (lifetime.isCurrent) actionFeedback = false to "配置编码或保存失败，草稿已保留，请检查输入后重试。"
+                            if (lifetime.isCurrent) actionFeedback = false to moviePilotText("配置编码或保存失败，草稿已保留，请检查输入后重试。")
                         }
                     }
                 }
@@ -1169,7 +1171,7 @@ fun NativePluginFormRenderer(
             shape = RoundedCornerShape(24.dp),
             modifier = Modifier.fillMaxWidth().height(50.dp),
         ) {
-            Text(if (saveState.isSaving) "保存中…" else "保存插件配置", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Text(if (saveState.isSaving) moviePilotText("保存中…") else moviePilotText("保存插件配置"), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         }
         Spacer(Modifier.height(24.dp))
     }
@@ -1653,7 +1655,7 @@ private fun RenderVuetifyImage(props: JsonObject, resolveImageUrl: (String?) -> 
             Box(modifier = Modifier.fillMaxSize().background(colors.chipFill), contentAlignment = Alignment.Center) {
                 Icon(
                     imageVector = if (failed) Icons.Rounded.Warning else Icons.Rounded.Image,
-                    contentDescription = if (failed) "图片加载失败" else "图片加载中",
+                    contentDescription = if (failed) moviePilotCoreText("图片加载失败") else moviePilotCoreText("图片加载中"),
                     tint = colors.textSecondary,
                     modifier = Modifier.size(20.dp),
                 )
@@ -1666,7 +1668,7 @@ private fun RenderVuetifyImage(props: JsonObject, resolveImageUrl: (String?) -> 
 private fun RenderApexChart(props: JsonObject) {
     val colors = LocalMoviePilotColors.current
     val options = props["options"].safeObj() ?: JsonObject(emptyMap())
-    val title = options["title"].safeObj()?.safeStr("text") ?: props.safeStr("title") ?: "数据统计"
+    val title = options["title"].safeObj()?.safeStr("text") ?: props.safeStr("title") ?: moviePilotCoreText("数据统计")
     val chartType = (options["chart"].safeObj()?.safeStr("type") ?: props.safeStr("type") ?: "donut").lowercase()
     val labels = options["labels"].safeArr()?.mapNotNull { it.safePrim()?.content?.takeIf { s -> s != "null" } }.orEmpty()
     val xCategories = options["xaxis"].safeObj()?.get("categories").safeArr()
@@ -1730,7 +1732,7 @@ private fun RenderApexChart(props: JsonObject) {
                         }
                         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
                             values.forEachIndexed { idx, v ->
-                                val lbl = labels.getOrElse(idx) { "项 ${idx + 1}" }
+                                val lbl = labels.getOrElse(idx) { moviePilotCoreText("项 %@", idx + 1) }
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -1761,7 +1763,7 @@ private fun RenderApexChart(props: JsonObject) {
                     }
                     val objSeries = rawSeries.mapIndexedNotNull { idx, el ->
                         val so = el.safeObj() ?: return@mapIndexedNotNull null
-                        val sName = so.safeStr("name") ?: "系列 ${idx + 1}"
+                        val sName = so.safeStr("name") ?: moviePilotCoreText("系列 %@", idx + 1)
                         val pts = so["data"].safeArr()?.mapNotNull { extractPoint(it) }.orEmpty()
                         if (pts.isEmpty()) null else sName to pts
                     }
@@ -2065,8 +2067,8 @@ data class VuePluginConfirmation(
     val id: String,
     val title: String,
     val message: String,
-    val confirmText: String = "确认",
-    val cancelText: String = "取消",
+    val confirmText: String = moviePilotCoreText("确认"),
+    val cancelText: String = moviePilotCoreText("取消"),
     val confirmEnabled: Boolean = true,
     val cancelEnabled: Boolean = true,
     val destructive: Boolean = false,
@@ -2367,8 +2369,8 @@ private class AndroidVuePluginChromeHost(
             id = id,
             title = raw.safeStr("title") ?: "MoviePilot",
             message = raw.safeStr("message") ?: "",
-            confirmText = raw.safeStr("confirmText") ?: "确认",
-            cancelText = raw.safeStr("cancelText") ?: "取消",
+            confirmText = raw.safeStr("confirmText") ?: moviePilotCoreText("确认"),
+            cancelText = raw.safeStr("cancelText") ?: moviePilotCoreText("取消"),
             confirmEnabled = raw["confirmEnabled"].safePrim()?.booleanOrNull ?: true,
             cancelEnabled = raw["cancelEnabled"].safePrim()?.booleanOrNull ?: true,
             destructive = raw["destructive"].safePrim()?.booleanOrNull ?: false,
@@ -2623,7 +2625,7 @@ private fun LegacyIsolatedVuePluginWebView(
             var needsReload = !window.localStorage.getItem('auth');
             window.localStorage.setItem('auth', '${jsEsc(authJson)}');
             window.localStorage.setItem('user', '${jsEsc(userJson)}');
-            window.localStorage.setItem('MP_LOCALE', 'zh-CN');
+            window.localStorage.setItem('MP_LOCALE', '${MoviePilotCoreText.currentLocaleTag()}');
             window.localStorage.setItem('theme', '$themeName');
             window.localStorage.setItem('materio-initial-resolved-theme', '$themeName');
             window.localStorage.setItem('materio-initial-loader-color', '$accentHex');
@@ -2902,7 +2904,7 @@ private fun LegacyIsolatedVuePluginWebView(
                                         setRequestProperty("Cookie", it)
                                     }
                                     setRequestProperty("Accept", "text/html,application/xhtml+xml")
-                                    setRequestProperty("Accept-Language", "zh-CN")
+                                    setRequestProperty("Accept-Language", MoviePilotCoreText.currentLocaleTag())
                                 }
                                 if (conn.responseCode !in 200..299) {
                                     conn.disconnect()

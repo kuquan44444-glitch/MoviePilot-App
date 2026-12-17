@@ -177,7 +177,7 @@ internal fun channelProviderLabel(provider: String, providersMap: Map<String, St
     providersMap[provider]?.takeIf { it.isNotBlank() }?.let { return it }
     providersMap[norm]?.takeIf { it.isNotBlank() }?.let { return it }
     return BUILTIN_CHANNEL_PROVIDERS.firstOrNull { it.first == norm }?.second ?: when (norm) {
-        "qq" -> "QQ 机器人"
+        "qq" -> moviePilotCoreText("QQ 机器人")
         "clawbot" -> "微信"
         else -> provider
     }
@@ -189,17 +189,17 @@ private fun providerConnectionFields(provider: String, wechatMode: String = "app
         "wechat" -> if (wechatMode == "bot") {
             listOf(
                 ChannelFieldSpec("WECHAT_BOT_ID", "机器人 ID", placeholder = moviePilotCoreText("企业微信机器人 Bot ID")),
-                ChannelFieldSpec("WECHAT_BOT_SECRET", "机器人 Secret", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("输入机器人密钥")),
-                ChannelFieldSpec("WECHAT_BOT_WS_URL", "WebSocket 地址", placeholder = "wss://openws.work.weixin.qq.com", defaultValue = "wss://openws.work.weixin.qq.com"),
+                ChannelFieldSpec("WECHAT_BOT_SECRET", moviePilotCoreText("机器人 Secret"), ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("输入机器人密钥")),
+                ChannelFieldSpec("WECHAT_BOT_WS_URL", moviePilotCoreText("WebSocket 地址"), placeholder = "wss://openws.work.weixin.qq.com", defaultValue = "wss://openws.work.weixin.qq.com"),
             )
         } else {
             listOf(
                 ChannelFieldSpec("WECHAT_CORPID", "企业 ID (CorpID)", placeholder = "ww..."),
-                ChannelFieldSpec("WECHAT_APP_ID", "应用 AgentId", placeholder = "1000002"),
-                ChannelFieldSpec("WECHAT_APP_SECRET", "应用 Secret", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("输入应用 Secret")),
-                ChannelFieldSpec("WECHAT_PROXY", "代理地址（可选）", placeholder = "https://qyapi.weixin.qq.com"),
-                ChannelFieldSpec("WECHAT_TOKEN", "回调 Token（可选）", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("回调验证 Token")),
-                ChannelFieldSpec("WECHAT_ENCODING_AESKEY", "EncodingAESKey（可选）", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("43 位加密密钥")),
+                ChannelFieldSpec("WECHAT_APP_ID", moviePilotCoreText("应用 AgentId"), placeholder = "1000002"),
+                ChannelFieldSpec("WECHAT_APP_SECRET", moviePilotCoreText("应用 Secret"), ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("输入应用 Secret")),
+                ChannelFieldSpec("WECHAT_PROXY", moviePilotCoreText("代理地址（可选）"), placeholder = "https://qyapi.weixin.qq.com"),
+                ChannelFieldSpec("WECHAT_TOKEN", moviePilotCoreText("回调 Token（可选）"), ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("回调验证 Token")),
+                ChannelFieldSpec("WECHAT_ENCODING_AESKEY", moviePilotCoreText("EncodingAESKey（可选）"), ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("43 位加密密钥")),
             )
         }
         "wechatclawbot" -> listOf(
@@ -212,78 +212,78 @@ private fun providerConnectionFields(provider: String, wechatMode: String = "app
         )
         "telegram" -> listOf(
             ChannelFieldSpec("TELEGRAM_TOKEN", "Bot Token", ChannelFieldKind.SECRET, placeholder = "123456:ABC..."),
-            ChannelFieldSpec("API_URL", "自定义 API 地址（可选）", placeholder = "https://api.telegram.org"),
+            ChannelFieldSpec("API_URL", moviePilotCoreText("自定义 API 地址（可选）"), placeholder = "https://api.telegram.org"),
         )
         "slack" -> listOf(
             ChannelFieldSpec("SLACK_OAUTH_TOKEN", "Bot User OAuth Token", ChannelFieldKind.SECRET, placeholder = "xoxb-..."),
-            ChannelFieldSpec("SLACK_APP_TOKEN", "App-Level Token（可选）", ChannelFieldKind.SECRET, placeholder = "xapp-..."),
+            ChannelFieldSpec("SLACK_APP_TOKEN", moviePilotCoreText("App-Level Token（可选）"), ChannelFieldKind.SECRET, placeholder = "xapp-..."),
         )
         "discord" -> listOf(
             ChannelFieldSpec("DISCORD_BOT_TOKEN", "Bot Token", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("输入 Discord Bot Token")),
         )
         "synologychat" -> listOf(
-            ChannelFieldSpec("SYNOLOGYCHAT_WEBHOOK", "Incoming Webhook 地址", placeholder = "https://nas/webapi/entry.cgi?..."),
-            ChannelFieldSpec("SYNOLOGYCHAT_TOKEN", "Outgoing Token（可选）", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("输入验证令牌")),
-            ChannelFieldSpec("SYNOLOGYCHAT_DETAIL_LINK", "消息附带详情链接", ChannelFieldKind.BOOLEAN, defaultValue = "false"),
+            ChannelFieldSpec("SYNOLOGYCHAT_WEBHOOK", moviePilotCoreText("Incoming Webhook 地址"), placeholder = "https://nas/webapi/entry.cgi?..."),
+            ChannelFieldSpec("SYNOLOGYCHAT_TOKEN", moviePilotCoreText("Outgoing Token（可选）"), ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("输入验证令牌")),
+            ChannelFieldSpec("SYNOLOGYCHAT_DETAIL_LINK", moviePilotCoreText("消息附带详情链接"), ChannelFieldKind.BOOLEAN, defaultValue = "false"),
         )
         "dingtalk" -> listOf(
             ChannelFieldSpec("DINGTALK_WEBHOOK", "Webhook / AppKey", placeholder = moviePilotCoreText("输入钉钉机器人 Webhook 或 AppKey")),
-            ChannelFieldSpec("DINGTALK_SECRET", "加签密钥 / AppSecret", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("输入密钥")),
+            ChannelFieldSpec("DINGTALK_SECRET", moviePilotCoreText("加签密钥 / AppSecret"), ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("输入密钥")),
         )
         "vocechat" -> listOf(
-            ChannelFieldSpec("VOCECHAT_HOST", "VoceChat 服务地址", placeholder = "https://chat.example.com"),
+            ChannelFieldSpec("VOCECHAT_HOST", moviePilotCoreText("VoceChat 服务地址"), placeholder = "https://chat.example.com"),
             ChannelFieldSpec("VOCECHAT_API_KEY", "Bot API Key", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("输入 Bot API Key")),
         )
         "qqbot" -> listOf(
-            ChannelFieldSpec("QQ_APP_ID", "QQ 机器人 AppID", placeholder = moviePilotCoreText("输入 QQ 开放平台 AppID")),
-            ChannelFieldSpec("QQ_APP_SECRET", "QQ 机器人 AppSecret", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("输入 AppSecret")),
+            ChannelFieldSpec("QQ_APP_ID", moviePilotCoreText("QQ 机器人 AppID"), placeholder = moviePilotCoreText("输入 QQ 开放平台 AppID")),
+            ChannelFieldSpec("QQ_APP_SECRET", moviePilotCoreText("QQ 机器人 AppSecret"), ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("输入 AppSecret")),
         )
         "apppush" -> listOf(
-            ChannelFieldSpec("PUSH_SERVER_URL", "推送中继地址（可选）", placeholder = moviePilotCoreText("留空使用官方默认中继")),
-            ChannelFieldSpec("PUSH_RELAY_KEY", "中继密钥（可选）", ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("自定义中继密钥")),
+            ChannelFieldSpec("PUSH_SERVER_URL", moviePilotCoreText("推送中继地址（可选）"), placeholder = moviePilotCoreText("留空使用官方默认中继")),
+            ChannelFieldSpec("PUSH_RELAY_KEY", moviePilotCoreText("中继密钥（可选）"), ChannelFieldKind.SECRET, placeholder = moviePilotCoreText("自定义中继密钥")),
         )
         "webpush" -> emptyList()
         else -> emptyList()
     }
 
 private fun targetKindLabel(kind: String): String = when (kind) {
-    "bound" -> "已绑定账号"
-    "account" -> "指定本地账号"
-    "user" -> "指定平台用户"
-    "conversation" -> "指定会话/群组"
+    "bound" -> moviePilotCoreText("已绑定账号")
+    "account" -> moviePilotCoreText("指定本地账号")
+    "user" -> moviePilotCoreText("指定平台用户")
+    "conversation" -> moviePilotCoreText("指定会话/群组")
     "webhook" -> "Webhook"
-    "all" -> "平台全体"
-    "review" -> "待复核目标"
+    "all" -> moviePilotCoreText("平台全体")
+    "review" -> moviePilotCoreText("待复核目标")
     else -> kind
 }
 
 private fun audienceScopeLabel(scope: String): String = when (scope) {
-    "admin" -> "管理员"
-    "user" -> "操作用户"
-    "all" -> "所有用户"
-    "any" -> "跟随全局"
+    "admin" -> moviePilotCoreText("管理员")
+    "user" -> moviePilotCoreText("操作用户")
+    "all" -> moviePilotCoreText("所有用户")
+    "any" -> moviePilotCoreText("跟随全局")
     else -> scope
 }
 
 private fun admissionModeLabel(mode: String): String = when (mode) {
-    "manual" -> "人工审批"
-    "manual_rules" -> "规则优先 + 审批"
-    "rules" -> "仅按规则"
-    "open" -> "开放接入"
+    "manual" -> moviePilotCoreText("人工审批")
+    "manual_rules" -> moviePilotCoreText("规则优先 + 审批")
+    "rules" -> moviePilotCoreText("仅按规则")
+    "open" -> moviePilotCoreText("开放接入")
     else -> mode
 }
 
 private fun autoDownloadModeLabel(mode: String): String = when (mode) {
-    "off" -> "关闭"
-    "specified" -> "按指定规则"
-    "all" -> "全部自动择优"
+    "off" -> moviePilotCoreText("关闭")
+    "specified" -> moviePilotCoreText("按指定规则")
+    "all" -> moviePilotCoreText("全部自动择优")
     else -> mode
 }
 
 private fun ruleKindLabel(kind: String): String = when (kind) {
-    "user" -> "指定用户"
-    "group" -> "指定群组"
-    "private" -> "所有私聊"
+    "user" -> moviePilotCoreText("指定用户")
+    "group" -> moviePilotCoreText("指定群组")
+    "private" -> moviePilotCoreText("所有私聊")
     else -> kind
 }
 
@@ -364,7 +364,7 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
                 }
             }
             .onFailure { err ->
-                loadError = err.message ?: "读取通知渠道设置失败"
+                loadError = err.message ?: moviePilotCoreText("读取通知渠道设置失败")
             }
         isLoading = false
     }
@@ -414,8 +414,8 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
 
     ExpressiveTintedScaffold(
         title = moviePilotText("通知渠道"),
-        subtitle = if (isLoading && settings == null) "共享连接、投递规则与机器人交互"
-        else "已配置 ${orderedConnections.size} 个共享渠道连接",
+        subtitle = if (isLoading && settings == null) moviePilotCoreText("共享连接、投递规则与机器人交互")
+        else moviePilotCoreText("已配置 %@ 个共享渠道连接", orderedConnections.size),
         onBack = onBack,
         actions = {
             ExpressiveHeaderActionButton(
@@ -530,10 +530,10 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
                                         )
                                     }
                                     if (conn.requiresVerification) {
-                                        NativeAdaptiveBadge("待核验", tint = colors.danger)
+                                        NativeAdaptiveBadge(moviePilotCoreText("待核验"), tint = colors.danger)
                                     }
                                     NativeAdaptiveBadge(
-                                        text = if (conn.enabled) "已启用" else "已停用",
+                                        text = if (conn.enabled) moviePilotCoreText("已启用") else moviePilotCoreText("已停用"),
                                         tint = if (conn.enabled) colors.success else colors.warning,
                                     )
                                     Box {
@@ -605,11 +605,11 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
                                     if (route != null) {
                                         val rulesList = route.rules
                                         val routeSummary = if (route.enabled) {
-                                            val countText = if (rulesList != null) "${rulesList.size} 条规则"
-                                            else "${route.messageTypes.size} 类消息"
-                                            "通知已开启 · $countText"
+                                            val countText = if (rulesList != null) moviePilotCoreText("%@ 条规则", rulesList.size)
+                                            else moviePilotCoreText("%@ 类消息", route.messageTypes.size)
+                                            moviePilotCoreText("通知已开启 · %@", countText)
                                         } else {
-                                            "通知已关闭"
+                                            moviePilotCoreText("通知已关闭")
                                         }
                                         NativeAdaptiveBadge(
                                             text = routeSummary,
@@ -618,9 +618,9 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
                                     }
                                     if (interaction != null) {
                                         val interSummary = if (interaction.enabled) {
-                                            "交互已开启 · ${admissionModeLabel(interaction.admission)}"
+                                            moviePilotCoreText("交互已开启 · %@", admissionModeLabel(interaction.admission))
                                         } else {
-                                            "交互已关闭"
+                                            moviePilotCoreText("交互已关闭")
                                         }
                                         NativeAdaptiveBadge(
                                             text = interSummary,
@@ -706,9 +706,9 @@ private fun ChannelSettingsContent(repository: MoviePilotRepository, owner: Any,
             title = { Text(moviePilotText("删除渠道连接")) },
             text = {
                 val impact = if (refs != null) {
-                    "当前连接关联了 ${refs.memberCount} 条授权成员记录和 ${refs.taskCount} 条历史任务。删除后将立即停止收发，历史记录保留。"
+                    moviePilotCoreText("当前连接关联了 %@ 条授权成员记录和 %@ 条历史任务。删除后将立即停止收发，历史记录保留。", refs.memberCount, refs.taskCount)
                 } else {
-                    "删除连接「${conn.name}」后将立即停止该渠道的推送与机器人交互，历史记录会保留。"
+                    moviePilotCoreText("删除连接「%@」后将立即停止该渠道的推送与机器人交互，历史记录会保留。", conn.name)
                 }
                 Text(impact)
             },
@@ -870,20 +870,20 @@ private fun GlobalNotificationSettingsSheet(
                         scope.launch {
                             runCatching { current.saveSwitches(switches) }.onSuccess {
                                 baseline = it
-                                onSaved("已保存全局消息开关")
-                            }.onFailure { errorMsg = "消息范围保存未确认，草稿已保留，请核对远端设置" }
+                                onSaved(moviePilotCoreText("已保存全局消息开关"))
+                            }.onFailure { errorMsg = moviePilotText("消息范围保存未确认，草稿已保留，请核对远端设置") }
                             savingSwitches = false
                         }
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
                     shape = CircleShape,
                     modifier = Modifier.fillMaxWidth().height(46.dp),
-                ) { Text(if (savingSwitches) "保存中…" else "保存消息开关", fontWeight = FontWeight.Bold) }
+                ) { Text(if (savingSwitches) moviePilotText("保存中…") else moviePilotText("保存消息开关"), fontWeight = FontWeight.Bold) }
 
                 HorizontalDivider(color = colors.divider)
 
                 sendTime.forEachIndexed { index, window ->
-                    NativeFormSection(title = strings.text("发送时段 ") + (index + 1) + "（系统时区）") {
+                    NativeFormSection(title = strings.text("发送时段 %@（系统时区）", index + 1)) {
                         NativeFormInputRow(
                             label = strings.text("开始时间"), value = window.start,
                             onValueChange = { value ->
@@ -921,15 +921,15 @@ private fun GlobalNotificationSettingsSheet(
                             runCatching { current.saveTime(sendTime) }.onSuccess {
                                 baseline = it
                                 sendTime = it.time
-                                onSaved("已保存全局发送时段")
-                            }.onFailure { errorMsg = "时段保存未确认，草稿已保留，请核对远端设置" }
+                                onSaved(moviePilotCoreText("已保存全局发送时段"))
+                            }.onFailure { errorMsg = moviePilotText("时段保存未确认，草稿已保留，请核对远端设置") }
                             savingTime = false
                         }
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
                     shape = CircleShape,
                     modifier = Modifier.fillMaxWidth().height(46.dp),
-                ) { Text(if (savingTime) "保存中…" else "保存发送时段", fontWeight = FontWeight.Bold) }
+                ) { Text(if (savingTime) moviePilotText("保存中…") else moviePilotText("保存发送时段"), fontWeight = FontWeight.Bold) }
             }
             Spacer(Modifier.height(16.dp))
         }
@@ -1092,14 +1092,14 @@ private fun AddChannelConnectionSheet(
                             }
                             .onFailure { err ->
                                 saving = false
-                                errorMsg = err.message ?: "创建连接失败"
+                                errorMsg = err.message ?: moviePilotText("创建连接失败")
                             }
                     }
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
                 shape = CircleShape,
                 modifier = Modifier.fillMaxWidth().height(48.dp),
-            ) { Text(if (saving) "创建中…" else "创建连接", fontWeight = FontWeight.Bold) }
+            ) { Text(if (saving) moviePilotText("创建中…") else moviePilotText("创建连接"), fontWeight = FontWeight.Bold) }
             Spacer(Modifier.height(16.dp))
         }
     }
@@ -1158,7 +1158,7 @@ private fun ChannelEditorSheet(
         repository.fetchChannelConnectionForm(connection.id, owner)
             .onSuccess { form ->
                 if (form.revision != latestConn.revision) {
-                    connError = "连接已变化，请重新打开核对"
+                    connError = moviePilotCoreText("连接已变化，请重新打开核对")
                     onConflict()
                     return@onSuccess
                 }
@@ -1167,7 +1167,7 @@ private fun ChannelEditorSheet(
                 form.values["WECHAT_MODE"]?.asFormString()?.takeIf { it.isNotBlank() }?.let { connWechatMode = it }
                 form.values.forEach { (k, v) -> connFieldDraft[k] = v.asFormString() }
             }
-            .onFailure { err -> connError = err.message ?: "读取连接表单失败" }
+            .onFailure { err -> connError = err.message ?: moviePilotCoreText("读取连接表单失败") }
         loadingForm = false
     }
 
@@ -1224,7 +1224,7 @@ private fun ChannelEditorSheet(
                     Text(channelProviderLabel(latestConn.provider, settings.providers), color = colors.textSecondary, fontSize = 12.sp)
                 }
                 if (latestConn.requiresVerification) {
-                    NativeAdaptiveBadge("待核验", tint = colors.danger)
+                    NativeAdaptiveBadge(moviePilotCoreText("待核验"), tint = colors.danger)
                 }
             }
 
@@ -1284,7 +1284,7 @@ private fun ChannelEditorSheet(
                                         ChannelFieldKind.BOOLEAN -> {
                                             NativeFormToggleRow(
                                                 label = spec.label,
-                                                subtitle = if (editable) null else "已锁定（不可变更身份字段）",
+                                                subtitle = if (editable) null else moviePilotCoreText("已锁定（不可变更身份字段）"),
                                                 checked = connFieldDraft[spec.key].equals("true", ignoreCase = true),
                                                 onCheckedChange = { connFieldDraft[spec.key] = it.toString() },
                                                 enabled = editable,
@@ -1293,7 +1293,7 @@ private fun ChannelEditorSheet(
                                         ChannelFieldKind.INTEGER -> {
                                             NativeFormInputRow(
                                                 label = spec.label,
-                                                subtitle = if (editable) null else "身份字段已锁定",
+                                                subtitle = if (editable) null else moviePilotCoreText("身份字段已锁定"),
                                                 value = connFieldDraft[spec.key].orEmpty(),
                                                 onValueChange = { connFieldDraft[spec.key] = it.filter(Char::isDigit) },
                                                 placeholder = spec.placeholder,
@@ -1304,10 +1304,10 @@ private fun ChannelEditorSheet(
                                         else -> {
                                             NativeFormInputRow(
                                                 label = spec.label,
-                                                subtitle = if (editable) null else "身份字段已锁定",
+                                                subtitle = if (editable) null else moviePilotCoreText("身份字段已锁定"),
                                                 value = connFieldDraft[spec.key].orEmpty(),
                                                 onValueChange = { connFieldDraft[spec.key] = it },
-                                                placeholder = if (spec.kind == ChannelFieldKind.SECRET && editable) "留空保留现有密钥" else spec.placeholder,
+                                                placeholder = if (spec.kind == ChannelFieldKind.SECRET && editable) moviePilotCoreText("留空保留现有密钥") else spec.placeholder,
                                                 enabled = editable,
                                                 isPassword = spec.kind == ChannelFieldKind.SECRET,
                                                 monospace = spec.kind == ChannelFieldKind.SECRET || spec.key.contains("URL") || spec.key.contains("HOST"),
@@ -1322,7 +1322,7 @@ private fun ChannelEditorSheet(
                             NativeFormSection(title = moviePilotText("回调入站令牌")) {
                                 NativeFormInputRow(
                                     label = moviePilotText("入站令牌"),
-                                    subtitle = if (latestConn.inboundTokenConfigured) "已配置，留空保持不变（32~256 字符）" else "可选，设置 32~256 字符专用回调令牌",
+                                    subtitle = if (latestConn.inboundTokenConfigured) moviePilotCoreText("已配置，留空保持不变（32~256 字符）") else moviePilotCoreText("可选，设置 32~256 字符专用回调令牌"),
                                     value = inboundToken,
                                     onValueChange = { inboundToken = it },
                                     placeholder = moviePilotText("留空不修改"),
@@ -1356,15 +1356,15 @@ private fun ChannelEditorSheet(
                                             rotatingCred = false
                                             connRevision = updated.revision
                                             rotateSecret = ""
-                                            onMutated("已核验并轮换连接凭据")
+                                            onMutated(moviePilotCoreText("已核验并轮换连接凭据"))
                                         }
                                         .onFailure { err ->
                                             rotatingCred = false
                                             if (err is ChannelApiConflictException) {
-                                                connError = "配置已变化，草稿已保留，请返回后重新打开核对"
+                                                connError = moviePilotCoreText("配置已变化，草稿已保留，请返回后重新打开核对")
                                                 onConflict()
                                             } else {
-                                                connError = err.message ?: "轮换凭据失败"
+                                                connError = err.message ?: moviePilotCoreText("轮换凭据失败")
                                                 onMutated(connError!!)
                                             }
                                         }
@@ -1372,7 +1372,7 @@ private fun ChannelEditorSheet(
                             },
                             shape = CircleShape,
                             modifier = Modifier.fillMaxWidth().height(46.dp),
-                        ) { Text(if (rotatingCred) "核验轮换中…" else "核验并轮换凭据") }
+                        ) { Text(if (rotatingCred) moviePilotText("核验轮换中…") else moviePilotText("核验并轮换凭据")) }
                     }
 
                     // AppPush 实例凭据轮换
@@ -1390,13 +1390,13 @@ private fun ChannelEditorSheet(
                                         }
                                         .onFailure { err ->
                                             rotatingAppPush = false
-                                            connError = err.message ?: "轮换 AppPush 实例凭据失败"
+                                            connError = err.message ?: moviePilotCoreText("轮换 AppPush 实例凭据失败")
                                         }
                                 }
                             },
                             shape = CircleShape,
                             modifier = Modifier.fillMaxWidth().height(46.dp),
-                        ) { Text(if (rotatingAppPush) "轮换中…" else "轮换 AppPush 实例发送凭据") }
+                        ) { Text(if (rotatingAppPush) moviePilotText("轮换中…") else moviePilotText("轮换 AppPush 实例发送凭据")) }
                     }
 
                     // 微信 (WechatClawBot) 扫码登录管理
@@ -1459,14 +1459,14 @@ private fun ChannelEditorSheet(
                                         savingConn = false
                                         connRevision = updated.revision
                                         inboundToken = ""
-                                        onMutated("已保存连接配置「${updated.name}」")
+                                        onMutated(moviePilotCoreText("已保存连接配置「%@」", updated.name))
                                     }.onFailure { err ->
                                         savingConn = false
                                         if (err is ChannelApiConflictException) {
-                                            connError = "配置已变化，草稿已保留，请返回后重新打开核对"
+                                            connError = moviePilotText("配置已变化，草稿已保留，请返回后重新打开核对")
                                             onConflict()
                                         } else {
-                                            connError = err.message ?: "保存连接配置失败"
+                                            connError = err.message ?: moviePilotCoreText("保存连接配置失败")
                                         }
                                     }
                                 }
@@ -1474,7 +1474,7 @@ private fun ChannelEditorSheet(
                             colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
                             shape = CircleShape,
                             modifier = Modifier.weight(1f).height(48.dp),
-                        ) { Text(if (savingConn) "保存中…" else "保存连接配置", fontWeight = FontWeight.Bold) }
+                        ) { Text(if (savingConn) moviePilotText("保存中…") else moviePilotText("保存连接配置"), fontWeight = FontWeight.Bold) }
                     }
                 }
 
@@ -1509,7 +1509,7 @@ private fun ChannelEditorSheet(
                                     if (routeRules.size < 100) {
                                         val defaultKind = allowedTargetKinds.firstOrNull { it != "review" } ?: "bound"
                                         editingNotifRule = null to NotificationRuleDto(
-                                            name = "投递规则 ${routeRules.size + 1}",
+                                            name = moviePilotCoreText("投递规则 %@", routeRules.size + 1),
                                             messageTypes = listOf("资源下载", "整理入库", "订阅"),
                                             enabled = true,
                                             audience = if (defaultKind == "all") "all" else "any",
@@ -1548,7 +1548,7 @@ private fun ChannelEditorSheet(
                                                         ruleAccounts.firstOrNull { it.identity == rule.target }?.name ?: rule.target.orEmpty()
                                                     } else rule.target.orEmpty()
                                                     val audText = rule.effectiveAudiences.takeIf { it.isNotEmpty() }
-                                                        ?.joinToString("、", transform = ::audienceScopeLabel) ?: "跟随全局"
+                                                        ?.joinToString("、", transform = ::audienceScopeLabel) ?: moviePilotCoreText("跟随全局")
                                                     Text(
                                                         text = buildList {
                                                             add(targetKindLabel(rule.kind))
@@ -1624,14 +1624,14 @@ private fun ChannelEditorSheet(
                                 ).onSuccess { updated ->
                                     savingRoute = false
                                     routeRevision = updated.revision
-                                    onMutated("已保存通知投递设置")
+                                    onMutated(moviePilotCoreText("已保存通知投递设置"))
                                 }.onFailure { err ->
                                     savingRoute = false
                                     if (err is ChannelApiConflictException) {
-                                        routeError = "配置已变化，草稿已保留，请返回后重新打开核对"
+                                        routeError = moviePilotText("配置已变化，草稿已保留，请返回后重新打开核对")
                                         onConflict()
                                     } else {
-                                        routeError = err.message ?: "保存通知路由失败"
+                                        routeError = err.message ?: moviePilotText("保存通知路由失败")
                                     }
                                 }
                             }
@@ -1639,7 +1639,7 @@ private fun ChannelEditorSheet(
                         colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
                         shape = CircleShape,
                         modifier = Modifier.fillMaxWidth().height(48.dp),
-                    ) { Text(if (savingRoute) "保存中…" else "保存通知设置", fontWeight = FontWeight.Bold) }
+                    ) { Text(if (savingRoute) moviePilotText("保存中…") else moviePilotText("保存通知设置"), fontWeight = FontWeight.Bold) }
                 }
 
                 2 -> {
@@ -1697,7 +1697,7 @@ private fun ChannelEditorSheet(
                                 onClick = {
                                     if (admissionRules.size < 100) {
                                         editingAdmissionRule = null to AdmissionRuleDto(
-                                            name = "准入规则 ${admissionRules.size + 1}",
+                                            name = moviePilotCoreText("准入规则 %@", admissionRules.size + 1),
                                             kind = allowedRuleKinds.first(),
                                             target = null,
                                             enabled = true,
@@ -1788,7 +1788,7 @@ private fun ChannelEditorSheet(
                                 onClick = {
                                     if (autoDownloadRules.size < 100) {
                                         editingDownloadRule = null to InteractionMatchDto(
-                                            name = "自动下载规则 ${autoDownloadRules.size + 1}",
+                                            name = moviePilotCoreText("自动下载规则 %@", autoDownloadRules.size + 1),
                                             kind = allowedRuleKinds.first(),
                                             target = null,
                                             enabled = true,
@@ -1878,14 +1878,14 @@ private fun ChannelEditorSheet(
                                 ).onSuccess { updated ->
                                     savingInter = false
                                     interRevision = updated.revision
-                                    onMutated("已保存机器人交互策略")
+                                    onMutated(moviePilotCoreText("已保存机器人交互策略"))
                                 }.onFailure { err ->
                                     savingInter = false
                                     if (err is ChannelApiConflictException) {
-                                        interError = "配置已变化，草稿已保留，请返回后重新打开核对"
+                                        interError = moviePilotText("配置已变化，草稿已保留，请返回后重新打开核对")
                                         onConflict()
                                     } else {
-                                        interError = err.message ?: "保存交互策略失败"
+                                        interError = err.message ?: moviePilotText("保存交互策略失败")
                                     }
                                 }
                             }
@@ -1893,7 +1893,7 @@ private fun ChannelEditorSheet(
                         colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
                         shape = CircleShape,
                         modifier = Modifier.fillMaxWidth().height(48.dp),
-                    ) { Text(if (savingInter) "保存中…" else "保存交互策略", fontWeight = FontWeight.Bold) }
+                    ) { Text(if (savingInter) moviePilotText("保存中…") else moviePilotText("保存交互策略"), fontWeight = FontWeight.Bold) }
                 }
             }
             Spacer(Modifier.height(16.dp))
@@ -1960,7 +1960,7 @@ private fun ChannelEditorSheet(
             ?: capabilities.ruleKinds.takeIf { it.isNotEmpty() }
             ?: listOf("user", "group", "private")
         InteractionRuleEditorSheet(
-            title = if (editIdx == null) "新增准入规则" else "编辑准入规则",
+            title = if (editIdx == null) moviePilotCoreText("新增准入规则") else moviePilotCoreText("编辑准入规则"),
             initialName = initialRule.name,
             initialKind = initialRule.kind,
             initialTarget = initialRule.target.orEmpty(),
@@ -1985,7 +1985,7 @@ private fun ChannelEditorSheet(
             ?: capabilities.ruleKinds.takeIf { it.isNotEmpty() }
             ?: listOf("user", "group", "private")
         InteractionRuleEditorSheet(
-            title = if (editIdx == null) "新增自动下载规则" else "编辑自动下载规则",
+            title = if (editIdx == null) moviePilotCoreText("新增自动下载规则") else moviePilotCoreText("编辑自动下载规则"),
             initialName = initialRule.name,
             initialKind = initialRule.kind,
             initialTarget = initialRule.target.orEmpty(),
@@ -2050,10 +2050,10 @@ private fun WechatClawBotLoginPanel(
                     statusError = null
                     applyStatusData(res.data)
                 } else {
-                    statusError = res.message.ifBlank { "获取微信登录状态失败" }
+                    statusError = res.message.ifBlank { moviePilotCoreText("获取微信登录状态失败") }
                 }
             }
-            .onFailure { err -> statusError = err.message ?: "获取微信登录状态失败" }
+            .onFailure { err -> statusError = err.message ?: moviePilotCoreText("获取微信登录状态失败") }
     }
 
     LaunchedEffect(connectionId, active) {
@@ -2077,7 +2077,7 @@ private fun WechatClawBotLoginPanel(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
                 Text(moviePilotText("微信扫码登录状态"), color = colors.textPrimary, fontSize = 14.5.sp, fontWeight = FontWeight.Bold)
                 NativeAdaptiveBadge(
-                    text = if (connected) "已连接" else "待扫码",
+                    text = if (connected) moviePilotCoreText("已连接") else moviePilotCoreText("待扫码"),
                     tint = if (connected) colors.success else colors.warning,
                 )
             }
@@ -2100,12 +2100,12 @@ private fun WechatClawBotLoginPanel(
                                         connected = false
                                         accountId = ""
                                         fetchStatus(autoGenerate = true)
-                                        onStatusMessage("已退出微信登录")
+                                        onStatusMessage(moviePilotCoreText("已退出微信登录"))
                                     } else {
-                                        statusError = res.message.ifBlank { "退出登录失败" }
+                                        statusError = res.message.ifBlank { moviePilotCoreText("退出登录失败") }
                                     }
                                 }
-                                .onFailure { statusError = it.message ?: "退出登录失败" }
+                                .onFailure { statusError = it.message ?: moviePilotCoreText("退出登录失败") }
                             busy = false
                         }
                     },
@@ -2138,7 +2138,7 @@ private fun WechatClawBotLoginPanel(
                             icon = Icons.Rounded.ContentCopy,
                             onClick = {
                                 clipboard.setText(AnnotatedString(resolvedLink))
-                                onStatusMessage("已复制微信授权链接")
+                                onStatusMessage(moviePilotCoreText("已复制微信授权链接"))
                             },
                         )
                     }
@@ -2158,10 +2158,10 @@ private fun WechatClawBotLoginPanel(
                                         statusError = null
                                         applyStatusData(res.data)
                                     } else {
-                                        statusError = res.message.ifBlank { "刷新二维码失败" }
+                                        statusError = res.message.ifBlank { moviePilotCoreText("刷新二维码失败") }
                                     }
                                 }
-                                .onFailure { statusError = it.message ?: "刷新二维码失败" }
+                                .onFailure { statusError = it.message ?: moviePilotCoreText("刷新二维码失败") }
                             busy = false
                         }
                     },
@@ -2284,7 +2284,7 @@ private fun NotificationRuleEditorSheet(
             } else if (needsTarget) {
                 NativeFormSection(title = strings.text("目标地址")) {
                     NativeFormInputRow(
-                        label = if (kind == "conversation") "会话 / 群组 ID" else "平台用户 ID",
+                        label = if (kind == "conversation") moviePilotCoreText("会话 / 群组 ID") else moviePilotCoreText("平台用户 ID"),
                         value = target,
                         onValueChange = { target = it },
                         placeholder = strings.text("输入精确平台 ID"),
@@ -2422,7 +2422,7 @@ private fun InteractionRuleEditorSheet(
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text(title, color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(moviePilotText(title), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             NativeFormSection(title = strings.text("规则信息")) {
                 NativeFormInputRow(label = strings.text("规则名称"), value = name, onValueChange = { name = it }, placeholder = strings.text("输入规则名称"))
                 NativeFormDivider()
@@ -2444,7 +2444,7 @@ private fun InteractionRuleEditorSheet(
             if (kind != "private") {
                 NativeFormSection(title = strings.text("目标标识")) {
                     NativeFormInputRow(
-                        label = if (kind == "group") "群组 ID" else "用户 ID",
+                        label = if (kind == "group") moviePilotCoreText("群组 ID") else moviePilotCoreText("用户 ID"),
                         value = target,
                         onValueChange = { target = it },
                         placeholder = strings.text("输入精确平台 ID"),

@@ -168,7 +168,7 @@ struct NativeDiagnosticsToolsPage: View {
                     ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
                 )
                 .foregroundStyle(feedback.isError ? NativeTheme.warning : NativeTheme.success)
-                Text(feedback.text)
+                Text(L10n.text(feedback.text))
                   .font(.caption.weight(.medium))
                   .foregroundStyle(.primary.opacity(0.92))
                 Spacer(minLength: 0)
@@ -200,7 +200,7 @@ struct NativeDiagnosticsToolsPage: View {
       .modifier(NativeSoftTopScrollEdge())
       .accessibilityIdentifier("native-diag-scroll")
     }
-    .navigationTitle(tool == .liveLog ? (logTitle ?? tool.rawValue) : tool.rawValue)
+    .navigationTitle(tool == .liveLog ? (logTitle ?? L10n.text(tool.rawValue)) : L10n.text(tool.rawValue))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
     .toolbar {
@@ -258,7 +258,7 @@ struct NativeDiagnosticsToolsPage: View {
       Button {
         Task { await runHealthCheck() }
       } label: {
-        Text(isCheckingHealth ? "检查中" : "重检").fontWeight(.semibold)
+        Text(isCheckingHealth ? L10n.text("检查中") : L10n.text("重检")).fontWeight(.semibold)
       }
       .disabled(isCheckingHealth)
       .accessibilityIdentifier("native-diag-health-rerun")
@@ -266,7 +266,7 @@ struct NativeDiagnosticsToolsPage: View {
       Button {
         Task { await runAllNetTests() }
       } label: {
-        Text(isTestingAllNet ? "测试中" : "测试全部").fontWeight(.semibold)
+        Text(isTestingAllNet ? L10n.text("测试中") : L10n.text("测试全部")).fontWeight(.semibold)
       }
       .disabled(isTestingAllNet || netTargets.isEmpty)
       .accessibilityIdentifier("native-diag-nettest-all")
@@ -288,7 +288,7 @@ struct NativeDiagnosticsToolsPage: View {
       } label: {
         Image(systemName: liveFollow ? "pause.circle" : "play.circle")
       }
-      .accessibilityLabel(liveFollow ? "暂停实时跟随" : "恢复实时跟随")
+      .accessibilityLabel(liveFollow ? L10n.text("暂停实时跟随") : L10n.text("恢复实时跟随"))
       .accessibilityIdentifier("native-diag-log-follow")
     case .scheduler:
       Button {
@@ -348,12 +348,12 @@ struct NativeDiagnosticsToolsPage: View {
             VStack(alignment: .leading, spacing: 2) {
               Text(
                 isCheckingHealth
-                  ? "正在检测系统模块 (\(testedCount)/\(modules.count))"
-                  : (failedCount > 0 ? "发现 \(failedCount) 项模块异常" : "全部已启用模块正常")
+                  ? L10n.format("正在检测系统模块 (%@/%@)", "\(testedCount)", "\(modules.count)")
+                  : (failedCount > 0 ? L10n.format("发现 %@ 项模块异常", "\(failedCount)") : L10n.text("全部已启用模块正常"))
               )
               .font(.subheadline.weight(.semibold))
               .foregroundStyle(.primary)
-              Text(isCheckingHealth ? "逐项连通性与依赖健康校验中…" : "共检测 \(modules.count) 个系统模块")
+              Text(isCheckingHealth ? L10n.text("逐项连通性与依赖健康校验中…") : L10n.format("共检测 %@ 个系统模块", "\(modules.count)"))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
             }
@@ -407,18 +407,18 @@ struct NativeDiagnosticsToolsPage: View {
         NativeCardListSkeletonView(count: 5, style: .iconRow)
           .transition(.opacity)
       } else if filteredHealthModules.isEmpty {
-        emptyCard("当前筛选状态下暂无模块")
+        emptyCard(L10n.text("当前筛选状态下暂无模块"))
       } else {
         ForEach(filteredHealthModules) { mod in
           CinematicPanel(padding: 13) {
             HStack(spacing: 11) {
               healthIcon(mod)
               VStack(alignment: .leading, spacing: 3) {
-                Text(mod.displayName)
+                Text(L10n.text(mod.displayName))
                   .font(.subheadline.weight(.semibold))
                   .foregroundStyle(.primary)
                 if !mod.errorMessage.isEmpty {
-                  Text(mod.errorMessage)
+                  Text(L10n.text(mod.errorMessage))
                     .font(.caption)
                     .foregroundStyle(NativeTheme.danger)
                     .fixedSize(horizontal: false, vertical: true)
@@ -446,7 +446,7 @@ struct NativeDiagnosticsToolsPage: View {
       Text("\(count)")
         .font(.subheadline.monospacedDigit().weight(.bold))
         .foregroundStyle(tint)
-      Text(title)
+      Text(L10n.text(title))
         .font(.caption2)
         .foregroundStyle(.secondary)
     }
@@ -472,10 +472,10 @@ struct NativeDiagnosticsToolsPage: View {
 
   private func healthBadge(_ state: NativeHealthState) -> some View {
     switch state {
-    case .pending: NativeAdaptiveBadge("等待中")
-    case .ok: NativeAdaptiveBadge("正常", tint: NativeTheme.success)
-    case .disabled: NativeAdaptiveBadge("未启用")
-    case .failed: NativeAdaptiveBadge("异常", tint: NativeTheme.danger)
+    case .pending: NativeAdaptiveBadge(L10n.text("等待中"))
+    case .ok: NativeAdaptiveBadge(L10n.text("正常"), tint: NativeTheme.success)
+    case .disabled: NativeAdaptiveBadge(L10n.text("未启用"))
+    case .failed: NativeAdaptiveBadge(L10n.text("异常"), tint: NativeTheme.danger)
     }
   }
 
@@ -487,7 +487,7 @@ struct NativeDiagnosticsToolsPage: View {
         NativeCardListSkeletonView(count: 5, style: .iconRow, showsIcon: false)
           .transition(.opacity)
       } else if netTargets.isEmpty {
-        emptyCard("暂无网络测试目标")
+        emptyCard(L10n.text("暂无网络测试目标"))
       } else {
         ForEach(netTargets) { target in
           let result = netResults[target.id]
@@ -495,7 +495,7 @@ struct NativeDiagnosticsToolsPage: View {
           CinematicPanel(padding: 13) {
             HStack(spacing: 12) {
               VStack(alignment: .leading, spacing: 4) {
-                Text(target.name)
+                Text(L10n.text(target.name))
                   .font(.subheadline.weight(.semibold))
                   .foregroundStyle(.primary)
                 Text(target.address)
@@ -503,7 +503,7 @@ struct NativeDiagnosticsToolsPage: View {
                   .foregroundStyle(.secondary)
                   .lineLimit(1)
                 if let result {
-                  Text(result.summary)
+                  Text(L10n.text(result.summary))
                     .font(.caption.weight(.medium))
                     .foregroundStyle(result.success ? NativeTheme.success : NativeTheme.danger)
                 }
@@ -584,8 +584,7 @@ struct NativeDiagnosticsToolsPage: View {
             }
             testErrorMessage = nil
           } label: {
-            sectionTabLabel(
-              option.rawValue,
+            sectionTabLabel(L10n.text(option.rawValue),
               symbol: option == .recognize
                 ? "sparkle.magnifyingglass" : "line.3.horizontal.decrease.circle",
               isSelected: testMode == option
@@ -598,14 +597,14 @@ struct NativeDiagnosticsToolsPage: View {
 
       formGroupedSection(L10n.text("测试内容")) {
         formInputRow(
-          "标题 / 种子名",
+          L10n.text("标题 / 种子名"),
           text: $testTitle,
           placeholder: L10n.text("如 The.Matrix.1999.2160p"),
           accessibilityID: "native-diag-test-title"
         )
         CinematicFormDivider()
         formInputRow(
-          "副标题",
+          L10n.text("副标题"),
           text: $testSubtitle,
           placeholder: L10n.text("可选描述或中文译名"),
           accessibilityID: "native-diag-test-subtitle"
@@ -631,9 +630,9 @@ struct NativeDiagnosticsToolsPage: View {
                   selectedMediaSource = src.mediaSource
                 } label: {
                   if selectedMediaSource == src.mediaSource {
-                    Label(src.displayName, systemImage: "checkmark")
+                    Label(L10n.text(src.displayName), systemImage: "checkmark")
                   } else {
-                    Text(src.displayName)
+                    Text(L10n.text(src.displayName))
                   }
                 }
               }
@@ -645,7 +644,7 @@ struct NativeDiagnosticsToolsPage: View {
                 Spacer(minLength: 8)
                 Text(
                   mediaSources.first(where: { $0.mediaSource == selectedMediaSource })?.displayName
-                    ?? "系统默认"
+                    ?? L10n.text("系统默认")
                 )
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
@@ -690,7 +689,7 @@ struct NativeDiagnosticsToolsPage: View {
                 .components(separatedBy: .newlines)
                 .filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
                 .count
-              Text(lines > 0 ? "已填 \(lines) 行" : "可选")
+              Text(lines > 0 ? L10n.format("已填 %@ 行", "\(lines)") : L10n.text("可选"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
             }
@@ -719,9 +718,9 @@ struct NativeDiagnosticsToolsPage: View {
                     selectedRuleGroup = group.name
                   } label: {
                     if selectedRuleGroup == group.name {
-                      Label(group.name, systemImage: "checkmark")
+                      Label(L10n.text(group.name), systemImage: "checkmark")
                     } else {
-                      Text(group.name)
+                      Text(L10n.text(group.name))
                     }
                   }
                 }
@@ -731,7 +730,7 @@ struct NativeDiagnosticsToolsPage: View {
                     .font(.body)
                     .foregroundStyle(.primary)
                   Spacer(minLength: 8)
-                  Text(selectedRuleGroup.isEmpty ? "请选择" : selectedRuleGroup)
+                  Text(selectedRuleGroup.isEmpty ? L10n.text("请选择") : selectedRuleGroup)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                   Image(systemName: "chevron.up.chevron.down")
@@ -770,7 +769,7 @@ struct NativeDiagnosticsToolsPage: View {
             Image(systemName: testMode == .recognize ? "text.viewfinder" : "checkmark.seal")
               .font(.subheadline.weight(.semibold))
           }
-          Text(testMode == .recognize ? "开始名称识别" : "开始规则测试")
+          Text(testMode == .recognize ? L10n.text("开始名称识别") : L10n.text("开始规则测试"))
             .font(.subheadline.weight(.bold))
         }
         .foregroundStyle(.white)
@@ -786,7 +785,7 @@ struct NativeDiagnosticsToolsPage: View {
 
       if let testErrorMessage {
         CinematicPanel(padding: 13) {
-          Label(testErrorMessage, systemImage: "exclamationmark.triangle.fill")
+          Label(L10n.text(testErrorMessage), systemImage: "exclamationmark.triangle.fill")
             .font(.subheadline)
             .foregroundStyle(NativeTheme.danger)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -806,7 +805,7 @@ struct NativeDiagnosticsToolsPage: View {
     _ header: String, @ViewBuilder content: () -> Content
   ) -> some View {
     VStack(alignment: .leading, spacing: 7) {
-      Text(header)
+      Text(L10n.text(header))
         .font(.footnote.weight(.medium))
         .foregroundStyle(.secondary)
         .padding(.horizontal, 6)
@@ -824,12 +823,12 @@ struct NativeDiagnosticsToolsPage: View {
     accessibilityID: String
   ) -> some View {
     HStack(spacing: 12) {
-      Text(label)
+      Text(L10n.text(label))
         .font(.subheadline)
         .foregroundStyle(.primary)
         .layoutPriority(1)
       Spacer(minLength: 8)
-      TextField(placeholder, text: text)
+      TextField(L10n.text(placeholder), text: text)
         .textFieldStyle(.plain)
         .font(.subheadline)
         .foregroundStyle(.primary)
@@ -873,7 +872,7 @@ struct NativeDiagnosticsToolsPage: View {
                     ? "checkmark.seal.fill" : "questionmark.circle.fill"
                 )
                 .foregroundStyle(result.matched ? NativeTheme.success : NativeTheme.warning)
-                Text(result.headline)
+                Text(L10n.text(result.headline))
                   .font(.headline)
                   .foregroundStyle(.primary)
                   .lineLimit(2)
@@ -882,7 +881,7 @@ struct NativeDiagnosticsToolsPage: View {
               ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
                   if let type = result.mediaType, !type.isEmpty {
-                    NativeAdaptiveBadge(type, tint: appearance.accentColor, filled: true)
+                    NativeAdaptiveBadge(L10n.text(type), tint: appearance.accentColor, filled: true)
                   }
                   if let source = result.mediaSource, !source.isEmpty {
                     NativeAdaptiveBadge(source, tint: NativeTheme.info)
@@ -898,7 +897,7 @@ struct NativeDiagnosticsToolsPage: View {
               }
 
               if let overview = result.overview, !overview.isEmpty {
-                Text(overview)
+                Text(L10n.text(overview))
                   .font(.caption)
                   .foregroundStyle(.secondary)
                   .lineLimit(3)
@@ -929,10 +928,10 @@ struct NativeDiagnosticsToolsPage: View {
             ) {
               ForEach(result.metaFields, id: \.label) { field in
                 VStack(alignment: .leading, spacing: 2) {
-                  Text(field.label)
+                  Text(L10n.text(field.label))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
-                  Text(field.value)
+                  Text(L10n.text(field.value))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(2)
@@ -981,16 +980,16 @@ struct NativeDiagnosticsToolsPage: View {
           .font(.title2)
           .foregroundStyle(result.matched ? NativeTheme.success : NativeTheme.danger)
           VStack(alignment: .leading, spacing: 2) {
-            Text(result.matched ? "命中优先级过滤规则" : "未命中过滤规则")
+            Text(result.matched ? L10n.text("命中优先级过滤规则") : L10n.text("未命中过滤规则"))
               .font(.headline)
               .foregroundStyle(.primary)
-            Text(result.subtitle)
+            Text(L10n.text(result.subtitle))
               .font(.caption)
               .foregroundStyle(.secondary)
           }
           Spacer()
           if let priority = result.priority, result.matched {
-            NativeAdaptiveBadge("优先级 P\(priority)", tint: NativeTheme.success, filled: true)
+            NativeAdaptiveBadge(L10n.format("优先级 P%@", "\(priority)"), tint: NativeTheme.success, filled: true)
           }
         }
 
@@ -1005,7 +1004,7 @@ struct NativeDiagnosticsToolsPage: View {
         }
 
         if let detail = result.ruleDetail, !detail.isEmpty {
-          Text(detail)
+          Text(L10n.text(detail))
             .font(.system(size: 11, design: .monospaced))
             .foregroundStyle(.secondary)
             .padding(9)
@@ -1033,7 +1032,7 @@ struct NativeDiagnosticsToolsPage: View {
                 wordsTab = tab
               }
             } label: {
-              sectionTabLabel(tab.rawValue, isSelected: wordsTab == tab, minimumWidth: 104)
+              sectionTabLabel(L10n.text(tab.rawValue), isSelected: wordsTab == tab, minimumWidth: 104)
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("native-diag-words-tab-\(tab.rawValue)")
@@ -1050,7 +1049,7 @@ struct NativeDiagnosticsToolsPage: View {
           wordsTextEditorCard(
             title: L10n.text("自定义识别词"),
             description: L10n.text("添加规则对种子名或者文件名进行预处理以校正识别"),
-            inlineHint: "支持正则表达式，特殊字符需要 \\ 转义，一行为一组",
+            inlineHint: L10n.text("支持正则表达式，特殊字符需要 \\ 转义，一行为一组"),
             placeholder: L10n.text("每行输入一组识别规则"),
             text: $identifiersText
           )
@@ -1058,20 +1057,20 @@ struct NativeDiagnosticsToolsPage: View {
             title: L10n.text("支持的配置格式（注意空格）："),
             isExpanded: $showIdentifiersGuide,
             codeLines: [
-              "屏蔽词",
-              "被替换词 => 替换词",
-              "前定位词 <> 后定位词 >> 集偏移量（EP）",
-              "被替换词 => 替换词 && 前定位词 <> 后定位词 >> 集偏移量（EP）",
+              L10n.text("屏蔽词"),
+              L10n.text("被替换词 => 替换词"),
+              L10n.text("前定位词 <> 后定位词 >> 集偏移量（EP）"),
+              L10n.text("被替换词 => 替换词 && 前定位词 <> 后定位词 >> 集偏移量（EP）"),
             ],
             notes: [
-              "其中替换词支持格式：{[tmdbid/doubanid/bangumiid/anilistid=xxx;type=movie/tv;g=xxx;s=xxx;e=xxx]} 直接指定媒体数据源 ID 识别，其中 g 为剧集组编号，s、e 为季数和集数（均可选）。"
+              L10n.text("其中替换词支持格式：{[tmdbid/doubanid/bangumiid/anilistid=xxx;type=movie/tv;g=xxx;s=xxx;e=xxx]} 直接指定媒体数据源 ID 识别，其中 g 为剧集组编号，s、e 为季数和集数（均可选）。")
             ]
           )
         case .releaseGroups:
           wordsTextEditorCard(
             title: L10n.text("自定义制作组 / 字幕组"),
             description: L10n.text("添加无法识别的制作组/字幕组。"),
-            inlineHint: "支持正则表达式，特殊字符需要 \\ 转义，一行代表一个制作组/字幕组",
+            inlineHint: L10n.text("支持正则表达式，特殊字符需要 \\ 转义，一行代表一个制作组/字幕组"),
             placeholder: L10n.text("每行输入一个制作组/字幕组"),
             text: $releaseGroupsText
           )
@@ -1079,7 +1078,7 @@ struct NativeDiagnosticsToolsPage: View {
           wordsTextEditorCard(
             title: L10n.text("自定义占位符"),
             description: L10n.text("添加自定义占位符识别正则，重命名格式中添加 {customization} 使用。"),
-            inlineHint: "支持正则表达式，特殊字符需要 \\ 转义，多个匹配对象请换行分隔",
+            inlineHint: L10n.text("支持正则表达式，特殊字符需要 \\ 转义，多个匹配对象请换行分隔"),
             placeholder: L10n.text("每行输入一个占位符识别正则"),
             text: $customizationText
           )
@@ -1087,7 +1086,7 @@ struct NativeDiagnosticsToolsPage: View {
           wordsTextEditorCard(
             title: L10n.text("文件整理屏蔽词"),
             description: L10n.text("目录名或文件名中包含屏蔽词时不进行整理。"),
-            inlineHint: "支持正则表达式，特殊字符需要 \\ 转义，一行代表一个屏蔽词",
+            inlineHint: L10n.text("支持正则表达式，特殊字符需要 \\ 转义，一行代表一个屏蔽词"),
             placeholder: L10n.text("每行输入一个屏蔽词"),
             text: $excludeWordsText
           )
@@ -1170,18 +1169,18 @@ struct NativeDiagnosticsToolsPage: View {
     return CinematicPanel(padding: 15) {
       VStack(alignment: .leading, spacing: 10) {
         HStack {
-          Text(title)
+          Text(L10n.text(title))
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(.primary)
           Spacer()
-          NativeAdaptiveBadge("\(lineCount) 条", tint: NativeTheme.info)
+          NativeAdaptiveBadge(L10n.format("%@ 条", "\(lineCount)"), tint: NativeTheme.info)
         }
-        Text(description)
+        Text(L10n.text(description))
           .font(.caption)
           .foregroundStyle(.secondary)
         ZStack(alignment: .topLeading) {
           if text.wrappedValue.isEmpty {
-            Text(placeholder)
+            Text(L10n.text(placeholder))
               .font(.system(.caption, design: .monospaced))
               .foregroundStyle(.secondary.opacity(0.7))
               .padding(.horizontal, 12)
@@ -1205,7 +1204,7 @@ struct NativeDiagnosticsToolsPage: View {
             .font(.caption)
             .foregroundStyle(.secondary)
             .padding(.top, 1)
-          Text(inlineHint)
+          Text(L10n.text(inlineHint))
             .font(.caption)
             .foregroundStyle(.secondary)
             .fixedSize(horizontal: false, vertical: true)
@@ -1227,7 +1226,7 @@ struct NativeDiagnosticsToolsPage: View {
           if !codeLines.isEmpty {
             VStack(alignment: .leading, spacing: 5) {
               ForEach(codeLines, id: \.self) { line in
-                Text(line)
+                Text(L10n.text(line))
                   .font(.system(.caption, design: .monospaced))
                   .foregroundStyle(.primary.opacity(0.92))
                   .textSelection(.enabled)
@@ -1241,7 +1240,7 @@ struct NativeDiagnosticsToolsPage: View {
             )
           }
           ForEach(notes, id: \.self) { note in
-            Text(note)
+            Text(L10n.text(note))
               .font(.caption)
               .foregroundStyle(.secondary)
               .textSelection(.enabled)
@@ -1254,7 +1253,7 @@ struct NativeDiagnosticsToolsPage: View {
           Image(systemName: "info.circle")
             .font(.subheadline.weight(.medium))
             .foregroundStyle(.primary)
-          Text(title)
+          Text(L10n.text(title))
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(.primary)
         }
@@ -1264,12 +1263,12 @@ struct NativeDiagnosticsToolsPage: View {
   }
 
   private static let episodeRuleGuideNotes: [String] = [
-    "从上到下依次匹配，第一个匹配的则使用该规则。",
-    "按文件名实际结构编写匹配规则：",
-    "• 固定文本直接匹配，集数必须使用命名分组 (?<ep>...) 标记；",
-    "• 其余不固定但需要保留位置的内容，可使用 (?<a>...)、(?<b>...) 等命名分组承接。",
-    "• 如需按字面量匹配 [](). 等特殊字符，请进行转义；",
-    "• 建议使用 ^ 和 $ 完整约束整条文件名，其中 $ 尤其重要，可避免只匹配前半段就被误判为命中。",
+    L10n.text("从上到下依次匹配，第一个匹配的则使用该规则。"),
+    L10n.text("按文件名实际结构编写匹配规则："),
+    L10n.text("• 固定文本直接匹配，集数必须使用命名分组 (?<ep>...) 标记；"),
+    L10n.text("• 其余不固定但需要保留位置的内容，可使用 (?<a>...)、(?<b>...) 等命名分组承接。"),
+    L10n.text("• 如需按字面量匹配 [](). 等特殊字符，请进行转义；"),
+    L10n.text("• 建议使用 ^ 和 $ 完整约束整条文件名，其中 $ 尤其重要，可避免只匹配前半段就被误判为命中。"),
   ]
 
   private var episodeRulesSection: some View {
@@ -1281,7 +1280,7 @@ struct NativeDiagnosticsToolsPage: View {
               .font(.subheadline.weight(.semibold))
               .foregroundStyle(.primary)
             Spacer()
-            NativeAdaptiveBadge("\(episodeRules.count) 条", tint: NativeTheme.info)
+            NativeAdaptiveBadge(L10n.format("%@ 条", "\(episodeRules.count)"), tint: NativeTheme.info)
           }
           Text(L10n.text("用于匹配媒体文件名，命中后自动生成对应的集数定位正则。"))
             .font(.caption)
@@ -1302,13 +1301,13 @@ struct NativeDiagnosticsToolsPage: View {
       }
 
       if episodeRules.isEmpty {
-        emptyCard("暂无集数定位规则，可点击上方「新增规则」创建后保存。")
+        emptyCard(L10n.text("暂无集数定位规则，可点击上方「新增规则」创建后保存。"))
       } else {
         ForEach($episodeRules) { $rule in
           CinematicPanel(padding: 13) {
             VStack(alignment: .leading, spacing: 8) {
               HStack {
-                Text(rule.name.isEmpty ? "未命名规则" : rule.name)
+                Text(rule.name.isEmpty ? L10n.text("未命名规则") : rule.name)
                   .font(.subheadline.weight(.semibold))
                   .foregroundStyle(.primary)
                 Spacer()
@@ -1321,7 +1320,7 @@ struct NativeDiagnosticsToolsPage: View {
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
               HStack {
-                NativeAdaptiveBadge("排序 #\(rule.order)", tint: NativeTheme.info)
+                NativeAdaptiveBadge(L10n.format("排序 #%@", "\(rule.order)"), tint: NativeTheme.info)
                 if rule.minFileSizeMB > 0 {
                   NativeAdaptiveBadge("≥ \(rule.minFileSizeMB) MB", tint: NativeTheme.brand)
                 }
@@ -1406,7 +1405,7 @@ struct NativeDiagnosticsToolsPage: View {
           liveFollow.toggle()
         } label: {
           Label(
-            liveFollow ? "跟随中" : "已暂停",
+            liveFollow ? L10n.text("跟随中") : L10n.text("已暂停"),
             systemImage: liveFollow ? "dot.radiowaves.left.and.right" : "pause.circle"
           )
           .font(.caption2.weight(.semibold))
@@ -1445,7 +1444,7 @@ struct NativeDiagnosticsToolsPage: View {
         NativeCardListSkeletonView(count: 6, style: .logLines)
           .transition(.opacity)
       } else if filteredLogEntries.isEmpty {
-        emptyCard("暂无匹配的日志记录")
+        emptyCard(L10n.text("暂无匹配的日志记录"))
       } else {
         LazyVStack(alignment: .leading, spacing: 8) {
           ForEach(Array(filteredLogEntries.suffix(150).reversed())) { entry in
@@ -1455,7 +1454,7 @@ struct NativeDiagnosticsToolsPage: View {
                 HStack(spacing: 6) {
                   NativeAdaptiveBadge(entry.level, tint: tint)
                   if !entry.source.isEmpty {
-                    Text(entry.source)
+                    Text(L10n.text(entry.source))
                       .font(.system(size: 11, weight: .semibold, design: .monospaced))
                       .foregroundStyle(NativeTheme.brand)
                       .lineLimit(1)
@@ -1468,7 +1467,7 @@ struct NativeDiagnosticsToolsPage: View {
                       .lineLimit(1)
                   }
                 }
-                Text(entry.message)
+                Text(L10n.text(entry.message))
                   .font(.system(size: 11.5, design: .monospaced))
                   .foregroundStyle(.primary.opacity(0.90))
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -1526,7 +1525,7 @@ struct NativeDiagnosticsToolsPage: View {
         NativeCardListSkeletonView(count: 5, style: .iconRow)
           .transition(.opacity)
       } else if filteredSchedules.isEmpty {
-        emptyCard("暂无定时服务任务")
+        emptyCard(L10n.text("暂无定时服务任务"))
       } else {
         ForEach(filteredSchedules) { item in
           let isTriggering = runningJobID == item.id
@@ -1542,7 +1541,7 @@ struct NativeDiagnosticsToolsPage: View {
 
                 VStack(alignment: .leading, spacing: 4) {
                   HStack(spacing: 6) {
-                    Text(item.displayName)
+                    Text(L10n.text(item.displayName))
                       .font(.subheadline.weight(.semibold))
                       .foregroundStyle(.primary)
                       .lineLimit(1)
@@ -1555,7 +1554,7 @@ struct NativeDiagnosticsToolsPage: View {
                       Circle()
                         .fill(item.isRunningNow ? NativeTheme.success : NativeTheme.badgeMutedText)
                         .frame(width: 6, height: 6)
-                      Text(item.statusLabel)
+                      Text(L10n.text(item.statusLabel))
                         .font(.caption2.weight(.semibold))
                         .foregroundStyle(item.isRunningNow ? NativeTheme.success : .secondary)
                     }
@@ -1611,7 +1610,7 @@ struct NativeDiagnosticsToolsPage: View {
 
   private func emptyCard(_ text: String) -> some View {
     CinematicPanel(padding: 16) {
-      Text(text)
+      Text(L10n.text(text))
         .font(.subheadline)
         .foregroundStyle(.secondary)
         .frame(maxWidth: .infinity, minHeight: 80)
@@ -1691,7 +1690,7 @@ struct NativeDiagnosticsToolsPage: View {
         healthProgress = Double(index + 1) / Double(modules.count)
       }
     } catch {
-      feedback = (true, "无法获取系统模块清单，请稍后重试。")
+      feedback = (true, L10n.text("无法获取系统模块清单，请稍后重试。"))
     }
   }
 
@@ -1711,7 +1710,7 @@ struct NativeDiagnosticsToolsPage: View {
     } catch let urlError as URLError where urlError.code == .cancelled {
       return
     } catch {
-      feedback = (true, "暂时无法载入网络测试目标。")
+      feedback = (true, L10n.text("暂时无法载入网络测试目标。"))
     }
   }
 
@@ -1738,9 +1737,9 @@ struct NativeDiagnosticsToolsPage: View {
         ep, as: NativeDiagNetTime.self, requiring: PermissionRequirement(category: .admin)
       ).value
       let ms = Int((payload.time ?? 0).rounded())
-      netResults[target.id] = NativeDiagNetResult(success: true, summary: "连通正常 · \(ms) ms")
+      netResults[target.id] = NativeDiagNetResult(success: true, summary: L10n.format("连通正常 · %@ ms", "\(ms)"))
     } catch {
-      netResults[target.id] = NativeDiagNetResult(success: false, summary: "连接失败或超时")
+      netResults[target.id] = NativeDiagNetResult(success: false, summary: L10n.text("连接失败或超时"))
     }
   }
 
@@ -1833,7 +1832,7 @@ struct NativeDiagnosticsToolsPage: View {
         let data = reply.data
         let isMatched = (reply.success == true) && (data?.matched == true)
         var tags: [String] = []
-        if let g = data?.rulegroupName, !g.isEmpty { tags.append("规则组：\(g)") }
+        if let g = data?.rulegroupName, !g.isEmpty { tags.append(L10n.format("规则组：%@", "\(g)")) }
         if let t = data?.metaInfo?.type, !t.isEmpty { tags.append(t) }
         if let se = data?.metaInfo?.seasonEpisode, !se.isEmpty { tags.append(se) }
         if let pix = data?.metaInfo?.resourcePix, !pix.isEmpty { tags.append(pix) }
@@ -1844,13 +1843,13 @@ struct NativeDiagnosticsToolsPage: View {
           priority: data?.priority,
           subtitle: isMatched
             ? (data?.mediaInfo?.titleYear ?? data?.mediaInfo?.title ?? data?.metaInfo?.name ?? title)
-            : (reply.message?.isEmpty == false ? reply.message! : "当前标题未通过所选优先级规则组"),
+            : (reply.message?.isEmpty == false ? reply.message! : L10n.text("当前标题未通过所选优先级规则组")),
           tags: tags,
           ruleDetail: data?.rulegroup?.ruleString
         )
       }
     } catch {
-      testErrorMessage = "测试请求失败或超时，请检查标题与服务连接状态。"
+      testErrorMessage = L10n.text("测试请求失败或超时，请检查标题与服务连接状态。")
     }
   }
 
@@ -1922,37 +1921,37 @@ struct NativeDiagnosticsToolsPage: View {
         let ep = try APIEndpoint(path: ["system", "identifiers"], method: .post, body: body)
         try await session.perform(ep, requiring: .init(category: .admin))
         originalIdentifiers = lines
-        feedback = (false, "已保存自定义识别词（\(lines.count) 条）。")
+        feedback = (false, L10n.format("已保存自定义识别词（%@ 条）。", "\(lines.count)"))
       case .releaseGroups:
         let lines = Self.nonEmptyLines(releaseGroupsText)
         let body = try JSONEncoder().encode(lines)
         let ep = try APIEndpoint(
           path: ["system", "setting", "CustomReleaseGroups"], method: .post, body: body)
         try await session.perform(ep, requiring: .init(category: .admin))
-        feedback = (false, "已保存自定义制作组（\(lines.count) 条）。")
+        feedback = (false, L10n.format("已保存自定义制作组（%@ 条）。", "\(lines.count)"))
       case .customization:
         let lines = Self.nonEmptyLines(customizationText)
         let body = try JSONEncoder().encode(lines)
         let ep = try APIEndpoint(
           path: ["system", "setting", "Customization"], method: .post, body: body)
         try await session.perform(ep, requiring: .init(category: .admin))
-        feedback = (false, "已保存自定义占位符（\(lines.count) 条）。")
+        feedback = (false, L10n.format("已保存自定义占位符（%@ 条）。", "\(lines.count)"))
       case .excludeWords:
         let lines = Self.nonEmptyLines(excludeWordsText)
         let body = try JSONEncoder().encode(lines)
         let ep = try APIEndpoint(
           path: ["system", "setting", "TransferExcludeWords"], method: .post, body: body)
         try await session.perform(ep, requiring: .init(category: .admin))
-        feedback = (false, "已保存整理屏蔽词（\(lines.count) 条）。")
+        feedback = (false, L10n.format("已保存整理屏蔽词（%@ 条）。", "\(lines.count)"))
       case .episodeRules:
         let body = try JSONEncoder().encode(episodeRules)
         let ep = try APIEndpoint(
           path: ["system", "setting", "EpisodeFormatRuleTable"], method: .post, body: body)
         try await session.perform(ep, requiring: .init(category: .admin))
-        feedback = (false, "已保存剧集识别规则（\(episodeRules.count) 条）。")
+        feedback = (false, L10n.format("已保存剧集识别规则（%@ 条）。", "\(episodeRules.count)"))
       }
     } catch {
-      feedback = (true, "保存词表失败，请检查格式或权限后重试。")
+      feedback = (true, L10n.text("保存词表失败，请检查格式或权限后重试。"))
     }
   }
 
@@ -1990,7 +1989,7 @@ struct NativeDiagnosticsToolsPage: View {
     } catch let urlError as URLError where urlError.code == .cancelled {
       return
     } catch {
-      if !silent { feedback = (true, "无法读取实时日志，请确认管理员权限与日志文件状态。") }
+      if !silent { feedback = (true, L10n.text("无法读取实时日志，请确认管理员权限与日志文件状态。")) }
     }
   }
 
@@ -2010,7 +2009,7 @@ struct NativeDiagnosticsToolsPage: View {
     } catch let urlError as URLError where urlError.code == .cancelled {
       return
     } catch {
-      feedback = (true, "无法读取定时服务清单。")
+      feedback = (true, L10n.text("无法读取定时服务清单。"))
     }
   }
 
@@ -2022,10 +2021,10 @@ struct NativeDiagnosticsToolsPage: View {
         path: ["system", "runscheduler"],
         query: [URLQueryItem(name: "jobid", value: item.id)])
       try await session.perform(ep, requiring: PermissionRequirement(category: .admin))
-      feedback = (false, "已触发定时服务「\(item.displayName)」。")
+      feedback = (false, L10n.format("已触发定时服务「%@」。", "\(item.displayName)"))
       await loadSchedules()
     } catch {
-      feedback = (true, "触发定时服务失败，请稍后重试。")
+      feedback = (true, L10n.text("触发定时服务失败，请稍后重试。"))
     }
   }
 }
@@ -2059,13 +2058,13 @@ private struct NativeEpisodeRuleEditorSheet: View {
               CinematicPanel(padding: 0) {
                 VStack(spacing: 0) {
                   settingRow(
-                    "规则名称",
+                    L10n.text("规则名称"),
                     placeholder: L10n.text("输入规则名称"),
                     text: $rule.name
                   )
                   CinematicFormDivider()
                   settingRow(
-                    "正则表达式",
+                    L10n.text("正则表达式"),
                     placeholder: "^.*\\[(?<ep>\\d{2,3})\\].*$",
                     text: $rule.pattern,
                     monospaced: true
@@ -2141,7 +2140,7 @@ private struct NativeEpisodeRuleEditorSheet: View {
           .padding(.vertical, 14)
         }
       }
-      .navigationTitle(rule.name.isEmpty ? "新增剧集规则" : "编辑剧集规则")
+      .navigationTitle(rule.name.isEmpty ? L10n.text("新增剧集规则") : L10n.text("编辑剧集规则"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -2172,11 +2171,11 @@ private struct NativeEpisodeRuleEditorSheet: View {
     monospaced: Bool = false
   ) -> some View {
     HStack(spacing: 12) {
-      Text(label)
+      Text(L10n.text(label))
         .font(.subheadline)
         .foregroundStyle(.primary)
         .layoutPriority(1)
-      TextField(placeholder, text: text)
+      TextField(L10n.text(placeholder), text: text)
         .textFieldStyle(.plain)
         .font(monospaced ? .system(.subheadline, design: .monospaced) : .subheadline)
         .foregroundStyle(.primary)
@@ -2640,7 +2639,7 @@ private struct NativeRecognizeDisplayResult {
     let meta = payload.metaInfo
     matched = media != nil && (media?.title?.isEmpty == false || media?.titleYear?.isEmpty == false)
     headline =
-      media?.titleYear ?? media?.title ?? meta?.name ?? meta?.cnName ?? meta?.enName ?? "未识别到匹配媒体"
+      media?.titleYear ?? media?.title ?? meta?.name ?? meta?.cnName ?? meta?.enName ?? L10n.text("未识别到匹配媒体")
     mediaType = media?.type ?? meta?.type
     mediaSource = media?.mediaSource
     category = media?.category

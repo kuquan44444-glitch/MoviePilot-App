@@ -192,8 +192,11 @@ fun ProvideSkeletonShimmer(
 /**
  * 根级骨架屏无障碍语义修饰符：收拢内部碎片节点，向读屏器仅播报一次「正在加载内容」。
  */
-fun Modifier.skeletonRootSemantics(description: String = "正在加载内容"): Modifier =
-    this.clearAndSetSemantics { contentDescription = description }
+@Composable
+fun Modifier.skeletonRootSemantics(description: String = "正在加载内容"): Modifier {
+    val localized = moviePilotText(description)
+    return this.clearAndSetSemantics { contentDescription = localized }
+}
 
 /**
  * 子级装饰骨架块无障碍静默修饰符：屏蔽内部占位块的冗余读屏焦点。

@@ -184,9 +184,9 @@ private fun workflowStateMeta(state: String): Pair<String, String> = when (state
 }
 
 private fun workflowTriggerSummary(wf: WorkflowItemDto): String = when (wf.triggerType.lowercase()) {
-    "event" -> "事件 · ${wf.eventType.ifBlank { "未设置" }}"
-    "manual" -> "手动触发"
-    else -> if (wf.timer.isBlank()) "手动触发" else RustCoreBridge.analyzeCron(wf.timer).descriptionZh
+    "event" -> moviePilotCoreText("事件 · %@", wf.eventType.ifBlank {)未设置" }}"
+    "manual" -> moviePilotCoreText("手动触发")
+    else -> if (wf.timer.isBlank()) moviePilotCoreText("手动触发") else RustCoreBridge.analyzeCron(wf.timer).descriptionZh
 }
 
 private fun parseActionDataMap(dataJson: String): Map<String, JsonElement> {
@@ -304,7 +304,7 @@ fun WorkflowsScreen(
             val result = repository.fetchWorkflows()
             if (ticket == myReadTicket) result.fold(
                 onSuccess = { workflows = it; myReadError = null },
-                onFailure = { myReadError = "工作流读取失败，请重试" },
+                onFailure = { myReadError = moviePilotCoreText("工作流读取失败，请重试") },
             )
         } finally {
             if (ticket == myReadTicket) {
@@ -326,7 +326,7 @@ fun WorkflowsScreen(
                 val result = repository.fetchWorkflowDetail(target.id)
                 if (ticket == editReadTicket && editingWorkflow?.id == target.id) result.fold(
                     onSuccess = { editingBaseline = it },
-                    onFailure = { editReadError = "完整工作流详情读取失败，请重试" },
+                    onFailure = { editReadError = moviePilotCoreText("完整工作流详情读取失败，请重试") },
                 )
             } finally { if (ticket == editReadTicket) isLoadingEdit = false }
         }
@@ -335,8 +335,8 @@ fun WorkflowsScreen(
     LaunchedEffect(authScope) { loadPage(0) }
     LaunchedEffect(authScope, shareReload) { loadSharePage(reset = true) }
 
-    val myTabTitle = if (isLoadingMy && workflows.isEmpty()) "我的工作流" else "我的工作流 (${workflows.size})"
-    val sharesReadError = if (failedSharePage == 1) "社区分享读取失败，请重试" else null
+    val myTabTitle = if (isLoadingMy && workflows.isEmpty()) moviePilotCoreText("我的工作流") else moviePilotCoreText("我的工作流 (%@)", workflows.size)
+    val sharesReadError = if (failedSharePage == 1) moviePilotCoreText("社区分享读取失败，请重试") else null
 
     ExpressiveTintedScaffold(
         title = moviePilotText("工作流"),
@@ -403,7 +403,7 @@ fun WorkflowsScreen(
                             item {
                                 CinematicPanel(padding = 16.dp, showsShadow = false) {
                                     Column {
-                                        Text(readError, color = colors.danger)
+                                        Text(moviePilotText(readError), color = colors.danger)
                                         TextButton(onClick = { scope.launch { loadPage(pageIdx) } }) { Text(moviePilotText("重试读取")) }
                                     }
                                 }
@@ -524,7 +524,7 @@ fun WorkflowsScreen(
                                                             },
                                                         )
                                                         DropdownMenuItem(
-                                                            text = { Text(if (isPaused) "启用工作流" else "停用工作流") },
+                                                            text = { Text(if (isPaused) moviePilotText("启用工作流") else moviePilotText("停用工作流")) },
                                                             leadingIcon = { Icon(if (isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause, contentDescription = null) },
                                                             onClick = {
                                                                 rowMenuOpen = false
@@ -671,9 +671,9 @@ fun WorkflowsScreen(
                                                 }
                                                 NativeAdaptivePill(
                                                     title = when {
-                                                        isForked -> "已复用"
-                                                        isForking -> "复用中…"
-                                                        else -> "复用工作流"
+                                                        isForked -> moviePilotCoreText("已复用")
+                                                        isForking -> moviePilotCoreText("复用中…")
+                                                        else -> moviePilotCoreText("复用工作流")
                                                     },
                                                     selected = !isForked,
                                                     icon = Icons.Rounded.Add,
@@ -709,7 +709,7 @@ fun WorkflowsScreen(
                                             CircularProgressIndicator(modifier = Modifier.size(24.dp))
                                         } else {
                                             TextButton(onClick = { scope.launch { loadSharePage(reset = false) } }) {
-                                                Text(if (failedSharePage != null) "读取失败，重试" else "加载更多")
+                                                Text(if (failedSharePage != null) moviePilotText("读取失败，重试") else moviePilotText("加载更多"))
                                             }
                                         }
                                     }
@@ -857,7 +857,7 @@ private fun WorkflowEditorSheet(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = if (existing == null) "新增工作流" else "编辑工作流",
+                    text = if (existing == null) moviePilotText("新增工作流") else moviePilotText("编辑工作流"),
                     color = colors.textPrimary,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
@@ -927,7 +927,7 @@ private fun WorkflowEditorSheet(
                 colors = ButtonDefaults.buttonColors(containerColor = colors.accent),
                 modifier = Modifier.fillMaxWidth().height(46.dp),
             ) {
-                Text(if (existing == null) "创建工作流" else "保存修改", color = Color.White, fontWeight = FontWeight.Bold)
+                Text(if (existing == null) moviePilotText("创建工作流") else moviePilotText("保存修改"), color = Color.White, fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.height(8.dp))
         }
@@ -995,7 +995,7 @@ fun WorkflowCanvasScreen(
                     hasUnsavedChanges = false
                     detailError = null
                 },
-                onFailure = { detailError = "完整工作流详情读取失败，请重试" },
+                onFailure = { detailError = moviePilotCoreText("完整工作流详情读取失败，请重试") },
             )
         } finally { isLoadingDetail = false }
     }
@@ -1008,7 +1008,7 @@ fun WorkflowCanvasScreen(
         try {
             repo.fetchWorkflowActionCatalog().fold(
                 onSuccess = { actionCatalog = it; catalogLoaded = true; catalogError = null },
-                onFailure = { catalogError = "动作目录读取失败，请重试" },
+                onFailure = { catalogError = moviePilotCoreText("动作目录读取失败，请重试") },
             )
         } finally { isLoadingCatalog = false }
     }
@@ -1102,7 +1102,7 @@ fun WorkflowCanvasScreen(
                         }
                         if (repository != null && activeWorkflow.id > 0) {
                             NativeAdaptivePill(
-                                title = if (isPaused) "启用" else "停用",
+                                title = if (isPaused) moviePilotCoreText("启用") else moviePilotCoreText("停用"),
                                 selected = false,
                                 icon = if (isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
                                 onClick = {
@@ -1858,7 +1858,7 @@ private fun SiteManagement(repository: MoviePilotRepository, owner: Any, onBack:
 
     Box(modifier = Modifier.fillMaxSize()) {
         ExpressiveTintedScaffold(
-            title = if (isLoading && sites.isEmpty()) "站点管理" else "站点管理 (${sites.size})",
+            title = if (isLoading && sites.isEmpty()) moviePilotCoreText("站点管理") else moviePilotCoreText("站点管理 (%@)", sites.size),
             actions = {
                 if (repository.canConfigureSites(owner)) {
                     ExpressiveHeaderActionButton(icon = Icons.Rounded.Settings, contentDescription = moviePilotText("站点设置"),
@@ -1944,11 +1944,11 @@ private fun SiteManagement(repository: MoviePilotRepository, owner: Any, onBack:
                                     Column(modifier = Modifier.weight(1f)) {
                                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                             Text(site.name, color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                            NativeAdaptiveBadge(if (site.isActive) "已启用" else "已停用", tint = if (site.isActive) colors.success else colors.warning)
+                                            NativeAdaptiveBadge(if (site.isActive) moviePilotCoreText("已启用") else moviePilotCoreText("已停用"), tint = if (site.isActive) colors.success else colors.warning)
                                         }
                                         Text(moviePilotText("%@  优先级 %@", "${site.domain}", "${site.pri}"), color = colors.textMuted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                     }
-                                    NativeAdaptivePill(if (testing == site.id) "检测中" else "测试", selected = false,
+                                    NativeAdaptivePill(if (testing == site.id) moviePilotCoreText("检测中") else moviePilotCoreText("测试"), selected = false,
                                         icon = Icons.Rounded.WifiTethering, enabled = testing == null, onClick = { testSite(site.id) })
                                     Box {
                                         IconButton(onClick = { rowMenuOpen = true }, modifier = Modifier.size(32.dp)) {
@@ -1997,8 +1997,8 @@ private fun SiteManagement(repository: MoviePilotRepository, owner: Any, onBack:
                                         Text("↓ ${formatTraffic(site.downloadBytes)}", color = colors.pink, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                                     }
                                     val rightStat = buildList {
-                                        if (site.ratio > 0) add("分享率 ${String.format("%.2f", site.ratio)}")
-                                        if (site.seedingCount > 0) add("做种 ${site.seedingCount}")
+                                        if (site.ratio > 0) add(moviePilotCoreText("分享率 %@", String.format)%.2f", site.ratio)}")
+                                        if (site.seedingCount > 0) add(moviePilotCoreText("做种 %@", site.seedingCount))
                                     }.joinToString("  ")
                                     if (rightStat.isNotBlank()) {
                                         Text(rightStat, color = colors.textSecondary, fontSize = 12.sp)
@@ -2129,7 +2129,7 @@ private fun SiteEditorSheet(repository: MoviePilotRepository, owner: Any, site: 
     NativeGlassSheet(onDismissRequest = { if (enabled) onDismiss() }) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Text(if (creating) "新增站点" else "编辑站点", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(if (creating) moviePilotText("新增站点") else moviePilotText("编辑站点"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             val original = editor
             if (original == null) {
                 if (failed) {
@@ -2142,22 +2142,22 @@ private fun SiteEditorSheet(repository: MoviePilotRepository, owner: Any, site: 
             var failure by remember(original) { mutableStateOf("") }
             NativeFormSection(title = moviePilotText("基本信息")) {
                 if (!creating) {
-                    NativeFormInputRow("站点名称", draft.name, { draft = draft.copy(name = it) }, enabled = enabled)
+                    NativeFormInputRow(moviePilotCoreText("站点名称"), draft.name, { draft = draft.copy(name = it) }, enabled = enabled)
                     NativeFormDivider()
                 }
-                NativeFormInputRow("站点地址", draft.url, { draft = draft.copy(url = it) }, placeholder = "https://example.com", enabled = enabled)
+                NativeFormInputRow(moviePilotCoreText("站点地址"), draft.url, { draft = draft.copy(url = it) }, placeholder = "https://example.com", enabled = enabled)
                 NativeFormDivider()
-                NativeFormInputRow("优先级", draft.priority, { draft = draft.copy(priority = it) }, enabled = enabled)
+                NativeFormInputRow(moviePilotCoreText("优先级"), draft.priority, { draft = draft.copy(priority = it) }, enabled = enabled)
                 NativeFormDivider()
-                NativeFormInputRow("超时（秒）", draft.timeout, { draft = draft.copy(timeout = it) }, enabled = enabled)
+                NativeFormInputRow(moviePilotCoreText("超时（秒）"), draft.timeout, { draft = draft.copy(timeout = it) }, enabled = enabled)
                 NativeFormDivider()
-                NativeFormInputRow("RSS 地址", draft.rss, { draft = draft.copy(rss = it) }, enabled = enabled, isPassword = true)
+                NativeFormInputRow(moviePilotCoreText("RSS 地址"), draft.rss, { draft = draft.copy(rss = it) }, enabled = enabled, isPassword = true)
                 NativeFormDivider()
-                NativeFormInputRow("过滤规则", draft.filter, { draft = draft.copy(filter = it) }, enabled = enabled)
+                NativeFormInputRow(moviePilotCoreText("过滤规则"), draft.filter, { draft = draft.copy(filter = it) }, enabled = enabled)
             }
             NativeFormSection(title = moviePilotText("下载器")) {
                 FlowRow(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    NativeAdaptivePill("默认", selected = draft.downloader.isEmpty(), enabled = enabled,
+                    NativeAdaptivePill(moviePilotCoreText("默认"), selected = draft.downloader.isEmpty(), enabled = enabled,
                         onClick = { draft = draft.copy(downloader = "") })
                     (clients.keys + original.initial.downloader).filter { it.isNotBlank() }.forEach { name ->
                         NativeAdaptivePill(name, selected = draft.downloader == name, enabled = enabled, leadingContent = {
@@ -2177,22 +2177,22 @@ private fun SiteEditorSheet(repository: MoviePilotRepository, owner: Any, site: 
                 NativeFormInputRow("Token", draft.token, { draft = draft.copy(token = it) }, enabled = enabled, isPassword = true)
             }
             NativeFormSection(title = moviePilotText("访问限制")) {
-                NativeFormToggleRow("启用限流", draft.limited, { draft = draft.copy(limited = it) }, enabled = enabled)
+                NativeFormToggleRow(moviePilotCoreText("启用限流"), draft.limited, { draft = draft.copy(limited = it) }, enabled = enabled)
                 if (draft.limited) {
                     NativeFormDivider()
-                    NativeFormInputRow("单位周期（秒）", draft.interval, { draft = draft.copy(interval = it) }, enabled = enabled)
+                    NativeFormInputRow(moviePilotCoreText("单位周期（秒）"), draft.interval, { draft = draft.copy(interval = it) }, enabled = enabled)
                     NativeFormDivider()
-                    NativeFormInputRow("周期内访问次数", draft.count, { draft = draft.copy(count = it) }, enabled = enabled)
+                    NativeFormInputRow(moviePilotCoreText("周期内访问次数"), draft.count, { draft = draft.copy(count = it) }, enabled = enabled)
                     NativeFormDivider()
-                    NativeFormInputRow("访问间隔（秒）", draft.seconds, { draft = draft.copy(seconds = it) }, enabled = enabled)
+                    NativeFormInputRow(moviePilotCoreText("访问间隔（秒）"), draft.seconds, { draft = draft.copy(seconds = it) }, enabled = enabled)
                 }
             }
             NativeFormSection(title = moviePilotText("站点选项")) {
-                NativeFormToggleRow("启用站点", draft.active, { draft = draft.copy(active = it) }, enabled = enabled)
+                NativeFormToggleRow(moviePilotCoreText("启用站点"), draft.active, { draft = draft.copy(active = it) }, enabled = enabled)
                 NativeFormDivider()
-                NativeFormToggleRow("使用代理访问", draft.proxy, { draft = draft.copy(proxy = it) }, enabled = enabled)
+                NativeFormToggleRow(moviePilotCoreText("使用代理访问"), draft.proxy, { draft = draft.copy(proxy = it) }, enabled = enabled)
                 NativeFormDivider()
-                NativeFormToggleRow("浏览器仿真渲染", draft.render, { draft = draft.copy(render = it) }, enabled = enabled)
+                NativeFormToggleRow(moviePilotCoreText("浏览器仿真渲染"), draft.render, { draft = draft.copy(render = it) }, enabled = enabled)
             }
             val invalid = draft.validationError(creating)
             (invalid ?: failure).takeIf { it.isNotBlank() }?.let { Text(it, color = colors.danger) }
@@ -2211,7 +2211,7 @@ private fun SiteEditorSheet(repository: MoviePilotRepository, owner: Any, site: 
                     }
                 }, modifier = Modifier.weight(1f).height(48.dp), shape = CircleShape,
                     colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg)) {
-                    Text(if (saving) "保存中…" else "保存站点", fontWeight = FontWeight.Bold)
+                    Text(if (saving) moviePilotText("保存中…") else moviePilotText("保存站点"), fontWeight = FontWeight.Bold)
                 }
             }
             Spacer(Modifier.height(18.dp))
@@ -2234,7 +2234,7 @@ private fun SitePolicySheet(repository: MoviePilotRepository, owner: Any, onDism
     LaunchedEffect(attempt) {
         notice = ""
         val loaded = repository.readSitePolicy(owner).getOrNull()
-        if (loaded == null) notice = "读取站点设置失败" else {
+        if (loaded == null) notice = moviePilotCoreText("读取站点设置失败") else {
             draft = loaded.initial
             policy = loaded
         }
@@ -2247,7 +2247,7 @@ private fun SitePolicySheet(repository: MoviePilotRepository, owner: Any, onDism
             val ok = repository.runSiteMaintenance(owner, reset)
             busy = false
             if (ok && reset) onReset()
-            else notice = if (ok) "同步任务已启动" else "操作未确认，请检查站点状态"
+            else notice = if (ok) moviePilotCoreText("同步任务已启动") else moviePilotCoreText("操作未确认，请检查站点状态")
         }
     }
     NativeGlassSheet(onDismissRequest = { if (!busy) onDismiss() }) {
@@ -2257,7 +2257,7 @@ private fun SitePolicySheet(repository: MoviePilotRepository, owner: Any, onDism
             val baseline = policy
             if (baseline == null) {
                 if (notice.isEmpty()) CircularProgressIndicator() else {
-                    Text(notice, color = colors.danger)
+                    Text(moviePilotText(notice), color = colors.danger)
                     TextButton(onClick = { attempt++ }) { Text(moviePilotText("重试")) }
                 }
                 return@Column
@@ -2266,7 +2266,7 @@ private fun SitePolicySheet(repository: MoviePilotRepository, owner: Any, onDism
             val valid = (pages.toIntOrNull() ?: 0) > 0 && pages.all { it in '0'..'9' }
             val dirty = draft != baseline.initial
             for (cloud in listOf(false, true)) {
-                NativeFormSection(title = if (cloud) "CookieCloud" else "站点选项") {
+                NativeFormSection(title = if (cloud) "CookieCloud" else moviePilotCoreText("站点选项")) {
                     SiteFormOptions.fields.filter { (key, _, _) ->
                         key.startsWith("COOKIECLOUD_") == cloud && SitePolicy.visible(key, draft)
                     }.forEachIndexed { index, (key, title, kind) ->
@@ -2279,10 +2279,10 @@ private fun SitePolicySheet(repository: MoviePilotRepository, owner: Any, onDism
                                 kind == "toggle" -> NativeFormToggleRow(title, value == "true", { update(it.toString()) }, enabled = !busy)
                                 choices.isEmpty() -> NativeFormInputRow(title, value, update, enabled = !busy, isPassword = kind == "secret")
                                 else -> Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Text(title, color = colors.textPrimary)
+                                    Text(moviePilotText(title), color = colors.textPrimary)
                                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                         val original = baseline.initial.getValue(key)
-                                        val options = if (choices.any { it.first == original }) choices else choices + (original to original.ifBlank { "默认" })
+                                        val options = if (choices.any { it.first == original }) choices else choices + (original to original.ifBlank { moviePilotCoreText("默认") })
                                         for ((option, label) in options) {
                                             NativeAdaptivePill(label, selected = value == option, enabled = !busy, onClick = { update(option) })
                                         }
@@ -2294,7 +2294,7 @@ private fun SitePolicySheet(repository: MoviePilotRepository, owner: Any, onDism
                 }
             }
             if (!valid) Text(moviePilotText("搜索资源页数应为正整数"), color = colors.danger)
-            if (notice.isNotEmpty()) Text(notice, color = colors.textSecondary)
+            if (notice.isNotEmpty()) Text(moviePilotText(notice), color = colors.textSecondary)
             Button(enabled = !busy && valid && dirty, onClick = {
                 if (busy) return@Button
                 busy = true
@@ -2351,7 +2351,7 @@ private fun SiteDataDetailSheet(
         result.onSuccess {
             history = it
             if (refresh) onRefreshed()
-        }.onFailure { failure = if (refresh) "站点数据刷新失败" else "站点历史读取失败" }
+        }.onFailure { failure = if (refresh) moviePilotCoreText("站点数据刷新失败") else moviePilotCoreText("站点历史读取失败") }
         refreshing = false
     }
 
@@ -2378,7 +2378,7 @@ private fun SiteDataDetailSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                CinematicCircleButton(Icons.Rounded.Close, "关闭", onDismiss, size = 38.dp)
+                CinematicCircleButton(Icons.Rounded.Close, moviePilotCoreText("关闭"), onDismiss, size = 38.dp)
                 Text(
                     strings.text("站点数据"),
                     color = colors.textPrimary,
@@ -2405,7 +2405,7 @@ private fun SiteDataDetailSheet(
                         Text(site.url.ifBlank { "https://${site.domain}/" }, color = colors.textSecondary, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     NativeAdaptivePill(
-                        title = if (refreshing) "刷新中" else "刷新数据",
+                        title = if (refreshing) moviePilotCoreText("刷新中") else moviePilotCoreText("刷新数据"),
                         selected = true,
                         icon = Icons.Rounded.Refresh,
                         enabled = !refreshing,
@@ -2603,11 +2603,11 @@ private fun SiteDataDetailSheet(
 
             CinematicPanel(padding = 0.dp, showsShadow = false) {
                 Column {
-                    SiteMetaRow("站点账号", username)
+                    SiteMetaRow(moviePilotCoreText("站点账号"), username)
                     HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
-                    SiteMetaRow("加入时间", joinAt)
+                    SiteMetaRow(moviePilotCoreText("加入时间"), joinAt)
                     HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
-                    SiteMetaRow("统计日期", updatedDay)
+                    SiteMetaRow(moviePilotCoreText("统计日期"), updatedDay)
                 }
             }
             Spacer(Modifier.height(22.dp))
@@ -2621,7 +2621,7 @@ private fun SiteMetricBox(label: String, value: String, valueColor: Color, modif
     val colors = LocalMoviePilotColors.current
     CinematicPanel(padding = 14.dp, cornerRadius = 18.dp, modifier = modifier) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(label, color = colors.textSecondary, fontSize = 12.sp)
+            Text(moviePilotText(label), color = colors.textSecondary, fontSize = 12.sp)
             Text(value, color = valueColor, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
@@ -2635,7 +2635,7 @@ private fun SiteMetaRow(label: String, value: String) {
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text(label, color = colors.textSecondary, fontSize = 14.sp)
+        Text(moviePilotText(label), color = colors.textSecondary, fontSize = 14.sp)
         Text(value, color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
     }
 }

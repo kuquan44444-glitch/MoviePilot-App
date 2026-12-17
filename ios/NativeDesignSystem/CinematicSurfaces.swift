@@ -142,7 +142,7 @@ struct NativeAdaptiveBadge: View {
   }
 
   var body: some View {
-    Text(text)
+    Text(L10n.text(text))
       .font(.caption2.weight(.semibold))
       .foregroundStyle(
         filled ? Color.white : (tint ?? NativeTheme.chipText)
@@ -223,7 +223,7 @@ struct NativeMediaRatingsRow: View {
         ForEach(badges) { badge in
           HStack(spacing: 4.5) {
             sourceMicroIcon(for: badge.source)
-            Text(badge.displayText)
+            Text(L10n.text(badge.displayText))
               .font((compact ? Font.caption2 : Font.caption).monospacedDigit().weight(.bold))
               .foregroundStyle(textColor)
               .lineLimit(1)
@@ -241,11 +241,11 @@ struct NativeMediaRatingsRow: View {
         switch badge.source {
         case .imdb: "IMDb"
         case .tmdb: "TMDB"
-        case .rottenTomatoes: "烂番茄"
-        case .douban: "豆瓣"
+        case .rottenTomatoes: L10n.text("烂番茄")
+        case .douban: L10n.text("豆瓣")
         case .bangumi: "Bangumi"
         case .anilist: "AniList"
-        case .community: "评分"
+        case .community: L10n.text("评分")
         }
       return "\(name) \(badge.displayText)"
     }.joined(separator: "，")
@@ -346,7 +346,7 @@ struct NativeAdaptivePill: View {
         Image(systemName: symbol)
           .font(.caption2.weight(.semibold))
       }
-      Text(title)
+      Text(L10n.text(title))
         .font(.caption.weight(.semibold))
         .lineLimit(1)
     }
@@ -1186,7 +1186,7 @@ struct CinematicCircleButton: View {
     .buttonStyle(.plain)
     .foregroundStyle(.primary)
     .modifier(CinematicInteractiveGlass(reduceTransparency: reduceTransparency))
-    .accessibilityLabel(title)
+    .accessibilityLabel(L10n.text(title))
   }
 }
 
@@ -1241,7 +1241,7 @@ struct CinematicPrimaryAction: View {
   /// 最小触控高度与文字大小独立，辅助功能字号下允许按钮自然增高。
   private var button: some View {
     Button(action: action) {
-      Label(title, systemImage: symbol).font(.body.weight(.semibold))
+      Label(L10n.text(title), systemImage: symbol).font(.body.weight(.semibold))
         .frame(maxWidth: .infinity, minHeight: 40).padding(.vertical, 4)
     }.buttonBorderShape(.capsule)
   }

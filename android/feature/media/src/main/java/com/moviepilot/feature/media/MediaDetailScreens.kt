@@ -375,19 +375,19 @@ fun MediaDetailScreen(
                 userSeasonOverrides[sNum] = true
                 subscribedSeasons = subscribedSeasons + sNum
                 if (subId != null && subId > 0) seasonSubscribeIds[sNum] = subId
-                feedback = "已订阅第 $sNum 季"
+                feedback = moviePilotCoreText("已订阅第 %@ 季", sNum)
             } else {
                 userMovieOverride = true
                 subscribedMovie = true
                 if (subId != null && subId > 0) movieSubscribeId = subId
-                feedback = "已添加到我的订阅"
+                feedback = moviePilotCoreText("已添加到我的订阅")
             }
             feedbackIsError = false
             if (subId != null && subId > 0 && repository.shouldShowEditDialogOnSubscribe(mediaType)) {
                 activeSubscribeEditor = repository.fetchSubscriptionDetail(subId)
                 if (activeSubscribeEditor == null) {
                     feedbackIsError = true
-                    feedback = "已订阅，规则读取失败，请到我的订阅中编辑"
+                    feedback = moviePilotCoreText("已订阅，规则读取失败，请到我的订阅中编辑")
                 }
             }
         } else {
@@ -594,9 +594,9 @@ fun MediaDetailScreen(
                                     if (detail.year.isNotBlank()) add(detail.year)
                                     if (detail.type.isNotBlank()) add(detail.type)
                                     if (isTv && (detail.numberOfSeasons ?: seasons.size) > 0) {
-                                        add("${detail.numberOfSeasons ?: seasons.size} 季")
+                                        add(moviePilotCoreText("%@ 季", detail.numberOfSeasons ?: seasons.size))
                                     } else if ((detail.runtime ?: 0) > 0) {
-                                        add("${detail.runtime} 分钟")
+                                        add(moviePilotCoreText("%@ 分钟", detail.runtime))
                                     }
                                     if (!detail.contentRating.isNullOrBlank()) add(detail.contentRating!!)
                                 }.joinToString(" · ")
@@ -737,7 +737,7 @@ fun MediaDetailScreen(
                                     )
                                 } else {
                                     feedbackIsError = true
-                                    feedback = "当前媒体服务器未找到该条目的直放流"
+                                    feedback = moviePilotCoreText("当前媒体服务器未找到该条目的直放流")
                                 }
                             }
                         }
@@ -791,12 +791,12 @@ fun MediaDetailScreen(
                                     Text(
                                         text = when {
                                             primarySubscribed && isTv && effectiveSubscribedSeasons.size > 1 ->
-                                                "已订阅 ${effectiveSubscribedSeasons.size} 季"
+                                                moviePilotText("已订阅 %@ 季", effectiveSubscribedSeasons.size)
                                             primarySubscribed && isTv ->
-                                                "第 ${effectiveSubscribedSeasons.firstOrNull() ?: primarySeason} 季已订阅"
-                                            primarySubscribed -> "已订阅"
-                                            isTv -> "订阅第 $primarySeason 季"
-                                            else -> "添加订阅"
+                                                moviePilotText("第 %@ 季已订阅", effectiveSubscribedSeasons.firstOrNull() ?: primarySeason)
+                                            primarySubscribed -> moviePilotText("已订阅")
+                                            isTv -> moviePilotText("订阅第 %@ 季", primarySeason)
+                                            else -> moviePilotText("添加订阅")
                                         },
                                         fontSize = if (isCompactLandscape) 14.sp else 15.sp,
                                         fontWeight = FontWeight.Bold,
@@ -848,7 +848,7 @@ fun MediaDetailScreen(
                                             Spacer(Modifier.width(6.dp))
                                         }
                                         Text(
-                                            text = if (libraryStatus.server.isNotBlank()) "立即播放 · ${libraryStatus.server}" else "立即播放",
+                                            text = if (libraryStatus.server.isNotBlank()) moviePilotText("立即播放 · %@", libraryStatus.server) else moviePilotText("立即播放"),
                                             fontWeight = FontWeight.SemiBold,
                                             fontSize = if (isCompactLandscape) 14.sp else 15.sp,
                                             maxLines = 1,
@@ -878,7 +878,7 @@ fun MediaDetailScreen(
                                         Spacer(Modifier.width(6.dp))
                                     }
                                     Text(
-                                        text = if (libraryStatus.server.isNotBlank()) "立即播放 · ${libraryStatus.server}" else "立即播放",
+                                        text = if (libraryStatus.server.isNotBlank()) moviePilotText("立即播放 · %@", libraryStatus.server) else moviePilotText("立即播放"),
                                         fontWeight = FontWeight.SemiBold,
                                     )
                                 }
@@ -895,9 +895,9 @@ fun MediaDetailScreen(
                         val showOverviewShimmer = isDetailLoading && detail.overview.isBlank()
                         val overviewText = detail.overview.ifBlank {
                             if (resourceSearchEnabled) {
-                                "暂无剧情简介，可点击上方按钮快速检索站点高清片源或加入自动追剧订阅。"
+                                moviePilotCoreText("暂无剧情简介，可点击上方按钮快速检索站点高清片源或加入自动追剧订阅。")
                             } else {
-                                "暂无剧情简介，可点击上方按钮加入自动追剧订阅。"
+                                moviePilotCoreText("暂无剧情简介，可点击上方按钮加入自动追剧订阅。")
                             }
                         }
                         Column(
@@ -915,7 +915,7 @@ fun MediaDetailScreen(
                                 Text(moviePilotText("剧情简介"), color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                                 if (!showOverviewShimmer && overviewText.length > 90) {
                                     Text(
-                                        text = if (expandOverview) "收起" else "展开全部",
+                                        text = if (expandOverview) moviePilotText("收起") else moviePilotText("展开全部"),
                                         color = colors.accent,
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.SemiBold,
@@ -1010,7 +1010,7 @@ fun MediaDetailScreen(
                                                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                                                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                                                         Text(
-                                                            text = season.name.ifBlank { if (season.seasonNumber == 0) "特别篇" else "第 ${season.seasonNumber} 季" },
+                                                            text = season.name.ifBlank { if (season.seasonNumber == 0) moviePilotText("特别篇") else moviePilotText("第 %@ 季", season.seasonNumber) },
                                                             color = colors.textPrimary,
                                                             fontSize = 16.sp,
                                                             fontWeight = FontWeight.Bold,
@@ -1085,7 +1085,7 @@ fun MediaDetailScreen(
                                                                 modifier = Modifier.size(14.dp),
                                                             )
                                                             Text(
-                                                                if (isSeasonSub) "第 ${season.seasonNumber} 季已订阅" else "订阅本季",
+                                                                if (isSeasonSub) moviePilotText("第 %@ 季已订阅", season.seasonNumber) else moviePilotText("订阅本季"),
                                                                 color = if (isSeasonSub) Color.White else colors.textPrimary,
                                                                 fontSize = 12.sp,
                                                                 fontWeight = FontWeight.SemiBold,
@@ -1317,16 +1317,16 @@ fun MediaDetailScreen(
             onDismissRequest = { showUnsubscribeDialog = false },
             title = {
                 Text(
-                    if (isTv && targetSeason != null) "第 $targetSeason 季已订阅" else "《${detail.title}》已订阅",
+                    if (isTv && targetSeason != null) moviePilotText("第 %@ 季已订阅", targetSeason) else moviePilotText("《%@》已订阅", detail.title),
                 )
             },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
                         if (knownSubId != null && knownSubId > 0) {
-                            "你可以查看当前订阅关联的下载任务与媒体库文件详情，或取消该订阅。"
+                            moviePilotText("你可以查看当前订阅关联的下载任务与媒体库文件详情，或取消该订阅。")
                         } else {
-                            "确认取消该订阅吗？取消后将不再自动搜索与下载更新。"
+                            moviePilotText("确认取消该订阅吗？取消后将不再自动搜索与下载更新。")
                         },
                     )
                     if (knownSubId != null && knownSubId > 0) {
@@ -1361,12 +1361,12 @@ fun MediaDetailScreen(
                                     userSeasonOverrides[targetSeason] = false
                                     subscribedSeasons = subscribedSeasons - targetSeason
                                     seasonSubscribeIds.remove(targetSeason)
-                                    feedback = "已取消第 $targetSeason 季订阅"
+                                    feedback = moviePilotCoreText("已取消第 %@ 季订阅", targetSeason)
                                 } else {
                                     userMovieOverride = false
                                     subscribedMovie = false
                                     movieSubscribeId = null
-                                    feedback = "已取消订阅"
+                                    feedback = moviePilotCoreText("已取消订阅")
                                 }
                                 feedbackIsError = false
                             } else {
@@ -1402,20 +1402,20 @@ fun MediaDetailScreen(
                                     userSeasonOverrides[deletedSeason] = false
                                     subscribedSeasons = subscribedSeasons - deletedSeason
                                     seasonSubscribeIds.remove(deletedSeason)
-                                    feedback = "已取消第 $deletedSeason 季订阅"
+                                    feedback = moviePilotCoreText("已取消第 %@ 季订阅", deletedSeason)
                                 } else {
-                                    feedback = "已取消订阅"
+                                    feedback = moviePilotCoreText("已取消订阅")
                                 }
                             } else {
                                 userMovieOverride = false
                                 subscribedMovie = false
                                 movieSubscribeId = null
-                                feedback = "已取消订阅"
+                                feedback = moviePilotCoreText("已取消订阅")
                             }
                             feedbackIsError = false
                         } else {
                             feedbackIsError = true
-                            feedback = "取消订阅失败，请稍后重试"
+                            feedback = moviePilotCoreText("取消订阅失败，请稍后重试")
                         }
                     }
                 }
@@ -1440,7 +1440,7 @@ fun MediaDetailScreen(
                         }
                         activeSubscribeEditor = null
                         feedbackIsError = false
-                        feedback = "订阅规则已更新"
+                        feedback = moviePilotCoreText("订阅规则已更新")
                     } else {
                         feedbackIsError = true
                         feedback = msg
@@ -1509,7 +1509,7 @@ fun PersonDetailScreen(
     }
 
     ExpressiveTintedScaffold(
-        title = person.name.ifBlank { "人物详情" },
+        title = person.name.ifBlank { moviePilotCoreText("人物详情") },
         subtitle = person.department.takeIf { it.isNotBlank() },
         onBack = onBack,
     ) {
@@ -1656,7 +1656,7 @@ fun PersonDetailScreen(
                             )
                             if (person.biography.length > 110) {
                                 Text(
-                                    text = if (bioExpanded) "收起简介" else "展开全部",
+                                    text = if (bioExpanded) moviePilotText("收起简介") else moviePilotText("展开全部"),
                                     color = colors.accent,
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.SemiBold,
@@ -1731,7 +1731,7 @@ fun MediaSeasonDetailScreen(
     val resourceSearchEnabled by repository.resourceSearchEnabled.collectAsState()
 
     val seasonNum = initialSeason.seasonNumber
-    val seasonTitle = initialSeason.name.ifBlank { if (seasonNum == 0) "特别篇" else "第 $seasonNum 季" }
+    val seasonTitle = initialSeason.name.ifBlank { if (seasonNum == 0) moviePilotCoreText("特别篇") else moviePilotCoreText("第 %@ 季", seasonNum) }
 
     var seasonInfo by remember(seriesItem.resolvedId, seasonNum) { mutableStateOf(initialSeason) }
     var episodes by remember(seriesItem.resolvedId, seasonNum) { mutableStateOf<List<MediaEpisodeDto>>(emptyList()) }
@@ -1863,7 +1863,7 @@ fun MediaSeasonDetailScreen(
             if (manifest != null) {
                 val lrc = manifest.lyricsUrl?.let { repository.downloadSameOriginText(it) }
                 val epCode = "S%02dE%02d".format(seasonNum, targetEp.episodeNumber)
-                val displayEpName = targetEp.name.ifBlank { "第 ${targetEp.episodeNumber} 集" }
+                val displayEpName = targetEp.name.ifBlank { moviePilotCoreText("第 %@ 集", targetEp.episodeNumber) }
                 onPlayMedia(
                     MediaPlaybackRequest(
                         url = manifest.contentUrl,
@@ -1907,7 +1907,7 @@ fun MediaSeasonDetailScreen(
                 )
             } else {
                 feedbackIsError = true
-                feedback = "无法读取该集的播放流，请检查媒体服务器状态"
+                feedback = moviePilotCoreText("无法读取该集的播放流，请检查媒体服务器状态")
             }
         }
     }
@@ -1999,12 +1999,12 @@ fun MediaSeasonDetailScreen(
                                         isSubscribed = true
                                         if (subId != null && subId > 0) subscribeRecordId = subId
                                         feedbackIsError = false
-                                        feedback = "已订阅 $seasonTitle"
+                                        feedback = moviePilotCoreText("已订阅 %@", seasonTitle)
                                         if (subId != null && subId > 0 && repository.shouldShowEditDialogOnSubscribe("电视剧")) {
                                             activeSubscribeEditor = repository.fetchSubscriptionDetail(subId)
                                             if (activeSubscribeEditor == null) {
                                                 feedbackIsError = true
-                                                feedback = "已订阅，规则读取失败，请到我的订阅中编辑"
+                                                feedback = moviePilotCoreText("已订阅，规则读取失败，请到我的订阅中编辑")
                                             }
                                         }
                                     } else {
@@ -2052,7 +2052,7 @@ fun MediaSeasonDetailScreen(
                                 )
                                 if (effectiveOverview.length > 100) {
                                     Text(
-                                        text = if (expandOverview) "收起简介" else "展开全部",
+                                        text = if (expandOverview) moviePilotText("收起简介") else moviePilotText("展开全部"),
                                         color = colors.textMuted,
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Medium,
@@ -2073,9 +2073,9 @@ fun MediaSeasonDetailScreen(
                         if (episodes.isNotEmpty()) {
                             Text(
                                 text = if (existingSet.isNotEmpty()) {
-                                    "已入库 ${existingSet.size} / 共 ${episodes.size} 集"
+                                    moviePilotText("已入库 %@ / 共 %@ 集", existingSet.size, episodes.size)
                                 } else {
-                                    "共 ${episodes.size} 集"
+                                    moviePilotText("共 %@ 集", episodes.size)
                                 },
                                 color = colors.textMuted,
                                 fontSize = 12.5.sp,
@@ -2142,7 +2142,7 @@ fun MediaSeasonDetailScreen(
                                 isSubscribed = false
                                 subscribeRecordId = null
                                 feedbackIsError = false
-                                feedback = "已取消 $seasonTitle 订阅"
+                                feedback = moviePilotCoreText("已取消 %@ 订阅", seasonTitle)
                             } else {
                                 feedbackIsError = true
                                 feedback = msg
@@ -2178,10 +2178,10 @@ fun MediaSeasonDetailScreen(
                             isSubscribed = false
                             subscribeRecordId = null
                             feedbackIsError = false
-                            feedback = "已取消 $seasonTitle 订阅"
+                            feedback = moviePilotCoreText("已取消 %@ 订阅", seasonTitle)
                         } else {
                             feedbackIsError = true
-                            feedback = "取消订阅失败，请稍后重试"
+                            feedback = moviePilotCoreText("取消订阅失败，请稍后重试")
                         }
                     }
                 }
@@ -2198,7 +2198,7 @@ fun MediaSeasonDetailScreen(
                         }
                         activeSubscribeEditor = null
                         feedbackIsError = false
-                        feedback = "本季订阅规则已更新"
+                        feedback = moviePilotCoreText("本季订阅规则已更新")
                     } else {
                         feedbackIsError = true
                         feedback = msg
@@ -2292,7 +2292,7 @@ private fun SeasonDetailHeroCard(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = season.name.ifBlank { if (season.seasonNumber == 0) "特别篇" else "第 ${season.seasonNumber} 季" },
+                    text = season.name.ifBlank { if (season.seasonNumber == 0) moviePilotText("特别篇") else moviePilotText("第 %@ 季", season.seasonNumber) },
                     color = colors.textPrimary,
                     fontSize = 19.sp,
                     fontWeight = FontWeight.Bold,
@@ -2391,7 +2391,7 @@ private fun SeasonDetailActionRow(
                 Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(
-                    text = if (isPlayingFirst) "准备播放…" else "播放第 $firstPlayableEpisode 集$srvSuffix",
+                    text = if (isPlayingFirst) moviePilotText("准备播放…") else moviePilotText("播放第 %@ 集%@", firstPlayableEpisode, srvSuffix),
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -2430,9 +2430,9 @@ private fun SeasonDetailActionRow(
                 Spacer(Modifier.width(6.dp))
                 Text(
                     text = when {
-                        isMutatingSub -> "处理中…"
-                        isSubscribed -> "本季已订阅"
-                        else -> "订阅本季"
+                        isMutatingSub -> moviePilotText("处理中…")
+                        isSubscribed -> moviePilotText("本季已订阅")
+                        else -> moviePilotText("订阅本季")
                     },
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
@@ -2640,7 +2640,7 @@ private fun SeasonDetailEpisodeCard(
                 ) {
                     if (isPlayable) {
                         NativeAdaptivePill(
-                            title = if (isPlaying) "准备播放…" else "播放本集",
+                            title = if (isPlaying) moviePilotCoreText("准备播放…") else moviePilotCoreText("播放本集"),
                             selected = true,
                             icon = Icons.Rounded.PlayArrow,
                             tint = colors.accent,

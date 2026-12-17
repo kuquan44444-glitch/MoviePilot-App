@@ -785,7 +785,7 @@ struct NativeSubscriptionsPage: View {
         VStack(alignment: .leading, spacing: 7) {
           HStack(alignment: .top, spacing: 8) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-              Text(item.name)
+              Text(L10n.text(item.name))
                 .font(.headline)
                 .foregroundStyle(Color(red: 0.973, green: 0.980, blue: 0.988))
                 .shadow(color: .black.opacity(0.55), radius: 2, y: 1)
@@ -814,7 +814,7 @@ struct NativeSubscriptionsPage: View {
                 .foregroundStyle(Color.white.opacity(0.80))
             }
             if let typeLabel = item.displayTypeLabel, !typeLabel.isEmpty {
-              Text(typeLabel)
+              Text(L10n.text(typeLabel))
                 .font(.caption)
                 .foregroundStyle(Color.white.opacity(0.80))
             }
@@ -869,7 +869,7 @@ struct NativeSubscriptionsPage: View {
 
   /// 画上季号微胶囊：深色高遮蔽底配高对比白字，不随浅色模式丢失层次。
   private func seasonTagBadge(_ text: String) -> some View {
-    Text(text)
+    Text(L10n.text(text))
       .font(.caption2.weight(.semibold).monospacedDigit())
       .foregroundStyle(Color.white.opacity(0.92))
       .padding(.horizontal, 6.5)
@@ -954,7 +954,7 @@ struct NativeSubscriptionsPage: View {
           .lineLimit(1)
         Spacer(minLength: 4)
         if let detail = projection.detailText {
-          Text(detail)
+          Text(L10n.text(detail))
             .font(.caption2.weight(.semibold).monospacedDigit())
             .foregroundStyle(
               projection.missingNumbers.isEmpty
@@ -1065,14 +1065,14 @@ struct NativeSubscriptionsPage: View {
   private func stateBadge(_ item: NativeSubscribeItem) -> some View {
     let text =
       item.stateLabel
-      ?? L10n.text(item.isPaused ? "已暂停" : (item.bestVersion == 1 ? "洗版" : "订阅中"))
+      ?? L10n.text(item.isPaused ? "已暂停" : (item.bestVersion == 1 ? L10n.text("洗版") : L10n.text("订阅中")))
     let tint: Color =
       item.isPaused
       ? Color(red: 0.886, green: 0.910, blue: 0.941).opacity(0.84)
       : (item.bestVersion == 1
         ? Color(red: 1.00, green: 0.816, blue: 0.439)
         : Color(red: 0.431, green: 0.906, blue: 0.659))
-    return Text(text)
+    return Text(L10n.text(text))
       .font(.caption2.weight(.semibold))
       .foregroundStyle(tint)
       .padding(.horizontal, 8.5)
@@ -1094,7 +1094,7 @@ struct NativeSubscriptionsPage: View {
           systemName: feedback.isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
         )
         .foregroundStyle(feedback.isError ? .orange : NativeTheme.success)
-        Text(feedback.message).font(.subheadline).foregroundStyle(.primary.opacity(0.92))
+        Text(L10n.text(feedback.message)).font(.subheadline).foregroundStyle(.primary.opacity(0.92))
         Spacer(minLength: 0)
         Button {
           self.feedback = nil
@@ -1904,7 +1904,7 @@ struct NativeSubscribeAirTimeLine: View {
   @ViewBuilder
   private func relativeBadge(_ text: String, phase: SubscribeAirPhase) -> some View {
     if phase == .upcoming {
-      Text(text)
+      Text(L10n.text(text))
         .font(.caption2.weight(.semibold).monospacedDigit())
         .foregroundStyle(onDarkMedia ? Color.white.opacity(0.96) : tint)
         .lineLimit(1)
@@ -2502,7 +2502,7 @@ struct NativeSubscribeHistoryPage: View {
 
         VStack(alignment: .leading, spacing: 6) {
           HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text(item.name)
+            Text(L10n.text(item.name))
               .font(.headline)
               .foregroundStyle(.primary)
               .lineLimit(2)
@@ -2525,7 +2525,7 @@ struct NativeSubscribeHistoryPage: View {
           if let desc = item.description?.trimmingCharacters(in: .whitespacesAndNewlines),
             !desc.isEmpty
           {
-            Text(desc)
+            Text(L10n.text(desc))
               .font(.caption)
               .foregroundStyle(.secondary)
               .lineLimit(2)
@@ -2563,7 +2563,7 @@ struct NativeSubscribeHistoryPage: View {
             .buttonStyle(.plain)
             .frame(minHeight: 44)
             .disabled(isBusy)
-            .accessibilityLabel("\(L10n.text("重新订阅")) \(item.displayTitle)")
+            .accessibilityLabel(L10n.format("%@ %@", "\(L10n.text("重新订阅"))", "\(item.displayTitle)"))
             .accessibilityIdentifier("native-subscribe-history-resubscribe-\(item.id)")
 
             Spacer(minLength: 4)
@@ -2642,7 +2642,7 @@ struct NativeSubscribeHistoryPage: View {
             ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
         )
         .foregroundStyle(feedback.isError ? .orange : NativeTheme.success)
-        Text(feedback.message)
+        Text(L10n.text(feedback.message))
           .font(.subheadline)
           .foregroundStyle(.primary.opacity(0.92))
         Spacer(minLength: 0)

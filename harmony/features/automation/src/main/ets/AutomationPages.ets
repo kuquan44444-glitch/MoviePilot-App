@@ -10,7 +10,8 @@ import {
   MpWorkflowActionDef,
   MpWorkflowShareItem,
   MpOperationOutcome,
-  formatByteSize
+  formatByteSize,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import {
   CinematicPanel,
@@ -211,7 +212,7 @@ export struct HarmonyWorkflowCanvasPage {
       this.workflows = await MoviePilotRepository.shared().fetchWorkflows();
     } catch {
       this.workflows = [];
-      this.workflowLoadError = '工作流列表读取失败，请检查连接后重试';
+      this.workflowLoadError = moviePilotCoreText('工作流列表读取失败，请检查连接后重试');
     }
     this.loading = false;
   }
@@ -307,7 +308,7 @@ export struct HarmonyWorkflowCanvasPage {
     if (tt === 'manual') {
       return harmonyText(this.locale, this.getUIContext(), '手动触发');
     }
-    return wf.timer.length > 0 ? RustCoreBridge.analyzeCron(wf.timer).descriptionZh : '手动触发';
+    return wf.timer.length > 0 ? RustCoreBridge.analyzeCron(wf.timer).descriptionZh : moviePilotCoreText('手动触发');
   }
 
   private openCreateWorkflow(): void {
@@ -324,7 +325,7 @@ export struct HarmonyWorkflowCanvasPage {
 
   /** 打开基本信息编辑前读取完整详情，保存始终使用本次读取的定义版本。 */
   private async openEditWorkflow(wf: MpWorkflowItem): Promise<void> {
-    this.notice = '正在读取工作流详情';
+    this.notice = harmonyText(this.locale, this.getUIContext(), '正在读取工作流详情');
     let detail: MpWorkflowItem | null = null;
     try {
       detail = await MoviePilotRepository.shared().fetchWorkflowDetail(wf.id);
@@ -332,11 +333,11 @@ export struct HarmonyWorkflowCanvasPage {
       detail = null;
     }
     if (!detail) {
-      this.notice = '工作流详情读取失败，未打开编辑，请重试';
+      this.notice = harmonyText(this.locale, this.getUIContext(), '工作流详情读取失败，未打开编辑，请重试');
       return;
     }
     if (detail.definitionRevision === undefined || detail.definitionRevision < 0) {
-      this.notice = '当前后端未提供工作流定义版本，请先升级 MoviePilot 后端';
+      this.notice = harmonyText(this.locale, this.getUIContext(), '当前后端未提供工作流定义版本，请先升级 MoviePilot 后端');
       return;
     }
     this.notice = '';
@@ -370,12 +371,12 @@ export struct HarmonyWorkflowCanvasPage {
       const detail = this.wfEditTarget;
       if (!detail) {
         this.wfEditSaving = false;
-        this.notice = '工作流详情读取失败，未保存任何修改，请重新打开后重试';
+        this.notice = harmonyText(this.locale, this.getUIContext(), '工作流详情读取失败，未保存任何修改，请重新打开后重试');
         return;
       }
       if (detail.definitionRevision === undefined || detail.definitionRevision < 0) {
         this.wfEditSaving = false;
-        this.notice = '当前后端未提供工作流定义版本，请先升级 MoviePilot 后端';
+        this.notice = harmonyText(this.locale, this.getUIContext(), '当前后端未提供工作流定义版本，请先升级 MoviePilot 后端');
         return;
       }
       res = await repo.updateWorkflow({
@@ -397,7 +398,7 @@ export struct HarmonyWorkflowCanvasPage {
     }
     } catch {
       this.wfEditSaving = false;
-      this.notice = '保存工作流失败，草稿已保留';
+      this.notice = harmonyText(this.locale, this.getUIContext(), '保存工作流失败，草稿已保留');
       return;
     }
     this.wfEditSaving = false;
@@ -414,8 +415,8 @@ export struct HarmonyWorkflowCanvasPage {
     const ok = await MoviePilotRepository.shared().runWorkflow(wf.id, fromBegin);
     this.busyWfId = -1;
     this.notice = ok
-      ? (fromBegin ? `已从头执行工作流「${wf.name}」` : `已继续执行工作流「${wf.name}」`)
-      : '执行工作流失败';
+      ? (fromBegin ? harmonyText(this.locale, this.getUIContext(), '已从头执行工作流「%@」', wf.name) : harmonyText(this.locale, this.getUIContext(), '已继续执行工作流「%@」', wf.name))
+      : harmonyText(this.locale, this.getUIContext(), '执行工作流失败');
     if (ok) { await this.loadWorkflows(); }
   }
 
@@ -427,7 +428,7 @@ export struct HarmonyWorkflowCanvasPage {
       ? await MoviePilotRepository.shared().startWorkflow(wf.id)
       : await MoviePilotRepository.shared().pauseWorkflow(wf.id);
     this.busyWfId = -1;
-    this.notice = ok ? (paused ? `已启用「${wf.name}」` : `已停用「${wf.name}」`) : '切换工作流状态失败';
+    this.notice = ok ? (paused ? harmonyText(this.locale, this.getUIContext(), '已启用「%@」', wf.name) : harmonyText(this.locale, this.getUIContext(), '已停用「%@」', wf.name)) : harmonyText(this.locale, this.getUIContext(), '切换工作流状态失败');
     if (ok) { await this.loadWorkflows(); }
   }
 
@@ -481,7 +482,7 @@ export struct HarmonyWorkflowCanvasPage {
     this.busyWfId = wf.id;
     const ok = await MoviePilotRepository.shared().deleteWorkflow(wf.id);
     this.busyWfId = -1;
-    this.notice = ok ? `已删除工作流「${wf.name}」` : '删除工作流失败';
+    this.notice = ok ? harmonyText(this.locale, this.getUIContext(), '已删除工作流「%@」', wf.name) : harmonyText(this.locale, this.getUIContext(), '删除工作流失败');
     if (ok) {
       await this.loadWorkflows();
     }
@@ -496,7 +497,7 @@ export struct HarmonyWorkflowCanvasPage {
     const ok = await repo.forkWorkflow(sh);
     this.forkingId = -1;
     if (owner !== repo.authLifecycleGeneration()) { return; }
-    this.notice = ok ? `已复用工作流「${sh.shareTitle || sh.name}」` : '复用工作流失败';
+    this.notice = ok ? harmonyText(this.locale, this.getUIContext(), '已复用工作流「%@」', sh.shareTitle || sh.name) : harmonyText(this.locale, this.getUIContext(), '复用工作流失败');
     if (ok) {
       await this.loadWorkflows();
     }
@@ -526,12 +527,12 @@ export struct HarmonyWorkflowCanvasPage {
       const detail = await repo.fetchWorkflowDetail(wf.id);
       if (requestId !== this.canvasRequestId || !this.canvasMode) { return; }
       if (!detail) {
-        this.canvasDetailError = '工作流详情读取失败，请重试';
+        this.canvasDetailError = moviePilotCoreText('工作流详情读取失败，请重试');
       } else if (detail.definitionRevision === undefined || detail.definitionRevision < 0) {
-        this.canvasDetailError = '当前后端未提供工作流定义版本，请先升级 MoviePilot 后端';
+        this.canvasDetailError = moviePilotCoreText('当前后端未提供工作流定义版本，请先升级 MoviePilot 后端');
         this.canvasWorkflow = detail;
       } else if (!detail.rawJson || detail.rawJson.length < 2) {
-        this.canvasDetailError = '工作流详情不完整，未开放编辑，请重新加载';
+        this.canvasDetailError = moviePilotCoreText('工作流详情不完整，未开放编辑，请重新加载');
         this.canvasWorkflow = detail;
       } else {
         this.canvasWorkflow = detail;
@@ -548,7 +549,7 @@ export struct HarmonyWorkflowCanvasPage {
       }
     } catch {
       if (requestId === this.canvasRequestId) {
-        this.canvasDetailError = '工作流详情读取失败，请重试';
+        this.canvasDetailError = moviePilotCoreText('工作流详情读取失败，请重试');
       }
     } finally {
       if (requestId === this.canvasRequestId) {
@@ -750,7 +751,7 @@ export struct HarmonyWorkflowCanvasPage {
     if (!this.canvasDetailLoaded || this.canvasWorkflow.definitionRevision === undefined
       || this.canvasWorkflow.definitionRevision < 0) {
       this.notice = this.canvasDetailError.length > 0
-        ? this.canvasDetailError : '工作流详情未完整读取，请重试后再保存';
+        ? this.canvasDetailError : harmonyText(this.locale, this.getUIContext(), '工作流详情未完整读取，请重试后再保存');
       return;
     }
     this.canvasSaving = true;
@@ -778,7 +779,7 @@ export struct HarmonyWorkflowCanvasPage {
     } catch {
       if (requestId !== this.canvasRequestId || !this.canvasMode) { return; }
       this.canvasSaving = false;
-      this.notice = '保存工作流失败，草稿已保留';
+      this.notice = harmonyText(this.locale, this.getUIContext(), '保存工作流失败，草稿已保留');
       return;
     }
     if (requestId !== this.canvasRequestId || !this.canvasMode) { return; }
@@ -880,21 +881,21 @@ export struct HarmonyWorkflowCanvasPage {
   @Builder
   private workflowCardMenuBuilder(wf: MpWorkflowItem) {
     Menu() {
-      MenuItem({ content: '编排画布' })
+      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '编排画布') })
         .onClick(() => { this.enterCanvas(wf); })
-      MenuItem({ content: '编辑工作流' })
+      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '编辑工作流') })
         .onClick(() => { this.openEditWorkflow(wf); })
-      MenuItem({ content: '从头运行' })
+      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '从头运行') })
         .onClick(() => { this.handleRun(wf, true); })
-      MenuItem({ content: '继续运行' })
+      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '继续运行') })
         .onClick(() => { this.handleRun(wf, false); })
-      MenuItem({ content: this.isPaused(wf) ? '启用工作流' : '停用工作流' })
+      MenuItem({ content: this.isPaused(wf) ? harmonyText(this.locale, this.getUIContext(), '启用工作流') : harmonyText(this.locale, this.getUIContext(), '停用工作流') })
         .onClick(() => { this.handleToggleState(wf); })
-      MenuItem({ content: '分享到社区' })
+      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '分享到社区') })
         .onClick(() => { this.handleShareWorkflow(wf); })
-      MenuItem({ content: '重置状态' })
+      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '重置状态') })
         .onClick(() => { this.confirmResetWorkflow(wf); })
-      MenuItem({ content: '删除工作流' })
+      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '删除工作流') })
         .contentFontColor('#E84855')
         .onClick(() => { this.confirmDeleteWorkflow(wf); })
     }
@@ -904,9 +905,9 @@ export struct HarmonyWorkflowCanvasPage {
   private wfEditorSheetBuilder() {
     Column({ space: 12 }) {
       HarmonySheetHeader({
-        title: this.wfEditCreate ? '新增工作流' : '编辑工作流',
+        title: this.wfEditCreate ? harmonyText(this.locale, this.getUIContext(), '新增工作流') : harmonyText(this.locale, this.getUIContext(), '编辑工作流'),
         cancelText: harmonyText(this.locale, this.getUIContext(), '取消'),
-        actionText: this.wfEditSaving ? '保存中' : '保存',
+        actionText: this.wfEditSaving ? harmonyText(this.locale, this.getUIContext(), '保存中') : harmonyText(this.locale, this.getUIContext(), '保存'),
         actionEnabled: !this.wfEditSaving && this.wfEditName.trim().length > 0,
         onCancel: () => { this.showWfEditorSheet = false; },
         onAction: () => { this.saveWorkflowForm(); }
@@ -1206,11 +1207,11 @@ export struct HarmonyWorkflowCanvasPage {
     Column({ space: 8 }) {
       if (this.canvasMode) {
         NativeBackHeader({
-          title: this.canvasWorkflow?.name ?? '工作流画布',
+          title: this.canvasWorkflow?.name ?? harmonyText(this.locale, this.getUIContext(), '工作流画布'),
           subtitle: harmonyText(this.locale, this.getUIContext(), '%@ 节点 · %@ 连线', `${this.canvasNodes.length}`, `${this.canvasEdges.length}`),
           secondarySymbol: 'sys.symbol.plus',
-          secondaryAccessibility: '添加动作节点',
-          trailingText: this.canvasSaving ? '保存中' : '保存',
+          secondaryAccessibility: harmonyText(this.locale, this.getUIContext(), '添加动作节点'),
+          trailingText: this.canvasSaving ? harmonyText(this.locale, this.getUIContext(), '保存中') : harmonyText(this.locale, this.getUIContext(), '保存'),
           trailingPrimary: true,
           onBack: () => {
             this.canvasRequestId++;
@@ -1219,7 +1220,7 @@ export struct HarmonyWorkflowCanvasPage {
           },
           onSecondaryClick: () => {
             if (!this.canvasDetailLoaded || this.canvasSaving) {
-              this.notice = this.canvasDetailError.length > 0 ? this.canvasDetailError : '请先完整加载工作流详情';
+              this.notice = this.canvasDetailError.length > 0 ? this.canvasDetailError : harmonyText(this.locale, this.getUIContext(), '请先完整加载工作流详情');
               return;
             }
             this.nodeSearchQuery = '';
@@ -1273,7 +1274,7 @@ export struct HarmonyWorkflowCanvasPage {
         .padding({ left: 16, right: 16 })
 
         if (this.notice.length > 0) {
-          Text(this.notice).fontSize(12).fontColor('#34C759').padding({ left: 16, right: 16 }).width('100%')
+          Text(harmonyText(this.locale, this.getUIContext(), this.notice)).fontSize(12).fontColor('#34C759').padding({ left: 16, right: 16 }).width('100%')
         }
 
         Stack({ alignContent: Alignment.TopStart }) {
@@ -1296,7 +1297,7 @@ export struct HarmonyWorkflowCanvasPage {
             }.width('100%').padding(20)
           } else if (!this.canvasDetailLoaded) {
             Column({ space: 12 }) {
-              Text(this.canvasDetailError.length > 0 ? this.canvasDetailError : '工作流详情尚未加载')
+              Text(this.canvasDetailError.length > 0 ? this.canvasDetailError : harmonyText(this.locale, this.getUIContext(), '工作流详情尚未加载'))
                 .fontSize(14).fontColor(mpSecondaryText(this.isDark)).textAlign(TextAlign.Center)
               Button(harmonyText(this.locale, this.getUIContext(), '重新加载详情'))
                 .height(38).padding({ left: 18, right: 18 }).borderRadius(19)
@@ -1509,9 +1510,9 @@ export struct HarmonyWorkflowCanvasPage {
         }
       } else {
         NativeBackHeader({
-          title: (this.loading && this.workflows.length === 0) ? '工作流' : `工作流 (${this.workflows.length})`,
+          title: (this.loading && this.workflows.length === 0) ? harmonyText(this.locale, this.getUIContext(), '工作流') : harmonyText(this.locale, this.getUIContext(), '工作流 (%@)', this.workflows.length),
           secondarySymbol: 'sys.symbol.arrow_clockwise',
-          secondaryAccessibility: '刷新工作流',
+          secondaryAccessibility: harmonyText(this.locale, this.getUIContext(), '刷新工作流'),
           trailingText: harmonyText(this.locale, this.getUIContext(), '新增'),
           trailingPrimary: true,
           onBack: () => this.onBack(),
@@ -1527,7 +1528,7 @@ export struct HarmonyWorkflowCanvasPage {
 
         HarmonyPillTabBar({
           tabs: [
-            (this.loading && this.workflows.length === 0) ? '我的工作流' : `我的工作流 (${this.workflows.length})`,
+            (this.loading && this.workflows.length === 0) ? moviePilotCoreText('我的工作流') : moviePilotCoreText('我的工作流 (%@)', this.workflows.length),
             '工作流广场'
           ],
           selectedIndex: this.wfTabIdx,
@@ -1541,7 +1542,7 @@ export struct HarmonyWorkflowCanvasPage {
         })
 
         if (this.notice.length > 0) {
-          Text(this.notice).fontSize(12).fontColor('#34C759').padding({ left: 16, right: 16 }).width('100%')
+          Text(harmonyText(this.locale, this.getUIContext(), this.notice)).fontSize(12).fontColor('#34C759').padding({ left: 16, right: 16 }).width('100%')
         }
 
         if (this.wfTabIdx === 0) {
@@ -1558,7 +1559,7 @@ export struct HarmonyWorkflowCanvasPage {
                 CinematicPanel({ panelPadding: 24, cornerRadius: 18 }) {
                   Column({ space: 10 }) {
                     if (this.workflowLoadError.length > 0) {
-                      Text(this.workflowLoadError).fontSize(14).fontWeight(FontWeight.Medium).fontColor(mpSecondaryText(this.isDark))
+                      Text(harmonyText(this.locale, this.getUIContext(), this.workflowLoadError)).fontSize(14).fontWeight(FontWeight.Medium).fontColor(mpSecondaryText(this.isDark))
                       Button(harmonyText(this.locale, this.getUIContext(), '重试'))
                         .height(38).padding({ left: 18, right: 18 }).borderRadius(19)
                         .backgroundColor(this.accentHex).fontColor(Color.White).fontSize(13).fontWeight(FontWeight.Bold)
@@ -1633,7 +1634,7 @@ export struct HarmonyWorkflowCanvasPage {
                                 onTap: () => { this.handleRun(wf, true); }
                               })
                               NativeAdaptivePill({
-                                title: this.isPaused(wf) ? '启用' : '停用',
+                                title: this.isPaused(wf) ? harmonyText(this.locale, this.getUIContext(), '启用') : harmonyText(this.locale, this.getUIContext(), '停用'),
                                 selected: false,
                                 onTap: () => { this.handleToggleState(wf); }
                               })
@@ -1722,7 +1723,7 @@ export struct HarmonyWorkflowCanvasPage {
                       Row({ space: 8 }) {
                         Text(harmonyText(this.locale, this.getUIContext(), '分享者：%@', `${sh.shareUser || '社区用户'}`))
                           .fontSize(11.5).fontColor(mpSecondaryText(this.isDark)).layoutWeight(1)
-                        Button(this.forkingId === sh.id ? '复用中…' : '复用工作流')
+                        Button(this.forkingId === sh.id ? harmonyText(this.locale, this.getUIContext(), '复用中…') : harmonyText(this.locale, this.getUIContext(), '复用工作流'))
                           .height(30).padding({ left: 12, right: 12 }).borderRadius(15)
                           .fontSize(12).fontWeight(FontWeight.Bold)
                           .backgroundColor(this.accentHex).fontColor(Color.White)
@@ -1747,7 +1748,7 @@ export struct HarmonyWorkflowCanvasPage {
                 LoadingProgress().width(24).height(24).color(this.accentHex)
               } else {
                 NativeAdaptivePill({
-                  title: this.failedSharePage > 1 ? '读取失败，重试' : '加载更多',
+                  title: this.failedSharePage > 1 ? harmonyText(this.locale, this.getUIContext(), '读取失败，重试') : harmonyText(this.locale, this.getUIContext(), '加载更多'),
                   onTap: () => { this.loadSharePage(false); }
                 })
               }
@@ -1904,7 +1905,7 @@ export struct HarmonySitesPage {
       this.policyValues = this.copyPolicy(policy.initial);
       this.policy = policy;
     } catch {
-      if (current === this.policyVersion) { this.policyNotice = '无法读取站点设置'; }
+      if (current === this.policyVersion) { this.policyNotice = harmonyText(this.locale, this.getUIContext(), '无法读取站点设置'); }
     }
   }
 
@@ -1969,11 +1970,11 @@ export struct HarmonySitesPage {
     if (current !== this.policyVersion) { return; }
     this.policyBusy = false;
     if (!repo.canConfigureSites(this.owner)) { this.dismissPolicy(); return; }
-    if (!ok) { this.policyNotice = '操作未确认，请检查站点状态'; return; }
-    if (!reset) { this.policyNotice = '同步任务已启动'; return; }
+    if (!ok) { this.policyNotice = harmonyText(this.locale, this.getUIContext(), '操作未确认，请检查站点状态'); return; }
+    if (!reset) { this.policyNotice = harmonyText(this.locale, this.getUIContext(), '同步任务已启动'); return; }
     this.dismissPolicy();
     this.sites = [];
-    this.notice = '站点已重置，同步任务已启动';
+    this.notice = harmonyText(this.locale, this.getUIContext(), '站点已重置，同步任务已启动');
     await this.loadSites();
   }
 
@@ -2022,7 +2023,7 @@ export struct HarmonySitesPage {
       this.editor = editor;
       this.draft = editor.initial.copy();
     } catch {
-      if (version === this.editVersion) { this.editorError = '无法读取完整站点配置'; }
+      if (version === this.editVersion) { this.editorError = moviePilotCoreText('无法读取完整站点配置'); }
       return;
     }
     const clients: DownloadClient[] = [];
@@ -2100,8 +2101,8 @@ export struct HarmonySitesPage {
     if (version !== this.editVersion) { return; }
     this.saving = false;
     if (!this.active()) { this.dismissEditor(); return; }
-    if (!ok && this.showEditor) { this.editorError = '删除站点失败'; return; }
-    this.notice = ok ? '已删除站点「' + siteName + '」' : '删除站点失败';
+    if (!ok && this.showEditor) { this.editorError = moviePilotCoreText('删除站点失败'); return; }
+    this.notice = ok ? harmonyText(this.locale, this.getUIContext(), '已删除站点「%@」', siteName) : harmonyText(this.locale, this.getUIContext(), '删除站点失败');
     if (ok) { this.dismissEditor(); await this.loadSites(); }
   }
 
@@ -2162,7 +2163,7 @@ export struct HarmonySitesPage {
       const rows = await MoviePilotRepository.shared().fetchSiteUserDataHistory(site.id, this.owner);
       if (this.active() && version === this.historyVersion) { this.siteHistory = rows; }
     } catch {
-      if (version === this.historyVersion) { this.detailNotice = '读取站点历史失败'; }
+      if (version === this.historyVersion) { this.detailNotice = harmonyText(this.locale, this.getUIContext(), '读取站点历史失败'); }
     } finally {
       if (version === this.historyVersion) { this.historyLoading = false; }
     }
@@ -2186,7 +2187,7 @@ export struct HarmonySitesPage {
       const rows = await MoviePilotRepository.shared().fetchSiteUserDataHistory(targetId, this.owner, true);
       if (this.active() && version === this.historyVersion) { this.siteHistory = rows; }
     } catch {
-      if (version === this.historyVersion) { this.detailNotice = '读取最新站点数据失败'; }
+      if (version === this.historyVersion) { this.detailNotice = harmonyText(this.locale, this.getUIContext(), '读取最新站点数据失败'); }
     } finally {
       if (version === this.historyVersion) { this.refreshingDetail = false; }
     }
@@ -2209,11 +2210,11 @@ export struct HarmonySitesPage {
     Menu() {
       MenuItem({ content: '查看流量详情' })
         .onClick(() => { this.openSiteDetail(s); })
-      MenuItem({ content: '编辑站点配置' })
+      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '编辑站点配置') })
         .onClick(() => { this.openEditSite(s); })
-      MenuItem({ content: '测试站点连通性' })
+      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '测试站点连通性') })
         .onClick(() => { this.runSiteConnectivityTest(s); })
-      MenuItem({ content: '删除站点' })
+      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '删除站点') })
         .contentFontColor('#E84855')
         .onClick(() => {
           this.edId = s.id;
@@ -2281,7 +2282,7 @@ export struct HarmonySitesPage {
           }
         })
 
-        if (this.detailNotice) { Text(this.detailNotice).fontSize(13).fontColor(mpSecondaryText(this.isDark)) }
+        if (this.detailNotice) { Text(harmonyText(this.locale, this.getUIContext(), this.detailNotice)).fontSize(13).fontColor(mpSecondaryText(this.isDark)) }
         Scroll() {
           Column({ space: 14 }) {
             CinematicPanel({ panelPadding: 14, cornerRadius: 16 }) {
@@ -2307,7 +2308,7 @@ export struct HarmonySitesPage {
                         NativeAdaptiveBadge({ text: `#${this.selectedSite.priority}`, tintHex: this.accentHex })
                       }
                       NativeAdaptiveBadge({
-                        text: this.selectedSite.isActive ? '已启用' : '已停用',
+                        text: this.selectedSite.isActive ? harmonyText(this.locale, this.getUIContext(), '已启用') : harmonyText(this.locale, this.getUIContext(), '已停用'),
                         tintHex: this.selectedSite.isActive ? '#34C759' : '#F29B38'
                       })
                     }.width('100%')
@@ -2319,7 +2320,7 @@ export struct HarmonySitesPage {
                   }.alignItems(HorizontalAlign.Start).layoutWeight(1)
 
                   NativeAdaptivePill({
-                    title: this.refreshingDetail ? '刷新中…' : '刷新数据',
+                    title: this.refreshingDetail ? harmonyText(this.locale, this.getUIContext(), '刷新中…') : harmonyText(this.locale, this.getUIContext(), '刷新数据'),
                     selected: false,
                     onTap: () => { this.refreshSelectedSiteData(); }
                   })
@@ -2490,7 +2491,7 @@ export struct HarmonySitesPage {
                   }, (rec: MpSiteUserDataRecord, idx: number) => JSON.stringify([idx, rec.updatedDay, rec.upload, rec.download, rec.seeding]))
                   if (this.siteHistory.length > 10) {
                     HarmonyFormDivider()
-                    Button(this.historyExpanded ? '收起历史记录' : '展开全部记录')
+                    Button(this.historyExpanded ? harmonyText(this.locale, this.getUIContext(), '收起历史记录') : harmonyText(this.locale, this.getUIContext(), '展开全部记录'))
                       .onClick(() => { this.historyExpanded = !this.historyExpanded; })
                       .margin(8)
                   }
@@ -2499,7 +2500,7 @@ export struct HarmonySitesPage {
             }
 
             Row({ space: 10 }) {
-              Button(this.testingSiteId === this.selectedSite.id ? '测试中…' : '测试连通性')
+              Button(this.testingSiteId === this.selectedSite.id ? harmonyText(this.locale, this.getUIContext(), '测试中…') : harmonyText(this.locale, this.getUIContext(), '测试连通性'))
                 .layoutWeight(1).height(44).borderRadius(22)
                 .backgroundColor(HarmonyThemeColors.chipFill(this.isDark))
                 .fontColor(mpPrimaryText(this.isDark))
@@ -2538,7 +2539,7 @@ export struct HarmonySitesPage {
   /** 站点设置和 CookieCloud 共用开关、输入框与多行选择样式。 */
   @Builder
   private policyGroup(cloud: boolean) {
-    HarmonyFormSectionHeader({ title: cloud ? 'CookieCloud' : '站点选项' })
+    HarmonyFormSectionHeader({ title: cloud ? 'CookieCloud' : harmonyText(this.locale, this.getUIContext(), '站点选项') })
     CinematicPanel({ panelPadding: 0, cornerRadius: 16 }) {
       Column() {
         ForEach(this.policyRows(cloud), (row: string[], index: number) => {
@@ -2558,7 +2559,7 @@ export struct HarmonySitesPage {
             }.width('100%').padding(14)
           } else {
             HarmonyFormInputRow({ label: row[1], value: this.policyValues[row[0]], isPassword: row[2] === 'secret',
-              placeholder: row[2] === 'pages' ? '必填' : '可选', enabledInput: !this.policyBusy,
+              placeholder: row[2] === 'pages' ? harmonyText(this.locale, this.getUIContext(), '必填') : harmonyText(this.locale, this.getUIContext(), '可选'), enabledInput: !this.policyBusy,
               inputType: row[2] === 'pages' ? InputType.Number : InputType.Normal,
               onChange: (value: string) => { this.setPolicyValue(row[0], value); } })
           }
@@ -2571,10 +2572,10 @@ export struct HarmonySitesPage {
   @Builder
   private policySheet() {
     Column({ space: 12 }) {
-      HarmonySheetHeader({ title: harmonyText(this.locale, this.getUIContext(), '站点设置'), cancelText: harmonyText(this.locale, this.getUIContext(), '取消'), actionText: this.policyBusy ? '处理中' : '保存',
+      HarmonySheetHeader({ title: harmonyText(this.locale, this.getUIContext(), '站点设置'), cancelText: harmonyText(this.locale, this.getUIContext(), '取消'), actionText: this.policyBusy ? harmonyText(this.locale, this.getUIContext(), '处理中') : harmonyText(this.locale, this.getUIContext(), '保存'),
         actionEnabled: !this.policyBusy && this.policyChanged() && SitePolicy.validPages(this.policyValues['SEARCH_RESOURCE_PAGES']),
         onCancel: () => { if (!this.policyBusy) { this.dismissPolicy(); } }, onAction: () => { this.savePolicy(); } })
-      if (this.policyNotice) { Text(this.policyNotice).fontColor(mpSecondaryText(this.isDark)).fontSize(14) }
+      if (this.policyNotice) { Text(harmonyText(this.locale, this.getUIContext(), this.policyNotice)).fontColor(mpSecondaryText(this.isDark)).fontSize(14) }
       if (!this.policy) {
         if (this.policyNotice) { Button(harmonyText(this.locale, this.getUIContext(), '重试')).onClick(() => { this.openPolicy(); }) }
         else { LoadingProgress().width(32).height(32) }
@@ -2601,7 +2602,7 @@ export struct HarmonySitesPage {
   @Builder
   private siteField(label: string, key: string, secure: boolean = false, numeric: boolean = false) {
     HarmonyFormInputRow({ label: label, value: this.draft.values[key], isPassword: secure,
-      placeholder: key === 'url' ? 'https://example.com' : '可选', enabledInput: !this.saving,
+      placeholder: key === 'url' ? 'https://example.com' : harmonyText(this.locale, this.getUIContext(), '可选'), enabledInput: !this.saving,
       inputType: numeric ? InputType.Number : InputType.Normal,
       onChange: (value: string) => { this.setField(key, value); } })
   }
@@ -2618,13 +2619,13 @@ export struct HarmonySitesPage {
   siteEditorSheetBuilder() {
     Column({ space: 12 }) {
       HarmonySheetHeader({
-        title: this.edId === 0 ? '新增站点' : '编辑站点', cancelText: harmonyText(this.locale, this.getUIContext(), '取消'),
-        actionText: this.saving ? '保存中' : '保存',
+        title: this.edId === 0 ? harmonyText(this.locale, this.getUIContext(), '新增站点') : harmonyText(this.locale, this.getUIContext(), '编辑站点'), cancelText: harmonyText(this.locale, this.getUIContext(), '取消'),
+        actionText: this.saving ? harmonyText(this.locale, this.getUIContext(), '保存中') : harmonyText(this.locale, this.getUIContext(), '保存'),
         actionEnabled: !this.saving && this.editor !== null && !this.draft.error(this.edId === 0),
         onCancel: () => { if (!this.saving) { this.dismissEditor(); } },
         onAction: () => { this.saveSiteForm(); }
       })
-      if (this.editorError) { Text(this.editorError).fontColor('#E84855').fontSize(14) }
+      if (this.editorError) { Text(harmonyText(this.locale, this.getUIContext(), this.editorError)).fontColor('#E84855').fontSize(14) }
       if (!this.editor) {
         if (this.editorError) {
           Button(harmonyText(this.locale, this.getUIContext(), '重试')).onClick(() => { this.startEditor(this.edId, this.edName); })
@@ -2639,18 +2640,18 @@ export struct HarmonySitesPage {
             CinematicPanel({ panelPadding: 0, cornerRadius: 16 }) {
               Column() {
                 if (this.edId > 0) {
-                  this.siteField('站点名称', 'name')
+                  this.siteField(harmonyText(this.locale, this.getUIContext(), '站点名称'), 'name')
                   HarmonyFormDivider()
                 }
-                this.siteField('站点地址', 'url')
+                this.siteField(harmonyText(this.locale, this.getUIContext(), '站点地址'), 'url')
                 HarmonyFormDivider()
-                this.siteField('优先级', 'pri', false, true)
+                this.siteField(harmonyText(this.locale, this.getUIContext(), '优先级'), 'pri', false, true)
                 HarmonyFormDivider()
-                this.siteField('超时（秒）', 'timeout', false, true)
+                this.siteField(harmonyText(this.locale, this.getUIContext(), '超时（秒）'), 'timeout', false, true)
                 HarmonyFormDivider()
-                this.siteField('RSS 地址', 'rss', true)
+                this.siteField(harmonyText(this.locale, this.getUIContext(), 'RSS 地址'), 'rss', true)
                 HarmonyFormDivider()
-                this.siteField('过滤规则', 'filter')
+                this.siteField(harmonyText(this.locale, this.getUIContext(), '过滤规则'), 'filter')
               }.width('100%')
             }
             HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '下载器') })
@@ -2682,11 +2683,11 @@ export struct HarmonySitesPage {
                 this.siteToggle(harmonyText(this.locale, this.getUIContext(), '启用限流'), 'limited')
                 if (this.draft.limited) {
                   HarmonyFormDivider()
-                  this.siteField('单位周期（秒）', 'limit_interval', false, true)
+                  this.siteField(harmonyText(this.locale, this.getUIContext(), '单位周期（秒）'), 'limit_interval', false, true)
                   HarmonyFormDivider()
-                  this.siteField('周期内访问次数', 'limit_count', false, true)
+                  this.siteField(harmonyText(this.locale, this.getUIContext(), '周期内访问次数'), 'limit_count', false, true)
                   HarmonyFormDivider()
-                  this.siteField('访问间隔（秒）', 'limit_seconds', false, true)
+                  this.siteField(harmonyText(this.locale, this.getUIContext(), '访问间隔（秒）'), 'limit_seconds', false, true)
                 }
               }.width('100%')
             }
@@ -2716,11 +2717,11 @@ export struct HarmonySitesPage {
   build() {
     Column({ space: 10 }) {
       NativeBackHeader({
-        title: (this.loading && this.sites.length === 0) ? '站点管理' : `站点管理 (${this.sites.length})`,
+        title: (this.loading && this.sites.length === 0) ? harmonyText(this.locale, this.getUIContext(), '站点管理') : harmonyText(this.locale, this.getUIContext(), '站点管理 (%@)', this.sites.length),
         trailingSymbol: 'sys.symbol.plus',
-        trailingAccessibility: '新增站点',
+        trailingAccessibility: harmonyText(this.locale, this.getUIContext(), '新增站点'),
         secondarySymbol: MoviePilotRepository.shared().canConfigureSites(this.owner) ? 'sys.symbol.gearshape' : '',
-        secondaryAccessibility: '站点设置',
+        secondaryAccessibility: harmonyText(this.locale, this.getUIContext(), '站点设置'),
         onSecondaryClick: () => { this.openPolicy(); },
         onBack: () => this.onBack(),
         onTrailingClick: () => this.openCreateSite()
@@ -2737,7 +2738,7 @@ export struct HarmonySitesPage {
       }
 
       if (this.notice.length > 0) {
-        Text(this.notice).fontSize(12).fontColor(mpSecondaryText(this.isDark)).padding({ left: 16, right: 16 }).width('100%')
+        Text(harmonyText(this.locale, this.getUIContext(), this.notice)).fontSize(12).fontColor(mpSecondaryText(this.isDark)).padding({ left: 16, right: 16 }).width('100%')
       }
 
       if (this.listFailed && !this.loading) {
@@ -2796,7 +2797,7 @@ export struct HarmonySitesPage {
                             NativeAdaptiveBadge({ text: `#${s.priority}`, tintHex: this.accentHex })
                           }
                           NativeAdaptiveBadge({
-                            text: s.isActive ? '已启用' : '已停用',
+                            text: s.isActive ? harmonyText(this.locale, this.getUIContext(), '已启用') : harmonyText(this.locale, this.getUIContext(), '已停用'),
                             tintHex: s.isActive ? '#34C759' : '#F29B38'
                           })
                           Text(s.domain)
@@ -2809,7 +2810,7 @@ export struct HarmonySitesPage {
                       }.alignItems(HorizontalAlign.Start).layoutWeight(1)
 
                       NativeAdaptivePill({
-                        title: this.testingSiteId === s.id ? '测试中' : '测试',
+                        title: this.testingSiteId === s.id ? harmonyText(this.locale, this.getUIContext(), '测试中') : harmonyText(this.locale, this.getUIContext(), '测试'),
                         selected: false,
                         onTap: () => { this.runSiteConnectivityTest(s); }
                       })
@@ -2819,7 +2820,7 @@ export struct HarmonySitesPage {
                     Row({ space: 8 }) {
                       Text(`↑ ${formatByteSize(s.uploadBytes)}`).fontSize(12).fontColor('#34C759').flexShrink(0)
                       Text(`↓ ${formatByteSize(s.downloadBytes)}`).fontSize(12).fontColor('#EE6896').flexShrink(0)
-                      Text(harmonyText(this.locale, this.getUIContext(), '分享率 %@%@%@', `${this.formatRatioText(s.ratio, s.uploadBytes, s.downloadBytes)}`, `${s.seeding > 0 ? ' · 做种 ' + s.seeding : ''}`, `${s.bonus > 0 ? ' · 魔力 ' + this.formatBonusText(s.bonus) : ''}`))
+                      Text(harmonyText(this.locale, this.getUIContext(), '分享率 %@%@%@', `${this.formatRatioText(s.ratio, s.uploadBytes, s.downloadBytes)}`, s.seeding > 0 ? harmonyText(this.locale, this.getUIContext(), ' · 做种 %@', s.seeding) : '', s.bonus > 0 ? harmonyText(this.locale, this.getUIContext(), ' · 魔力 %@', this.formatBonusText(s.bonus)) : ''))
                         .fontSize(11)
                         .fontColor(mpSecondaryText(this.isDark))
                         .maxLines(1)

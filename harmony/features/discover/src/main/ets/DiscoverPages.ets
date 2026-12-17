@@ -187,14 +187,14 @@ struct DiscoverMediaShelf {
     if (this.items.length > 0) {
       Column({ space: 12 }) {
         Row() {
-          Text(this.title)
+          Text(harmonyText(this.locale, this.getUIContext(), this.title))
             .fontSize(19)
             .fontWeight(FontWeight.Bold)
             .fontColor(mpPrimaryText(this.isDark))
             .layoutWeight(1)
           if (this.exploreKey.length > 0) {
             Row({ space: 2 }) {
-              Text(this.seeAll).fontSize(13).fontColor(this.accentHex).fontWeight(FontWeight.Medium)
+              Text(harmonyText(this.locale, this.getUIContext(), this.seeAll)).fontSize(13).fontColor(this.accentHex).fontWeight(FontWeight.Medium)
               SymbolGlyph($r('sys.symbol.chevron_forward')).fontSize(13).fontColor([this.accentHex])
             }
             .onClick(() => this.onOpenExplore(this.exploreKey))
@@ -917,7 +917,7 @@ export struct HarmonyDiscoverPage {
     if (items.length > 0) {
       Column({ space: 12 }) {
         Row() {
-          Text(title)
+          Text(harmonyText(this.locale, this.getUIContext(), title))
             .fontSize(19)
             .fontWeight(FontWeight.Bold)
             .fontColor(mpPrimaryText(this.isDark))
@@ -1066,7 +1066,7 @@ export struct HarmonyDiscoverPage {
                   .maxLines(1)
                   .textOverflow({ overflow: TextOverflow.Ellipsis })
                   .width(126)
-                Text(`${al.artist || this.label('音乐专辑')}${al.year ? ' · ' + al.year : ''}`)
+                Text(harmonyText(this.locale, this.getUIContext(), '%@%@', al.artist || this.label('音乐专辑'), al.year ? ' · ' + al.year : ''))
                   .fontSize(11)
                   .fontColor(mpSecondaryText(this.isDark))
                   .maxLines(1)
@@ -1430,7 +1430,7 @@ export struct HarmonyDiscoverPage {
         title: this.modules.find((m: CustomModulePref) => m.id === modId)?.title ?? this.label('推荐榜单'),
         seeAll: this.label('全部'),
         items: this.pluginRails[modId] ?? [],
-        exploreKey: `${modId}|${this.modules.find((m: CustomModulePref) => m.id === modId)?.title ?? '推荐榜单'}`,
+        exploreKey: moviePilotCoreText('%@|%@', modId, this.modules.find((m: CustomModulePref) => m.id === modId)?.title ?? '推荐榜单'),
         onOpenMedia: (it: MpMediaItem) => this.onOpenMedia(it),
         onOpenExplore: (src: string) => this.onOpenExplore(src)
       })
@@ -1692,10 +1692,10 @@ export struct HarmonyMediaServerLibraryPage {
   onOpenPerson: (person: MpCastMember) => void = () => {};
 
   private readonly sortOptions: string[][] = [
-    ['DateCreated', '最近入库'],
-    ['PremiereDate', '发行日期'],
-    ['CommunityRating', '评分最高'],
-    ['SortName', '名称排序']
+    ['DateCreated', harmonyText(this.locale, this.getUIContext(), '最近入库')],
+    ['PremiereDate', harmonyText(this.locale, this.getUIContext(), '发行日期')],
+    ['CommunityRating', harmonyText(this.locale, this.getUIContext(), '评分最高')],
+    ['SortName', harmonyText(this.locale, this.getUIContext(), '名称排序')]
   ];
 
   private readonly genreOptions: string[] = ['', '动作', '科幻', '剧情', '喜剧', '犯罪', '悬疑', '动画'];
@@ -1972,7 +1972,7 @@ export struct HarmonyMediaServerLibraryPage {
   build() {
     Column({ space: 8 }) {
       NativeBackHeader({
-        title: this.activeLib()?.name ?? '媒体库',
+        title: this.activeLib()?.name ?? harmonyText(this.locale, this.getUIContext(), '媒体库'),
         subtitle: this.activeLib()?.serverName ?? this.initialServerName,
         onBack: () => this.onBack()
       })
@@ -1992,7 +1992,7 @@ export struct HarmonyMediaServerLibraryPage {
           }
         })
       } else if (this.loading) {
-        HarmonySkeletonHost({ loadingLabel: '正在加载媒体库分类' }) {
+        HarmonySkeletonHost({ loadingLabel: harmonyText(this.locale, this.getUIContext(), '正在加载媒体库分类') }) {
           Row({ space: 10 }) {
             HarmonySkeletonBlock({ blockWidth: 88, blockHeight: 42, cornerRadius: 21, shimmerSweep: true })
             HarmonySkeletonBlock({ blockWidth: 88, blockHeight: 42, cornerRadius: 21, tone: 'subtle' })
@@ -2048,7 +2048,7 @@ export struct HarmonyMediaServerLibraryPage {
                 Row({ space: 8 }) {
                   ForEach(this.genreOptions, (g: string) => {
                     NativeAdaptivePill({
-                      title: g.length === 0 ? '全部类型' : g,
+                      title: g.length === 0 ? harmonyText(this.locale, this.getUIContext(), '全部类型') : g,
                       selected: this.activeGenre === g,
                       onTap: () => {
                         this.activeGenre = g;
@@ -2071,7 +2071,7 @@ export struct HarmonyMediaServerLibraryPage {
                 })
                 if (this.loading) {
                   Column() {
-                    HarmonySkeletonHost({ loadingLabel: '正在统计媒体库条目数' }) {
+                    HarmonySkeletonHost({ loadingLabel: harmonyText(this.locale, this.getUIContext(), '正在统计媒体库条目数') }) {
                       HarmonySkeletonBlock({ blockWidth: 108, blockHeight: 13, cornerRadius: 4, tone: 'subtle' })
                     }
                   }
@@ -2215,7 +2215,7 @@ export struct HarmonyMediaServerLibraryPage {
       .layoutWeight(1)
       .onAreaChange((_old: Area, area: Area) => { this.gridAreaHeight = Number(area.height); })
       if (this.indexStatus.length > 0) {
-        Text(this.indexStatus).fontSize(12).fontColor(mpSecondaryText(this.isDark)).margin({ bottom: 8 })
+        Text(harmonyText(this.locale, this.getUIContext(), this.indexStatus)).fontSize(12).fontColor(mpSecondaryText(this.isDark)).margin({ bottom: 8 })
       }
     }
     .width('100%')
@@ -2455,7 +2455,7 @@ export struct HarmonyExplorePage {
   build() {
     Column({ space: 8 }) {
       NativeBackHeader({
-        title: this.isPluginRecommendMode() ? this.pluginRecommendTitle() : '分类探索',
+        title: this.isPluginRecommendMode() ? this.pluginRecommendTitle() : harmonyText(this.locale, this.getUIContext(), '分类探索'),
         onBack: () => this.onBack()
       })
 
@@ -2823,7 +2823,7 @@ export struct HarmonyGlobalSearchPage {
       })
 
       if (this.availableSourcesForCurrentKind().length === 0) {
-        Text(this.loadingSources ? '正在加载来源…' : '暂无可用来源')
+        Text(this.loadingSources ? harmonyText(this.locale, this.getUIContext(), '正在加载来源…') : harmonyText(this.locale, this.getUIContext(), '暂无可用来源'))
           .fontSize(12.5)
           .fontColor(mpSecondaryText(this.isDark))
           .padding({ left: 12, right: 12, top: 8, bottom: 8 })
@@ -3037,7 +3037,7 @@ export struct HarmonyGlobalSearchPage {
 
               if (this.scopeIndex === 1) {
                 Row({ space: 3 }) {
-                  Text(this.libraryTypeFilter === '全部' ? '类型' : this.libraryTypeFilter)
+                  Text(this.libraryTypeFilter === '全部' ? harmonyText(this.locale, this.getUIContext(), '类型') : this.libraryTypeFilter)
                     .fontSize(12)
                     .fontWeight(this.libraryTypeFilter === '全部' ? FontWeight.Medium : FontWeight.Bold)
                     .fontColor(this.libraryTypeFilter === '全部' ? mpPrimaryText(this.isDark) : Color.White)
@@ -3065,8 +3065,8 @@ export struct HarmonyGlobalSearchPage {
               } else {
                 Row({ space: 3 }) {
                   Text(this.selectedSourcesForCurrentKind().length === 0
-                    ? '来源'
-                    : `来源 ${this.selectedSourcesForCurrentKind().length}`)
+                    ? harmonyText(this.locale, this.getUIContext(), '来源')
+                    : harmonyText(this.locale, this.getUIContext(), '来源 %@', this.selectedSourcesForCurrentKind().length))
                     .fontSize(12)
                     .fontWeight(this.selectedSourcesForCurrentKind().length === 0 ? FontWeight.Medium : FontWeight.Bold)
                     .fontColor(this.selectedSourcesForCurrentKind().length === 0 ? mpPrimaryText(this.isDark) : Color.White)
@@ -3146,7 +3146,7 @@ export struct HarmonyGlobalSearchPage {
                     SymbolGlyph($r('sys.symbol.play_fill'))
                       .fontSize(12)
                       .fontColor([Color.White])
-                    Text(this.isSeriesMediaItem(it) ? '选集播放' : '立即播放')
+                    Text(this.isSeriesMediaItem(it) ? harmonyText(this.locale, this.getUIContext(), '选集播放') : harmonyText(this.locale, this.getUIContext(), '立即播放'))
                       .fontSize(11)
                       .fontWeight(FontWeight.Medium)
                       .fontColor(Color.White)

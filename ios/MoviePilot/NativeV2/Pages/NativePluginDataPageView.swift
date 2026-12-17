@@ -58,7 +58,7 @@ struct NativePluginDataPageView: View {
                       ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
                   )
                   .foregroundStyle(actionIsError ? NativeTheme.warning : NativeTheme.success)
-                  Text(actionFeedback).font(.subheadline).foregroundStyle(.primary)
+                  Text(L10n.text(actionFeedback)).font(.subheadline).foregroundStyle(.primary)
                   Spacer(minLength: 0)
                   Button {
                     self.actionFeedback = nil
@@ -200,7 +200,7 @@ struct NativePluginDataPageView: View {
       isSettingsPresented = true
     } catch {
       actionIsError = true
-      actionFeedback = "无法打开该插件的配置。"
+      actionFeedback = L10n.text("无法打开该插件的配置。")
     }
   }
 
@@ -273,16 +273,16 @@ struct NativePluginDataPageView: View {
       if response.success == false {
         actionIsError = true
         actionFeedback =
-          response.message?.isEmpty == false ? response.message! : "插件动作执行失败。"
+          response.message?.isEmpty == false ? response.message! : L10n.text("插件动作执行失败。")
       } else {
         actionIsError = false
         actionFeedback =
-          response.message?.isEmpty == false ? response.message! : "插件动作已执行。"
+          response.message?.isEmpty == false ? response.message! : L10n.text("插件动作已执行。")
         reloadToken += 1
       }
     } catch {
       actionIsError = true
-      actionFeedback = "插件动作执行失败：\(error.localizedDescription)"
+      actionFeedback = L10n.format("插件动作执行失败：%@", "\(error.localizedDescription)")
     }
   }
 
@@ -343,7 +343,7 @@ struct NativePluginJSONRenderer: View {
     case "vrow", "vcontainer", "vwindow", "vwindowitem", "vtabs", "vtab", "vmenu":
       VStack(alignment: .leading, spacing: 10) {
         if !node.displayText.isEmpty {
-          Text(node.displayText).font(.subheadline).foregroundStyle(.primary)
+          Text(L10n.text(node.displayText)).font(.subheadline).foregroundStyle(.primary)
         }
         ForEach(node.children) { child in AnyView(renderNode(child)) }
       }
@@ -351,7 +351,7 @@ struct NativePluginJSONRenderer: View {
       CinematicPanel(padding: 12) {
         VStack(alignment: .leading, spacing: 8) {
           if !node.displayText.isEmpty {
-            Text(node.displayText).font(.subheadline).foregroundStyle(.primary)
+            Text(L10n.text(node.displayText)).font(.subheadline).foregroundStyle(.primary)
           }
           ForEach(node.children) { child in AnyView(renderNode(child)) }
         }
@@ -400,13 +400,13 @@ struct NativePluginJSONRenderer: View {
       CinematicPanel(padding: 13) {
         VStack(alignment: .leading, spacing: 8) {
           if let title = node.stringProp("title"), !title.isEmpty {
-            Text(title).font(.headline).foregroundStyle(.primary)
+            Text(L10n.text(title)).font(.headline).foregroundStyle(.primary)
           }
           if let subtitle = node.stringProp("subtitle"), !subtitle.isEmpty {
-            Text(subtitle).font(.caption).foregroundStyle(.secondary)
+            Text(L10n.text(subtitle)).font(.caption).foregroundStyle(.secondary)
           }
           if !node.displayText.isEmpty {
-            Text(node.displayText).font(.subheadline).foregroundStyle(.primary)
+            Text(L10n.text(node.displayText)).font(.subheadline).foregroundStyle(.primary)
           }
           ForEach(node.children) { child in AnyView(renderNode(child)) }
         }
@@ -415,25 +415,25 @@ struct NativePluginJSONRenderer: View {
     case "vcarditem":
       VStack(alignment: .leading, spacing: 4) {
         if let title = node.stringProp("title"), !title.isEmpty {
-          Text(title).font(.headline).foregroundStyle(.primary)
+          Text(L10n.text(title)).font(.headline).foregroundStyle(.primary)
         }
         if let subtitle = node.stringProp("subtitle"), !subtitle.isEmpty {
-          Text(subtitle).font(.caption).foregroundStyle(.secondary)
+          Text(L10n.text(subtitle)).font(.caption).foregroundStyle(.secondary)
         }
         ForEach(node.children) { child in AnyView(renderNode(child)) }
       }
     case "vcardtitle":
-      Text(node.combinedText)
+      Text(L10n.text(node.combinedText))
         .font(.headline.weight(.bold))
         .foregroundStyle(.primary)
     case "vcardsubtitle":
-      Text(node.combinedText)
+      Text(L10n.text(node.combinedText))
         .font(.caption.weight(.medium))
         .foregroundStyle(.secondary)
     case "vcardtext":
       VStack(alignment: .leading, spacing: 8) {
         if !node.displayText.isEmpty {
-          Text(node.displayText).font(.subheadline).foregroundStyle(.primary)
+          Text(L10n.text(node.displayText)).font(.subheadline).foregroundStyle(.primary)
         }
         ForEach(node.children) { child in AnyView(renderNode(child)) }
       }
@@ -459,7 +459,7 @@ struct NativePluginJSONRenderer: View {
         }
       }
     case "vlistsubheader":
-      Text(node.combinedText)
+      Text(L10n.text(node.combinedText))
         .font(.caption.weight(.semibold))
         .foregroundStyle(.secondary)
         .padding(.horizontal, 14)
@@ -469,13 +469,13 @@ struct NativePluginJSONRenderer: View {
     case "vlistitem":
       VStack(alignment: .leading, spacing: 4) {
         if let title = node.stringProp("title"), !title.isEmpty {
-          Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(.primary)
+          Text(L10n.text(title)).font(.subheadline.weight(.semibold)).foregroundStyle(.primary)
         }
         if let subtitle = node.stringProp("subtitle"), !subtitle.isEmpty {
-          Text(subtitle).font(.caption).foregroundStyle(.secondary)
+          Text(L10n.text(subtitle)).font(.caption).foregroundStyle(.secondary)
         }
         if !node.displayText.isEmpty {
-          Text(node.displayText).font(.subheadline).foregroundStyle(.primary)
+          Text(L10n.text(node.displayText)).font(.subheadline).foregroundStyle(.primary)
         }
         ForEach(node.children) { child in AnyView(renderNode(child)) }
       }
@@ -483,9 +483,9 @@ struct NativePluginJSONRenderer: View {
       .padding(.vertical, 10)
       .frame(maxWidth: .infinity, alignment: .leading)
     case "vlistitemtitle":
-      Text(node.combinedText).font(.subheadline.weight(.medium)).foregroundStyle(.primary)
+      Text(L10n.text(node.combinedText)).font(.subheadline.weight(.medium)).foregroundStyle(.primary)
     case "vlistitemsubtitle":
-      Text(node.combinedText).font(.caption).foregroundStyle(.secondary)
+      Text(L10n.text(node.combinedText)).font(.caption).foregroundStyle(.secondary)
     case "vprogresslinear":
       progressView(node)
     case "vprogresscircular":
@@ -506,7 +506,7 @@ struct NativePluginJSONRenderer: View {
       }) {
         imageView(img).frame(width: 40, height: 40).clipShape(Circle())
       } else if !node.combinedText.isEmpty {
-        Text(node.combinedText)
+        Text(L10n.text(node.combinedText))
           .font(.caption.bold())
           .foregroundStyle(.primary)
           .frame(width: 36, height: 36)
@@ -520,7 +520,7 @@ struct NativePluginJSONRenderer: View {
       if !node.displayText.isEmpty || !node.children.isEmpty {
         VStack(alignment: .leading, spacing: 6) {
           if !node.displayText.isEmpty {
-            Text(node.displayText).font(.subheadline).foregroundStyle(.primary)
+            Text(L10n.text(node.displayText)).font(.subheadline).foregroundStyle(.primary)
           }
           ForEach(node.children) { child in AnyView(renderNode(child)) }
         }
@@ -540,7 +540,7 @@ struct NativePluginJSONRenderer: View {
       case "small": .caption
       default: .subheadline
       }
-    return Text(text)
+    return Text(L10n.text(text))
       .font(base)
       .underline(tag == "u")
       .italic(tag == "em" || tag == "i")
@@ -550,7 +550,7 @@ struct NativePluginJSONRenderer: View {
   /// 链接保留图片等可视子节点，同时沿用受限的 HTTP(S) 外链动作。
   @ViewBuilder
   private func linkView(_ node: NativePluginJSONNode) -> some View {
-    let label = node.combinedText.isEmpty ? (node.stringProp("href") ?? "打开链接") : node.combinedText
+    let label = node.combinedText.isEmpty ? (node.stringProp("href") ?? L10n.text("打开链接")) : node.combinedText
     if let href = node.stringProp("href"), let url = URL(string: href),
       let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https"
     {
@@ -561,7 +561,7 @@ struct NativePluginJSONRenderer: View {
           richControlContent(node)
         } else {
           HStack(spacing: 4) {
-            Text(label)
+            Text(L10n.text(label))
               .font(.subheadline.weight(.medium))
               .underline()
             Image(systemName: "arrow.up.right")
@@ -574,7 +574,7 @@ struct NativePluginJSONRenderer: View {
     } else if node.children.contains(where: \.containsRichContent) {
       richControlContent(node)
     } else if !label.isEmpty {
-      Text(label).font(.subheadline).foregroundStyle(NativeTheme.brand)
+      Text(L10n.text(label)).font(.subheadline).foregroundStyle(NativeTheme.brand)
     }
   }
 
@@ -600,7 +600,7 @@ struct NativePluginJSONRenderer: View {
     } else if children.contains(where: { $0.component.lowercased() == "vspacer" }) {
       HStack(alignment: .center, spacing: 8) {
         if !node.displayText.isEmpty {
-          Text(node.displayText).font(.subheadline).foregroundStyle(.primary)
+          Text(L10n.text(node.displayText)).font(.subheadline).foregroundStyle(.primary)
         }
         ForEach(children) { child in AnyView(renderNode(child)) }
       }
@@ -616,7 +616,7 @@ struct NativePluginJSONRenderer: View {
       CinematicPanel(padding: 12) {
         VStack(alignment: .leading, spacing: 6) {
           if !node.displayText.isEmpty {
-            Text(node.displayText).font(.subheadline).foregroundStyle(.primary)
+            Text(L10n.text(node.displayText)).font(.subheadline).foregroundStyle(.primary)
           }
           ForEach(children) { child in AnyView(renderNode(child)) }
         }
@@ -643,7 +643,7 @@ struct NativePluginJSONRenderer: View {
         Image(systemName: Self.sfSymbol(forMDI: icon)).font(.caption2)
       }
       if !label.isEmpty {
-        Text(label).lineLimit(1)
+        Text(L10n.text(label)).lineLimit(1)
       }
     }
     .font(.caption.weight(.semibold))
@@ -676,7 +676,7 @@ struct NativePluginJSONRenderer: View {
         Image(systemName: symbol).foregroundStyle(tint)
         VStack(alignment: .leading, spacing: 4) {
           if let title = node.stringProp("title"), !title.isEmpty {
-            Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(.primary)
+            Text(L10n.text(title)).font(.subheadline.weight(.semibold)).foregroundStyle(.primary)
           }
           if !bodyText.isEmpty {
             Text(bodyText).font(.caption).foregroundStyle(.primary)
@@ -708,7 +708,7 @@ struct NativePluginJSONRenderer: View {
     let parsed = node.extractTableCells()
     return CinematicPanel(padding: 0) {
       if parsed.headers.isEmpty && parsed.rows.isEmpty {
-        Text(node.stringProp("no-data-text") ?? "暂无表格数据")
+        Text(node.stringProp("no-data-text") ?? L10n.text("暂无表格数据"))
           .font(.caption)
           .foregroundStyle(.secondary)
           .padding(14)
@@ -718,7 +718,7 @@ struct NativePluginJSONRenderer: View {
             if !parsed.headers.isEmpty {
               HStack(spacing: 12) {
                 ForEach(Array(parsed.headers.enumerated()), id: \.offset) { index, header in
-                  Text(header)
+                  Text(L10n.text(header))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
                     .frame(
@@ -758,7 +758,7 @@ struct NativePluginJSONRenderer: View {
         ForEach(content.children) { child in AnyView(renderNode(child)) }
       }
     } else {
-      Text(cell.text)
+      Text(L10n.text(cell.text))
         .font(.caption)
         .foregroundStyle(.primary)
         .lineLimit(3)
@@ -809,7 +809,7 @@ struct NativePluginJSONRenderer: View {
       .clipShape(RoundedRectangle(cornerRadius: node.imageRadius, style: .continuous))
       .accessibilityHidden(false)
       .accessibilityElement(children: .ignore)
-      .accessibilityLabel(node.stringProp("alt") ?? "图片")
+      .accessibilityLabel(node.stringProp("alt") ?? L10n.text("图片"))
       .accessibilityIdentifier("native-plugin-image-\(node.stringProp("alt") ?? node.id)")
     }
   }
@@ -817,7 +817,7 @@ struct NativePluginJSONRenderer: View {
   /// 按钮动作渲染：支持外链 `href` 与声明式同源 API（完整透传 method 与 params）。
   @ViewBuilder
   private func buttonView(_ node: NativePluginJSONNode) -> some View {
-    let label = node.combinedText.isEmpty ? (node.stringProp("text") ?? "执行") : node.combinedText
+    let label = node.combinedText.isEmpty ? (node.stringProp("text") ?? L10n.text("执行")) : node.combinedText
     let action = node.clickAction
     let hrefURL: URL? = node.stringProp("href").flatMap { raw in
       guard let url = URL(string: raw),
@@ -845,7 +845,7 @@ struct NativePluginJSONRenderer: View {
         if node.children.contains(where: \.containsRichContent) {
           richControlContent(node)
         } else {
-          Text(label)
+          Text(L10n.text(label))
             .font(.caption.weight(.semibold))
             .foregroundStyle(enabled ? tint : .secondary)
             .padding(.horizontal, 12)
@@ -868,7 +868,7 @@ struct NativePluginJSONRenderer: View {
   /// 图片按钮不附加文字按钮的最小尺寸或胶囊装饰，避免拉伸品牌标识。
   private func richControlContent(_ node: NativePluginJSONNode) -> some View {
     VStack(alignment: .leading, spacing: 4) {
-      if !node.displayText.isEmpty { Text(node.displayText) }
+      if !node.displayText.isEmpty { Text(L10n.text(node.displayText)) }
       ForEach(node.children) { child in AnyView(renderNode(child)) }
     }
   }
@@ -957,7 +957,7 @@ struct NativePluginJSONRenderer: View {
         nodes[i + 1].component.lowercased() == "vwindow"
       {
         let titles = current.children.map { tab in
-          tab.combinedText.isEmpty ? (tab.stringProp("text") ?? "标签") : tab.combinedText
+          tab.combinedText.isEmpty ? (tab.stringProp("text") ?? L10n.text("标签")) : tab.combinedText
         }
         let panels = nodes[i + 1].children
         if !titles.isEmpty && !panels.isEmpty {
@@ -1021,7 +1021,7 @@ private struct NativePluginExpansionPanelView: View {
 
   var body: some View {
     let titleNode = node.children.first { $0.component.lowercased() == "vexpansionpaneltitle" }
-    let titleText = titleNode?.combinedText ?? node.stringProp("title") ?? "展开详情"
+    let titleText = titleNode?.combinedText ?? node.stringProp("title") ?? L10n.text("展开详情")
     let bodyNodes: [NativePluginJSONNode] = node.children.flatMap {
       child -> [NativePluginJSONNode] in
       let lower = child.component.lowercased()
@@ -1040,7 +1040,7 @@ private struct NativePluginExpansionPanelView: View {
         }
         .padding(.top, 10)
       } label: {
-        Text(titleText)
+        Text(L10n.text(titleText))
           .font(.subheadline.weight(.semibold))
           .foregroundStyle(.primary)
       }
@@ -1059,12 +1059,12 @@ struct NativePluginApexChartView: View {
     return CinematicPanel(padding: 14) {
       VStack(alignment: .leading, spacing: 12) {
         if !spec.title.isEmpty {
-          Text(spec.title)
+          Text(L10n.text(spec.title))
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(.primary)
         }
         if spec.slices.isEmpty {
-          Text(spec.noDataText)
+          Text(L10n.text(spec.noDataText))
             .font(.caption)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, minHeight: 72)
@@ -1078,7 +1078,7 @@ struct NativePluginApexChartView: View {
                   Circle()
                     .fill(Self.palette[index % Self.palette.count])
                     .frame(width: 8, height: 8)
-                  Text(slice.label)
+                  Text(L10n.text(slice.label))
                     .font(.caption)
                     .foregroundStyle(.primary)
                     .lineLimit(1)
@@ -1097,7 +1097,7 @@ struct NativePluginApexChartView: View {
             ForEach(Array(spec.slices.prefix(10).enumerated()), id: \.offset) { index, slice in
               VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                  Text(slice.label)
+                  Text(L10n.text(slice.label))
                     .font(.caption)
                     .foregroundStyle(.primary)
                     .lineLimit(1)
@@ -1180,7 +1180,7 @@ private struct NativeApexChartSpec {
     let chartType = (chartObj["type"]?.stringValue ?? "bar").lowercased()
     isCircular = ["pie", "donut", "radialbar"].contains(chartType)
     title = options["title"]?.objectValue?["text"]?.stringValue ?? ""
-    noDataText = options["noData"]?.objectValue?["text"]?.stringValue ?? "暂无图表数据"
+    noDataText = options["noData"]?.objectValue?["text"]?.stringValue ?? L10n.text("暂无图表数据")
 
     let labels: [String] =
       (options["labels"]?.arrayValue ?? options["xaxis"]?.objectValue?["categories"]?.arrayValue
@@ -1192,7 +1192,7 @@ private struct NativeApexChartSpec {
       if seriesArray.allSatisfy({ $0.numberValue != nil }) {
         for (idx, item) in seriesArray.enumerated() {
           let val = max(item.numberValue ?? 0, 0)
-          let label = idx < labels.count ? labels[idx] : "项 \(idx + 1)"
+          let label = idx < labels.count ? labels[idx] : L10n.format("项 %@", "\(idx + 1)")
           parsed.append(Slice(label: label, value: val))
         }
       } else if let firstObj = seriesArray.first?.objectValue,
@@ -1200,7 +1200,7 @@ private struct NativeApexChartSpec {
       {
         for (idx, item) in dataArr.enumerated() {
           let val = max(item.numberValue ?? 0, 0)
-          let label = idx < labels.count ? labels[idx] : "项 \(idx + 1)"
+          let label = idx < labels.count ? labels[idx] : L10n.format("项 %@", "\(idx + 1)")
           parsed.append(Slice(label: label, value: val))
         }
       }
@@ -1378,16 +1378,16 @@ struct NativeVuePluginSheet: View {
         }),
       presenting: bridge.confirmation
     ) { confirmation in
-      Button(confirmation.cancelText, role: .cancel) {
+      Button(L10n.text(confirmation.cancelText), role: .cancel) {
         bridge.respondConfirmation(false)
       }
       .disabled(!confirmation.cancelEnabled)
-      Button(confirmation.confirmText, role: confirmation.destructive ? .destructive : nil) {
+      Button(L10n.text(confirmation.confirmText), role: confirmation.destructive ? .destructive : nil) {
         bridge.respondConfirmation(true)
       }
       .disabled(!confirmation.confirmEnabled)
     } message: { confirmation in
-      Text(confirmation.message)
+      Text(L10n.text(confirmation.message))
     }
   }
 
@@ -1409,7 +1409,7 @@ struct NativeVuePluginSheet: View {
                       Button {
                         bridge.invokeAction(id: action.id)
                       } label: {
-                        Label(action.title, systemImage: action.sfSymbol)
+                        Label(L10n.text(action.title), systemImage: action.sfSymbol)
                       }
                       .disabled(!action.enabled)
                     }
@@ -1583,7 +1583,7 @@ struct NativeVuePluginWebContainer: View {
         Image(systemName: "exclamationmark.triangle")
           .font(.title2)
           .foregroundStyle(NativeTheme.warning)
-        Text(message)
+        Text(L10n.text(message))
           .font(.subheadline)
           .foregroundStyle(.primary)
           .multilineTextAlignment(.center)
@@ -1609,12 +1609,12 @@ struct NativeVuePluginWebContainer: View {
       let auth = try session.playbackAuthorization()
       let resourceCookie = try? await session.resolveResourceCookie()
       guard let frontend = await resolveFrontendAddress(api: auth.address) else {
-        loadError = "当前服务器地址没有提供 MoviePilot 网页前端，无法显示该插件界面。请确认前端端口（默认 3000）可以访问。"
+        loadError = L10n.text("当前服务器地址没有提供 MoviePilot 网页前端，无法显示该插件界面。请确认前端端口（默认 3000）可以访问。")
         return
       }
       try Task.checkCancellation()
       guard let targetURL = buildTargetURL(frontend: frontend) else {
-        loadError = "无法构造受控插件页面地址。"
+        loadError = L10n.text("无法构造受控插件页面地址。")
         return
       }
       let authPayload: [String: Any] = [
@@ -1643,7 +1643,7 @@ struct NativeVuePluginWebContainer: View {
       guard let authJSON = String(data: authData, encoding: .utf8),
         let userJSON = String(data: userData, encoding: .utf8)
       else {
-        loadError = "会话初始化失败。"
+        loadError = L10n.text("会话初始化失败。")
         return
       }
       let preferDark: Bool
@@ -1676,7 +1676,7 @@ struct NativeVuePluginWebContainer: View {
     } catch is CancellationError {
       return
     } catch {
-      loadError = "当前登录会话不可用，无法打开插件页面。"
+      loadError = L10n.text("当前登录会话不可用，无法打开插件页面。")
     }
   }
 
@@ -1996,7 +1996,7 @@ final class NativeVuePluginChromeHost: NSObject, WKNavigationDelegate, WKScriptM
   static let messageHandlerName = "mpVuePluginChrome"
 
   /// 只声明本容器真实实现的能力：传输、业务弹窗接管与系统确认框。
-  static let transportScript = """
+  static var transportScript: String { """
     (function () {
       'use strict';
       if (window.top !== window || window.MoviePilotNative) return;
@@ -2033,21 +2033,21 @@ final class NativeVuePluginChromeHost: NSObject, WKNavigationDelegate, WKScriptM
 
       function labelForIcon(icon) {
         if (!icon) return '';
-        if (icon.indexOf('cog') >= 0 || icon.indexOf('tune') >= 0) return '设置';
-        if (icon.indexOf('refresh') >= 0 || icon.indexOf('sync') >= 0 || icon.indexOf('reload') >= 0) return '刷新';
-        if (icon.indexOf('save') >= 0 || icon === 'mdi-check') return '保存';
-        if (icon.indexOf('plus') >= 0 || icon.indexOf('add') >= 0) return '添加';
-        if (icon.indexOf('delete') >= 0 || icon.indexOf('trash') >= 0) return '删除';
-        if (icon.indexOf('history') >= 0 || icon.indexOf('clock') >= 0) return '历史';
-        if (icon.indexOf('undo') >= 0 || icon.indexOf('restore') >= 0) return '重置';
-        if (icon.indexOf('info') >= 0 || icon.indexOf('help') >= 0) return '详情';
+        if (icon.indexOf('cog') >= 0 || icon.indexOf('tune') >= 0) return '\(L10n.text("设置"))';
+        if (icon.indexOf('refresh') >= 0 || icon.indexOf('sync') >= 0 || icon.indexOf('reload') >= 0) return '\(L10n.text("刷新"))';
+        if (icon.indexOf('save') >= 0 || icon === 'mdi-check') return '\(L10n.text("保存"))';
+        if (icon.indexOf('plus') >= 0 || icon.indexOf('add') >= 0) return '\(L10n.text("添加"))';
+        if (icon.indexOf('delete') >= 0 || icon.indexOf('trash') >= 0) return '\(L10n.text("删除"))';
+        if (icon.indexOf('history') >= 0 || icon.indexOf('clock') >= 0) return '\(L10n.text("历史"))';
+        if (icon.indexOf('undo') >= 0 || icon.indexOf('restore') >= 0) return '\(L10n.text("重置"))';
+        if (icon.indexOf('info') >= 0 || icon.indexOf('help') >= 0) return '\(L10n.text("详情"))';
         return '';
       }
 
       function isCloseLike(btn, icon, rawText, aria) {
         return btn.classList.contains('v-dialog-close-btn')
           || icon === 'mdi-close' || icon === 'mdi-close-circle' || icon === 'mdi-close-circle-outline'
-          || rawText === '关闭' || rawText === 'Close' || aria === '关闭' || aria === 'Close';
+          || rawText === '关闭' || rawText === 'Close' || rawText === '\(L10n.text("关闭"))' || aria === '关闭' || aria === 'Close' || aria === '\(L10n.text("关闭"))';
       }
 
       function buttonFacts(btn) {
@@ -2199,6 +2199,7 @@ final class NativeVuePluginChromeHost: NSObject, WKNavigationDelegate, WKScriptM
       };
     })();
     """
+  }
 
   private enum Phase { case waiting, configured, preparing, active, released }
 
@@ -2540,8 +2541,8 @@ final class NativeVuePluginChromeHost: NSObject, WKNavigationDelegate, WKScriptM
       id: id,
       title: (raw["title"] as? String) ?? "MoviePilot",
       message: (raw["message"] as? String) ?? "",
-      confirmText: (raw["confirmText"] as? String) ?? "确认",
-      cancelText: (raw["cancelText"] as? String) ?? "取消",
+      confirmText: (raw["confirmText"] as? String) ?? L10n.text("确认"),
+      cancelText: (raw["cancelText"] as? String) ?? L10n.text("取消"),
       confirmEnabled: (raw["confirmEnabled"] as? Bool) ?? true,
       cancelEnabled: (raw["cancelEnabled"] as? Bool) ?? true,
       destructive: (raw["destructive"] as? Bool) ?? false)
@@ -2569,7 +2570,7 @@ final class NativeVuePluginChromeHost: NSObject, WKNavigationDelegate, WKScriptM
   private func handleAuthenticationRequired() {
     fallbackTask?.cancel()
     isLoading = false
-    sheetBridge?.failureMessage = "登录状态已失效，请重新登录 App 后再打开插件。"
+    sheetBridge?.failureMessage = L10n.text("登录状态已失效，请重新登录 App 后再打开插件。")
   }
 
   private func resetPresentationState() {
@@ -2723,7 +2724,7 @@ final class NativeVuePluginChromeHost: NSObject, WKNavigationDelegate, WKScriptM
     if sheetBridge != nil, sheetBridge?.isReady != true {
       fallbackTask?.cancel()
       isLoading = false
-      sheetBridge?.failureMessage = "无法连接插件页面，请检查服务器连接后重试。"
+      sheetBridge?.failureMessage = L10n.text("无法连接插件页面，请检查服务器连接后重试。")
     } else {
       isLoading = false
     }
@@ -3108,7 +3109,7 @@ struct NativePluginJSONNode: Identifiable, Sendable {
   private static func formatCell(_ value: JSONValue?) -> String {
     guard let value else { return "" }
     if let s = value.stringValue { return s }
-    if let b = value.boolValue { return b ? "是" : "否" }
+    if let b = value.boolValue { return b ? L10n.text("是") : L10n.text("否") }
     if let n = value.numberValue {
       return n.rounded() == n ? String(Int64(n)) : String(format: "%.2f", n)
     }

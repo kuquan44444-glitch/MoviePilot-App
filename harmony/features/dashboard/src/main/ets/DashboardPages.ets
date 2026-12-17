@@ -21,7 +21,8 @@ import {
   MpRuleTestResult,
   MpRemoteImage,
   formatByteSize,
-  formatSpeed
+  formatSpeed,
+  moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import {
   CinematicPanel,
@@ -108,11 +109,11 @@ const WORD_CATEGORIES: WordCategoryDef[] = [
     settingKey: 'CustomIdentifiers',
     title: '自定义识别词',
     description: '添加规则对种子名或文件名进行预处理，以校正媒体识别结果。',
-    placeholder: '每行输入一组识别规则',
-    inlineHint: '支持正则表达式，特殊字符需要 \\ 转义，一行为一组',
-    exampleTitle: '支持的配置格式（注意空格）：',
-    examples: '屏蔽词\n被替换词 => 替换词\n前定位词 <> 后定位词 >> 集偏移量（EP）\n被替换词 => 替换词 && 前定位词 <> 后定位词 >> 集偏移量（EP）',
-    guideNote: '替换词支持 {[tmdbid/doubanid/bangumiid/anilistid=xxx;type=movie/tv;g=xxx;s=xxx;e=xxx]} 直接指定媒体 ID 识别。'
+    placeholder: moviePilotCoreText('每行输入一组识别规则'),
+    inlineHint: moviePilotCoreText('支持正则表达式，特殊字符需要 \\ 转义，一行为一组'),
+    exampleTitle: moviePilotCoreText('支持的配置格式（注意空格）：'),
+    examples: moviePilotCoreText('屏蔽词\n被替换词 => 替换词\n前定位词 <> 后定位词 >> 集偏移量（EP）\n被替换词 => 替换词 && 前定位词 <> 后定位词 >> 集偏移量（EP）'),
+    guideNote: moviePilotCoreText('替换词支持 {[tmdbid/doubanid/bangumiid/anilistid=xxx;type=movie/tv;g=xxx;s=xxx;e=xxx]} 直接指定媒体 ID 识别。')
   },
   {
     id: 'release_groups',
@@ -120,11 +121,11 @@ const WORD_CATEGORIES: WordCategoryDef[] = [
     settingKey: 'CustomReleaseGroups',
     title: '自定义制作组 / 字幕组',
     description: '添加系统无法自动识别的制作组或字幕组名称，方便过滤与重命名。',
-    placeholder: '每行输入一个制作组或字幕组名称',
-    inlineHint: '支持正则表达式，特殊字符需要 \\ 转义，一行代表一个制作组/字幕组',
-    exampleTitle: '配置示例：',
+    placeholder: moviePilotCoreText('每行输入一个制作组或字幕组名称'),
+    inlineHint: moviePilotCoreText('支持正则表达式，特殊字符需要 \\ 转义，一行代表一个制作组/字幕组'),
+    exampleTitle: moviePilotCoreText('配置示例：'),
     examples: 'ANi\nLoliHouse\nKitaujiSub\nNekomoe\\s*kissaten',
-    guideNote: '匹配成功后将作为资源制作组字段写入元数据，并可用于优先级规则组过滤。'
+    guideNote: moviePilotCoreText('匹配成功后将作为资源制作组字段写入元数据，并可用于优先级规则组过滤。')
   },
   {
     id: 'placeholders',
@@ -132,11 +133,11 @@ const WORD_CATEGORIES: WordCategoryDef[] = [
     settingKey: 'Customization',
     title: '自定义占位符',
     description: '提取文件名中的特定关键词，整理重命名时通过 {{customization}} 引用。',
-    placeholder: '每行输入一个待提取占位符关键词或正则',
-    inlineHint: '多个规则换行分隔，匹配内容将按顺序拼接写入自定义占位符',
-    exampleTitle: '配置示例：',
-    examples: '简繁内封\n杜比视界\n60fps\n高码版',
-    guideNote: '在媒体库重命名模板中使用 {{customization}} 即可自动输出命中的自定义标签。'
+    placeholder: moviePilotCoreText('每行输入一个待提取占位符关键词或正则'),
+    inlineHint: moviePilotCoreText('多个规则换行分隔，匹配内容将按顺序拼接写入自定义占位符'),
+    exampleTitle: moviePilotCoreText('配置示例：'),
+    examples: moviePilotCoreText('简繁内封\n杜比视界\n60fps\n高码版'),
+    guideNote: moviePilotCoreText('在媒体库重命名模板中使用 {{customization}} 即可自动输出命中的自定义标签。')
   },
   {
     id: 'block_words',
@@ -144,11 +145,11 @@ const WORD_CATEGORIES: WordCategoryDef[] = [
     settingKey: 'TransferExcludeWords',
     title: '整理屏蔽词',
     description: '命中以下关键词的目录或文件将在自动/手动整理时直接跳过，避免误入库。',
-    placeholder: '每行输入一个屏蔽关键词或正则',
-    inlineHint: '支持正则表达式，命中路径或文件名任意片段即跳过整理',
-    exampleTitle: '配置示例：',
-    examples: 'Sample\nTrailer\n花絮\n特典|SP\\d+',
-    guideNote: '适合过滤预告片、样片、宣传片及无需刮削入库的附带特典文件。'
+    placeholder: moviePilotCoreText('每行输入一个屏蔽关键词或正则'),
+    inlineHint: moviePilotCoreText('支持正则表达式，命中路径或文件名任意片段即跳过整理'),
+    exampleTitle: moviePilotCoreText('配置示例：'),
+    examples: moviePilotCoreText('Sample\nTrailer\n花絮\n特典|SP\\d+'),
+    guideNote: moviePilotCoreText('适合过滤预告片、样片、宣传片及无需刮削入库的附带特典文件。')
   },
   {
     id: 'episode_rules',
@@ -156,11 +157,11 @@ const WORD_CATEGORIES: WordCategoryDef[] = [
     settingKey: 'CustomEpisodeRules',
     title: '自定义剧集识别规则',
     description: '针对非标准命名的剧集补充季集提取规则，提升连载动画与综艺识别准确率。',
-    placeholder: '每行输入一条剧集识别正则（含命名分组）',
-    inlineHint: '支持正则表达式，可通过分组捕获季数与集数编号',
-    exampleTitle: '配置示例：',
-    examples: '第(?P<ep>\\d{1,3})话\n\\[(?P<ep>\\d{2,3})\\]\nVol\\.(?P<season>\\d+)\\s*#(?P<ep>\\d+)',
-    guideNote: '仅在内置解析无法提取集数时按顺序补充匹配，不影响常规 S01E01 命名。'
+    placeholder: moviePilotCoreText('每行输入一条剧集识别正则（含命名分组）'),
+    inlineHint: moviePilotCoreText('支持正则表达式，可通过分组捕获季数与集数编号'),
+    exampleTitle: moviePilotCoreText('配置示例：'),
+    examples: moviePilotCoreText('第(?P<ep>\\d{1,3})话\n\\[(?P<ep>\\d{2,3})\\]\nVol\\.(?P<season>\\d+)\\s*#(?P<ep>\\d+)'),
+    guideNote: moviePilotCoreText('仅在内置解析无法提取集数时按顺序补充匹配，不影响常规 S01E01 命名。')
   }
 ];
 
@@ -565,10 +566,10 @@ export struct HarmonyDashboardPage {
     this.sendingReply = false;
     if (ok) {
       this.replyText = '';
-      this.msgFeedback = '已发送交互消息';
+      this.msgFeedback = harmonyText(this.locale, this.getUIContext(), '已发送交互消息');
       await this.loadMessages(true);
     } else {
-      this.msgFeedback = '发送消息失败，请稍后重试';
+      this.msgFeedback = harmonyText(this.locale, this.getUIContext(), '发送消息失败，请稍后重试');
     }
   }
 
@@ -754,11 +755,11 @@ export struct HarmonyDashboardPage {
 
           Row({ space: 6 }) {
             NativeAdaptiveBadge({
-              text: this.isSuperuser ? '超级管理员' : '普通成员',
+              text: this.isSuperuser ? harmonyText(this.locale, this.getUIContext(), '超级管理员') : harmonyText(this.locale, this.getUIContext(), '普通成员'),
               tintHex: this.accentHex
             })
             NativeAdaptiveBadge({
-              text: this.userLevel >= 2 ? '已认证' : '未认证',
+              text: this.userLevel >= 2 ? harmonyText(this.locale, this.getUIContext(), '已认证') : harmonyText(this.locale, this.getUIContext(), '未认证'),
               tintHex: this.userLevel >= 2 ? '#34C759' : '#F29B38'
             })
             if (this.community.earnedCount > 0) {
@@ -867,7 +868,7 @@ export struct HarmonyDashboardPage {
       HarmonySheetHeader({
         title: harmonyText(this.locale, this.getUIContext(), '消息中心'),
         cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
-        actionText: this.loadingMessages ? '加载中' : '刷新',
+        actionText: this.loadingMessages ? harmonyText(this.locale, this.getUIContext(), '加载中') : harmonyText(this.locale, this.getUIContext(), '刷新'),
         actionEnabled: !this.loadingMessages,
         onCancel: () => { this.showMessagesSheet = false; },
         onAction: () => { this.loadMessages(true); }
@@ -881,7 +882,7 @@ export struct HarmonyDashboardPage {
       })
 
       if (this.msgFeedback.length > 0) {
-        Text(this.msgFeedback).fontSize(11.5).fontColor('#34C759').width('100%')
+        Text(harmonyText(this.locale, this.getUIContext(), this.msgFeedback)).fontSize(11.5).fontColor('#34C759').width('100%')
       }
 
       Scroll() {
@@ -895,8 +896,8 @@ export struct HarmonyDashboardPage {
               bottomPadding: 8
             })
           } else if (this.filteredMessages().length === 0) {
-            Text(this.failedMessagePage === 1 ? '暂时无法载入消息中心' :
-              this.messagesHaveMore ? '已载入的消息中暂无匹配' : '暂无通知消息')
+            Text(this.failedMessagePage === 1 ? harmonyText(this.locale, this.getUIContext(), '暂时无法载入消息中心') :
+              this.messagesHaveMore ? harmonyText(this.locale, this.getUIContext(), '已载入的消息中暂无匹配') : harmonyText(this.locale, this.getUIContext(), '暂无通知消息'))
               .fontSize(13).fontColor(mpSecondaryText(this.isDark)).margin({ top: 24 })
           } else {
             ForEach(this.filteredMessages(), (msg: MpMessageItem) => {
@@ -929,8 +930,8 @@ export struct HarmonyDashboardPage {
           if (this.loadingMoreMessages) {
             LoadingProgress().width(24).height(24).color(this.accentHex)
           } else if (!this.loadingMessages && (this.messagesHaveMore || this.failedMessagePage > 0)) {
-            Button(this.failedMessagePage === 1 ? '刷新失败，重试' :
-              this.failedMessagePage > 1 ? '读取失败，重试' : '查看更早消息')
+            Button(this.failedMessagePage === 1 ? harmonyText(this.locale, this.getUIContext(), '刷新失败，重试') :
+              this.failedMessagePage > 1 ? harmonyText(this.locale, this.getUIContext(), '读取失败，重试') : harmonyText(this.locale, this.getUIContext(), '查看更早消息'))
               .backgroundColor(HarmonyThemeColors.chipFill(this.isDark))
               .fontColor(mpPrimaryText(this.isDark))
               .onClick(() => { this.loadMessages(this.failedMessagePage === 1); })
@@ -951,7 +952,7 @@ export struct HarmonyDashboardPage {
           .onChange((v: string) => { this.replyText = v; })
           .onSubmit(() => { this.handleSendReply(); })
 
-        Button(this.sendingReply ? '发送中' : '发送')
+        Button(this.sendingReply ? harmonyText(this.locale, this.getUIContext(), '发送中') : harmonyText(this.locale, this.getUIContext(), '发送'))
           .height(42)
           .padding({ left: 16, right: 16 })
           .borderRadius(21)
@@ -1112,7 +1113,7 @@ export struct HarmonyDashboardPage {
         }
 
         if (this.medalFeedback.length > 0) {
-          Text(this.medalFeedback).fontSize(12).fontColor('#34C759').width('100%')
+          Text(harmonyText(this.locale, this.getUIContext(), this.medalFeedback)).fontSize(12).fontColor('#34C759').width('100%')
         }
 
         if (this.isMedalShortLandscape()) {
@@ -1189,7 +1190,7 @@ export struct HarmonyDashboardPage {
     Column({ space: 4 }) {
       Text(arrow + (value === undefined ? '—' : formatSpeed(value)))
         .fontSize(15).fontWeight(FontWeight.Bold).fontColor(color).maxLines(1).minFontSize(11).maxFontSize(15)
-      Text(label).fontSize(11).fontColor(mpSecondaryText(this.isDark))
+      Text(harmonyText(this.locale, this.getUIContext(), label)).fontSize(11).fontColor(mpSecondaryText(this.isDark))
       if (status.length > 0) { Text(status).fontSize(10).fontColor('#F29B38') }
     }
     .layoutWeight(1).padding(12).borderRadius(14).backgroundColor(HarmonyThemeColors.chipFill(this.isDark)).alignItems(HorizontalAlign.Start)
@@ -1214,7 +1215,7 @@ export struct HarmonyDashboardPage {
                   .backgroundColor(HarmonyAppearanceStore.withAlpha('#F29B38', this.isDark ? '26' : '18'))
                 }.width('100%')
                 Text(harmonyText(this.locale, this.getUIContext(), '电影')).fontSize(12).fontColor(mpSecondaryText(this.isDark))
-                NativeAdaptiveBadge({ text: this.monthlyBadgeText(this.stats.movieMonthly, '电影库'), tintHex: '#F29B38' })
+                NativeAdaptiveBadge({ text: this.monthlyBadgeText(this.stats.movieMonthly, harmonyText(this.locale, this.getUIContext(), '电影库')), tintHex: '#F29B38' })
               }.alignItems(HorizontalAlign.Start)
             }
           }
@@ -1230,7 +1231,7 @@ export struct HarmonyDashboardPage {
                   .backgroundColor(HarmonyAppearanceStore.withAlpha(this.accentHex, this.isDark ? '26' : '18'))
                 }.width('100%')
                 Text(harmonyText(this.locale, this.getUIContext(), '剧集')).fontSize(12).fontColor(mpSecondaryText(this.isDark))
-                NativeAdaptiveBadge({ text: this.monthlyBadgeText(this.stats.tvMonthly, '自动追更'), tintHex: this.accentHex })
+                NativeAdaptiveBadge({ text: this.monthlyBadgeText(this.stats.tvMonthly, harmonyText(this.locale, this.getUIContext(), '自动追更')), tintHex: this.accentHex })
               }.alignItems(HorizontalAlign.Start)
             }
           }
@@ -1246,7 +1247,7 @@ export struct HarmonyDashboardPage {
                   .backgroundColor(HarmonyAppearanceStore.withAlpha('#26B8A8', this.isDark ? '26' : '18'))
                 }.width('100%')
                 Text(harmonyText(this.locale, this.getUIContext(), '剧集单集')).fontSize(12).fontColor(mpSecondaryText(this.isDark))
-                NativeAdaptiveBadge({ text: this.monthlyBadgeText(this.stats.episodeMonthly, '已刮削'), tintHex: '#26B8A8' })
+                NativeAdaptiveBadge({ text: this.monthlyBadgeText(this.stats.episodeMonthly, harmonyText(this.locale, this.getUIContext(), '已刮削')), tintHex: '#26B8A8' })
               }.alignItems(HorizontalAlign.Start)
             }
           }
@@ -1264,7 +1265,7 @@ export struct HarmonyDashboardPage {
                   }.width('100%')
                   Text(harmonyText(this.locale, this.getUIContext(), '音乐')).fontSize(12).fontColor(mpSecondaryText(this.isDark))
                   if ((this.stats.musicCount ?? 0) > 0 || (this.stats.musicMonthly ?? 0) > 0) {
-                    NativeAdaptiveBadge({ text: this.monthlyBadgeText(this.stats.musicMonthly, '音乐库'), tintHex: '#EE6896' })
+                    NativeAdaptiveBadge({ text: this.monthlyBadgeText(this.stats.musicMonthly, harmonyText(this.locale, this.getUIContext(), '音乐库')), tintHex: '#EE6896' })
                   } else {
                     Text(harmonyText(this.locale, this.getUIContext(), '暂无曲目')).fontSize(11).fontColor(mpSecondaryText(this.isDark)).padding({ top: 3, bottom: 3 })
                   }
@@ -1351,7 +1352,7 @@ export struct HarmonyDashboardPage {
         Row() {
           Text(harmonyText(this.locale, this.getUIContext(), '最近入库')).fontSize(18).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
           Blank()
-          Text(this.visibleRecentImports().length === 0 ? '暂无记录' : `${this.visibleRecentImports().length} 条`)
+          Text(this.visibleRecentImports().length === 0 ? harmonyText(this.locale, this.getUIContext(), '暂无记录') : harmonyText(this.locale, this.getUIContext(), '%@ 条', this.visibleRecentImports().length))
             .fontSize(12.5)
             .fontColor(mpSecondaryText(this.isDark))
         }.width('100%')
@@ -1416,7 +1417,7 @@ export struct HarmonyDashboardPage {
                   .layoutWeight(1)
 
                   NativeAdaptiveBadge({
-                    text: it.status ? '已入库' : '失败',
+                    text: it.status ? harmonyText(this.locale, this.getUIContext(), '已入库') : harmonyText(this.locale, this.getUIContext(), '失败'),
                     tintHex: it.status ? '#34C759' : '#FF453A'
                   })
 
@@ -1513,7 +1514,7 @@ export struct HarmonyDashboardPage {
 
                     Column({ space: 4 }) {
                       Row({ space: 6 }) {
-                        Text((svc.nameI18n && svc.nameI18n.length > 0) ? svc.nameI18n : (svc.name || '后台服务'))
+                        Text((svc.nameI18n && svc.nameI18n.length > 0) ? svc.nameI18n : (svc.name || moviePilotCoreText('后台服务')))
                           .fontSize(14)
                           .fontWeight(FontWeight.Medium)
                           .fontColor(mpPrimaryText(this.isDark))
@@ -1530,8 +1531,8 @@ export struct HarmonyDashboardPage {
 
                       Text(
                         svc.isRunning && (svc.progressTextI18n || svc.progressText)
-                          ? (svc.progressTextI18n || svc.progressText || '运行中')
-                          : (svc.nextRunI18n || svc.nextRun || svc.statusI18n || svc.status || '等待执行')
+                          ? (svc.progressTextI18n || svc.progressText || moviePilotCoreText('运行中'))
+                          : (svc.nextRunI18n || svc.nextRun || svc.statusI18n || svc.status || moviePilotCoreText('等待执行'))
                       )
                         .fontSize(12)
                         .fontColor(svc.isRunning ? '#34C759' : mpSecondaryText(this.isDark))
@@ -1563,7 +1564,7 @@ export struct HarmonyDashboardPage {
               if (this.schedulers.length > 4) {
                 HarmonyFormDivider({ indent: 14 })
                 Row({ space: 6 }) {
-                  Text(this.schedulersExpanded ? '收起' : `展开全部 ${this.schedulers.length} 项`)
+                  Text(this.schedulersExpanded ? harmonyText(this.locale, this.getUIContext(), '收起') : harmonyText(this.locale, this.getUIContext(), '展开全部 %@ 项', this.schedulers.length))
                     .fontSize(13)
                     .fontWeight(FontWeight.Medium)
                     .fontColor(this.accentHex)
@@ -1828,7 +1829,7 @@ export struct HarmonyDiagnosticsPage {
     if (this.initialSection === 'words') { return harmonyText(this.locale, this.getUIContext(), '词表'); }
     if (this.initialSection === 'recognize') { return harmonyText(this.locale, this.getUIContext(), '识别和规则'); }
     if (this.initialSection === 'network') { return harmonyText(this.locale, this.getUIContext(), '网络测试'); }
-    return (this.loading && this.schedulers.length === 0) ? '定时服务' : `定时服务 (${this.schedulers.length})`;
+    return (this.loading && this.schedulers.length === 0) ? moviePilotCoreText('定时服务') : moviePilotCoreText('定时服务 (%@)', this.schedulers.length);
   }
 
   private activeWordCategory(): WordCategoryDef {
@@ -1868,7 +1869,7 @@ export struct HarmonyDiagnosticsPage {
         this.schedulers = await repo.fetchSchedulers();
       }
     } catch {
-      this.notice = '加载数据失败，请检查服务端连接';
+      this.notice = harmonyText(this.locale, this.getUIContext(), '加载数据失败，请检查服务端连接');
       this.noticeIsError = true;
     }
     this.loading = false;
@@ -1894,7 +1895,7 @@ export struct HarmonyDiagnosticsPage {
           isTesting: false
         }));
       } catch {
-        this.notice = '暂时无法载入网络测试目标';
+        this.notice = harmonyText(this.locale, this.getUIContext(), '暂时无法载入网络测试目标');
         this.noticeIsError = true;
       }
       this.loading = false;
@@ -2012,7 +2013,7 @@ export struct HarmonyDiagnosticsPage {
       }
     } catch {
       this.loading = false;
-      this.notice = '无法获取系统模块清单，请确认管理员权限与服务状态';
+      this.notice = harmonyText(this.locale, this.getUIContext(), '无法获取系统模块清单，请确认管理员权限与服务状态');
       this.noticeIsError = true;
     }
     this.isCheckingHealth = false;
@@ -2072,7 +2073,7 @@ export struct HarmonyDiagnosticsPage {
       this.logEntries = parseHarmonyStructuredLogs(chronologicalLines).reverse();
     } catch {
       if (!silent) {
-        this.notice = '无法读取实时日志，请确认管理员权限与日志文件状态';
+        this.notice = harmonyText(this.locale, this.getUIContext(), '无法读取实时日志，请确认管理员权限与日志文件状态');
         this.noticeIsError = true;
       }
     }
@@ -2115,7 +2116,7 @@ export struct HarmonyDiagnosticsPage {
     const subtitle = this.recSubtitle.trim();
     if (title.length === 0 || this.recognizing) { return; }
     if (this.testModeIdx === 1 && this.selectedRuleGroup.trim().length === 0) {
-      this.testErrorMessage = '请先选择一个优先级规则组';
+      this.testErrorMessage = harmonyText(this.locale, this.getUIContext(), '请先选择一个优先级规则组');
       return;
     }
     this.recognizing = true;
@@ -2128,7 +2129,7 @@ export struct HarmonyDiagnosticsPage {
         if (res) {
           this.recResult = res;
         } else {
-          this.testErrorMessage = '名称识别请求失败，请检查标题与服务连接状态';
+          this.testErrorMessage = harmonyText(this.locale, this.getUIContext(), '名称识别请求失败，请检查标题与服务连接状态');
         }
       } else {
         const ruleRes = await repo.testFilterRule(title, this.selectedRuleGroup, subtitle);
@@ -2136,11 +2137,11 @@ export struct HarmonyDiagnosticsPage {
         if (ruleRes) {
           this.ruleTestResult = ruleRes;
         } else {
-          this.testErrorMessage = '过滤规则测试请求失败，请检查规则组与服务连接状态';
+          this.testErrorMessage = harmonyText(this.locale, this.getUIContext(), '过滤规则测试请求失败，请检查规则组与服务连接状态');
         }
       }
     } catch {
-      this.testErrorMessage = '测试请求失败或超时，请检查标题与服务连接状态';
+      this.testErrorMessage = harmonyText(this.locale, this.getUIContext(), '测试请求失败或超时，请检查标题与服务连接状态');
     }
     this.recognizing = false;
   }
@@ -2179,7 +2180,7 @@ export struct HarmonyDiagnosticsPage {
     const ok = await MoviePilotRepository.shared().saveSystemSettingText(cat.settingKey, this.wordContent, true);
     this.savingWords = false;
     this.noticeIsError = !ok;
-    this.notice = ok ? `已保存「${cat.label}」（共 ${this.wordLineCount()} 条）` : '保存失败，请检查后端状态';
+    this.notice = ok ? harmonyText(this.locale, this.getUIContext(), '已保存「%@」（共 %@ 条）', cat.label, this.wordLineCount()) : harmonyText(this.locale, this.getUIContext(), '保存失败，请检查后端状态');
   }
 
   @Builder
@@ -2208,10 +2209,10 @@ export struct HarmonyDiagnosticsPage {
                     .fontColor(mpPrimaryText(this.isDark))
                   Text(
                     this.isCheckingHealth
-                      ? `正在逐项检测模块 (${Math.round(this.healthProgress * 100)}%)…`
+                      ? harmonyText(this.locale, this.getUIContext(), '正在逐项检测模块 (%@%%)…', Math.round(this.healthProgress * 100))
                       : (this.healthModules.length > 0
-                        ? `已完成 ${this.healthModules.length} 个核心模块检测`
-                        : '点击检测全部核心运行模块')
+                        ? moviePilotCoreText('已完成 %@ 个核心模块检测', this.healthModules.length)
+                        : moviePilotCoreText('点击检测全部核心运行模块'))
                   )
                     .fontSize(12)
                     .fontColor(mpSecondaryText(this.isDark))
@@ -2219,7 +2220,7 @@ export struct HarmonyDiagnosticsPage {
                 .alignItems(HorizontalAlign.Start)
                 .layoutWeight(1)
 
-                Button(this.isCheckingHealth ? '检测中' : '重新检测')
+                Button(this.isCheckingHealth ? harmonyText(this.locale, this.getUIContext(), '检测中') : harmonyText(this.locale, this.getUIContext(), '重新检测'))
                   .height(32)
                   .padding({ left: 12, right: 12 })
                   .borderRadius(16)
@@ -2334,10 +2335,10 @@ export struct HarmonyDiagnosticsPage {
 
           HarmonyPillTabBar({
             tabs: [
-              `全部 (${this.healthModules.length})`,
-              `异常 (${this.healthCountByState('failed')})`,
-              `正常 (${this.healthCountByState('ok')})`,
-              `未启用 (${this.healthCountByState('disabled')})`
+              harmonyText(this.locale, this.getUIContext(), '全部 (%@)', this.healthModules.length),
+              harmonyText(this.locale, this.getUIContext(), '异常 (%@)', this.healthCountByState('failed')),
+              harmonyText(this.locale, this.getUIContext(), '正常 (%@)', this.healthCountByState('ok')),
+              harmonyText(this.locale, this.getUIContext(), '未启用 (%@)', this.healthCountByState('disabled'))
             ],
             selectedIndex: this.healthFilterIdx,
             scrollable: true,
@@ -2356,8 +2357,8 @@ export struct HarmonyDiagnosticsPage {
             CinematicPanel({ panelPadding: 20, cornerRadius: 18 }) {
               Text(
                 this.healthModules.length === 0
-                  ? '暂无可检测的系统模块'
-                  : `当前「${HEALTH_STATUS_FILTERS[this.healthFilterIdx] ?? '全部'}」分类下暂无模块`
+                  ? harmonyText(this.locale, this.getUIContext(), '暂无可检测的系统模块')
+                  : harmonyText(this.locale, this.getUIContext(), '当前「%@」分类下暂无模块', HEALTH_STATUS_FILTERS[this.healthFilterIdx] ?? '全部')
               )
                 .fontSize(13.5)
                 .fontColor(mpSecondaryText(this.isDark))
@@ -2421,8 +2422,8 @@ export struct HarmonyDiagnosticsPage {
 
                       NativeAdaptiveBadge({
                         text: row.isTesting
-                          ? '检测中'
-                          : (row.state === 'ok' ? '正常' : (row.state === 'failed' ? '异常' : (row.state === 'disabled' ? '未启用' : '待测'))),
+                          ? harmonyText(this.locale, this.getUIContext(), '检测中')
+                          : (row.state === 'ok' ? '正常' : (row.state === 'failed' ? '异常' : (row.state === 'disabled' ? moviePilotCoreText('未启用') : '待测'))),
                         tintHex: row.isTesting
                           ? this.accentHex
                           : (row.state === 'ok' ? '#34C759' : (row.state === 'failed' ? '#E84855' : '#8E99A8'))
@@ -2490,7 +2491,7 @@ export struct HarmonyDiagnosticsPage {
               .height(7)
               .borderRadius(3.5)
               .backgroundColor(this.logFollowing ? '#34C759' : mpSecondaryText(this.isDark))
-            Text(this.logFollowing ? '跟随中' : '已暂停')
+            Text(this.logFollowing ? harmonyText(this.locale, this.getUIContext(), '跟随中') : harmonyText(this.locale, this.getUIContext(), '已暂停'))
               .fontSize(12)
               .fontWeight(FontWeight.Medium)
               .fontColor(this.logFollowing ? '#34C759' : mpSecondaryText(this.isDark))
@@ -2559,7 +2560,7 @@ export struct HarmonyDiagnosticsPage {
         Column({ space: 8 }) {
           if (this.loading && this.logEntries.length === 0) {
             CinematicPanel({ panelPadding: 14, cornerRadius: 16 }) {
-              HarmonySkeletonHost({ loadingLabel: '正在读取实时运行日志' }) {
+              HarmonySkeletonHost({ loadingLabel: harmonyText(this.locale, this.getUIContext(), '正在读取实时运行日志') }) {
                 Column({ space: 9 }) {
                   ForEach([92, 76, 88, 64, 94, 72, 84, 58], (pct: number, idx: number) => {
                     HarmonySkeletonBlock({
@@ -2794,8 +2795,8 @@ export struct HarmonyDiagnosticsPage {
           }
 
           Button(this.recognizing
-            ? (this.testModeIdx === 0 ? '识别中…' : '测试中…')
-            : (this.testModeIdx === 0 ? '开始名称识别' : '开始规则测试'))
+            ? (this.testModeIdx === 0 ? moviePilotCoreText('识别中…') : moviePilotCoreText('测试中…'))
+            : (this.testModeIdx === 0 ? moviePilotCoreText('开始名称识别') : moviePilotCoreText('开始规则测试')))
             .width('100%')
             .height(44)
             .borderRadius(22)
@@ -2812,7 +2813,7 @@ export struct HarmonyDiagnosticsPage {
 
           if (this.testErrorMessage.length > 0) {
             CinematicPanel({ panelPadding: 13, cornerRadius: 16 }) {
-              Text(this.testErrorMessage)
+              Text(harmonyText(this.locale, this.getUIContext(), this.testErrorMessage))
                 .fontSize(13)
                 .fontColor('#E84855')
                 .width('100%')
@@ -2820,7 +2821,7 @@ export struct HarmonyDiagnosticsPage {
           }
 
           if (this.recognizing) {
-            HarmonySkeletonHost({ loadingLabel: '正在执行在线识别与解析' }) {
+            HarmonySkeletonHost({ loadingLabel: harmonyText(this.locale, this.getUIContext(), '正在执行在线识别与解析') }) {
               CinematicPanel({ panelPadding: 16, cornerRadius: 20 }) {
                 Row({ space: 12 }) {
                   HarmonySkeletonBlock({ blockWidth: 78, blockHeight: 112, cornerRadius: 11, shimmerSweep: true })
@@ -2874,7 +2875,7 @@ export struct HarmonyDiagnosticsPage {
               SymbolGlyph($r(result.matched ? 'sys.symbol.checkmark_circle_fill' : 'sys.symbol.magnifyingglass'))
                 .fontSize(17)
                 .fontColor([result.matched ? '#34C759' : '#F29B38'])
-              Text(result.headline || result.title || '未识别到匹配媒体')
+              Text(result.headline || result.title || harmonyText(this.locale, this.getUIContext(), '未识别到匹配媒体'))
                 .fontSize(16)
                 .fontWeight(FontWeight.Bold)
                 .fontColor(mpPrimaryText(this.isDark))
@@ -3003,7 +3004,7 @@ export struct HarmonyDiagnosticsPage {
           ))
 
           Column({ space: 2 }) {
-            Text(result.matched ? '命中优先级过滤规则' : '未命中过滤规则')
+            Text(result.matched ? harmonyText(this.locale, this.getUIContext(), '命中优先级过滤规则') : harmonyText(this.locale, this.getUIContext(), '未命中过滤规则'))
               .fontSize(15.5)
               .fontWeight(FontWeight.Bold)
               .fontColor(mpPrimaryText(this.isDark))
@@ -3051,7 +3052,7 @@ export struct HarmonyDiagnosticsPage {
       if (this.initialSection === 'words') {
         NativeBackHeader({
           title: harmonyText(this.locale, this.getUIContext(), '词表'),
-          trailingText: this.savingWords ? '保存中' : '保存',
+          trailingText: this.savingWords ? harmonyText(this.locale, this.getUIContext(), '保存中') : harmonyText(this.locale, this.getUIContext(), '保存'),
           trailingPrimary: true,
           onBack: () => this.onBack(),
           onTrailingClick: () => this.saveWords()
@@ -3060,14 +3061,14 @@ export struct HarmonyDiagnosticsPage {
         NativeBackHeader({
           title: this.pageTitle(),
           trailingSymbol: this.initialSection === 'recognize' ? '' : 'sys.symbol.arrow_clockwise',
-          trailingAccessibility: '刷新',
+          trailingAccessibility: harmonyText(this.locale, this.getUIContext(), '刷新'),
           onBack: () => this.onBack(),
           onTrailingClick: () => this.loadCurrentSection()
         })
       }
 
       if (this.notice.length > 0) {
-        Text(this.notice)
+        Text(harmonyText(this.locale, this.getUIContext(), this.notice))
           .fontSize(12)
           .fontColor(this.noticeIsError ? '#E84855' : '#34C759')
           .padding({ left: 16, right: 16 })
@@ -3098,7 +3099,7 @@ export struct HarmonyDiagnosticsPage {
                         .fontColor(mpPrimaryText(this.isDark))
                         .layoutWeight(1)
                       if (this.loading) {
-                        HarmonySkeletonHost({ loadingLabel: '正在读取词表条数' }) {
+                        HarmonySkeletonHost({ loadingLabel: harmonyText(this.locale, this.getUIContext(), '正在读取词表条数') }) {
                           HarmonySkeletonBlock({ blockWidth: 46, blockHeight: 20, cornerRadius: 10, tone: 'subtle' })
                         }
                       } else {
@@ -3118,7 +3119,7 @@ export struct HarmonyDiagnosticsPage {
                   HarmonyFormDivider()
 
                   if (this.loading) {
-                    HarmonySkeletonHost({ loadingLabel: '正在加载词表规则内容' }) {
+                    HarmonySkeletonHost({ loadingLabel: harmonyText(this.locale, this.getUIContext(), '正在加载词表规则内容') }) {
                       Column({ space: 10 }) {
                         HarmonySkeletonBlock({ blockWidth: '72%', blockHeight: 13, cornerRadius: 4 })
                         HarmonySkeletonBlock({ blockWidth: '54%', blockHeight: 13, cornerRadius: 4, tone: 'subtle' })
@@ -3298,7 +3299,7 @@ export struct HarmonyDiagnosticsPage {
                       .onClick(async () => {
                         const ok = await MoviePilotRepository.shared().runScheduler(s.id);
                         this.noticeIsError = !ok;
-                        this.notice = ok ? `已触发定时任务「${s.name}」` : '触发失败';
+                        this.notice = ok ? harmonyText(this.locale, this.getUIContext(), '已触发定时任务「%@」', s.name) : harmonyText(this.locale, this.getUIContext(), '触发失败');
                       })
                   }.width('100%')
                 }

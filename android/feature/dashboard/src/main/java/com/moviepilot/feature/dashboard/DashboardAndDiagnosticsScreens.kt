@@ -802,7 +802,7 @@ fun DashboardScreen(
                                     values.forEachIndexed { idx, v ->
                                         val frac = (v.toFloat() / maxVal.toFloat()).coerceIn(0.08f, 1f)
                                         val dayOffset = (values.size - 1 - idx).toLong()
-                                        val dayLabel = if (dayOffset == 0L) "今天" else today.minusDays(dayOffset).format(fmt)
+                                        val dayLabel = if (dayOffset == 0L) moviePilotCoreText("今天") else today.minusDays(dayOffset).format(fmt)
                                         Column(
                                             modifier = Modifier.weight(1f),
                                             horizontalAlignment = Alignment.CenterHorizontally,
@@ -844,7 +844,7 @@ fun DashboardScreen(
                                             Column(modifier = Modifier.weight(1f)) {
                                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                                     Text(svc.name, color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                                                    NativeAdaptiveBadge(svc.provider.ifBlank { "系统" }, tint = colors.info)
+                                                    NativeAdaptiveBadge(svc.provider.ifBlank { moviePilotCoreText("系统") }, tint = colors.info)
                                                 }
                                                 Text(svc.nextRun.ifBlank { svc.status }, color = colors.textMuted, fontSize = 12.sp)
                                             }
@@ -930,7 +930,7 @@ fun DashboardScreen(
                                         StatGridCard(
                                             count = formatNumber(stats.movieCount),
                                             label = strings.text("电影"),
-                                            delta = "本月 +${stats.movieCountMonth}",
+                                            delta = moviePilotCoreText("本月 +%@", stats.movieCountMonth),
                                             icon = Icons.Rounded.Movie,
                                             tint = colors.warning,
                                             modifier = Modifier.weight(1f),
@@ -938,7 +938,7 @@ fun DashboardScreen(
                                         StatGridCard(
                                             count = formatNumber(stats.tvCount),
                                             label = strings.text("剧集"),
-                                            delta = "本月 +${stats.tvCountMonth}",
+                                            delta = moviePilotCoreText("本月 +%@", stats.tvCountMonth),
                                             icon = Icons.Rounded.Tv,
                                             tint = colors.brand,
                                             modifier = Modifier.weight(1f),
@@ -946,7 +946,7 @@ fun DashboardScreen(
                                         StatGridCard(
                                             count = stats.episodeCount?.let(::formatNumber) ?: "--",
                                             label = strings.text("剧集单集"),
-                                            delta = "本月 +${stats.episodeCountMonth}",
+                                            delta = moviePilotCoreText("本月 +%@", stats.episodeCountMonth),
                                             icon = Icons.Rounded.Layers,
                                             tint = colors.cyan,
                                             modifier = Modifier.weight(1f),
@@ -955,7 +955,7 @@ fun DashboardScreen(
                                             StatGridCard(
                                                 count = formatNumber(stats.musicCount),
                                                 label = strings.text("音乐"),
-                                                delta = "本月 +${stats.musicCountMonth}",
+                                                delta = moviePilotCoreText("本月 +%@", stats.musicCountMonth),
                                                 icon = Icons.Rounded.MusicNote,
                                                 tint = colors.pink,
                                                 modifier = Modifier.weight(1f),
@@ -967,7 +967,7 @@ fun DashboardScreen(
                                         StatGridCard(
                                             count = formatNumber(stats.movieCount),
                                             label = strings.text("电影"),
-                                            delta = "本月 +${stats.movieCountMonth}",
+                                            delta = moviePilotCoreText("本月 +%@", stats.movieCountMonth),
                                             icon = Icons.Rounded.Movie,
                                             tint = colors.warning,
                                             modifier = Modifier.weight(1f),
@@ -975,7 +975,7 @@ fun DashboardScreen(
                                         StatGridCard(
                                             count = formatNumber(stats.tvCount),
                                             label = strings.text("剧集"),
-                                            delta = "本月 +${stats.tvCountMonth}",
+                                            delta = moviePilotCoreText("本月 +%@", stats.tvCountMonth),
                                             icon = Icons.Rounded.Tv,
                                             tint = colors.brand,
                                             modifier = Modifier.weight(1f),
@@ -985,7 +985,7 @@ fun DashboardScreen(
                                         StatGridCard(
                                             count = stats.episodeCount?.let(::formatNumber) ?: "--",
                                             label = strings.text("剧集单集"),
-                                            delta = "本月 +${stats.episodeCountMonth}",
+                                            delta = moviePilotCoreText("本月 +%@", stats.episodeCountMonth),
                                             icon = Icons.Rounded.Layers,
                                             tint = colors.cyan,
                                             modifier = Modifier.weight(1f),
@@ -994,7 +994,7 @@ fun DashboardScreen(
                                             StatGridCard(
                                                 count = formatNumber(stats.musicCount),
                                                 label = strings.text("音乐"),
-                                                delta = "本月 +${stats.musicCountMonth}",
+                                                delta = moviePilotCoreText("本月 +%@", stats.musicCountMonth),
                                                 icon = Icons.Rounded.MusicNote,
                                                 tint = colors.pink,
                                                 modifier = Modifier.weight(1f),
@@ -1064,7 +1064,7 @@ fun DashboardScreen(
                                         ) {
                                             Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(14.dp))
                                             Spacer(Modifier.width(4.dp))
-                                            Text(if (card.error || card.body == null) "重试" else "刷新", fontSize = 12.sp)
+                                            Text(if (card.error || card.body == null) moviePilotText("重试") else moviePilotText("刷新"), fontSize = 12.sp)
                                         }
                                     }
                                 }
@@ -1255,7 +1255,7 @@ private fun DashboardUserProfileCard(
         serverUrl.substringAfter("://").substringBefore("/").ifBlank { "MoviePilot" }
     }
     val isVerified = identity.level >= 2
-    val authStatusLabel = if (isVerified) "已认证" else "未认证"
+    val authStatusLabel = if (isVerified) moviePilotCoreText("已认证") else moviePilotCoreText("未认证")
 
     CinematicPanel(padding = 18.dp) {
         Row(
@@ -1305,7 +1305,7 @@ private fun DashboardUserProfileCard(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    text = identity.name.ifBlank { "MoviePilot 用户" },
+                    text = identity.name.ifBlank { moviePilotText("MoviePilot 用户") },
                     color = colors.textPrimary,
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                     maxLines = 1,
@@ -1475,9 +1475,9 @@ fun MessagesCenterScreen(
 
     LaunchedEffect(messageSession) { loadPage(first = true) }
     val paginationAction = when (failedPage) {
-        1 -> "刷新失败，重试"
-        null -> "查看更早消息"
-        else -> "读取失败，重试"
+        1 -> moviePilotCoreText("刷新失败，重试")
+        null -> moviePilotCoreText("查看更早消息")
+        else -> moviePilotCoreText("读取失败，重试")
     }
 
     ExpressiveTintedScaffold(
@@ -1521,9 +1521,9 @@ fun MessagesCenterScreen(
                                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                                     Icon(Icons.Outlined.Notifications, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(34.dp))
                                     val emptyTitle = when {
-                                        failedPage == 1 -> "暂时无法载入消息中心"
-                                        hasMore -> "已载入的消息中暂无匹配"
-                                        else -> "暂无「$cat」通知消息"
+                                        failedPage == 1 -> moviePilotCoreText("暂时无法载入消息中心")
+                                        hasMore -> moviePilotCoreText("已载入的消息中暂无匹配")
+                                        else -> moviePilotCoreText("暂无「%@」通知消息", cat)
                                     }
                                     Text(emptyTitle, color = colors.textSecondary, fontSize = 14.sp)
                                     if (isLoadingMore) {
@@ -1566,7 +1566,7 @@ fun MessagesCenterScreen(
                                             horizontalArrangement = Arrangement.SpaceBetween,
                                             verticalAlignment = Alignment.CenterVertically,
                                         ) {
-                                            NativeAdaptiveBadge(msg.category.ifBlank { "系统" }, tint = colors.accent)
+                                            NativeAdaptiveBadge(msg.category.ifBlank { moviePilotCoreText("系统") }, tint = colors.accent)
                                             if (msg.date.isNotBlank()) {
                                                 Text(
                                                     text = msg.date,
@@ -1641,7 +1641,7 @@ private fun StatGridCard(
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top) {
                 Column {
                     Text(count, color = colors.textPrimary, fontSize = 26.sp, fontWeight = FontWeight.Bold)
-                    Text(label, color = colors.textSecondary, fontSize = 13.sp)
+                    Text(moviePilotText(label), color = colors.textSecondary, fontSize = 13.sp)
                 }
                 Box(
                     modifier = Modifier.size(38.dp).clip(CircleShape).background(tint.copy(alpha = 0.18f)),
@@ -1692,9 +1692,9 @@ private fun SpeedSubBox(
         }
         Column(modifier = Modifier.weight(1f)) {
             Text(dashboardDownloaderSpeedLabel(reading.value), color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-            Text(label, color = colors.textMuted, fontSize = 11.sp)
+            Text(moviePilotText(label), color = colors.textMuted, fontSize = 11.sp)
             if (reading.failed || reading.stale) {
-                Text(if (reading.failed) "更新失败" else "数据待更新", color = colors.warning, fontSize = 10.sp)
+                Text(if (reading.failed) moviePilotText("更新失败") else moviePilotText("数据待更新"), color = colors.warning, fontSize = 10.sp)
             }
         }
     }
@@ -1763,8 +1763,8 @@ fun ShortcutsDiagnosticsScreen(
     }
     val activeTool = normalizedInitialTool
     val displayTitle = when (activeTool) {
-        "健康检查" -> "系统检查"
-        "词表" -> "词表管理"
+        "健康检查" -> moviePilotCoreText("系统检查")
+        "词表" -> moviePilotCoreText("词表管理")
         else -> activeTool
     }
     var services by remember { mutableStateOf<List<ScheduledServiceDto>>(emptyList()) }
@@ -1794,7 +1794,7 @@ fun ShortcutsDiagnosticsScreen(
     var testingNetTargetId by remember { mutableStateOf<String?>(null) }
     val netResults = remember { mutableStateMapOf<String, NetTestResultDto>() }
 
-    var activeWordTab by remember { mutableStateOf("识别词") }
+    var activeWordTab by remember { mutableStateOf(moviePilotCoreText("识别词")) }
     var wordEditorText by remember { mutableStateOf("") }
     var isLoadingWords by remember { mutableStateOf(false) }
     var saveMsg by remember { mutableStateOf<String?>(null) }
@@ -1807,14 +1807,14 @@ fun ShortcutsDiagnosticsScreen(
                 description = strings.text("添加规则对种子名或文件名进行预处理，以校正媒体识别结果。"),
                 placeholder = strings.text("每行输入一组识别规则"),
                 inlineHint = "支持正则表达式，特殊字符需要 \\ 转义，一行为一组",
-                guideTitle = "支持的配置格式（注意空格）：",
+                guideTitle = moviePilotCoreText("支持的配置格式（注意空格）："),
                 guideExamples = listOf(
                     "屏蔽词",
                     "被替换词 => 替换词",
                     "前定位词 <> 后定位词 >> 集偏移量 (EP)",
                     "被替换词 => 替换词 && 前定位词 <> 后定位词 >> 集偏移量 (EP)",
                 ),
-                guideNote = "替换词支持 {[tmdbid/doubanid/bangumiid/anilistid=xxx;type=movie/tv;g=xxx;s=xxx;e=xxx]} 直接指定媒体 ID 识别。",
+                guideNote = moviePilotCoreText("替换词支持 {[tmdbid/doubanid/bangumiid/anilistid=xxx;type=movie/tv;g=xxx;s=xxx;e=xxx]} 直接指定媒体 ID 识别。"),
             ),
             "制作组" to WordCategoryMeta(
                 key = "CustomReleaseGroups",
@@ -1822,14 +1822,14 @@ fun ShortcutsDiagnosticsScreen(
                 description = strings.text("添加系统无法自动识别的制作组或字幕组名称，方便过滤与重命名。"),
                 placeholder = strings.text("每行输入一个制作组或字幕组名称"),
                 inlineHint = "支持正则表达式，特殊字符需要 \\ 转义，一行代表一个制作组/字幕组",
-                guideTitle = "配置示例：",
+                guideTitle = moviePilotCoreText("配置示例："),
                 guideExamples = listOf(
                     "ANi",
                     "LoliHouse",
                     "KitaujiSub",
                     "Nekomoe\\s*kissaten",
                 ),
-                guideNote = "匹配成功后将作为资源制作组字段写入元数据，并可用于优先级规则组过滤。",
+                guideNote = moviePilotCoreText("匹配成功后将作为资源制作组字段写入元数据，并可用于优先级规则组过滤。"),
             ),
             "占位符" to WordCategoryMeta(
                 key = "Customization",
@@ -1837,14 +1837,14 @@ fun ShortcutsDiagnosticsScreen(
                 description = strings.text("添加自定义占位符识别正则，可在重命名模板中通过 {customization} 引用匹配文本。"),
                 placeholder = strings.text("每行输入一个占位符识别正则"),
                 inlineHint = "支持正则表达式，特殊字符需要 \\ 转义，多个匹配对象请换行分隔",
-                guideTitle = "配置示例：",
+                guideTitle = moviePilotCoreText("配置示例："),
                 guideExamples = listOf(
                     "简日内嵌",
                     "繁日双语",
                     "60fps",
                     "HQ&Hi10P",
                 ),
-                guideNote = "支持使用 & 连接多个子模式（同时匹配时按顺序拼接），未匹配时 {customization} 自动留空。",
+                guideNote = moviePilotCoreText("支持使用 & 连接多个子模式（同时匹配时按顺序拼接），未匹配时 {customization} 自动留空。"),
             ),
             "屏蔽词" to WordCategoryMeta(
                 key = "TransferExcludeWords",
@@ -1852,14 +1852,14 @@ fun ShortcutsDiagnosticsScreen(
                 description = strings.text("目录名或文件名中包含屏蔽词时跳过整理，避免样片、花絮或广告文件入库。"),
                 placeholder = strings.text("每行输入一个文件整理屏蔽词"),
                 inlineHint = "支持正则表达式，特殊字符需要 \\ 转义，一行代表一个屏蔽词",
-                guideTitle = "常见屏蔽示例：",
+                guideTitle = moviePilotCoreText("常见屏蔽示例："),
                 guideExamples = listOf(
                     "Sample",
                     "Trailer",
                     "NCOP|NCED",
                     "宣传片|花絮",
                 ),
-                guideNote = "仅作用于文件整理入库流程，不影响站点资源搜索与下载器接管。",
+                guideNote = moviePilotCoreText("仅作用于文件整理入库流程，不影响站点资源搜索与下载器接管。"),
             ),
             "剧集规则" to WordCategoryMeta(
                 key = "EpisodeFormatRuleTable",
@@ -1867,13 +1867,13 @@ fun ShortcutsDiagnosticsScreen(
                 description = strings.text("当剧集命名特殊导致季/集号识别失败时，通过正则捕获组显式提取季号与集号。"),
                 placeholder = strings.text("每行输入一条剧集识别正则规则"),
                 inlineHint = "使用命名捕获组 (?P<ep>\\d+) 提取集数，一行一条规则，按顺序匹配",
-                guideTitle = "正则捕获格式示例：",
+                guideTitle = moviePilotCoreText("正则捕获格式示例："),
                 guideExamples = listOf(
                     "第(?P<ep>\\d+)话",
                     "EP(?P<ep>\\d{1,3})",
                     "S(?P<season>\\d+)E(?P<ep>\\d+)",
                 ),
-                guideNote = "修改后点击右上角「保存」即刻生效，可用于番剧、纪录片等特殊集号命名。",
+                guideNote = moviePilotCoreText("修改后点击右上角「保存」即刻生效，可用于番剧、纪录片等特殊集号命名。"),
             ),
         )
     }
@@ -1999,7 +1999,7 @@ fun ShortcutsDiagnosticsScreen(
                             val body = lines.joinToString(",", "[", "]") { "\"${it.replace("\"", "\\\"")}\"" }
                             scope.launch {
                                 val ok = repository.saveSettingValue(currentWordMeta.key, body)
-                                saveMsg = if (ok) "已保存「$activeWordTab」(${lines.size} 条)" else "保存失败，请重试"
+                                saveMsg = if (ok) moviePilotCoreText("已保存「%@」(%@ 条)", activeWordTab, lines.size) else moviePilotCoreText("保存失败，请重试")
                             }
                         },
                         shape = CircleShape,
@@ -2032,7 +2032,7 @@ fun ShortcutsDiagnosticsScreen(
                         contentColor = colors.primaryButtonFg,
                     ) {
                         Text(
-                            if (isTestingAllModules) "检测中…" else "全部自检",
+                            if (isTestingAllModules) moviePilotText("检测中…") else moviePilotText("全部自检"),
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
@@ -2075,7 +2075,7 @@ fun ShortcutsDiagnosticsScreen(
                         contentColor = colors.primaryButtonFg,
                     ) {
                         Text(
-                            if (isTestingAllNet) "测速中…" else "全部测速",
+                            if (isTestingAllNet) moviePilotText("测速中…") else moviePilotText("全部测速"),
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
@@ -2141,7 +2141,7 @@ fun ShortcutsDiagnosticsScreen(
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     Text(currentWordMeta.title, color = colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                                    NativeAdaptiveBadge("$lineCount 条", tint = colors.info)
+                                    NativeAdaptiveBadge(moviePilotCoreText("%@ 条", lineCount), tint = colors.info)
                                 }
                                 Text(
                                     currentWordMeta.description,
@@ -2214,10 +2214,10 @@ fun ShortcutsDiagnosticsScreen(
                                             Text(svc.name, color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                                             Text(moviePilotCoreText("%@ · 下次：%@", svc.provider, svc.nextRun.ifBlank { svc.status }), color = colors.textMuted, fontSize = 12.sp)
                                         }
-                                        NativeAdaptivePill("触发", selected = false, icon = Icons.Rounded.PlayArrow, onClick = {
+                                        NativeAdaptivePill(moviePilotCoreText("触发"), selected = false, icon = Icons.Rounded.PlayArrow, onClick = {
                                             scope.launch {
                                                 repository.authedRequest(listOf("system", "runscheduler"), query = listOf("jobid" to svc.id))
-                                                saveMsg = "已触发定时任务：${svc.name}"
+                                                saveMsg = moviePilotCoreText("已触发定时任务：%@", svc.name)
                                             }
                                         })
                                     }
@@ -2272,8 +2272,8 @@ fun ShortcutsDiagnosticsScreen(
                                             Text(moviePilotCoreText("点击右上角「全部自检」或单项「检测」调用服务端 moduletest"), color = colors.textMuted, fontSize = 12.sp)
                                         }
                                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                            if (passCount > 0) NativeAdaptiveBadge("通过 $passCount", tint = colors.success)
-                                            if (failCount > 0) NativeAdaptiveBadge("异常 $failCount", tint = colors.danger)
+                                            if (passCount > 0) NativeAdaptiveBadge(moviePilotCoreText("通过 %@", passCount), tint = colors.success)
+                                            if (failCount > 0) NativeAdaptiveBadge(moviePilotCoreText("异常 %@", failCount), tint = colors.danger)
                                         }
                                     }
                                 }
@@ -2287,10 +2287,10 @@ fun ShortcutsDiagnosticsScreen(
                                     null -> colors.textMuted
                                 }
                                 val badgeLabel = when {
-                                    isTesting -> "检测中…"
+                                    isTesting -> moviePilotCoreText("检测中…")
                                     mod.ok == true -> "正常"
                                     mod.ok == false -> "异常"
-                                    else -> "待检测"
+                                    else -> moviePilotCoreText("待检测")
                                 }
                                 CinematicPanel(padding = 14.dp) {
                                     Row(
@@ -2339,7 +2339,7 @@ fun ShortcutsDiagnosticsScreen(
                                             }
                                         }
                                         NativeAdaptivePill(
-                                            title = if (isTesting) "…" else "检测",
+                                            title = if (isTesting) "…" else moviePilotCoreText("检测"),
                                             selected = false,
                                             onClick = {
                                                 if (!isTesting) {
@@ -2382,7 +2382,7 @@ fun ShortcutsDiagnosticsScreen(
                                             onClick = {
                                                 val target = recognizeTitle.trim()
                                                 if (target.isBlank()) {
-                                                    recognizeError = "请输入待识别的种子标题或文件名"
+                                                    recognizeError = moviePilotCoreText("请输入待识别的种子标题或文件名")
                                                     return@Surface
                                                 }
                                                 scope.launch {
@@ -2392,7 +2392,7 @@ fun ShortcutsDiagnosticsScreen(
                                                     isRecognizing = false
                                                     if (res == null || (res.recognizedTitle.isBlank() && res.cnName.isBlank() && res.enName.isBlank() && res.tmdbId == null)) {
                                                         recognizeResult = res
-                                                        recognizeError = "未能匹配到明确的影视元数据，请检查标题或自定义识别词"
+                                                        recognizeError = moviePilotCoreText("未能匹配到明确的影视元数据，请检查标题或自定义识别词")
                                                     } else {
                                                         recognizeResult = res
                                                     }
@@ -2416,7 +2416,7 @@ fun ShortcutsDiagnosticsScreen(
                                                 } else {
                                                     Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(17.dp))
                                                 }
-                                                Text(if (isRecognizing) "正在识别…" else "开始识别", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                                                Text(if (isRecognizing) moviePilotText("正在识别…") else moviePilotText("开始识别"), fontSize = 14.sp, fontWeight = FontWeight.Bold)
                                             }
                                         }
                                         if (recognizeTitle.isNotBlank() || recognizeResult != null) {
@@ -2590,7 +2590,7 @@ fun ShortcutsDiagnosticsScreen(
                             item {
                                 CinematicPanel(padding = 18.dp, showsShadow = false) {
                                     Text(
-                                        text = if (liveLogs.isEmpty()) "暂无服务端实时日志输出" else "当前筛选条件下无匹配日志",
+                                        text = if (liveLogs.isEmpty()) moviePilotText("暂无服务端实时日志输出") else moviePilotText("当前筛选条件下无匹配日志"),
                                         color = colors.textSecondary,
                                         fontSize = 13.sp,
                                     )

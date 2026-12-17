@@ -373,7 +373,7 @@ struct NativeMediaServerDetailPage: View {
       }
       Button(L10n.text("保留"), role: .cancel) {}
     } message: { target in
-      Text(target.message)
+      Text(L10n.text(target.message))
     }
     .confirmationDialog(L10n.text("选择播放版本"),
       isPresented: Binding(
@@ -384,7 +384,7 @@ struct NativeMediaServerDetailPage: View {
       presenting: pendingEpisodeVersionPicker
     ) { picker in
       ForEach(picker.sources) { candidate in
-        Button(candidate.specSummary) {
+        Button(L10n.text(candidate.specSummary)) {
           prePlayState.selectSource(
             id: candidate.id,
             for: picker.episode.itemId,
@@ -639,7 +639,7 @@ struct NativeMediaServerDetailPage: View {
             .font(.caption2.weight(.semibold))
             .foregroundStyle(NativeTheme.success)
         } else if detail.kind == .episode {
-          Text(detail.played == false ? "未播放" : "播放状态未知")
+          Text(detail.played == false ? L10n.text("未播放") : L10n.text("播放状态未知"))
             .font(.caption2.weight(.semibold))
             .foregroundStyle(.secondary)
         } else if let pct = detail.playedPercentage, pct > 1 {
@@ -652,7 +652,7 @@ struct NativeMediaServerDetailPage: View {
       if !detail.genres.isEmpty {
         HStack(spacing: 6) {
           ForEach(detail.genres.prefix(isWide ? 4 : 3), id: \.self) { genre in
-            Text(genre)
+            Text(L10n.text(genre))
               .font(.caption2.weight(.medium))
               .lineLimit(1)
               .foregroundStyle(.primary.opacity(0.82))
@@ -684,7 +684,7 @@ struct NativeMediaServerDetailPage: View {
             )
           } label: {
             breadcrumbPill(
-              title: detail.seriesName ?? "返回剧集",
+              title: detail.seriesName ?? L10n.text("返回剧集"),
               symbol: "tv"
             )
           }
@@ -703,14 +703,14 @@ struct NativeMediaServerDetailPage: View {
               server: resolvedServer,
               itemID: seasonID,
               fallbackTitle: detail.seasonName
-                ?? detail.seasonNumber.map { $0 == 0 ? "特别篇" : "第 \($0) 季" },
+                ?? detail.seasonNumber.map { $0 == 0 ? L10n.text("特别篇") : L10n.format("第 %@ 季", "\($0)") },
               fallbackItemType: "Season"
             )
           } label: {
             breadcrumbPill(
               title: detail.seasonName
-                ?? detail.seasonNumber.map { $0 == 0 ? "特别篇" : "第 \($0) 季" }
-                ?? "所属季",
+                ?? detail.seasonNumber.map { $0 == 0 ? L10n.text("特别篇") : L10n.format("第 %@ 季", "\($0)") }
+                ?? L10n.text("所属季"),
               symbol: "rectangle.stack"
             )
           }
@@ -726,7 +726,7 @@ struct NativeMediaServerDetailPage: View {
     HStack(spacing: 5) {
       Image(systemName: symbol)
         .font(.caption2.weight(.semibold))
-      Text(title)
+      Text(L10n.text(title))
         .font(.caption.weight(.semibold))
         .lineLimit(1)
     }
@@ -828,8 +828,8 @@ struct NativeMediaServerDetailPage: View {
               let targetSeason = resolveCancelSeason(detail, external: ext)
               let titleText = detail.seriesName ?? detail.title
               let message =
-                targetSeason.map { "确认取消《\(titleText)》第 \($0) 季的订阅吗？" }
-                ?? "确认取消《\(titleText)》的订阅吗？"
+                targetSeason.map { L10n.format("确认取消《%@》第 %@ 季的订阅吗？", "\(titleText)", "\($0)") }
+                ?? L10n.format("确认取消《%@》的订阅吗？", "\(titleText)")
               pendingCancelSubscribe = MediaServerCancelSubscribeTarget(
                 source: ext.source,
                 mediaID: ext.mediaID,
@@ -935,7 +935,7 @@ struct NativeMediaServerDetailPage: View {
           Task { await setPlayed(itemID: detail.itemId, played: detail.played != true) }
         } label: {
           Label(
-            detail.played == true ? "取消已播放" : "标记为已播放",
+            detail.played == true ? L10n.text("取消已播放") : L10n.text("标记为已播放"),
             systemImage: detail.played == true ? "arrow.uturn.backward" : "checkmark.circle")
         }
         .disabled(updatingPlayedItemID != nil)
@@ -1089,9 +1089,9 @@ struct NativeMediaServerDetailPage: View {
                   id: candidate.id, preferChineseSub: preferChineseSubtitle)
               } label: {
                 if candidate.id == source.id {
-                  Label(candidate.specSummary, systemImage: "checkmark")
+                  Label(L10n.text(candidate.specSummary), systemImage: "checkmark")
                 } else {
-                  Text(candidate.specSummary)
+                  Text(L10n.text(candidate.specSummary))
                 }
               }
             }
@@ -1113,9 +1113,9 @@ struct NativeMediaServerDetailPage: View {
               } label: {
                 let isSelected = trackSelection.audioOrdinal == idx
                 if isSelected {
-                  Label(stream.resolvedLabel, systemImage: "checkmark")
+                  Label(L10n.text(stream.resolvedLabel), systemImage: "checkmark")
                 } else {
-                  Text(stream.resolvedLabel)
+                  Text(L10n.text(stream.resolvedLabel))
                 }
               }
             }
@@ -1124,7 +1124,7 @@ struct NativeMediaServerDetailPage: View {
               label: L10n.text("音轨"),
               value: trackSelection.audioDisplayTitle
                 ?? source.audioStreams.first?.resolvedLabel
-                ?? "默认音轨",
+                ?? L10n.text("默认音轨"),
               showChevron: source.audioStreams.count > 1
             )
           }
@@ -1146,7 +1146,7 @@ struct NativeMediaServerDetailPage: View {
             }
             ForEach(source.subtitleStreams) { stream in
               let isSelected = isSubtitleStreamSelected(stream, in: source)
-              let tag = stream.isExternal ? "外挂" : "内嵌"
+              let tag = stream.isExternal ? L10n.text("外挂") : L10n.text("内嵌")
               Button {
                 prePlayState.selectSubtitle(stream)
               } label: {
@@ -1161,8 +1161,8 @@ struct NativeMediaServerDetailPage: View {
             selectorRow(
               label: L10n.text("字幕"),
               value: trackSelection.subtitleDisabled
-                ? "关闭字幕"
-                : (trackSelection.subtitleDisplayTitle ?? "默认字幕"),
+                ? L10n.text("关闭字幕")
+                : (trackSelection.subtitleDisplayTitle ?? L10n.text("默认字幕")),
               showChevron: true
             )
           }
@@ -1177,11 +1177,11 @@ struct NativeMediaServerDetailPage: View {
   /// iOS 设置风「左参数名 / 右参数值」选择行，视觉统一克制。
   private func selectorRow(label: String, value: String, showChevron: Bool) -> some View {
     HStack(spacing: 12) {
-      Text(label)
+      Text(L10n.text(label))
         .font(.subheadline.weight(.medium))
         .foregroundStyle(.primary.opacity(0.76))
       Spacer(minLength: 12)
-      Text(value)
+      Text(L10n.text(value))
         .font(.subheadline.weight(.medium))
         .foregroundStyle(.primary)
         .lineLimit(1)
@@ -1282,7 +1282,7 @@ struct NativeMediaServerDetailPage: View {
                 }
                 .nativeMediaZoomSource(id: zoomSourceID, in: detailZoomNamespace, cornerRadius: 12)
 
-              Text(child.title)
+              Text(L10n.text(child.title))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.primary)
                 .lineLimit(2)
@@ -1380,7 +1380,7 @@ struct NativeMediaServerDetailPage: View {
       }
       .nativeMediaZoomSource(id: zoomSourceID, in: detailZoomNamespace, cornerRadius: 12)
 
-      Text(season.title)
+      Text(L10n.text(season.title))
         .font(.caption.weight(.semibold))
         .foregroundStyle(.primary)
         .lineLimit(1)
@@ -1403,7 +1403,7 @@ struct NativeMediaServerDetailPage: View {
   {
     VStack(alignment: .leading, spacing: 12) {
       HStack {
-        Text(detail.kind == .musicAlbum ? "曲目列表" : "剧集列表")
+        Text(detail.kind == .musicAlbum ? L10n.text("曲目列表") : L10n.text("剧集列表"))
           .font(.title3.weight(.bold))
           .accessibilityAddTraits(.isHeader)
         Spacer()
@@ -1415,9 +1415,9 @@ struct NativeMediaServerDetailPage: View {
                 Task { await loadEpisodesForSeason(seriesID: detail.itemId, season: s) }
               } label: {
                 if selectedSeasonNumber == s.seasonNumber {
-                  Label(s.title, systemImage: "checkmark")
+                  Label(L10n.text(s.title), systemImage: "checkmark")
                 } else {
-                  Text(s.title)
+                  Text(L10n.text(s.title))
                 }
               }
             }
@@ -1425,7 +1425,7 @@ struct NativeMediaServerDetailPage: View {
             HStack(spacing: 4) {
               Text(
                 seasons.first(where: { $0.seasonNumber == selectedSeasonNumber })?.title
-                  ?? seasons.first?.title ?? "选择季"
+                  ?? seasons.first?.title ?? L10n.text("选择季")
               )
               .font(.caption.weight(.semibold))
               Image(systemName: "chevron.down")
@@ -1548,7 +1548,7 @@ struct NativeMediaServerDetailPage: View {
             .frame(width: cardWidth, height: thumbHeight)
             .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
             .overlay(alignment: .topLeading) {
-              Text(codeLabel)
+              Text(L10n.text(codeLabel))
                 .font(.caption2.weight(.bold).monospacedDigit())
                 .foregroundStyle(.white)
                 .padding(.horizontal, 7)
@@ -1574,7 +1574,7 @@ struct NativeMediaServerDetailPage: View {
             }
             .nativeMediaZoomSource(id: zoomSourceID, in: detailZoomNamespace, cornerRadius: 13)
 
-            Text(ep.title)
+            Text(L10n.text(ep.title))
               .font(.subheadline.weight(.semibold))
               .foregroundStyle(.primary)
               .lineLimit(1)
@@ -1582,7 +1582,7 @@ struct NativeMediaServerDetailPage: View {
             if let overview = ep.overview?.trimmingCharacters(in: .whitespacesAndNewlines),
               !overview.isEmpty
             {
-              Text(overview)
+              Text(L10n.text(overview))
                 .font(.caption)
                 .foregroundStyle(.primary.opacity(0.64))
                 .lineLimit(2)
@@ -1595,13 +1595,13 @@ struct NativeMediaServerDetailPage: View {
         .buttonStyle(.plain)
         .accessibilityIdentifier("native-mediaserver-episode-row-\(ep.itemId)")
         Menu {
-          Button(ep.played == true ? "取消已播放" : "标记为已播放") {
+          Button(ep.played == true ? L10n.text("取消已播放") : L10n.text("标记为已播放")) {
             Task { await setPlayed(itemID: ep.itemId, played: ep.played != true) }
           }
           .disabled(updatingPlayedItemID != nil)
         } label: {
           Label(
-            ep.played == true ? "已播放" : ep.played == false ? "未播放" : "播放状态未知",
+            ep.played == true ? L10n.text("已播放") : ep.played == false ? L10n.text("未播放") : L10n.text("播放状态未知"),
             systemImage: ep.played == true ? "checkmark.circle.fill" : "circle"
           )
           .font(.caption2)
@@ -1630,7 +1630,7 @@ struct NativeMediaServerDetailPage: View {
       .buttonStyle(.plain)
       .disabled(isLaunchingPlayback)
       .offset(x: cardWidth - 42, y: thumbHeight - 42)
-      .accessibilityLabel("\(ep.played == true ? "已播放，再次播放" : "播放") \(ep.title)")
+      .accessibilityLabel(L10n.format("%@ %@", "\(ep.played == true ? L10n.text("已播放，再次播放") : L10n.text("播放"))", "\(ep.title)"))
       .accessibilityIdentifier("native-mediaserver-episode-play-\(ep.itemId)")
     }
     .contextMenu {
@@ -1638,7 +1638,7 @@ struct NativeMediaServerDetailPage: View {
         Task { await setPlayed(itemID: ep.itemId, played: ep.played != true) }
       } label: {
         Label(
-          ep.played == true ? "取消已播放" : "标记为已播放",
+          ep.played == true ? L10n.text("取消已播放") : L10n.text("标记为已播放"),
           systemImage: ep.played == true ? "arrow.uturn.backward" : "checkmark.circle")
       }
       .disabled(updatingPlayedItemID != nil)
@@ -1668,7 +1668,7 @@ struct NativeMediaServerDetailPage: View {
               .frame(width: 26)
 
             VStack(alignment: .leading, spacing: 3) {
-              Text(ep.title)
+              Text(L10n.text(ep.title))
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.primary)
                 .lineLimit(1)
@@ -1771,7 +1771,7 @@ struct NativeMediaServerDetailPage: View {
             .accessibilityAddTraits(.isHeader)
           Spacer(minLength: 8)
           if overview.count > 120 {
-            Button(synopsisExpanded ? "收起" : "展开全部") {
+            Button(synopsisExpanded ? L10n.text("收起") : L10n.text("展开全部")) {
               withAnimation(.easeInOut(duration: 0.2)) { synopsisExpanded.toggle() }
             }
             .font(.caption.weight(.semibold))
@@ -1779,7 +1779,7 @@ struct NativeMediaServerDetailPage: View {
             .buttonStyle(.plain)
           }
         }
-        Text(overview)
+        Text(L10n.text(overview))
           .font(.subheadline)
           .lineSpacing(5.5)
           .foregroundStyle(.primary.opacity(0.82))
@@ -1817,12 +1817,12 @@ struct NativeMediaServerDetailPage: View {
               .clipShape(Circle())
               .overlay { Circle().strokeBorder(.white.opacity(0.16), lineWidth: 0.6) }
 
-              Text(person.name)
+              Text(L10n.text(person.name))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.primary)
                 .lineLimit(1)
               if let role = person.role ?? person.type, !role.isEmpty {
-                Text(role)
+                Text(L10n.text(role))
                   .font(.caption2)
                   .foregroundStyle(.primary.opacity(0.58))
                   .lineLimit(1)
@@ -1847,11 +1847,11 @@ struct NativeMediaServerDetailPage: View {
                 Divider().overlay(.primary.opacity(0.10)).padding(.leading, 16)
               }
               HStack(spacing: 12) {
-                Text(row.0)
+                Text(L10n.text(row.0))
                   .font(.subheadline)
                   .foregroundStyle(.primary.opacity(0.68))
                 Spacer(minLength: 12)
-                Text(row.1)
+                Text(L10n.text(row.1))
                   .font(.subheadline.weight(.medium))
                   .foregroundStyle(.primary)
                   .multilineTextAlignment(.trailing)
@@ -1945,7 +1945,7 @@ struct NativeMediaServerDetailPage: View {
       }
       .nativeMediaZoomSource(id: zoomSourceID, in: detailZoomNamespace, cornerRadius: 13)
 
-      Text(item.title)
+      Text(L10n.text(item.title))
         .font(.footnote.weight(.semibold))
         .foregroundStyle(.primary)
         .lineLimit(1)
@@ -1978,7 +1978,7 @@ struct NativeMediaServerDetailPage: View {
                 Image(systemName: "link")
                   .font(.caption.weight(.semibold))
                   .foregroundStyle(.secondary)
-                Text(link.title)
+                Text(L10n.text(link.title))
                   .font(.footnote.weight(.medium))
                   .foregroundStyle(.primary.opacity(0.90))
               }
@@ -2062,7 +2062,7 @@ struct NativeMediaServerDetailPage: View {
       items.append(
         MediaServerExternalLinkChip(
           id: "server-web",
-          title: resolvedServer ?? "媒体库网页",
+          title: resolvedServer ?? L10n.text("媒体库网页"),
           url: webURL
         )
       )
@@ -2155,7 +2155,7 @@ struct NativeMediaServerDetailPage: View {
         Image(systemName: symbol)
           .font(.subheadline.weight(.medium))
           .foregroundStyle(.primary.opacity(0.88))
-        Text(title)
+        Text(L10n.text(title))
           .font(.callout.weight(.semibold))
           .foregroundStyle(.primary)
         if isSelected {
@@ -2170,10 +2170,10 @@ struct NativeMediaServerDetailPage: View {
       VStack(alignment: .leading, spacing: 8) {
         ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
           HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Text(row.0)
+            Text(L10n.text(row.0))
               .font(.footnote)
               .foregroundStyle(.primary.opacity(0.84))
-            Text(row.1)
+            Text(L10n.text(row.1))
               .font(.footnote)
               .foregroundStyle(.secondary)
               .lineLimit(2)
@@ -2206,11 +2206,11 @@ struct NativeMediaServerDetailPage: View {
       }
       rows.append((key, val))
     }
-    appendIfPresent("标题", stream.displayTitle ?? stream.resolvedLabel)
-    appendIfPresent("内嵌标题", stream.title)
-    appendIfPresent("编码", stream.codec)
-    appendIfPresent("分辨率", stream.formattedResolution)
-    appendIfPresent("帧率", stream.frameRate)
+    appendIfPresent(L10n.text("标题"), stream.displayTitle ?? stream.resolvedLabel)
+    appendIfPresent(L10n.text("内嵌标题"), stream.title)
+    appendIfPresent(L10n.text("编码"), stream.codec)
+    appendIfPresent(L10n.text("分辨率"), stream.formattedResolution)
+    appendIfPresent(L10n.text("帧率"), stream.frameRate)
     let fallbackBitrate: String? = {
       if let formatted = stream.formattedBitrate { return formatted }
       guard let sb = sourceBitrate, sb > 0 else { return nil }
@@ -2218,18 +2218,18 @@ struct NativeMediaServerDetailPage: View {
         ? String(format: "%.1fmbps", Double(sb) / 1_000_000.0)
         : "\(Int((Double(sb) / 1_000.0).rounded()))kbps"
     }()
-    appendIfPresent("比特率", fallbackBitrate)
-    appendIfPresent("动态范围", stream.videoRange)
-    appendIfPresent("配置", stream.profile)
-    appendIfPresent("等级", stream.level)
-    appendIfPresent("长宽比", stream.inferredAspectRatio)
+    appendIfPresent(L10n.text("比特率"), fallbackBitrate)
+    appendIfPresent(L10n.text("动态范围"), stream.videoRange)
+    appendIfPresent(L10n.text("配置"), stream.profile)
+    appendIfPresent(L10n.text("等级"), stream.level)
+    appendIfPresent(L10n.text("长宽比"), stream.inferredAspectRatio)
     if let interlaced = stream.isInterlaced {
-      rows.append(("交错", interlaced ? "是" : "否"))
+      rows.append((L10n.text("交错"), interlaced ? L10n.text("是") : L10n.text("否")))
     }
-    appendIfPresent("基色", stream.colorPrimaries)
-    appendIfPresent("色域", stream.colorSpace)
+    appendIfPresent(L10n.text("基色"), stream.colorPrimaries)
+    appendIfPresent(L10n.text("色域"), stream.colorSpace)
     if let depth = stream.bitDepth, depth > 0 {
-      rows.append(("位深", String(depth)))
+      rows.append((L10n.text("位深"), String(depth)))
     }
     return rows
   }
@@ -2242,18 +2242,18 @@ struct NativeMediaServerDetailPage: View {
       }
       rows.append((key, val))
     }
-    appendIfPresent("标题", stream.displayTitle ?? stream.resolvedLabel)
-    appendIfPresent("内嵌标题", stream.title)
-    appendIfPresent("语言", stream.language)
-    appendIfPresent("布局", stream.channelLayout)
+    appendIfPresent(L10n.text("标题"), stream.displayTitle ?? stream.resolvedLabel)
+    appendIfPresent(L10n.text("内嵌标题"), stream.title)
+    appendIfPresent(L10n.text("语言"), stream.language)
+    appendIfPresent(L10n.text("布局"), stream.channelLayout)
     if let ch = stream.channels, ch > 0 {
-      rows.append(("声道", String(ch)))
+      rows.append((L10n.text("声道"), String(ch)))
     }
-    appendIfPresent("编码", stream.codec)
-    appendIfPresent("比特率", stream.formattedBitrate)
-    appendIfPresent("采样率", stream.formattedSampleRate)
-    rows.append(("外部", stream.isExternal ? "是" : "否"))
-    rows.append(("默认", stream.isDefault ? "是" : "否"))
+    appendIfPresent(L10n.text("编码"), stream.codec)
+    appendIfPresent(L10n.text("比特率"), stream.formattedBitrate)
+    appendIfPresent(L10n.text("采样率"), stream.formattedSampleRate)
+    rows.append((L10n.text("外部"), stream.isExternal ? L10n.text("是") : L10n.text("否")))
+    rows.append((L10n.text("默认"), stream.isDefault ? L10n.text("是") : L10n.text("否")))
     return rows
   }
 
@@ -2265,13 +2265,13 @@ struct NativeMediaServerDetailPage: View {
       }
       rows.append((key, val))
     }
-    appendIfPresent("标题", stream.displayTitle ?? stream.resolvedLabel)
-    appendIfPresent("内嵌标题", stream.title)
-    appendIfPresent("语言", stream.language)
-    appendIfPresent("编码", stream.codec)
-    rows.append(("强制", stream.isForced ? "是" : "否"))
-    rows.append(("外部", stream.isExternal ? "是" : "否"))
-    rows.append(("默认", stream.isDefault ? "是" : "否"))
+    appendIfPresent(L10n.text("标题"), stream.displayTitle ?? stream.resolvedLabel)
+    appendIfPresent(L10n.text("内嵌标题"), stream.title)
+    appendIfPresent(L10n.text("语言"), stream.language)
+    appendIfPresent(L10n.text("编码"), stream.codec)
+    rows.append((L10n.text("强制"), stream.isForced ? L10n.text("是") : L10n.text("否")))
+    rows.append((L10n.text("外部"), stream.isExternal ? L10n.text("是") : L10n.text("否")))
+    rows.append((L10n.text("默认"), stream.isDefault ? L10n.text("是") : L10n.text("否")))
     return rows
   }
 
@@ -2290,7 +2290,7 @@ struct NativeMediaServerDetailPage: View {
       HStack(spacing: 10) {
         Image(systemName: isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
           .foregroundStyle(isError ? .orange : NativeTheme.success)
-        Text(text)
+        Text(L10n.text(text))
           .font(.subheadline)
           .foregroundStyle(.primary.opacity(0.92))
         Spacer(minLength: 0)
@@ -2329,19 +2329,19 @@ struct NativeMediaServerDetailPage: View {
 
   private func dimensionBadgeTitle(_ detail: MediaServerItemDetailDTO) -> String {
     switch detail.kind {
-    case .movie: "电影"
-    case .series: "剧集"
-    case .season: "分季"
+    case .movie: L10n.text("电影")
+    case .series: L10n.text("剧集")
+    case .season: L10n.text("分季")
     case .episode:
       if let s = detail.seasonNumber, let e = detail.episodeNumber {
         String(format: "S%02dE%02d", s, e)
       } else {
-        "单集"
+        L10n.text("单集")
       }
-    case .musicAlbum: "专辑"
-    case .audio: "音乐"
-    case .boxSet: "合集"
-    default: detail.mediaType ?? "媒体"
+    case .musicAlbum: L10n.text("专辑")
+    case .audio: L10n.text("音乐")
+    case .boxSet: L10n.text("合集")
+    default: detail.mediaType ?? L10n.text("媒体")
     }
   }
 
@@ -2381,15 +2381,15 @@ struct NativeMediaServerDetailPage: View {
     if let year = detail.yearText, !year.isEmpty { parts.append(year) }
     if let dur = detail.formattedDuration { parts.append(dur) }
     if detail.kind == .series {
-      if let sc = detail.seasonCount, sc > 0 { parts.append("共 \(sc) 季") }
-      if let ec = detail.episodeCount, ec > 0 { parts.append("\(ec) 集") }
+      if let sc = detail.seasonCount, sc > 0 { parts.append(L10n.format("共 %@ 季", "\(sc)")) }
+      if let ec = detail.episodeCount, ec > 0 { parts.append(L10n.format("%@ 集", "\(ec)")) }
     } else if detail.kind == .season, let ec = detail.episodeCount ?? detail.childCount, ec > 0 {
-      parts.append("共 \(ec) 集")
+      parts.append(L10n.format("共 %@ 集", "\(ec)"))
     } else if detail.kind == .boxSet,
       let count = detail.childCount ?? (collectionItems.isEmpty ? nil : collectionItems.count),
       count > 0
     {
-      parts.append("共 \(count) 部")
+      parts.append(L10n.format("共 %@ 部", "\(count)"))
     }
     if displayedRatings(detail).isEmpty, let rating = detail.rating, rating > 0 {
       parts.append(String(format: "★ %.1f", rating))
@@ -2403,17 +2403,17 @@ struct NativeMediaServerDetailPage: View {
   private func metadataRows(_ detail: MediaServerItemDetailDTO) -> [(String, String)] {
     var rows: [(String, String)] = []
     if let orig = detail.originalTitle, !orig.isEmpty, orig != detail.title {
-      rows.append(("原名", orig))
+      rows.append((L10n.text("原名"), orig))
     }
     if let premiere = detail.premiereDate, !premiere.isEmpty {
-      rows.append(("首播/发行", premiere))
+      rows.append((L10n.text("首播/发行"), premiere))
     }
     if !detail.studios.isEmpty {
-      rows.append(("制作/发行", detail.studios.prefix(3).joined(separator: "、")))
+      rows.append((L10n.text("制作/发行"), detail.studios.prefix(3).joined(separator: "、")))
     }
     if let tmdb = detail.tmdbId, !tmdb.isEmpty { rows.append(("TMDB", tmdb)) }
     if let imdb = detail.imdbId, !imdb.isEmpty { rows.append(("IMDb", imdb)) }
-    if let douban = detail.doubanId, !douban.isEmpty { rows.append(("豆瓣", douban)) }
+    if let douban = detail.doubanId, !douban.isEmpty { rows.append((L10n.text("豆瓣"), douban)) }
     return rows
   }
 
@@ -2438,10 +2438,10 @@ struct NativeMediaServerDetailPage: View {
       if let target = nextPlayableEpisodeIndex(), episodes.indices.contains(target) {
         let ep = episodes[target]
         if let code = ep.episodeCode {
-          return (ep.resumePositionMs ?? 0) > 30_000 ? "继续播放 \(code)" : "播放 \(code)"
+          return (ep.resumePositionMs ?? 0) > 30_000 ? L10n.format("继续播放 %@", "\(code)") : L10n.format("播放 %@", "\(code)")
         }
       }
-      return detail.kind == .season ? "播放本季" : "开始播放"
+      return detail.kind == .season ? L10n.text("播放本季") : L10n.text("开始播放")
     }
     if detail.kind == .musicAlbum { return L10n.text("播放全部") }
     return L10n.text("立即播放")
@@ -2698,11 +2698,11 @@ struct NativeMediaServerDetailPage: View {
         }
       }
       feedbackMessage = (
-        target.season.map { "已取消第 \($0) 季订阅。" } ?? "已取消订阅。",
+        target.season.map { L10n.format("已取消第 %@ 季订阅。", "\($0)") } ?? L10n.text("已取消订阅。"),
         false
       )
     } catch {
-      feedbackMessage = ("取消订阅失败，请稍后重试。", true)
+      feedbackMessage = (L10n.text("取消订阅失败，请稍后重试。"), true)
     }
   }
 
@@ -2827,10 +2827,10 @@ struct NativeMediaServerDetailPage: View {
       ).value
       guard confirmed == played else { throw URLError(.badServerResponse) }
       await loadAll()
-      feedbackMessage = (played ? "已标记为已播放" : "已取消已播放", false)
+      feedbackMessage = (played ? L10n.text("已标记为已播放") : L10n.text("已取消已播放"), false)
       NotificationCenter.default.post(name: .moviePilotWatchStateDidChange, object: nil)
     } catch {
-      feedbackMessage = ("修改失败，请检查媒体服务器账号绑定和权限后重试。", true)
+      feedbackMessage = (L10n.text("修改失败，请检查媒体服务器账号绑定和权限后重试。"), true)
     }
   }
 
@@ -3572,7 +3572,7 @@ struct NativeMediaServerDetailSkeletonView: View {
   }
 
   private var prePlaySelectorSkeleton: some View {
-    let rowLabels = kind == .audio ? ["音频", "音轨"] : ["视频", "音轨", "字幕"]
+    let rowLabels = kind == .audio ? [L10n.text("音频"), L10n.text("音轨")] : [L10n.text("视频"), L10n.text("音轨"), L10n.text("字幕")]
     return CinematicPanel(padding: 0) {
       VStack(spacing: 0) {
         ForEach(Array(rowLabels.enumerated()), id: \.offset) { idx, label in
@@ -3580,7 +3580,7 @@ struct NativeMediaServerDetailSkeletonView: View {
             Divider().overlay(.primary.opacity(0.10)).padding(.leading, 16)
           }
           HStack(spacing: 12) {
-            Text(label)
+            Text(L10n.text(label))
               .font(.subheadline.weight(.medium))
               .foregroundStyle(.primary.opacity(0.76))
             Spacer(minLength: 12)
@@ -3764,9 +3764,9 @@ struct NativeMediaServerDetailSkeletonView: View {
 
   private var mediaStreamsSkeleton: some View {
     let cards: [(symbol: String, title: String)] = [
-      ("video", "视频"),
-      ("speaker.wave.2", "音频"),
-      ("captions.bubble", "字幕"),
+      ("video", L10n.text("视频")),
+      ("speaker.wave.2", L10n.text("音频")),
+      ("captions.bubble", L10n.text("字幕")),
     ]
     let isLight = colorScheme == .light
     let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
@@ -3785,7 +3785,7 @@ struct NativeMediaServerDetailSkeletonView: View {
                 Image(systemName: item.symbol)
                   .font(.subheadline.weight(.medium))
                   .foregroundStyle(.primary.opacity(0.75))
-                Text(item.title)
+                Text(L10n.text(item.title))
                   .font(.callout.weight(.semibold))
                   .foregroundStyle(.primary)
                 Spacer(minLength: 0)

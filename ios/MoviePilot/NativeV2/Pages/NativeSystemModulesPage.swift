@@ -49,10 +49,10 @@ struct NativeSystemModulesPage: View {
     var id: String { rawValue }
     var title: String {
       switch self {
-      case .search: "搜索站点"
-      case .music: "音乐搜索站点"
-      case .subscribe: "订阅站点"
-      case .musicSubscribe: "音乐订阅站点"
+      case .search: L10n.text("搜索站点")
+      case .music: L10n.text("音乐搜索站点")
+      case .subscribe: L10n.text("订阅站点")
+      case .musicSubscribe: L10n.text("音乐订阅站点")
       }
     }
   }
@@ -144,7 +144,7 @@ struct NativeSystemModulesPage: View {
           serverProviders: channelSettings.providers
         ) { created in
           feedbackIsError = false
-          feedback = "已创建渠道连接「\(created.name)」。"
+          feedback = L10n.format("已创建渠道连接「%@」。", "\(created.name)")
           Task { await reloadChannelSettings() }
         }
       }
@@ -310,7 +310,7 @@ struct NativeSystemModulesPage: View {
                     ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
                 )
                 .foregroundStyle(feedbackIsError ? NativeTheme.warning : NativeTheme.success)
-                Text(feedback).font(.subheadline).foregroundStyle(.primary.opacity(0.88))
+                Text(L10n.text(feedback)).font(.subheadline).foregroundStyle(.primary.opacity(0.88))
                 Spacer(minLength: 0)
               }
             }
@@ -495,7 +495,7 @@ struct NativeSystemModulesPage: View {
 
     case .directories:
       VStack(alignment: .leading, spacing: 18) {
-        sectionHeader("刮削策略", count: 0)
+        sectionHeader(L10n.text("刮削策略"), count: 0)
         CinematicPanel(padding: 0) {
           HStack(spacing: 14) {
             NativeSkeletonBlock(width: 24, height: 24, cornerRadius: 6)
@@ -512,7 +512,7 @@ struct NativeSystemModulesPage: View {
         }
         .nativeSkeletonShimmer()
 
-        sectionHeader("下载与媒体库整理目录", count: 0)
+        sectionHeader(L10n.text("下载与媒体库整理目录"), count: 0)
         VStack(spacing: 14) {
           ForEach(0..<2, id: \.self) { _ in
             CinematicPanel(padding: 15) {
@@ -542,23 +542,23 @@ struct NativeSystemModulesPage: View {
         }
         .nativeSkeletonShimmer()
 
-        sectionHeader("已挂载存储", count: 0)
+        sectionHeader(L10n.text("已挂载存储"), count: 0)
         NativeCardListSkeletonView(count: 2, style: .groupedIconList)
       }
 
     case .services:
       VStack(alignment: .leading, spacing: 14) {
         if policyStore.isResourceSearchEnabled {
-          sectionHeader("下载器", count: 0)
+          sectionHeader(L10n.text("下载器"), count: 0)
           NativeCardListSkeletonView(count: 2, style: .iconRow)
         }
-        sectionHeader("媒体服务器", count: 0)
+        sectionHeader(L10n.text("媒体服务器"), count: 0)
         NativeCardListSkeletonView(count: 2, style: .iconRow)
       }
 
     case .notifications:
       VStack(alignment: .leading, spacing: 14) {
-        sectionHeader("通知渠道", count: 0)
+        sectionHeader(L10n.text("通知渠道"), count: 0)
         VStack(spacing: 14) {
           ForEach(0..<3, id: \.self) { _ in
             CinematicPanel(padding: 15) {
@@ -586,7 +586,7 @@ struct NativeSystemModulesPage: View {
 
     case .rules:
       VStack(alignment: .leading, spacing: 14) {
-        sectionHeader("优先级规则组", count: 0)
+        sectionHeader(L10n.text("优先级规则组"), count: 0)
         VStack(spacing: 12) {
           ForEach(0..<2, id: \.self) { _ in
             CinematicPanel(padding: 13) {
@@ -604,7 +604,7 @@ struct NativeSystemModulesPage: View {
         }
         .nativeSkeletonShimmer()
 
-        sectionHeader("自定义识别词", count: 0)
+        sectionHeader(L10n.text("自定义识别词"), count: 0)
         CinematicPanel(padding: 13) {
           VStack(alignment: .leading, spacing: 8) {
             ForEach(0..<4, id: \.self) { idx in
@@ -619,7 +619,7 @@ struct NativeSystemModulesPage: View {
 
     case .scraping:
       VStack(alignment: .leading, spacing: 12) {
-        sectionHeader("刮削策略", count: scrapingFields.count)
+        sectionHeader(L10n.text("刮削策略"), count: scrapingFields.count)
         CinematicPanel(padding: 14) {
           VStack(spacing: 12) {
             ForEach(0..<min(max(scrapingFields.count, 6), 8), id: \.self) { idx in
@@ -638,7 +638,7 @@ struct NativeSystemModulesPage: View {
 
     case .nettest:
       VStack(alignment: .leading, spacing: 12) {
-        sectionHeader("网络连通性测试", count: 0)
+        sectionHeader(L10n.text("网络连通性测试"), count: 0)
         NativeCardListSkeletonView(count: 5, style: .iconRow, showsIcon: false)
       }
     }
@@ -691,8 +691,8 @@ struct NativeSystemModulesPage: View {
               .foregroundStyle(.primary)
             Text(
               selected.isEmpty
-                ? (scope.usesMusicCatalog ? "不选时使用全部音乐站点" : "未勾选特定站点时默认覆盖全部已启用站点")
-                : "已选择 \(selected.count) / \(activeSites.count) 个已启用站点"
+                ? (scope.usesMusicCatalog ? L10n.text("不选时使用全部音乐站点") : L10n.text("未勾选特定站点时默认覆盖全部已启用站点"))
+                : L10n.format("已选择 %@ / %@ 个已启用站点", "\(selected.count)", "\(activeSites.count)")
             )
             .font(.caption)
             .foregroundStyle(.primary.opacity(0.68))
@@ -717,7 +717,7 @@ struct NativeSystemModulesPage: View {
       }
 
       if activeSites.isEmpty {
-        emptyCard("暂无已启用站点")
+        emptyCard(L10n.text("暂无已启用站点"))
       } else {
         CinematicPanel(padding: 0) {
           VStack(spacing: 0) {
@@ -736,7 +736,7 @@ struct NativeSystemModulesPage: View {
                 HStack(spacing: 10) {
                   NativeSiteIconView(session: session, siteID: site.id, size: 30, active: true)
                   VStack(alignment: .leading, spacing: 2) {
-                    Text(site.name)
+                    Text(L10n.text(site.name))
                       .font(.subheadline.weight(.medium))
                       .foregroundStyle(.primary)
                     if !site.domain.isEmpty {
@@ -766,8 +766,8 @@ struct NativeSystemModulesPage: View {
     HStack(spacing: 14) {
       Image(systemName: symbol).font(.system(size: 18, weight: .medium)).frame(width: 24)
       VStack(alignment: .leading, spacing: 3) {
-        Text(title).font(.body.weight(.medium))
-        Text(subtitle).font(.caption).foregroundStyle(.secondary)
+        Text(L10n.text(title)).font(.body.weight(.medium))
+        Text(L10n.text(subtitle)).font(.caption).foregroundStyle(.secondary)
       }
       Spacer()
       Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(
@@ -784,15 +784,15 @@ struct NativeSystemModulesPage: View {
             NativeSystemModulesPage(session: session, initialDomain: .scraping)
           } label: {
             directoryAction(
-              "刮削策略", symbol: "text.below.photo",
-              subtitle: policyStore.isMusicEnabled ? "元数据、图片和歌词" : "元数据与图片")
+              L10n.text("刮削策略"), symbol: "text.below.photo",
+              subtitle: policyStore.isMusicEnabled ? L10n.text("元数据、图片和歌词") : L10n.text("元数据与图片"))
           }.accessibilityIdentifier("native-directory-scraping")
         }.buttonStyle(.plain)
       }
 
-      sectionHeader("下载与媒体库整理目录", count: directories.count)
+      sectionHeader(L10n.text("下载与媒体库整理目录"), count: directories.count)
       if directories.isEmpty {
-        emptyCard("暂无目录映射配置，点击右上角「+」新增整理目录。")
+        emptyCard(L10n.text("暂无目录映射配置，点击右上角「+」新增整理目录。"))
       } else {
         ForEach(
           Array(directories.enumerated()).filter {
@@ -810,7 +810,7 @@ struct NativeSystemModulesPage: View {
                     .foregroundStyle(NativeTheme.brand)
                     .padding(.horizontal, 7).padding(.vertical, 2.5)
                     .background(NativeTheme.brand.opacity(0.14), in: Capsule())
-                  Text(dir.displayName)
+                  Text(L10n.text(dir.displayName))
                     .font(.body.weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
@@ -867,13 +867,13 @@ struct NativeSystemModulesPage: View {
                       miniChip(dir.monitorLabel)
                     }
                     if dir.renaming == true {
-                      miniChip("智能重命名")
+                      miniChip(L10n.text("智能重命名"))
                     }
                     if dir.scraping == true {
-                      miniChip("自动刮削")
+                      miniChip(L10n.text("自动刮削"))
                     }
                     if dir.notify == true {
-                      miniChip("通知")
+                      miniChip(L10n.text("通知"))
                     }
                   }
                 }
@@ -936,7 +936,7 @@ struct NativeSystemModulesPage: View {
       .padding(.horizontal, 2)
 
       if storages.isEmpty {
-        emptyCard("暂无已挂载存储，点击「新增存储」挂载本地或远程网盘。")
+        emptyCard(L10n.text("暂无已挂载存储，点击「新增存储」挂载本地或远程网盘。"))
       } else {
         VStack(spacing: 12) {
           ForEach(Array(storages.enumerated()), id: \.element.reference) { idx, storage in
@@ -951,9 +951,9 @@ struct NativeSystemModulesPage: View {
   private var servicesContent: some View {
     VStack(alignment: .leading, spacing: 14) {
       if policyStore.isResourceSearchEnabled {
-        sectionHeader("下载器", count: downloaders.count)
+        sectionHeader(L10n.text("下载器"), count: downloaders.count)
         if downloaders.isEmpty {
-          emptyCard("暂无已配置下载器")
+          emptyCard(L10n.text("暂无已配置下载器"))
         } else {
           ForEach(downloaders) { item in
             serviceRowCard(item, iconKind: .downloader)
@@ -961,9 +961,9 @@ struct NativeSystemModulesPage: View {
         }
       }
 
-      sectionHeader("媒体服务器", count: mediaservers.count)
+      sectionHeader(L10n.text("媒体服务器"), count: mediaservers.count)
       if mediaservers.isEmpty {
-        emptyCard("暂无已配置媒体服务器")
+        emptyCard(L10n.text("暂无已配置媒体服务器"))
       } else {
         ForEach(
           mediaservers.filter { policyStore.isMusicEnabled || $0.type.lowercased() != "navidrome" }
@@ -983,15 +983,15 @@ struct NativeSystemModulesPage: View {
         NativeBrandIcon(kind: iconKind, type: item.type, size: 40, cornerRadius: 11)
         VStack(alignment: .leading, spacing: 3) {
           HStack(spacing: 6) {
-            Text(item.name).font(.headline).foregroundStyle(.primary)
+            Text(L10n.text(item.name)).font(.headline).foregroundStyle(.primary)
             if item.isDefault {
-              miniChip("默认")
+              miniChip(L10n.text("默认"))
             }
           }
-          Text(item.type).font(.caption.monospaced()).foregroundStyle(.primary.opacity(0.66))
+          Text(L10n.text(item.type)).font(.caption.monospaced()).foregroundStyle(.primary.opacity(0.66))
         }
         Spacer()
-        statusTag(item.enabled ? "已启用" : "已停用", active: item.enabled)
+        statusTag(item.enabled ? L10n.text("已启用") : L10n.text("已停用"), active: item.enabled)
       }
     }
   }
@@ -1000,7 +1000,7 @@ struct NativeSystemModulesPage: View {
   private func storageCard(_ storage: StorageInstanceRecord, index: Int) -> some View {
     let usage = storageUsages[storage.reference]
     let isLocal = storage.type.lowercased() == "local"
-    let statusTitle = isLocal ? "本地" : (storage.isConfigured ? "已配置" : "未配置")
+    let statusTitle = isLocal ? L10n.text("本地") : (storage.isConfigured ? L10n.text("已配置") : L10n.text("未配置"))
     return Button {
       configuringStorage = storage
     } label: {
@@ -1009,7 +1009,7 @@ struct NativeSystemModulesPage: View {
           HStack(spacing: 13) {
             NativeBrandIcon(kind: .storage, type: storage.type, size: 40, cornerRadius: 11)
             VStack(alignment: .leading, spacing: 3) {
-              Text(storage.name)
+              Text(L10n.text(storage.name))
                 .font(.body.weight(.semibold))
                 .foregroundStyle(.primary)
                 .lineLimit(1)
@@ -1062,7 +1062,7 @@ struct NativeSystemModulesPage: View {
       Button {
         configuringStorage = storage
       } label: {
-        Label(isLocal ? "查看与重命名" : "配置 / 授权", systemImage: "gearshape")
+        Label(isLocal ? L10n.text("查看与重命名") : L10n.text("配置 / 授权"), systemImage: "gearshape")
       }
       Button {
         renamingStorage = storage
@@ -1103,9 +1103,9 @@ struct NativeSystemModulesPage: View {
   private var notificationsContent: some View {
     let orderedConnections = channelSettings.orderedConnections
     return VStack(alignment: .leading, spacing: 14) {
-      sectionHeader("消息渠道连接", count: orderedConnections.count)
+      sectionHeader(L10n.text("消息渠道连接"), count: orderedConnections.count)
       if orderedConnections.isEmpty {
-        emptyCard("暂无共享消息渠道连接，点击右上角「+」新建连接。")
+        emptyCard(L10n.text("暂无共享消息渠道连接，点击右上角「+」新建连接。"))
       } else {
         ForEach(Array(orderedConnections.enumerated()), id: \.element.id) { idx, conn in
           channelConnectionCard(conn, index: idx, totalCount: orderedConnections.count)
@@ -1146,7 +1146,7 @@ struct NativeSystemModulesPage: View {
             NativeBrandIcon(
               kind: .notification, type: conn.provider, size: 42, cornerRadius: 11)
             VStack(alignment: .leading, spacing: 3) {
-              Text(conn.name)
+              Text(L10n.text(conn.name))
                 .font(.body.weight(.semibold))
                 .foregroundStyle(.primary)
                 .lineLimit(1)
@@ -1164,7 +1164,7 @@ struct NativeSystemModulesPage: View {
                 .padding(.vertical, 2.5)
                 .background(NativeTheme.warning.opacity(0.14), in: Capsule())
             }
-            statusTag(conn.enabled ? "已启用" : "已停用", active: conn.enabled)
+            statusTag(conn.enabled ? L10n.text("已启用") : L10n.text("已停用"), active: conn.enabled)
             Image(systemName: "chevron.right")
               .font(.caption.weight(.semibold))
               .foregroundStyle(.secondary.opacity(0.55))
@@ -1229,15 +1229,15 @@ struct NativeSystemModulesPage: View {
   /// 过滤规则组与自定义识别词视图。
   private var rulesContent: some View {
     VStack(alignment: .leading, spacing: 14) {
-      sectionHeader("优先级规则组", count: ruleGroups.count)
+      sectionHeader(L10n.text("优先级规则组"), count: ruleGroups.count)
       if ruleGroups.isEmpty {
-        emptyCard("暂无自定义过滤规则组")
+        emptyCard(L10n.text("暂无自定义过滤规则组"))
       } else {
         ForEach(ruleGroups) { group in
           CinematicPanel(padding: 13) {
             VStack(alignment: .leading, spacing: 6) {
               HStack {
-                Text(group.name).font(.headline).foregroundStyle(.primary)
+                Text(L10n.text(group.name)).font(.headline).foregroundStyle(.primary)
                 Spacer()
                 if let mediaType = group.mediaType, !mediaType.isEmpty {
                   miniChip(mediaType)
@@ -1254,15 +1254,15 @@ struct NativeSystemModulesPage: View {
         }
       }
 
-      sectionHeader("自定义识别词", count: customIdentifiers.count)
+      sectionHeader(L10n.text("自定义识别词"), count: customIdentifiers.count)
       if customIdentifiers.isEmpty {
-        emptyCard("暂无自定义识别词")
+        emptyCard(L10n.text("暂无自定义识别词"))
       } else {
         CinematicPanel(padding: 13) {
           VStack(alignment: .leading, spacing: 6) {
             ForEach(Array(customIdentifiers.prefix(30).enumerated()), id: \.offset) { idx, line in
               if idx > 0 { Divider().overlay(.primary.opacity(0.08)) }
-              Text(line)
+              Text(L10n.text(line))
                 .font(.caption.monospaced())
                 .foregroundStyle(.primary.opacity(0.86))
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -1291,16 +1291,15 @@ struct NativeSystemModulesPage: View {
     return VStack(alignment: .leading, spacing: 16) {
       ForEach(names, id: \.self) { name in
         let fields = groups[name] ?? []
-        sectionHeader(name, count: fields.count)
+        sectionHeader(L10n.text(name), count: fields.count)
         CinematicPanel(padding: 14) {
           VStack(spacing: 0) {
             ForEach(fields, id: \.key) { field in
               if field.key != fields.first?.key { Divider() }
               HStack {
-                Text(field.title).font(.subheadline)
+                Text(L10n.text(field.title)).font(.subheadline)
                 Spacer(minLength: 8)
-                Picker(
-                  field.title,
+                Picker(L10n.text(field.title),
                   selection: Binding(
                     get: { scrapingDraft[field.key] ?? field.initial },
                     set: {
@@ -1310,7 +1309,7 @@ struct NativeSystemModulesPage: View {
                   )
                 ) {
                   ForEach(field.options.indices, id: \.self) { i in
-                    Text(field.labels[i]).tag(field.options[i])
+                    Text(L10n.text(field.labels[i])).tag(field.options[i])
                   }
                 }
                 .labelsHidden()
@@ -1329,9 +1328,9 @@ struct NativeSystemModulesPage: View {
   /// 网络连通性诊断视图（`GET /api/v1/system/nettest/targets` + 单目标测速）。
   private var nettestContent: some View {
     VStack(alignment: .leading, spacing: 12) {
-      sectionHeader("网络连通性测试", count: netTargets.count)
+      sectionHeader(L10n.text("网络连通性测试"), count: netTargets.count)
       if netTargets.isEmpty {
-        emptyCard("暂无可用网络测试目标")
+        emptyCard(L10n.text("暂无可用网络测试目标"))
       } else {
         ForEach(netTargets) { target in
           let result = netResults[target.id]
@@ -1339,13 +1338,13 @@ struct NativeSystemModulesPage: View {
           CinematicPanel(padding: 13) {
             HStack(spacing: 10) {
               VStack(alignment: .leading, spacing: 3) {
-                Text(target.name).font(.headline).foregroundStyle(.primary)
+                Text(L10n.text(target.name)).font(.headline).foregroundStyle(.primary)
                 Text(target.address)
                   .font(.caption.monospaced())
                   .foregroundStyle(.primary.opacity(0.64))
                   .lineLimit(1)
                 if let result {
-                  Text(result.summary)
+                  Text(L10n.text(result.summary))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(
                       result.success
@@ -1388,7 +1387,7 @@ struct NativeSystemModulesPage: View {
 
   private func sectionHeader(_ title: String, count: Int) -> some View {
     HStack {
-      Text(title)
+      Text(L10n.text(title))
         .font(.footnote.weight(.medium))
         .foregroundStyle(.secondary)
         .accessibilityAddTraits(.isHeader)
@@ -1402,7 +1401,7 @@ struct NativeSystemModulesPage: View {
 
   private func statusTag(_ text: String, active: Bool) -> some View {
     let tint: Color = active ? Color(red: 0.48, green: 0.86, blue: 0.64) : .secondary
-    return Text(text)
+    return Text(L10n.text(text))
       .font(.caption2.weight(.medium))
       .foregroundStyle(tint)
       .padding(.horizontal, 7)
@@ -1415,7 +1414,7 @@ struct NativeSystemModulesPage: View {
   }
 
   private func miniChip(_ text: String) -> some View {
-    Text(text)
+    Text(L10n.text(text))
       .font(.caption2.weight(.medium))
       .foregroundStyle(NativeTheme.brand)
       .padding(.horizontal, 7)
@@ -1425,7 +1424,7 @@ struct NativeSystemModulesPage: View {
 
   private func emptyCard(_ text: String) -> some View {
     CinematicPanel {
-      Text(text)
+      Text(L10n.text(text))
         .font(.subheadline)
         .foregroundStyle(.primary.opacity(0.70))
         .frame(maxWidth: .infinity, minHeight: 80)
@@ -1578,11 +1577,11 @@ struct NativeSystemModulesPage: View {
         originalSites[kind] = ids
       }
       try Task.checkCancellation()
-      feedback = "搜索与订阅站点范围已保存。"
+      feedback = L10n.text("搜索与订阅站点范围已保存。")
     } catch is CancellationError {
       return
     } catch {
-      feedback = "保存站点范围失败，请稍后重试。"
+      feedback = L10n.text("保存站点范围失败，请稍后重试。")
     }
   }
 
@@ -1637,7 +1636,7 @@ struct NativeSystemModulesPage: View {
       try await NativeStorageManageAPI.saveInstances(next, session: session)
       await reloadStoragesAndUsages()
       feedbackIsError = false
-      feedback = "已新增存储「\(record.name)」。"
+      feedback = L10n.format("已新增存储「%@」。", "\(record.name)")
       if openConfigAfterCreate {
         let resolved = storages.first(where: { $0.reference == record.reference }) ?? record
         configuringStorage = resolved
@@ -1661,7 +1660,7 @@ struct NativeSystemModulesPage: View {
       try await NativeStorageManageAPI.saveInstances(next, session: session)
       storages = next
       feedbackIsError = false
-      feedback = "已将存储重命名为「\(newName)」。"
+      feedback = L10n.format("已将存储重命名为「%@」。", "\(newName)")
       return nil
     } catch {
       return L10n.text("重命名存储失败，请稍后重试。")
@@ -1678,10 +1677,10 @@ struct NativeSystemModulesPage: View {
       try await NativeStorageManageAPI.saveInstances(next, session: session)
       storages = next
       feedbackIsError = false
-      feedback = "已调整存储顺序。"
+      feedback = L10n.text("已调整存储顺序。")
     } catch {
       feedbackIsError = true
-      feedback = "调整存储顺序失败，请稍后重试。"
+      feedback = L10n.text("调整存储顺序失败，请稍后重试。")
     }
   }
 
@@ -1698,14 +1697,14 @@ struct NativeSystemModulesPage: View {
         storageUsages.removeValue(forKey: target.reference)
         await reloadStoragesAndUsages()
         feedbackIsError = false
-        feedback = "已重置存储「\(target.name)」配置。"
+        feedback = L10n.format("已重置存储「%@」配置。", "\(target.name)")
       } else {
         feedbackIsError = true
-        feedback = res.message.isEmpty ? "重置存储配置失败。" : res.message
+        feedback = res.message.isEmpty ? L10n.text("重置存储配置失败。") : res.message
       }
     } catch {
       feedbackIsError = true
-      feedback = "重置存储配置失败，请稍后重试。"
+      feedback = L10n.text("重置存储配置失败，请稍后重试。")
     }
   }
 
@@ -1717,10 +1716,10 @@ struct NativeSystemModulesPage: View {
       storages = next
       storageUsages.removeValue(forKey: target.reference)
       feedbackIsError = false
-      feedback = "已删除存储「\(target.name)」。"
+      feedback = L10n.format("已删除存储「%@」。", "\(target.name)")
     } catch {
       feedbackIsError = true
-      feedback = "删除存储失败，请稍后重试。"
+      feedback = L10n.text("删除存储失败，请稍后重试。")
     }
   }
 
@@ -1755,15 +1754,15 @@ struct NativeSystemModulesPage: View {
       )
       await reloadChannelSettings()
       feedbackIsError = false
-      feedback = "已调整通知渠道顺序。"
+      feedback = L10n.text("已调整通知渠道顺序。")
     } catch {
       if NativeChannelSettingsAPI.isConflict(error) {
         feedbackIsError = true
-        feedback = "其他页面已调整通知渠道顺序，已自动刷新。"
+        feedback = L10n.text("其他页面已调整通知渠道顺序，已自动刷新。")
         await reloadChannelSettings()
       } else {
         feedbackIsError = true
-        feedback = "调整通知渠道顺序失败，请稍后重试。"
+        feedback = L10n.text("调整通知渠道顺序失败，请稍后重试。")
       }
     }
   }
@@ -1796,19 +1795,19 @@ struct NativeSystemModulesPage: View {
       if res.success {
         await reloadChannelSettings()
         feedbackIsError = false
-        feedback = "已移除渠道连接「\(target.connection.name)」。"
+        feedback = L10n.format("已移除渠道连接「%@」。", "\(target.connection.name)")
       } else {
         feedbackIsError = true
-        feedback = res.message.isEmpty ? "移除渠道连接失败。" : res.message
+        feedback = res.message.isEmpty ? L10n.text("移除渠道连接失败。") : res.message
       }
     } catch {
       if NativeChannelSettingsAPI.isConflict(error) {
         feedbackIsError = true
-        feedback = "该连接配置已在其他页面更新，已自动重新读取，请确认后再移除。"
+        feedback = L10n.text("该连接配置已在其他页面更新，已自动重新读取，请确认后再移除。")
         await reloadChannelSettings()
       } else {
         feedbackIsError = true
-        feedback = "移除渠道连接失败，请稍后重试。"
+        feedback = L10n.text("移除渠道连接失败，请稍后重试。")
       }
     }
   }
@@ -1846,7 +1845,7 @@ struct NativeSystemModulesPage: View {
     return await persistDirectories(
       next,
       successMessage: index == nil
-        ? "已新增整理目录「\(item.displayName)」。" : "已保存整理目录「\(item.displayName)」。")
+        ? L10n.format("已新增整理目录「%@」。", "\(item.displayName)") : L10n.format("已保存整理目录「%@」。", "\(item.displayName)"))
   }
 
   /// 仅显式移动目录时重排优先级，保留账号引用和未识别字段。
@@ -1858,7 +1857,7 @@ struct NativeSystemModulesPage: View {
     let item = next.remove(at: source)
     next.insert(item, at: destination)
     for index in next.indices { next[index]["priority"] = .number(Decimal(index)) }
-    _ = await persistDirectories(next, successMessage: "已更新整理目录优先级。")
+    _ = await persistDirectories(next, successMessage: L10n.text("已更新整理目录优先级。"))
   }
 
   /// 删除只作用于用户确认过的快照。
@@ -1867,7 +1866,7 @@ struct NativeSystemModulesPage: View {
     var next = directoryRows
     next.remove(at: index)
     _ = await persistDirectories(
-      next, successMessage: "已删除整理目录「\(directories[index].displayName)」。")
+      next, successMessage: L10n.format("已删除整理目录「%@」。", "\(directories[index].displayName)"))
   }
 
   /// 写前再次核对整表，拒绝覆盖其他端的新值。失败后再次保存可确认此前已经生效的请求。
@@ -1901,7 +1900,7 @@ struct NativeSystemModulesPage: View {
     } catch {
       guard isCurrentLoad(for: .directories, generation: generation) else { return false }
       feedbackIsError = true
-      feedback = "未能确认整理目录，请刷新后核对。"
+      feedback = L10n.text("未能确认整理目录，请刷新后核对。")
       return false
     }
   }
@@ -1940,13 +1939,13 @@ struct NativeSystemModulesPage: View {
       scrapingPolicy = saved
       scrapingDraft = saved.initial
       feedbackIsError = false
-      feedback = "刮削策略已保存。"
+      feedback = L10n.text("刮削策略已保存。")
     } catch {
       guard isCurrentLoad(for: .scraping, generation: generation), !Task.isCancelled else { return }
       feedbackIsError = true
       feedback =
         error as? ScrapingPolicy.Failure == .conflict
-        ? "同一策略已被修改，请重新进入后核对。" : "未能确认刮削策略，请重试。"
+        ? L10n.text("同一策略已被修改，请重新进入后核对。") : L10n.text("未能确认刮削策略，请重试。")
     }
   }
 
@@ -1991,11 +1990,11 @@ struct NativeSystemModulesPage: View {
       ).value
       try Task.checkCancellation()
       guard isCurrentLoad(for: .nettest, generation: generation) else { return }
-      let ms = data.time.map { "\(Int($0.rounded())) ms" } ?? "连通正常"
-      netResults[target.id] = NativeNetTestResult(success: true, summary: "连通正常 · \(ms)")
+      let ms = data.time.map { "\(Int($0.rounded())) ms" } ?? L10n.text("连通正常")
+      netResults[target.id] = NativeNetTestResult(success: true, summary: L10n.format("连通正常 · %@", "\(ms)"))
     } catch {
       guard !Task.isCancelled, isCurrentLoad(for: .nettest, generation: generation) else { return }
-      netResults[target.id] = NativeNetTestResult(success: false, summary: "连接超时或不可达")
+      netResults[target.id] = NativeNetTestResult(success: false, summary: L10n.text("连接超时或不可达"))
     }
   }
 }
@@ -2031,14 +2030,14 @@ private struct NativeDirectoryConfig: Codable, Sendable, Identifiable {
   var id: String {
     "\(priority ?? 0)|\(name ?? "")|\(storage ?? "local")|\(downloadPath ?? "")|\(libraryStorage ?? "local")|\(libraryPath ?? "")"
   }
-  var displayName: String { (name?.isEmpty == false ? name : nil) ?? storage ?? "媒体目录" }
+  var displayName: String { (name?.isEmpty == false ? name : nil) ?? storage ?? L10n.text("媒体目录") }
 
   var transferLabel: String {
     switch (transferType ?? "").lowercased() {
-    case "link": "硬链接"
-    case "softlink": "软链接"
-    case "copy": "复制"
-    case "move": "移动"
+    case "link": L10n.text("硬链接")
+    case "softlink": L10n.text("软链接")
+    case "copy": L10n.text("复制")
+    case "move": L10n.text("移动")
     case "reflink": "Reflink"
     case "": ""
     default: transferType ?? ""
@@ -2047,8 +2046,8 @@ private struct NativeDirectoryConfig: Codable, Sendable, Identifiable {
 
   var monitorLabel: String {
     switch (monitorType ?? "").lowercased() {
-    case "downloader": "下载器监控"
-    case "monitor": "目录监控"
+    case "downloader": L10n.text("下载器监控")
+    case "monitor": L10n.text("目录监控")
     case "": ""
     default: monitorType ?? ""
     }
@@ -2086,7 +2085,7 @@ private struct NativeServiceConfig: Decodable, Sendable, Identifiable {
 
   init(from decoder: Decoder) throws {
     let c = try decoder.container(keyedBy: CodingKeys.self)
-    name = (try? c.decodeIfPresent(String.self, forKey: .name)) ?? "服务"
+    name = (try? c.decodeIfPresent(String.self, forKey: .name)) ?? L10n.text("服务")
     type = (try? c.decodeIfPresent(String.self, forKey: .type)) ?? ""
     enabled = (try? c.decodeIfPresent(Bool.self, forKey: .enabled)) ?? false
     isDefault = (try? c.decodeIfPresent(Bool.self, forKey: .isDefault)) ?? false
@@ -2106,7 +2105,7 @@ private struct NativeFilterRuleGroup: Decodable, Sendable, Identifiable {
 
   init(from decoder: Decoder) throws {
     let c = try decoder.container(keyedBy: CodingKeys.self)
-    name = (try? c.decodeIfPresent(String.self, forKey: .name)) ?? "规则组"
+    name = (try? c.decodeIfPresent(String.self, forKey: .name)) ?? L10n.text("规则组")
     ruleString = (try? c.decodeIfPresent(String.self, forKey: .ruleString)) ?? ""
     mediaType = try? c.decodeIfPresent(String.self, forKey: .mediaType)
   }
@@ -2148,7 +2147,7 @@ private struct NativeSiteScopeOption: Decodable, Sendable, Identifiable {
   init(from decoder: Decoder) throws {
     let c = try decoder.container(keyedBy: CodingKeys.self)
     id = (try? c.decode(Int.self, forKey: .id)) ?? 0
-    name = (try? c.decodeIfPresent(String.self, forKey: .name)) ?? "站点 #\(id)"
+    name = (try? c.decodeIfPresent(String.self, forKey: .name)) ?? L10n.format("站点 #%@", "\(id)")
     domain = (try? c.decodeIfPresent(String.self, forKey: .domain)) ?? ""
     isActive = (try? c.decodeIfPresent(Bool.self, forKey: .isActive)) ?? true
   }
@@ -2331,7 +2330,7 @@ private struct NativeDirectoryEditorSheet: View {
 
   /// 仅展示允许当前媒体类型的已启用分类。
   private var categoryOptions: [(String, String)] {
-    [("", "全部")]
+    [("", L10n.text("全部"))]
       + (catalog?.categories ?? []).filter { $0.enabled && $0.type == mediaType }.map {
         ($0.id, $0.label)
       }
@@ -2372,7 +2371,7 @@ private struct NativeDirectoryEditorSheet: View {
         .scrollIndicators(.hidden)
         .accessibilityIdentifier("native-directory-editor-scroll")
       }
-      .navigationTitle(initial == nil ? "新增整理目录" : "编辑整理目录")
+      .navigationTitle(initial == nil ? L10n.text("新增整理目录") : L10n.text("编辑整理目录"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .task(id: attempt) {
@@ -2391,7 +2390,7 @@ private struct NativeDirectoryEditorSheet: View {
             .tint(.primary)
         }
         ToolbarItem(placement: .confirmationAction) {
-          Button(saving ? "保存中" : "保存") { Task { await commitSave() } }
+          Button(saving ? L10n.text("保存中") : L10n.text("保存")) { Task { await commitSave() } }
             .fontWeight(.semibold)
             .tint(.primary)
             .disabled(!canSubmit)
@@ -2422,8 +2421,8 @@ private struct NativeDirectoryEditorSheet: View {
           CinematicFormDivider()
           dirMenuRow(
             title: L10n.text("媒体类型"),
-            value: mediaType.isEmpty ? "全部" : mediaType,
-            options: [("", "全部"), ("电影", "电影"), ("电视剧", "电视剧"), ("音乐", "音乐")].filter {
+            value: mediaType.isEmpty ? L10n.text("全部") : mediaType,
+            options: [("", L10n.text("全部")), ("电影", L10n.text("电影")), ("电视剧", L10n.text("电视剧")), ("音乐", L10n.text("音乐"))].filter {
               policyStore.isMusicEnabled || $0.0 != "音乐"
             },
             selection: typeSelection
@@ -2438,7 +2437,7 @@ private struct NativeDirectoryEditorSheet: View {
               dirMenuRow(
                 title: L10n.text("媒体分类"),
                 value: selectedCategory?.label
-                  ?? (hasReference ? (categoryID.isEmpty ? mediaCategory : categoryID) : "全部"),
+                  ?? (hasReference ? (categoryID.isEmpty ? mediaCategory : categoryID) : L10n.text("全部")),
                 options: categoryOptions, selection: categorySelection
               )
               .accessibilityIdentifier("directory-media-category")
@@ -2512,16 +2511,16 @@ private struct NativeDirectoryEditorSheet: View {
           dirMenuRow(
             title: L10n.text("监控方式"),
             value: monitorType == "monitor"
-              ? "目录监控" : (monitorType == "downloader" ? "下载器监控" : "不监控"),
-            options: [("", "不监控"), ("downloader", "下载器监控"), ("monitor", "目录监控")],
+              ? L10n.text("目录监控") : (monitorType == "downloader" ? L10n.text("下载器监控") : L10n.text("不监控")),
+            options: [("", L10n.text("不监控")), ("downloader", L10n.text("下载器监控")), ("monitor", L10n.text("目录监控"))],
             selection: $monitorType
           )
           if monitorType == "monitor" {
             CinematicFormDivider()
             dirMenuRow(
               title: L10n.text("监控模式"),
-              value: monitorMode == "compatibility" ? "兼容模式" : "性能模式",
-              options: [("fast", "性能模式"), ("compatibility", "兼容模式")],
+              value: monitorMode == "compatibility" ? L10n.text("兼容模式") : L10n.text("性能模式"),
+              options: [("fast", L10n.text("性能模式")), ("compatibility", L10n.text("兼容模式"))],
               selection: $monitorMode
             )
           }
@@ -2541,14 +2540,14 @@ private struct NativeDirectoryEditorSheet: View {
           dirMenuRow(
             title: L10n.text("覆盖模式"),
             value: [
-              ("", "默认"), ("never", "从不覆盖"), ("always", "总是覆盖"), ("size", "按文件大小覆盖"),
-              ("latest", "仅保留最新版本"),
+              ("", L10n.text("默认")), ("never", L10n.text("从不覆盖")), ("always", L10n.text("总是覆盖")), ("size", L10n.text("按文件大小覆盖")),
+              ("latest", L10n.text("仅保留最新版本")),
             ].first(where: { $0.0 == overwriteMode })?.1 ?? overwriteMode,
             options: [
-              ("", "默认"), ("never", "从不覆盖"),
-              ("always", "总是覆盖"),
-              ("size", "按文件大小覆盖"),
-              ("latest", "仅保留最新版本"),
+              ("", L10n.text("默认")), ("never", L10n.text("从不覆盖")),
+              ("always", L10n.text("总是覆盖")),
+              ("size", L10n.text("按文件大小覆盖")),
+              ("latest", L10n.text("仅保留最新版本")),
             ],
             selection: $overwriteMode
           )
@@ -2618,17 +2617,17 @@ private struct NativeDirectoryEditorSheet: View {
           selection.wrappedValue = item.value
         } label: {
           if selection.wrappedValue == item.value {
-            Label(item.label, systemImage: "checkmark")
+            Label(L10n.text(item.label), systemImage: "checkmark")
           } else {
-            Text(item.label)
+            Text(L10n.text(item.label))
           }
         }
       }
     } label: {
       HStack(spacing: 10) {
-        Text(title).font(.body).foregroundStyle(.primary)
+        Text(L10n.text(title)).font(.body).foregroundStyle(.primary)
         Spacer()
-        Text(value).font(.subheadline).foregroundStyle(.secondary)
+        Text(L10n.text(value)).font(.subheadline).foregroundStyle(.secondary)
         Image(systemName: "chevron.up.chevron.down")
           .font(.caption.weight(.medium))
           .foregroundStyle(.secondary.opacity(0.65))

@@ -303,15 +303,45 @@ object RustCoreBridge {
     fun evalFormExpression(expr: String, modelJson: String): Boolean =
         runCatching { evaluatePluginExpression(expr, modelJson) }.getOrDefault(true)
 
-    /** 分析 5 字段 Cron 表达式并返回可读中文摘要。 */
-    fun analyzeCron(expr: String): CronSummaryFfi = analyzeCronExpression(expr)
+    /** 分析 5 字段 Cron 表达式，摘要按当前界面语言本地化（FFI 字段名保留 descriptionZh）。 */
+    fun analyzeCron(expr: String): CronSummaryFfi =
+        analyzeCronExpression(expr).also { it.descriptionZh = localizeCronDescription(it.descriptionZh) }
+
+    /** 将 Rust 返回的简体中文 Cron 摘要键转换为当前语言文案，数值占位保持不变。 */
+    private fun localizeCronDescription(raw: String): String {
+        Regex("^自定义调度（(\\d+) 段）$").matchEntire(raw)?.let {
+            return moviePilotCoreText("自定义调度（%@ 段）", it.groupValues[1])
+        }
+        if (raw.startsWith("自定义表达式：")) {
+            return moviePilotCoreText("自定义表达式：%@", raw.removePrefix("自定义表达式："))
+        }
+        Regex("^每 (.+) 分钟执行一次$").matchEntire(raw)?.let {
+            return moviePilotCoreText("每 %@ 分钟执行一次", it.groupValues[1])
+        }
+        Regex("^每 (.+) 小时的第 (.+) 分执行$").matchEntire(raw)?.let {
+            return moviePilotCoreText("每 %@ 小时的第 %@ 分执行", it.groupValues[1], it.groupValues[2])
+        }
+        Regex("^每天 (.+):(.+) 执行$").matchEntire(raw)?.let {
+            return moviePilotCoreText("每天 %@:%@ 执行", it.groupValues[1], it.groupValues[2])
+        }
+        Regex("^每月最后一天 (.+):(.+) 执行$").matchEntire(raw)?.let {
+            return moviePilotCoreText("每月最后一天 %@:%@ 执行", it.groupValues[1], it.groupValues[2])
+        }
+        Regex("^分:(.+) 时:(.+) 日:(.+) 月:(.+) 周:(.+)$").matchEntire(raw)?.let {
+            return moviePilotCoreText(
+                "分:%@ 时:%@ 日:%@ 月:%@ 周:%@",
+                it.groupValues[1], it.groupValues[2], it.groupValues[3], it.groupValues[4], it.groupValues[5],
+            )
+        }
+        return moviePilotCoreText(raw)
+    }
 
     /** 计算 3D 社区勋章金属基色与背面凹雕配色方案。 */
     fun medalPalette(medalId: String): MedalPaletteFfi = computeMedalPalette(medalId)
 
     /** 计算剧集订阅完成进度。 */
     fun subscribeProgress(total: Int, lack: Int): SubscribeProgressFfi =
-        computeSubscribeProgress(total, lack)
+        computeSubscribeProgress(total, lack).also { it.label = moviePilotCoreText(it.label) }
 
     private val syncJson = Json {
         ignoreUnknownKeys = true
@@ -445,7 +475,7 @@ object RustCoreBridge {
             ?: fileName?.substringAfterLast('/')?.substringAfterLast('\\')?.substringBeforeLast('.')?.trim()
             ?: ""
         return if (!seriesName.isNullOrBlank() && season != null && season > 1 && !base.contains("第${season}季")) {
-            "$base 第${season}季"
+            moviePilotCoreText("%@ 第%@季", base, season)
         } else {
             base
         }
@@ -809,10 +839,10 @@ object RustCoreBridge {
 
         val active = ordered.firstOrNull() ?: return null
         val label = when (active.kind) {
-            "strm_direct" -> "STRM 直链"
-            "server_lan" -> "局域网直连"
-            "server_wan" -> "外网直连"
-            else -> "后台中转"
+            "strm_direct" -> moviePilotCoreText("STRM 直链")
+            "server_lan" -> moviePilotCoreText("局域网直连")
+            "server_wan" -> moviePilotCoreText("外网直连")
+            else -> moviePilotCoreText("后台中转")
         }
         return PlaybackRoutePlanDto(
             active = active,
@@ -1542,20 +1572,20 @@ object RustCoreBridge {
             PasskeyCallbackOutcomeDto(
                 ok = false,
                 errorCode = "invalid",
-                errorMessageZh = "通行密钥验证结果无效，请重新尝试。",
+                errorMessageZh = moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"),
             )
         }
     }
 
     private fun fallbackNormalizeAddress(raw: String): String {
         val trimmed = raw.trim()
-        require(trimmed.isNotEmpty()) { "服务地址不能为空" }
+        require(trimmed.isNotEmpty()) { moviePilotCoreText("服务地址不能为空") }
         val candidate = if ("://" in trimmed) trimmed else "http://$trimmed"
         val uri = java.net.URI(candidate)
-        val scheme = uri.scheme?.lowercase() ?: error("仅支持 http 或 https 协议")
-        require(scheme == "http" || scheme == "https") { "仅支持 http 或 https 协议" }
-        require(uri.rawUserInfo == null) { "服务地址不允许内嵌用户名或密码" }
-        val host = uri.host?.lowercase()?.takeIf { it.isNotBlank() } ?: error("服务地址缺少合法主机名")
+        val scheme = uri.scheme?.lowercase() ?: error(moviePilotCoreText("仅支持 http 或 https 协议"))
+        require(scheme == "http" || scheme == "https") { moviePilotCoreText("仅支持 http 或 https 协议") }
+        require(uri.rawUserInfo == null) { moviePilotCoreText("服务地址不允许内嵌用户名或密码") }
+        val host = uri.host?.lowercase()?.takeIf { it.isNotBlank() } ?: error(moviePilotCoreText("服务地址缺少合法主机名"))
         val defaultPort = if (scheme == "https") 443 else 80
         val port = if (uri.port > 0 && uri.port != defaultPort) ":${uri.port}" else ""
         val cleanPath = (uri.rawPath ?: "").trimEnd('/')
@@ -1742,66 +1772,66 @@ object RustCoreBridge {
     ): PasskeyCallbackOutcomeDto {
         fun fail(code: String, msg: String?): PasskeyCallbackOutcomeDto =
             PasskeyCallbackOutcomeDto(ok = false, errorCode = code, errorMessageZh = msg)
-        if (transactionToken.isEmpty()) return fail("expired", "通行密钥验证已过期，请重新尝试。")
+        if (transactionToken.isEmpty()) return fail("expired", moviePilotCoreText("通行密钥验证已过期，请重新尝试。"))
         val norm = runCatching { fallbackNormalizeAddress(serverUrl) }.getOrNull()
-            ?: return fail("expired", "通行密钥验证已过期，请重新尝试。")
-        val (baseOrigin, _) = fallbackOriginKey(norm) ?: return fail("invalid", "通行密钥验证结果无效，请重新尝试。")
+            ?: return fail("expired", moviePilotCoreText("通行密钥验证已过期，请重新尝试。"))
+        val (baseOrigin, _) = fallbackOriginKey(norm) ?: return fail("invalid", moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
         if (!callbackUrl.startsWith("moviepilot://passkey/callback#result=")) {
-            return fail("invalid", "通行密钥验证结果无效，请重新尝试。")
+            return fail("invalid", moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
         }
         val encoded = callbackUrl.removePrefix("moviepilot://passkey/callback#result=")
         val bytes = fallbackDecodeCanonicalBase64Url(encoded, 1, 24_576)
-            ?: return fail("invalid", "通行密钥验证结果无效，请重新尝试。")
+            ?: return fail("invalid", moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
         val resultObj = runCatching {
             syncJson.parseToJsonElement(String(bytes, Charsets.UTF_8)) as? kotlinx.serialization.json.JsonObject
-        }.getOrNull() ?: return fail("invalid", "通行密钥验证结果无效，请重新尝试。")
+        }.getOrNull() ?: return fail("invalid", moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
         val ver = (resultObj["version"] as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { !it.isString }?.content?.toDoubleOrNull()
         val st = (resultObj["state"] as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { it.isString }?.content
         if (ver != 1.0 || st != expectedState || resultObj.size != 3) {
-            return fail("invalid", "通行密钥验证结果无效，请重新尝试。")
+            return fail("invalid", moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
         }
         (resultObj["error"] as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { it.isString }?.content?.let { errCode ->
             return when (errCode) {
                 "canceled" -> fail("canceled", null)
-                "expired" -> fail("expired", "通行密钥验证已过期，请重新尝试。")
-                "unsupported" -> fail("unsupported", "当前连接或系统不支持通行密钥，请使用 HTTPS 地址和支持的系统。")
-                "invalid" -> fail("invalid", "通行密钥验证结果无效，请重新尝试。")
-                "failed" -> fail("failed", "未能完成通行密钥验证，请重新尝试。")
-                else -> fail("invalid", "通行密钥验证结果无效，请重新尝试。")
+                "expired" -> fail("expired", moviePilotCoreText("通行密钥验证已过期，请重新尝试。"))
+                "unsupported" -> fail("unsupported", moviePilotCoreText("当前连接或系统不支持通行密钥，请使用 HTTPS 地址和支持的系统。"))
+                "invalid" -> fail("invalid", moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
+                "failed" -> fail("failed", moviePilotCoreText("未能完成通行密钥验证，请重新尝试。"))
+                else -> fail("invalid", moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
             }
         }
         val cred = resultObj["credential"] as? kotlinx.serialization.json.JsonObject
-            ?: return fail("invalid", "通行密钥验证结果无效，请重新尝试。")
+            ?: return fail("invalid", moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
         val id = (cred["id"] as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { it.isString }?.content
         val rawId = (cred["rawId"] as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { it.isString }?.content
         val cType = (cred["type"] as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { it.isString }?.content
         val resp = cred["response"] as? kotlinx.serialization.json.JsonObject
         if (cred.size != 4 || cType != "public-key" || id == null || id != rawId || resp == null || resp.size != 4) {
-            return fail("invalid", "通行密钥验证结果无效，请重新尝试。")
+            return fail("invalid", moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
         }
-        fallbackDecodeCanonicalBase64Url(id, 1, 1024) ?: return fail("invalid", "通行密钥验证结果无效，请重新尝试。")
+        fallbackDecodeCanonicalBase64Url(id, 1, 1024) ?: return fail("invalid", moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
         val authData = (resp["authenticatorData"] as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { it.isString }?.content
-            ?: return fail("invalid", "通行密钥验证结果无效，请重新尝试。")
+            ?: return fail("invalid", moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
         val clientB64 = (resp["clientDataJSON"] as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { it.isString }?.content
-            ?: return fail("invalid", "通行密钥验证结果无效，请重新尝试。")
+            ?: return fail("invalid", moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
         val sig = (resp["signature"] as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { it.isString }?.content
-            ?: return fail("invalid", "通行密钥验证结果无效，请重新尝试。")
-        fallbackDecodeCanonicalBase64Url(authData, 37, 2048) ?: return fail("invalid", "通行密钥验证结果无效，请重新尝试。")
-        fallbackDecodeCanonicalBase64Url(sig, 1, 2048) ?: return fail("invalid", "通行密钥验证结果无效，请重新尝试。")
+            ?: return fail("invalid", moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
+        fallbackDecodeCanonicalBase64Url(authData, 37, 2048) ?: return fail("invalid", moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
+        fallbackDecodeCanonicalBase64Url(sig, 1, 2048) ?: return fail("invalid", moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
         val clientBytes = fallbackDecodeCanonicalBase64Url(clientB64, 1, 4096)
-            ?: return fail("invalid", "通行密钥验证结果无效，请重新尝试。")
+            ?: return fail("invalid", moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
         val clientObj = runCatching {
             syncJson.parseToJsonElement(String(clientBytes, Charsets.UTF_8)) as? kotlinx.serialization.json.JsonObject
-        }.getOrNull() ?: return fail("invalid", "通行密钥验证结果无效，请重新尝试。")
+        }.getOrNull() ?: return fail("invalid", moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
         val wType = (clientObj["type"] as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { it.isString }?.content
         val wChal = (clientObj["challenge"] as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { it.isString }?.content
         val wOrigin = (clientObj["origin"] as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { it.isString }?.content
         val cross = clientObj["crossOrigin"]
         val crossOk = cross == null || (cross is kotlinx.serialization.json.JsonPrimitive && !cross.isString && cross.content == "false")
         val (candOrigin, candPath) = wOrigin?.takeIf { !it.endsWith('/') }?.let { fallbackOriginKey(it) }
-            ?: return fail("invalid", "通行密钥验证结果无效，请重新尝试。")
+            ?: return fail("invalid", moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
         if (wType != "webauthn.get" || wChal != expectedChallenge || !crossOk || candOrigin != baseOrigin || candPath.isNotEmpty()) {
-            return fail("invalid", "通行密钥验证结果无效，请重新尝试。")
+            return fail("invalid", moviePilotCoreText("通行密钥验证结果无效，请重新尝试。"))
         }
         val finishJson = kotlinx.serialization.json.buildJsonObject {
             put("credential", cred)

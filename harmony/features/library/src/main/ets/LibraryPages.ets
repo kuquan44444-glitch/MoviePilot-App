@@ -54,7 +54,7 @@ import {
 import { picker, fileIo } from '@kit.CoreFileKit';
 
 const TRANSFER_MODES: string[][] = [
-  ['', '自动'],
+  ['', moviePilotCoreText('自动')],
   ['link', '硬链接'],
   ['softlink', '软链接'],
   ['copy', '复制'],
@@ -64,14 +64,14 @@ const TRANSFER_MODES: string[][] = [
 ];
 
 const MEDIA_TYPES: string[][] = [
-  ['', '自动识别'],
+  ['', moviePilotCoreText('自动识别')],
   ['电影', '电影'],
   ['电视剧', '电视剧'],
   ['音乐', '音乐']
 ];
 
 const MEDIA_SOURCES: string[][] = [
-  ['', '默认数据源'],
+  ['', moviePilotCoreText('默认数据源')],
   ['themoviedb', 'TheMovieDB'],
   ['douban', '豆瓣'],
   ['bangumi', 'Bangumi'],
@@ -88,10 +88,10 @@ interface DeleteModeOption {
 }
 
 const HISTORY_DELETE_MODES: DeleteModeOption[] = [
-  { label: '仅删除历史记录', desc: '保留源文件与媒体库整理文件', deleteSrc: false, deleteDest: false, danger: false },
-  { label: '删除历史记录及源文件', desc: '同时清理下载目录中的源文件', deleteSrc: true, deleteDest: false, danger: true },
-  { label: '删除历史记录及媒体库文件', desc: '同时移除目标媒体库已整理文件', deleteSrc: false, deleteDest: true, danger: true },
-  { label: '同时删除源文件与媒体库文件', desc: '彻底删除记录、源文件与媒体库文件', deleteSrc: true, deleteDest: true, danger: true }
+  { label: moviePilotCoreText('仅删除历史记录'), desc: moviePilotCoreText('保留源文件与媒体库整理文件'), deleteSrc: false, deleteDest: false, danger: false },
+  { label: moviePilotCoreText('删除历史记录及源文件'), desc: moviePilotCoreText('同时清理下载目录中的源文件'), deleteSrc: true, deleteDest: false, danger: true },
+  { label: moviePilotCoreText('删除历史记录及媒体库文件'), desc: moviePilotCoreText('同时移除目标媒体库已整理文件'), deleteSrc: false, deleteDest: true, danger: true },
+  { label: moviePilotCoreText('同时删除源文件与媒体库文件'), desc: moviePilotCoreText('彻底删除记录、源文件与媒体库文件'), deleteSrc: true, deleteDest: true, danger: true }
 ];
 
 interface FileSortOption {
@@ -500,7 +500,7 @@ export struct HarmonyLibraryPage {
       this.storageOptionsReady = true;
     } catch {
       if (!this.pageActive || generation !== this.metadataGeneration) { return; }
-      this.fileReadErrorKey = '无法加载存储选项，请刷新重试';
+      this.fileReadErrorKey = harmonyText(this.locale, this.getUIContext(), '无法加载存储选项，请刷新重试');
       this.loading = false;
       return;
     }
@@ -535,7 +535,7 @@ export struct HarmonyLibraryPage {
       this.files = files;
     } catch {
       if (this.acceptsFileResponse(generation, storage, path, tab)) {
-        this.fileReadErrorKey = '暂时无法读取目录列表';
+        this.fileReadErrorKey = harmonyText(this.locale, this.getUIContext(), '暂时无法读取目录列表');
       }
     } finally {
       if (this.acceptsFileResponse(generation, storage, path, tab)) { this.loading = false; }
@@ -849,7 +849,7 @@ export struct HarmonyLibraryPage {
       }
       this.exitSelectionMode();
       this.showSubmitNotice(failed === 0
-        ? '已提交服务器'
+        ? moviePilotCoreText('已提交服务器')
         : this.withFileDetail(this.t('已提交 %d 项，失败 %d 项', supported.length - failed, failed), firstError));
     } catch {
       this.notice = this.t('刮削失败');
@@ -2140,7 +2140,7 @@ export struct HarmonyLibraryPage {
   @Builder
   private mtTargetDirMenuBuilder() {
     Menu() {
-      MenuItem({ content: `${this.t('自动按目录规则匹配')}${this.mtTargetPath.length === 0 ? ' ✓' : ''}` })
+      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '%@%@', this.t('自动按目录规则匹配'), this.mtTargetPath.length === 0 ? ' ✓' : '') })
         .onClick(() => { this.mtTargetPath = ''; })
       ForEach(this.availableTransferDirectories(), (d: MpDirectoryConfig) => {
         MenuItem({ content: `${d.name} (${d.libraryPath})${this.mtTargetPath === d.libraryPath ? ' ✓' : ''}` })
@@ -2189,7 +2189,7 @@ export struct HarmonyLibraryPage {
   @Builder
   private mtMusicTypeMenuBuilder() {
     Menu() {
-      MenuItem({ content: `${this.t('自动')}${this.mtMusicType === '' ? ' ✓' : ''}` }).onClick(() => { this.mtMusicType = ''; })
+      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '%@%@', this.t('自动'), this.mtMusicType === '' ? ' ✓' : '') }).onClick(() => { this.mtMusicType = ''; })
       MenuItem({ content: `${this.t('专辑')}${this.mtMusicType === 'album' ? ' ✓' : ''}` }).onClick(() => { this.mtMusicType = 'album'; })
       MenuItem({ content: `${this.t('单曲')}${this.mtMusicType === 'recording' ? ' ✓' : ''}` }).onClick(() => { this.mtMusicType = 'recording'; })
     }
@@ -2199,17 +2199,17 @@ export struct HarmonyLibraryPage {
   private mtMusicMatchMenuBuilder() {
     Menu() {
       MenuItem({ content: `${this.t('严格校验')}${this.mtMusicMatch === 'strict' ? ' ✓' : ''}` }).onClick(() => { this.mtMusicMatch = 'strict'; })
-      MenuItem({ content: `${this.t('忽略时长')}${this.mtMusicMatch === 'ignore_duration' ? ' ✓' : ''}` }).onClick(() => { this.mtMusicMatch = 'ignore_duration'; })
-      MenuItem({ content: `${this.t('按路径顺序')}${this.mtMusicMatch === 'sequential' ? ' ✓' : ''}` }).onClick(() => { this.mtMusicMatch = 'sequential'; })
+      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '%@%@', this.t('忽略时长'), this.mtMusicMatch === 'ignore_duration' ? ' ✓' : '') }).onClick(() => { this.mtMusicMatch = 'ignore_duration'; })
+      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '%@%@', this.t('按路径顺序'), this.mtMusicMatch === 'sequential' ? ' ✓' : '') }).onClick(() => { this.mtMusicMatch = 'sequential'; })
     }
   }
 
   @Builder
   private mtTriStateMenuBuilder(currentVal: number, onPick: (v: number) => void) {
     Menu() {
-      MenuItem({ content: `${this.t('跟随目录设置')}${currentVal === 0 ? ' ✓' : ''}` }).onClick(() => onPick(0))
-      MenuItem({ content: `${this.t('开启')}${currentVal === 1 ? ' ✓' : ''}` }).onClick(() => onPick(1))
-      MenuItem({ content: `${this.t('关闭')}${currentVal === 2 ? ' ✓' : ''}` }).onClick(() => onPick(2))
+      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '%@%@', this.t('跟随目录设置'), currentVal === 0 ? ' ✓' : '') }).onClick(() => onPick(0))
+      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '%@%@', this.t('开启'), currentVal === 1 ? ' ✓' : '') }).onClick(() => onPick(1))
+      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '%@%@', this.t('关闭'), currentVal === 2 ? ' ✓' : '') }).onClick(() => onPick(2))
     }
   }
 
@@ -2765,7 +2765,7 @@ export struct HarmonyLibraryPage {
       })
 
       if (this.notice.length > 0) {
-        Text(this.notice).fontSize(12).fontColor('#34C759').padding({ left: 16, right: 16 }).width('100%')
+        Text(harmonyText(this.locale, this.getUIContext(), this.notice)).fontSize(12).fontColor('#34C759').padding({ left: 16, right: 16 }).width('100%')
       }
 
       if (this.activeTabIdx === 0) {

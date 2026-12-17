@@ -48,13 +48,13 @@ struct NativeFileManagerPage: View {
 
     var shortLabel: String {
       switch self {
-      case .nameAsc: "名称 ↑"
-      case .nameDesc: "名称 ↓"
-      case .typeAsc: "类型"
-      case .sizeDesc: "大小 ↓"
-      case .sizeAsc: "大小 ↑"
-      case .timeDesc: "时间 ↓"
-      case .timeAsc: "时间 ↑"
+      case .nameAsc: L10n.text("名称 ↑")
+      case .nameDesc: L10n.text("名称 ↓")
+      case .typeAsc: L10n.text("类型")
+      case .sizeDesc: L10n.text("大小 ↓")
+      case .sizeAsc: L10n.text("大小 ↑")
+      case .timeDesc: L10n.text("时间 ↓")
+      case .timeAsc: L10n.text("时间 ↑")
       }
     }
   }
@@ -420,10 +420,10 @@ struct NativeFileManagerPage: View {
     switch value.lowercased() {
     case "movie", "film", "电影": return "电影"
     case "tv", "series", "电视剧", "剧集": return "电视剧"
-    case "anime", "animation", "动漫", "动画": return "动漫"
+    case "anime", "animation", L10n.text("动漫"), "动画": return L10n.text("动漫")
     case "music", "音乐": return "音乐"
-    case "variety", "综艺": return "综艺"
-    case "documentary", "纪录片": return "纪录片"
+    case "variety", "综艺": return L10n.text("综艺")
+    case "documentary", "纪录片": return L10n.text("纪录片")
     default: return nil
     }
   }
@@ -575,7 +575,7 @@ struct NativeFileManagerPage: View {
       }
     }
     if failed == 0 {
-      presentSubmitNotice("已提交服务器")
+      presentSubmitNotice(L10n.text("已提交服务器"))
     } else {
       submitNotice = NativeFileSubmitNotice(
         title: t("提交结果"),
@@ -637,7 +637,7 @@ struct NativeFileManagerPage: View {
         Color.black.opacity(0.28).ignoresSafeArea()
         VStack(spacing: 10) {
           ProgressView()
-          Text(busyMessage)
+          Text(L10n.text(busyMessage))
             .font(.footnote)
             .multilineTextAlignment(.center)
         }
@@ -783,7 +783,7 @@ struct NativeFileManagerPage: View {
                     type: storages.first(where: { $0.value == activeStorage })?.type
                       ?? activeStorage,
                     size: 18, cornerRadius: 5)
-                  Text(activeStorageTitle)
+                  Text(L10n.text(activeStorageTitle))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
@@ -816,7 +816,7 @@ struct NativeFileManagerPage: View {
                   .padding(.horizontal, 1)
 
                 if isLast {
-                  Text(title)
+                  Text(L10n.text(title))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
@@ -831,7 +831,7 @@ struct NativeFileManagerPage: View {
                   Button {
                     pathStack = Array(pathStack.prefix(index + 1))
                   } label: {
-                    Text(title)
+                    Text(L10n.text(title))
                       .font(.caption.weight(.medium))
                       .foregroundStyle(.secondary)
                       .lineLimit(1)
@@ -964,13 +964,13 @@ struct NativeFileManagerPage: View {
             }
             .frame(width: 32, height: 32)
             VStack(alignment: .leading, spacing: 3) {
-              Text(item.displayName)
+              Text(L10n.text(item.displayName))
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.primary)
                 .lineLimit(2)
                 .multilineTextAlignment(.leading)
               if let meta = item.isDirectory ? t("文件夹") : item.metadataSummary {
-                Text(meta)
+                Text(L10n.text(meta))
                   .font(.caption2)
                   .foregroundStyle(.secondary)
               }
@@ -1116,7 +1116,7 @@ struct NativeFileManagerPage: View {
           systemName: feedback.isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
         )
         .foregroundStyle(feedback.isError ? NativeTheme.warning : NativeTheme.success)
-        Text(feedback.message).font(.subheadline).foregroundStyle(.primary)
+        Text(L10n.text(feedback.message)).font(.subheadline).foregroundStyle(.primary)
         Spacer(minLength: 0)
         Button {
           self.feedback = nil
@@ -1419,7 +1419,7 @@ private struct NativeFileRenameSheet: View {
                       ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
                   )
                   .foregroundStyle(statusIsError ? NativeTheme.warning : NativeTheme.success)
-                  Text(statusMessage)
+                  Text(L10n.text(statusMessage))
                     .font(.caption)
                     .foregroundStyle(.primary)
                 }
@@ -1632,7 +1632,7 @@ private struct NativeFileBatchRenameSheet: View {
                   Image(systemName: "text.viewfinder")
                     .foregroundStyle(NativeTheme.brand)
                 }
-                Text(recommendationButtonTitle)
+                Text(L10n.text(recommendationButtonTitle))
                   .font(.subheadline.weight(.medium))
                   .foregroundStyle(NativeTheme.brand)
                 Spacer(minLength: 0)
@@ -1655,13 +1655,13 @@ private struct NativeFileBatchRenameSheet: View {
               .font(.caption2)
               .foregroundStyle(.secondary)
             if let statusMessage {
-              Text(statusMessage)
+              Text(L10n.text(statusMessage))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
             }
             if let errorMessage {
-              Text(errorMessage)
+              Text(L10n.text(errorMessage))
                 .font(.caption)
                 .foregroundStyle(NativeTheme.danger)
             }
@@ -2006,26 +2006,26 @@ struct NativeManualTransferSheet: View {
   @State private var submitIsError = false
 
   private let transferTypes: [(label: String, value: String)] = [
-    ("自动（跟随目录配置）", ""),
-    ("硬链接", "link"),
-    ("软链接", "softlink"),
-    ("复制", "copy"),
-    ("移动", "move"),
-    ("Rclone 复制", "rclone_copy"),
-    ("Rclone 移动", "rclone_move"),
+    (L10n.text("自动（跟随目录配置）"), ""),
+    (L10n.text("硬链接"), "link"),
+    (L10n.text("软链接"), "softlink"),
+    (L10n.text("复制"), "copy"),
+    (L10n.text("移动"), "move"),
+    (L10n.text("Rclone 复制"), "rclone_copy"),
+    (L10n.text("Rclone 移动"), "rclone_move"),
   ]
 
   private let mediaTypes: [(label: String, value: String)] = [
-    ("自动识别", ""),
-    ("电影", "电影"),
-    ("电视剧", "电视剧"),
-    ("音乐", "音乐"),
+    (L10n.text("自动识别"), ""),
+    ("电影", L10n.text("电影")),
+    ("电视剧", L10n.text("电视剧")),
+    ("音乐", L10n.text("音乐")),
   ]
 
   private let mediaSources: [(label: String, value: String)] = [
-    ("自动", ""),
+    (L10n.text("自动"), ""),
     ("TheMovieDB", "themoviedb"),
-    ("豆瓣", "douban"),
+    (L10n.text("豆瓣"), "douban"),
     ("Bangumi", "bangumi"),
     ("MusicBrainz", "musicbrainz"),
   ]
@@ -2050,7 +2050,7 @@ struct NativeManualTransferSheet: View {
     self.onCompleted = onCompleted
     _storages = State(
       initialValue: initialStorages.isEmpty
-        ? [NativeStorageOption(value: "local", title: strings("本地"))] : initialStorages)
+        ? [NativeStorageOption(value: "local", title: strings(L10n.text("本地")))] : initialStorages)
     _targetStorage = State(initialValue: fileItem.storage)
     _fromHistory = State(initialValue: false)
   }
@@ -2070,15 +2070,15 @@ struct NativeManualTransferSheet: View {
     self.fileItems = fileItems
     self.historyLogID = nil
     self.sourceTitleHint =
-      fileItems.count == 1 ? (fileItems.first?.displayName ?? "") : strings("已选 %d 项", fileItems.count)
+      fileItems.count == 1 ? (fileItems.first?.displayName ?? "") : strings(L10n.text("已选 %d 项"), fileItems.count)
     self.sourcePathHint =
       fileItems.count == 1
-      ? (fileItems.first?.path ?? "") : strings("批量手动整理（%d 项）", fileItems.count)
+      ? (fileItems.first?.path ?? "") : strings(L10n.text("批量手动整理（%d 项）"), fileItems.count)
     self.sourceStorageHint = fileItems.first?.storage ?? "local"
     self.onCompleted = onCompleted
     _storages = State(
       initialValue: initialStorages.isEmpty
-        ? [NativeStorageOption(value: "local", title: strings("本地"))] : initialStorages)
+        ? [NativeStorageOption(value: "local", title: strings(L10n.text("本地")))] : initialStorages)
     _targetStorage = State(initialValue: fileItems.first?.storage ?? "local")
     _fromHistory = State(initialValue: false)
   }
@@ -2103,10 +2103,10 @@ struct NativeManualTransferSheet: View {
     self.fileItems = []
     self.historyLogID = historyLogID
     self.sourceTitleHint = titleHint
-    self.sourcePathHint = sourceHint ?? strings("历史记录 #%d", historyLogID)
+    self.sourcePathHint = sourceHint ?? strings(L10n.text("历史记录 #%d"), historyLogID)
     self.sourceStorageHint = defaultTargetStorage ?? "local"
     self.onCompleted = onCompleted
-    _storages = State(initialValue: [NativeStorageOption(value: "local", title: strings("本地"))])
+    _storages = State(initialValue: [NativeStorageOption(value: "local", title: strings(L10n.text("本地")))])
     _targetStorage = State(initialValue: defaultTargetStorage ?? "local")
     _mediaType = State(initialValue: defaultMediaType ?? "")
     _mediaSource = State(initialValue: defaultMediaSource ?? "")
@@ -2142,7 +2142,7 @@ struct NativeManualTransferSheet: View {
                       ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
                   )
                   .foregroundStyle(submitIsError ? NativeTheme.warning : NativeTheme.success)
-                  Text(submitFeedback)
+                  Text(L10n.text(submitFeedback))
                     .font(.subheadline)
                     .foregroundStyle(.primary)
                 }
@@ -2243,11 +2243,11 @@ struct NativeManualTransferSheet: View {
           .font(.title3)
           .foregroundStyle(appearance.accentColor)
           VStack(alignment: .leading, spacing: 2) {
-            Text(sourceTitleHint)
+            Text(L10n.text(sourceTitleHint))
               .font(.subheadline.weight(.semibold))
               .foregroundStyle(.primary)
               .lineLimit(2)
-            Text(sourcePathHint)
+            Text(L10n.text(sourcePathHint))
               .font(.caption2.monospaced())
               .foregroundStyle(.secondary)
               .lineLimit(2)
@@ -2322,9 +2322,9 @@ struct NativeManualTransferSheet: View {
                 Task { await matchTargetPath() }
               } label: {
                 if storage.value == targetStorage {
-                  Label(storage.title, systemImage: "checkmark")
+                  Label(L10n.text(storage.title), systemImage: "checkmark")
                 } else {
-                  Text(storage.title)
+                  Text(L10n.text(storage.title))
                 }
               }
             }
@@ -2361,9 +2361,9 @@ struct NativeManualTransferSheet: View {
                     }
                   } label: {
                     if targetPath == dir.libraryPath {
-                      Label(dir.displayLabel, systemImage: "checkmark")
+                      Label(L10n.text(dir.displayLabel), systemImage: "checkmark")
                     } else {
-                      Text(dir.displayLabel)
+                      Text(L10n.text(dir.displayLabel))
                     }
                   }
                 }
@@ -2387,7 +2387,7 @@ struct NativeManualTransferSheet: View {
                   .font(.body)
                   .foregroundStyle(.primary)
                 Spacer(minLength: 8)
-                Text(displayValue)
+                Text(L10n.text(displayValue))
                   .font(!targetPath.isEmpty ? .caption.monospaced() : .subheadline)
                   .foregroundStyle(.secondary)
                   .lineLimit(1)
@@ -2506,7 +2506,7 @@ struct NativeManualTransferSheet: View {
                   .font(.body)
                   .foregroundStyle(.primary)
                 Spacer(minLength: 8)
-                Text(labelText)
+                Text(L10n.text(labelText))
                   .font(.subheadline)
                   .foregroundStyle(.secondary)
                   .lineLimit(1)
@@ -2597,7 +2597,7 @@ struct NativeManualTransferSheet: View {
             } label: {
               settingsMenuRowContent(
                 title: t("音乐实体类型"),
-                value: t(musicType == "album" ? "专辑" : (musicType == "recording" ? "单曲" : "自动"))
+                value: t(musicType == "album" ? "专辑" : (musicType == "recording" ? L10n.text("单曲") : L10n.text("自动")))
               )
             }
             .buttonStyle(.plain)
@@ -2612,7 +2612,7 @@ struct NativeManualTransferSheet: View {
                   title: t("曲目对齐方式"),
                   value: t(musicTrackMatch == "ignore_duration"
                     ? "忽略时长"
-                    : (musicTrackMatch == "sequential" ? "按路径顺序" : "严格校验"))
+                    : (musicTrackMatch == "sequential" ? L10n.text("按路径顺序") : L10n.text("严格校验")))
                 )
               }
               .buttonStyle(.plain)
@@ -2704,7 +2704,7 @@ struct NativeManualTransferSheet: View {
             HStack(spacing: 6) {
               Image(systemName: "exclamationmark.triangle.fill")
                 .foregroundStyle(NativeTheme.warning)
-              Text(previewError)
+              Text(L10n.text(previewError))
                 .font(.caption)
                 .foregroundStyle(.primary)
             }
@@ -2794,7 +2794,7 @@ struct NativeManualTransferSheet: View {
           } else {
             Image(systemName: "tray.and.arrow.down")
           }
-          let action = runInBackground ? "添加到整理队列" : "开始整理"
+          let action = runInBackground ? L10n.text("添加到整理队列") : L10n.text("开始整理")
           Text(t(isSubmitting ? "正在整理…" : action))
         }
         .font(.subheadline.weight(.semibold))
@@ -2833,7 +2833,7 @@ struct NativeManualTransferSheet: View {
 
   /// 构建同层表单区块标题。
   private func sectionHeader(_ text: String) -> some View {
-    Text(text)
+    Text(L10n.text(text))
       .font(.subheadline.weight(.medium))
       .foregroundStyle(.secondary)
       .padding(.horizontal, 8)
@@ -2842,11 +2842,11 @@ struct NativeManualTransferSheet: View {
   /// 构建展示文件管理设置名称与当前值的菜单行。
   private func settingsMenuRowContent(title: String, value: String) -> some View {
     HStack(spacing: 10) {
-      Text(title)
+      Text(L10n.text(title))
         .font(.body)
         .foregroundStyle(.primary)
       Spacer(minLength: 8)
-      Text(value)
+      Text(L10n.text(value))
         .font(.subheadline)
         .foregroundStyle(.secondary)
         .lineLimit(1)
@@ -2900,12 +2900,12 @@ struct NativeManualTransferSheet: View {
     numeric: Bool = false
   ) -> some View {
     HStack(spacing: 8) {
-      Text(title)
+      Text(L10n.text(title))
         .font(.body)
         .foregroundStyle(.primary)
         .layoutPriority(1)
       Spacer(minLength: 8)
-      TextField(placeholder, text: text)
+      TextField(L10n.text(placeholder), text: text)
         .textFieldStyle(.plain)
         .font(.subheadline)
         .foregroundStyle(.primary)
@@ -3291,7 +3291,7 @@ private struct NativeManualTransferMediaPickerSheet: View {
             .scrollIndicators(.hidden)
             .transition(.opacity)
           } else if let errorMessage {
-            Text(errorMessage)
+            Text(L10n.text(errorMessage))
               .font(.subheadline)
               .foregroundStyle(.secondary)
               .padding()
@@ -3707,23 +3707,23 @@ private struct NativeFileRecognitionSheet: View {
             .foregroundStyle(.secondary)
             .lineLimit(2)
           if let error = result.error {
-            Label(error, systemImage: "exclamationmark.triangle.fill")
+            Label(L10n.text(error), systemImage: "exclamationmark.triangle.fill")
               .font(.subheadline)
               .foregroundStyle(.orange)
           } else {
-            infoRow("名称", result.title)
+            infoRow(L10n.text("名称"), result.title)
             if let original = result.originalTitle, original != (result.title ?? "") {
-              infoRow("原名", original)
+              infoRow(L10n.text("原名"), original)
             }
-            infoRow("类别", result.category)
-            infoRow("年份", result.year)
+            infoRow(L10n.text("类别"), result.category)
+            infoRow(L10n.text("年份"), result.year)
             if !result.isMovie {
-              infoRow("当前季集", result.seasonEpisode)
+              infoRow(L10n.text("当前季集"), result.seasonEpisode)
             }
-            infoRow("分辨率", result.resolution)
-            infoRow("制作组/字幕组", result.resourceTeam)
-            infoRow("视频/音频编码", joined([result.videoEncode, result.audioEncode], separator: " / "))
-            infoRow("数据源/平台", joined([result.mediaSource, result.webSource], separator: " · "))
+            infoRow(L10n.text("分辨率"), result.resolution)
+            infoRow(L10n.text("制作组/字幕组"), result.resourceTeam)
+            infoRow(L10n.text("视频/音频编码"), joined([result.videoEncode, result.audioEncode], separator: " / "))
+            infoRow(L10n.text("数据源/平台"), joined([result.mediaSource, result.webSource], separator: " · "))
             if let overview = result.overview, !overview.isEmpty {
               Divider().overlay(NativeTheme.chipBorder)
               HStack {
@@ -3744,7 +3744,7 @@ private struct NativeFileRecognitionSheet: View {
               }
               if overviewExpanded {
                 ScrollView {
-                  Text(overview)
+                  Text(L10n.text(overview))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -3757,7 +3757,7 @@ private struct NativeFileRecognitionSheet: View {
                     .fill(NativeTheme.chipFill)
                 }
               } else {
-                Text(overview)
+                Text(L10n.text(overview))
                   .font(.caption)
                   .foregroundStyle(.secondary)
                   .lineLimit(4)
@@ -3788,7 +3788,7 @@ private struct NativeFileRecognitionSheet: View {
           .font(.caption)
           .foregroundStyle(.secondary)
           .frame(width: 92, alignment: .leading)
-        Text(value)
+        Text(L10n.text(value))
           .font(.subheadline.weight(.medium))
           .foregroundStyle(.primary)
           .frame(maxWidth: .infinity, alignment: .leading)
