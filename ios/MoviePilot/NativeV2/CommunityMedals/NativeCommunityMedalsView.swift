@@ -148,7 +148,7 @@ struct NativeCommunityMedalsWidget: View {
             colorScheme == .light
             ? Color(red: 0.62, green: 0.44, blue: 0.12)
             : Color(red: 0.96, green: 0.85, blue: 0.56)
-          Text("\(unseen) 枚新解锁")
+          Text(L10n.format("%@ 枚新解锁", "\(unseen)"))
             .font(.caption2.weight(.semibold))
             .foregroundStyle(champagneInk)
             .padding(.horizontal, 8)
@@ -163,12 +163,12 @@ struct NativeCommunityMedalsWidget: View {
         }
         Spacer(minLength: 6)
         if let login = profile.login, !login.isEmpty {
-          Text("@\(login) · 共 \(medals.count) 枚")
+          Text(L10n.format("@%@ · 共 %@ 枚", "\(login)", "\(medals.count)"))
             .font(.caption.monospacedDigit())
             .foregroundStyle(.secondary)
             .lineLimit(1)
         } else {
-          Text("共 \(medals.count) 枚")
+          Text(L10n.format("共 %@ 枚", "\(medals.count)"))
             .font(.caption.monospacedDigit())
             .foregroundStyle(.secondary)
         }
@@ -267,7 +267,7 @@ struct NativeCommunityMedalsWidget: View {
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
-    .accessibilityLabel("\(spec?.name ?? record.key)勋章，轻点查看动态 3D 勋章")
+    .accessibilityLabel(L10n.format("%@勋章，轻点查看动态 3D 勋章", "\(spec?.name ?? record.key)"))
     .accessibilityIdentifier("native-community-medal-\(record.key)")
   }
 }
@@ -516,7 +516,7 @@ struct NativeCommunityMedalShowcaseView: View {
                       reducedMotion: reduceMotion
                     )
                     .frame(width: stageSize, height: stageSize)
-                    .accessibilityLabel("\(spec?.name ?? record.key)动态 3D 勋章，轻点翻面，拖动转动")
+                    .accessibilityLabel(L10n.format("%@动态 3D 勋章，轻点翻面，拖动转动", "\(spec?.name ?? record.key)"))
                     .accessibilityIdentifier("native-medal-3d-stage")
                   }
 
@@ -628,7 +628,7 @@ struct NativeCommunityMedalShowcaseView: View {
                   reducedMotion: reduceMotion
                 )
                 .frame(width: stageSize, height: stageSize)
-                .accessibilityLabel("\(spec?.name ?? record.key)动态 3D 勋章，轻点翻面，拖动转动")
+                .accessibilityLabel(L10n.format("%@动态 3D 勋章，轻点翻面，拖动转动", "\(spec?.name ?? record.key)"))
                 .accessibilityIdentifier("native-medal-3d-stage")
               }
 
@@ -981,7 +981,7 @@ private struct NativeCommunityMedalDetailSheet: View {
                 if let note = record.note?.trimmingCharacters(in: .whitespacesAndNewlines),
                   !note.isEmpty
                 {
-                  Text("贡献 · \(note)")
+                  Text(L10n.format("贡献 · %@", "\(note)"))
                     .font(.footnote)
                     .foregroundStyle(tone)
                 }
@@ -1000,7 +1000,7 @@ private struct NativeCommunityMedalDetailSheet: View {
           if record.key == "code", let facts = record.facts, !facts.repositories.isEmpty {
             let sortedRepos = facts.repositories.sorted { $0.effectiveCount > $1.effectiveCount }
             detailSection(
-              title: "已采纳贡献 \(CommunityMedalCatalog.formatCount(facts.total ?? 0)) 次"
+              title: L10n.format("已采纳贡献 %@ 次", "\(CommunityMedalCatalog.formatCount(facts.total ?? 0))")
             ) {
               VStack(alignment: .leading, spacing: 10) {
                 Text(L10n.text("仅列出有贡献的仓库。同一仓库的 PR 与提交，只按其中较多的一项计算。"))
@@ -1018,7 +1018,7 @@ private struct NativeCommunityMedalDetailSheet: View {
             let sortedPlugins = facts.plugins.sorted { $0.installs > $1.installs }
             let visible = showsAllPlugins ? sortedPlugins : Array(sortedPlugins.prefix(5))
             detailSection(
-              title: "累计安装 \(CommunityMedalCatalog.formatCount(facts.installs ?? 0)) 次"
+              title: L10n.format("累计安装 %@ 次", "\(CommunityMedalCatalog.formatCount(facts.installs ?? 0))")
             ) {
               VStack(alignment: .leading, spacing: 8) {
                 ForEach(visible) { plugin in
@@ -1228,22 +1228,22 @@ private struct NativeCommunityMedalDetailSheet: View {
       HStack(spacing: 12) {
         if repo.mergedPRs > 0 {
           if let prURL {
-            Link("已合并 PR \(CommunityMedalCatalog.formatCount(repo.mergedPRs))", destination: prURL)
+            Link(L10n.format("已合并 PR %@", "\(CommunityMedalCatalog.formatCount(repo.mergedPRs))"), destination: prURL)
               .font(.caption.monospacedDigit())
               .foregroundStyle(tone.opacity(0.92))
           } else {
-            Text("已合并 PR \(CommunityMedalCatalog.formatCount(repo.mergedPRs))")
+            Text(L10n.format("已合并 PR %@", "\(CommunityMedalCatalog.formatCount(repo.mergedPRs))"))
               .font(.caption.monospacedDigit())
               .foregroundStyle(.secondary)
           }
         }
         if repo.commits > 0 {
           if let commitURL {
-            Link("作者提交 \(CommunityMedalCatalog.formatCount(repo.commits))", destination: commitURL)
+            Link(L10n.format("作者提交 %@", "\(CommunityMedalCatalog.formatCount(repo.commits))"), destination: commitURL)
               .font(.caption.monospacedDigit())
               .foregroundStyle(tone.opacity(0.92))
           } else {
-            Text("作者提交 \(CommunityMedalCatalog.formatCount(repo.commits))")
+            Text(L10n.format("作者提交 %@", "\(CommunityMedalCatalog.formatCount(repo.commits))"))
               .font(.caption.monospacedDigit())
               .foregroundStyle(.secondary)
           }

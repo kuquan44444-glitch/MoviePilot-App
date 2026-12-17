@@ -507,7 +507,7 @@ struct NativeMediaSearchPage: View {
           if !libraryResults.isEmpty || !results.isEmpty {
             LazyVStack(alignment: .leading, spacing: 14) {
               if trimmedQuery != committedQuery?.term, let term = committedQuery?.term {
-                Text("“\(term)”的搜索结果").font(.subheadline).foregroundStyle(.secondary)
+                Text(L10n.format("“%@”的搜索结果", "\(term)")).font(.subheadline).foregroundStyle(.secondary)
               }
               if !libraryResults.isEmpty {
                 libraryResultsSection
@@ -1072,7 +1072,7 @@ struct NativeMediaSearchPage: View {
           .font(.headline)
           .accessibilityAddTraits(.isHeader)
         Spacer()
-        Text("\(libraryResults.count) 项")
+        Text(L10n.format("%@ 项", "\(libraryResults.count)"))
           .font(.caption)
           .foregroundStyle(.secondary)
       }
@@ -1402,7 +1402,7 @@ struct NativeMediaSearchPage: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("删除搜索词 \(term)")
+            .accessibilityLabel(L10n.format("删除搜索词 %@", "\(term)"))
             .accessibilityIdentifier("native-media-search-delete-recent-\(term)")
           }
           .background {
@@ -1706,7 +1706,7 @@ private struct NativeMediaSearchRow: View {
         let score = rating.formatted(.number.precision(.fractionLength(1)))
         Label(score, systemImage: "star.fill")
           .font(.caption.weight(.semibold)).foregroundStyle(.yellow)
-          .accessibilityLabel("评分 \(score)")
+          .accessibilityLabel(L10n.format("评分 %@", "\(score)"))
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
@@ -1890,7 +1890,7 @@ private struct NativeLibraryEpisodesSheet: View {
                         .font(.subheadline.monospacedDigit().weight(.semibold))
                         .foregroundStyle(NativeAppearanceStore.shared.accentColor)
                         .frame(width: 44, alignment: .leading)
-                      Text("第 \(ep.number) 集")
+                      Text(L10n.format("第 %@ 集", "\(ep.number)"))
                         .font(.subheadline)
                         .foregroundStyle(.primary)
                       Spacer()
@@ -2178,7 +2178,7 @@ struct NativeMediaCollectionDetailPage: View {
                 NativeAppearanceStore.shared.accentColor.opacity(0.16), in: Capsule())
 
             if !items.isEmpty {
-              Text("共 \(items.count) 部作品")
+              Text(L10n.format("共 %@ 部作品", "\(items.count)"))
                 .font(.caption.weight(.medium))
                 .foregroundStyle(.secondary)
             }

@@ -139,7 +139,7 @@ struct NativeCalendarPage: View {
   private var embeddedMonthLabel: String {
     let selectedYear = calendar.component(.year, from: selectedDate)
     let month = calendar.component(.month, from: selectedDate)
-    return "\(selectedYear)年\(month)月排期"
+    return L10n.format("%@年%@月排期", "\(selectedYear)", "\(month)")
   }
 
   private let calendar = Calendar(identifier: .gregorian)
@@ -262,7 +262,7 @@ struct NativeCalendarPage: View {
       .accessibilityIdentifier("native-calendar-day-empty")
     } else {
       LazyVStack(alignment: .leading, spacing: 12) {
-        Text("\(selectedKey) 播出").font(.headline).accessibilityAddTraits(.isHeader)
+        Text(L10n.format("%@ 播出", "\(selectedKey)")).font(.headline).accessibilityAddTraits(.isHeader)
         ForEach(matching) { entry in
           calendarEntryCard(entry)
         }
@@ -276,7 +276,7 @@ struct NativeCalendarPage: View {
       HStack {
         Text(L10n.text("本周排期")).font(.title3.weight(.bold)).accessibilityAddTraits(.isHeader)
         Spacer()
-        Text("\(entries.count) 项").font(.caption).foregroundStyle(.primary.opacity(0.62))
+        Text(L10n.format("%@ 项", "\(entries.count)")).font(.caption).foregroundStyle(.primary.opacity(0.62))
       }
       ForEach(entries) { entry in
         calendarEntryCard(entry)
@@ -378,9 +378,9 @@ struct NativeCalendarPage: View {
     let currentYear = calendar.component(.year, from: Date())
     let month = calendar.component(.month, from: selectedDate)
     if selectedYear != currentYear {
-      return "追剧日历 · \(selectedYear)年\(month)月"
+      return L10n.format("追剧日历 · %@年%@月", "\(selectedYear)", "\(month)")
     }
-    return "追剧日历 · \(month)月"
+    return L10n.format("追剧日历 · %@月", "\(month)")
   }
 
   /// 只在可见周和会话代次都相同时显示当前批次。
@@ -594,7 +594,7 @@ private struct NativeCalendarEntry: Decodable, Sendable, Identifiable {
     (episodes ?? []).prefix(3).compactMap { ep in
       if let num = ep.episodeNumber {
         if let name = ep.name, !name.isEmpty { return "E\(String(format: "%02d", num)) \(name)" }
-        return "第 \(num) 集"
+        return L10n.format("第 %@ 集", "\(num)")
       }
       return ep.name
     }.joined(separator: " · ")

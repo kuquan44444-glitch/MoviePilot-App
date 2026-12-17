@@ -237,7 +237,7 @@ struct NativeAppearanceSettingsPage: View {
         VStack(spacing: 12) {
           if appearance.backgroundPreset == .custom {
             ColorPicker(
-              "起始过渡色",
+              L10n.text("起始过渡色"),
               selection: customBgBinding(
                 get: { appearance.customBackgroundStartColor },
                 setHex: { appearance.customBackgroundStartHex = $0 }
@@ -247,7 +247,7 @@ struct NativeAppearanceSettingsPage: View {
             .font(.subheadline)
             Divider().overlay(.primary.opacity(0.10))
             ColorPicker(
-              "中间过渡色",
+              L10n.text("中间过渡色"),
               selection: customBgBinding(
                 get: { appearance.customBackgroundMidColor },
                 setHex: { appearance.customBackgroundMidHex = $0 }
@@ -257,7 +257,7 @@ struct NativeAppearanceSettingsPage: View {
             .font(.subheadline)
             Divider().overlay(.primary.opacity(0.10))
             ColorPicker(
-              "结束过渡色",
+              L10n.text("结束过渡色"),
               selection: customBgBinding(
                 get: { appearance.customBackgroundEndColor },
                 setHex: { appearance.customBackgroundEndHex = $0 }
@@ -325,7 +325,7 @@ struct NativeAppearanceSettingsPage: View {
           Divider().overlay(.primary.opacity(0.10))
 
           ColorPicker(
-            "自定义强调前景色",
+            L10n.text("自定义强调前景色"),
             selection: Binding(
               get: { appearance.accentColor },
               set: { color in

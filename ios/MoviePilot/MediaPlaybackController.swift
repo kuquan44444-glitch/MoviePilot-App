@@ -402,7 +402,7 @@ struct MediaPlaybackQueueItem: Decodable, Sendable {
     MediaServerMultipart.playableParts(detail.parts).enumerated().map { offset, part in
       Self(
         itemId: part.itemId, title: title, server: detail.server, artworkURL: artworkURL,
-        subtitle: "第 \(offset + 1) 段 · \(part.name ?? title)", mediaSourceId: part.mediaSourceId,
+        subtitle: L10n.format("第 %@ 段 · %@", "\(offset + 1)", "\(part.name ?? title)"), mediaSourceId: part.mediaSourceId,
         partGroupID: detail.id, durationMs: part.durationMs)
     }
   }

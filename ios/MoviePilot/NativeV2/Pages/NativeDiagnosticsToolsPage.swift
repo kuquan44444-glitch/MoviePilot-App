@@ -596,7 +596,7 @@ struct NativeDiagnosticsToolsPage: View {
         }
       }
 
-      formGroupedSection("测试内容") {
+      formGroupedSection(L10n.text("测试内容")) {
         formInputRow(
           "标题 / 种子名",
           text: $testTitle,
@@ -613,7 +613,7 @@ struct NativeDiagnosticsToolsPage: View {
       }
 
       if testMode == .recognize {
-        formGroupedSection("识别选项") {
+        formGroupedSection(L10n.text("识别选项")) {
           if !mediaSources.isEmpty {
             Menu {
               Button {
@@ -700,7 +700,7 @@ struct NativeDiagnosticsToolsPage: View {
           .padding(.vertical, 13)
         }
       } else {
-        formGroupedSection("优先级规则组") {
+        formGroupedSection(L10n.text("优先级规则组")) {
           VStack(alignment: .leading, spacing: 10) {
             if ruleGroups.isEmpty {
               HStack {
@@ -846,7 +846,7 @@ struct NativeDiagnosticsToolsPage: View {
             .foregroundStyle(.secondary.opacity(0.65))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("清空\(label)")
+        .accessibilityLabel(L10n.format("清空%@", "\(label)"))
       }
     }
     .padding(.horizontal, 15)
@@ -948,7 +948,7 @@ struct NativeDiagnosticsToolsPage: View {
           if !result.applyWords.isEmpty {
             Divider().overlay(NativeTheme.divider)
             VStack(alignment: .leading, spacing: 6) {
-              Text("已命中识别词（\(result.applyWords.count)）")
+              Text(L10n.format("已命中识别词（%@）", "\(result.applyWords.count)"))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.secondary)
               ForEach(result.applyWords, id: \.self) { word in
@@ -1434,7 +1434,7 @@ struct NativeDiagnosticsToolsPage: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("native-diag-log-level-\(level.rawValue)")
           }
-          Text("\(filteredLogEntries.count) 条")
+          Text(L10n.format("%@ 条", "\(filteredLogEntries.count)"))
             .font(.caption2.monospacedDigit())
             .foregroundStyle(.secondary)
             .padding(.leading, 4)
@@ -1560,7 +1560,7 @@ struct NativeDiagnosticsToolsPage: View {
                         .foregroundStyle(item.isRunningNow ? NativeTheme.success : .secondary)
                     }
                     if let next = item.nextRunLabel, !next.isEmpty, !item.isRunningNow {
-                      Text("下次：\(next)")
+                      Text(L10n.format("下次：%@", "\(next)"))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)

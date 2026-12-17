@@ -1728,7 +1728,7 @@ struct NativeAgentChatPage: View {
       if let selected = card.selectedLabel, !selected.isEmpty {
         HStack(spacing: 6) {
           Image(systemName: "checkmark.circle.fill").foregroundStyle(NativeTheme.success)
-          Text("已选择：\(selected)").font(.caption.weight(.semibold)).foregroundStyle(
+          Text(L10n.format("已选择：%@", "\(selected)")).font(.caption.weight(.semibold)).foregroundStyle(
             NativeTheme.success)
         }
         .padding(.horizontal, 10).padding(.vertical, 6)
@@ -1791,7 +1791,7 @@ struct NativeAgentChatPage: View {
         if audioBridge.isRecording {
           HStack(spacing: 7) {
             Circle().fill(NativeTheme.danger).frame(width: 8, height: 8)
-            Text("正在录音 \(audioBridge.recordingDurationText)")
+            Text(L10n.format("正在录音 %@", "\(audioBridge.recordingDurationText)"))
               .font(.caption.monospacedDigit().weight(.semibold))
               .foregroundStyle(NativeTheme.danger)
             Button(L10n.text("取消")) { audioBridge.cancelRecording() }
@@ -1938,7 +1938,7 @@ struct NativeAgentChatPage: View {
                       Task { await openSession(sessionID) }
                     } label: {
                       HStack(spacing: 10) {
-                        Text("未确认对话 \(idx + 1)")
+                        Text(L10n.format("未确认对话 %@", "\(idx + 1)"))
                           .font(.subheadline.weight(.semibold))
                           .foregroundStyle(.primary)
                         Spacer(minLength: 0)
@@ -1982,7 +1982,7 @@ struct NativeAgentChatPage: View {
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(.primary)
                             .lineLimit(1)
-                          Text("\(item.messageCount) 条消息")
+                          Text(L10n.format("%@ 条消息", "\(item.messageCount)"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                         }
@@ -2053,7 +2053,7 @@ struct NativeAgentChatPage: View {
         Button(L10n.text("确认删除"), role: .destructive) { Task { await deleteSession(item) } }
         Button(L10n.text("取消"), role: .cancel) {}
       } message: { item in
-        Text("确认删除会话「\(item.displayTitle)」吗？")
+        Text(L10n.format("确认删除会话「%@」吗？", "\(item.displayTitle)"))
       }
     }
     .nativeGlassSheet()
@@ -2306,7 +2306,7 @@ struct NativeAgentChatPage: View {
         await uploadAttachmentData(
           data, fileName: "voice_\(Int(Date().timeIntervalSince1970)).m4a", mimeType: "audio/mp4")
         if !pendingUploads.isEmpty && draftText.trimmingCharacters(in: .whitespaces).isEmpty {
-          sendMessage("", displayText: "🎤 语音消息")
+          sendMessage("", displayText: L10n.text("🎤 语音消息"))
         }
       }
     } else {
@@ -2343,7 +2343,7 @@ struct NativeAgentChatPage: View {
       }
       pendingUploads.append(uploaded)
     } catch {
-      store.feedback = NativeAgentFeedback(isError: true, message: "上传附件「\(fileName)」失败。")
+      store.feedback = NativeAgentFeedback(isError: true, message: L10n.format("上传附件「%@」失败。", "\(fileName)"))
     }
   }
 
@@ -3053,7 +3053,7 @@ private struct NativeAgentSessionSummary: Decodable, Sendable, Identifiable {
   var displayTitle: String {
     if let title, !title.isEmpty { return title }
     if let preview, !preview.isEmpty { return preview }
-    return "对话 \(sessionID.prefix(8))"
+    return L10n.format("对话 %@", "\(sessionID.prefix(8))")
   }
 
   /// 映射响应字段与原生属性名。

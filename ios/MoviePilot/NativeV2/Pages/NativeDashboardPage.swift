@@ -640,14 +640,14 @@ struct NativeDashboardPage: View {
             Text(Self.storageSize(value.usedStorage) + " / " + Self.storageSize(value.totalStorage))
               .font(.headline.monospacedDigit())
             Text(L10n.text("已用 / 总容量")).font(.caption).foregroundStyle(.secondary)
-            Text("剩余 \(Self.storageSize(max(0, value.totalStorage - value.usedStorage)))")
+            Text(L10n.format("剩余 %@", "\(Self.storageSize(max(0, value.totalStorage - value.usedStorage)))"))
               .font(.caption.weight(.medium)).foregroundStyle(NativeTheme.success)
           }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
       }
       .accessibilityElement(children: .combine)
-      .accessibilityValue("已使用 \(percentage)")
+      .accessibilityValue(L10n.format("已使用 %@", "\(percentage)"))
       .accessibilityIdentifier("native-dashboard-storage")
     }
   }
@@ -780,7 +780,7 @@ struct NativeDashboardPage: View {
                         .foregroundStyle(NativeTheme.success)
                     }
                     if let left = task.leftTime, !left.isEmpty {
-                      Text("剩余 \(left)")
+                      Text(L10n.format("剩余 %@", "\(left)"))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                     }
@@ -844,7 +844,7 @@ struct NativeDashboardPage: View {
     let peak = max(transferTrend.max() ?? 1, 1)
     let labels = Self.lastDayLabels(count: transferTrend.count)
     return VStack(alignment: .leading, spacing: 10) {
-      sectionTitle("整理趋势", detail: "近 \(transferTrend.count) 天共 \(total) 项")
+      sectionTitle("整理趋势", detail: L10n.format("近 %@ 天共 %@ 项", "\(transferTrend.count)", "\(total)"))
       CinematicPanel(padding: 15) {
         HStack(alignment: .bottom, spacing: 8) {
           ForEach(Array(transferTrend.enumerated()), id: \.offset) { idx, count in
@@ -1447,9 +1447,9 @@ struct NativeDashboardPage: View {
     let days = s / 86400
     let hours = (s % 86400) / 3600
     let minutes = (s % 3600) / 60
-    if days > 0 { return "\(days) 天 \(hours) 小时 \(minutes) 分" }
-    if hours > 0 { return "\(hours) 小时 \(minutes) 分" }
-    return "\(max(1, minutes)) 分钟"
+    if days > 0 { return L10n.format("%@ 天 %@ 小时 %@ 分", "\(days)", "\(hours)", "\(minutes)") }
+    if hours > 0 { return L10n.format("%@ 小时 %@ 分", "\(hours)", "\(minutes)") }
+    return L10n.format("%@ 分钟", "\(max(1, minutes))")
   }
 
   private static func lastDayLabels(count: Int) -> [String] {
@@ -1619,17 +1619,17 @@ private struct NativeDashboardDownloaderRates: View {
         HStack(spacing: 10) {
           VStack(alignment: .leading, spacing: 3) {
             if dl.downloadSizeValue != nil {
-              Text("累计下载 \(NativeDashboardPage.storageSize(dl.downloadSize))")
+              Text(L10n.format("累计下载 %@", "\(NativeDashboardPage.storageSize(dl.downloadSize))"))
             }
             if dl.uploadSizeValue != nil {
-              Text("累计上传 \(NativeDashboardPage.storageSize(dl.uploadSize))")
+              Text(L10n.format("累计上传 %@", "\(NativeDashboardPage.storageSize(dl.uploadSize))"))
             }
           }
           .font(.caption2.monospacedDigit())
           .foregroundStyle(.secondary)
           Spacer(minLength: 6)
           if dl.freeSpace > 0 {
-            Text("可用 \(NativeDashboardPage.storageSize(dl.freeSpace))")
+            Text(L10n.format("可用 %@", "\(NativeDashboardPage.storageSize(dl.freeSpace))"))
               .font(.caption2.monospacedDigit().weight(.medium))
               .foregroundStyle(NativeTheme.brand)
           }
@@ -1687,7 +1687,7 @@ private struct NativeDashboardMemoryTitle: View {
   var body: some View {
     NativeDashboardSectionTitle(
       title: L10n.text("内存占用"),
-      detail: "总计 \(NativeDashboardPage.storageSize(Double(model.memory?.total ?? 0)))")
+      detail: L10n.format("总计 %@", "\(NativeDashboardPage.storageSize(Double(model.memory?.total ?? 0)))"))
   }
 }
 
@@ -1710,7 +1710,7 @@ private struct NativeDashboardMemoryContent: View {
             .font(.system(.title2, design: .rounded).weight(.bold).monospacedDigit())
             .foregroundStyle(memColor)
           Spacer()
-          Text("进程 \(NativeDashboardPage.storageSize(Double(mem.used)))")
+          Text(L10n.format("进程 %@", "\(NativeDashboardPage.storageSize(Double(mem.used)))"))
             .font(.caption.monospacedDigit().weight(.medium))
             .foregroundStyle(.primary)
         }
@@ -1737,7 +1737,7 @@ private struct NativeDashboardMemoryContent: View {
               color: NativeTheme.cyan)
           }
           Spacer()
-          Text("可用 \(NativeDashboardPage.storageSize(Double(mem.available)))")
+          Text(L10n.format("可用 %@", "\(NativeDashboardPage.storageSize(Double(mem.available)))"))
             .font(.caption2.monospacedDigit())
             .foregroundStyle(.secondary)
         }
@@ -1863,13 +1863,13 @@ enum NativeSchedulerVisualResolver {
     let badge: String?
     if rawProvider.contains("系统") || rawProvider.isEmpty {
       category = .system
-      badge = "系统"
+      badge = L10n.text("系统")
     } else if rawProvider.lowercased().contains("agent") || rawProvider.contains("助手") {
       category = .agent
       badge = "Agent"
     } else if rawProvider.contains("工作流") || rawProvider.lowercased().contains("workflow") {
       category = .workflow
-      badge = "工作流"
+      badge = L10n.text("工作流")
     } else {
       category = .plugin
       badge = rawProvider.replacingOccurrences(of: "[", with: "").replacingOccurrences(
@@ -2029,7 +2029,7 @@ private struct NativeDashboardRecentImport: Decodable, Sendable, Identifiable {
 
   var displayTitle: String {
     if let title, !title.isEmpty { return title }
-    return "记录 #\(id)"
+    return L10n.format("记录 #%@", "\(id)")
   }
 
   var mediaIdentity: NativeMediaIdentity? {
@@ -2592,7 +2592,7 @@ struct NativeDashboardUserProfileCard: View {
     return HStack(spacing: 4) {
       Image(systemName: "rosette")
         .font(.system(size: 10, weight: .semibold))
-      Text("\(earnedMedalCount) 枚勋章")
+      Text(L10n.format("%@ 枚勋章", "\(earnedMedalCount)"))
         .font(.caption2.monospacedDigit().weight(.semibold))
     }
     .foregroundStyle(ink)

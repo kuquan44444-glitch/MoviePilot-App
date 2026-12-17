@@ -876,7 +876,7 @@ private struct NativePluginRangeSliderView: View {
       }
       HStack(spacing: 12) {
         Stepper(
-          "下限 \(formatValue(current.0))",
+          L10n.format("下限 %@", "\(formatValue(current.0))"),
           value: Binding(
             get: { current.0 },
             set: { saveBounds($0, Swift.max($0, current.1)) }),
@@ -886,7 +886,7 @@ private struct NativePluginRangeSliderView: View {
       }
       HStack(spacing: 12) {
         Stepper(
-          "上限 \(formatValue(current.1))",
+          L10n.format("上限 %@", "\(formatValue(current.1))"),
           value: Binding(
             get: { current.1 },
             set: { saveBounds(Swift.min(current.0, $0), $0) }),

@@ -965,10 +965,10 @@ struct NativeChannelEditorSheet: View {
         let name = connection?.name ?? connectionID
         if let refs = pendingDeleteRefs {
           Text(
-            "移除「\(name)」会同时删除连接、通知路由和交互策略。此连接关联 \(refs.memberCount) 条授权成员记录和 \(refs.taskCount) 个定时任务（历史记录将保留但停止生效）。"
+            L10n.format("移除「%@」会同时删除连接、通知路由和交互策略。此连接关联 %@ 条授权成员记录和 %@ 个定时任务（历史记录将保留但停止生效）。", "\(name)", "\(refs.memberCount)", "\(refs.taskCount)")
           )
         } else {
-          Text("移除「\(name)」会同时删除连接、通知路由和交互策略，且无法撤销。")
+          Text(L10n.format("移除「%@」会同时删除连接、通知路由和交互策略，且无法撤销。", "\(name)"))
         }
       }
       .alert(L10n.text("清空不适用规则并保存？"), isPresented: $showsClearRulesConfirm) {
@@ -977,7 +977,7 @@ struct NativeChannelEditorSheet: View {
         }
         Button(L10n.text("取消"), role: .cancel) {}
       } message: {
-        Text("当前模式不适用已有的 \(pendingClearedRulesCount) 条规则，保存后将清空这些规则且无法直接恢复。")
+        Text(L10n.format("当前模式不适用已有的 %@ 条规则，保存后将清空这些规则且无法直接恢复。", "\(pendingClearedRulesCount)"))
       }
     }
     .nativeGlassSheet()
@@ -1047,7 +1047,7 @@ struct NativeChannelEditorSheet: View {
                   conn.provider, serverProviders: snapshot.providers)
               )
               .font(.subheadline.weight(.semibold))
-              Text("连接 ID：\(conn.id) · 版本 v\(connectionRevision)")
+              Text(L10n.format("连接 ID：%@ · 版本 v%@", "\(conn.id)", "\(connectionRevision)"))
                 .font(.caption.monospaced())
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
@@ -1328,11 +1328,11 @@ struct NativeChannelEditorSheet: View {
               Text(clawBotConnected ? "已连接微信客服账号" : "未连接，请扫码登录")
                 .font(.subheadline.weight(.semibold))
               if let accountID = clawBotAccountID, !accountID.isEmpty {
-                Text("账号 ID：\(accountID)")
+                Text(L10n.format("账号 ID：%@", "\(accountID)"))
                   .font(.caption.monospaced())
                   .foregroundStyle(.secondary)
               } else if let status = clawBotQRStatus, !status.isEmpty {
-                Text("状态：\(status)")
+                Text(L10n.format("状态：%@", "\(status)"))
                   .font(.caption)
                   .foregroundStyle(.secondary)
               }
@@ -1569,7 +1569,7 @@ struct NativeChannelEditorSheet: View {
           .lineLimit(2)
 
           if let window = rule.sendTime {
-            Label("时段 \(window.start) - \(window.end)", systemImage: "clock")
+            Label(L10n.format("时段 %@ - %@", "\(window.start)", "\(window.end)"), systemImage: "clock")
               .font(.caption2)
               .foregroundStyle(.secondary)
           }

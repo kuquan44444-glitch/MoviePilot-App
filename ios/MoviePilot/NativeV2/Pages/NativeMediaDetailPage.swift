@@ -1458,7 +1458,7 @@ struct NativeMediaDetailPage: View {
           .font(.title3.weight(.bold))
           .accessibilityAddTraits(.isHeader)
         Spacer()
-        Text("共 \(seasons.count) 季")
+        Text(L10n.format("共 %@ 季", "\(seasons.count)"))
           .font(.caption)
           .foregroundStyle(.primary.opacity(0.62))
       }
@@ -1584,7 +1584,7 @@ struct NativeMediaDetailPage: View {
                   .frame(minHeight: 36)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("\(season.displayTitle)订阅文件详情")
+                .accessibilityLabel(L10n.format("%@订阅文件详情", "\(season.displayTitle)"))
                 .accessibilityIdentifier(
                   "native-media-detail-season-files-\(season.seasonNumber)")
               }
@@ -1876,7 +1876,7 @@ struct NativeMediaDetailPage: View {
   }
 
   private func libraryInStockCapsule(server: String, isCompactLandscape: Bool) -> some View {
-    Label("已在 \(server) 入库", systemImage: "checkmark.seal.fill")
+    Label(L10n.format("已在 %@ 入库", "\(server)"), systemImage: "checkmark.seal.fill")
       .font(.caption.weight(.semibold))
       .foregroundStyle(NativeTheme.success)
       .padding(.horizontal, 10)
@@ -2667,7 +2667,7 @@ struct NativeMediaSeasonDetailPage: View {
           NativePageDataCache.shared.remove("subscriptions|list", session: session)
           onSubscriptionChanged?(false, nil)
           feedback = NativeDetailActionFeedback(
-            isError: false, message: "已取消\(seasonInfo.displayTitle)订阅。")
+            isError: false, message: L10n.format("已取消%@订阅。", "\(seasonInfo.displayTitle)"))
         }
       )
       .nativeAdaptiveSheetSizing()
@@ -2726,7 +2726,7 @@ struct NativeMediaSeasonDetailPage: View {
                 .foregroundStyle(.secondary)
             }
             if totalExpectedEpisodes > 0 {
-              Text("共 \(totalExpectedEpisodes) 集")
+              Text(L10n.format("共 %@ 集", "\(totalExpectedEpisodes)"))
                 .font(.caption.weight(.medium))
                 .foregroundStyle(.secondary)
             }
@@ -3201,7 +3201,7 @@ struct NativeMediaSeasonDetailPage: View {
     }
     .overlay(alignment: .bottomTrailing) {
       if let runtime, runtime > 0 {
-        Text("\(runtime) 分钟")
+        Text(L10n.format("%@ 分钟", "\(runtime)"))
           .font(.system(size: 9.5, weight: .medium).monospacedDigit())
           .foregroundStyle(.white)
           .padding(.horizontal, 5.5)
@@ -3698,7 +3698,7 @@ struct NativeMediaSeasonDetailPage: View {
       NativePageDataCache.shared.remove("subscriptions|list", session: session)
       onSubscriptionChanged?(true, subscribeRecordID)
       feedback = NativeDetailActionFeedback(
-        isError: false, message: "已添加\(seasonInfo.displayTitle)订阅。")
+        isError: false, message: L10n.format("已添加%@订阅。", "\(seasonInfo.displayTitle)"))
       if let cid = createdID, cid > 0,
         await NativeSubscribeEditorSheet.shouldPresentAfterSubscribe(
           session: session, mediaType: "电视剧"),
@@ -3738,7 +3738,7 @@ struct NativeMediaSeasonDetailPage: View {
       NativePageDataCache.shared.remove("subscriptions|list", session: session)
       onSubscriptionChanged?(false, nil)
       feedback = NativeDetailActionFeedback(
-        isError: false, message: "已取消\(seasonInfo.displayTitle)订阅。")
+        isError: false, message: L10n.format("已取消%@订阅。", "\(seasonInfo.displayTitle)"))
     } catch is CancellationError {
       return
     } catch {
@@ -3784,7 +3784,7 @@ struct NativeSeasonEpisodeDTO: Decodable, Sendable, Identifiable {
     if let trimmed = name?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty {
       return trimmed
     }
-    return "第 \(episodeNumber) 集"
+    return L10n.format("第 %@ 集", "\(episodeNumber)")
   }
 
   private enum CodingKeys: String, CodingKey {
