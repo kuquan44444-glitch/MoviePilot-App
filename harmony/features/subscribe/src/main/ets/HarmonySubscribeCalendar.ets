@@ -134,7 +134,7 @@ export struct HarmonySubscribeCalendar {
   private weekStrip() {
     Column({ space: 10 }) {
       Row({ space: 8 }) {
-        Text(`${this.selectedDate.getFullYear()}年${this.selectedDate.getMonth() + 1}月`)
+        Text(harmonyText(this.locale, this.getUIContext(), '%@年%@月', `${this.selectedDate.getFullYear()}`, `${this.selectedDate.getMonth() + 1}`))
           .fontSize(16)
           .fontWeight(FontWeight.Bold)
           .fontColor(mpPrimaryText(this.isDark))
@@ -205,7 +205,7 @@ export struct HarmonySubscribeCalendar {
     .backgroundColor(day.key === calendarDateKey(this.selectedDate)
       ? HarmonyThemeColors.chipFill(this.isDark) : Color.Transparent)
     .border({ width: day.key === calendarDateKey(this.selectedDate) ? 1 : 0, color: this.accentHex })
-    .accessibilityText(`${day.key}，星期${day.weekday}${this.hasEntries(day.key) ? '，有排期' : ''}${day.key === calendarDateKey(this.selectedDate) ? '，已选中' : ''}`)
+    .accessibilityText(harmonyText(this.locale, this.getUIContext(), '%@，星期%@%@%@', `${day.key}`, `${day.weekday}`, `${this.hasEntries(day.key) ? '，有排期' : ''}`, `${day.key === calendarDateKey(this.selectedDate) ? '，已选中' : ''}`))
     .onClick(() => { this.chooseDate(day.date); })
   }
 

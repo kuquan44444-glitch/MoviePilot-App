@@ -535,7 +535,7 @@ export struct StorageEditorSheet {
     const ref = adminStorageReference(item);
     this.getUIContext().showAlertDialog({
       title: harmonyText(this.locale, this.getUIContext(), '重置存储配置'),
-      message: `确定重置「${item.name}」的连接配置与授权状态吗？`,
+      message: harmonyText(this.locale, this.getUIContext(), '确定重置「%@」的连接配置与授权状态吗？', `${item.name}`),
       autoCancel: true,
       primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '取消'), action: () => {} },
       secondaryButton: {
@@ -733,7 +733,7 @@ export struct StorageEditorSheet {
       }.width('100%')
     }
     if (this.activeStorage) {
-      Text(`存储类型：${storageTypeDisplayName(this.activeStorage.type, this.catalog)} · ID：${adminStorageReference(this.activeStorage)}`)
+      Text(harmonyText(this.locale, this.getUIContext(), '存储类型：%@ · ID：%@', `${storageTypeDisplayName(this.activeStorage.type, this.catalog)}`, `${adminStorageReference(this.activeStorage)}`))
         .fontSize(12).fontColor(mpSecondaryText(this.isDark)).width('100%')
     }
   }
@@ -880,7 +880,7 @@ export struct StorageEditorSheet {
         .fontColor('#E84855').fontWeight(FontWeight.Bold)
         .onClick(() => { this.confirmResetConfig(); })
     } else if (item.type === 'alist' || item.type === 'alistgo') {
-      HarmonyFormSectionHeader({ title: `${storageTypeDisplayName(item.type)} 服务器` })
+      HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '%@ 服务器', `${storageTypeDisplayName(item.type)}`) })
       CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
         Column() {
           HarmonyFormInputRow({

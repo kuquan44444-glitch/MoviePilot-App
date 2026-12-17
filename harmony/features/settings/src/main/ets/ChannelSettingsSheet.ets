@@ -717,7 +717,7 @@ export struct ChannelSettingsSheet {
     const inter = this.interactionForId(conn.id);
     this.getUIContext().showAlertDialog({
       title: harmonyText(this.locale, this.getUIContext(), '删除渠道连接'),
-      message: `确定删除通知渠道连接「${conn.name}」吗？${refText}`,
+      message: harmonyText(this.locale, this.getUIContext(), '确定删除通知渠道连接「%@」吗？%@', `${conn.name}`, `${refText}`),
       autoCancel: true,
       primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '取消'), action: () => {} },
       secondaryButton: {
@@ -970,7 +970,7 @@ export struct ChannelSettingsSheet {
     if (discarded > 0) {
       this.getUIContext().showAlertDialog({
         title: harmonyText(this.locale, this.getUIContext(), '确认清空未使用规则'),
-        message: `当前接入或自动下载模式将清空 ${discarded} 条已配置规则，确定继续保存吗？`,
+        message: harmonyText(this.locale, this.getUIContext(), '当前接入或自动下载模式将清空 %@ 条已配置规则，确定继续保存吗？', `${discarded}`),
         autoCancel: true,
         primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '取消'), action: () => {} },
         secondaryButton: {
@@ -1648,7 +1648,7 @@ export struct ChannelSettingsSheet {
 
     if (this.notifUsesRules) {
       Row() {
-        HarmonyFormSectionHeader({ title: `投递规则 (${this.notifRules.length})` })
+        HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '投递规则 (%@)', `${this.notifRules.length}`) })
         Blank()
         if (this.notifRuleEditIdx === -1) {
           Button(harmonyText(this.locale, this.getUIContext(), '+ 新增规则'))
@@ -1699,7 +1699,7 @@ export struct ChannelSettingsSheet {
       }
     } else {
       Row() {
-        HarmonyFormSectionHeader({ title: `启用消息类型（已选 ${this.notifMessageTypes.length} 项）` })
+        HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '启用消息类型（已选 %@ 项）', `${this.notifMessageTypes.length}`) })
         Blank()
         Text(this.allMessagesSelected() ? '清空' : '全选')
           .fontSize(12.5).fontColor(this.accentHex)
@@ -1885,7 +1885,7 @@ export struct ChannelSettingsSheet {
 
     if (this.interAdmission === 'manual_rules' || this.interAdmission === 'rules') {
       Row() {
-        HarmonyFormSectionHeader({ title: `准入规则 (${this.interAdmissionRules.length})` })
+        HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '准入规则 (%@)', `${this.interAdmissionRules.length}`) })
         Blank()
         if (this.interRuleEditorMode.length === 0) {
           Button(harmonyText(this.locale, this.getUIContext(), '+ 新增准入'))
@@ -1904,7 +1904,7 @@ export struct ChannelSettingsSheet {
               Column({ space: 2 }) {
                 Text(`${r.name || interactionRuleKindLabel(r.kind)}${r.target ? ' · ' + r.target : ''}`)
                   .fontSize(14).fontWeight(FontWeight.Medium).fontColor(mpPrimaryText(this.isDark))
-                Text(`权限：${r.scopes.map((s: string) => scopeDisplayLabel(s)).join('、')}`)
+                Text(harmonyText(this.locale, this.getUIContext(), '权限：%@', `${r.scopes.map((s: string) => scopeDisplayLabel(s)).join('、')}`))
                   .fontSize(12).fontColor(mpSecondaryText(this.isDark))
               }.alignItems(HorizontalAlign.Start).layoutWeight(1).onClick(() => { this.openInterRuleEditor('admission', idx); })
               Button({ type: ButtonType.Circle }) {
@@ -1933,7 +1933,7 @@ export struct ChannelSettingsSheet {
 
     if (this.interAutoDownload === 'specified') {
       Row() {
-        HarmonyFormSectionHeader({ title: `自动下载匹配规则 (${this.interAutoDownloadRules.length})` })
+        HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '自动下载匹配规则 (%@)', `${this.interAutoDownloadRules.length}`) })
         Blank()
         if (this.interRuleEditorMode.length === 0) {
           Button(harmonyText(this.locale, this.getUIContext(), '+ 新增规则'))

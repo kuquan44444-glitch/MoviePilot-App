@@ -364,7 +364,7 @@ export struct HarmonySubscribeEditorSheet {
     if (this.isDefaultRule || this.item.id <= 0 || this.deletingSubscribe || this.isSaving) { return; }
     this.getUIContext().showAlertDialog({
       title: harmonyText(this.locale, this.getUIContext(), '取消订阅'),
-      message: `确定要取消订阅「${this.item.name}」吗？`,
+      message: harmonyText(this.locale, this.getUIContext(), '确定要取消订阅「%@」吗？', `${this.item.name}`),
       autoCancel: true,
       primaryButton: {
         value: harmonyText(this.locale, this.getUIContext(), '保留订阅'),

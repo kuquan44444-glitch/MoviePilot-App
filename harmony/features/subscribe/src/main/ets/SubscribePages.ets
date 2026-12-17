@@ -1550,7 +1550,7 @@ export struct HarmonySubscriptionsPage {
           .fontWeight(FontWeight.Bold)
           .fontColor(mpPrimaryText(this.isDark))
           .width('100%')
-        Text(`确定要删除订阅「${this.confirmDeleteSub?.name ?? ''}」吗？此操作无法撤销。`)
+        Text(harmonyText(this.locale, this.getUIContext(), '确定要删除订阅「%@」吗？此操作无法撤销。', `${this.confirmDeleteSub?.name ?? ''}`))
           .fontSize(14)
           .fontColor(mpSecondaryText(this.isDark))
           .width('100%')
@@ -1924,7 +1924,7 @@ export struct HarmonySubscriptionsPage {
                           .layoutWeight(1)
                         if (sub.type === '电视剧' && sub.hasSeason !== false && sub.season >= 0) {
                           NativeAdaptiveBadge({
-                            text: `第 ${sub.season} 季`,
+                            text: harmonyText(this.locale, this.getUIContext(), '第 %@ 季', `${sub.season}`),
                             tintHex: this.accentHex
                           })
                         }
@@ -1969,7 +1969,7 @@ export struct HarmonySubscriptionsPage {
                         .borderRadius(16)
                         .backgroundColor(HarmonyAppearanceStore.withAlpha(this.accentHex, this.isDark ? '26' : '16'))
                         .opacity(this.reSubscribingId !== -1 ? 0.6 : 1)
-                        .accessibilityText(`重新订阅 ${sub.name}`)
+                        .accessibilityText(harmonyText(this.locale, this.getUIContext(), '重新订阅 %@', `${sub.name}`))
                         .onClick(() => {
                           this.handleReSubscribeHistory(sub);
                         })
@@ -1984,7 +1984,7 @@ export struct HarmonySubscriptionsPage {
                         .width(34)
                         .height(34)
                         .backgroundColor(HarmonyAppearanceStore.withAlpha('#FF453A', this.isDark ? '26' : '16'))
-                        .accessibilityText(`删除订阅历史 ${sub.name}`)
+                        .accessibilityText(harmonyText(this.locale, this.getUIContext(), '删除订阅历史 %@', `${sub.name}`))
                         .onClick(() => {
                           this.confirmDeleteHistorySub = sub;
                           this.showHistoryDeleteConfirm = true;
@@ -2035,7 +2035,7 @@ export struct HarmonySubscriptionsPage {
         }
       })
 
-      Text(`确认删除「${this.confirmDeleteHistorySub ? this.confirmDeleteHistorySub.name : ''}」的订阅历史记录吗？`)
+      Text(harmonyText(this.locale, this.getUIContext(), '确认删除「%@」的订阅历史记录吗？', `${this.confirmDeleteHistorySub ? this.confirmDeleteHistorySub.name : ''}`))
         .fontSize(14)
         .fontColor(mpSecondaryText(this.isDark))
         .width('100%')
@@ -2775,7 +2775,7 @@ struct HarmonySubscribeRowCard {
           .width('100%')
 
           if (this.sub.totalEpisode > 0) {
-            Text(`已更新 ${RustCoreBridge.computeSubscribeProgress(this.sub.totalEpisode, this.sub.lackEpisode).label}`)
+            Text(harmonyText(this.locale, this.getUIContext(), '已更新 %@', `${RustCoreBridge.computeSubscribeProgress(this.sub.totalEpisode, this.sub.lackEpisode).label}`))
               .fontSize(11.5)
               .fontColor('#DBF8FAFC')
               .textShadow({ radius: 3, color: '#73000000', offsetX: 0, offsetY: 1 })
