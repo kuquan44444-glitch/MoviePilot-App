@@ -363,15 +363,15 @@ export struct HarmonySubscribeEditorSheet {
   private confirmDelete(): void {
     if (this.isDefaultRule || this.item.id <= 0 || this.deletingSubscribe || this.isSaving) { return; }
     this.getUIContext().showAlertDialog({
-      title: '取消订阅',
+      title: harmonyText(this.locale, this.getUIContext(), '取消订阅'),
       message: `确定要取消订阅「${this.item.name}」吗？`,
       autoCancel: true,
       primaryButton: {
-        value: '保留订阅',
+        value: harmonyText(this.locale, this.getUIContext(), '保留订阅'),
         action: () => {}
       },
       secondaryButton: {
-        value: '取消订阅',
+        value: harmonyText(this.locale, this.getUIContext(), '取消订阅'),
         fontColor: '#E84855',
         action: async () => {
           this.deletingSubscribe = true;
@@ -426,8 +426,8 @@ export struct HarmonySubscribeEditorSheet {
     Column({ space: 12 }) {
       HarmonySheetHeader({
         title: this.isDefaultRule ? `默认订阅规则 · ${this.item.type}` : `编辑订阅 · ${this.item.name}`,
-        cancelText: '取消',
-        actionText: this.isSaving ? '保存中' : '保存',
+        cancelText: harmonyText(this.locale, this.getUIContext(), '取消'),
+        actionText: this.isSaving ? harmonyText(this.locale, this.getUIContext(), '保存中') : harmonyText(this.locale, this.getUIContext(), '保存'),
         actionEnabled: !this.isSaving && !this.deletingSubscribe && this.validDraft(),
         onCancel: () => { if (!this.isSaving && !this.deletingSubscribe) { this.onDismiss(); } },
         onAction: () => { this.handleSave(); }
@@ -474,16 +474,16 @@ export struct HarmonySubscribeEditorSheet {
           if (!this.isDefaultRule && (this.resourceSearchEnable || this.item.type === '电视剧')) {
             HarmonyFormSectionHeader({
               title: this.item.type === '电视剧'
-                ? (this.resourceSearchEnable ? '搜索与集数范围' : '集数范围')
+                ? (this.resourceSearchEnable ? harmonyText(this.locale, this.getUIContext(), '搜索与集数范围') : harmonyText(this.locale, this.getUIContext(), '集数范围'))
                 : '搜索关键词'
             })
             CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
               Column() {
                 if (this.resourceSearchEnable) {
                   HarmonyFormInputRow({
-                    label: '搜索关键词',
+                    label: harmonyText(this.locale, this.getUIContext(), '搜索关键词'),
                     value: this.edKeyword,
-                    placeholder: '默认使用片名',
+                    placeholder: harmonyText(this.locale, this.getUIContext(), '默认使用片名'),
                     onChange: (v: string) => { this.edKeyword = v; }
                   })
                 }
@@ -493,36 +493,36 @@ export struct HarmonySubscribeEditorSheet {
                     HarmonyFormDivider()
                   }
                   HarmonyFormInputRow({
-                    label: '总集数',
+                    label: harmonyText(this.locale, this.getUIContext(), '总集数'),
                     value: this.edTotalEp,
-                    errorText: this.validNumber(this.edTotalEp) ? '' : '请填写非负整数',
-                    placeholder: '自动',
+                    errorText: this.validNumber(this.edTotalEp) ? '' : harmonyText(this.locale, this.getUIContext(), '请填写非负整数'),
+                    placeholder: harmonyText(this.locale, this.getUIContext(), '自动'),
                     inputType: InputType.Number,
                     onChange: (v: string) => { this.edTotalEp = v; }
                   })
                   HarmonyFormDivider()
                   HarmonyFormInputRow({
-                    label: '开始集数',
+                    label: harmonyText(this.locale, this.getUIContext(), '开始集数'),
                     value: this.edStartEp,
-                    errorText: this.validNumber(this.edStartEp) ? '' : '请填写非负整数',
+                    errorText: this.validNumber(this.edStartEp) ? '' : harmonyText(this.locale, this.getUIContext(), '请填写非负整数'),
                     placeholder: '1',
                     inputType: InputType.Number,
                     onChange: (v: string) => { this.edStartEp = v; }
                   })
                   HarmonyFormDivider()
                   HarmonyFormInputRow({
-                    label: '指定季',
+                    label: harmonyText(this.locale, this.getUIContext(), '指定季'),
                     value: this.edSeason,
-                    errorText: this.validSeason() ? '' : '可填 0–100，0 为特别篇',
+                    errorText: this.validSeason() ? '' : harmonyText(this.locale, this.getUIContext(), '可填 0–100，0 为特别篇'),
                     placeholder: '0~100',
                     inputType: InputType.Number,
                     onChange: (v: string) => { this.edSeason = v; }
                   })
                   HarmonyFormDivider()
                   HarmonyFormInputRow({
-                    label: '指定剧集组',
+                    label: harmonyText(this.locale, this.getUIContext(), '指定剧集组'),
                     value: this.edEpGroup,
-                    placeholder: '留空使用默认分组',
+                    placeholder: harmonyText(this.locale, this.getUIContext(), '留空使用默认分组'),
                     onChange: (v: string) => { this.edEpGroup = v; }
                   })
                   if (this.episodeGroups.length > 0) {
@@ -533,7 +533,7 @@ export struct HarmonySubscribeEditorSheet {
             }
           }
 
-          HarmonyFormSectionHeader({ title: this.item.type === '音乐' ? '音质与洗版' : '画质与洗版' })
+          HarmonyFormSectionHeader({ title: this.item.type === '音乐' ? harmonyText(this.locale, this.getUIContext(), '音质与洗版') : harmonyText(this.locale, this.getUIContext(), '画质与洗版') })
           CinematicPanel({ panelPadding: 14, cornerRadius: 18 }) {
             Column({ space: 12 }) {
               if (this.item.type === '音乐') {
@@ -590,7 +590,7 @@ export struct HarmonySubscribeEditorSheet {
           }
 
           if (this.resourceSearchEnable) {
-            HarmonyFormSectionHeader({ title: '下载与保存' })
+            HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '下载与保存') })
             CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
               Column() {
                 Column({ space: 8 }) {
@@ -599,7 +599,7 @@ export struct HarmonySubscribeEditorSheet {
                     HarmonyEntityLogoPill({
                       kind: 'downloader',
                       value: 'downloader',
-                      title: '默认',
+                      title: harmonyText(this.locale, this.getUIContext(), '默认'),
                       selected: this.edDownloader.length === 0,
                       onTap: () => { this.edDownloader = ''; }
                     })
@@ -620,22 +620,22 @@ export struct HarmonySubscribeEditorSheet {
                 HarmonyFormDivider()
 
                 HarmonyFormInputRow({
-                  label: '保存路径',
+                  label: harmonyText(this.locale, this.getUIContext(), '保存路径'),
                   value: this.edSavePath,
-                  placeholder: '留空遵循目录配置',
+                  placeholder: harmonyText(this.locale, this.getUIContext(), '留空遵循目录配置'),
                   onChange: (v: string) => { this.edSavePath = v; }
                 })
               }.width('100%')
             }
           }
 
-          HarmonyFormSectionHeader({ title: this.resourceSearchEnable ? '站点与优先级规则' : '优先级规则' })
+          HarmonyFormSectionHeader({ title: this.resourceSearchEnable ? harmonyText(this.locale, this.getUIContext(), '站点与优先级规则') : harmonyText(this.locale, this.getUIContext(), '优先级规则') })
           CinematicPanel({ panelPadding: 14, cornerRadius: 18 }) {
             Column({ space: 10 }) {
               if (this.resourceSearchEnable) {
                 Row() {
                   Text(harmonyText(this.locale, this.getUIContext(), '订阅站点')).fontSize(14).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
-                  Text((this.edSites.length === 0 ? '跟随系统设置' : `已选 ${this.edSites.length} 站`) + (this.showSitePicker ? ' ⌄' : ' ›'))
+                  Text((this.edSites.length === 0 ? harmonyText(this.locale, this.getUIContext(), '跟随系统设置') : `已选 ${this.edSites.length} 站`) + (this.showSitePicker ? ' ⌄' : ' ›'))
                     .fontSize(13).fontColor(this.accentHex)
                 }
                 .width('100%')
@@ -644,7 +644,7 @@ export struct HarmonySubscribeEditorSheet {
                 if (this.showSitePicker) {
                   Flex({ wrap: FlexWrap.Wrap, space: { main: { value: 6, unit: 1 }, cross: { value: 6, unit: 1 } } }) {
                     NativeAdaptivePill({
-                      title: '跟随系统',
+                      title: harmonyText(this.locale, this.getUIContext(), '跟随系统'),
                       selected: this.edSites.length === 0,
                       onTap: () => { this.edSites = []; }
                     })
@@ -666,7 +666,7 @@ export struct HarmonySubscribeEditorSheet {
 
               Row() {
                 Text(harmonyText(this.locale, this.getUIContext(), '优先级规则组')).fontSize(14).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
-                Text((this.edFilterGroups.length === 0 ? '跟随系统设置' : `已选 ${this.edFilterGroups.length} 组`) + (this.showGroupPicker ? ' ⌄' : ' ›'))
+                Text((this.edFilterGroups.length === 0 ? harmonyText(this.locale, this.getUIContext(), '跟随系统设置') : `已选 ${this.edFilterGroups.length} 组`) + (this.showGroupPicker ? ' ⌄' : ' ›'))
                   .fontSize(13).fontColor(this.accentHex)
               }
               .width('100%')
@@ -675,7 +675,7 @@ export struct HarmonySubscribeEditorSheet {
               if (this.showGroupPicker) {
                 Flex({ wrap: FlexWrap.Wrap, space: { main: { value: 6, unit: 1 }, cross: { value: 6, unit: 1 } } }) {
                   NativeAdaptivePill({
-                    title: '跟随系统',
+                    title: harmonyText(this.locale, this.getUIContext(), '跟随系统'),
                     selected: this.edFilterGroups.length === 0,
                     onTap: () => { this.edFilterGroups = []; }
                   })
@@ -701,8 +701,8 @@ export struct HarmonySubscribeEditorSheet {
               if (this.resourceSearchEnable) {
                 Divider().color(HarmonyThemeColors.divider(this.isDark))
                 HarmonyFormToggleRow({
-                  label: '自定义搜索间隔',
-                  subtitle: this.edInterval === null ? '跟随系统' : '',
+                  label: harmonyText(this.locale, this.getUIContext(), '自定义搜索间隔'),
+                  subtitle: this.edInterval === null ? harmonyText(this.locale, this.getUIContext(), '跟随系统') : '',
                   checked: this.edInterval !== null,
                   enabledToggle: !this.isSaving,
                   onChange: (enabled: boolean) => { this.edInterval = enabled ? (this.edInterval ?? '24') : null; }
@@ -710,12 +710,12 @@ export struct HarmonySubscribeEditorSheet {
                 if (this.edInterval !== null) {
                   HarmonyFormDivider()
                   HarmonyFormInputRow({
-                    label: '搜索间隔（小时）',
+                    label: harmonyText(this.locale, this.getUIContext(), '搜索间隔（小时）'),
                     value: this.edInterval ?? '',
                     placeholder: '1–8760',
                     inputType: InputType.Number,
                     enabledInput: !this.isSaving,
-                    errorText: this.validInterval() ? '' : '请输入 1–8760 的整数小时',
+                    errorText: this.validInterval() ? '' : harmonyText(this.locale, this.getUIContext(), '请输入 1–8760 的整数小时'),
                     onChange: (v: string) => { this.edInterval = v; }
                   })
                 }
@@ -723,28 +723,28 @@ export struct HarmonySubscribeEditorSheet {
             }
           }
 
-          HarmonyFormSectionHeader({ title: '进阶过滤与识别规则' })
+          HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '进阶过滤与识别规则') })
           CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
             Column() {
               HarmonyFormInputRow({
-                label: '包含规则',
+                label: harmonyText(this.locale, this.getUIContext(), '包含规则'),
                 value: this.edInclude,
-                placeholder: '支持正则，如 中字|HDR',
+                placeholder: harmonyText(this.locale, this.getUIContext(), '支持正则，如 中字|HDR'),
                 onChange: (v: string) => { this.edInclude = v; }
               })
               HarmonyFormDivider()
               HarmonyFormInputRow({
-                label: '排除规则',
+                label: harmonyText(this.locale, this.getUIContext(), '排除规则'),
                 value: this.edExclude,
-                placeholder: '支持正则，如 国语|CAM',
+                placeholder: harmonyText(this.locale, this.getUIContext(), '支持正则，如 国语|CAM'),
                 onChange: (v: string) => { this.edExclude = v; }
               })
               if (!this.isDefaultRule) {
                 HarmonyFormDivider()
                 HarmonyFormInputRow({
-                  label: '自定义类别',
+                  label: harmonyText(this.locale, this.getUIContext(), '自定义类别'),
                   value: this.edMediaCategory,
-                  placeholder: '留空自动识别',
+                  placeholder: harmonyText(this.locale, this.getUIContext(), '留空自动识别'),
                   onChange: (v: string) => { this.edMediaCategory = v; }
                 })
                 if (this.categories.length > 0) {
@@ -753,9 +753,9 @@ export struct HarmonySubscribeEditorSheet {
                 if (this.item.type !== '音乐') {
                   HarmonyFormDivider()
                   HarmonyFormInputRow({
-                    label: '自定义识别词',
+                    label: harmonyText(this.locale, this.getUIContext(), '自定义识别词'),
                     value: this.edCustomWords,
-                    placeholder: '支持 @global 替换规则',
+                    placeholder: harmonyText(this.locale, this.getUIContext(), '支持 @global 替换规则'),
                     onChange: (v: string) => { this.edCustomWords = v; }
                   })
                 }

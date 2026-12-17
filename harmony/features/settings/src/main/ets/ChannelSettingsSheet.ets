@@ -30,7 +30,8 @@ import {
   NativeAdaptiveBadge,
   NativeAdaptivePill,
   mpPrimaryText,
-  mpSecondaryText
+  mpSecondaryText,
+  harmonyText
 } from '@moviepilot/design_system';
 import {
   CHANNEL_ADMISSION_OPTIONS,
@@ -73,6 +74,8 @@ import {
  */
 @Component
 export struct ChannelSettingsSheet {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
+
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @Prop owner: number = -1;
@@ -713,12 +716,12 @@ export struct ChannelSettingsSheet {
     const route = this.routeForId(conn.id);
     const inter = this.interactionForId(conn.id);
     this.getUIContext().showAlertDialog({
-      title: '删除渠道连接',
+      title: harmonyText(this.locale, this.getUIContext(), '删除渠道连接'),
       message: `确定删除通知渠道连接「${conn.name}」吗？${refText}`,
       autoCancel: true,
-      primaryButton: { value: '取消', action: () => {} },
+      primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '取消'), action: () => {} },
       secondaryButton: {
-        value: '确认删除',
+        value: harmonyText(this.locale, this.getUIContext(), '确认删除'),
         fontColor: '#E84855',
         action: () => {
           this.busy = true;
@@ -853,7 +856,7 @@ export struct ChannelSettingsSheet {
       this.notifUsesRules = updated.rules !== null;
       this.notifMessageTypes = updated.messageTypes.slice();
       if (!await this.reloadSettings(false) || !this.active() || this.selectedId !== conn.id || this.viewMode !== 'editor') { return; }
-      if (this.currentNotificationRoute()?.revision !== updated.revision) { throw new Error('渠道已变化，请重新打开核对'); }
+      if (this.currentNotificationRoute()?.revision !== updated.revision) { throw new Error(harmonyText(this.locale, this.getUIContext(), '渠道已变化，请重新打开核对')); }
       if (!this.disposed) {
         this.feedbackErr = false;
         this.feedback = '已保存通知投递设置';
@@ -969,7 +972,7 @@ export struct ChannelSettingsSheet {
         title: '确认清空未使用规则',
         message: `当前接入或自动下载模式将清空 ${discarded} 条已配置规则，确定继续保存吗？`,
         autoCancel: true,
-        primaryButton: { value: '取消', action: () => {} },
+        primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '取消'), action: () => {} },
         secondaryButton: {
           value: '确认保存',
           fontColor: '#E84855',
@@ -1013,7 +1016,7 @@ export struct ChannelSettingsSheet {
       this.interAdmissionRules = updated.admissionRules.slice();
       this.interAutoDownloadRules = updated.autoDownloadRules.slice();
       if (!await this.reloadSettings(false) || !this.active() || this.selectedId !== conn.id || this.viewMode !== 'editor') { return; }
-      if (this.currentInteractionPolicy()?.revision !== updated.revision) { throw new Error('渠道已变化，请重新打开核对'); }
+      if (this.currentInteractionPolicy()?.revision !== updated.revision) { throw new Error(harmonyText(this.locale, this.getUIContext(), '渠道已变化，请重新打开核对')); }
       if (!this.disposed) {
         this.feedbackErr = false;
         this.feedback = '已保存交互管理设置';
@@ -1072,8 +1075,8 @@ export struct ChannelSettingsSheet {
       this.viewMode = 'list';
     };
     if (!this.noticeChanged) { close(); return; }
-    this.getUIContext().showAlertDialog({ title: '放弃当前修改？', message: '未保存的通知设置将丢失。',
-      primaryButton: { value: '继续编辑', action: () => {} }, secondaryButton: { value: '放弃', action: close } });
+    this.getUIContext().showAlertDialog({ title: harmonyText(this.locale, this.getUIContext(), '放弃当前修改？'), message: '未保存的通知设置将丢失。',
+      primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '继续编辑'), action: () => {} }, secondaryButton: { value: harmonyText(this.locale, this.getUIContext(), '放弃'), action: close } });
   }
 
   /** 只替换正在编辑的时段，避免连带改动已保存的基线。 */
@@ -1147,7 +1150,7 @@ export struct ChannelSettingsSheet {
   /** 生成当前子页标题。 */
   private headerTitle(): string {
     if (this.viewMode === 'create') { return '新增通知渠道连接'; }
-    if (this.viewMode === 'global') { return '全局通知设置'; }
+    if (this.viewMode === 'global') { return harmonyText(this.locale, this.getUIContext(), '全局通知设置'); }
     if (this.viewMode === 'editor') {
       const conn = this.currentConnection();
       return conn ? conn.name : '编辑渠道';
@@ -1279,7 +1282,7 @@ export struct ChannelSettingsSheet {
   /** 展示全局通知设置和共享连接。 */
   @Builder
   private buildListView() {
-    Button('全局通知设置')
+    Button(harmonyText(this.locale, this.getUIContext(), '全局通知设置'))
       .width('100%').height(38).borderRadius(19)
       .backgroundColor(HarmonyAppearanceStore.withAlpha(this.accentHex, this.isDark ? '28' : '18'))
       .fontColor(this.accentHex).fontSize(13).fontWeight(FontWeight.Medium)
@@ -1400,7 +1403,7 @@ export struct ChannelSettingsSheet {
         })
       }, (opt: ChannelLabeledOption) => `ch_prov_${opt.value}`)
       NativeAdaptivePill({
-        title: '自定义',
+        title: harmonyText(this.locale, this.getUIContext(), '自定义'),
         selected: this.createProvider === 'custom',
         onTap: () => { this.selectCreateProvider('custom'); }
       })
@@ -1432,7 +1435,7 @@ export struct ChannelSettingsSheet {
     CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
       Column() {
         HarmonyFormInputRow({
-          label: '连接名称',
+          label: harmonyText(this.locale, this.getUIContext(), '连接名称'),
           value: this.createName,
           placeholder: '例如：家庭通知机器人',
           onChange: (v: string) => { this.createName = v; }
@@ -1486,14 +1489,14 @@ export struct ChannelSettingsSheet {
       CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
         Column() {
           HarmonyFormInputRow({
-            label: '连接名称',
+            label: harmonyText(this.locale, this.getUIContext(), '连接名称'),
             value: this.connName,
-            placeholder: '连接显示名称',
+            placeholder: harmonyText(this.locale, this.getUIContext(), '连接显示名称'),
             onChange: (v: string) => { this.connName = v; }
           })
           HarmonyFormDivider()
           HarmonyFormToggleRow({
-            label: '启用此共享连接',
+            label: harmonyText(this.locale, this.getUIContext(), '启用此共享连接'),
             checked: this.connEnabled,
             onChange: (v: boolean) => { this.connEnabled = v; }
           })
@@ -1618,7 +1621,7 @@ export struct ChannelSettingsSheet {
                   .fontColor(this.accentHex).fontSize(13).fontWeight(FontWeight.Medium)
                   .enabled(!this.clawLoading)
                   .onClick(() => { this.runClawBotAction('refresh_qrcode'); })
-                Button('退出登录')
+                Button(harmonyText(this.locale, this.getUIContext(), '退出登录'))
                   .layoutWeight(1).height(38).borderRadius(19)
                   .backgroundColor(HarmonyThemeColors.softDangerBg(this.isDark))
                   .fontColor('#E84855').fontSize(13).fontWeight(FontWeight.Medium)
@@ -1648,7 +1651,7 @@ export struct ChannelSettingsSheet {
         HarmonyFormSectionHeader({ title: `投递规则 (${this.notifRules.length})` })
         Blank()
         if (this.notifRuleEditIdx === -1) {
-          Button('+ 新增规则')
+          Button(harmonyText(this.locale, this.getUIContext(), '+ 新增规则'))
             .height(30).padding({ left: 12, right: 12 }).borderRadius(15)
             .fontSize(12).fontWeight(FontWeight.Medium)
             .backgroundColor(this.accentHex).fontColor(Color.White)
@@ -1727,13 +1730,13 @@ export struct ChannelSettingsSheet {
         Text(this.notifRuleEditIdx >= 0 ? '编辑投递规则' : '新增投递规则')
           .fontSize(14.5).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).width('100%')
         HarmonyFormInputRow({
-          label: '规则名称',
+          label: harmonyText(this.locale, this.getUIContext(), '规则名称'),
           value: this.draftRuleName,
           placeholder: '例如：入库通知',
           onChange: (v: string) => { this.draftRuleName = v; }
         })
         HarmonyFormToggleRow({
-          label: '启用此规则',
+          label: harmonyText(this.locale, this.getUIContext(), '启用此规则'),
           checked: this.draftRuleEnabled,
           onChange: (v: boolean) => { this.draftRuleEnabled = v; }
         })
@@ -1770,7 +1773,7 @@ export struct ChannelSettingsSheet {
             HarmonyFormInputRow({
               label: this.draftRuleKind === 'conversation' ? '群组/会话 ID' : '目标用户/账号 ID',
               value: this.draftRuleTarget,
-              placeholder: '输入精确平台 ID',
+              placeholder: harmonyText(this.locale, this.getUIContext(), '输入精确平台 ID'),
               onChange: (v: string) => { this.draftRuleTarget = v; }
             })
           }
@@ -1833,7 +1836,7 @@ export struct ChannelSettingsSheet {
         })
 
         Row({ space: 10 }) {
-          Button('取消')
+          Button(harmonyText(this.locale, this.getUIContext(), '取消'))
             .layoutWeight(1).height(38).borderRadius(19)
             .backgroundColor(HarmonyThemeColors.chipFill(this.isDark)).fontColor(mpPrimaryText(this.isDark))
             .onClick(() => { this.notifRuleEditIdx = -1; })
@@ -1851,7 +1854,7 @@ export struct ChannelSettingsSheet {
   private buildInteractionTab() {
     CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
       HarmonyFormToggleRow({
-        label: '启用机器人交互',
+        label: harmonyText(this.locale, this.getUIContext(), '启用机器人交互'),
         checked: this.interEnabled,
         onChange: (v: boolean) => { this.interEnabled = v; }
       })
@@ -1861,7 +1864,7 @@ export struct ChannelSettingsSheet {
       HarmonyFormSectionHeader({ title: 'Discord 命令注册作用域' })
       CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
         HarmonyFormInputRow({
-          label: '服务器 Guild ID',
+          label: harmonyText(this.locale, this.getUIContext(), '服务器 Guild ID'),
           value: this.interGuildId,
           placeholder: '留空注册全局命令，填写则仅指定服务器即时生效',
           onChange: (v: string) => { this.interGuildId = v; }
@@ -1933,7 +1936,7 @@ export struct ChannelSettingsSheet {
         HarmonyFormSectionHeader({ title: `自动下载匹配规则 (${this.interAutoDownloadRules.length})` })
         Blank()
         if (this.interRuleEditorMode.length === 0) {
-          Button('+ 新增规则')
+          Button(harmonyText(this.locale, this.getUIContext(), '+ 新增规则'))
             .height(28).padding({ left: 10, right: 10 }).borderRadius(14).fontSize(12)
             .backgroundColor(this.accentHex).fontColor(Color.White)
             .onClick(() => { this.openInterRuleEditor('download', -2); })
@@ -1971,7 +1974,7 @@ export struct ChannelSettingsSheet {
         HarmonyFormInputRow({
           label: '规则备注',
           value: this.draftInterName,
-          placeholder: '选填',
+          placeholder: harmonyText(this.locale, this.getUIContext(), '选填'),
           onChange: (v: string) => { this.draftInterName = v; }
         })
         Text('匹配条件类型').fontSize(12.5).fontColor(mpSecondaryText(this.isDark)).width('100%')
@@ -1991,7 +1994,7 @@ export struct ChannelSettingsSheet {
           HarmonyFormInputRow({
             label: this.draftInterKind === 'group' ? '群组 ID' : '用户 ID',
             value: this.draftInterTarget,
-            placeholder: '输入精确平台 ID',
+            placeholder: harmonyText(this.locale, this.getUIContext(), '输入精确平台 ID'),
             onChange: (v: string) => { this.draftInterTarget = v; }
           })
         }
@@ -2008,11 +2011,11 @@ export struct ChannelSettingsSheet {
           }.width('100%')
         }
         Row({ space: 10 }) {
-          Button('取消')
+          Button(harmonyText(this.locale, this.getUIContext(), '取消'))
             .layoutWeight(1).height(36).borderRadius(18)
             .backgroundColor(HarmonyThemeColors.chipFill(this.isDark)).fontColor(mpPrimaryText(this.isDark))
             .onClick(() => { this.interRuleEditorMode = ''; })
-          Button('应用')
+          Button(harmonyText(this.locale, this.getUIContext(), '应用'))
             .layoutWeight(1).height(36).borderRadius(18)
             .backgroundColor(this.accentHex).fontColor(Color.White).fontWeight(FontWeight.Bold)
             .onClick(() => { this.commitDraftInterRule(); })
@@ -2030,7 +2033,7 @@ export struct ChannelSettingsSheet {
         Text('正在加载全局通知设置…').fontSize(13).fontColor(mpSecondaryText(this.isDark))
       }.width('100%')
     } else if (!this.globalReady) {
-      Button('重试').onClick(() => { this.openGlobalView(); })
+      Button(harmonyText(this.locale, this.getUIContext(), '重试')).onClick(() => { this.openGlobalView(); })
     } else {
       HarmonyFormSectionHeader({ title: '全局发送时段（系统时区）' })
       ForEach(this.globalWindows, (item: MpNotificationSendTime, index: number) => {
@@ -2046,7 +2049,7 @@ export struct ChannelSettingsSheet {
               onChange: (v: string) => { this.updateWindow(index, false, v); }
             })
             if (this.globalWindows.length > 1) {
-              Button('移除时段').type(ButtonType.Normal).backgroundColor(Color.Transparent)
+              Button(harmonyText(this.locale, this.getUIContext(), '移除时段')).type(ButtonType.Normal).backgroundColor(Color.Transparent)
                 .fontColor(Color.Red).onClick(() => {
                   this.globalWindows = this.globalWindows.filter((entry: MpNotificationSendTime, i: number) => i !== index);
                   this.trackGlobal();
@@ -2055,7 +2058,7 @@ export struct ChannelSettingsSheet {
           }.width('100%')
         }
       }, (item: MpNotificationSendTime, index: number) => index.toString())
-      Button('添加时段').onClick(() => {
+      Button(harmonyText(this.locale, this.getUIContext(), '添加时段')).onClick(() => {
         const windows = this.globalWindows.slice();
         windows.push({ start: '08:00', end: '18:00' });
         this.globalWindows = windows;
@@ -2084,7 +2087,7 @@ export struct ChannelSettingsSheet {
               }
               if (globalSwitchHasPersonalScope(sw.action)) {
                 Row({ space: 8 }) {
-                  Text('无操作用户时').fontSize(12).fontColor(mpSecondaryText(this.isDark)).layoutWeight(1)
+                  Text(harmonyText(this.locale, this.getUIContext(), '无操作用户时')).fontSize(12).fontColor(mpSecondaryText(this.isDark)).layoutWeight(1)
                   ForEach(GLOBAL_MISSING_USER_OPTIONS, (mo: ChannelLabeledOption) => {
                     NativeAdaptivePill({
                       title: mo.label,

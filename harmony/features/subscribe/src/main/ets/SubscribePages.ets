@@ -261,9 +261,9 @@ export struct HarmonySubscriptionsPage {
   }
 
   private currentHistoryMediaType(): string {
-    if (this.historyTypeIndex === 1) { return '电视剧'; }
-    if (this.historyTypeIndex === 2) { return '音乐'; }
-    return '电影';
+    if (this.historyTypeIndex === 1) { return harmonyText(this.locale, this.getUIContext(), '电视剧'); }
+    if (this.historyTypeIndex === 2) { return harmonyText(this.locale, this.getUIContext(), '音乐'); }
+    return harmonyText(this.locale, this.getUIContext(), '电影');
   }
 
   private async reloadHistoryFirstPage(): Promise<void> {
@@ -355,7 +355,7 @@ export struct HarmonySubscriptionsPage {
       this.historyPage = Math.floor(this.historyItems.length / 30) + 1;
       this.feedbackMsg = `已删除「${target.name}」的订阅历史记录`;
     } else {
-      this.feedbackMsg = '删除订阅历史失败，请稍后重试';
+      this.feedbackMsg = harmonyText(this.locale, this.getUIContext(), '删除订阅历史失败，请稍后重试');
     }
   }
 
@@ -462,7 +462,7 @@ export struct HarmonySubscriptionsPage {
     }
     const generation = this.popularGeneration;
     const filters = this.currentPopularFilters();
-    const type = this.squareModeIndex === 0 ? '电影' : '电视剧';
+    const type = this.squareModeIndex === 0 ? harmonyText(this.locale, this.getUIContext(), '电影') : harmonyText(this.locale, this.getUIContext(), '电视剧');
     this.failedPopularPage = 0;
     try {
       const batch = await repo.fetchSubscribePopular(type, page, filters);
@@ -684,7 +684,7 @@ export struct HarmonySubscriptionsPage {
       const data = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, clean);
       pasteboard.getSystemPasteboard().setData(data).then(() => {
         try {
-          this.getUIContext().getPromptAction().showToast({ message: '已复制文件路径', duration: 1600 });
+          this.getUIContext().getPromptAction().showToast({ message: harmonyText(this.locale, this.getUIContext(), '已复制文件路径'), duration: 1600 });
         } catch {
           // ignore toast error
         }
@@ -695,9 +695,9 @@ export struct HarmonySubscriptionsPage {
   }
 
   private episodeFileStatus(ep: MpSubscribeEpisodeFiles): string {
-    if (ep.libraries.length > 0) { return '已入库'; }
-    if (ep.downloads.length > 0) { return '已下载'; }
-    return '待入库';
+    if (ep.libraries.length > 0) { return harmonyText(this.locale, this.getUIContext(), '已入库'); }
+    if (ep.downloads.length > 0) { return harmonyText(this.locale, this.getUIContext(), '已下载'); }
+    return harmonyText(this.locale, this.getUIContext(), '待入库');
   }
 
   private episodeFileStatusTint(statusLabel: string): string {
@@ -749,10 +749,10 @@ export struct HarmonySubscriptionsPage {
   }
 
   private subscribeStateLabel(state: string): string {
-    if (state === 'S') { return '已暂停'; }
-    if (state === 'P') { return '待处理'; }
-    if (state === 'N') { return '新订阅'; }
-    return '订阅中';
+    if (state === 'S') { return harmonyText(this.locale, this.getUIContext(), '已暂停'); }
+    if (state === 'P') { return harmonyText(this.locale, this.getUIContext(), '待处理'); }
+    if (state === 'N') { return harmonyText(this.locale, this.getUIContext(), '新订阅'); }
+    return harmonyText(this.locale, this.getUIContext(), '订阅中');
   }
 
   private subscribeStateTint(state: string): string {
@@ -784,7 +784,7 @@ export struct HarmonySubscriptionsPage {
       mediaId: '',
       tmdbId: '',
       doubanId: '',
-      title: fallbackSub ? fallbackSub.name : '媒体库详情',
+      title: fallbackSub ? fallbackSub.name : harmonyText(this.locale, this.getUIContext(), '媒体库详情'),
       enTitle: '',
       year: fallbackSub ? fallbackSub.year : '',
       type: fallbackSub ? fallbackSub.type : '电影',
@@ -866,15 +866,15 @@ export struct HarmonySubscriptionsPage {
   /** 管理员通过系统菜单选择类型，取消菜单不发起请求。 */
   private async chooseDefaultRule(): Promise<void> {
     if (!this.canAdmin || this.showEditor) { return; }
-    const types = this.musicEnabled ? ['电影', '电视剧', '音乐'] : ['电影', '电视剧'];
+    const types = this.musicEnabled ? ['电影', harmonyText(this.locale, this.getUIContext(), '电视剧'), harmonyText(this.locale, this.getUIContext(), '音乐')] : ['电影', harmonyText(this.locale, this.getUIContext(), '电视剧')];
     const generation = ++this.editorRequest;
     const auth = MoviePilotRepository.shared().authLifecycleGeneration();
     try {
-      const movie: promptAction.Button = { text: '电影默认订阅规则', color: this.accentHex };
-      const tv: promptAction.Button = { text: '电视剧默认订阅规则', color: this.accentHex };
-      const music: promptAction.Button = { text: '音乐默认订阅规则', color: this.accentHex };
+      const movie: promptAction.Button = { text: harmonyText(this.locale, this.getUIContext(), '电影默认订阅规则'), color: this.accentHex };
+      const tv: promptAction.Button = { text: harmonyText(this.locale, this.getUIContext(), '电视剧默认订阅规则'), color: this.accentHex };
+      const music: promptAction.Button = { text: harmonyText(this.locale, this.getUIContext(), '音乐默认订阅规则'), color: this.accentHex };
       const options: promptAction.ActionMenuOptions = {
-        title: '默认订阅规则',
+        title: harmonyText(this.locale, this.getUIContext(), '默认订阅规则'),
         buttons: this.musicEnabled ? [movie, tv, music] : [movie, tv]
       };
       const result = await this.getUIContext().getPromptAction().showActionMenu(options);
@@ -903,7 +903,7 @@ export struct HarmonySubscriptionsPage {
     if (request !== this.editorRequest || auth !== repo.authLifecycleGeneration() ||
       (isDefault && !this.canAdmin) || (type === '音乐' && !this.musicEnabled)) { return; }
     if (!detail || detail.id !== (subId ?? 0) || detail.type !== type) {
-      this.feedbackMsg = '读取订阅规则失败，请稍后重试';
+      this.feedbackMsg = harmonyText(this.locale, this.getUIContext(), '读取订阅规则失败，请稍后重试');
       return;
     }
     this.editingDefault = isDefault;
@@ -951,7 +951,7 @@ export struct HarmonySubscriptionsPage {
       }
     } catch {
       try {
-        this.getUIContext().getPromptAction().showToast({ message: '触发订阅搜索失败，请稍后重试', duration: 2000 });
+        this.getUIContext().getPromptAction().showToast({ message: harmonyText(this.locale, this.getUIContext(), '触发订阅搜索失败，请稍后重试'), duration: 2000 });
       } catch {
         // ignore
       }
@@ -967,23 +967,23 @@ export struct HarmonySubscriptionsPage {
   private subscribeCardMenuBuilder(sub: MpSubscribeItem) {
     Menu() {
       if (this.resourceSearchEnable) {
-        MenuItem({ content: '立即搜索' })
+        MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '立即搜索') })
           .onClick(() => { this.triggerSubSearch(sub); })
       }
-      MenuItem({ content: '查看关联文件' })
+      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '查看关联文件') })
         .onClick(() => { this.openFilesSheet(sub); })
       if (sub.mediaSource && sub.mediaId && (sub.type === '电影' || sub.type === '电视剧')) {
-        MenuItem({ content: '查看媒体详情' })
+        MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '查看媒体详情') })
           .onClick(() => { this.openSubMediaDetail(sub); })
       }
-      MenuItem({ content: '编辑订阅规则' })
+      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '编辑订阅规则') })
         .onClick(() => { this.openEditor(sub.type, sub.id); })
-      MenuItem({ content: sub.state === 'S' ? '恢复订阅' : '暂停订阅' })
+      MenuItem({ content: sub.state === 'S' ? harmonyText(this.locale, this.getUIContext(), '恢复订阅') : harmonyText(this.locale, this.getUIContext(), '暂停订阅') })
         .onClick(async () => {
           await MoviePilotRepository.shared().toggleSubscribeState(sub);
           await this.loadSubscriptions();
         })
-      MenuItem({ content: '取消订阅' })
+      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '取消订阅') })
         .contentFontColor('#E84855')
         .onClick(() => {
           this.confirmDeleteSub = sub;
@@ -1006,7 +1006,7 @@ export struct HarmonySubscriptionsPage {
         },
         onDismiss: () => { this.showEditor = false; },
         onSaved: (updated: MpSubscribeItem, message: string) => {
-          this.feedbackMsg = message || '订阅规则已更新';
+          this.feedbackMsg = message || harmonyText(this.locale, this.getUIContext(), '订阅规则已更新');
           if (updated.id > 0) { this.loadSubscriptions(); }
         },
         onDeleted: (deleted: MpSubscribeItem) => {
@@ -1204,7 +1204,7 @@ export struct HarmonySubscriptionsPage {
           .backgroundColor(this.accentHex)
           .onClick(() => {
             this.showFilesSheet = false;
-            this.onPlayServerItem(lib.itemId, lib.server, activeSub ? activeSub.name : '媒体库播放');
+            this.onPlayServerItem(lib.itemId, lib.server, activeSub ? activeSub.name : harmonyText(this.locale, this.getUIContext(), '媒体库播放'));
           })
 
           Row({ space: 4 }) {
@@ -1238,7 +1238,7 @@ export struct HarmonySubscriptionsPage {
             this.onPlayStorageFile(
               lib.storage || 'local',
               lib.filePath,
-              activeSub ? activeSub.name : '订阅文件播放'
+              activeSub ? activeSub.name : harmonyText(this.locale, this.getUIContext(), '订阅文件播放')
             );
           })
         }
@@ -1256,9 +1256,9 @@ export struct HarmonySubscriptionsPage {
   filesSheetBuilder() {
     Column({ space: 12 }) {
       HarmonySheetHeader({
-        title: '订阅文件详情',
-        cancelText: '关闭',
-        actionText: this.loadingFiles ? '加载中' : '刷新',
+        title: harmonyText(this.locale, this.getUIContext(), '订阅文件详情'),
+        cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
+        actionText: this.loadingFiles ? harmonyText(this.locale, this.getUIContext(), '加载中') : harmonyText(this.locale, this.getUIContext(), '刷新'),
         actionEnabled: !this.loadingFiles && this.filesTargetSub !== null,
         onCancel: () => { this.showFilesSheet = false; },
         onAction: () => {
@@ -1318,7 +1318,7 @@ export struct HarmonySubscriptionsPage {
                         tintHex: this.subscribeStateTint((this.filesInfo?.subscribe ?? this.filesTargetSub)!.state)
                       })
                       if ((this.filesInfo?.subscribe ?? this.filesTargetSub)!.bestVersion) {
-                        NativeAdaptiveBadge({ text: '洗版', tintHex: '#9333EA' })
+                        NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '洗版'), tintHex: '#9333EA' })
                       }
                     }
                   }
@@ -1423,7 +1423,7 @@ export struct HarmonySubscriptionsPage {
                   .fontSize(12)
                   .fontColor(mpSecondaryText(this.isDark))
                 NativeAdaptivePill({
-                  title: '重新加载',
+                  title: harmonyText(this.locale, this.getUIContext(), '重新加载'),
                   selected: true,
                   onTap: () => {
                     if (this.filesTargetSub) {
@@ -1464,11 +1464,11 @@ export struct HarmonySubscriptionsPage {
                     Column({ space: 4 }) {
                       Row({ space: 6 }) {
                         NativeAdaptiveBadge({
-                          text: ep.episodeKey === '0' ? '正片' : `E${String(ep.episodeNumber).padStart(2, '0')}`,
+                          text: ep.episodeKey === '0' ? harmonyText(this.locale, this.getUIContext(), '正片') : `E${String(ep.episodeNumber).padStart(2, '0')}`,
                           tintHex: this.accentHex,
                           filled: true
                         })
-                        Text(ep.title || (ep.episodeKey === '0' ? '电影正片' : `第 ${ep.episodeNumber} 集`))
+                        Text(ep.title || (ep.episodeKey === '0' ? harmonyText(this.locale, this.getUIContext(), '电影正片') : `第 ${ep.episodeNumber} 集`))
                           .fontSize(14.5)
                           .fontWeight(FontWeight.Bold)
                           .fontColor(mpPrimaryText(this.isDark))
@@ -1504,7 +1504,7 @@ export struct HarmonySubscriptionsPage {
                         this.downloadFileItemCardBuilder(dl)
                       }, (dl: MpSubscribeDownloadFile, dIdx: number) => `${ep.episodeKey}_dl_${dIdx}_${dl.hash}_${dl.filePath}`)
                     } else {
-                      Text(ep.libraries.length > 0 ? '该条目已入库媒体库，可切换至「媒体库文件」查看或播放' : '暂无下载任务或历史记录')
+                      Text(ep.libraries.length > 0 ? harmonyText(this.locale, this.getUIContext(), '该条目已入库媒体库，可切换至「媒体库文件」查看或播放') : harmonyText(this.locale, this.getUIContext(), '暂无下载任务或历史记录'))
                         .fontSize(12)
                         .fontColor(mpSecondaryText(this.isDark))
                         .width('100%')
@@ -1515,7 +1515,7 @@ export struct HarmonySubscriptionsPage {
                         this.libraryFileItemCardBuilder(lib, this.filesInfo?.subscribe ?? this.filesTargetSub)
                       }, (lib: MpSubscribeLibraryFile, lIdx: number) => `${ep.episodeKey}_lib_${lIdx}_${lib.itemId}_${lib.filePath}`)
                     } else {
-                      Text(ep.downloads.length > 0 ? '已有下载文件记录，等待整理入库' : '尚未入库媒体库')
+                      Text(ep.downloads.length > 0 ? harmonyText(this.locale, this.getUIContext(), '已有下载文件记录，等待整理入库') : harmonyText(this.locale, this.getUIContext(), '尚未入库媒体库'))
                         .fontSize(12)
                         .fontColor(mpSecondaryText(this.isDark))
                         .width('100%')
@@ -1570,7 +1570,7 @@ export struct HarmonySubscriptionsPage {
               this.showDeleteConfirm = false;
               if (target) {
                 const ok = await MoviePilotRepository.shared().deleteSubscribe(target.id);
-                this.feedbackMsg = ok ? `已删除订阅「${target.name}」` : '删除失败';
+                this.feedbackMsg = ok ? `已删除订阅「${target.name}」` : harmonyText(this.locale, this.getUIContext(), '删除失败');
                 await this.loadSubscriptions();
               }
             })
@@ -1871,7 +1871,7 @@ export struct HarmonySubscriptionsPage {
           Text(harmonyText(this.locale, this.getUIContext(), '暂时无法载入订阅历史')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
           Text(harmonyText(this.locale, this.getUIContext(), '请检查网络连接或点击重试')).fontSize(12.5).fontColor(mpSecondaryText(this.isDark))
           NativeAdaptivePill({
-            title: '重试',
+            title: harmonyText(this.locale, this.getUIContext(), '重试'),
             selected: true,
             onTap: () => { this.reloadHistoryFirstPage(); }
           })
@@ -1960,7 +1960,7 @@ export struct HarmonySubscriptionsPage {
                           SymbolGlyph($r('sys.symbol.arrow_clockwise'))
                             .fontSize(12)
                             .fontColor([this.accentHex])
-                          Text(this.reSubscribingId === sub.id ? '重新订阅中…' : '重新订阅')
+                          Text(this.reSubscribingId === sub.id ? harmonyText(this.locale, this.getUIContext(), '重新订阅中…') : harmonyText(this.locale, this.getUIContext(), '重新订阅'))
                             .fontSize(12)
                             .fontWeight(FontWeight.Medium)
                             .fontColor(mpPrimaryText(this.isDark))
@@ -2027,8 +2027,8 @@ export struct HarmonySubscriptionsPage {
   historyDeleteConfirmSheetBuilder() {
     Column({ space: 16 }) {
       HarmonySheetHeader({
-        title: '删除订阅历史',
-        cancelText: '关闭',
+        title: harmonyText(this.locale, this.getUIContext(), '删除订阅历史'),
+        cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
         onCancel: () => {
           this.showHistoryDeleteConfirm = false;
           this.confirmDeleteHistorySub = null;
@@ -2075,16 +2075,16 @@ export struct HarmonySubscriptionsPage {
       if (this.showBack) {
         NativeBackHeader({
           title: this.initialMode === 'calendar'
-            ? '追剧日历'
+            ? harmonyText(this.locale, this.getUIContext(), '追剧日历')
             : (this.initialMode === 'square'
-              ? '订阅广场'
+              ? harmonyText(this.locale, this.getUIContext(), '订阅广场')
               : (this.initialMode === 'history'
-                ? '订阅历史'
+                ? harmonyText(this.locale, this.getUIContext(), '订阅历史')
                 : (this.loading && this.items.length === 0 ? this.initialTitle : `${this.initialTitle} (${this.items.length})`))),
           trailingSymbol: (this.initialMode === 'calendar' || this.initialMode === 'history') ? 'sys.symbol.arrow_clockwise' : '',
           trailingAccessibility: this.initialMode === 'calendar'
-            ? '刷新日历'
-            : (this.initialMode === 'history' ? '刷新订阅历史' : ''),
+            ? harmonyText(this.locale, this.getUIContext(), '刷新日历')
+            : (this.initialMode === 'history' ? harmonyText(this.locale, this.getUIContext(), '刷新订阅历史') : ''),
           onBack: () => this.onBack(),
           onTrailingClick: () => {
             if (this.initialMode === 'calendar') {
@@ -2509,6 +2509,8 @@ class HarmonySubscribePosterToneCache {
  */
 @Component
 struct HarmonySubscribeRowCard {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
+
   private petEdge: PetCardEdge = new PetCardEdge();
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
@@ -2566,9 +2568,9 @@ struct HarmonySubscribeRowCard {
   }
 
   private badgeText(): string {
-    if (this.isPaused()) { return '已暂停'; }
-    if (this.sub.bestVersion) { return '洗版'; }
-    return '订阅中';
+    if (this.isPaused()) { return harmonyText(this.locale, this.getUIContext(), '已暂停'); }
+    if (this.sub.bestVersion) { return harmonyText(this.locale, this.getUIContext(), '洗版'); }
+    return harmonyText(this.locale, this.getUIContext(), '订阅中');
   }
 
   private badgeTintHex(): string {

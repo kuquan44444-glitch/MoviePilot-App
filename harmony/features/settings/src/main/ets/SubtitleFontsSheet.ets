@@ -54,7 +54,7 @@ export struct SubtitleFontsSheet {
         try { this.state = HarmonySubtitleFonts.state(context); } catch {}
         const message = (error as Error).message;
         this.error = message === '字体文件或字库超过容量上限。' || message === '无法读取所选字体。'
-          ? message : '字体设置暂不可用，请重试。';
+          ? message : harmonyText(this.locale, this.getUIContext(), '字体设置暂不可用，请重试。');
       }
     } finally {
       if (generation === this.generation) { this.busy = false; }

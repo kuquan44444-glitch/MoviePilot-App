@@ -8,12 +8,16 @@ import {
   HarmonyFormInputRow,
   HarmonyFormSectionHeader,
   mpPrimaryText,
-  mpSecondaryText
+  mpSecondaryText,
+  harmonyText,
+  HarmonyAppearanceStore
 } from '@moviepilot/design_system';
 
 /** 当前实例账号的系统通行密钥管理；关闭弹窗后不提交迟到的系统注册结果。 */
 @Component
 export struct NativePasskeySettingsSheet {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
+
   isDark: boolean = true;
   onClose: () => void = () => {};
   @State private keys: NativePasskeyInfo[] = [];
@@ -59,17 +63,17 @@ export struct NativePasskeySettingsSheet {
   private unavailableHint(): string {
     switch (this.unavailableReason) {
       case 'unsupported_device':
-        return '当前设备系统暂不支持原生通行密钥（需 HarmonyOS 6.0 及以上）。';
+        return harmonyText(this.locale, this.getUIContext(), '当前设备系统暂不支持原生通行密钥（需 HarmonyOS 6.0 及以上）。');
       case 'instance_url_not_configured':
-        return '请管理员在此确认当前地址，启用本实例的原生通行密钥。';
+        return harmonyText(this.locale, this.getUIContext(), '请管理员在此确认当前地址，启用本实例的原生通行密钥。');
       case 'instance_url_mismatch':
-        return '当前地址尚未启用，请管理员确认，或切换到已启用的实例地址。';
+        return harmonyText(this.locale, this.getUIContext(), '当前地址尚未启用，请管理员确认，或切换到已启用的实例地址。');
       case 'platform_not_configured':
-        return '当前服务端暂未开启此平台的原生通行密钥支持。';
+        return harmonyText(this.locale, this.getUIContext(), '当前服务端暂未开启此平台的原生通行密钥支持。');
       case 'backend_outdated':
-        return '当前服务端版本暂不支持原生通行密钥，请先将 MoviePilot 升级到最新版本。';
+        return harmonyText(this.locale, this.getUIContext(), '当前服务端版本暂不支持原生通行密钥，请先将 MoviePilot 升级到最新版本。');
       default:
-        return '当前实例尚未启用原生通行密钥。';
+        return harmonyText(this.locale, this.getUIContext(), '当前实例尚未启用原生通行密钥。');
     }
   }
 
@@ -91,7 +95,7 @@ export struct NativePasskeySettingsSheet {
       }
       this.keys = keys;
     } catch {
-      if (this.isCurrentSession()) { this.message = '读取通行密钥失败，请稍后重试。'; }
+      if (this.isCurrentSession()) { this.message = harmonyText(this.locale, this.getUIContext(), '读取通行密钥失败，请稍后重试。'); }
     } finally {
       if (this.isCurrentSession()) { this.loading = false; }
     }
@@ -107,10 +111,10 @@ export struct NativePasskeySettingsSheet {
   private confirmInstance(): void {
     if (!this.isCurrentSession() || this.busy || !this.canConfirmInstance()) { return; }
     this.getUIContext().showAlertDialog({
-      title: '启用当前地址',
+      title: harmonyText(this.locale, this.getUIContext(), '启用当前地址'),
       message: '确认允许通过以下地址使用通行密钥登录当前实例：\n' + MoviePilotRepository.shared().baseUrl,
-      primaryButton: { value: '取消', action: () => {} },
-      secondaryButton: { value: '启用', action: () => { this.enableInstance(); } }
+      primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '取消'), action: () => {} },
+      secondaryButton: { value: harmonyText(this.locale, this.getUIContext(), '启用'), action: () => { this.enableInstance(); } }
     });
   }
 
@@ -123,7 +127,7 @@ export struct NativePasskeySettingsSheet {
       await MoviePilotRepository.shared().confirmNativePasskeyInstance(this.sessionGeneration);
       if (this.isCurrentSession()) { await this.reload(); }
     } catch {
-      if (this.isCurrentSession()) { this.message = '启用失败，请确认管理员权限并更新服务端后重试。'; }
+      if (this.isCurrentSession()) { this.message = harmonyText(this.locale, this.getUIContext(), '启用失败，请确认管理员权限并更新服务端后重试。'); }
     } finally {
       if (this.isCurrentSession()) { this.busy = false; }
     }
@@ -138,7 +142,7 @@ export struct NativePasskeySettingsSheet {
     try {
       await MoviePilotRepository.shared().registerNativePasskey(this.name,
         (options: string) => NativePasskeyAuthenticator.register(context, options), () => this.isCurrentSession(), this.sessionGeneration);
-      if (this.isCurrentSession()) { this.message = '通行密钥已添加。'; await this.reload(); }
+      if (this.isCurrentSession()) { this.message = harmonyText(this.locale, this.getUIContext(), '通行密钥已添加。'); await this.reload(); }
     } catch (error) {
       if (this.isCurrentSession() && (error as Error).message !== 'canceled') {
         this.message = NativePasskeyAuthenticator.errorMessage((error as Error).message);
@@ -160,7 +164,7 @@ export struct NativePasskeySettingsSheet {
       await MoviePilotRepository.shared().deletePasskey(id, password, this.sessionGeneration);
       if (this.isCurrentSession()) { await this.reload(); }
     } catch {
-      if (this.isCurrentSession()) { this.message = '删除失败，请检查登录密码后重试。'; }
+      if (this.isCurrentSession()) { this.message = harmonyText(this.locale, this.getUIContext(), '删除失败，请检查登录密码后重试。'); }
     } finally {
       if (this.isCurrentSession()) { this.busy = false; }
     }
@@ -170,27 +174,27 @@ export struct NativePasskeySettingsSheet {
   private confirmDelete(): void {
     if (!this.isCurrentSession() || this.deletingID <= 0 || this.busy || !this.password) { return; }
     this.getUIContext().showAlertDialog({
-      title: '删除通行密钥',
-      message: '确认后仅删除当前实例中的记录，系统密码管理器中的密钥可另行移除。',
-      primaryButton: { value: '取消', action: () => {} },
-      secondaryButton: { value: '删除', action: () => { this.deleteSelected(); } }
+      title: harmonyText(this.locale, this.getUIContext(), '删除通行密钥'),
+      message: harmonyText(this.locale, this.getUIContext(), '确认后仅删除当前实例中的记录，系统密码管理器中的密钥可另行移除。'),
+      primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '取消'), action: () => {} },
+      secondaryButton: { value: harmonyText(this.locale, this.getUIContext(), '删除'), action: () => { this.deleteSelected(); } }
     });
   }
 
   /** 沿用原生设置页的半模态和分组卡片，不引入业务网页。 */
   build() {
     Column({ space: 16 }) {
-      HarmonySheetHeader({ title: '通行密钥', cancelText: '完成', onCancel: this.onClose })
+      HarmonySheetHeader({ title: harmonyText(this.locale, this.getUIContext(), '通行密钥'), cancelText: harmonyText(this.locale, this.getUIContext(), '完成'), onCancel: this.onClose })
       Scroll() {
         Column({ space: 16 }) {
-          Text('网页密钥继续保留。添加原生密钥后，即可在 App 内直接登录当前实例。')
+          Text(harmonyText(this.locale, this.getUIContext(), '网页密钥继续保留。添加原生密钥后，即可在 App 内直接登录当前实例。'))
             .fontSize(13).fontColor(mpSecondaryText(this.isDark)).width('100%')
           if (this.message) { Text(this.message).fontSize(13).fontColor(mpSecondaryText(this.isDark)).width('100%') }
           if (this.loading) { LoadingProgress().width(28).height(28) }
           CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
             Column() {
               HarmonyFormInputRow({
-                label: '密钥名称',
+                label: harmonyText(this.locale, this.getUIContext(), '密钥名称'),
                 value: this.name,
                 placeholder: '如：HarmonyOS 设备',
                 enabledInput: !this.busy,
@@ -204,7 +208,7 @@ export struct NativePasskeySettingsSheet {
                 if (!this.loading && !this.available) {
                   Text(this.unavailableHint()).fontSize(12).fontColor(mpSecondaryText(this.isDark)).width('100%')
                   if (this.canConfirmInstance()) {
-                    NativeAdaptivePill({ title: '启用当前地址', onTap: () => { this.confirmInstance(); } }).opacity(this.busy ? 0.5 : 1)
+                    NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '启用当前地址'), onTap: () => { this.confirmInstance(); } }).opacity(this.busy ? 0.5 : 1)
                   }
                 }
               }.width('100%').padding({ left: 16, right: 16, top: 12, bottom: 14 }).alignItems(HorizontalAlign.Start)
@@ -215,7 +219,7 @@ export struct NativePasskeySettingsSheet {
               Row({ space: 12 }) {
                 Text(key.name).fontColor(mpPrimaryText(this.isDark)).layoutWeight(1)
                 Text(key.native ? 'App' : '网页').fontSize(12).fontColor(mpSecondaryText(this.isDark))
-                NativeAdaptivePill({ title: '删除', onTap: () => {
+                NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '删除'), onTap: () => {
                   if (this.isCurrentSession() && !this.busy) { this.deletingID = key.id; this.password = ''; }
                 } })
               }
@@ -226,28 +230,28 @@ export struct NativePasskeySettingsSheet {
               HarmonyFormSectionHeader({ title: '确认删除通行密钥' })
               CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
                 Column() {
-                  Text('确认后仅删除当前实例中的记录，系统密码管理器中的密钥可另行移除。')
+                  Text(harmonyText(this.locale, this.getUIContext(), '确认后仅删除当前实例中的记录，系统密码管理器中的密钥可另行移除。'))
                     .fontSize(12).fontColor(mpSecondaryText(this.isDark))
                     .padding({ left: 16, right: 16, top: 12, bottom: 6 }).width('100%')
                   HarmonyFormDivider()
                   HarmonyFormInputRow({
-                    label: '登录密码',
+                    label: harmonyText(this.locale, this.getUIContext(), '登录密码'),
                     value: this.password,
-                    placeholder: '请输入当前账号密码',
+                    placeholder: harmonyText(this.locale, this.getUIContext(), '请输入当前账号密码'),
                     isPassword: true,
                     onChange: (value: string) => { this.password = value; }
                   })
                   HarmonyFormDivider()
                   Row({ space: 12 }) {
-                    NativeAdaptivePill({ title: '取消', onTap: () => { this.deletingID = 0; this.password = ''; } })
-                    NativeAdaptivePill({ title: '删除', onTap: () => { this.confirmDelete(); } })
+                    NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '取消'), onTap: () => { this.deletingID = 0; this.password = ''; } })
+                    NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '删除'), onTap: () => { this.confirmDelete(); } })
                   }.width('100%').padding({ left: 16, right: 16, top: 10, bottom: 12 })
                 }.width('100%')
               }
             }.width('100%')
           }
           if (!this.loading && this.keys.length === 0) {
-            Text('尚未添加通行密钥').fontSize(13).fontColor(mpSecondaryText(this.isDark))
+            Text(harmonyText(this.locale, this.getUIContext(), '尚未添加通行密钥')).fontSize(13).fontColor(mpSecondaryText(this.isDark))
           }
         }.width('100%').padding(16)
       }.align(Alignment.Top).scrollBar(BarState.Off).layoutWeight(1).width('100%')

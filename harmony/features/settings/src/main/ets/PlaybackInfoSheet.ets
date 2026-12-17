@@ -1,12 +1,15 @@
 import {
   CinematicPanel, HarmonyAppearanceStore, HarmonySheetHeader, HarmonySegmentedSwitch,
   mpPrimaryText, mpSecondaryText, PlaybackPreferencesStore, PlaybackInfoChoice,
-  PLAYBACK_INFO_CHOICES, PlaybackInfoOptions, PlaybackInformation, PlaybackInfoView
+  PLAYBACK_INFO_CHOICES, PlaybackInfoOptions, PlaybackInformation, PlaybackInfoView,
+  harmonyText
 } from '@moviepilot/design_system';
 
 /** 播放偏好的二级面板，设置即时生效并使用相同的播放器组件预览。 */
 @Component
 export struct PlaybackInfoSheet {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
+
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @StorageLink(PlaybackPreferencesStore.KEY_INFO) raw: string = '';
@@ -67,7 +70,7 @@ export struct PlaybackInfoSheet {
   /** 预览区限宽，窄屏通过纵向滚动访问全部控制项。 */
   build() {
     Column({ space: 12 }) {
-      HarmonySheetHeader({ title: '播放信息面板', cancelText: '完成', onCancel: () => this.onClose() })
+      HarmonySheetHeader({ title: harmonyText(this.locale, this.getUIContext(), '播放信息面板'), cancelText: harmonyText(this.locale, this.getUIContext(), '完成'), onCancel: () => this.onClose() })
       Scroll() {
         Column({ space: 14 }) {
           HarmonySegmentedSwitch({ options: ['播放信息', '开播徽章'], selectedIndex: this.splash ? 1 : 0,
@@ -79,7 +82,7 @@ export struct PlaybackInfoSheet {
           this.group('显示内容', 5, 12)
           this.group('开播徽章', 12, 16)
           this.group('交互', 16, PLAYBACK_INFO_CHOICES.length)
-          Button('恢复默认').fontColor(this.accentHex).backgroundColor(Color.Transparent)
+          Button(harmonyText(this.locale, this.getUIContext(), '恢复默认')).fontColor(this.accentHex).backgroundColor(Color.Transparent)
             .onClick(() => PlaybackPreferencesStore.setPlaybackInfo(new PlaybackInfoOptions()))
         }.width('100%').constraintSize({ maxWidth: 740 }).padding({ left: 16, right: 16, bottom: 36 })
       }.width('100%').layoutWeight(1)

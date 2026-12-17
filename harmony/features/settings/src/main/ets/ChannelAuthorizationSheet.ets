@@ -21,7 +21,8 @@ import {
   NativeAdaptiveBadge,
   NativeAdaptivePill,
   mpPrimaryText,
-  mpSecondaryText
+  mpSecondaryText,
+  harmonyText
 } from '@moviepilot/design_system';
 import {
   CHANNEL_SCOPE_OPTIONS,
@@ -37,6 +38,8 @@ import {
  */
 @Component
 export struct ChannelAuthorizationSheet {
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
+
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @Prop isSuperuser: boolean = false;
@@ -246,9 +249,9 @@ export struct ChannelAuthorizationSheet {
         ? `「${item.name}」当前处于已授权状态，删除后将立即撤销访问权限且不可恢复，确定继续吗？`
         : `确定永久删除「${item.name}」的渠道申请/记录吗？`,
       autoCancel: true,
-      primaryButton: { value: '取消', action: () => {} },
+      primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '取消'), action: () => {} },
       secondaryButton: {
-        value: '确认删除',
+        value: harmonyText(this.locale, this.getUIContext(), '确认删除'),
         fontColor: '#E84855',
         action: () => {
           this.busy = true;
@@ -304,9 +307,9 @@ export struct ChannelAuthorizationSheet {
         ? `所选 ${targets.length} 条记录中包含已授权成员，确认永久删除吗？`
         : `确定对所选 ${targets.length} 条记录执行「${actionLabel}」吗？`,
       autoCancel: true,
-      primaryButton: { value: '取消', action: () => {} },
+      primaryButton: { value: harmonyText(this.locale, this.getUIContext(), '取消'), action: () => {} },
       secondaryButton: {
-        value: '确认执行',
+        value: harmonyText(this.locale, this.getUIContext(), '确认执行'),
         fontColor: action === 'approve' ? '#34C759' : '#E84855',
         action: () => {
           this.busy = true;
@@ -336,10 +339,10 @@ export struct ChannelAuthorizationSheet {
   }
 
   private statusBadgeText(status: string): string {
-    if (status === 'pending') { return '待审批'; }
-    if (status === 'approved') { return '已授权'; }
-    if (status === 'disabled') { return '已停用'; }
-    return '已拒绝';
+    if (status === 'pending') { return harmonyText(this.locale, this.getUIContext(), '待审批'); }
+    if (status === 'approved') { return harmonyText(this.locale, this.getUIContext(), '已授权'); }
+    if (status === 'disabled') { return harmonyText(this.locale, this.getUIContext(), '已停用'); }
+    return harmonyText(this.locale, this.getUIContext(), '已拒绝');
   }
 
   private statusBadgeColor(status: string): string {
@@ -475,13 +478,13 @@ export struct ChannelAuthorizationSheet {
     if (this.batchMode && this.selectedIds.length > 0) {
       CinematicPanel({ panelPadding: 10, cornerRadius: 14 }) {
         Row({ space: 6 }) {
-          Button('批准').layoutWeight(1).height(32).borderRadius(16).fontSize(12).backgroundColor('#34C759').fontColor(Color.White)
+          Button(harmonyText(this.locale, this.getUIContext(), '批准')).layoutWeight(1).height(32).borderRadius(16).fontSize(12).backgroundColor('#34C759').fontColor(Color.White)
             .onClick(() => { this.triggerBatchAction('approve'); })
-          Button('拒绝').layoutWeight(1).height(32).borderRadius(16).fontSize(12).backgroundColor('#F29B38').fontColor(Color.White)
+          Button(harmonyText(this.locale, this.getUIContext(), '拒绝')).layoutWeight(1).height(32).borderRadius(16).fontSize(12).backgroundColor('#F29B38').fontColor(Color.White)
             .onClick(() => { this.triggerBatchAction('reject'); })
-          Button('停用').layoutWeight(1).height(32).borderRadius(16).fontSize(12).backgroundColor(HarmonyThemeColors.chipFill(this.isDark)).fontColor(mpPrimaryText(this.isDark))
+          Button(harmonyText(this.locale, this.getUIContext(), '停用')).layoutWeight(1).height(32).borderRadius(16).fontSize(12).backgroundColor(HarmonyThemeColors.chipFill(this.isDark)).fontColor(mpPrimaryText(this.isDark))
             .onClick(() => { this.triggerBatchAction('disable'); })
-          Button('删除').layoutWeight(1).height(32).borderRadius(16).fontSize(12).backgroundColor(HarmonyThemeColors.softDangerBg(this.isDark)).fontColor('#E84855')
+          Button(harmonyText(this.locale, this.getUIContext(), '删除')).layoutWeight(1).height(32).borderRadius(16).fontSize(12).backgroundColor(HarmonyThemeColors.softDangerBg(this.isDark)).fontColor('#E84855')
             .onClick(() => { this.triggerBatchAction('delete'); })
         }.width('100%')
       }
@@ -522,7 +525,7 @@ export struct ChannelAuthorizationSheet {
                   Text(auth.name).fontSize(14.5).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).maxLines(1)
                   NativeAdaptiveBadge({ text: this.statusBadgeText(auth.status), tintHex: this.statusBadgeColor(auth.status) })
                   if (auth.role === 'admin') {
-                    NativeAdaptiveBadge({ text: '管理员', tintHex: '#AF52DE' })
+                    NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '管理员'), tintHex: '#AF52DE' })
                   }
                 }
                 Text(`${auth.source || auth.channel}${auth.senderId ? ' · ' + auth.senderId : ''}`)
@@ -551,7 +554,7 @@ export struct ChannelAuthorizationSheet {
                   Blank()
                 }
                 if (auth.status !== 'approved') {
-                  Button('批准')
+                  Button(harmonyText(this.locale, this.getUIContext(), '批准'))
                     .height(28).padding({ left: 10, right: 10 }).borderRadius(14).fontSize(12).fontWeight(FontWeight.Bold)
                     .backgroundColor('#34C759').fontColor(Color.White)
                     .onClick(async () => {
@@ -571,11 +574,11 @@ export struct ChannelAuthorizationSheet {
                       }
                     })
                 }
-                Button('编辑')
+                Button(harmonyText(this.locale, this.getUIContext(), '编辑'))
                   .height(28).padding({ left: 10, right: 10 }).borderRadius(14).fontSize(12)
                   .backgroundColor(HarmonyThemeColors.chipFill(this.isDark)).fontColor(mpPrimaryText(this.isDark))
                   .onClick(() => { this.openEditMember(auth); })
-                Button('删除')
+                Button(harmonyText(this.locale, this.getUIContext(), '删除'))
                   .height(28).padding({ left: 10, right: 10 }).borderRadius(14).fontSize(12)
                   .backgroundColor(HarmonyThemeColors.softDangerBg(this.isDark)).fontColor('#E84855')
                   .onClick(() => { this.confirmHardDelete(auth); })
@@ -629,17 +632,17 @@ export struct ChannelAuthorizationSheet {
       }
     }
 
-    HarmonyFormSectionHeader({ title: '授权状态' })
+    HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '授权状态') })
     Row({ space: 8 }) {
-      NativeAdaptivePill({ title: '已授权', selected: this.draftStatus === 'approved', onTap: () => { this.draftStatus = 'approved'; } })
-      NativeAdaptivePill({ title: '已停用', selected: this.draftStatus === 'disabled', onTap: () => { this.draftStatus = 'disabled'; } })
-      NativeAdaptivePill({ title: '已拒绝', selected: this.draftStatus === 'rejected', onTap: () => { this.draftStatus = 'rejected'; } })
+      NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '已授权'), selected: this.draftStatus === 'approved', onTap: () => { this.draftStatus = 'approved'; } })
+      NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '已停用'), selected: this.draftStatus === 'disabled', onTap: () => { this.draftStatus = 'disabled'; } })
+      NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '已拒绝'), selected: this.draftStatus === 'rejected', onTap: () => { this.draftStatus = 'rejected'; } })
     }.width('100%')
 
     HarmonyFormSectionHeader({ title: '成员角色' })
     Row({ space: 8 }) {
-      NativeAdaptivePill({ title: '普通成员', selected: this.draftRole === 'member', onTap: () => { this.draftRole = 'member'; } })
-      NativeAdaptivePill({ title: '管理员', selected: this.draftRole === 'admin', onTap: () => { this.draftRole = 'admin'; } })
+      NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '普通成员'), selected: this.draftRole === 'member', onTap: () => { this.draftRole = 'member'; } })
+      NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '管理员'), selected: this.draftRole === 'admin', onTap: () => { this.draftRole = 'admin'; } })
     }.width('100%')
 
     HarmonyFormSectionHeader({ title: '授权能力范围' })

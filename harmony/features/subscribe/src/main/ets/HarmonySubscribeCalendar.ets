@@ -113,8 +113,8 @@ export struct HarmonySubscribeCalendar {
   private datePickerSheet() {
     Column({ space: 12 }) {
       HarmonySheetHeader({
-        title: '选择日期',
-        actionText: '查看',
+        title: harmonyText(this.locale, this.getUIContext(), '选择日期'),
+        actionText: harmonyText(this.locale, this.getUIContext(), '查看'),
         onCancel: () => { this.showingDatePicker = false; },
         onAction: () => {
           this.showingDatePicker = false;
@@ -140,14 +140,14 @@ export struct HarmonySubscribeCalendar {
           .fontColor(mpPrimaryText(this.isDark))
           .layoutWeight(1)
         NativeAdaptivePill({
-          title: '选择日期',
+          title: harmonyText(this.locale, this.getUIContext(), '选择日期'),
           onTap: () => {
             this.pickerDate = this.selectedDate;
             this.showingDatePicker = true;
           }
         })
         NativeAdaptivePill({
-          title: '今天',
+          title: harmonyText(this.locale, this.getUIContext(), '今天'),
           selected: calendarDateKey(this.selectedDate) === calendarDateKey(new Date()),
           onTap: () => { this.chooseDate(new Date()); }
         })
@@ -268,7 +268,7 @@ export struct HarmonySubscribeCalendar {
       if (this.failure.length > 0) {
         Row({ space: 8 }) {
           Text(this.failure).fontSize(13).fontColor(mpSecondaryText(this.isDark)).layoutWeight(1)
-          NativeAdaptivePill({ title: '重试', onTap: () => { this.loadWeek(); } })
+          NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '重试'), onTap: () => { this.loadWeek(); } })
         }.padding({ left: 16, right: 16 }).width('100%')
       }
 
@@ -297,7 +297,7 @@ export struct HarmonySubscribeCalendar {
         Column({ space: 8 }) {
           SymbolGlyph($r('sys.symbol.calendar')).fontSize(38).fontColor([mpSecondaryText(this.isDark)])
           if (this.failure.length === 0) {
-            Text('当天暂无订阅排期').fontSize(14).fontColor(mpSecondaryText(this.isDark))
+            Text(harmonyText(this.locale, this.getUIContext(), '当天暂无订阅排期')).fontSize(14).fontColor(mpSecondaryText(this.isDark))
           }
         }
         .width('100%')
