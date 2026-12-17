@@ -1103,8 +1103,7 @@ class PlaybackPreferencesStore(context: Context?) {
     }
 
     /** 播放信息面板设置摘要，用于二级页副标题。 */
-    val infoSummaryText: String
-        get() {
+    fun infoSummaryText(strings: MoviePilotStrings): String {
             val sizeLabel = when (infoPanelSize) {
                 "compact" -> "紧凑"
                 "wide" -> "宽敞"
@@ -1116,7 +1115,7 @@ class PlaybackPreferencesStore(context: Context?) {
                 else -> "图形标"
             }
             val count = infoSections.split(',').count { it.isNotBlank() }
-            return "$sizeLabel · $badgeLabel · $count 项显示"
+            return strings.text("%@ · %@ · %@ 项显示", strings.text(sizeLabel), strings.text(badgeLabel), count.toString())
         }
 
     /** 以当前实例语言显示播放内核和画质，倍速沿用原格式。 */

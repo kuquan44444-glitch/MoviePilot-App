@@ -99,6 +99,14 @@ class NativeLanguagePreferences internal constructor(private val values: SharedP
         revision.intValue++
     }
 
+    /** 小组件等无实例上下文的进程读取最近一次显式选择，缺值返回空。 */
+    fun storedOrPending(): NativeAppLanguage? {
+        pending()?.let { return it }
+        return values.all.entries
+            .firstOrNull { it.key.startsWith("instance:") }
+            ?.let { NativeAppLanguage.fromPreference(it.value as? String) }
+    }
+
     /** 忘记实例后不再恢复它的语言。 */
     fun forget(instanceId: String) {
         values.edit().remove("instance:$instanceId").apply()
@@ -140,6 +148,18 @@ fun rememberMoviePilotStrings(): MoviePilotStrings {
         override.setLocales(LocaleList(Locale.forLanguageTag(language.tag)))
         MoviePilotStrings(context.createConfigurationContext(override))
     }
+}
+
+/**
+ * 按指定语言构造非 Compose 层共用的词条读取器。
+ *
+ * 应用壳与小组件用它向核心层注册解析器，使仓库、插件宿主与通知等
+ * 无 CompositionLocal 的代码也能读到当前界面语言；切换语言时重新注册。
+ */
+fun moviePilotStringsFor(context: Context, language: NativeAppLanguage): MoviePilotStrings {
+    val override = Configuration()
+    override.setLocales(LocaleList(Locale.forLanguageTag(language.tag)))
+    return MoviePilotStrings(context.applicationContext.createConfigurationContext(override))
 }
 
 /** 直接读取当前界面语言的共享词条。 */
