@@ -443,7 +443,7 @@ fun ResourceSearchScreen(
                 ) {
                     Icon(Icons.Rounded.Search, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(18.dp))
                     Box(modifier = Modifier.weight(1f)) {
-                        if (keyword.isEmpty()) Text("输入关键词，留空可浏览站点", color = colors.textMuted, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        if (keyword.isEmpty()) Text(moviePilotText("输入关键词，留空可浏览站点"), color = colors.textMuted, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         BasicTextField(
                             value = keyword,
                             onValueChange = { keyword = it },
@@ -455,7 +455,7 @@ fun ResourceSearchScreen(
                     }
                     if (keyword.isNotEmpty()) {
                         IconButton(onClick = { keyword = "" }, modifier = Modifier.size(22.dp)) {
-                            Icon(Icons.Rounded.Close, contentDescription = "清空关键词", tint = colors.textMuted, modifier = Modifier.size(15.dp))
+                            Icon(Icons.Rounded.Close, contentDescription = moviePilotText("清空关键词"), tint = colors.textMuted, modifier = Modifier.size(15.dp))
                         }
                     }
                     Box {
@@ -478,7 +478,7 @@ fun ResourceSearchScreen(
                                 cornerRadius = 4.dp,
                             )
                             Text(browseSiteLabel, color = colors.textPrimary, fontSize = 12.sp, fontWeight = FontWeight.Medium, maxLines = 1)
-                            Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = "选择站点", tint = colors.textSecondary, modifier = Modifier.size(15.dp))
+                            Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = moviePilotText("选择站点"), tint = colors.textSecondary, modifier = Modifier.size(15.dp))
                         }
                         DropdownMenu(
                             expanded = showSiteMenu,
@@ -488,7 +488,7 @@ fun ResourceSearchScreen(
                             DropdownMenuItem(
                                 text = {
                                     Text(
-                                        "默认（系统设置）",
+                                        moviePilotText("默认（系统设置）"),
                                         fontWeight = if (siteScopeMode == "default") FontWeight.Bold else FontWeight.Normal,
                                     )
                                 },
@@ -504,7 +504,7 @@ fun ResourceSearchScreen(
                             DropdownMenuItem(
                                 text = {
                                     Text(
-                                        "全部站点",
+                                        moviePilotText("全部站点"),
                                         fontWeight = if (siteScopeMode == "all") FontWeight.Bold else FontWeight.Normal,
                                     )
                                 },
@@ -616,7 +616,7 @@ fun ResourceSearchScreen(
                 if (activeFilterCount > 0) {
                     item {
                         NativeAdaptivePill(
-                            title = "重置",
+                            title = moviePilotText("重置"),
                             selected = false,
                             icon = Icons.Rounded.Close,
                             onClick = { clearAllFacetFilters() },
@@ -626,7 +626,7 @@ fun ResourceSearchScreen(
                 item {
                     FacetMultiSelectMenuPill(
                         menuKey = "site",
-                        title = "站点",
+                        title = moviePilotText("站点"),
                         options = filterResult.options.sites,
                         selection = selectedSitesFilter,
                         onSelectionChange = { selectedSitesFilter = it },
@@ -636,7 +636,7 @@ fun ResourceSearchScreen(
                 item {
                     FacetMultiSelectMenuPill(
                         menuKey = "promo",
-                        title = "促销",
+                        title = moviePilotText("促销"),
                         options = filterResult.options.promotions,
                         selection = selectedPromotions,
                         onSelectionChange = { selectedPromotions = it },
@@ -645,7 +645,7 @@ fun ResourceSearchScreen(
                 item {
                     FacetMultiSelectMenuPill(
                         menuKey = "res",
-                        title = "分辨率",
+                        title = moviePilotText("分辨率"),
                         options = filterResult.options.resolutions,
                         selection = selectedResolutions,
                         onSelectionChange = { selectedResolutions = it },
@@ -663,7 +663,7 @@ fun ResourceSearchScreen(
                 item {
                     FacetMultiSelectMenuPill(
                         menuKey = "edition",
-                        title = "版本",
+                        title = moviePilotText("版本"),
                         options = filterResult.options.editions,
                         selection = selectedEditions,
                         onSelectionChange = { selectedEditions = it },
@@ -672,7 +672,7 @@ fun ResourceSearchScreen(
                 item {
                     FacetMultiSelectMenuPill(
                         menuKey = "encode",
-                        title = "编码",
+                        title = moviePilotText("编码"),
                         options = filterResult.options.videoEncodes,
                         selection = selectedVideoEncodes,
                         onSelectionChange = { selectedVideoEncodes = it },
@@ -681,7 +681,7 @@ fun ResourceSearchScreen(
                 item {
                     FacetMultiSelectMenuPill(
                         menuKey = "season",
-                        title = "季集",
+                        title = moviePilotText("季集"),
                         options = seasonOptions,
                         selection = selectedSeasons,
                         onSelectionChange = { selectedSeasons = it },
@@ -690,7 +690,7 @@ fun ResourceSearchScreen(
                 item {
                     FacetMultiSelectMenuPill(
                         menuKey = "type",
-                        title = "来源",
+                        title = moviePilotText("来源"),
                         options = filterResult.options.resourceTypes,
                         selection = selectedResourceTypes,
                         onSelectionChange = { selectedResourceTypes = it },
@@ -699,7 +699,7 @@ fun ResourceSearchScreen(
                 item {
                     FacetMultiSelectMenuPill(
                         menuKey = "audio",
-                        title = "音轨",
+                        title = moviePilotText("音轨"),
                         options = filterResult.options.audioEncodes,
                         selection = selectedAudioEncodes,
                         onSelectionChange = { selectedAudioEncodes = it },
@@ -708,7 +708,7 @@ fun ResourceSearchScreen(
                 item {
                     FacetMultiSelectMenuPill(
                         menuKey = "team",
-                        title = "制作组",
+                        title = moviePilotText("制作组"),
                         options = filterResult.options.teams,
                         selection = selectedTeams,
                         onSelectionChange = { selectedTeams = it },
@@ -981,7 +981,7 @@ fun ResourceSearchScreen(
                     }
                 }
 
-                Text("选择下载器", color = colors.textSecondary, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                Text(moviePilotText("选择下载器"), color = colors.textSecondary, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                 if (isLoadingOptions && configuredDownloaders.isEmpty()) {
                     NativeInlineChipRowSkeleton(
                         widths = listOf(96.dp, 88.dp, 82.dp),
@@ -991,7 +991,7 @@ fun ResourceSearchScreen(
                 } else {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         NativeAdaptivePill(
-                            title = "默认下载器",
+                            title = moviePilotText("默认下载器"),
                             leadingContent = {
                                 NativeEntityLogo("downloader", "default", size = 16.dp, cornerRadius = 4.dp)
                             },
@@ -1012,17 +1012,17 @@ fun ResourceSearchScreen(
                 }
 
                 if (isLoadingOptions && configuredDirs.isEmpty()) {
-                    Text("常用下载目录预设", color = colors.textSecondary, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                    Text(moviePilotText("常用下载目录预设"), color = colors.textSecondary, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                     NativeInlineChipRowSkeleton(
                         widths = listOf(104.dp, 132.dp, 112.dp),
                         height = 34.dp,
                         role = SkeletonSurfaceRole.Bar,
                     )
                 } else if (configuredDirs.any { it.downloadPath.isNotBlank() }) {
-                    Text("常用下载目录预设", color = colors.textSecondary, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                    Text(moviePilotText("常用下载目录预设"), color = colors.textSecondary, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         NativeAdaptivePill(
-                            title = "自动匹配目录",
+                            title = moviePilotText("自动匹配目录"),
                             leadingContent = {
                                 NativeEntityLogo("storage", "local", size = 16.dp, cornerRadius = 4.dp)
                             },
@@ -1046,10 +1046,10 @@ fun ResourceSearchScreen(
 
                 NativeFormSection {
                     NativeFormInputRow(
-                        label = "保存目录",
+                        label = moviePilotText("保存目录"),
                         value = saveDir,
                         onValueChange = { saveDir = it },
-                        placeholder = "留空按目录规则自动匹配",
+                        placeholder = moviePilotText("留空按目录规则自动匹配"),
                         monospace = true,
                     )
                 }
@@ -1267,9 +1267,9 @@ fun ResourceSearchScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("全部筛选条件", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    Text(moviePilotText("全部筛选条件"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                     NativeAdaptivePill(
-                        title = "清空全部",
+                        title = moviePilotText("清空全部"),
                         selected = false,
                         onClick = { clearAllFacetFilters() },
                     )
@@ -1297,7 +1297,7 @@ fun ResourceSearchScreen(
                     }
                     item {
                         MultiSelectSheetSection(
-                            title = "分辨率",
+                            title = moviePilotText("分辨率"),
                             options = filterResult.options.resolutions,
                             selection = selectedResolutions,
                             onSelectionChange = { selectedResolutions = it },
@@ -1313,7 +1313,7 @@ fun ResourceSearchScreen(
                     }
                     item {
                         MultiSelectSheetSection(
-                            title = "质量版本",
+                            title = moviePilotText("质量版本"),
                             options = filterResult.options.editions,
                             selection = selectedEditions,
                             onSelectionChange = { selectedEditions = it },
@@ -1321,7 +1321,7 @@ fun ResourceSearchScreen(
                     }
                     item {
                         MultiSelectSheetSection(
-                            title = "视频编码",
+                            title = moviePilotText("视频编码"),
                             options = filterResult.options.videoEncodes,
                             selection = selectedVideoEncodes,
                             onSelectionChange = { selectedVideoEncodes = it },
@@ -1329,7 +1329,7 @@ fun ResourceSearchScreen(
                     }
                     item {
                         MultiSelectSheetSection(
-                            title = "季集",
+                            title = moviePilotText("季集"),
                             options = seasonOptions,
                             selection = selectedSeasons,
                             onSelectionChange = { selectedSeasons = it },
@@ -1345,7 +1345,7 @@ fun ResourceSearchScreen(
                     }
                     item {
                         MultiSelectSheetSection(
-                            title = "音频编码",
+                            title = moviePilotText("音频编码"),
                             options = filterResult.options.audioEncodes,
                             selection = selectedAudioEncodes,
                             onSelectionChange = { selectedAudioEncodes = it },
@@ -1353,7 +1353,7 @@ fun ResourceSearchScreen(
                     }
                     item {
                         MultiSelectSheetSection(
-                            title = "制作组",
+                            title = moviePilotText("制作组"),
                             options = filterResult.options.teams,
                             selection = selectedTeams,
                             onSelectionChange = { selectedTeams = it },
@@ -1361,7 +1361,7 @@ fun ResourceSearchScreen(
                     }
                     if (filterResult.options.sites.isEmpty() && filterResult.options.resolutions.isEmpty() && activeFilterCount == 0) {
                         item {
-                            Text("当前暂无可筛选结果，请先输入关键词或选择站点浏览。", color = colors.textMuted, fontSize = 13.sp)
+                            Text(moviePilotText("当前暂无可筛选结果，请先输入关键词或选择站点浏览。"), color = colors.textMuted, fontSize = 13.sp)
                         }
                     }
                 }

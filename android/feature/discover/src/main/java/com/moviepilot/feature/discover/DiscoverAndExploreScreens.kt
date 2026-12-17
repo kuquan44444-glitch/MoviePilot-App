@@ -3612,7 +3612,7 @@ fun MusicDiscoveryScreen(
     val feedIdx = feeds.indexOfFirst { it.first == selectedFeedKey }.coerceAtLeast(0)
 
     ExpressiveTintedScaffold(
-        title = "音乐探索",
+        title = moviePilotText("音乐探索"),
         onBack = onBack,
         actions = if (isTelevision) {
             {

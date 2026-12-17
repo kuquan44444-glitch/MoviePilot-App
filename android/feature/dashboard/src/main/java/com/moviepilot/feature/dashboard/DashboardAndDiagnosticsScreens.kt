@@ -602,11 +602,11 @@ fun DashboardScreen(
     }
 
     ExpressiveTintedScaffold(
-        title = "我的",
+        title = moviePilotText("我的"),
         actions = {
             ExpressiveHeaderActionButton(
                 icon = Icons.Outlined.Notifications,
-                contentDescription = "消息中心",
+                contentDescription = moviePilotText("消息中心"),
                 onClick = onOpenMessages,
             )
         },
@@ -625,7 +625,7 @@ fun DashboardScreen(
                         val ratio = if (stats.totalBytes > 0) (stats.usedBytes / stats.totalBytes).toFloat().coerceIn(0f, 1f) else 0f
                         val freeBytes = (stats.totalBytes - stats.usedBytes).coerceAtLeast(0.0)
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            NativeSectionHeader(title = "存储空间", subtitle = "服务器")
+                            NativeSectionHeader(title = moviePilotText("存储空间"), subtitle = moviePilotText("服务器"))
                             CinematicPanel(padding = 18.dp) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
@@ -680,7 +680,7 @@ fun DashboardScreen(
                         val downloaderActive = resourcesActive && includeDownloader
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             NativeSectionHeader(
-                                title = "下载器",
+                                title = moviePilotText("下载器"),
                                 subtitle = dashboardDownloaderHeaderLabel(
                                     downloadSpeed = resourceState.downloadSpeed,
                                     uploadSpeed = resourceState.uploadSpeed,
@@ -691,14 +691,14 @@ fun DashboardScreen(
                                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                         SpeedSubBox(
-                                            label = "下载速度",
+                                            label = moviePilotText("下载速度"),
                                             icon = Icons.Rounded.ArrowDownward,
                                             tint = colors.success,
                                             modifier = Modifier.weight(1f),
                                             reading = resourceState.downloadSpeed,
                                         )
                                         SpeedSubBox(
-                                            label = "上传速度",
+                                            label = moviePilotText("上传速度"),
                                             icon = Icons.Rounded.ArrowUpward,
                                             tint = colors.info,
                                             modifier = Modifier.weight(1f),
@@ -729,7 +729,7 @@ fun DashboardScreen(
                     }
                     "cpu" -> {
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            NativeSectionHeader(title = "CPU 占用")
+                            NativeSectionHeader(title = moviePilotText("CPU 占用"))
                             CinematicPanel(padding = 16.dp, showsShadow = false) {
                                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                     Text(
@@ -758,7 +758,7 @@ fun DashboardScreen(
                     }
                     "memory" -> {
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            NativeSectionHeader(title = "内存占用")
+                            NativeSectionHeader(title = moviePilotText("内存占用"))
                             CinematicPanel(padding = 16.dp, showsShadow = false) {
                                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                     Text(dashboardResourcePercentLabel(resourceState.memory.value), color = colors.accent, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
@@ -788,7 +788,7 @@ fun DashboardScreen(
                         val fmt = remember { DateTimeFormatter.ofPattern("MM/dd") }
 
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            NativeSectionHeader(title = "整理趋势", subtitle = "近 ${values.size} 天共 $sum 项")
+                            NativeSectionHeader(title = moviePilotText("整理趋势"), subtitle = "近 ${values.size} 天共 $sum 项")
                             CinematicPanel(padding = 16.dp, showsShadow = false) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth().height(132.dp),
@@ -824,7 +824,7 @@ fun DashboardScreen(
                     "bg_services" -> {
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             NativeSectionHeader(
-                                title = "后台服务",
+                                title = moviePilotText("后台服务"),
                                 subtitle = "${bgServices.size} 项 · 查看全部",
                                 onClickMore = { onOpenDiagnosticTab("定时服务") },
                             )
@@ -1113,7 +1113,7 @@ fun DashboardScreen(
                         Text("开关显隐并调整内置及插件仪表盘展示顺序", color = colors.textSecondary, fontSize = 12.5.sp)
                     }
                     NativeAdaptivePill(
-                        title = "恢复默认",
+                        title = moviePilotText("恢复默认"),
                         selected = false,
                         onClick = {
                             val reset = resetDashboardModulesPreservingGated(
@@ -1178,7 +1178,7 @@ fun DashboardScreen(
                                 ) {
                                     Icon(
                                         Icons.Rounded.ArrowUpward,
-                                        contentDescription = "上移",
+                                        contentDescription = moviePilotText("上移"),
                                         tint = if (visibleIdx > 0) colors.textSecondary else colors.textMuted.copy(alpha = 0.35f),
                                         modifier = Modifier.size(18.dp),
                                     )
@@ -1201,7 +1201,7 @@ fun DashboardScreen(
                                 ) {
                                     Icon(
                                         Icons.Rounded.ArrowDownward,
-                                        contentDescription = "下移",
+                                        contentDescription = moviePilotText("下移"),
                                         tint = if (visibleIdx < editableModules.lastIndex) colors.textSecondary else colors.textMuted.copy(alpha = 0.35f),
                                         modifier = Modifier.size(18.dp),
                                     )
@@ -1313,12 +1313,12 @@ private fun DashboardUserProfileCard(
                 ) {
                     if (identity.isSuperuser || isAdmin) {
                         NativeAdaptiveBadge(
-                            text = "超级管理员",
+                            text = moviePilotText("超级管理员"),
                             tint = colors.accent,
                         )
                     } else {
                         NativeAdaptiveBadge(
-                            text = "普通成员",
+                            text = moviePilotText("普通成员"),
                             tint = colors.textSecondary,
                         )
                     }
@@ -1476,7 +1476,7 @@ fun MessagesCenterScreen(
     }
 
     ExpressiveTintedScaffold(
-        title = "消息中心",
+        title = moviePilotText("消息中心"),
         onBack = onBack,
         headerExtra = {
             ExpressivePillTabRow(
@@ -1647,7 +1647,7 @@ private fun StatGridCard(
             }
             if (delta.endsWith("+0")) {
                 Text(
-                    text = "本月无新增",
+                    text = moviePilotText("本月无新增"),
                     color = colors.textMuted,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Medium,
@@ -2684,7 +2684,7 @@ private fun NetTestResultCard(
                         )
                     }
                     Text(
-                        text = "测速",
+                        text = moviePilotText("测速"),
                         color = colors.textPrimary,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,

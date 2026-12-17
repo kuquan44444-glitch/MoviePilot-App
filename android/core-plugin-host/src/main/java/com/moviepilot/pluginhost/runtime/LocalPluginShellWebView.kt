@@ -512,7 +512,7 @@ fun LocalPluginShellWebView(
                             modifier = Modifier.size(30.dp),
                         )
                         Text(
-                            text = "本地运行时加载插件失败",
+                            text = moviePilotText("本地运行时加载插件失败"),
                             color = colors.textPrimary,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,

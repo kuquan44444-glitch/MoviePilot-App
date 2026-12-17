@@ -70,7 +70,7 @@ fun NativeFormSection(
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (!title.isNullOrBlank()) {
             Text(
-                text = title,
+                text = moviePilotText(title),
                 color = colors.textSecondary,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Medium,
@@ -88,7 +88,7 @@ fun NativeFormSection(
         }
         if (!footer.isNullOrBlank()) {
             Text(
-                text = footer,
+                text = moviePilotText(footer),
                 color = colors.textMuted,
                 fontSize = 12.sp,
                 lineHeight = 17.sp,
@@ -178,7 +178,7 @@ fun NativeSettingsItemRow(
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Text(
-                    text = title,
+                    text = moviePilotText(title),
                     color = resolvedTitleColor,
                     style = MaterialTheme.typography.titleMedium.copy(fontSize = 15.sp),
                     maxLines = 1,
@@ -194,7 +194,7 @@ fun NativeSettingsItemRow(
                     )
                 } else if (!subtitle.isNullOrBlank()) {
                     Text(
-                        text = subtitle,
+                        text = moviePilotText(subtitle),
                         color = colors.textSecondary,
                         style = MaterialTheme.typography.bodySmall,
                         maxLines = subtitleMaxLines,
@@ -312,7 +312,7 @@ fun NativeFormInputRow(
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    text = label,
+                    text = moviePilotText(label),
                     color = if (!errorText.isNullOrBlank()) colors.danger else colors.textPrimary,
                     fontSize = 15.sp,
                     maxLines = 1,
@@ -320,7 +320,7 @@ fun NativeFormInputRow(
                 )
                 if (!subtitle.isNullOrBlank()) {
                     Text(
-                        text = subtitle,
+                        text = moviePilotText(subtitle),
                         color = colors.textMuted,
                         fontSize = 11.5.sp,
                         maxLines = 1,
@@ -337,7 +337,7 @@ fun NativeFormInputRow(
             ) {
                 if (value.isEmpty() && placeholder.isNotEmpty()) {
                     Text(
-                        text = placeholder,
+                        text = moviePilotText(placeholder),
                         color = colors.textMuted,
                         fontSize = 14.sp,
                         textAlign = TextAlign.End,
@@ -395,7 +395,7 @@ fun NativeFormInputRow(
         }
         if (!errorText.isNullOrBlank()) {
             Text(
-                text = errorText,
+                text = moviePilotText(errorText),
                 color = colors.danger,
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
@@ -435,9 +435,9 @@ fun NativeFormMultilineRow(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(text = label, color = colors.textPrimary, fontSize = 15.sp)
+                Text(text = moviePilotText(label), color = colors.textPrimary, fontSize = 15.sp)
                 if (!subtitle.isNullOrBlank()) {
-                    Text(text = subtitle, color = colors.textMuted, fontSize = 11.5.sp)
+                    Text(text = moviePilotText(subtitle), color = colors.textMuted, fontSize = 11.5.sp)
                 }
             }
             if (showClearButton && enabled && value.isNotEmpty()) {
@@ -455,7 +455,7 @@ fun NativeFormMultilineRow(
         Box(modifier = Modifier.fillMaxWidth()) {
             if (value.isEmpty() && placeholder.isNotEmpty()) {
                 Text(
-                    text = placeholder,
+                    text = moviePilotText(placeholder),
                     color = colors.textMuted,
                     fontSize = 13.5.sp,
                     lineHeight = 20.sp,
@@ -504,9 +504,9 @@ fun NativeFormToggleRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(text = label, color = colors.textPrimary, fontSize = 15.sp)
+            Text(text = moviePilotText(label), color = colors.textPrimary, fontSize = 15.sp)
             if (!subtitle.isNullOrBlank()) {
-                Text(text = subtitle, color = colors.textSecondary, fontSize = 12.sp)
+                Text(text = moviePilotText(subtitle), color = colors.textSecondary, fontSize = 12.sp)
             }
         }
         Switch(
@@ -557,7 +557,7 @@ fun NativeFormSearchBar(
             Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                 if (value.isEmpty()) {
                     Text(
-                        text = placeholder,
+                        text = moviePilotText(placeholder),
                         color = colors.textMuted,
                         fontSize = 14.sp,
                         maxLines = 1,

@@ -260,7 +260,7 @@ fun AgentChatScreen(
         snapshot?.let { repository.agentConversationController(it, startup.initialSessionId) }
     }
     if (snapshot == null || controller == null) {
-        ExpressiveTintedScaffold(title = "智能助手", onBack = onBack) {
+        ExpressiveTintedScaffold(title = moviePilotText("智能助手"), onBack = onBack) {
             Text("请重新连接服务后使用智能助手。", modifier = Modifier.padding(20.dp), color = colors.textSecondary)
         }
         return
@@ -695,7 +695,7 @@ fun AgentChatScreen(
                     .padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(text, color = if (isError) colors.danger else colors.success, fontSize = 12.5.sp, modifier = Modifier.weight(1f))
                     IconButton(onClick = { feedbackBanner = null; dismissedNotice = presentation.notice }, modifier = Modifier.size(22.dp)) {
-                        Icon(Icons.Rounded.Close, contentDescription = "关闭提示", tint = colors.textMuted, modifier = Modifier.size(15.dp))
+                        Icon(Icons.Rounded.Close, contentDescription = moviePilotText("关闭提示"), tint = colors.textMuted, modifier = Modifier.size(15.dp))
                     }
                 }
             }
@@ -709,7 +709,7 @@ fun AgentChatScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     TextButton(onClick = { controller.openSession(activeSessionId) }) { Text(moviePilotText("重新读取")) }
                     if (hasUnconfirmed) {
-                        TextButton(onClick = { controller.showServerHistory() }) { Text("放弃未确认内容，仅看服务器记录") }
+                        TextButton(onClick = { controller.showServerHistory() }) { Text(moviePilotText("放弃未确认内容，仅看服务器记录")) }
                     }
                 }
             }
@@ -942,7 +942,7 @@ fun AgentChatScreen(
     deleteTarget?.let { target ->
         AlertDialog(
             onDismissRequest = { deleteTarget = null },
-            title = { Text("删除会话") },
+            title = { Text(moviePilotText("删除会话")) },
             text = { Text("确认删除会话「${target.title}」吗？") },
             dismissButton = { TextButton(onClick = { deleteTarget = null }) { Text(moviePilotText("取消")) } },
             confirmButton = {
@@ -989,7 +989,7 @@ fun AgentChatScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "历史会话",
+                        text = moviePilotText("历史会话"),
                         color = colors.textPrimary,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
@@ -1068,7 +1068,7 @@ fun AgentChatScreen(
                                         onClick = { deleteTarget = sess },
                                         modifier = Modifier.size(34.dp),
                                     ) {
-                                        Icon(Icons.Rounded.Delete, contentDescription = "删除会话", tint = colors.danger, modifier = Modifier.size(18.dp))
+                                        Icon(Icons.Rounded.Delete, contentDescription = moviePilotText("删除会话"), tint = colors.danger, modifier = Modifier.size(18.dp))
                                     }
                                 }
                             }
@@ -1107,7 +1107,7 @@ fun AgentChatScreen(
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     AgentActionCard(
                         icon = Icons.Rounded.Image,
-                        label = "发送图片",
+                        label = moviePilotText("发送图片"),
                         tint = colors.accent,
                         modifier = Modifier.weight(1f),
                         onClick = {
@@ -1118,7 +1118,7 @@ fun AgentChatScreen(
                     )
                     AgentActionCard(
                         icon = Icons.Rounded.AttachFile,
-                        label = "发送文件",
+                        label = moviePilotText("发送文件"),
                         tint = colors.info,
                         modifier = Modifier.weight(1f),
                         onClick = {
@@ -1290,7 +1290,7 @@ private fun AgentConversationMessageRow(
                         recovery(card), { onRecover(card) }) { onChoose(card, it) }
                 }
                 when (message.status) {
-                    "cancelled" -> Text("已停止", color = colors.textMuted, fontSize = 12.sp)
+                    "cancelled" -> Text(moviePilotText("已停止"), color = colors.textMuted, fontSize = 12.sp)
                     "error" -> Text("本次回复未完成", color = colors.danger, fontSize = 12.sp)
                 }
             }
@@ -1412,7 +1412,7 @@ private fun AgentToolGroupCard(tools: List<AgentConversationTool>, revision: Lon
                         when (t.status) {
                             "running" -> CircularProgressIndicator(color = colors.accent, strokeWidth = 1.8.dp, modifier = Modifier.size(13.dp))
                             "error" -> Icon(Icons.Rounded.ErrorOutline, contentDescription = null, tint = colors.danger, modifier = Modifier.size(14.dp))
-                            "cancelled" -> Icon(Icons.Rounded.Stop, contentDescription = "已停止", tint = colors.textMuted, modifier = Modifier.size(14.dp))
+                            "cancelled" -> Icon(Icons.Rounded.Stop, contentDescription = moviePilotText("已停止"), tint = colors.textMuted, modifier = Modifier.size(14.dp))
                             else -> Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = colors.success, modifier = Modifier.size(14.dp))
                         }
                         if (!t.toolName.isNullOrBlank()) {

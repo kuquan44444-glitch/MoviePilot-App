@@ -556,7 +556,7 @@ fun MediaServerLibraryScreen(
                             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 item {
                                     NativeAdaptivePill(
-                                        title = "全部类型",
+                                        title = moviePilotText("全部类型"),
                                         selected = prefs.genre.isEmpty(),
                                         onClick = { updatePreferences(prefs.copy(genre = "")) },
                                     )

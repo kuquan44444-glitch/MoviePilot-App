@@ -113,7 +113,7 @@ fun PlaybackInfoContent(
             ) {
                 if (hasVideo) {
                     InfoSection(
-                        title = "视频",
+                        title = moviePilotText("视频"),
                         icon = Icons.Rounded.Videocam,
                         badges = snapshot.hdrBadges,
                         rows = snapshot.videoRows,
@@ -137,7 +137,7 @@ fun PlaybackInfoContent(
                             .fillMaxHeight(),
                     ) {
                         InfoSection(
-                            title = "音频",
+                            title = moviePilotText("音频"),
                             icon = Icons.Rounded.VolumeUp,
                             badges = snapshot.audioBadges,
                             rows = snapshot.audioRows,
@@ -225,7 +225,7 @@ fun PlaybackInfoContent(
             ) {
                 if (hasVideo) {
                     InfoSection(
-                        title = "视频",
+                        title = moviePilotText("视频"),
                         icon = Icons.Rounded.Videocam,
                         badges = snapshot.hdrBadges,
                         rows = snapshot.videoRows,
@@ -242,7 +242,7 @@ fun PlaybackInfoContent(
                 if (hasAudio) {
                     Column(modifier = Modifier.weight(1f)) {
                         InfoSection(
-                            title = "音频",
+                            title = moviePilotText("音频"),
                             icon = Icons.Rounded.VolumeUp,
                             badges = snapshot.audioBadges,
                             rows = snapshot.audioRows,

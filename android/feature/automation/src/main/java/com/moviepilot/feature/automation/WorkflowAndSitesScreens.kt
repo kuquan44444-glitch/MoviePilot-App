@@ -336,12 +336,12 @@ fun WorkflowsScreen(
     val sharesReadError = if (failedSharePage == 1) "社区分享读取失败，请重试" else null
 
     ExpressiveTintedScaffold(
-        title = "工作流",
+        title = moviePilotText("工作流"),
         onBack = onBack,
         actions = {
             ExpressiveHeaderActionButton(
                 icon = Icons.Rounded.Add,
-                contentDescription = "新增工作流",
+                contentDescription = moviePilotText("新增工作流"),
                 onClick = { showCreateSheet = true },
             )
         },
@@ -359,7 +359,7 @@ fun WorkflowsScreen(
                         shareDraft = value
                         if (value.trim().isEmpty() && shareName.isNotEmpty()) submitShareSearch()
                     },
-                    placeholder = "搜索社区工作流",
+                    placeholder = moviePilotText("搜索社区工作流"),
                     modifier = Modifier.padding(horizontal = margin),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                     keyboardActions = KeyboardActions(onSearch = { submitShareSearch() }),
@@ -424,7 +424,7 @@ fun WorkflowsScreen(
                                                 textAlign = TextAlign.Center,
                                             )
                                             NativeAdaptivePill(
-                                                title = "新建工作流",
+                                                title = moviePilotText("新建工作流"),
                                                 selected = true,
                                                 icon = Icons.Rounded.Add,
                                                 onClick = { showCreateSheet = true },
@@ -477,7 +477,7 @@ fun WorkflowsScreen(
                                                 NativeAdaptiveBadge(text = stateLabel, tint = stateColor)
                                                 Box {
                                                     IconButton(onClick = { rowMenuOpen = true }, modifier = Modifier.size(30.dp)) {
-                                                        Icon(Icons.Rounded.MoreVert, contentDescription = "更多操作", tint = colors.textMuted, modifier = Modifier.size(18.dp))
+                                                        Icon(Icons.Rounded.MoreVert, contentDescription = moviePilotText("更多操作"), tint = colors.textMuted, modifier = Modifier.size(18.dp))
                                                     }
                                                     DropdownMenu(expanded = rowMenuOpen, onDismissRequest = { rowMenuOpen = false }) {
                                                         DropdownMenuItem(
@@ -489,7 +489,7 @@ fun WorkflowsScreen(
                                                             },
                                                         )
                                                         DropdownMenuItem(
-                                                            text = { Text("编辑工作流") },
+                                                            text = { Text(moviePilotText("编辑工作流")) },
                                                             leadingIcon = { Icon(Icons.Rounded.Edit, contentDescription = null) },
                                                             onClick = {
                                                                 rowMenuOpen = false
@@ -497,7 +497,7 @@ fun WorkflowsScreen(
                                                             },
                                                         )
                                                         DropdownMenuItem(
-                                                            text = { Text("从头运行") },
+                                                            text = { Text(moviePilotText("从头运行")) },
                                                             leadingIcon = { Icon(Icons.Rounded.PlayCircle, contentDescription = null) },
                                                             onClick = {
                                                                 rowMenuOpen = false
@@ -509,7 +509,7 @@ fun WorkflowsScreen(
                                                             },
                                                         )
                                                         DropdownMenuItem(
-                                                            text = { Text("继续运行") },
+                                                            text = { Text(moviePilotText("继续运行")) },
                                                             leadingIcon = { Icon(Icons.Rounded.PlayArrow, contentDescription = null) },
                                                             onClick = {
                                                                 rowMenuOpen = false
@@ -537,7 +537,7 @@ fun WorkflowsScreen(
                                                             },
                                                         )
                                                         DropdownMenuItem(
-                                                            text = { Text("分享到社区") },
+                                                            text = { Text(moviePilotText("分享到社区")) },
                                                             leadingIcon = { Icon(Icons.Rounded.Share, contentDescription = null) },
                                                             onClick = {
                                                                 rowMenuOpen = false
@@ -549,7 +549,7 @@ fun WorkflowsScreen(
                                                             },
                                                         )
                                                         DropdownMenuItem(
-                                                            text = { Text("重置状态") },
+                                                            text = { Text(moviePilotText("重置状态")) },
                                                             leadingIcon = { Icon(Icons.Rounded.RestartAlt, contentDescription = null) },
                                                             onClick = {
                                                                 rowMenuOpen = false
@@ -557,7 +557,7 @@ fun WorkflowsScreen(
                                                             },
                                                         )
                                                         DropdownMenuItem(
-                                                            text = { Text("删除工作流", color = colors.danger) },
+                                                            text = { Text(moviePilotText("删除工作流"), color = colors.danger) },
                                                             leadingIcon = { Icon(Icons.Rounded.Delete, contentDescription = null, tint = colors.danger) },
                                                             onClick = {
                                                                 rowMenuOpen = false
@@ -595,7 +595,7 @@ fun WorkflowsScreen(
                                                 Spacer(Modifier.width(8.dp))
                                                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                                     NativeAdaptivePill(
-                                                        title = "运行",
+                                                        title = moviePilotText("运行"),
                                                         selected = false,
                                                         icon = Icons.Rounded.PlayArrow,
                                                         onClick = {
@@ -607,7 +607,7 @@ fun WorkflowsScreen(
                                                         },
                                                     )
                                                     NativeAdaptivePill(
-                                                        title = "画布",
+                                                        title = moviePilotText("画布"),
                                                         selected = true,
                                                         icon = Icons.Rounded.AccountTree,
                                                         onClick = { onOpenCanvas(wf) },
@@ -776,7 +776,7 @@ fun WorkflowsScreen(
     confirmResetWorkflow?.let { target ->
         AlertDialog(
             onDismissRequest = { confirmResetWorkflow = null },
-            title = { Text("重置工作流状态") },
+            title = { Text(moviePilotText("重置工作流状态")) },
             text = { Text("确定要重置工作流「${target.name}」的运行状态和上下文进度吗？") },
             dismissButton = {
                 TextButton(onClick = { confirmResetWorkflow = null }) { Text(moviePilotText("取消")) }
@@ -862,7 +862,7 @@ private fun WorkflowEditorSheet(
                 TextButton(onClick = onDismiss, enabled = !isSaving) { Text(moviePilotText("取消")) }
             }
 
-            NativeFormSection(title = "基本信息") {
+            NativeFormSection(title = moviePilotText("基本信息")) {
                 NativeFormInputRow(
                     label = "工作流名称 *",
                     value = name,
@@ -871,17 +871,17 @@ private fun WorkflowEditorSheet(
                 )
                 NativeFormDivider()
                 NativeFormMultilineRow(
-                    label = "描述",
+                    label = moviePilotText("描述"),
                     value = description,
                     onValueChange = { if (!isSaving) description = it },
-                    placeholder = "可选描述说明",
+                    placeholder = moviePilotText("可选描述说明"),
                     minLines = 2,
                     maxLines = 4,
                 )
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("触发方式", color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                Text(moviePilotText("触发方式"), color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("timer" to "定时调度", "event" to "事件触发", "manual" to "仅手动").forEach { (id, label) ->
                         NativeAdaptivePill(
@@ -899,7 +899,7 @@ private fun WorkflowEditorSheet(
                     footer = timer.takeIf { it.isNotBlank() }?.let { RustCoreBridge.analyzeCron(it).descriptionZh },
                 ) {
                     NativeFormInputRow(
-                        label = "Cron 表达式",
+                        label = moviePilotText("Cron 表达式"),
                         value = timer,
                         onValueChange = { if (!isSaving) timer = it },
                         placeholder = "0 */6 * * *",
@@ -909,7 +909,7 @@ private fun WorkflowEditorSheet(
             } else if (triggerType == "event") {
                 NativeFormSection(title = "事件配置") {
                     NativeFormInputRow(
-                        label = "事件标识",
+                        label = moviePilotText("事件标识"),
                         value = eventType,
                         onValueChange = { if (!isSaving) eventType = it },
                         placeholder = "transfer.complete",
@@ -1059,7 +1059,7 @@ fun WorkflowCanvasScreen(
                 if (repository != null && activeWorkflow.id > 0) {
                     if (canEdit && catalogLoaded) ExpressiveHeaderActionButton(
                         icon = Icons.Rounded.Add,
-                        contentDescription = "添加动作节点",
+                        contentDescription = moviePilotText("添加动作节点"),
                         onClick = { showAddNodeSheet = true },
                     )
                     if (canEdit && hasUnsavedChanges) ExpressiveHeaderActionButton(
@@ -1069,7 +1069,7 @@ fun WorkflowCanvasScreen(
                     )
                     ExpressiveHeaderActionButton(
                         icon = Icons.Rounded.PlayCircle,
-                        contentDescription = "从头运行",
+                        contentDescription = moviePilotText("从头运行"),
                         onClick = {
                             scope.launch {
                                 val (_, msg) = repository.runWorkflow(activeWorkflow.id, fromBegin = true)
@@ -1095,7 +1095,7 @@ fun WorkflowCanvasScreen(
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         NativeAdaptiveBadge(text = stateLabel, tint = stateColor)
                         if (hasUnsavedChanges) {
-                            NativeAdaptiveBadge(text = "未保存", tint = colors.warning)
+                            NativeAdaptiveBadge(text = moviePilotText("未保存"), tint = colors.warning)
                         }
                         if (repository != null && activeWorkflow.id > 0) {
                             NativeAdaptivePill(
@@ -1261,7 +1261,7 @@ fun WorkflowCanvasScreen(
                                 )
                                 if (canEdit && catalogLoaded) {
                                     NativeAdaptivePill(
-                                        title = "添加动作节点",
+                                        title = moviePilotText("添加动作节点"),
                                         selected = true,
                                         icon = Icons.Rounded.Add,
                                         onClick = { showAddNodeSheet = true },
@@ -1354,7 +1354,7 @@ fun WorkflowCanvasScreen(
                             Text("${selectedNode.type} · 参数 ${selectedNode.paramCount} 项", color = colors.textSecondary, fontSize = 12.sp)
                         }
                         IconButton(onClick = { selectedNodeId = null }, modifier = Modifier.size(28.dp)) {
-                            Icon(Icons.Rounded.Close, contentDescription = "取消选中", tint = colors.textMuted)
+                            Icon(Icons.Rounded.Close, contentDescription = moviePilotText("取消选中"), tint = colors.textMuted)
                         }
                     }
                     if (selectedNode.description.isNotBlank()) {
@@ -1365,19 +1365,19 @@ fun WorkflowCanvasScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         NativeAdaptivePill(
-                            title = "编辑参数",
+                            title = moviePilotText("编辑参数"),
                             selected = true,
                             icon = Icons.Rounded.Tune,
                             onClick = { showNodeEditorSheet = true },
                         )
                         NativeAdaptivePill(
-                            title = "连线",
+                            title = moviePilotText("连线"),
                             selected = false,
                             icon = Icons.Rounded.Link,
                             onClick = { showLinkSheet = true },
                         )
                         NativeAdaptivePill(
-                            title = "删除",
+                            title = moviePilotText("删除"),
                             selected = false,
                             icon = Icons.Rounded.Delete,
                             onClick = {
@@ -1854,7 +1854,7 @@ private fun SiteManagement(repository: MoviePilotRepository, owner: Any, onBack:
             title = if (isLoading && sites.isEmpty()) "站点管理" else "站点管理 (${sites.size})",
             actions = {
                 if (repository.canConfigureSites(owner)) {
-                    ExpressiveHeaderActionButton(icon = Icons.Rounded.Settings, contentDescription = "站点设置",
+                    ExpressiveHeaderActionButton(icon = Icons.Rounded.Settings, contentDescription = moviePilotText("站点设置"),
                         onClick = { showPolicy = true })
                 }
             },
@@ -1883,10 +1883,10 @@ private fun SiteManagement(repository: MoviePilotRepository, owner: Any, onBack:
                         modifier = Modifier.fillMaxSize(),
                     ) {
                         if (sites.isNotEmpty()) {
-                            item { NativeFormSearchBar(value = query, onValueChange = { query = it }, placeholder = "搜索站点名称或域名") }
+                            item { NativeFormSearchBar(value = query, onValueChange = { query = it }, placeholder = moviePilotText("搜索站点名称或域名")) }
                         }
                         if (listFailed) {
-                            item { TextButton(onClick = { scope.launch { loadSites() } }) { Text("读取站点列表失败，点击重试") } }
+                            item { TextButton(onClick = { scope.launch { loadSites() } }) { Text(moviePilotText("读取站点列表失败，点击重试")) } }
                         }
                         if (sites.isEmpty() && !listFailed) {
                             item {
@@ -1904,7 +1904,7 @@ private fun SiteManagement(repository: MoviePilotRepository, owner: Any, onBack:
                             }
                         }
                         if (sites.isNotEmpty() && visibleSites.isEmpty()) {
-                            item { Text("未找到匹配的站点", color = colors.textSecondary) }
+                            item { Text(moviePilotText("未找到匹配的站点"), color = colors.textSecondary) }
                         }
                         items(visibleSites, key = { it.id }) { site ->
                         val iconData = loadedIcons[site.id] ?: repository.resolveImageUrl(site.iconUrl)
@@ -1945,11 +1945,11 @@ private fun SiteManagement(repository: MoviePilotRepository, owner: Any, onBack:
                                         icon = Icons.Rounded.WifiTethering, enabled = testing == null, onClick = { testSite(site.id) })
                                     Box {
                                         IconButton(onClick = { rowMenuOpen = true }, modifier = Modifier.size(32.dp)) {
-                                            Icon(Icons.Rounded.MoreVert, contentDescription = "更多操作", tint = colors.textMuted, modifier = Modifier.size(18.dp))
+                                            Icon(Icons.Rounded.MoreVert, contentDescription = moviePilotText("更多操作"), tint = colors.textMuted, modifier = Modifier.size(18.dp))
                                         }
                                         DropdownMenu(expanded = rowMenuOpen, onDismissRequest = { rowMenuOpen = false }) {
                                             DropdownMenuItem(
-                                                text = { Text("编辑站点配置") },
+                                                text = { Text(moviePilotText("编辑站点配置")) },
                                                 leadingIcon = { Icon(Icons.Rounded.Edit, contentDescription = null) },
                                                 onClick = {
                                                     rowMenuOpen = false
@@ -1973,7 +1973,7 @@ private fun SiteManagement(repository: MoviePilotRepository, owner: Any, onBack:
                                                 },
                                             )
                                             DropdownMenuItem(
-                                                text = { Text("删除站点", color = colors.danger) },
+                                                text = { Text(moviePilotText("删除站点"), color = colors.danger) },
                                                 leadingIcon = { Icon(Icons.Rounded.Delete, contentDescription = null, tint = colors.danger) },
                                                 onClick = {
                                                     rowMenuOpen = false
@@ -2033,7 +2033,7 @@ private fun SiteManagement(repository: MoviePilotRepository, owner: Any, onBack:
 
         NativeGlassFab(
             icon = Icons.Rounded.Add,
-            label = "新增站点",
+            label = moviePilotText("新增站点"),
             onClick = {
                 editingSite = SiteItemDto()
             },
@@ -2071,7 +2071,7 @@ private fun SiteManagement(repository: MoviePilotRepository, owner: Any, onBack:
     confirmDeleteSite?.let { target ->
         AlertDialog(
             onDismissRequest = { if (!deleting) confirmDeleteSite = null },
-            title = { Text("确认删除站点") },
+            title = { Text(moviePilotText("确认删除站点")) },
             text = { Text("确定要删除站点「${target.name}」吗？") },
             confirmButton = {
                 TextButton(enabled = !deleting, onClick = {
@@ -2126,14 +2126,14 @@ private fun SiteEditorSheet(repository: MoviePilotRepository, owner: Any, site: 
             val original = editor
             if (original == null) {
                 if (failed) {
-                    Text("无法读取完整站点配置", color = colors.danger)
+                    Text(moviePilotText("无法读取完整站点配置"), color = colors.danger)
                     TextButton(onClick = { attempt++ }) { Text(moviePilotText("重试")) }
                 } else CircularProgressIndicator()
                 return@Column
             }
             var draft by remember(original) { mutableStateOf(original.initial) }
             var failure by remember(original) { mutableStateOf("") }
-            NativeFormSection(title = "基本信息") {
+            NativeFormSection(title = moviePilotText("基本信息")) {
                 if (!creating) {
                     NativeFormInputRow("站点名称", draft.name, { draft = draft.copy(name = it) }, enabled = enabled)
                     NativeFormDivider()
@@ -2148,7 +2148,7 @@ private fun SiteEditorSheet(repository: MoviePilotRepository, owner: Any, site: 
                 NativeFormDivider()
                 NativeFormInputRow("过滤规则", draft.filter, { draft = draft.copy(filter = it) }, enabled = enabled)
             }
-            NativeFormSection(title = "下载器") {
+            NativeFormSection(title = moviePilotText("下载器")) {
                 FlowRow(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     NativeAdaptivePill("默认", selected = draft.downloader.isEmpty(), enabled = enabled,
                         onClick = { draft = draft.copy(downloader = "") })
@@ -2160,7 +2160,7 @@ private fun SiteEditorSheet(repository: MoviePilotRepository, owner: Any, site: 
                 }
                 if (unavailable) Text(moviePilotText("下载器列表暂不可用"), Modifier.padding(12.dp), color = colors.textSecondary)
             }
-            NativeFormSection(title = "访问凭据") {
+            NativeFormSection(title = moviePilotText("访问凭据")) {
                 NativeFormInputRow("Cookie", draft.cookie, { draft = draft.copy(cookie = it) }, enabled = enabled, isPassword = true)
                 NativeFormDivider()
                 NativeFormInputRow("User-Agent", draft.ua, { draft = draft.copy(ua = it) }, enabled = enabled)
@@ -2169,7 +2169,7 @@ private fun SiteEditorSheet(repository: MoviePilotRepository, owner: Any, site: 
                 NativeFormDivider()
                 NativeFormInputRow("Token", draft.token, { draft = draft.copy(token = it) }, enabled = enabled, isPassword = true)
             }
-            NativeFormSection(title = "访问限制") {
+            NativeFormSection(title = moviePilotText("访问限制")) {
                 NativeFormToggleRow("启用限流", draft.limited, { draft = draft.copy(limited = it) }, enabled = enabled)
                 if (draft.limited) {
                     NativeFormDivider()
@@ -2180,7 +2180,7 @@ private fun SiteEditorSheet(repository: MoviePilotRepository, owner: Any, site: 
                     NativeFormInputRow("访问间隔（秒）", draft.seconds, { draft = draft.copy(seconds = it) }, enabled = enabled)
                 }
             }
-            NativeFormSection(title = "站点选项") {
+            NativeFormSection(title = moviePilotText("站点选项")) {
                 NativeFormToggleRow("启用站点", draft.active, { draft = draft.copy(active = it) }, enabled = enabled)
                 NativeFormDivider()
                 NativeFormToggleRow("使用代理访问", draft.proxy, { draft = draft.copy(proxy = it) }, enabled = enabled)
@@ -2246,7 +2246,7 @@ private fun SitePolicySheet(repository: MoviePilotRepository, owner: Any, onDism
     NativeGlassSheet(onDismissRequest = { if (!busy) onDismiss() }) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Text("站点设置", color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(moviePilotText("站点设置"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             val baseline = policy
             if (baseline == null) {
                 if (notice.isEmpty()) CircularProgressIndicator() else {
@@ -2286,7 +2286,7 @@ private fun SitePolicySheet(repository: MoviePilotRepository, owner: Any, onDism
                     }
                 }
             }
-            if (!valid) Text("搜索资源页数应为正整数", color = colors.danger)
+            if (!valid) Text(moviePilotText("搜索资源页数应为正整数"), color = colors.danger)
             if (notice.isNotEmpty()) Text(notice, color = colors.textSecondary)
             Button(enabled = !busy && valid && dirty, onClick = {
                 if (busy) return@Button
@@ -2301,15 +2301,15 @@ private fun SitePolicySheet(repository: MoviePilotRepository, owner: Any, onDism
                 Text("保存站点设置", fontWeight = FontWeight.Bold)
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                TextButton(enabled = !busy && !dirty, onClick = { maintain(false) }) { Text("立即同步 CookieCloud") }
-                TextButton(enabled = !busy && !dirty, onClick = { confirm = true }) { Text("重置站点", color = colors.danger) }
+                TextButton(enabled = !busy && !dirty, onClick = { maintain(false) }) { Text(moviePilotText("立即同步 CookieCloud")) }
+                TextButton(enabled = !busy && !dirty, onClick = { confirm = true }) { Text(moviePilotText("重置站点"), color = colors.danger) }
             }
             if (busy) CircularProgressIndicator()
         }
     }
     if (confirm) {
-        AlertDialog(onDismissRequest = { confirm = false }, title = { Text("重置所有站点？") },
-            text = { Text("将清空站点数据及影视、音乐的订阅和搜索站点范围，随后重新同步 CookieCloud。此操作无法撤销。") },
+        AlertDialog(onDismissRequest = { confirm = false }, title = { Text(moviePilotText("重置所有站点？")) },
+            text = { Text(moviePilotText("将清空站点数据及影视、音乐的订阅和搜索站点范围，随后重新同步 CookieCloud。此操作无法撤销。")) },
             confirmButton = { TextButton(onClick = { confirm = false; maintain(true) }) { Text(moviePilotText("确认重置"), color = colors.danger) } },
             dismissButton = { TextButton(onClick = { confirm = false }) { Text(moviePilotText("取消")) } })
     }

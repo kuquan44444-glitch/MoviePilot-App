@@ -3584,7 +3584,7 @@ private fun AudioTopBar(
         }
 
         Text(
-            text = "正在播放",
+            text = moviePilotText("正在播放"),
             color = Color.White.copy(alpha = 0.92f),
             fontSize = if (compact) 15.sp else 17.sp,
             fontWeight = FontWeight.Medium,
@@ -4205,7 +4205,7 @@ private fun AudioLyricsListContent(
         ) {
             item {
                 Text(
-                    text = "内嵌歌词（纯文本，无时间轴）",
+                    text = moviePilotText("内嵌歌词（纯文本，无时间轴）"),
                     color = Color.White.copy(alpha = 0.52f),
                     fontSize = 12.sp,
                 )
@@ -6411,7 +6411,7 @@ private fun VideoChapterRightDrawer(
     val rowPadding = if (isLandscape) 1.dp else 3.dp
     VideoRightSideDrawer(
         visible = visible,
-        title = "章节",
+        title = moviePilotText("章节"),
         safePlayerInsets = safePlayerInsets,
         onDismiss = onDismiss,
         scrimAlpha = 0f,
@@ -6722,7 +6722,7 @@ private fun VideoSubtitleRightDrawer(
                 horizontalArrangement = Arrangement.Center,
             ) {
                 Text(
-                    text = "关闭字幕",
+                    text = moviePilotText("关闭字幕"),
                     color = Color.White,
                     fontSize = 13.5.sp,
                     fontWeight = if (disableChoice?.selected == true) FontWeight.SemiBold else FontWeight.Normal,
@@ -7050,7 +7050,7 @@ private fun VideoAudioTrackRightDrawer(
 ) {
     VideoRightSideDrawer(
         visible = visible,
-        title = "选择音轨",
+        title = moviePilotText("选择音轨"),
         safePlayerInsets = safePlayerInsets,
         onDismiss = onDismiss,
     ) {
@@ -7115,7 +7115,7 @@ private fun VideoSpeedRightDrawer(
 ) {
     VideoRightSideDrawer(
         visible = visible,
-        title = "选择播放倍速",
+        title = moviePilotText("选择播放倍速"),
         safePlayerInsets = safePlayerInsets,
         onDismiss = onDismiss,
     ) {
@@ -7166,7 +7166,7 @@ private fun VideoEngineRightDrawer(
     )
     VideoRightSideDrawer(
         visible = visible,
-        title = "切换播放内核",
+        title = moviePilotText("切换播放内核"),
         safePlayerInsets = safePlayerInsets,
         onDismiss = onDismiss,
     ) {

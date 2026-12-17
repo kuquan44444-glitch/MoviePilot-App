@@ -1,5 +1,6 @@
 package com.moviepilot.medal3d
 
+import com.moviepilot.designsystem.moviePilotText
 import android.content.ClipData
 import android.content.ContentValues
 import android.content.Context
@@ -169,7 +170,7 @@ fun NativeCommunityMedalsWidget(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "社区勋章",
+                text = moviePilotText("社区勋章"),
                 color = colors.textPrimary,
                 fontSize = 19.sp,
                 fontWeight = FontWeight.Bold,
@@ -517,7 +518,7 @@ fun NativeCommunityMedalShowcaseOverlay(
                                 }
                                 Icon(
                                     imageVector = Icons.Rounded.MoreHoriz,
-                                    contentDescription = "勋章操作菜单",
+                                    contentDescription = moviePilotText("勋章操作菜单"),
                                     tint = colors.textSecondary,
                                     modifier = Modifier.size(16.dp),
                                 )
@@ -568,7 +569,7 @@ fun NativeCommunityMedalShowcaseOverlay(
                                 },
                             )
                             DropdownMenuItem(
-                                text = { Text("勋章详情") },
+                                text = { Text(moviePilotText("勋章详情")) },
                                 leadingIcon = { Icon(Icons.Outlined.Info, contentDescription = null) },
                                 onClick = {
                                     showMenu = false
@@ -643,7 +644,7 @@ fun NativeCommunityMedalShowcaseOverlay(
                                 modifier = Modifier.padding(top = 4.dp),
                             ) {
                                 Icon(Icons.Rounded.TouchApp, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(14.dp))
-                                Text("轻点翻面 · 拖动转动", color = colors.textMuted, fontSize = 11.5.sp, fontWeight = FontWeight.Medium)
+                                Text(moviePilotText("轻点翻面 · 拖动转动"), color = colors.textMuted, fontSize = 11.5.sp, fontWeight = FontWeight.Medium)
                             }
                         }
                     }
@@ -700,7 +701,7 @@ fun NativeCommunityMedalShowcaseOverlay(
                                     },
                                 )
                                 NativeAdaptivePill(
-                                    title = "勋章详情",
+                                    title = moviePilotText("勋章详情"),
                                     selected = false,
                                     icon = Icons.Outlined.Info,
                                     onClick = { showDetailSheet = true },
@@ -749,7 +750,7 @@ fun NativeCommunityMedalShowcaseOverlay(
                     modifier = Modifier.padding(top = 4.dp),
                 ) {
                     Icon(Icons.Rounded.TouchApp, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(14.dp))
-                    Text("轻点翻面 · 拖动转动", color = colors.textMuted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                    Text(moviePilotText("轻点翻面 · 拖动转动"), color = colors.textMuted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
                 }
 
                 // 标题、金属档位铭牌与致敬文案

@@ -253,7 +253,7 @@ fun MusicAlbumDetailScreen(
     val subscribedEmeraldBg = Color(0xFF1F9D55)
 
     ExpressiveTintedScaffold(
-        title = "专辑详情",
+        title = moviePilotText("专辑详情"),
         subtitle = resolvedArtist.ifBlank { null },
         onBack = onBack,
     ) {

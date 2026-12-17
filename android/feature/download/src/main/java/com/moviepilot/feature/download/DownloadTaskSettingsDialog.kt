@@ -335,10 +335,10 @@ private fun DownloadSettingsFields(
         })
     }
     SettingsSection("保存位置与分类", Icons.Outlined.FolderOpen) {
-        SettingsText("保存路径", form.savePath, editable, singleLine = true, supporting = "只在点击“保存”后提交") { onChange(form.copy(savePath = it)) }
-        if (capabilities.category) SettingsText("qBittorrent 分类", form.category, editable, singleLine = true,
+        SettingsText(moviePilotText("保存路径"), form.savePath, editable, singleLine = true, supporting = "只在点击“保存”后提交") { onChange(form.copy(savePath = it)) }
+        if (capabilities.category) SettingsText(moviePilotText("qBittorrent 分类"), form.category, editable, singleLine = true,
             supporting = "仅 qBittorrent 支持") { onChange(form.copy(category = it)) }
-        SettingsText("手动媒体分类（可选）", manualMediaCategory, editable, singleLine = true,
+        SettingsText(moviePilotText("手动媒体分类（可选）"), manualMediaCategory, editable, singleLine = true,
             supporting = "用于来源分类预览；预览后还需再次点击执行才会移动目录") { onMediaCategoryChange(it) }
         Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = .38f),
             modifier = Modifier.fillMaxWidth().testTag("download-settings-classification")) {
@@ -363,8 +363,8 @@ private fun DownloadSettingsFields(
         }
     }
     SettingsSection("标签与 Tracker", Icons.Outlined.Label) {
-        SettingsText("新增标签", form.tags, editable, singleLine = false, supporting = "逗号或换行分隔；只增量添加，不会覆盖现有标签") { onChange(form.copy(tags = it)) }
-        if (capabilities.trackers) SettingsText("新增 Tracker", form.trackers, editable, singleLine = false,
+        SettingsText(moviePilotText("新增标签"), form.tags, editable, singleLine = false, supporting = "逗号或换行分隔；只增量添加，不会覆盖现有标签") { onChange(form.copy(tags = it)) }
+        if (capabilities.trackers) SettingsText(moviePilotText("新增 Tracker"), form.trackers, editable, singleLine = false,
             supporting = "每行一个，仅支持 HTTP、HTTPS 或 UDP；只增量添加",
             error = errors[DownloadTaskSettingsField.TRACKERS]) { onChange(form.copy(trackers = it)) }
     }
