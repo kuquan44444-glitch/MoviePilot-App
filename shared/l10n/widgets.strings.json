@@ -132,6 +132,84 @@
       "zh-Hant": "音樂訂閱",
       "en": "Music subscriptions",
       "vi": "Đăng ký theo dõi nhạc"
+    },
+    "MoviePilot 插件小组件": {
+      "zh-Hans": "MoviePilot 插件小组件",
+      "zh-Hant": "MoviePilot 插件小工具",
+      "en": "MoviePilot Plugin Widget",
+      "vi": "Widget plugin MoviePilot"
+    },
+    "控制插件音频播放": {
+      "zh-Hans": "控制插件音频播放",
+      "zh-Hant": "控制插件音訊播放",
+      "en": "Control Plugin Audio Playback",
+      "vi": "Điều khiển phát âm thanh plugin"
+    },
+    "触发插件小组件动作": {
+      "zh-Hans": "触发插件小组件动作",
+      "zh-Hant": "觸發插件小工具動作",
+      "en": "Trigger Plugin Widget Action",
+      "vi": "Kích hoạt hành động widget plugin"
+    },
+    "选择已在 App 中启用的服务与插件桌面小组件。": {
+      "zh-Hans": "选择已在 App 中启用的服务与插件桌面小组件。",
+      "zh-Hant": "選擇已在 App 中啟用的服務與插件桌面小工具。",
+      "en": "Choose a service and plugin widget enabled in the app.",
+      "vi": "Chọn dịch vụ và widget plugin đã bật trong ứng dụng."
+    },
+    "向正在运行的音频插件发送播放、切歌或喜欢指令。": {
+      "zh-Hans": "向正在运行的音频插件发送播放、切歌或喜欢指令。",
+      "zh-Hant": "向正在運行的音訊插件傳送播放、切歌或喜歡指令。",
+      "en": "Send play, skip, or like commands to the running audio plugin.",
+      "vi": "Gửi lệnh phát, chuyển bài hoặc thích tới plugin âm thanh đang chạy."
+    },
+    "向目标插件派发桌面小组件自定义按钮动作。": {
+      "zh-Hans": "向目标插件派发桌面小组件自定义按钮动作。",
+      "zh-Hant": "向目標插件派發桌面小工具自訂按鈕動作。",
+      "en": "Dispatch a custom widget button action to the target plugin.",
+      "vi": "Gửi hành động nút tùy chỉnh của widget tới plugin đích."
+    },
+    "插件小组件": {
+      "zh-Hans": "插件小组件",
+      "zh-Hant": "外掛小組件",
+      "en": "Plugin widget",
+      "vi": "Widget plugin"
+    },
+    "指令": {
+      "zh-Hans": "指令",
+      "zh-Hant": "指令",
+      "en": "Command",
+      "vi": "Lệnh"
+    },
+    "插件标识": {
+      "zh-Hans": "插件标识",
+      "zh-Hant": "外掛標識",
+      "en": "Plugin ID",
+      "vi": "Mã định danh plugin"
+    },
+    "小组件键": {
+      "zh-Hans": "小组件键",
+      "zh-Hant": "小組件鍵",
+      "en": "Widget key",
+      "vi": "Khóa widget"
+    },
+    "动作标识": {
+      "zh-Hans": "动作标识",
+      "zh-Hant": "動作標識",
+      "en": "Action identifier",
+      "vi": "Định danh hành động"
+    },
+    "查看正在播放的插件音频、专辑封面与歌词，并快捷控制播放。": {
+      "zh-Hans": "查看正在播放的插件音频、专辑封面与歌词，并快捷控制播放。",
+      "zh-Hant": "查看正在播放的插件音訊、專輯封面與歌詞，並快捷控制播放。",
+      "en": "View the playing plugin audio, album cover, and lyrics, with quick playback controls.",
+      "vi": "Xem âm thanh plugin đang phát, ảnh bìa album và lời bài hát, kèm điều khiển phát nhanh."
+    },
+    "将已启用插件的实时指标、列表或自定义交互卡片固定到桌面。": {
+      "zh-Hans": "将已启用插件的实时指标、列表或自定义交互卡片固定到桌面。",
+      "zh-Hant": "將已啟用插件的即時指標、清單或自訂互動卡片固定到桌面。",
+      "en": "Pin live metrics, lists, or custom interactive cards from enabled plugins to your Home Screen.",
+      "vi": "Ghim chỉ số trực tiếp, danh sách hoặc thẻ tương tác tùy chỉnh của plugin đã bật lên màn hình chính."
     }
   }
 }
