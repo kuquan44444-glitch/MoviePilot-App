@@ -369,7 +369,7 @@ struct NativeMediaServerDetailPage: View {
       ),
       presenting: pendingCancelSubscribe
     ) { target in
-      Button("取消订阅", role: .destructive) {
+      Button(L10n.text("取消订阅"), role: .destructive) {
         Task { await performUnsubscribe(target) }
       }
       Button("保留", role: .cancel) {}
@@ -396,7 +396,7 @@ struct NativeMediaServerDetailPage: View {
           Task { await launchEpisodePlayback(index: picker.index) }
         }
       }
-      Button("取消", role: .cancel) {}
+      Button(L10n.text("取消"), role: .cancel) {}
     } message: { picker in
       Text(
         picker.episode.episodeCode.map { "\($0) · \(picker.episode.title)" }
@@ -901,7 +901,7 @@ struct NativeMediaServerDetailPage: View {
             HStack(spacing: 6) {
               Image(systemName: "magnifyingglass")
                 .font(.subheadline.weight(.semibold))
-              Text("搜索资源")
+              Text(L10n.text("搜索资源"))
                 .font(.subheadline.weight(.semibold))
                 .lineLimit(1)
             }
@@ -1141,9 +1141,9 @@ struct NativeMediaServerDetailPage: View {
               prePlayState.selectSubtitle(nil)
             } label: {
               if trackSelection.subtitleDisabled {
-                Label("关闭字幕", systemImage: "checkmark")
+                Label(L10n.text("关闭字幕"), systemImage: "checkmark")
               } else {
-                Text("关闭字幕")
+                Text(L10n.text("关闭字幕"))
               }
             }
             ForEach(source.subtitleStreams) { stream in
@@ -1768,7 +1768,7 @@ struct NativeMediaServerDetailPage: View {
     {
       VStack(alignment: .leading, spacing: 8) {
         HStack(alignment: .firstTextBaseline) {
-          Text("剧情简介")
+          Text(L10n.text("剧情简介"))
             .font(.headline.weight(.bold))
             .accessibilityAddTraits(.isHeader)
           Spacer(minLength: 8)
@@ -1795,7 +1795,7 @@ struct NativeMediaServerDetailPage: View {
 
   private func castSection(_ people: [MediaServerPersonDTO]) -> some View {
     VStack(alignment: .leading, spacing: 12) {
-      Text("演职员")
+      Text(L10n.text("演职员"))
         .font(.title3.weight(.bold))
         .accessibilityAddTraits(.isHeader)
       ScrollView(.horizontal) {
@@ -1872,7 +1872,7 @@ struct NativeMediaServerDetailPage: View {
   /// 类似作品横向竖版海报栏：2:3 海报 + 右下角暗色半透评分胶囊 + 标题 + 年份。
   private func similarWorksSection(_ detail: MediaServerItemDetailDTO) -> some View {
     VStack(alignment: .leading, spacing: 12) {
-      Text("类似作品")
+      Text(L10n.text("类似作品"))
         .font(.title3.weight(.bold))
         .accessibilityAddTraits(.isHeader)
 
@@ -1966,7 +1966,7 @@ struct NativeMediaServerDetailPage: View {
   private func externalLinksSection(_ links: [MediaServerExternalLinkChip]) -> some View {
     let isLight = colorScheme == .light
     return VStack(alignment: .leading, spacing: 12) {
-      Text("链接")
+      Text(L10n.text("链接"))
         .font(.title3.weight(.bold))
         .accessibilityAddTraits(.isHeader)
 
@@ -2089,7 +2089,7 @@ struct NativeMediaServerDetailPage: View {
 
     return VStack(alignment: .leading, spacing: 12) {
       HStack(alignment: .firstTextBaseline) {
-        Text("媒体信息")
+        Text(L10n.text("媒体信息"))
           .font(.title3.weight(.bold))
           .accessibilityAddTraits(.isHeader)
         Spacer()
@@ -2316,7 +2316,7 @@ struct NativeMediaServerDetailPage: View {
           .foregroundStyle(.orange)
         Text("无法读取媒体详情")
           .font(.headline)
-        Button("重试") {
+        Button(L10n.text("重试")) {
           Task { await loadAll() }
         }
         .buttonStyle(.borderedProminent)
@@ -3626,7 +3626,7 @@ struct NativeMediaServerDetailSkeletonView: View {
     case .musicAlbum:
       VStack(alignment: .leading, spacing: 12) {
         HStack {
-          Text("曲目列表")
+          Text(L10n.text("曲目列表"))
             .font(.title3.weight(.bold))
           Spacer()
           NativeSkeletonBlock(width: 48, height: 12, cornerRadius: 5)
@@ -3710,7 +3710,7 @@ struct NativeMediaServerDetailSkeletonView: View {
 
   private var castSectionSkeleton: some View {
     VStack(alignment: .leading, spacing: 12) {
-      Text("演职员")
+      Text(L10n.text("演职员"))
         .font(.title3.weight(.bold))
       ScrollView(.horizontal, showsIndicators: false) {
         HStack(alignment: .top, spacing: 14) {
@@ -3730,7 +3730,7 @@ struct NativeMediaServerDetailSkeletonView: View {
 
   private var similarWorksSkeleton: some View {
     VStack(alignment: .leading, spacing: 12) {
-      Text("类似作品")
+      Text(L10n.text("类似作品"))
         .font(.title3.weight(.bold))
       ScrollView(.horizontal, showsIndicators: false) {
         HStack(alignment: .top, spacing: 12) {
@@ -3751,7 +3751,7 @@ struct NativeMediaServerDetailSkeletonView: View {
   private var externalLinksSkeleton: some View {
     let widths: [CGFloat] = [74, 78, 108, 82]
     return VStack(alignment: .leading, spacing: 12) {
-      Text("链接")
+      Text(L10n.text("链接"))
         .font(.title3.weight(.bold))
       ScrollView(.horizontal, showsIndicators: false) {
         HStack(spacing: 10) {
@@ -3774,7 +3774,7 @@ struct NativeMediaServerDetailSkeletonView: View {
     let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
     return VStack(alignment: .leading, spacing: 12) {
       HStack(alignment: .firstTextBaseline) {
-        Text("媒体信息")
+        Text(L10n.text("媒体信息"))
           .font(.title3.weight(.bold))
         Spacer()
         NativeSkeletonBlock(width: 84, height: 12, cornerRadius: 5)

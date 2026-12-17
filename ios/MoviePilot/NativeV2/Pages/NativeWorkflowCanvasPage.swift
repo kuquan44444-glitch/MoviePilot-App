@@ -68,7 +68,7 @@ struct NativeWorkflowCanvasPage: View {
           if isSaving {
             ProgressView().controlSize(.small).tint(.primary)
           } else {
-            Text("保存").fontWeight(.semibold)
+            Text(L10n.text("保存")).fontWeight(.semibold)
           }
         }
         .tint(.primary)
@@ -103,7 +103,7 @@ struct NativeWorkflowCanvasPage: View {
       }
     }
     .alert("重新读取工作流？", isPresented: $showsConflictReloadConfirmation) {
-      Button("重新加载", role: .destructive) {
+      Button(L10n.text("重新加载"), role: .destructive) {
         reloadWorkflowDiscardingDraft()
       }
       Button("继续保留草稿", role: .cancel) {}
@@ -154,7 +154,7 @@ struct NativeWorkflowCanvasPage: View {
         CinematicPanel {
           VStack(alignment: .leading, spacing: 10) {
             Label("暂时无法载入工作流详情", systemImage: "exclamationmark.triangle").font(.headline)
-            Button("重试") { reloadToken += 1 }
+            Button(L10n.text("重试")) { reloadToken += 1 }
               .frame(minHeight: 44)
               .accessibilityIdentifier("native-workflow-canvas-retry")
           }
@@ -281,7 +281,7 @@ struct NativeWorkflowCanvasPage: View {
             Image(systemName: "point.3.connected.trianglepath.dotted")
               .font(.largeTitle)
               .foregroundStyle(.primary.opacity(0.55))
-            Text("当前工作流还没有节点")
+            Text(L10n.text("当前工作流还没有节点"))
               .font(.headline)
               .foregroundStyle(.primary)
             Text("点击右上角「+」添加动作节点并自动编排连线")
@@ -519,7 +519,7 @@ struct NativeWorkflowCanvasPage: View {
               .frame(width: 30, height: 30)
           }
           .buttonStyle(.plain)
-          .accessibilityLabel("删除")
+          .accessibilityLabel(L10n.text("删除"))
           .accessibilityIdentifier("native-workflow-delete-node")
 
           Button {
@@ -597,7 +597,7 @@ struct NativeWorkflowCanvasPage: View {
             Button(role: .destructive) {
               deleteNode(node.id)
             } label: {
-              Label("删除", systemImage: "trash")
+              Label(L10n.text("删除"), systemImage: "trash")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(NativeTheme.danger)
                 .frame(minHeight: 34)
@@ -621,7 +621,7 @@ struct NativeWorkflowCanvasPage: View {
         Text(feedback.message).font(.subheadline).foregroundStyle(.primary.opacity(0.92))
         Spacer(minLength: 0)
         if feedback.canReload {
-          Button("重新加载") {
+          Button(L10n.text("重新加载")) {
             showsConflictReloadConfirmation = true
           }
           .font(.caption.weight(.semibold))
@@ -970,7 +970,7 @@ private struct NativeWorkflowAddNodeSheet: View {
             Image(systemName: "xmark")
           }
           .tint(.primary)
-          .accessibilityLabel("关闭")
+          .accessibilityLabel(L10n.text("关闭"))
           .accessibilityIdentifier("native-workflow-catalog-close")
         }
       }
@@ -1126,12 +1126,12 @@ private struct NativeWorkflowNodeEditorSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
-          Button("取消") { dismiss() }
+          Button(L10n.text("取消")) { dismiss() }
             .tint(.primary)
             .accessibilityIdentifier("native-workflow-node-editor-cancel")
         }
         ToolbarItem(placement: .topBarTrailing) {
-          Button("应用") {
+          Button(L10n.text("应用")) {
             applyChanges()
             dismiss()
           }
@@ -1283,7 +1283,7 @@ private struct NativeWorkflowLinkSheet: View {
             Image(systemName: "xmark")
           }
           .tint(.primary)
-          .accessibilityLabel("关闭")
+          .accessibilityLabel(L10n.text("关闭"))
         }
       }
     }

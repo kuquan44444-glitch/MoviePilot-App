@@ -71,7 +71,7 @@ struct NativeMessagesPage: View {
       .modifier(NativeSoftTopScrollEdge())
       .accessibilityIdentifier("native-messages-scroll")
     }
-    .navigationTitle("消息中心")
+    .navigationTitle(L10n.text("消息中心"))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
     .toolbar {
@@ -250,7 +250,7 @@ struct NativeMessagesPage: View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
         Label("暂时无法载入消息中心", systemImage: "exclamationmark.triangle").font(.headline)
-        Button("重试") { attempt += 1 }
+        Button(L10n.text("重试")) { attempt += 1 }
           .frame(minHeight: 44)
           .accessibilityIdentifier("native-messages-retry")
       }

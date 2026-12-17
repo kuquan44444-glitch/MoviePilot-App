@@ -139,7 +139,7 @@ struct NativeCommunityMedalsWidget: View {
 
     VStack(alignment: .leading, spacing: 10) {
       HStack(alignment: .firstTextBaseline, spacing: 8) {
-        Text("社区勋章")
+        Text(L10n.text("社区勋章"))
           .font(.headline.weight(.semibold))
           .foregroundStyle(.primary)
         if unseen > 0 {
@@ -710,7 +710,7 @@ struct NativeCommunityMedalShowcaseView: View {
         set: { if !$0 { shareErrorMessage = nil } }
       )
     ) {
-      Button("确定", role: .cancel) {}
+      Button(L10n.text("确定"), role: .cancel) {}
     } message: {
       Text(shareErrorMessage ?? "请稍后重试。")
     }
@@ -1089,7 +1089,7 @@ private struct NativeCommunityMedalDetailSheet: View {
                     Image(systemName: "arrow.clockwise")
                       .font(.caption2.weight(.semibold))
                   }
-                  Text("刷新")
+                  Text(L10n.text("刷新"))
                     .font(.caption.weight(.semibold))
                 }
                 .foregroundStyle(.primary)
@@ -1114,7 +1114,7 @@ private struct NativeCommunityMedalDetailSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .topBarTrailing) {
-          Button("完成") { dismiss() }
+          Button(L10n.text("完成")) { dismiss() }
             .fontWeight(.semibold)
             .tint(.primary)
         }

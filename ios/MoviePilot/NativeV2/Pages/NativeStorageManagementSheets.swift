@@ -282,7 +282,7 @@ struct NativeStorageAddSheet: View {
               if isSubmitting {
                 ProgressView().controlSize(.small).tint(.primary)
               } else {
-                Text("创建").fontWeight(.semibold)
+                Text(L10n.text("创建")).fontWeight(.semibold)
               }
             }
             .tint(.primary)
@@ -403,7 +403,7 @@ struct NativeStorageAddSheet: View {
           CinematicFormDivider()
 
           VStack(alignment: .leading, spacing: 6) {
-            Text("显示名称")
+            Text(L10n.text("显示名称"))
               .font(.footnote.weight(.medium))
               .foregroundStyle(.secondary)
             TextField("例如：我的自定义存储", text: $customName)
@@ -493,7 +493,7 @@ struct NativeStorageRenameSheet: View {
             CinematicPanel(padding: 0) {
               VStack(spacing: 0) {
                 HStack {
-                  Text("存储类型")
+                  Text(L10n.text("存储类型"))
                     .font(.body)
                     .foregroundStyle(.secondary)
                   Spacer()
@@ -507,7 +507,7 @@ struct NativeStorageRenameSheet: View {
                 CinematicFormDivider()
 
                 VStack(alignment: .leading, spacing: 6) {
-                  Text("显示名称")
+                  Text(L10n.text("显示名称"))
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(.secondary)
                   TextField("输入存储显示名称", text: $draftName)
@@ -527,7 +527,7 @@ struct NativeStorageRenameSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
-          Button("取消") { dismiss() }
+          Button(L10n.text("取消")) { dismiss() }
             .tint(.primary)
             .disabled(isSaving)
         }
@@ -538,7 +538,7 @@ struct NativeStorageRenameSheet: View {
             if isSaving {
               ProgressView().controlSize(.small).tint(.primary)
             } else {
-              Text("保存").fontWeight(.semibold)
+              Text(L10n.text("保存")).fontWeight(.semibold)
             }
           }
           .tint(.primary)
@@ -639,10 +639,10 @@ private struct NativeLocalStorageInfoSheet: View {
             }
             CinematicPanel(padding: 0) {
               VStack(alignment: .leading, spacing: 6) {
-                Text("显示名称")
+                Text(L10n.text("显示名称"))
                   .font(.footnote.weight(.medium))
                   .foregroundStyle(.secondary)
-                TextField("本地存储", text: $name)
+                TextField(L10n.text("本地存储"), text: $name)
                   .font(.body)
               }
               .padding(.horizontal, 16)
@@ -653,17 +653,17 @@ private struct NativeLocalStorageInfoSheet: View {
           .padding(.vertical, 16)
         }
       }
-      .navigationTitle("本地存储")
+      .navigationTitle(L10n.text("本地存储"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
-          Button("关闭") { dismiss() }
+          Button(L10n.text("关闭")) { dismiss() }
             .tint(.primary)
             .disabled(isSaving)
         }
         ToolbarItem(placement: .confirmationAction) {
-          Button("保存") {
+          Button(L10n.text("保存")) {
             Task {
               let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
               guard !trimmed.isEmpty else { return }
@@ -725,7 +725,7 @@ private struct NativeCustomStorageEditSheet: View {
             CinematicPanel(padding: 0) {
               VStack(spacing: 0) {
                 HStack {
-                  Text("存储类型")
+                  Text(L10n.text("存储类型"))
                     .font(.body)
                     .foregroundStyle(.secondary)
                   Spacer()
@@ -737,7 +737,7 @@ private struct NativeCustomStorageEditSheet: View {
                 .frame(minHeight: 52)
                 CinematicFormDivider()
                 VStack(alignment: .leading, spacing: 6) {
-                  Text("显示名称")
+                  Text(L10n.text("显示名称"))
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(.secondary)
                   TextField("输入存储名称", text: $name)
@@ -757,12 +757,12 @@ private struct NativeCustomStorageEditSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
-          Button("取消") { dismiss() }
+          Button(L10n.text("取消")) { dismiss() }
             .tint(.primary)
             .disabled(isSaving)
         }
         ToolbarItem(placement: .confirmationAction) {
-          Button("保存") {
+          Button(L10n.text("保存")) {
             Task {
               let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
               guard !trimmed.isEmpty else { return }
@@ -894,13 +894,13 @@ private struct NativeAlipanAuthSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
-          Button("完成") { dismiss() }
+          Button(L10n.text("完成")) { dismiss() }
             .tint(.primary)
         }
       }
       .alert("重置阿里云盘授权", isPresented: $showsResetConfirm) {
-        Button("重置", role: .destructive) { Task { await resetConfig() } }
-        Button("取消", role: .cancel) {}
+        Button(L10n.text("重置"), role: .destructive) { Task { await resetConfig() } }
+        Button(L10n.text("取消"), role: .cancel) {}
       } message: {
         Text("确认清除「\(storage.name)」已保存的授权凭据吗？")
       }
@@ -1140,13 +1140,13 @@ private struct NativeU115AuthSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
-          Button("完成") { dismiss() }
+          Button(L10n.text("完成")) { dismiss() }
             .tint(.primary)
         }
       }
       .alert("重置 115 网盘授权", isPresented: $showsResetConfirm) {
-        Button("重置", role: .destructive) { Task { await resetConfig() } }
-        Button("取消", role: .cancel) {}
+        Button(L10n.text("重置"), role: .destructive) { Task { await resetConfig() } }
+        Button(L10n.text("取消"), role: .cancel) {}
       } message: {
         Text("确认清除「\(storage.name)」已保存的授权凭据吗？")
       }
@@ -1357,7 +1357,7 @@ private struct NativeRcloneConfigSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
-          Button("取消") { dismiss() }
+          Button(L10n.text("取消")) { dismiss() }
             .tint(.primary)
             .disabled(isSaving)
         }
@@ -1368,7 +1368,7 @@ private struct NativeRcloneConfigSheet: View {
             if isSaving {
               ProgressView().controlSize(.small).tint(.primary)
             } else {
-              Text("保存").fontWeight(.semibold)
+              Text(L10n.text("保存")).fontWeight(.semibold)
             }
           }
           .tint(.primary)
@@ -1376,8 +1376,8 @@ private struct NativeRcloneConfigSheet: View {
         }
       }
       .alert("重置 RClone 配置", isPresented: $showsResetConfirm) {
-        Button("重置", role: .destructive) { Task { await resetConfig() } }
-        Button("取消", role: .cancel) {}
+        Button(L10n.text("重置"), role: .destructive) { Task { await resetConfig() } }
+        Button(L10n.text("取消"), role: .cancel) {}
       } message: {
         Text("确认清空「\(storage.name)」已保存的 RClone 配置吗？")
       }
@@ -1518,7 +1518,7 @@ private struct NativeAlistConfigSheet: View {
                 if loginMode == .username {
                   CinematicFormDivider()
                   VStack(alignment: .leading, spacing: 6) {
-                    Text("用户名")
+                    Text(L10n.text("用户名"))
                       .font(.footnote.weight(.medium))
                       .foregroundStyle(.secondary)
                     TextField("admin", text: $username)
@@ -1531,7 +1531,7 @@ private struct NativeAlistConfigSheet: View {
 
                   CinematicFormDivider()
                   VStack(alignment: .leading, spacing: 6) {
-                    Text("密码")
+                    Text(L10n.text("密码"))
                       .font(.footnote.weight(.medium))
                       .foregroundStyle(.secondary)
                     SecureField("输入密码", text: $password)
@@ -1547,7 +1547,7 @@ private struct NativeAlistConfigSheet: View {
                     Text("访问令牌 Token")
                       .font(.footnote.weight(.medium))
                       .foregroundStyle(.secondary)
-                    SecureField("输入令牌", text: $token)
+                    SecureField(L10n.text("输入令牌"), text: $token)
                       .textInputAutocapitalization(.never)
                       .autocorrectionDisabled()
                       .font(.body)
@@ -1582,7 +1582,7 @@ private struct NativeAlistConfigSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
-          Button("取消") { dismiss() }
+          Button(L10n.text("取消")) { dismiss() }
             .tint(.primary)
             .disabled(isSaving)
         }
@@ -1593,7 +1593,7 @@ private struct NativeAlistConfigSheet: View {
             if isSaving {
               ProgressView().controlSize(.small).tint(.primary)
             } else {
-              Text("保存").fontWeight(.semibold)
+              Text(L10n.text("保存")).fontWeight(.semibold)
             }
           }
           .tint(.primary)
@@ -1601,8 +1601,8 @@ private struct NativeAlistConfigSheet: View {
         }
       }
       .alert("重置 \(storage.displayTypeLabel) 配置", isPresented: $showsResetConfirm) {
-        Button("重置", role: .destructive) { Task { await resetConfig() } }
-        Button("取消", role: .cancel) {}
+        Button(L10n.text("重置"), role: .destructive) { Task { await resetConfig() } }
+        Button(L10n.text("取消"), role: .cancel) {}
       } message: {
         Text("确认清空「\(storage.name)」已保存的连接凭据吗？")
       }
@@ -1784,7 +1784,7 @@ private struct NativeSMBConfigSheet: View {
                 labeledField("用户名", placeholder: "your_username", text: $username)
                 CinematicFormDivider()
                 VStack(alignment: .leading, spacing: 6) {
-                  Text("密码")
+                  Text(L10n.text("密码"))
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(.secondary)
                   SecureField("your_password", text: $password)
@@ -1823,7 +1823,7 @@ private struct NativeSMBConfigSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
-          Button("取消") { dismiss() }
+          Button(L10n.text("取消")) { dismiss() }
             .tint(.primary)
             .disabled(isSaving)
         }
@@ -1834,7 +1834,7 @@ private struct NativeSMBConfigSheet: View {
             if isSaving {
               ProgressView().controlSize(.small).tint(.primary)
             } else {
-              Text("保存").fontWeight(.semibold)
+              Text(L10n.text("保存")).fontWeight(.semibold)
             }
           }
           .tint(.primary)
@@ -1842,8 +1842,8 @@ private struct NativeSMBConfigSheet: View {
         }
       }
       .alert("重置 SMB 配置", isPresented: $showsResetConfirm) {
-        Button("重置", role: .destructive) { Task { await resetConfig() } }
-        Button("取消", role: .cancel) {}
+        Button(L10n.text("重置"), role: .destructive) { Task { await resetConfig() } }
+        Button(L10n.text("取消"), role: .cancel) {}
       } message: {
         Text("确认清空「\(storage.name)」已保存的 SMB 连接配置吗？")
       }

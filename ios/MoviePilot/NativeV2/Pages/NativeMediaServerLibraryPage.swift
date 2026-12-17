@@ -586,7 +586,7 @@ struct NativeMediaServerLibraryPage: View {
           Text("请确认媒体服务器在线并检查连接设置。")
             .font(.caption)
             .foregroundStyle(.secondary)
-          Button("重试") {
+          Button(L10n.text("重试")) {
             applyPreferences()
           }
           .buttonStyle(.borderedProminent)
@@ -605,7 +605,7 @@ struct NativeMediaServerLibraryPage: View {
           Text(hasActiveFilter ? "当前筛选条件下没有匹配内容" : "媒体库暂无内容")
             .font(.headline)
           if hasActiveFilter {
-            Button("清除筛选") {
+            Button(L10n.text("清除筛选")) {
               preferences.genre = ""
               preferences.year = nil
               preferences.played = .all
@@ -699,7 +699,7 @@ struct NativeMediaServerLibraryPage: View {
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(alignment: .topLeading) {
           if item.kind == .boxSet {
-            Text("合集")
+            Text(L10n.text("合集"))
               .font(.caption2.weight(.bold))
               .foregroundStyle(.white)
               .padding(.horizontal, 6)

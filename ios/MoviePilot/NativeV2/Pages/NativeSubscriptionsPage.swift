@@ -233,7 +233,7 @@ struct NativeSubscriptionsPage: View {
       ),
       presenting: pendingDelete
     ) { item in
-      Button("取消订阅", role: .destructive) {
+      Button(L10n.text("取消订阅"), role: .destructive) {
         Task { await deleteSubscribe(item) }
       }
       Button("保留", role: .cancel) {}
@@ -257,7 +257,7 @@ struct NativeSubscriptionsPage: View {
       Image(systemName: "slider.horizontal.3")
     }
     .tint(.primary)
-    .accessibilityLabel("默认订阅规则")
+    .accessibilityLabel(L10n.text("默认订阅规则"))
     .accessibilityIdentifier("native-subscriptions-default-rules")
   }
 
@@ -548,7 +548,7 @@ struct NativeSubscriptionsPage: View {
             }
           }
         }
-        Section("排序方式") {
+        Section(L10n.text("排序方式")) {
           ForEach(SortMode.allCases) { option in
             Button {
               sortMode = option
@@ -565,7 +565,7 @@ struct NativeSubscriptionsPage: View {
         let hasActiveSortOrState = stateFilter != .all || sortMode != .defaultOrder
         filterMenuButtonFace(hasActiveSortOrState: hasActiveSortOrState)
       }
-      .accessibilityLabel("筛选与排序")
+      .accessibilityLabel(L10n.text("筛选与排序"))
       .accessibilityIdentifier("native-subscriptions-filter-menu")
     }
   }
@@ -918,7 +918,7 @@ struct NativeSubscriptionsPage: View {
     Button(role: .destructive) {
       pendingDelete = item
     } label: {
-      Label("取消订阅", systemImage: "trash")
+      Label(L10n.text("取消订阅"), systemImage: "trash")
     }
   }
 
@@ -1147,7 +1147,7 @@ struct NativeSubscriptionsPage: View {
 
           if let onOpenGlobalSearch {
             Button(action: onOpenGlobalSearch) {
-              Label("全局搜索", systemImage: "magnifyingglass")
+              Label(L10n.text("全局搜索"), systemImage: "magnifyingglass")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.primary)
                 .padding(.horizontal, 16)
@@ -1213,7 +1213,7 @@ struct NativeSubscriptionsPage: View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
         Label("暂时无法载入订阅列表", systemImage: "exclamationmark.triangle").font(.headline)
-        Button("重试") { attempt += 1 }
+        Button(L10n.text("重试")) { attempt += 1 }
           .frame(minHeight: 44)
           .accessibilityIdentifier("native-subscriptions-retry")
       }

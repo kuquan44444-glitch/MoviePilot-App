@@ -42,14 +42,14 @@ struct NativeUsersPage: View {
           if isLoading && users.isEmpty {
             VStack(alignment: .leading, spacing: 16) {
               VStack(alignment: .leading, spacing: 7) {
-                Text("管理员")
+                Text(L10n.text("管理员"))
                   .font(.footnote.weight(.medium))
                   .foregroundStyle(.secondary)
                   .padding(.horizontal, 6)
                 NativeCardListSkeletonView(count: 1, style: .groupedIconList)
               }
               VStack(alignment: .leading, spacing: 7) {
-                Text("普通成员")
+                Text(L10n.text("普通成员"))
                   .font(.footnote.weight(.medium))
                   .foregroundStyle(.secondary)
                   .padding(.horizontal, 6)
@@ -134,7 +134,7 @@ struct NativeUsersPage: View {
       Button("删除用户", role: .destructive) {
         Task { await deleteUser(target) }
       }
-      Button("取消", role: .cancel) {}
+      Button(L10n.text("取消"), role: .cancel) {}
     } message: { target in
       Text("确认删除普通用户「\(target.name)」吗？删除后该账号将立即失效。")
     }
@@ -255,7 +255,7 @@ struct NativeUsersPage: View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
         Label("暂时无法载入用户列表", systemImage: "exclamationmark.triangle").font(.headline)
-        Button("重试") { attempt += 1 }
+        Button(L10n.text("重试")) { attempt += 1 }
           .frame(minHeight: 44)
           .accessibilityIdentifier("native-users-retry")
       }
@@ -428,7 +428,7 @@ private struct NativeUserEditorSheet: View {
               CinematicPanel(padding: 0) {
                 VStack(spacing: 0) {
                   HStack(spacing: 12) {
-                    Text("用户名").font(.subheadline).frame(width: 78, alignment: .leading)
+                    Text(L10n.text("用户名")).font(.subheadline).frame(width: 78, alignment: .leading)
                     TextField("必填", text: $name)
                       .font(.subheadline)
                       .multilineTextAlignment(.trailing)
@@ -440,7 +440,7 @@ private struct NativeUserEditorSheet: View {
                   CinematicFormDivider()
                   HStack(spacing: 12) {
                     Text("邮箱").font(.subheadline).frame(width: 78, alignment: .leading)
-                    TextField("可选", text: $email)
+                    TextField(L10n.text("可选"), text: $email)
                       .font(.subheadline)
                       .multilineTextAlignment(.trailing)
                       .textInputAutocapitalization(.never)
@@ -462,7 +462,7 @@ private struct NativeUserEditorSheet: View {
                   if isCreate || !password.isEmpty || !confirmation.isEmpty {
                     CinematicFormDivider()
                     HStack(spacing: 12) {
-                      Text("确认密码").font(.subheadline).frame(width: 78, alignment: .leading)
+                      Text(L10n.text("确认密码")).font(.subheadline).frame(width: 78, alignment: .leading)
                       SecureField("再次输入密码", text: $confirmation)
                         .font(.subheadline).multilineTextAlignment(.trailing)
                         .accessibilityIdentifier("native-user-editor-confirmation")
@@ -508,7 +508,7 @@ private struct NativeUserEditorSheet: View {
                       .padding(.horizontal, 15).padding(.vertical, 10)
                       .accessibilityIdentifier("native-user-editor-active")
                     CinematicFormDivider()
-                    Toggle("超级管理员", isOn: $isSuperuser)
+                    Toggle(L10n.text("超级管理员"), isOn: $isSuperuser)
                       .font(.subheadline)
                       .tint(appearance.accentColor)
                       .padding(.horizontal, 15).padding(.vertical, 10)
@@ -554,7 +554,7 @@ private struct NativeUserEditorSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
-          Button("取消") { dismiss() }
+          Button(L10n.text("取消")) { dismiss() }
             .tint(.primary)
             .disabled(isSubmitting)
             .accessibilityIdentifier("native-user-editor-cancel")
@@ -566,7 +566,7 @@ private struct NativeUserEditorSheet: View {
             if isSubmitting {
               ProgressView().controlSize(.small).tint(.primary)
             } else {
-              Text("保存").fontWeight(.semibold)
+              Text(L10n.text("保存")).fontWeight(.semibold)
             }
           }
           .tint(.primary)
@@ -609,7 +609,7 @@ private struct NativeUserEditorSheet: View {
         .padding(.horizontal, 6)
       CinematicPanel(padding: 0) {
         VStack(spacing: 0) {
-          Toggle("启用" + title, isOn: category)
+          Toggle(L10n.text("启用") + title, isOn: category)
             .padding(.horizontal, 15).padding(.vertical, 10)
             .accessibilityIdentifier("native-user-category-" + key)
           if category.wrappedValue {
@@ -623,8 +623,8 @@ private struct NativeUserEditorSheet: View {
             if features.count > 1 {
               HStack(spacing: 18) {
                 Spacer()
-                Button("全选") { for option in features { featurePermissions[option.key] = true } }
-                Button("清空") { for option in features { featurePermissions[option.key] = false } }
+                Button(L10n.text("全选")) { for option in features { featurePermissions[option.key] = true } }
+                Button(L10n.text("清空")) { for option in features { featurePermissions[option.key] = false } }
               }.padding(.horizontal, 15).frame(minHeight: 44)
             }
           }

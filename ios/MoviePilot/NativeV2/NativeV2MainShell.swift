@@ -382,7 +382,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
                 Image(systemName: "xmark")
               }
               .tint(.primary)
-              .accessibilityLabel("关闭")
+              .accessibilityLabel(L10n.text("关闭"))
               .accessibilityIdentifier("native-messages-sheet-close")
             }
           }
@@ -410,7 +410,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
                 Image(systemName: "xmark")
               }
               .tint(.primary)
-              .accessibilityLabel("关闭")
+              .accessibilityLabel(L10n.text("关闭"))
               .accessibilityIdentifier("native-agent-sheet-close")
             }
           }
@@ -1276,7 +1276,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
           Image(systemName: "bell")
         }
         .tint(.primary)
-        .accessibilityLabel("消息中心")
+        .accessibilityLabel(L10n.text("消息中心"))
         .accessibilityIdentifier("native-dashboard-messages-btn")
       }
     }

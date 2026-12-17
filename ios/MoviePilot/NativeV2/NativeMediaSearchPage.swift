@@ -1,4 +1,5 @@
 import Foundation
+import MoviePilotCore
 import MoviePilotAPI
 import MoviePilotSession
 import SwiftUI
@@ -544,7 +545,7 @@ struct NativeMediaSearchPage: View {
       .modifier(NativeSoftTopScrollEdge())
       .accessibilityIdentifier("native-media-search-scroll")
     }
-    .navigationTitle("搜索")
+    .navigationTitle(L10n.text("搜索"))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
     .task(id: sourceLoadAttempt) { await loadSources() }
@@ -768,7 +769,7 @@ struct NativeMediaSearchPage: View {
         }
         .buttonStyle(.plain)
         .disabled(trimmedQuery.isEmpty)
-        .accessibilityLabel("搜索")
+        .accessibilityLabel(L10n.text("搜索"))
         .accessibilityIdentifier("native-media-search-submit")
       }
       .padding(.leading, 14)
@@ -1067,7 +1068,7 @@ struct NativeMediaSearchPage: View {
       }
     } header: {
       HStack {
-        Text("我的媒体库")
+        Text(L10n.text("我的媒体库"))
           .font(.headline)
           .accessibilityAddTraits(.isHeader)
         Spacer()
@@ -1354,7 +1355,7 @@ struct NativeMediaSearchPage: View {
             clearAllRecentQueries()
           }
         } label: {
-          Text("清空")
+          Text(L10n.text("清空"))
             .font(.caption.weight(.medium))
             .foregroundStyle(.secondary)
             .frame(minWidth: 44, minHeight: 44, alignment: .trailing)
@@ -1927,7 +1928,7 @@ private struct NativeLibraryEpisodesSheet: View {
             Image(systemName: "xmark")
           }
           .tint(.primary)
-          .accessibilityLabel("关闭")
+          .accessibilityLabel(L10n.text("关闭"))
         }
       }
     }
@@ -2068,7 +2069,7 @@ struct NativeMediaCollectionDetailPage: View {
                   .foregroundStyle(.secondary)
                 Text("暂时无法载入合集详情")
                   .font(.headline)
-                Button("重试") {
+                Button(L10n.text("重试")) {
                   Task { await loadPage(1, replace: true) }
                 }
                 .buttonStyle(.borderedProminent)
@@ -2168,7 +2169,7 @@ struct NativeMediaCollectionDetailPage: View {
             .accessibilityIdentifier("native-collection-detail-title")
 
           HStack(spacing: 8) {
-            Text("合集")
+            Text(L10n.text("合集"))
               .font(.caption2.weight(.semibold))
               .foregroundStyle(NativeAppearanceStore.shared.accentColor)
               .padding(.horizontal, 7)

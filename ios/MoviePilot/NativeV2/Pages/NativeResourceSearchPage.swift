@@ -194,7 +194,7 @@ struct NativeResourceSearchPage: View {
                 ? "arrow.up.arrow.down.circle" : "arrow.up.arrow.down.circle.fill")
           }
           .tint(.primary)
-          .accessibilityLabel("排序方式")
+          .accessibilityLabel(L10n.text("排序方式"))
           .accessibilityIdentifier("native-resource-search-sort-menu")
         }
       }
@@ -381,9 +381,9 @@ struct NativeResourceSearchPage: View {
               siteScope = .systemDefault
             } label: {
               if siteScope == .systemDefault {
-                Label("默认（系统设置）", systemImage: "checkmark")
+                Label(L10n.text("默认（系统设置）"), systemImage: "checkmark")
               } else {
-                Text("默认（系统设置）")
+                Text(L10n.text("默认（系统设置）"))
               }
             }
             Button {
@@ -826,7 +826,7 @@ struct NativeResourceSearchPage: View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
         Label("暂时无法检索站点资源", systemImage: "exclamationmark.triangle").font(.headline)
-        Button("重试") { attempt += 1 }.frame(minHeight: 44)
+        Button(L10n.text("重试")) { attempt += 1 }.frame(minHeight: 44)
           .accessibilityIdentifier("native-resource-retry")
       }
       .frame(maxWidth: .infinity, alignment: .leading)
@@ -1083,12 +1083,12 @@ private struct NativeResourceAllFiltersSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
-          Button("重置") { filter.clearAll() }
+          Button(L10n.text("重置")) { filter.clearAll() }
             .tint(.primary)
             .disabled(filter.activeCount == 0)
         }
         ToolbarItem(placement: .topBarTrailing) {
-          Button("完成") { dismiss() }
+          Button(L10n.text("完成")) { dismiss() }
             .fontWeight(.semibold)
             .tint(.primary)
         }
@@ -1340,7 +1340,7 @@ private struct NativeDownloadConfirmSheet: View {
               CinematicPanel(padding: 0) {
                 VStack(spacing: 0) {
                   HStack(spacing: 12) {
-                    Label("下载器", systemImage: "arrow.down.circle")
+                    Label(L10n.text("下载器"), systemImage: "arrow.down.circle")
                       .font(.subheadline)
                       .foregroundStyle(.primary)
                       .lineLimit(1)
@@ -1395,9 +1395,9 @@ private struct NativeDownloadConfirmSheet: View {
                         selectedPath = ""
                       } label: {
                         if selectedPath.isEmpty {
-                          Label("自动匹配", systemImage: "checkmark")
+                          Label(L10n.text("自动匹配"), systemImage: "checkmark")
                         } else {
-                          Text("自动匹配")
+                          Text(L10n.text("自动匹配"))
                         }
                       }
                       ForEach(paths) { option in
@@ -1484,7 +1484,7 @@ private struct NativeDownloadConfirmSheet: View {
             Image(systemName: "xmark")
           }
           .tint(.primary)
-          .accessibilityLabel("关闭")
+          .accessibilityLabel(L10n.text("关闭"))
           .accessibilityIdentifier("native-download-confirm-cancel")
         }
       }

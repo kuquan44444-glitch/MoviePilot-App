@@ -126,7 +126,7 @@ struct NativeExplorePage: View {
       .modifier(NativeSoftTopScrollEdge())
       .accessibilityIdentifier("native-explore-scroll")
     }
-    .navigationTitle("探索")
+    .navigationTitle(L10n.text("探索"))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
     .onAppear {
@@ -492,13 +492,13 @@ struct NativeExplorePage: View {
             contextDetailZoomSourceID = zoomSourceID
             contextDetailIdentity = item.identity
           } label: {
-            Label("查看详情", systemImage: "info.circle")
+            Label(L10n.text("查看详情"), systemImage: "info.circle")
           }
           if session.user.allows(.init(category: .search)) && policyStore.isResourceSearchEnabled {
             Button {
               contextResourceItem = item
             } label: {
-              Label("搜索资源", systemImage: "magnifyingglass")
+              Label(L10n.text("搜索资源"), systemImage: "magnifyingglass")
             }
           }
         }
@@ -532,7 +532,7 @@ struct NativeExplorePage: View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
         Label("暂时无法载入探索结果", systemImage: "exclamationmark.triangle").font(.headline)
-        Button("重试") { reloadToken += 1 }
+        Button(L10n.text("重试")) { reloadToken += 1 }
           .frame(minHeight: 44)
           .accessibilityIdentifier("native-explore-retry")
       }
@@ -1246,11 +1246,11 @@ private struct NativeExploreSourcesSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
-          Button("取消") { dismiss() }
+          Button(L10n.text("取消")) { dismiss() }
             .tint(.primary)
         }
         ToolbarItem(placement: .topBarTrailing) {
-          Button("保存") {
+          Button(L10n.text("保存")) {
             let final = items.contains(where: \.enabled) ? items : initialItems
             onSave(final)
             dismiss()

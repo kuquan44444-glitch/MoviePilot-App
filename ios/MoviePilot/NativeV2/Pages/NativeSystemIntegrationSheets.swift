@@ -144,7 +144,7 @@ struct NativeNotificationSettingsSheet: View {
                   Button {
                     Task { await sendTest() }
                   } label: {
-                    Text("发送测试通知")
+                    Text(L10n.text("发送测试通知"))
                       .font(.subheadline.weight(.semibold))
                       .foregroundStyle(.primary)
                       .frame(maxWidth: .infinity, minHeight: 44)
@@ -188,7 +188,7 @@ struct NativeNotificationSettingsSheet: View {
             Image(systemName: "xmark")
           }
           .tint(.primary)
-          .accessibilityLabel("关闭")
+          .accessibilityLabel(L10n.text("关闭"))
           .accessibilityIdentifier("native-notification-settings-close")
         }
       }
@@ -413,7 +413,7 @@ struct NativeWidgetSettingsSheet: View {
                     Button {
                       Task { await rename(profile) }
                     } label: {
-                      Text("保存名称")
+                      Text(L10n.text("保存名称"))
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.primary)
                         .frame(maxWidth: .infinity, minHeight: 44)
@@ -453,7 +453,7 @@ struct NativeWidgetSettingsSheet: View {
               CinematicPanel(padding: 16) {
                 VStack(spacing: 10) {
                   Text("暂时无法读取小组件配置").font(.headline)
-                  Button("重试") { Task { await load() } }
+                  Button(L10n.text("重试")) { Task { await load() } }
                 }
                 .frame(maxWidth: .infinity, minHeight: 120)
               }
@@ -466,7 +466,7 @@ struct NativeWidgetSettingsSheet: View {
         }
         .accessibilityIdentifier("native-widget-settings-scroll")
       }
-      .navigationTitle("桌面小组件")
+      .navigationTitle(L10n.text("桌面小组件"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -477,7 +477,7 @@ struct NativeWidgetSettingsSheet: View {
             Image(systemName: "xmark")
           }
           .tint(.primary)
-          .accessibilityLabel("关闭")
+          .accessibilityLabel(L10n.text("关闭"))
           .accessibilityIdentifier("native-widget-settings-close")
         }
       }
@@ -637,21 +637,21 @@ struct NativePasskeySettingsSheet: View {
       }
       .navigationTitle(L10n.text("通行密钥"))
       .navigationBarTitleDisplayMode(.inline)
-      .toolbar { ToolbarItem(placement: .cancellationAction) { Button("完成") { dismiss() } } }
+      .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L10n.text("完成")) { dismiss() } } }
       .task { await reload() }
       .onDisappear { operation?.cancel(); password = "" }
       .alert("启用当前地址", isPresented: $confirmingInstance) {
-        Button("取消", role: .cancel) {}
-        Button("启用") { confirmInstance() }
+        Button(L10n.text("取消"), role: .cancel) {}
+        Button(L10n.text("启用")) { confirmInstance() }
       } message: {
         Text("确认允许通过以下地址使用通行密钥登录当前实例：\n\(session.instance.address.url.absoluteString)")
       }
-      .alert("删除通行密钥", isPresented: Binding(
+      .alert(L10n.text("删除通行密钥"), isPresented: Binding(
         get: { deleting != nil }, set: { if !$0 { deleting = nil; password = "" } }
       )) {
         SecureField(L10n.text("登录密码"), text: $password)
-        Button("取消", role: .cancel) { deleting = nil; password = "" }
-        Button("删除", role: .destructive) { deleteSelected() }
+        Button(L10n.text("取消"), role: .cancel) { deleting = nil; password = "" }
+        Button(L10n.text("删除"), role: .destructive) { deleteSelected() }
       } message: { Text(L10n.text("确认后仅删除当前实例中的记录，系统密码管理器中的密钥可另行移除。")) }
     }
     .nativeGlassSheet()

@@ -744,7 +744,7 @@ struct NativeSubscribeCommunityPage: View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
         Label(L10n.text("暂时无法载入订阅广场"), systemImage: "exclamationmark.triangle").font(.headline)
-        Button("重试") { reloadToken += 1 }
+        Button(L10n.text("重试")) { reloadToken += 1 }
           .frame(minHeight: 44)
           .accessibilityIdentifier("native-community-retry")
       }

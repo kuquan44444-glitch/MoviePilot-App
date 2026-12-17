@@ -59,7 +59,7 @@ struct PlaybackInfoView: View {
           }
           VStack(spacing: 8 * unit) {
             HStack {
-              Text("播放信息").font(.system(size: 16 * unit, weight: .bold))
+              Text(L10n.text("播放信息")).font(.system(size: 16 * unit, weight: .bold))
               Spacer()
               if let dismiss {
                 Button(action: dismiss) {
@@ -336,7 +336,7 @@ struct PlaybackInfoPreferencesPage: View {
       ScrollView {
         VStack(alignment: .leading, spacing: 16) {
           Picker("预览", selection: $splash) {
-            Text("播放信息").tag(false)
+            Text(L10n.text("播放信息")).tag(false)
             Text("开播徽章").tag(true)
           }.pickerStyle(.segmented)
           PlaybackInfoView(info: sample, options: options, splash: splash, preview: true)
@@ -384,7 +384,7 @@ struct PlaybackInfoPreferencesPage: View {
               if options.enabled("highlight") {
                 choice("高亮时长", "highlightMs", ["1 秒", "0.5 秒", "2 秒"])
               }
-              Button("恢复默认") { stored = "" }.frame(minHeight: 44).accessibilityIdentifier(
+              Button(L10n.text("恢复默认")) { stored = "" }.frame(minHeight: 44).accessibilityIdentifier(
                 "info-reset")
             }
           }

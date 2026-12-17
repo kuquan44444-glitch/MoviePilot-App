@@ -629,7 +629,7 @@ struct NativeAgentPetPickerSheet: View {
                 HStack(spacing: 4) {
                   Image(systemName: "arrow.clockwise")
                     .font(.caption2.weight(.semibold))
-                  Text("刷新")
+                  Text(L10n.text("刷新"))
                     .font(.caption.weight(.medium))
                 }
                 .foregroundStyle(.primary.opacity(0.86))
@@ -699,7 +699,7 @@ struct NativeAgentPetPickerSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
-          Button("取消") {
+          Button(L10n.text("取消")) {
             dismiss()
           }
           .tint(.primary)

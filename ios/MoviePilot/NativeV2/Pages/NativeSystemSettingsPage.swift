@@ -167,7 +167,7 @@ private struct NativeSystemEnvSettingsView: View {
             if isSaving {
               ProgressView().tint(.primary)
             } else {
-              Text("保存").fontWeight(.semibold)
+              Text(L10n.text("保存")).fontWeight(.semibold)
             }
           }
           .tint(.primary)
@@ -467,7 +467,7 @@ private struct NativeSystemEnvSettingsView: View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
         Label("暂时无法读取系统设置", systemImage: "exclamationmark.triangle").font(.headline)
-        Button("重试") { attempt += 1 }
+        Button(L10n.text("重试")) { attempt += 1 }
           .frame(minHeight: 44)
           .accessibilityIdentifier("native-settings-retry")
       }
@@ -977,12 +977,12 @@ struct NativeServerUpdateSheet: View {
         }
         .scrollIndicators(.hidden)
       }
-      .navigationTitle("服务器更新")
+      .navigationTitle(L10n.text("服务器更新"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .topBarTrailing) {
-          Button("完成") { dismiss() }
+          Button(L10n.text("完成")) { dismiss() }
             .tint(.primary)
         }
       }
@@ -994,7 +994,7 @@ struct NativeServerUpdateSheet: View {
       }
       .onDisappear { pollTask?.cancel() }
       .alert("确认安装更新？", isPresented: installAlertBinding) {
-        Button("取消", role: .cancel) { confirmTarget = nil }
+        Button(L10n.text("取消"), role: .cancel) { confirmTarget = nil }
         Button("重启并安装", role: .destructive) {
           if let target = confirmTarget {
             Task { await install(target) }
@@ -1033,12 +1033,12 @@ struct NativeServerUpdateSheet: View {
         VStack(alignment: .leading, spacing: 12) {
           HStack(spacing: 8) {
             Circle().fill(NativeTheme.success).frame(width: 8, height: 8)
-            Text("MoviePilot 服务器").font(.subheadline.weight(.medium))
+            Text(L10n.text("MoviePilot 服务器")).font(.subheadline.weight(.medium))
             Spacer(minLength: 0)
           }
           HStack(spacing: 8) {
             ProgressView()
-            Text("正在读取服务端更新状态…").font(.footnote).foregroundStyle(.secondary)
+            Text(L10n.text("正在读取服务端更新状态…")).font(.footnote).foregroundStyle(.secondary)
           }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -1052,7 +1052,7 @@ struct NativeServerUpdateSheet: View {
         VStack(alignment: .leading, spacing: 14) {
           HStack(spacing: 8) {
             Circle().fill(stateColor(plan.state)).frame(width: 8, height: 8)
-            Text("MoviePilot 服务器").font(.subheadline.weight(.medium))
+            Text(L10n.text("MoviePilot 服务器")).font(.subheadline.weight(.medium))
             Spacer(minLength: 0)
             statusBadge(plan.state)
           }
@@ -1163,7 +1163,7 @@ struct NativeServerUpdateSheet: View {
         VStack(alignment: .leading, spacing: 12) {
           HStack(spacing: 8) {
             Circle().fill(NativeTheme.danger).frame(width: 8, height: 8)
-            Text("MoviePilot 服务器").font(.subheadline.weight(.medium))
+            Text(L10n.text("MoviePilot 服务器")).font(.subheadline.weight(.medium))
             Spacer(minLength: 0)
             statusBadge("failed")
           }

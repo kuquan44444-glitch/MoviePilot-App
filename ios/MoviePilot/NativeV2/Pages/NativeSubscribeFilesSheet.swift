@@ -219,7 +219,7 @@ struct NativeSubscribeFilesSheet: View {
             Image(systemName: "xmark")
           }
           .tint(.primary)
-          .accessibilityLabel("关闭")
+          .accessibilityLabel(L10n.text("关闭"))
           .accessibilityIdentifier("native-subscribe-files-close")
         }
         ToolbarItem(placement: .principal) {
@@ -1245,7 +1245,7 @@ struct NativeSubscribeFilesSheet: View {
               } else {
                 Image(systemName: "play.fill").font(.caption2.weight(.bold))
               }
-              Text("立即播放").font(.caption.weight(.semibold))
+              Text(L10n.text("立即播放")).font(.caption.weight(.semibold))
             }
             .foregroundStyle(.white)
             .padding(.horizontal, 12)
@@ -1340,7 +1340,7 @@ struct NativeSubscribeFilesSheet: View {
         Label("暂时无法读取订阅文件详情", systemImage: "exclamationmark.triangle")
           .font(.headline)
           .foregroundStyle(heroPrimaryTextColor)
-        Button("重试") {
+        Button(L10n.text("重试")) {
           Task { await load(force: true) }
         }
         .frame(minHeight: 44)

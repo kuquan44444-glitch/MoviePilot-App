@@ -727,7 +727,7 @@ struct NativeMediaDetailPage: View {
       ),
       presenting: pendingCancelSeason
     ) { target in
-      Button("取消订阅", role: .destructive) {
+      Button(L10n.text("取消订阅"), role: .destructive) {
         Task { await performUnsubscribe(season: target.season) }
       }
       Button("保留", role: .cancel) {}
@@ -1148,7 +1148,7 @@ struct NativeMediaDetailPage: View {
                         } ?? "确认取消《\(detail.title ?? "该剧集")》的订阅吗？"
                       )
                     } label: {
-                      Label("取消订阅", systemImage: "trash")
+                      Label(L10n.text("取消订阅"), systemImage: "trash")
                     }
                   }
                 }
@@ -1200,7 +1200,7 @@ struct NativeMediaDetailPage: View {
                         season: nil,
                         message: "确认取消《\(detail.title ?? "该作品")》的订阅吗？")
                     } label: {
-                      Label("取消订阅", systemImage: "trash")
+                      Label(L10n.text("取消订阅"), systemImage: "trash")
                     }
                   }
                 }
@@ -1420,7 +1420,7 @@ struct NativeMediaDetailPage: View {
     {
       VStack(alignment: .leading, spacing: 8) {
         HStack(alignment: .firstTextBaseline) {
-          Text("剧情简介")
+          Text(L10n.text("剧情简介"))
             .font(.headline.weight(.bold))
             .accessibilityAddTraits(.isHeader)
           Spacer(minLength: 8)
@@ -1455,7 +1455,7 @@ struct NativeMediaDetailPage: View {
       repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: columnCount)
     return VStack(alignment: .leading, spacing: 14) {
       HStack {
-        Text("剧集分季")
+        Text(L10n.text("剧集分季"))
           .font(.title3.weight(.bold))
           .accessibilityAddTraits(.isHeader)
         Spacer()
@@ -1631,7 +1631,7 @@ struct NativeMediaDetailPage: View {
   private func castSection(_ people: [MediaPersonSummary]) -> some View {
     let detailSource = detail?.mediaSource ?? identity.source
     return VStack(alignment: .leading, spacing: 14) {
-      Text("演职员")
+      Text(L10n.text("演职员"))
         .font(.title3.weight(.bold))
         .accessibilityAddTraits(.isHeader)
       ScrollView(.horizontal) {
@@ -1813,7 +1813,7 @@ struct NativeMediaDetailPage: View {
       VStack(alignment: .leading, spacing: 12) {
         Label("暂时无法载入作品详情", systemImage: "exclamationmark.triangle")
           .font(.headline)
-        Button("重新载入") { attempt += 1 }
+        Button(L10n.text("重新载入")) { attempt += 1 }
           .frame(minHeight: 44)
           .accessibilityIdentifier("native-media-detail-retry")
       }
@@ -2673,8 +2673,8 @@ struct NativeMediaSeasonDetailPage: View {
       )
       .nativeAdaptiveSheetSizing()
     }
-    .alert("取消订阅", isPresented: $showUnsubscribeConfirm) {
-      Button("取消订阅", role: .destructive) {
+    .alert(L10n.text("取消订阅"), isPresented: $showUnsubscribeConfirm) {
+      Button(L10n.text("取消订阅"), role: .destructive) {
         Task { await unsubscribeSeason() }
       }
       Button("保留", role: .cancel) {}
@@ -2884,7 +2884,7 @@ struct NativeMediaSeasonDetailPage: View {
                   Button(role: .destructive) {
                     showUnsubscribeConfirm = true
                   } label: {
-                    Label("取消订阅", systemImage: "trash")
+                    Label(L10n.text("取消订阅"), systemImage: "trash")
                   }
                 }
               }
@@ -2953,7 +2953,7 @@ struct NativeMediaSeasonDetailPage: View {
     if let overview = rawOverview {
       CinematicPanel {
         VStack(alignment: .leading, spacing: 10) {
-          Text("本季简介")
+          Text(L10n.text("本季简介"))
             .font(.headline)
             .accessibilityAddTraits(.isHeader)
           Text(overview)
@@ -2980,7 +2980,7 @@ struct NativeMediaSeasonDetailPage: View {
   private func episodesSection(columnCount: Int) -> some View {
     VStack(alignment: .leading, spacing: 14) {
       HStack {
-        Text("本季剧集")
+        Text(L10n.text("本季剧集"))
           .font(.title3.weight(.bold))
           .accessibilityAddTraits(.isHeader)
         Spacer()
@@ -3006,7 +3006,7 @@ struct NativeMediaSeasonDetailPage: View {
           VStack(alignment: .leading, spacing: 10) {
             Label("暂时无法载入本季分集信息", systemImage: "exclamationmark.triangle")
               .font(.headline)
-            Button("重试") { reloadToken += 1 }
+            Button(L10n.text("重试")) { reloadToken += 1 }
               .frame(minHeight: 44)
           }
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -3017,7 +3017,7 @@ struct NativeMediaSeasonDetailPage: View {
             Image(systemName: "film.stack")
               .font(.title2)
               .foregroundStyle(.secondary)
-            Text("暂无本季分集明细")
+            Text(L10n.text("暂无本季分集明细"))
               .font(.headline)
             Text("数据源尚未提供该季的分集列表。")
               .font(.footnote)
@@ -3947,7 +3947,7 @@ struct NativePersonDetailPage: View {
             VStack(alignment: .leading, spacing: 24) {
               CinematicPanel(padding: 18) {
                 VStack(alignment: .leading, spacing: 10) {
-                  Text("人物简介").font(.headline).accessibilityAddTraits(.isHeader)
+                  Text(L10n.text("人物简介")).font(.headline).accessibilityAddTraits(.isHeader)
                   NativeSkeletonBlock(height: 13, cornerRadius: 5)
                   NativeSkeletonBlock(height: 13, cornerRadius: 5)
                   NativeSkeletonBlock(width: 210, height: 13, cornerRadius: 5)
@@ -3975,7 +3975,7 @@ struct NativePersonDetailPage: View {
             {
               CinematicPanel {
                 VStack(alignment: .leading, spacing: 10) {
-                  Text("人物简介").font(.headline).accessibilityAddTraits(.isHeader)
+                  Text(L10n.text("人物简介")).font(.headline).accessibilityAddTraits(.isHeader)
                   Text(bio)
                     .font(.body)
                     .lineSpacing(5)
@@ -4031,7 +4031,7 @@ struct NativePersonDetailPage: View {
                 VStack(alignment: .leading, spacing: 10) {
                   Label("暂时无法载入人物资料", systemImage: "exclamationmark.triangle")
                     .font(.headline)
-                  Button("重新载入") { attempt += 1 }
+                  Button(L10n.text("重新载入")) { attempt += 1 }
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("native-person-detail-retry")
                 }

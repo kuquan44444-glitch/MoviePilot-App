@@ -277,7 +277,7 @@ struct NativeDiagnosticsToolsPage: View {
         if isSavingWords {
           ProgressView().controlSize(.small)
         } else {
-          Text("保存").fontWeight(.semibold)
+          Text(L10n.text("保存")).fontWeight(.semibold)
         }
       }
       .disabled(isSavingWords || isLoadingWords)
@@ -518,7 +518,7 @@ struct NativeDiagnosticsToolsPage: View {
                   } else {
                     Image(systemName: "bolt.horizontal.fill").font(.caption2)
                   }
-                  Text("测速").font(.caption.weight(.semibold))
+                  Text(L10n.text("测速")).font(.caption.weight(.semibold))
                 }
                 .foregroundStyle(NativeTheme.chipText)
                 .padding(.horizontal, 12)
@@ -639,7 +639,7 @@ struct NativeDiagnosticsToolsPage: View {
               }
             } label: {
               HStack(spacing: 10) {
-                Text("识别数据源")
+                Text(L10n.text("识别数据源"))
                   .font(.body)
                   .foregroundStyle(.primary)
                 Spacer(minLength: 8)
@@ -1326,10 +1326,10 @@ struct NativeDiagnosticsToolsPage: View {
                   NativeAdaptiveBadge("≥ \(rule.minFileSizeMB) MB", tint: NativeTheme.brand)
                 }
                 Spacer()
-                Button("编辑") { editingEpisodeRule = rule }
+                Button(L10n.text("编辑")) { editingEpisodeRule = rule }
                   .font(.caption.weight(.semibold))
                   .foregroundStyle(appearance.accentColor)
-                Button("删除", role: .destructive) {
+                Button(L10n.text("删除"), role: .destructive) {
                   episodeRules.removeAll { $0.id == rule.id }
                 }
                 .font(.caption.weight(.semibold))
@@ -2146,11 +2146,11 @@ private struct NativeEpisodeRuleEditorSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
-          Button("取消") { dismiss() }
+          Button(L10n.text("取消")) { dismiss() }
             .tint(.primary)
         }
         ToolbarItem(placement: .topBarTrailing) {
-          Button("确定") {
+          Button(L10n.text("确定")) {
             onSave(rule)
             dismiss()
           }

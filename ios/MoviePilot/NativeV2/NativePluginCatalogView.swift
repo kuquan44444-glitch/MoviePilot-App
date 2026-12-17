@@ -72,7 +72,7 @@ struct NativePluginCatalogView: View {
         NavigationLink {
           NativePluginMarketPage(session: session)
         } label: {
-          Label("插件市场", systemImage: "bag.fill")
+          Label(L10n.text("插件市场"), systemImage: "bag.fill")
         }
         .tint(.primary)
         .accessibilityIdentifier("native-plugin-market-open")

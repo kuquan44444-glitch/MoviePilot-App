@@ -356,7 +356,7 @@ struct NativeDashboardPage: View {
             Image(systemName: "bell")
           }
           .tint(.primary)
-          .accessibilityLabel("消息中心")
+          .accessibilityLabel(L10n.text("消息中心"))
           .accessibilityIdentifier("native-dashboard-messages-btn")
         }
       }
@@ -639,7 +639,7 @@ struct NativeDashboardPage: View {
           VStack(alignment: .leading, spacing: 5) {
             Text(Self.storageSize(value.usedStorage) + " / " + Self.storageSize(value.totalStorage))
               .font(.headline.monospacedDigit())
-            Text("已用 / 总容量").font(.caption).foregroundStyle(.secondary)
+            Text(L10n.text("已用 / 总容量")).font(.caption).foregroundStyle(.secondary)
             Text("剩余 \(Self.storageSize(max(0, value.totalStorage - value.usedStorage)))")
               .font(.caption.weight(.medium)).foregroundStyle(NativeTheme.success)
           }
@@ -1092,7 +1092,7 @@ struct NativeDashboardPage: View {
           .font(.caption)
           .foregroundStyle(.secondary)
         Button(action: refresh) {
-          Label("重新载入", systemImage: "arrow.clockwise").frame(minHeight: 38)
+          Label(L10n.text("重新载入"), systemImage: "arrow.clockwise").frame(minHeight: 38)
         }
         .buttonStyle(.borderless)
         .disabled(loading)
@@ -2425,11 +2425,11 @@ private struct NativeDashboardWidgetsSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
-          Button("取消") { dismiss() }
+          Button(L10n.text("取消")) { dismiss() }
             .tint(.primary)
         }
         ToolbarItem(placement: .topBarTrailing) {
-          Button("保存") {
+          Button(L10n.text("保存")) {
             onSave(
               Self.mergePreservingHidden(
                 editedVisible: items, initialItems: initialItems, hiddenIDs: hiddenIDs))

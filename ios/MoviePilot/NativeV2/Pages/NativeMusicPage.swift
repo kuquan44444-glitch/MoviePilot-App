@@ -43,7 +43,7 @@ struct NativeMusicPage: View {
       .modifier(NativeSoftTopScrollEdge())
       .accessibilityIdentifier("native-music-scroll")
     }
-    .navigationTitle("音乐探索")
+    .navigationTitle(L10n.text("音乐探索"))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
     .searchable(text: $searchText, prompt: "筛选专辑或艺人名称")
@@ -226,7 +226,7 @@ struct NativeMusicExploreSection: View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
         Label("暂时无法载入音乐榜单", systemImage: "exclamationmark.triangle").font(.headline)
-        Button("重试") { localReloadToken += 1 }
+        Button(L10n.text("重试")) { localReloadToken += 1 }
           .frame(minHeight: 44)
           .accessibilityIdentifier("native-music-retry")
       }
@@ -328,7 +328,7 @@ struct NativeMusicAlbumDetailPage: View {
           }
           if isLoading && detail == nil {
             VStack(alignment: .leading, spacing: 10) {
-              Text("曲目列表").font(.headline).accessibilityAddTraits(.isHeader)
+              Text(L10n.text("曲目列表")).font(.headline).accessibilityAddTraits(.isHeader)
               NativeCardListSkeletonView(count: 6, style: .trackList)
             }
             .transition(.opacity)
@@ -336,7 +336,7 @@ struct NativeMusicAlbumDetailPage: View {
             if let overview = resolvedOverview, !overview.isEmpty {
               CinematicPanel {
                 VStack(alignment: .leading, spacing: 8) {
-                  Text("简介").font(.headline)
+                  Text(L10n.text("简介")).font(.headline)
                   Text(overview)
                     .font(.subheadline)
                     .foregroundStyle(.primary.opacity(0.82))
@@ -363,7 +363,7 @@ struct NativeMusicAlbumDetailPage: View {
     .nativeTopNavigationBar()
     .task { await load() }
     .alert("取消音乐订阅", isPresented: $showsCancelConfirm) {
-      Button("取消订阅", role: .destructive) { Task { await cancelSubscribe() } }
+      Button(L10n.text("取消订阅"), role: .destructive) { Task { await cancelSubscribe() } }
       Button("保留", role: .cancel) {}
     } message: {
       Text("确认取消订阅专辑「\(resolvedTitle)」吗？")
@@ -525,7 +525,7 @@ struct NativeMusicAlbumDetailPage: View {
       )
     }
     return VStack(alignment: .leading, spacing: 10) {
-      Text("曲目列表").font(.headline).accessibilityAddTraits(.isHeader)
+      Text(L10n.text("曲目列表")).font(.headline).accessibilityAddTraits(.isHeader)
       CinematicPanel(padding: 0) {
         VStack(spacing: 0) {
           ForEach(Array(tracks.enumerated()), id: \.offset) { index, track in
@@ -776,7 +776,7 @@ struct NativeMusicArtistDetailPage: View {
             VStack(alignment: .leading, spacing: 18) {
               CinematicPanel {
                 VStack(alignment: .leading, spacing: 8) {
-                  Text("艺人简介").font(.headline)
+                  Text(L10n.text("艺人简介")).font(.headline)
                   NativeSkeletonBlock(height: 13, cornerRadius: 5)
                   NativeSkeletonBlock(height: 13, cornerRadius: 5)
                   NativeSkeletonBlock(width: 196, height: 13, cornerRadius: 5)
@@ -802,7 +802,7 @@ struct NativeMusicArtistDetailPage: View {
             if let overview = artist?.overview, !overview.isEmpty {
               CinematicPanel {
                 VStack(alignment: .leading, spacing: 8) {
-                  Text("艺人简介").font(.headline)
+                  Text(L10n.text("艺人简介")).font(.headline)
                   Text(overview).font(.subheadline).foregroundStyle(.primary.opacity(0.82))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

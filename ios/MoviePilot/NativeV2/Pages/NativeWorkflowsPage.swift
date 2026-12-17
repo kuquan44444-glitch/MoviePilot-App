@@ -82,7 +82,7 @@ struct NativeWorkflowsPage: View {
           Image(systemName: "square.stack.3d.up")
         }
         .tint(.primary)
-        .accessibilityLabel("社区分享")
+        .accessibilityLabel(L10n.text("社区分享"))
         .accessibilityIdentifier("native-workflows-switch-mode")
 
         Button {
@@ -128,10 +128,10 @@ struct NativeWorkflowsPage: View {
       ),
       presenting: pendingReset
     ) { workflow in
-      Button("确认重置", role: .destructive) {
+      Button(L10n.text("确认重置"), role: .destructive) {
         Task { await performAction(workflow, action: "reset", label: "已重置工作流状态。") }
       }
-      Button("取消", role: .cancel) {}
+      Button(L10n.text("取消"), role: .cancel) {}
     } message: { workflow in
       Text("确认重置「\(workflow.name)」的执行状态与上下文吗？")
     }
@@ -143,10 +143,10 @@ struct NativeWorkflowsPage: View {
       ),
       presenting: pendingDelete
     ) { workflow in
-      Button("确认删除", role: .destructive) {
+      Button(L10n.text("确认删除"), role: .destructive) {
         Task { await deleteWorkflow(workflow) }
       }
-      Button("取消", role: .cancel) {}
+      Button(L10n.text("取消"), role: .cancel) {}
     } message: { workflow in
       Text("确认删除工作流「\(workflow.name)」吗？删除后无法恢复。")
     }
@@ -345,7 +345,7 @@ struct NativeWorkflowsPage: View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
         Label("暂时无法载入工作流", systemImage: "exclamationmark.triangle").font(.headline)
-        Button("重试") { attempt += 1 }.frame(minHeight: 44)
+        Button(L10n.text("重试")) { attempt += 1 }.frame(minHeight: 44)
           .accessibilityIdentifier("native-workflows-retry")
       }
       .frame(maxWidth: .infinity, alignment: .leading)
@@ -490,7 +490,7 @@ private struct NativeWorkflowEditorSheet: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityIdentifier("native-workflow-editor-error")
                   if !isCreate && detail == nil {
-                    Button("重新读取") { detailAttempt += 1 }
+                    Button(L10n.text("重新读取")) { detailAttempt += 1 }
                       .disabled(isLoadingDetail)
                       .accessibilityIdentifier("native-workflow-editor-retry")
                   }
@@ -571,11 +571,11 @@ private struct NativeWorkflowEditorSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
-          Button("取消") { dismiss() }
+          Button(L10n.text("取消")) { dismiss() }
             .tint(.primary)
         }
         ToolbarItem(placement: .topBarTrailing) {
-          Button("保存") { Task { await submit() } }
+          Button(L10n.text("保存")) { Task { await submit() } }
             .fontWeight(.semibold)
             .tint(.primary)
             .disabled(
@@ -824,7 +824,7 @@ private struct NativeWorkflowCommunityPage: View {
             CinematicPanel {
               VStack(spacing: 8) {
                 Text("暂时无法载入社区工作流").foregroundStyle(.secondary)
-                Button("重试") { Task { await loadPage(reset: true) } }
+                Button(L10n.text("重试")) { Task { await loadPage(reset: true) } }
                   .frame(minHeight: 44)
                   .accessibilityIdentifier("native-workflow-share-retry")
               }
@@ -837,7 +837,7 @@ private struct NativeWorkflowCommunityPage: View {
           } else if visibleShares.isEmpty {
             if failedPage != 1 {
               CinematicPanel {
-                Text("暂无匹配的社区工作流").font(.subheadline).foregroundStyle(.secondary)
+                Text(L10n.text("暂无匹配的社区工作流")).font(.subheadline).foregroundStyle(.secondary)
                   .frame(maxWidth: .infinity, minHeight: 120)
               }
             }
@@ -923,7 +923,7 @@ private struct NativeWorkflowCommunityPage: View {
       .modifier(NativeSoftTopScrollEdge())
       .accessibilityIdentifier("native-workflow-share-scroll")
     }
-    .navigationTitle("社区分享")
+    .navigationTitle(L10n.text("社区分享"))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
     .searchable(text: $searchDraft, prompt: "搜索社区工作流")
@@ -939,8 +939,8 @@ private struct NativeWorkflowCommunityPage: View {
         get: { pendingFork != nil }, set: { if !$0 { pendingFork = nil } }),
       presenting: pendingFork
     ) { share in
-      Button("确认复用") { Task { await forkShare(share) } }
-      Button("取消", role: .cancel) {}
+      Button(L10n.text("确认复用")) { Task { await forkShare(share) } }
+      Button(L10n.text("取消"), role: .cancel) {}
     } message: { share in
       Text("确认将「\(share.displayTitle)」复制到我的工作流吗？")
     }

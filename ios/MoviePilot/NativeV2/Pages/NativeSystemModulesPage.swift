@@ -224,12 +224,12 @@ struct NativeSystemModulesPage: View {
           get: { pendingDeleteChannel != nil },
           set: { if !$0 { pendingDeleteChannel = nil } })
       ) {
-        Button("移除", role: .destructive) {
+        Button(L10n.text("移除"), role: .destructive) {
           if let target = pendingDeleteChannel {
             Task { await deleteChannelConnection(target) }
           }
         }
-        Button("取消", role: .cancel) {}
+        Button(L10n.text("取消"), role: .cancel) {}
       } message: {
         if let target = pendingDeleteChannel {
           if let refs = target.references {
@@ -247,12 +247,12 @@ struct NativeSystemModulesPage: View {
           get: { pendingDeleteStorage != nil },
           set: { if !$0 { pendingDeleteStorage = nil } })
       ) {
-        Button("删除", role: .destructive) {
+        Button(L10n.text("删除"), role: .destructive) {
           if let target = pendingDeleteStorage {
             Task { await deleteStorageInstance(target) }
           }
         }
-        Button("取消", role: .cancel) {}
+        Button(L10n.text("取消"), role: .cancel) {}
       } message: {
         Text("确认删除存储「\(pendingDeleteStorage?.name ?? "")」吗？关联该存储的整理目录需重新检查。")
       }
@@ -262,12 +262,12 @@ struct NativeSystemModulesPage: View {
           get: { pendingResetStorage != nil },
           set: { if !$0 { pendingResetStorage = nil } })
       ) {
-        Button("重置", role: .destructive) {
+        Button(L10n.text("重置"), role: .destructive) {
           if let target = pendingResetStorage {
             Task { await resetStorageConfig(target) }
           }
         }
-        Button("取消", role: .cancel) {}
+        Button(L10n.text("取消"), role: .cancel) {}
       } message: {
         Text("确认清除存储「\(pendingResetStorage?.name ?? "")」已保存的连接参数或授权信息吗？")
       }
@@ -277,12 +277,12 @@ struct NativeSystemModulesPage: View {
           get: { pendingDeleteDirectoryIndex != nil },
           set: { if !$0 { pendingDeleteDirectoryIndex = nil } })
       ) {
-        Button("删除", role: .destructive) {
+        Button(L10n.text("删除"), role: .destructive) {
           if let idx = pendingDeleteDirectoryIndex, directories.indices.contains(idx) {
             Task { await deleteDirectory(at: idx) }
           }
         }
-        Button("取消", role: .cancel) {}
+        Button(L10n.text("取消"), role: .cancel) {}
       } message: {
         Text("确认删除该整理目录配置吗？")
       }
@@ -341,7 +341,7 @@ struct NativeSystemModulesPage: View {
               if isSavingSiteScope {
                 ProgressView().controlSize(.small).tint(.primary)
               } else {
-                Text("保存").fontWeight(.semibold)
+                Text(L10n.text("保存")).fontWeight(.semibold)
               }
             }
             .disabled(!isSiteScopeDirty || isSavingSiteScope)
@@ -353,7 +353,7 @@ struct NativeSystemModulesPage: View {
               if isSavingScraping {
                 ProgressView().controlSize(.small).tint(.primary)
               } else {
-                Text("保存").fontWeight(.semibold)
+                Text(L10n.text("保存")).fontWeight(.semibold)
               }
             }
             .disabled(!scrapingChanged || isSavingScraping || isLoading || loadFailed)
@@ -439,7 +439,7 @@ struct NativeSystemModulesPage: View {
         VStack(alignment: .leading, spacing: 10) {
           Label("暂时无法读取\(displayedNavigationTitle)", systemImage: "exclamationmark.triangle")
             .font(.headline)
-          Button("重试") { reloadToken += 1 }
+          Button(L10n.text("重试")) { reloadToken += 1 }
             .frame(minHeight: 44)
             .accessibilityIdentifier("native-sysmod-retry")
         }
@@ -698,7 +698,7 @@ struct NativeSystemModulesPage: View {
             .foregroundStyle(.primary.opacity(0.68))
           }
           Spacer(minLength: 6)
-          Button("全选") {
+          Button(L10n.text("全选")) {
             selectedSites[scope] = Set(activeSites.map(\.id))
           }
           .font(.caption.weight(.semibold))
@@ -706,7 +706,7 @@ struct NativeSystemModulesPage: View {
           .buttonStyle(.plain)
           .accessibilityIdentifier("native-sysmod-sitescope-all")
 
-          Button("清空") {
+          Button(L10n.text("清空")) {
             selectedSites[scope] = []
           }
           .font(.caption.weight(.semibold))
@@ -1067,20 +1067,20 @@ struct NativeSystemModulesPage: View {
       Button {
         renamingStorage = storage
       } label: {
-        Label("重命名", systemImage: "pencil")
+        Label(L10n.text("重命名"), systemImage: "pencil")
       }
       if index > 0 {
         Button {
           Task { await moveStorage(from: index, to: index - 1) }
         } label: {
-          Label("上移", systemImage: "arrow.up")
+          Label(L10n.text("上移"), systemImage: "arrow.up")
         }
       }
       if index < storages.count - 1 {
         Button {
           Task { await moveStorage(from: index, to: index + 1) }
         } label: {
-          Label("下移", systemImage: "arrow.down")
+          Label(L10n.text("下移"), systemImage: "arrow.down")
         }
       }
       if !isLocal {
@@ -1205,14 +1205,14 @@ struct NativeSystemModulesPage: View {
         Button {
           Task { await moveChannelConnection(from: index, to: index - 1) }
         } label: {
-          Label("上移", systemImage: "arrow.up")
+          Label(L10n.text("上移"), systemImage: "arrow.up")
         }
       }
       if index < totalCount - 1 {
         Button {
           Task { await moveChannelConnection(from: index, to: index + 1) }
         } label: {
-          Label("下移", systemImage: "arrow.down")
+          Label(L10n.text("下移"), systemImage: "arrow.down")
         }
       }
       if channelSettings.canDeleteConnections {
@@ -1364,7 +1364,7 @@ struct NativeSystemModulesPage: View {
                   } else {
                     Image(systemName: "bolt.horizontal.circle").font(.caption)
                   }
-                  Text("测速").font(.caption.weight(.semibold))
+                  Text(L10n.text("测速")).font(.caption.weight(.semibold))
                 }
                 .foregroundStyle(.primary)
                 .padding(.horizontal, 12)
@@ -2387,7 +2387,7 @@ private struct NativeDirectoryEditorSheet: View {
       .task(id: transferKey) { await loadTransferChoices() }
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
-          Button("取消") { dismiss() }.disabled(saving)
+          Button(L10n.text("取消")) { dismiss() }.disabled(saving)
             .tint(.primary)
         }
         ToolbarItem(placement: .confirmationAction) {
@@ -2443,7 +2443,7 @@ private struct NativeDirectoryEditorSheet: View {
               )
               .accessibilityIdentifier("directory-media-category")
               if hasReference && selectedCategory == nil {
-                Text("分类已失效或不唯一，请重新选择").font(.caption).foregroundStyle(NativeTheme.danger).padding(
+                Text(L10n.text("分类已失效或不唯一，请重新选择")).font(.caption).foregroundStyle(NativeTheme.danger).padding(
                   10)
               }
             }
@@ -2654,7 +2654,7 @@ private struct NativeDirectoryEditorSheet: View {
             .padding(.horizontal, 16)
             .frame(minHeight: 52)
           CinematicFormDivider()
-          Toggle("自动刮削元数据", isOn: $scraping)
+          Toggle(L10n.text("自动刮削元数据"), isOn: $scraping)
             .font(.body)
             .tint(appearance.accentColor)
             .padding(.horizontal, 16)

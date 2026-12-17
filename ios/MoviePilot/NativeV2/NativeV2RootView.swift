@@ -366,7 +366,7 @@ struct NativeV2RootView: View {
         {
           CinematicFormDivider()
           HStack(spacing: 8) {
-            Text("快捷前缀")
+            Text(L10n.text("快捷前缀"))
               .font(.caption2.weight(.medium))
               .foregroundStyle(.secondary)
             ForEach(["https://", "http://"], id: \.self) { prefix in
@@ -811,7 +811,7 @@ struct NativeV2RootView: View {
             .font(.footnote.weight(.medium))
             .foregroundStyle(isDisabled ? Color.primary.opacity(0.42) : appearance.accentColor)
         }
-        Text("Cloudflare")
+        Text(L10n.text("Cloudflare"))
           .font(.footnote.weight(.medium))
           .lineLimit(1)
           .foregroundStyle(isDisabled ? Color.primary.opacity(0.45) : Color.primary.opacity(0.92))
@@ -851,7 +851,7 @@ struct NativeV2RootView: View {
               isDisabled ? Color.primary.opacity(0.42) : appearance.accentColor
             )
         }
-        Text("通行密钥")
+        Text(L10n.text("通行密钥"))
           .font(.footnote.weight(.medium))
           .lineLimit(1)
           .foregroundStyle(

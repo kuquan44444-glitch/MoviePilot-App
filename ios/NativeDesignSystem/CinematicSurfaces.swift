@@ -1737,7 +1737,7 @@ struct NativeMediaDetailSkeletonView: View {
         if isTelevision {
           VStack(alignment: .leading, spacing: 14) {
             HStack {
-              Text("剧集分季")
+              Text(L10n.text("剧集分季"))
                 .font(.title3.weight(.bold))
               Spacer()
               NativeSkeletonBlock(width: 48, height: 12, cornerRadius: 5)
@@ -1766,7 +1766,7 @@ struct NativeMediaDetailSkeletonView: View {
         }
 
         VStack(alignment: .leading, spacing: 14) {
-          Text("演职员")
+          Text(L10n.text("演职员"))
             .font(.title3.weight(.bold))
           ScrollView(.horizontal, showsIndicators: false) {
             HStack(alignment: .top, spacing: 14) {

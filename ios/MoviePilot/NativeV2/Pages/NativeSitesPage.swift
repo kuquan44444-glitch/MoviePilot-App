@@ -176,10 +176,10 @@ struct NativeSitesPage: View {
         set: { if !$0 { pendingDeleteSite = nil } }),
       presenting: pendingDeleteSite
     ) { target in
-      Button("删除", role: .destructive) {
+      Button(L10n.text("删除"), role: .destructive) {
         Task { await deleteSite(target) }
       }
-      Button("取消", role: .cancel) {}
+      Button(L10n.text("取消"), role: .cancel) {}
     } message: { target in
       Text("确认删除站点「\(target.name)」吗？删除后将无法恢复。")
     }
@@ -402,7 +402,7 @@ struct NativeSitesPage: View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
         Label("暂时无法载入站点清单", systemImage: "exclamationmark.triangle").font(.headline)
-        Button("重试") { attempt += 1 }
+        Button(L10n.text("重试")) { attempt += 1 }
           .frame(minHeight: 44)
           .accessibilityIdentifier("native-sites-retry")
       }
@@ -759,7 +759,7 @@ private struct NativeSiteDataSheet: View {
             Image(systemName: "xmark")
           }
           .tint(.primary)
-          .accessibilityLabel("关闭")
+          .accessibilityLabel(L10n.text("关闭"))
           .accessibilityIdentifier("native-site-data-close")
         }
       }
@@ -1325,7 +1325,7 @@ private struct NativeSiteEditorSheet: View {
         } else if loadFailed {
           VStack(spacing: 12) {
             Label("无法读取完整站点配置", systemImage: "exclamationmark.triangle")
-            Button("重试") { attempt += 1 }.accessibilityIdentifier("native-site-retry")
+            Button(L10n.text("重试")) { attempt += 1 }.accessibilityIdentifier("native-site-retry")
           }
         } else {
           ProgressView()
@@ -1336,10 +1336,10 @@ private struct NativeSiteEditorSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
-          Button("取消") { dismiss() }.disabled(isSubmitting).tint(.primary)
+          Button(L10n.text("取消")) { dismiss() }.disabled(isSubmitting).tint(.primary)
         }
         ToolbarItem(placement: .topBarTrailing) {
-          Button("保存") { Task { await submit() } }
+          Button(L10n.text("保存")) { Task { await submit() } }
             .accessibilityIdentifier("native-site-save")
             .fontWeight(.semibold).tint(.primary)
             .disabled(isSubmitting || editor == nil || invalid != nil)
@@ -1349,7 +1349,7 @@ private struct NativeSiteEditorSheet: View {
       .alert(
         "保存失败", isPresented: Binding(get: { errorMsg != nil }, set: { if !$0 { errorMsg = nil } })
       ) {
-        Button("好", role: .cancel) {}
+        Button(L10n.text("好"), role: .cancel) {}
       } message: {
         Text(errorMsg ?? "")
       }
@@ -1431,7 +1431,7 @@ private struct NativeSiteEditorSheet: View {
         }.padding(.horizontal, 16).padding(.vertical, 13).frame(minHeight: 52).contentShape(
           Rectangle())
       }.buttonStyle(.plain).accessibilityIdentifier("native-site-downloader")
-      if optionsFailed { Text("下载器列表暂不可用").font(.caption).foregroundStyle(.secondary) }
+      if optionsFailed { Text(L10n.text("下载器列表暂不可用")).font(.caption).foregroundStyle(.secondary) }
       CinematicFormDivider()
       rowField("过滤规则", text: $draft.filter, key: "filter", placeholder: "可选正则")
     }
@@ -1491,7 +1491,7 @@ private struct NativeSiteEditorSheet: View {
         } label: {
           Image(systemName: "xmark.circle.fill").font(.subheadline).foregroundStyle(
             Color.secondary.opacity(0.8))
-        }.buttonStyle(.plain).accessibilityLabel("清空" + label).accessibilityIdentifier(
+        }.buttonStyle(.plain).accessibilityLabel(L10n.text("清空") + label).accessibilityIdentifier(
           "native-site-clear-" + key)
       }
     }.padding(.horizontal, 16).padding(.vertical, 12).frame(minHeight: 52)
@@ -1601,7 +1601,7 @@ private struct NativeSitePolicySheet: View {
             }.scrollDismissesKeyboard(.immediately).disabled(busy).accessibilityIdentifier(
               "site-policy-scroll")
           } else if !notice.isEmpty {
-            Button("重试") { attempt += 1 }.accessibilityIdentifier("site-policy-retry")
+            Button(L10n.text("重试")) { attempt += 1 }.accessibilityIdentifier("site-policy-retry")
           } else {
             ProgressView()
           }
@@ -1611,11 +1611,11 @@ private struct NativeSitePolicySheet: View {
       .navigationTitle("站点设置").navigationBarTitleDisplayMode(.inline).nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
-          Button("取消") { dismiss() }.disabled(busy).tint(.primary).accessibilityIdentifier(
+          Button(L10n.text("取消")) { dismiss() }.disabled(busy).tint(.primary).accessibilityIdentifier(
             "site-policy-cancel")
         }
         ToolbarItem(placement: .topBarTrailing) {
-          Button("保存") { Task { await save() } }.disabled(
+          Button(L10n.text("保存")) { Task { await save() } }.disabled(
             busy || policy == nil || !valid || !changed
           )
           .tint(.primary).fontWeight(.semibold).accessibilityIdentifier("site-policy-save")
@@ -1623,8 +1623,8 @@ private struct NativeSitePolicySheet: View {
       }
       .interactiveDismissDisabled(busy)
       .alert("重置所有站点？", isPresented: $confirm) {
-        Button("取消", role: .cancel) {}
-        Button("确认重置", role: .destructive) { Task { await maintain(reset: true) } }
+        Button(L10n.text("取消"), role: .cancel) {}
+        Button(L10n.text("确认重置"), role: .destructive) { Task { await maintain(reset: true) } }
       } message: {
         Text("将清空站点数据及影视、音乐的订阅和搜索站点范围，随后重新同步 CookieCloud。此操作无法撤销。")
       }
@@ -1690,7 +1690,7 @@ private struct NativeSitePolicySheet: View {
         } else {
           Group {
             if kind == "secret" {
-              SecureField("可选", text: value)
+              SecureField(L10n.text("可选"), text: value)
             } else {
               TextField(kind == "pages" ? "必填" : "可选", text: value).keyboardType(
                 kind == "pages" ? .numberPad : .default)
@@ -1706,7 +1706,7 @@ private struct NativeSitePolicySheet: View {
             } label: {
               Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
             }
-            .buttonStyle(.plain).accessibilityLabel("清空" + title).accessibilityIdentifier(
+            .buttonStyle(.plain).accessibilityLabel(L10n.text("清空") + title).accessibilityIdentifier(
               "site-policy-clear-" + key)
           }
         }

@@ -224,7 +224,7 @@ struct NativeSubscribeEditorSheet: View {
                 VStack(alignment: .leading, spacing: 10) {
                   Label("暂时无法读取订阅规则", systemImage: "exclamationmark.triangle")
                     .font(.headline)
-                  Button("重试") { Task { await load() } }
+                  Button(L10n.text("重试")) { Task { await load() } }
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("native-subscribe-editor-retry")
                 }
@@ -268,7 +268,7 @@ struct NativeSubscribeEditorSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
-          Button("取消") {
+          Button(L10n.text("取消")) {
             dismiss()
           }
           .tint(.primary)
@@ -285,7 +285,7 @@ struct NativeSubscribeEditorSheet: View {
           .accessibilityIdentifier("native-subscribe-editor-save")
         }
       }
-      .alert("取消订阅", isPresented: $showsDeleteConfirm) {
+      .alert(L10n.text("取消订阅"), isPresented: $showsDeleteConfirm) {
         Button("确认取消订阅", role: .destructive) { Task { await deleteSubscribe() } }
         Button("保留", role: .cancel) {}
       } message: {
@@ -304,12 +304,12 @@ struct NativeSubscribeEditorSheet: View {
         TextField(prompt.placeholder, text: $customInputBuffer)
           .textInputAutocapitalization(.never)
           .autocorrectionDisabled()
-        Button("确定") {
+        Button(L10n.text("确定")) {
           applyCustomPrompt(prompt, value: customInputBuffer)
           activeCustomPrompt = nil
         }
         .disabled(prompt == .season && !Self.validNumber(customInputBuffer, maximum: 100))
-        Button("取消", role: .cancel) {
+        Button(L10n.text("取消"), role: .cancel) {
           activeCustomPrompt = nil
         }
       }
@@ -356,7 +356,7 @@ struct NativeSubscribeEditorSheet: View {
           Image(systemName: "doc.text.magnifyingglass")
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(appearance.accentColor)
-          Text("查看订阅文件详情")
+          Text(L10n.text("查看订阅文件详情"))
             .font(.subheadline.weight(.medium))
             .foregroundStyle(.primary)
           Spacer()
@@ -595,7 +595,7 @@ struct NativeSubscribeEditorSheet: View {
           .foregroundStyle(isSearchIntervalValid ? .primary : NativeTheme.danger)
           .multilineTextAlignment(.trailing)
           .frame(width: 96)
-          Text("小时")
+          Text(L10n.text("小时"))
             .font(.subheadline)
             .foregroundStyle(.secondary)
         }
@@ -669,7 +669,7 @@ struct NativeSubscribeEditorSheet: View {
           }
         } label: {
           HStack(spacing: 10) {
-            Text("保存路径").font(.body).foregroundStyle(.primary)
+            Text(L10n.text("保存路径")).font(.body).foregroundStyle(.primary)
             Spacer(minLength: 8)
             Text(draft.savePath.isEmpty ? "跟随系统目录" : draft.savePath)
               .font(!draft.savePath.isEmpty ? .caption.monospaced() : .subheadline)
@@ -852,9 +852,9 @@ struct NativeSubscribeEditorSheet: View {
             draft.mediaCategory = ""
           } label: {
             if draft.mediaCategory.isEmpty {
-              Label("自动识别", systemImage: "checkmark")
+              Label(L10n.text("自动识别"), systemImage: "checkmark")
             } else {
-              Text("自动识别")
+              Text(L10n.text("自动识别"))
             }
           }
           Divider()
@@ -990,7 +990,7 @@ struct NativeSubscribeEditorSheet: View {
         .foregroundStyle(Color.secondary.opacity(0.8))
     }
     .buttonStyle(.plain)
-    .accessibilityLabel("清空")
+    .accessibilityLabel(L10n.text("清空"))
   }
 
   private func disclosureRow(_ title: String, value: String) -> some View {
@@ -1608,7 +1608,7 @@ private struct NativeSubRuleGroupSelectorView: View {
         .padding(.horizontal, CinematicStyle.margin).padding(.vertical, 14)
       }
     }
-    .navigationTitle("优先级规则组")
+    .navigationTitle(L10n.text("优先级规则组"))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
   }

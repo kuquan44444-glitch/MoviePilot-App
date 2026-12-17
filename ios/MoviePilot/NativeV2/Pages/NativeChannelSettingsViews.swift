@@ -545,7 +545,7 @@ struct NativeChannelCreateSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
-          Button("取消") { dismiss() }
+          Button(L10n.text("取消")) { dismiss() }
             .tint(.primary)
             .disabled(isSubmitting)
         }
@@ -556,7 +556,7 @@ struct NativeChannelCreateSheet: View {
             if isSubmitting {
               ProgressView().controlSize(.small).tint(.primary)
             } else {
-              Text("创建").fontWeight(.semibold)
+              Text(L10n.text("创建")).fontWeight(.semibold)
             }
           }
           .tint(.primary)
@@ -868,7 +868,7 @@ struct NativeChannelEditorSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
-          Button("关闭") { dismiss() }.disabled(editingLocked)
+          Button(L10n.text("关闭")) { dismiss() }.disabled(editingLocked)
             .tint(.primary)
         }
         ToolbarItem(placement: .confirmationAction) {
@@ -959,8 +959,8 @@ struct NativeChannelEditorSheet: View {
         }
       }
       .alert("移除共享连接", isPresented: $showsDeleteConfirm) {
-        Button("移除", role: .destructive) { Task { await performDeleteConnection() } }
-        Button("取消", role: .cancel) {}
+        Button(L10n.text("移除"), role: .destructive) { Task { await performDeleteConnection() } }
+        Button(L10n.text("取消"), role: .cancel) {}
       } message: {
         let name = connection?.name ?? connectionID
         if let refs = pendingDeleteRefs {
@@ -975,7 +975,7 @@ struct NativeChannelEditorSheet: View {
         Button("清空并保存", role: .destructive) {
           Task { await saveInteractionPolicy(confirmedClearRules: true) }
         }
-        Button("取消", role: .cancel) {}
+        Button(L10n.text("取消"), role: .cancel) {}
       } message: {
         Text("当前模式不适用已有的 \(pendingClearedRulesCount) 条规则，保存后将清空这些规则且无法直接恢复。")
       }
@@ -993,7 +993,7 @@ struct NativeChannelEditorSheet: View {
         if isSavingConnection {
           ProgressView().controlSize(.small).tint(.primary)
         } else {
-          Text("保存").fontWeight(.semibold)
+          Text(L10n.text("保存")).fontWeight(.semibold)
         }
       }
       .tint(.primary)
@@ -1009,7 +1009,7 @@ struct NativeChannelEditorSheet: View {
         if isSavingNotification {
           ProgressView().controlSize(.small).tint(.primary)
         } else {
-          Text("保存").fontWeight(.semibold)
+          Text(L10n.text("保存")).fontWeight(.semibold)
         }
       }
       .tint(.primary)
@@ -1021,7 +1021,7 @@ struct NativeChannelEditorSheet: View {
         if isSavingInteraction {
           ProgressView().controlSize(.small).tint(.primary)
         } else {
-          Text("保存").fontWeight(.semibold)
+          Text(L10n.text("保存")).fontWeight(.semibold)
         }
       }
       .tint(.primary)
@@ -1364,7 +1364,7 @@ struct NativeChannelEditorSheet: View {
               Button(role: .destructive) {
                 Task { await logoutClawBot() }
               } label: {
-                Label("退出登录", systemImage: "rectangle.portrait.and.arrow.right")
+                Label(L10n.text("退出登录"), systemImage: "rectangle.portrait.and.arrow.right")
                   .font(.footnote.weight(.semibold))
                   .foregroundStyle(NativeTheme.danger)
                   .frame(maxWidth: .infinity, minHeight: 40)
@@ -2529,7 +2529,7 @@ private struct NativeNotificationRuleEditorSheet: View {
             CinematicPanel(padding: 0) {
               VStack(spacing: 0) {
                 HStack {
-                  Text("规则名称").font(.body)
+                  Text(L10n.text("规则名称")).font(.body)
                   TextField("例如：管理员告警", text: $name)
                     .multilineTextAlignment(.trailing)
                     .font(.body)
@@ -2809,11 +2809,11 @@ private struct NativeNotificationRuleEditorSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
-          Button("取消") { dismiss() }
+          Button(L10n.text("取消")) { dismiss() }
             .tint(.primary)
         }
         ToolbarItem(placement: .confirmationAction) {
-          Button("应用") {
+          Button(L10n.text("应用")) {
             onSave(builtDraft)
             dismiss()
           }
@@ -2919,7 +2919,7 @@ private struct NativeAdmissionRuleEditorSheet: View {
             CinematicPanel(padding: 0) {
               VStack(spacing: 0) {
                 HStack {
-                  Text("规则名称").font(.body)
+                  Text(L10n.text("规则名称")).font(.body)
                   TextField("可选备注", text: $name)
                     .multilineTextAlignment(.trailing)
                     .font(.body)
@@ -2943,7 +2943,7 @@ private struct NativeAdmissionRuleEditorSheet: View {
                   }
                 } label: {
                   HStack {
-                    Text("匹配条件").font(.body).foregroundStyle(.primary)
+                    Text(L10n.text("匹配条件")).font(.body).foregroundStyle(.primary)
                     Spacer()
                     Text(ChannelSettingsHelper.ruleKindLabel(kind, capabilities: capabilities))
                       .font(.subheadline)
@@ -3039,11 +3039,11 @@ private struct NativeAdmissionRuleEditorSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
-          Button("取消") { dismiss() }
+          Button(L10n.text("取消")) { dismiss() }
             .tint(.primary)
         }
         ToolbarItem(placement: .confirmationAction) {
-          Button("应用") {
+          Button(L10n.text("应用")) {
             onSave(builtRule)
             dismiss()
           }
@@ -3120,7 +3120,7 @@ private struct NativeAutoDownloadRuleEditorSheet: View {
             CinematicPanel(padding: 0) {
               VStack(spacing: 0) {
                 HStack {
-                  Text("规则名称").font(.body)
+                  Text(L10n.text("规则名称")).font(.body)
                   TextField("可选备注", text: $name)
                     .multilineTextAlignment(.trailing)
                     .font(.body)
@@ -3144,7 +3144,7 @@ private struct NativeAutoDownloadRuleEditorSheet: View {
                   }
                 } label: {
                   HStack {
-                    Text("匹配条件").font(.body).foregroundStyle(.primary)
+                    Text(L10n.text("匹配条件")).font(.body).foregroundStyle(.primary)
                     Spacer()
                     Text(ChannelSettingsHelper.ruleKindLabel(kind, capabilities: capabilities))
                       .font(.subheadline)
@@ -3209,11 +3209,11 @@ private struct NativeAutoDownloadRuleEditorSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
-          Button("取消") { dismiss() }
+          Button(L10n.text("取消")) { dismiss() }
             .tint(.primary)
         }
         ToolbarItem(placement: .confirmationAction) {
-          Button("应用") {
+          Button(L10n.text("应用")) {
             onSave(builtRule)
             dismiss()
           }
@@ -3291,7 +3291,7 @@ struct NativeGlobalNotificationSettingsSheet: View {
             if isLoading {
               NativeCardListSkeletonView(count: 4, style: .formPanel)
             } else if baseline == nil {
-              Button("重试") { Task { await loadAll() } }
+              Button(L10n.text("重试")) { Task { await loadAll() } }
                 .accessibilityIdentifier("global-notice-retry")
             } else {
               VStack(alignment: .leading, spacing: 8) {
@@ -3411,7 +3411,7 @@ struct NativeGlobalNotificationSettingsSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
-          Button("关闭") { if changed { confirmDiscard = true } else { dismiss() } }
+          Button(L10n.text("关闭")) { if changed { confirmDiscard = true } else { dismiss() } }
             .tint(.primary)
             .disabled(isSaving)
         }
@@ -3422,7 +3422,7 @@ struct NativeGlobalNotificationSettingsSheet: View {
             if isSaving {
               ProgressView().controlSize(.small).tint(.primary)
             } else {
-              Text("保存").fontWeight(.semibold)
+              Text(L10n.text("保存")).fontWeight(.semibold)
             }
           }
           .tint(.primary)
@@ -3432,7 +3432,7 @@ struct NativeGlobalNotificationSettingsSheet: View {
       }
       .interactiveDismissDisabled(isSaving || changed)
       .alert("放弃当前修改？", isPresented: $confirmDiscard) {
-        Button("取消", role: .cancel) {}
+        Button(L10n.text("取消"), role: .cancel) {}
         Button("放弃", role: .destructive) { dismiss() }
       }
       .task { await loadAll() }

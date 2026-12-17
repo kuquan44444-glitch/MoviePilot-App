@@ -1,4 +1,5 @@
 import SwiftUI
+import MoviePilotCore
 
 /// 原生主题与外观设置页：支持深色/浅色/跟随系统主题切换、预设与自定义三色背景渐变过渡，以及强调前景色与可选自定义文字前景色。
 @MainActor
@@ -26,7 +27,7 @@ struct NativeAppearanceSettingsPage: View {
       .modifier(NativeSoftTopScrollEdge())
       .accessibilityIdentifier("native-appearance-scroll")
     }
-    .navigationTitle("主题与外观")
+    .navigationTitle(L10n.text("主题与外观"))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
   }
@@ -65,19 +66,19 @@ struct NativeAppearanceSettingsPage: View {
           }
 
           HStack(spacing: 6) {
-            Text("发现")
+            Text(L10n.text("发现"))
               .font(.caption2.weight(.semibold))
               .foregroundStyle(.white)
               .padding(.horizontal, 10)
               .padding(.vertical, 4)
               .background(appearance.accentColor, in: Capsule())
-            Text("订阅")
+            Text(L10n.text("订阅"))
               .font(.caption2.weight(.medium))
               .foregroundStyle(.primary.opacity(0.75))
               .padding(.horizontal, 10)
               .padding(.vertical, 4)
               .background(NativeTheme.chipFill, in: Capsule())
-            Text("媒体库")
+            Text(L10n.text("媒体库"))
               .font(.caption2.weight(.medium))
               .foregroundStyle(.primary.opacity(0.75))
               .padding(.horizontal, 10)
@@ -172,7 +173,7 @@ struct NativeAppearanceSettingsPage: View {
             VStack(alignment: .leading, spacing: 2) {
               Text("OLED 纯黑模式")
                 .font(.subheadline.weight(.medium))
-              Text("深色画布切换纯黑 #000000，极致对比与省电")
+              Text(L10n.text("深色画布切换纯黑 #000000，极致对比与省电"))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
             }

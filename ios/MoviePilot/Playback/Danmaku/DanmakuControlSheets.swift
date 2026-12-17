@@ -136,7 +136,7 @@ struct DanmakuSettingsSheetView: View {
               .font(.subheadline.monospacedDigit().weight(.semibold))
               .foregroundStyle(shiftMs == 0 ? .secondary : .primary)
             if shiftMs != 0 {
-              Button("重置") {
+              Button(L10n.text("重置")) {
                 shiftMs = 0
                 onShiftChanged(0)
               }
@@ -225,7 +225,7 @@ struct DanmakuSettingsSheetView: View {
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .topBarTrailing) {
-          Button("完成") { dismiss() }
+          Button(L10n.text("完成")) { dismiss() }
         }
       }
     }
@@ -292,7 +292,7 @@ struct DanmakuManualMatchSheetView: View {
               .textInputAutocapitalization(.never)
               .autocorrectionDisabled()
               .onSubmit { Task { await runSearch() } }
-            Button("搜索") { Task { await runSearch() } }
+            Button(L10n.text("搜索")) { Task { await runSearch() } }
               .buttonStyle(.borderedProminent)
               .controlSize(.small)
               .disabled(
@@ -370,7 +370,7 @@ struct DanmakuManualMatchSheetView: View {
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
-          Button("关闭") { dismiss() }
+          Button(L10n.text("关闭")) { dismiss() }
         }
       }
       .task {

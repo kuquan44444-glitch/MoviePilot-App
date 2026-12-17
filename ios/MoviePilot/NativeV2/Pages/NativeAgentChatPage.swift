@@ -1286,7 +1286,7 @@ struct NativeAgentChatPage: View {
             .foregroundStyle(.secondary)
         }
         HStack(spacing: 12) {
-          Button("重新读取") {
+          Button(L10n.text("重新读取")) {
             Task { await openSession(activeSessionID) }
           }
           .font(.caption.weight(.medium))
@@ -1319,7 +1319,7 @@ struct NativeAgentChatPage: View {
           } else {
             ForEach(messages) { message in
               if message.id == store.unconfirmedStart {
-                Text("以下消息尚未确认保存")
+                Text(L10n.text("以下消息尚未确认保存"))
                   .font(.caption)
                   .foregroundStyle(.secondary)
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -1794,7 +1794,7 @@ struct NativeAgentChatPage: View {
             Text("正在录音 \(audioBridge.recordingDurationText)")
               .font(.caption.monospacedDigit().weight(.semibold))
               .foregroundStyle(NativeTheme.danger)
-            Button("取消") { audioBridge.cancelRecording() }
+            Button(L10n.text("取消")) { audioBridge.cancelRecording() }
               .font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
           }
           .padding(.horizontal, 11).padding(.vertical, 7)
@@ -2040,7 +2040,7 @@ struct NativeAgentChatPage: View {
             Image(systemName: "xmark")
           }
           .tint(.primary)
-          .accessibilityLabel("关闭")
+          .accessibilityLabel(L10n.text("关闭"))
           .accessibilityIdentifier("native-agent-sessions-close")
         }
       }
@@ -2050,8 +2050,8 @@ struct NativeAgentChatPage: View {
           get: { pendingDeleteSession != nil }, set: { if !$0 { pendingDeleteSession = nil } }),
         presenting: pendingDeleteSession
       ) { item in
-        Button("确认删除", role: .destructive) { Task { await deleteSession(item) } }
-        Button("取消", role: .cancel) {}
+        Button(L10n.text("确认删除"), role: .destructive) { Task { await deleteSession(item) } }
+        Button(L10n.text("取消"), role: .cancel) {}
       } message: { item in
         Text("确认删除会话「\(item.displayTitle)」吗？")
       }
@@ -2454,7 +2454,7 @@ private struct NativeAgentMarkdownView: View {
               Button {
                 UIPasteboard.general.string = code
               } label: {
-                Label("复制", systemImage: "doc.on.doc")
+                Label(L10n.text("复制"), systemImage: "doc.on.doc")
                   .font(.caption2.weight(.semibold))
                   .foregroundStyle(NativeTheme.brand)
               }
@@ -2772,7 +2772,7 @@ private struct NativeAgentImagePreviewSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
-          Button("关闭") { dismiss() }
+          Button(L10n.text("关闭")) { dismiss() }
             .tint(.primary)
             .accessibilityIdentifier("native-agent-image-close")
         }

@@ -138,7 +138,7 @@ struct NativePluginMarketPage: View {
 
   private var contentWithNavigation: some View {
     scrollContent
-      .navigationTitle("插件")
+      .navigationTitle(L10n.text("插件"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .searchable(text: $searchText, prompt: "搜索已安装插件、作者或标签")
@@ -150,7 +150,7 @@ struct NativePluginMarketPage: View {
             Image(systemName: "storefront")
           }
           .tint(.primary)
-          .accessibilityLabel("插件市场")
+          .accessibilityLabel(L10n.text("插件市场"))
           .accessibilityIdentifier("native-plugin-open-store")
         }
         ToolbarItem(placement: .topBarTrailing) {
@@ -280,7 +280,7 @@ struct NativePluginMarketPage: View {
         Button("确认更新") {
           Task { await updatePlugin(plugin) }
         }
-        Button("取消", role: .cancel) {}
+        Button(L10n.text("取消"), role: .cancel) {}
       } message: { plugin in
         Text("确认更新「\(plugin.displayName)」至最新版本吗？")
       }
@@ -289,10 +289,10 @@ struct NativePluginMarketPage: View {
         isPresented: Binding(get: { pendingReset != nil }, set: { if !$0 { pendingReset = nil } }),
         presenting: pendingReset
       ) { plugin in
-        Button("确认重置", role: .destructive) {
+        Button(L10n.text("确认重置"), role: .destructive) {
           Task { await resetPlugin(plugin) }
         }
-        Button("取消", role: .cancel) {}
+        Button(L10n.text("取消"), role: .cancel) {}
       } message: { plugin in
         Text("重置将清空「\(plugin.displayName)」的配置与本地数据，确认继续吗？")
       }
@@ -305,7 +305,7 @@ struct NativePluginMarketPage: View {
         Button("确认卸载", role: .destructive) {
           Task { await uninstallPlugin(plugin) }
         }
-        Button("取消", role: .cancel) {}
+        Button(L10n.text("取消"), role: .cancel) {}
       } message: { plugin in
         Text("确认卸载插件「\(plugin.displayName)」吗？卸载后将停止相关后台任务。")
       }
@@ -327,7 +327,7 @@ struct NativePluginMarketPage: View {
           }
         }
       }
-      Section("排序方式") {
+      Section(L10n.text("排序方式")) {
         ForEach(SortMode.allCases) { option in
           Button {
             sortMode = option
@@ -358,7 +358,7 @@ struct NativePluginMarketPage: View {
         systemName: installedFilter == .all
           ? "line.3.horizontal.decrease.circle" : "line.3.horizontal.decrease.circle.fill")
     }
-    .accessibilityLabel("筛选与排序")
+    .accessibilityLabel(L10n.text("筛选与排序"))
     .accessibilityIdentifier("native-plugin-market-filter-menu")
   }
 
@@ -512,7 +512,7 @@ struct NativePluginMarketPage: View {
           }
         }
       } label: {
-        Label("设置", systemImage: "slider.horizontal.3")
+        Label(L10n.text("设置"), systemImage: "slider.horizontal.3")
       }
       Button {
         detailTarget = plugin
@@ -640,7 +640,7 @@ struct NativePluginMarketPage: View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
         Label("暂时无法载入插件列表", systemImage: "exclamationmark.triangle").font(.headline)
-        Button("重试") { reloadToken += 1 }
+        Button(L10n.text("重试")) { reloadToken += 1 }
           .frame(minHeight: 44)
           .accessibilityIdentifier("native-plugin-market-retry")
       }
@@ -1125,10 +1125,10 @@ private struct NativeInstalledPluginOrderSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
-          Button("取消") { dismiss() }.tint(.primary)
+          Button(L10n.text("取消")) { dismiss() }.tint(.primary)
         }
         ToolbarItem(placement: .topBarTrailing) {
-          Button("保存") {
+          Button(L10n.text("保存")) {
             onSave(items.map(\.id))
             dismiss()
           }
@@ -1211,7 +1211,7 @@ private struct NativePluginStorePage: View {
             CinematicPanel {
               VStack(alignment: .leading, spacing: 10) {
                 Label("暂时无法载入插件市场", systemImage: "exclamationmark.triangle").font(.headline)
-                Button("重试") { reloadToken += 1 }.frame(minHeight: 44)
+                Button(L10n.text("重试")) { reloadToken += 1 }.frame(minHeight: 44)
               }
               .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -1291,7 +1291,7 @@ private struct NativePluginStorePage: View {
       .refreshable { await load(forceMarket: true, forceRefresh: true) }
       .modifier(NativeSoftTopScrollEdge())
     }
-    .navigationTitle("插件市场")
+    .navigationTitle(L10n.text("插件市场"))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
     .searchable(text: $searchText, prompt: "搜索插件名称、作者或标签")
@@ -1311,7 +1311,7 @@ private struct NativePluginStorePage: View {
               }
             }
           }
-          Section("排序方式") {
+          Section(L10n.text("排序方式")) {
             ForEach(NativePluginMarketPage.SortMode.allCases) { option in
               Button {
                 sortMode = option
@@ -2047,7 +2047,7 @@ private struct NativePluginMarketDetailSheet: View {
             Image(systemName: "xmark")
           }
           .tint(.primary)
-          .accessibilityLabel("关闭")
+          .accessibilityLabel(L10n.text("关闭"))
         }
         if let onOpenVersionHistory {
           ToolbarItem(placement: .topBarTrailing) {
@@ -2764,7 +2764,7 @@ private struct NativePluginVersionHistorySheet: View {
             Image(systemName: "xmark")
           }
           .tint(.primary)
-          .accessibilityLabel("关闭")
+          .accessibilityLabel(L10n.text("关闭"))
         }
       }
       .alert(
@@ -2776,7 +2776,7 @@ private struct NativePluginVersionHistorySheet: View {
         Button("确认安装") {
           Task { await installRelease(version) }
         }
-        Button("取消", role: .cancel) {}
+        Button(L10n.text("取消"), role: .cancel) {}
       } message: { version in
         Text("确认安装「\(plugin.displayName)」的 \(version) 版本吗？")
       }
@@ -3048,7 +3048,7 @@ private struct NativePluginCloneSheet: View {
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
-          Button("取消") { dismiss() }
+          Button(L10n.text("取消")) { dismiss() }
             .tint(.primary)
         }
         ToolbarItem(placement: .confirmationAction) {
@@ -3058,7 +3058,7 @@ private struct NativePluginCloneSheet: View {
             if isSubmitting {
               ProgressView().controlSize(.small).tint(.primary)
             } else {
-              Text("创建").fontWeight(.semibold)
+              Text(L10n.text("创建")).fontWeight(.semibold)
             }
           }
           .tint(.primary)
@@ -3156,7 +3156,7 @@ private struct NativePluginLogSheet: View {
             Image(systemName: "xmark")
           }
           .tint(.primary)
-          .accessibilityLabel("关闭")
+          .accessibilityLabel(L10n.text("关闭"))
           .accessibilityIdentifier("native-plugin-log-close")
         }
       }
@@ -3238,7 +3238,7 @@ private struct NativePluginCapabilitiesSheet: View {
             Image(systemName: "xmark")
           }
           .tint(.primary)
-          .accessibilityLabel("关闭")
+          .accessibilityLabel(L10n.text("关闭"))
         }
       }
       .task { await load() }
@@ -3382,7 +3382,7 @@ private struct NativePluginDataSummarySheet: View {
             Image(systemName: "xmark")
           }
           .tint(.primary)
-          .accessibilityLabel("关闭")
+          .accessibilityLabel(L10n.text("关闭"))
         }
       }
       .task { await load() }
@@ -3531,7 +3531,7 @@ private struct NativePluginInstanceManageSheet: View {
             Image(systemName: "xmark")
           }
           .tint(.primary)
-          .accessibilityLabel("关闭")
+          .accessibilityLabel(L10n.text("关闭"))
         }
       }
       .task { await loadLogLevels() }

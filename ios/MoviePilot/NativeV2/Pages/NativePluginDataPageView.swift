@@ -78,7 +78,7 @@ struct NativePluginDataPageView: View {
               CinematicPanel {
                 VStack(alignment: .leading, spacing: 10) {
                   Label("暂时无法载入插件页面", systemImage: "exclamationmark.triangle").font(.headline)
-                  Button("重试") { reloadToken += 1 }
+                  Button(L10n.text("重试")) { reloadToken += 1 }
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("native-plugin-page-retry")
                 }
@@ -148,13 +148,13 @@ struct NativePluginDataPageView: View {
             Button {
               reloadToken += 1
             } label: {
-              Label("刷新", systemImage: "arrow.clockwise")
+              Label(L10n.text("刷新"), systemImage: "arrow.clockwise")
             }
           } label: {
             Image(systemName: "ellipsis")
           }
           .tint(.primary)
-          .accessibilityLabel("更多操作")
+          .accessibilityLabel(L10n.text("更多操作"))
           .accessibilityIdentifier("native-plugin-page-more")
         }
       }
@@ -792,7 +792,7 @@ struct NativePluginJSONRenderer: View {
     }
     .frame(height: height)
     .accessibilityElement(children: .ignore)
-    .accessibilityLabel("进度")
+    .accessibilityLabel(L10n.text("进度"))
     .accessibilityValue("\(Int((fraction * 100).rounded()))%")
     .accessibilityIdentifier("native-plugin-progress-\(node.id)")
   }
@@ -1417,7 +1417,7 @@ struct NativeVuePluginSheet: View {
                     Image(systemName: "ellipsis")
                   }
                   .tint(.primary)
-                  .accessibilityLabel("弹窗操作")
+                  .accessibilityLabel(L10n.text("弹窗操作"))
                   .accessibilityIdentifier("native-sheet-menu")
                 }
               }
@@ -1429,7 +1429,7 @@ struct NativeVuePluginSheet: View {
                     .font(.body.weight(.semibold))
                 }
                 .tint(.primary)
-                .accessibilityLabel("关闭")
+                .accessibilityLabel(L10n.text("关闭"))
                 .accessibilityIdentifier("native-vue-plugin-sheet-close")
               }
             }
@@ -1587,7 +1587,7 @@ struct NativeVuePluginWebContainer: View {
           .font(.subheadline)
           .foregroundStyle(.primary)
           .multilineTextAlignment(.center)
-        Button("重试") {
+        Button(L10n.text("重试")) {
           sheetBridge?.failureMessage = nil
           sheetBridge?.isReady = false
           launchConfig = nil
