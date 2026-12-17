@@ -5223,7 +5223,7 @@ private fun NativeVideoPlayerStage(
                 ) {
                     Icon(
                         Icons.Rounded.ChevronLeft,
-                        contentDescription = "展开蓝光遥控",
+                        contentDescription = moviePilotText("展开蓝光遥控"),
                         tint = Color.White.copy(alpha = 0.9f),
                         modifier = Modifier.size(18.dp),
                     )
@@ -6749,7 +6749,7 @@ private fun VideoSubtitleRightDrawer(
                 horizontalArrangement = Arrangement.Center,
             ) {
                 Text(
-                    text = "＋ 添加字幕",
+                    text = moviePilotText("＋ 添加字幕"),
                     color = Color(0xFF4DD0E1),
                     fontSize = 13.5.sp,
                     fontWeight = FontWeight.Medium,
@@ -6778,7 +6778,7 @@ private fun VideoSubtitleRightDrawer(
             )
             Spacer(Modifier.width(8.dp))
             Text(
-                text = "字幕设置",
+                text = moviePilotText("字幕设置"),
                 color = Color(0xFF4DD0E1),
                 fontSize = 13.5.sp,
                 fontWeight = FontWeight.Medium,
@@ -6945,7 +6945,7 @@ private fun SubtitleAdjustContent(
                 SubtitleDelayChip("◀1s", enabled = isMpvActive) { onDelayChange(subtitleDelaySeconds + 1f) }
                 SubtitleDelayChip("◀0.1s", enabled = isMpvActive) { onDelayChange(subtitleDelaySeconds + 0.1f) }
                 SubtitleDelayChip(
-                    label = "归零",
+                    label = moviePilotText("归零"),
                     enabled = isMpvActive && kotlin.math.abs(subtitleDelaySeconds) > 0.04f,
                 ) { onDelayChange(0f) }
                 SubtitleDelayChip("0.1s▶", enabled = isMpvActive) { onDelayChange(subtitleDelaySeconds - 0.1f) }
@@ -7064,7 +7064,7 @@ private fun VideoAudioTrackRightDrawer(
         }
         if (choices.isEmpty()) {
             Text(
-                text = "当前流仅包含默认音轨",
+                text = moviePilotText("当前流仅包含默认音轨"),
                 color = Color.White.copy(alpha = 0.65f),
                 fontSize = 13.sp,
                 modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp),

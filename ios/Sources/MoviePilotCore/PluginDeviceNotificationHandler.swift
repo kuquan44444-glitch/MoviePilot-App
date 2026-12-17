@@ -17,15 +17,15 @@ public struct PluginDeviceNotificationRequest: Equatable, Sendable {
     let allowed = Set(["title", "body", "id", "delaySec"])
     guard Set(payload.keys).isSubset(of: allowed) else {
       throw PluginDeviceNotificationFailure(
-        code: "UNSUPPORTED_PARAMETER", status: 400, message: "通知包含不支持的参数")
+        code: "UNSUPPORTED_PARAMETER", status: 400, message: L10n.text("通知包含不支持的参数"))
     }
     guard let rawTitle = payload["title"] as? String,
       !rawTitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     else {
-      throw PluginDeviceNotificationFailure.invalid("通知标题不能为空")
+      throw PluginDeviceNotificationFailure.invalid(L10n.text("通知标题不能为空"))
     }
     if let value = payload["body"], !(value is String) {
-      throw PluginDeviceNotificationFailure.invalid("通知内容必须是字符串")
+      throw PluginDeviceNotificationFailure.invalid(L10n.text("通知内容必须是字符串"))
     }
     if let value = payload["id"] {
       guard let string = value as? String,
@@ -40,7 +40,7 @@ public struct PluginDeviceNotificationRequest: Equatable, Sendable {
         CFGetTypeID(number) != CFBooleanGetTypeID(),
         number.doubleValue.isFinite, number.doubleValue >= 0
       else {
-        throw PluginDeviceNotificationFailure.invalid("通知延迟必须是有限非负数")
+        throw PluginDeviceNotificationFailure.invalid(L10n.text("通知延迟必须是有限非负数"))
       }
       delay = number.doubleValue
     } else {
@@ -131,7 +131,7 @@ public enum PluginDeviceNotificationHandler {
     try Task.checkCancellation()
     guard granted else {
       throw PluginDeviceNotificationFailure(
-        code: "PERMISSION_DENIED", status: 403, message: "未获得系统通知权限")
+        code: "PERMISSION_DENIED", status: 403, message: L10n.text("未获得系统通知权限"))
     }
     do {
       try await submit(request)
@@ -152,7 +152,7 @@ public enum PluginDeviceNotificationHandler {
     var parameters = wirePayload
     if let metadata = parameters.removeValue(forKey: "requestId") {
       guard let requestID = metadata as? String, !requestID.isEmpty else {
-        throw PluginDeviceNotificationFailure.invalid("通知请求标识必须是非空字符串")
+        throw PluginDeviceNotificationFailure.invalid(L10n.text("通知请求标识必须是非空字符串"))
       }
     }
     return parameters
