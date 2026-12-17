@@ -77,6 +77,10 @@
       "value": "Push Notifications"
     },
     {
+      "name": "mp_015e968e",
+      "value": "%s service address"
+    },
+    {
       "name": "mp_0173d3cd",
       "value": "Delete this notification channel"
     },
@@ -91,6 +95,14 @@
     {
       "name": "mp_019ef7f6",
       "value": "Some settings could not be loaded; only loaded, edited fields can be saved"
+    },
+    {
+      "name": "mp_01aa6d20",
+      "value": "Deleted channel connection “%s”"
+    },
+    {
+      "name": "mp_01c0e4f2",
+      "value": "Save to server"
     },
     {
       "name": "mp_01d809bc",
@@ -153,6 +165,10 @@
       "value": "Enter keyword or /pattern/"
     },
     {
+      "name": "mp_02d5eedc",
+      "value": "Clear (%s)"
+    },
+    {
       "name": "mp_02d7c640",
       "value": "Reset all sites?"
     },
@@ -163,6 +179,10 @@
     {
       "name": "mp_02db3f9f",
       "value": "Storage name"
+    },
+    {
+      "name": "mp_02e0e708",
+      "value": "Accepted contributions %s"
     },
     {
       "name": "mp_02e2a713",
@@ -183,6 +203,14 @@
     {
       "name": "mp_02f8a958",
       "value": "Playlist"
+    },
+    {
+      "name": "mp_0308b472",
+      "value": "Deleted channel authorization record"
+    },
+    {
+      "name": "mp_03212215",
+      "value": "Every %s hours"
     },
     {
       "name": "mp_03249324",
@@ -213,6 +241,10 @@
       "value": "Edit media server"
     },
     {
+      "name": "mp_036a3ac3",
+      "value": "External player"
+    },
+    {
       "name": "mp_03867181",
       "value": "Port (optional)"
     },
@@ -231,6 +263,10 @@
     {
       "name": "mp_03fbc08c",
       "value": "Search and episode range"
+    },
+    {
+      "name": "mp_0422067f",
+      "value": "Create custom storage"
     },
     {
       "name": "mp_04272152",
@@ -265,8 +301,20 @@
       "value": "The conversation record identity does not match. Select the conversation again."
     },
     {
+      "name": "mp_049d1ebd",
+      "value": "Delete %s"
+    },
+    {
+      "name": "mp_04a59035",
+      "value": "Changelog"
+    },
+    {
       "name": "mp_04aec625",
       "value": "Whole minutes"
+    },
+    {
+      "name": "mp_04b3fc57",
+      "value": "Record #%s"
     },
     {
       "name": "mp_04b939fe",
@@ -315,6 +363,10 @@
     {
       "name": "mp_05c59d3c",
       "value": "Could not configure the scanning recognition output"
+    },
+    {
+      "name": "mp_05e56619",
+      "value": "Cancel and delete the subscription for “%s”?"
     },
     {
       "name": "mp_0601b4ea",
@@ -373,6 +425,10 @@
       "value": "Delete task"
     },
     {
+      "name": "mp_070ab406",
+      "value": "Custom accent foreground color"
+    },
+    {
       "name": "mp_072af34e",
       "value": "Highlight duration"
     },
@@ -383,6 +439,10 @@
     {
       "name": "mp_072efaae",
       "value": "The two passwords do not match"
+    },
+    {
+      "name": "mp_07329217",
+      "value": "%s titles"
     },
     {
       "name": "mp_0749028a",
@@ -427,6 +487,10 @@
     {
       "name": "mp_07ed9248",
       "value": "No shared channel connection configured yet"
+    },
+    {
+      "name": "mp_07fbb74d",
+      "value": "Failed to update channel authorization"
     },
     {
       "name": "mp_07fc6802",
@@ -493,8 +557,16 @@
       "value": "View in web view"
     },
     {
+      "name": "mp_08a9055d",
+      "value": "Run status: %s"
+    },
+    {
       "name": "mp_08a9a491",
       "value": "Set as default target"
+    },
+    {
+      "name": "mp_08aea787",
+      "value": "Could not read %s yet"
     },
     {
       "name": "mp_08c1782b",
@@ -511,6 +583,10 @@
     {
       "name": "mp_08f059ce",
       "value": "Sort order"
+    },
+    {
+      "name": "mp_09034417",
+      "value": "Updated %s"
     },
     {
       "name": "mp_0916caca",
@@ -745,6 +821,10 @@
       "value": "Delete folder"
     },
     {
+      "name": "mp_0bcf530a",
+      "value": "%sh %sm"
+    },
+    {
       "name": "mp_0be1078e",
       "value": "Failed to load danmaku service settings"
     },
@@ -825,6 +905,10 @@
       "value": "Read full workflow"
     },
     {
+      "name": "mp_0d70cf76",
+      "value": "Series · Season %s (%s)"
+    },
+    {
       "name": "mp_0d776c4b",
       "value": "Copy pairing code"
     },
@@ -835,6 +919,10 @@
     {
       "name": "mp_0db13b58",
       "value": "Search / change episode"
+    },
+    {
+      "name": "mp_0dca1edf",
+      "value": "Some members were changed elsewhere; the list was refreshed"
     },
     {
       "name": "mp_0dcd0942",
@@ -869,12 +957,20 @@
       "value": "Album cover loaded"
     },
     {
+      "name": "mp_0eadc98a",
+      "value": "Unlink %s"
+    },
+    {
       "name": "mp_0eb7a887",
       "value": "Keep the source and library files"
     },
     {
       "name": "mp_0ec8cb19",
       "value": "Media category (optional)"
+    },
+    {
+      "name": "mp_0ed198c0",
+      "value": "This notification belongs to another instance or account; switch server to view the message center"
     },
     {
       "name": "mp_0ed63abf",
@@ -891,6 +987,10 @@
     {
       "name": "mp_0ee20898",
       "value": "Debug mode"
+    },
+    {
+      "name": "mp_0f0103e7",
+      "value": "Open external link %s"
     },
     {
       "name": "mp_0f2745a5",
@@ -937,6 +1037,18 @@
       "value": "Custom search interval"
     },
     {
+      "name": "mp_100_af49d4fc",
+      "value": "Auto-download rules (%s / 100)"
+    },
+    {
+      "name": "mp_100_e04c825d",
+      "value": "Admission rules (%s / 100)"
+    },
+    {
+      "name": "mp_100_eb5fd3c2",
+      "value": "Delivery rules (%s / 100)"
+    },
+    {
       "name": "mp_100f9964",
       "value": "Specified user"
     },
@@ -959,6 +1071,10 @@
     {
       "name": "mp_1080_1350_0ca01be7",
       "value": "Save honor poster (1080×1350)"
+    },
+    {
+      "name": "mp_1080_1350_ca7d3d1e",
+      "value": "Saved the 1080×1350 honor poster to your album"
     },
     {
       "name": "mp_1084e319",
@@ -993,6 +1109,10 @@
       "value": "Target media library directory"
     },
     {
+      "name": "mp_10b16950",
+      "value": "Playback method · %s"
+    },
+    {
       "name": "mp_10b7d8ec",
       "value": "Test Connection"
     },
@@ -1017,6 +1137,10 @@
       "value": "Search this episode"
     },
     {
+      "name": "mp_11195e72",
+      "value": "Delete user %s"
+    },
+    {
       "name": "mp_112c8584",
       "value": "Enhanced Engine"
     },
@@ -1039,6 +1163,10 @@
     {
       "name": "mp_115_bd886121",
       "value": "115 Cloud Drive"
+    },
+    {
+      "name": "mp_115_c23c2103",
+      "value": "115 Drive authorization · %s"
     },
     {
       "name": "mp_115_c64f36c8",
@@ -1181,6 +1309,10 @@
       "value": "Pause"
     },
     {
+      "name": "mp_130576ad",
+      "value": "Enabled · %s · Cached %s episodes"
+    },
+    {
       "name": "mp_13143e50",
       "value": "Lock screen"
     },
@@ -1221,6 +1353,10 @@
       "value": "Documentary"
     },
     {
+      "name": "mp_13cd50df",
+      "value": "Add block word"
+    },
+    {
       "name": "mp_13f7e563",
       "value": "Test notification sent"
     },
@@ -1231,6 +1367,10 @@
     {
       "name": "mp_140a1e61",
       "value": "Subtitle settings"
+    },
+    {
+      "name": "mp_1430ddb7",
+      "value": "Unsubscribed from %s."
     },
     {
       "name": "mp_1434c1dc",
@@ -1287,6 +1427,10 @@
     {
       "name": "mp_150953e6",
       "value": "The latest data is temporarily unavailable; showing the previous result."
+    },
+    {
+      "name": "mp_1515460b",
+      "value": "Missing %s tracks"
     },
     {
       "name": "mp_151a243f",
@@ -1361,6 +1505,10 @@
       "value": "System Native"
     },
     {
+      "name": "mp_160731c1",
+      "value": "Delete storage instance “%s”? Organizing directories referencing it must be adjusted."
+    },
+    {
       "name": "mp_162ffa3f",
       "value": "Documentary"
     },
@@ -1385,6 +1533,10 @@
       "value": "Operator user notifications can only be delivered to a bound address or specified account"
     },
     {
+      "name": "mp_16501888",
+      "value": "Audio quality and bitrate preset"
+    },
+    {
       "name": "mp_1664ff60",
       "value": "Couldn’t rename"
     },
@@ -1405,8 +1557,16 @@
       "value": "Save canvas"
     },
     {
+      "name": "mp_169ffafe",
+      "value": "End gradient color"
+    },
+    {
       "name": "mp_16_1ec9e032",
       "value": "Native vector rendering with edge peeking, breathing and blinking, and 16 actions, with zero extra memory use"
+    },
+    {
+      "name": "mp_16_6cb99c95",
+      "value": "Native rendering with edge peeking, breathing blinks and 16 actions, zero extra memory"
     },
     {
       "name": "mp_16_82b788e1",
@@ -1427,6 +1587,14 @@
     {
       "name": "mp_16e959bb",
       "value": "New folder name"
+    },
+    {
+      "name": "mp_16eed369",
+      "value": "Resume the feature from %s%%"
+    },
+    {
+      "name": "mp_16f87764",
+      "value": "Restored subscription “%s”"
     },
     {
       "name": "mp_17070cda",
@@ -1539,6 +1707,14 @@
     {
       "name": "mp_18eddcec",
       "value": "Lossless and above"
+    },
+    {
+      "name": "mp_18f9661a",
+      "value": "Process %s"
+    },
+    {
+      "name": "mp_18fdc240",
+      "value": "Sort · %s"
     },
     {
       "name": "mp_1911c530",
@@ -1657,6 +1833,10 @@
       "value": "1 hour"
     },
     {
+      "name": "mp_1_3f345974",
+      "value": "Message types to match (select at least 1)"
+    },
+    {
       "name": "mp_1_3x_b72cad67",
       "value": "Extra large (1.3x)"
     },
@@ -1689,12 +1869,20 @@
       "value": "1 minute"
     },
     {
+      "name": "mp_1_a4dda9b3",
+      "value": "Grant permissions (select at least 1)"
+    },
+    {
       "name": "mp_1_c78c2a8f",
       "value": "Auto if blank, e.g. 1"
     },
     {
       "name": "mp_1_eea4bd1a",
       "value": "First day of each month"
+    },
+    {
+      "name": "mp_1_f27006d7",
+      "value": "Allowed actions (select at least 1)"
     },
     {
       "name": "mp_1_hdr_0c2ebda2",
@@ -1707,6 +1895,10 @@
     {
       "name": "mp_1a0860a7",
       "value": "Failed to load subscription rules. Try again later."
+    },
+    {
+      "name": "mp_1a1f6dff",
+      "value": "System"
     },
     {
       "name": "mp_1a317b13",
@@ -1849,6 +2041,10 @@
       "value": "Track list"
     },
     {
+      "name": "mp_1c724858",
+      "value": "Directly authorized this channel member"
+    },
+    {
       "name": "mp_1c7d9dfe",
       "value": "Enable this downloader"
     },
@@ -1973,6 +2169,10 @@
       "value": "Searching the danmaku library…"
     },
     {
+      "name": "mp_1e4a5594",
+      "value": "Permissions: %s"
+    },
+    {
       "name": "mp_1e65dea8",
       "value": "Edit dashboard widgets"
     },
@@ -1985,6 +2185,10 @@
       "value": "Keep mini player bar when returning from music"
     },
     {
+      "name": "mp_1e712c37",
+      "value": "Nickname (optional)"
+    },
+    {
       "name": "mp_1e862929",
       "value": "Total download %s · Total upload %s"
     },
@@ -1995,6 +2199,10 @@
     {
       "name": "mp_1ea226c7",
       "value": "Completed “%s”"
+    },
+    {
+      "name": "mp_1ea87549",
+      "value": "Clear saved credentials for “%s”?"
     },
     {
       "name": "mp_1ead6e5d",
@@ -2011,6 +2219,10 @@
     {
       "name": "mp_1ed8c078",
       "value": "Downloads"
+    },
+    {
+      "name": "mp_1eda934d",
+      "value": "Sampled %s / %s points"
     },
     {
       "name": "mp_1ee4fe04",
@@ -2061,12 +2273,20 @@
       "value": "Subscribed"
     },
     {
+      "name": "mp_1fb368c3",
+      "value": "The connection version changed and was refreshed; please confirm deletion again"
+    },
+    {
       "name": "mp_1fc1afc5",
       "value": "Resume"
     },
     {
       "name": "mp_1fc853a3",
       "value": "Connected instance"
+    },
+    {
+      "name": "mp_1fe0afad",
+      "value": "Update “%s” to the latest version?"
     },
     {
       "name": "mp_1fe151a9",
@@ -2107,6 +2327,10 @@
     {
       "name": "mp_20a396d9",
       "value": "Search Danmaku"
+    },
+    {
+      "name": "mp_20a898f6",
+      "value": "Limit audience scope (none selected follows global)"
     },
     {
       "name": "mp_20c0de41",
@@ -2213,8 +2437,16 @@
       "value": "Lossy"
     },
     {
+      "name": "mp_2268fb13",
+      "value": "%s accounts linked"
+    },
+    {
       "name": "mp_2273355b",
       "value": "Show the current source file name centered at the panel bottom"
+    },
+    {
+      "name": "mp_2286007a",
+      "value": "Latest result: %s"
     },
     {
       "name": "mp_22ca70d3",
@@ -2247,6 +2479,14 @@
     {
       "name": "mp_234f8ce8",
       "value": "Delete record and source file"
+    },
+    {
+      "name": "mp_235e3308",
+      "value": "%s episodes"
+    },
+    {
+      "name": "mp_2363860f",
+      "value": "%s seeders"
     },
     {
       "name": "mp_2385f065",
@@ -2285,6 +2525,10 @@
       "value": "Could not encode the captured photo"
     },
     {
+      "name": "mp_243dca9c",
+      "value": "%s episodes available"
+    },
+    {
       "name": "mp_243e02e9",
       "value": "Looking up available plugin sources…"
     },
@@ -2303,6 +2547,10 @@
     {
       "name": "mp_2484f5fd",
       "value": "Fit"
+    },
+    {
+      "name": "mp_24_hh_mm_08_00_404d347e",
+      "value": "Time must be 24-hour HH:MM (e.g. 08:00)"
     },
     {
       "name": "mp_24a8a57e",
@@ -2357,6 +2605,10 @@
       "value": "The target storage does not exist. Pull to refresh."
     },
     {
+      "name": "mp_255c8255",
+      "value": "Aliyun Drive authorization · %s"
+    },
+    {
       "name": "mp_256783b7",
       "value": "On"
     },
@@ -2405,8 +2657,16 @@
       "value": "Plugin recommendation · %s"
     },
     {
+      "name": "mp_260ee2c2",
+      "value": "Target ID"
+    },
+    {
       "name": "mp_263bd1e9",
       "value": "Custom ("
+    },
+    {
+      "name": "mp_2644b0fa",
+      "value": "Select external player"
     },
     {
       "name": "mp_26497881",
@@ -2453,6 +2713,10 @@
       "value": "Failed to load danmaku"
     },
     {
+      "name": "mp_27330573",
+      "value": "Clear %s filter"
+    },
+    {
       "name": "mp_2734d825",
       "value": "Take Photo or Video"
     },
@@ -2487,6 +2751,10 @@
     {
       "name": "mp_27b57bce",
       "value": "Retry loading plugin cards"
+    },
+    {
+      "name": "mp_27bb3669",
+      "value": "Part %s · %s"
     },
     {
       "name": "mp_27bdd826",
@@ -2545,8 +2813,16 @@
       "value": "Delete record…"
     },
     {
+      "name": "mp_28978e20",
+      "value": "Merge duplicates"
+    },
+    {
       "name": "mp_28b8d417",
       "value": "Max On Screen"
+    },
+    {
+      "name": "mp_28bd4ed4",
+      "value": "Seasons (%s)"
     },
     {
       "name": "mp_28bf227b",
@@ -2605,6 +2881,10 @@
       "value": "Reset filters"
     },
     {
+      "name": "mp_29a4b1df",
+      "value": "Example: My %s"
+    },
+    {
       "name": "mp_29b71a2f",
       "value": "Folder names can’t contain path separators"
     },
@@ -2649,6 +2929,10 @@
       "value": "Rating ≥ 2"
     },
     {
+      "name": "mp_2a0a1cd7",
+      "value": "Reset connection settings and sign-in state for “%s”?"
+    },
+    {
       "name": "mp_2a0eb835",
       "value": "Cannot load community workflows right now"
     },
@@ -2677,8 +2961,16 @@
       "value": "Couldn't check for updates. Check your proxy or connection and try again."
     },
     {
+      "name": "mp_2a80f6f7",
+      "value": "Workflow share #%s"
+    },
+    {
       "name": "mp_2a8943d2",
       "value": "Leave blank to register global slash commands; filling it takes effect immediately only in the specified server"
+    },
+    {
+      "name": "mp_2aaf8af8",
+      "value": "Conversation %s"
     },
     {
       "name": "mp_2ac0affd",
@@ -2785,6 +3077,10 @@
       "value": "Passkey authentication"
     },
     {
+      "name": "mp_2bbda7c0",
+      "value": "Could not fetch the playback stream for media server item (%s)"
+    },
+    {
       "name": "mp_2bc36d13",
       "value": "Media library alphabet index"
     },
@@ -2863,6 +3159,10 @@
     {
       "name": "mp_2d0c6bfa",
       "value": "Same-identity credential verification and rotation"
+    },
+    {
+      "name": "mp_2d2a4c22",
+      "value": "%s messages"
     },
     {
       "name": "mp_2d526151",
@@ -2985,8 +3285,16 @@
       "value": "Organization request failed: %s"
     },
     {
+      "name": "mp_2fb9fa8c",
+      "value": "%s failed"
+    },
+    {
       "name": "mp_2fe9b758",
       "value": "Missing"
+    },
+    {
+      "name": "mp_2febd252",
+      "value": "Delete notification channel “%s”?"
     },
     {
       "name": "mp_2ff7d8aa",
@@ -3031,6 +3339,14 @@
     {
       "name": "mp_3088756e",
       "value": "Play locally"
+    },
+    {
+      "name": "mp_3098703b",
+      "value": "Deleted workflow “%s”."
+    },
+    {
+      "name": "mp_309d4f17",
+      "value": "Signed-in account: %s"
     },
     {
       "name": "mp_30_9a905fe4",
@@ -3089,6 +3405,10 @@
       "value": "Number of recommendations"
     },
     {
+      "name": "mp_312e4e38",
+      "value": "When no user acts:"
+    },
+    {
       "name": "mp_314a373b",
       "value": "Speech synthesis API URL"
     },
@@ -3141,6 +3461,10 @@
       "value": "Could not save all settings. Check your input and try again."
     },
     {
+      "name": "mp_31a1c7f6",
+      "value": "Last %s days, %s items total"
+    },
+    {
       "name": "mp_31a98593",
       "value": "Skip"
     },
@@ -3175,6 +3499,14 @@
     {
       "name": "mp_325fbb84",
       "value": "Clone"
+    },
+    {
+      "name": "mp_326427c1",
+      "value": "Failed to unsubscribe, please try again later"
+    },
+    {
+      "name": "mp_3266b675",
+      "value": "@%s · %s medals"
     },
     {
       "name": "mp_3269e5e2",
@@ -3249,6 +3581,10 @@
       "value": "Enter node name"
     },
     {
+      "name": "mp_33214531",
+      "value": "%s actions"
+    },
+    {
       "name": "mp_33236a45",
       "value": "Leave blank to keep current"
     },
@@ -3285,8 +3621,16 @@
       "value": "All user notifications"
     },
     {
+      "name": "mp_33775447",
+      "value": "Unsubscribe from “%s%s”?"
+    },
+    {
       "name": "mp_33776a2d",
       "value": "Save not confirmed. Check the directory name and server configuration, then try again"
+    },
+    {
+      "name": "mp_338cb1b8",
+      "value": "%s episodes in library%s"
     },
     {
       "name": "mp_33989b89",
@@ -3315,6 +3659,10 @@
     {
       "name": "mp_34085051",
       "value": "Library details"
+    },
+    {
+      "name": "mp_341aea9e",
+      "value": "Release calendar · Month %s"
     },
     {
       "name": "mp_34294b70",
@@ -3347,6 +3695,10 @@
     {
       "name": "mp_34ae376b",
       "value": "Choose a version to play"
+    },
+    {
+      "name": "mp_34bbb94e",
+      "value": "Default subscription rules · %s"
     },
     {
       "name": "mp_34f14b0c",
@@ -3385,6 +3737,10 @@
       "value": "Only controls event push; does not affect bot command replies"
     },
     {
+      "name": "mp_3566d48c",
+      "value": "Delete workflow “%s”? It cannot be restored."
+    },
+    {
       "name": "mp_3576f639",
       "value": "Save failed. Check server-side changes and try again."
     },
@@ -3417,6 +3773,14 @@
       "value": "Folder monitoring"
     },
     {
+      "name": "mp_35dd041e",
+      "value": "Primary action"
+    },
+    {
+      "name": "mp_35df2d2a",
+      "value": "From “%s” to downstream node"
+    },
+    {
       "name": "mp_35e3f510",
       "value": "Enable failed. Confirm administrator permission and update the server, then try again."
     },
@@ -3445,6 +3809,10 @@
       "value": "Add widgets"
     },
     {
+      "name": "mp_3643c18b",
+      "value": "%s items · View all"
+    },
+    {
       "name": "mp_36478bf2",
       "value": "Rule writing tips"
     },
@@ -3471,6 +3839,10 @@
     {
       "name": "mp_36949b0e",
       "value": "Files are not organized when the folder or file name contains a blocked word."
+    },
+    {
+      "name": "mp_36a7700a",
+      "value": "Missing %s and %s more episodes"
     },
     {
       "name": "mp_36a9aa29",
@@ -3541,6 +3913,14 @@
       "value": "Automatic upgrade"
     },
     {
+      "name": "mp_378a5408",
+      "value": "Advanced options"
+    },
+    {
+      "name": "mp_37c973d8",
+      "value": "Notifications: %s message types"
+    },
+    {
       "name": "mp_37dea08b",
       "value": "Custom values are passed to the plugin unchanged."
     },
@@ -3571,6 +3951,10 @@
     {
       "name": "mp_381cf593",
       "value": "Connection timed out. Choose a reachable server address or try again later."
+    },
+    {
+      "name": "mp_381dc213",
+      "value": "No content matching “%s”"
     },
     {
       "name": "mp_3837a0be",
@@ -3605,8 +3989,16 @@
       "value": "Configuration path"
     },
     {
+      "name": "mp_390606b0",
+      "value": "Suffix: %s · %s"
+    },
+    {
       "name": "mp_390c0747",
       "value": "By name"
+    },
+    {
+      "name": "mp_392a48e0",
+      "value": "Event · %s"
     },
     {
       "name": "mp_3937a65e",
@@ -3669,6 +4061,10 @@
       "value": "Rating ≥ 3"
     },
     {
+      "name": "mp_3a01b589",
+      "value": "Delete conversation “%s”?"
+    },
+    {
       "name": "mp_3a0fab49",
       "value": "Load more"
     },
@@ -3683,6 +4079,10 @@
     {
       "name": "mp_3a2f84ec",
       "value": "Synced lyrics"
+    },
+    {
+      "name": "mp_3a3b1428",
+      "value": "Enable sites"
     },
     {
       "name": "mp_3a481bc7",
@@ -3703,6 +4103,10 @@
     {
       "name": "mp_3a81536e",
       "value": "Retry applying classification"
+    },
+    {
+      "name": "mp_3a8381ec",
+      "value": "Fallback only when unbound"
     },
     {
       "name": "mp_3a8ea504",
@@ -3773,6 +4177,10 @@
       "value": "The system did not return the selected file"
     },
     {
+      "name": "mp_3b483717",
+      "value": "%s parameters"
+    },
+    {
       "name": "mp_3b61d746",
       "value": "Retry updating background services"
     },
@@ -3783,6 +4191,10 @@
     {
       "name": "mp_3b84ede1",
       "value": "Locked"
+    },
+    {
+      "name": "mp_3b968d6e",
+      "value": "Admission rules (%s)"
     },
     {
       "name": "mp_3bae626d",
@@ -3809,6 +4221,10 @@
       "value": "Metadata scraping source"
     },
     {
+      "name": "mp_3c5bfb06",
+      "value": "Storage management (%s)"
+    },
+    {
       "name": "mp_3c606c95",
       "value": "External"
     },
@@ -3831,6 +4247,14 @@
     {
       "name": "mp_3c96fd9d",
       "value": "No media matches the current filters"
+    },
+    {
+      "name": "mp_3c97a9d9",
+      "value": "%s · This media server does not support playback progress sync"
+    },
+    {
+      "name": "mp_3ca267f8",
+      "value": "%s months ago"
     },
     {
       "name": "mp_3cc7a5af",
@@ -3873,12 +4297,28 @@
       "value": "Port (optional)"
     },
     {
+      "name": "mp_3d6244a1",
+      "value": "Site resources · %s"
+    },
+    {
+      "name": "mp_3d63bc3c",
+      "value": "Edit delivery rule"
+    },
+    {
       "name": "mp_3d813453",
       "value": "Reset"
     },
     {
       "name": "mp_3d8d2b5f",
       "value": "Never"
+    },
+    {
+      "name": "mp_3d_79bdb8d9",
+      "value": "%s animated 3D medal, tap to flip, drag to rotate"
+    },
+    {
+      "name": "mp_3d_a8e735fd",
+      "value": "%s medal, tap to view the animated 3D medal"
     },
     {
       "name": "mp_3db7be7c",
@@ -3909,12 +4349,20 @@
       "value": "Monitoring and organization method"
     },
     {
+      "name": "mp_3e13268b",
+      "value": "Rule info"
+    },
+    {
       "name": "mp_3e14ba36",
       "value": "Open AppGallery"
     },
     {
       "name": "mp_3e25cdcf",
       "value": "Default official API (optional)"
+    },
+    {
+      "name": "mp_3e357999",
+      "value": "Reading the full workflow…"
     },
     {
       "name": "mp_3e3c8068",
@@ -3925,12 +4373,20 @@
       "value": "Select all"
     },
     {
+      "name": "mp_3e589529",
+      "value": "Site reset, sync task started"
+    },
+    {
       "name": "mp_3e7300bb",
       "value": "Remove previous destination and reorganize"
     },
     {
       "name": "mp_3e8b76c8",
       "value": "Delete this subscription"
+    },
+    {
+      "name": "mp_3ec95a91",
+      "value": "Lower limit %s"
     },
     {
       "name": "mp_3ed4150b",
@@ -3957,12 +4413,20 @@
       "value": "Bottom left"
     },
     {
+      "name": "mp_3f5a1516",
+      "value": "Selected: %s"
+    },
+    {
       "name": "mp_3f6f812d",
       "value": "Watched"
     },
     {
       "name": "mp_3f8d8bf6",
       "value": "Member"
+    },
+    {
+      "name": "mp_3f923efb",
+      "value": "One episode recognition regex rule per line"
     },
     {
       "name": "mp_3f9c50b9",
@@ -3981,12 +4445,28 @@
       "value": "Slash quick commands"
     },
     {
+      "name": "mp_3faf6b41",
+      "value": "Test content"
+    },
+    {
       "name": "mp_3fb202d8",
       "value": "Subfolders by media type"
     },
     {
       "name": "mp_3fbac752",
       "value": "You can enter a custom value directly"
+    },
+    {
+      "name": "mp_3fbb9838",
+      "value": "Add rules to preprocess torrent or file names and correct media recognition."
+    },
+    {
+      "name": "mp_3fbbfb2c",
+      "value": "Source plugin: %s"
+    },
+    {
+      "name": "mp_3fbd9e44",
+      "value": "Enter a value, then tap Add on the right"
     },
     {
       "name": "mp_3fc467df",
@@ -4045,6 +4525,10 @@
       "value": "Episode offset"
     },
     {
+      "name": "mp_40d6d8d3",
+      "value": "The current mode does not apply to the existing %s rules; saving clears them with no direct restore."
+    },
+    {
       "name": "mp_40efaca9",
       "value": "Loading subtitles…"
     },
@@ -4073,8 +4557,20 @@
       "value": "Clear Danmaku Cache"
     },
     {
+      "name": "mp_41654e02",
+      "value": "Basic info"
+    },
+    {
       "name": "mp_417b9c1f",
       "value": "Refresh interval"
+    },
+    {
+      "name": "mp_4194bc8b",
+      "value": "Use proxy"
+    },
+    {
+      "name": "mp_4197d7f8",
+      "value": "Rating %s"
     },
     {
       "name": "mp_4199fe19",
@@ -4129,6 +4625,18 @@
       "value": "Enter a shorter display name without control characters."
     },
     {
+      "name": "mp_42349f10",
+      "value": "Total installs %s"
+    },
+    {
+      "name": "mp_4234e1c4",
+      "value": "Custom episode recognition rules"
+    },
+    {
+      "name": "mp_423b26dd",
+      "value": "%s years ago"
+    },
+    {
       "name": "mp_42402e59",
       "value": "Could not read the device share. Check your network connection and try again."
     },
@@ -4139,6 +4647,10 @@
     {
       "name": "mp_426a7097",
       "value": "Promotion"
+    },
+    {
+      "name": "mp_4271aadb",
+      "value": "Upper limit %s"
     },
     {
       "name": "mp_4291c88f",
@@ -4167,6 +4679,10 @@
     {
       "name": "mp_42c3d7fd",
       "value": "← Back to titles"
+    },
+    {
+      "name": "mp_42ddd592",
+      "value": "Saving configuration, please wait."
     },
     {
       "name": "mp_4302e4d5",
@@ -4217,6 +4733,10 @@
       "value": "Subfolders by media type"
     },
     {
+      "name": "mp_43abe8ad",
+      "value": "Enable rate limiting"
+    },
+    {
       "name": "mp_43d7f8ce",
       "value": "Download speed"
     },
@@ -4231,6 +4751,10 @@
     {
       "name": "mp_440e4c62",
       "value": "Starlit Rose"
+    },
+    {
+      "name": "mp_440e5514",
+      "value": "Fallback admin"
     },
     {
       "name": "mp_445_776765bd",
@@ -4361,6 +4885,10 @@
       "value": "In “%s”, delete the task “%s” and its files? This cannot be undone."
     },
     {
+      "name": "mp_46932f86",
+      "value": "In library on %s"
+    },
+    {
       "name": "mp_469eb3e1",
       "value": "No plugin assistant avatar is available"
     },
@@ -4397,8 +4925,20 @@
       "value": "Retrying…"
     },
     {
+      "name": "mp_471e928a",
+      "value": "Deleted subscription history for “%s”"
+    },
+    {
       "name": "mp_4729cfd3",
       "value": "Could not copy the device code"
+    },
+    {
+      "name": "mp_47305605",
+      "value": "Reached %s"
+    },
+    {
+      "name": "mp_4730d7a6",
+      "value": "Failed to save poster, please try again later"
     },
     {
       "name": "mp_47379809",
@@ -4473,6 +5013,10 @@
       "value": "No camera available for scanning on this device"
     },
     {
+      "name": "mp_491aea3f",
+      "value": "Reset configuration and cache of plugin “%s”? This cannot be undone."
+    },
+    {
       "name": "mp_492b7c52",
       "value": "Berry"
     },
@@ -4483,6 +5027,10 @@
     {
       "name": "mp_4969d677",
       "value": "New organization tasks appear here automatically."
+    },
+    {
+      "name": "mp_496edf12",
+      "value": "Single-site search “%s” · %s"
     },
     {
       "name": "mp_4989b5cf",
@@ -4565,6 +5113,10 @@
       "value": "Search interval (hours)"
     },
     {
+      "name": "mp_4ac71e1e",
+      "value": "Missing %s episodes"
+    },
+    {
       "name": "mp_4ad838e2",
       "value": "None / Path Token"
     },
@@ -4585,8 +5137,16 @@
       "value": "Automatic"
     },
     {
+      "name": "mp_4b013d89",
+      "value": "%s · Run log"
+    },
+    {
       "name": "mp_4b1f5c68",
       "value": "Fill missing only"
+    },
+    {
+      "name": "mp_4b267d91",
+      "value": "Delete %s “%s”? This cannot be undone."
     },
     {
       "name": "mp_4b2b2301",
@@ -4633,6 +5193,10 @@
       "value": "Destination directory"
     },
     {
+      "name": "mp_4b96d943",
+      "value": "Upcoming tracks in the queue have no audio stream on the media server yet"
+    },
+    {
       "name": "mp_4b9b6a1b",
       "value": "Task check interval"
     },
@@ -4673,6 +5237,10 @@
       "value": "Unable to load"
     },
     {
+      "name": "mp_4c164399",
+      "value": "%s default subscription rules"
+    },
+    {
       "name": "mp_4c367967",
       "value": "Advanced filter and recognition rules"
     },
@@ -4685,8 +5253,16 @@
       "value": "Music quality and upgrades"
     },
     {
+      "name": "mp_4c533e72",
+      "value": "Could not load network test targets yet"
+    },
+    {
       "name": "mp_4c6c17c3",
       "value": "Basic status"
+    },
+    {
+      "name": "mp_4c70cc2d",
+      "value": "Total %s"
     },
     {
       "name": "mp_4c7c52c7",
@@ -4715,6 +5291,10 @@
     {
       "name": "mp_4cb5971f",
       "value": "Picture in Picture"
+    },
+    {
+      "name": "mp_4cc22362",
+      "value": "Ran %s times"
     },
     {
       "name": "mp_4cc57deb",
@@ -4797,6 +5377,10 @@
       "value": "Show a freely draggable AI assistant floating entry on the main screen"
     },
     {
+      "name": "mp_4e5f70fb",
+      "value": "Unlinking clears the personal sync token for %s and restores the server default progress sync mode."
+    },
+    {
       "name": "mp_4e6e4328",
       "value": "Peripheral services"
     },
@@ -4809,8 +5393,16 @@
       "value": "Location and category"
     },
     {
+      "name": "mp_4ec7ac64",
+      "value": "Deleted directory “%s”"
+    },
+    {
       "name": "mp_4ecb9664",
       "value": "My libraries"
+    },
+    {
+      "name": "mp_4ecbd3ad",
+      "value": "Clear credentials and connection parameters for “%s”?"
     },
     {
       "name": "mp_4edd1d00",
@@ -4819,6 +5411,10 @@
     {
       "name": "mp_4eec681d",
       "value": "Organizing"
+    },
+    {
+      "name": "mp_4eee9e07",
+      "value": "%s (multi-select)"
     },
     {
       "name": "mp_4ef7fe52",
@@ -4865,6 +5461,10 @@
       "value": "Medal details"
     },
     {
+      "name": "mp_4f829d70",
+      "value": "Skip sending"
+    },
+    {
       "name": "mp_4f92dd99",
       "value": "Default icon"
     },
@@ -4875,6 +5475,10 @@
     {
       "name": "mp_4fab9865",
       "value": "Check again"
+    },
+    {
+      "name": "mp_4fcdf63f",
+      "value": "Added %s subscription."
     },
     {
       "name": "mp_4fd03710",
@@ -4929,6 +5533,10 @@
       "value": "Refresh file details"
     },
     {
+      "name": "mp_5051de1f",
+      "value": "The federated plugin entry path does not meet security requirements."
+    },
+    {
       "name": "mp_5053e7a8",
       "value": "No matching media. Try a shorter query."
     },
@@ -4965,12 +5573,24 @@
       "value": "Documentation contributor"
     },
     {
+      "name": "mp_50c8a73d",
+      "value": "%s danmaku comments loaded%s"
+    },
+    {
       "name": "mp_50d42057",
       "value": "Pairing code copied. Paste it in the Home Screen notification page."
     },
     {
+      "name": "mp_50d82b05",
+      "value": "Apply parameters (remember to tap Save at top right)"
+    },
+    {
       "name": "mp_50e2cf5b",
       "value": "Uninstall this plugin"
+    },
+    {
+      "name": "mp_50fa005d",
+      "value": "Unsubscribe from 《%s》%s?"
     },
     {
       "name": "mp_50fb8928",
@@ -5013,6 +5633,10 @@
       "value": "Upload speed"
     },
     {
+      "name": "mp_51985206",
+      "value": "%s min"
+    },
+    {
       "name": "mp_51991a5d",
       "value": "Succeeded"
     },
@@ -5021,12 +5645,20 @@
       "value": "Node parameter configuration"
     },
     {
+      "name": "mp_51a2e19a",
+      "value": "%s away, %s more installs needed"
+    },
+    {
       "name": "mp_51bccbd6",
       "value": "Protected result"
     },
     {
       "name": "mp_51d3cb57",
       "value": "Could not complete the action. Try again."
+    },
+    {
+      "name": "mp_51d64607",
+      "value": "Add release or subtitle group names the system cannot detect, for filtering and renaming."
     },
     {
       "name": "mp_51d7485a",
@@ -5069,6 +5701,10 @@
       "value": "Smart recognition failed"
     },
     {
+      "name": "mp_525e2251",
+      "value": "Deleted downloader “%s”"
+    },
+    {
       "name": "mp_52a140d5",
       "value": "Granted capability scope"
     },
@@ -5087,6 +5723,10 @@
     {
       "name": "mp_52cd8f76",
       "value": "In specified mode, add at least one matching rule."
+    },
+    {
+      "name": "mp_52e82fc8",
+      "value": "Delete storage “%s”? Directory mappings still referencing it must be updated manually."
     },
     {
       "name": "mp_52f05c66",
@@ -5121,6 +5761,10 @@
       "value": "Delete passkey"
     },
     {
+      "name": "mp_53d6a402",
+      "value": "🎤 Voice message"
+    },
+    {
       "name": "mp_53e0027b",
       "value": "View the title metadata page"
     },
@@ -5143,6 +5787,10 @@
     {
       "name": "mp_54544bb6",
       "value": "The current connection credential identity awaits verification; sending and receiving are paused. Enter the latest credential below to complete verification rotation."
+    },
+    {
+      "name": "mp_54627841",
+      "value": "%s hours ago"
     },
     {
       "name": "mp_54a45c1f",
@@ -5177,6 +5825,10 @@
       "value": "Not set"
     },
     {
+      "name": "mp_55a49958",
+      "value": "“%s” is currently authorized. Deleting immediately revokes this member's channel access; history is retained. Delete?"
+    },
+    {
       "name": "mp_55a8b99f",
       "value": "The service response could not be read. Check the backend version and address."
     },
@@ -5203,6 +5855,10 @@
     {
       "name": "mp_560c03c3",
       "value": "Failed to load. Tap to retry"
+    },
+    {
+      "name": "mp_561a5910",
+      "value": "Switching audio track…"
     },
     {
       "name": "mp_5633c84f",
@@ -5257,6 +5913,10 @@
       "value": "Add node"
     },
     {
+      "name": "mp_56c10667",
+      "value": "%s items"
+    },
+    {
       "name": "mp_56c841b2",
       "value": "Season number"
     },
@@ -5267,6 +5927,14 @@
     {
       "name": "mp_56f3fa6c",
       "value": "Storage management"
+    },
+    {
+      "name": "mp_5701ac0e",
+      "value": "Search results for “%s”"
+    },
+    {
+      "name": "mp_57232c5e",
+      "value": "%s subscription file details"
     },
     {
       "name": "mp_57523737",
@@ -5313,12 +5981,24 @@
       "value": "Custom text foreground color"
     },
     {
+      "name": "mp_5825f8c3",
+      "value": "%s background scheduled services in total"
+    },
+    {
+      "name": "mp_58383dda",
+      "value": "Will restore: %s"
+    },
+    {
       "name": "mp_58421bd3",
       "value": "Picture in Picture is not ready. Wait for the video to start, then try again."
     },
     {
       "name": "mp_5849000b",
       "value": "Reset plugin data"
+    },
+    {
+      "name": "mp_584ff437",
+      "value": "In library %s/%s"
     },
     {
       "name": "mp_585bab0b",
@@ -5345,6 +6025,14 @@
       "value": "Playback Engine"
     },
     {
+      "name": "mp_58ebb497",
+      "value": "Copied command: %s"
+    },
+    {
+      "name": "mp_58f02a67",
+      "value": "Seeders %s"
+    },
+    {
       "name": "mp_58f70206",
       "value": "Only administrators can access system module settings."
     },
@@ -5359,6 +6047,10 @@
     {
       "name": "mp_591f3aa5",
       "value": "Move"
+    },
+    {
+      "name": "mp_592bfdb1",
+      "value": "%s newly unlocked"
     },
     {
       "name": "mp_5939b702",
@@ -5545,6 +6237,10 @@
       "value": "Saving will clear the stored key"
     },
     {
+      "name": "mp_5bbbc834",
+      "value": "%s medals"
+    },
+    {
       "name": "mp_5bd47767",
       "value": "Failed to load folders. Reload."
     },
@@ -5553,12 +6249,20 @@
       "value": "%s · Update available"
     },
     {
+      "name": "mp_5beeacb5",
+      "value": "Copied linking code %s"
+    },
+    {
       "name": "mp_5c111696",
       "value": "Delete record only"
     },
     {
       "name": "mp_5c23b974",
       "value": "Add passkey"
+    },
+    {
+      "name": "mp_5c24ba3c",
+      "value": "Recognition options"
     },
     {
       "name": "mp_5c4376e5",
@@ -5591,6 +6295,10 @@
     {
       "name": "mp_5c8a9476",
       "value": "This installation"
+    },
+    {
+      "name": "mp_5c941c95",
+      "value": "Failed to save order"
     },
     {
       "name": "mp_5c954b4c",
@@ -5685,6 +6393,10 @@
       "value": "Fantasy"
     },
     {
+      "name": "mp_5e84832f",
+      "value": "Saved downloader “%s”"
+    },
+    {
       "name": "mp_5e8c6fba",
       "value": "%s\nSaved credentials, sign-in status and web data for this server will be removed."
     },
@@ -5777,8 +6489,20 @@
       "value": "Save failed. Check server status."
     },
     {
+      "name": "mp_60b68ccd",
+      "value": "Data updated: %s %s"
+    },
+    {
       "name": "mp_60bd66dd",
       "value": "Maximum copies to keep"
+    },
+    {
+      "name": "mp_60c9a00d",
+      "value": "%s-%s"
+    },
+    {
+      "name": "mp_60c9b0a2",
+      "value": "Version: %s"
     },
     {
       "name": "mp_60e1e91d",
@@ -5811,6 +6535,10 @@
     {
       "name": "mp_6113c5ff",
       "value": "Resubscribe"
+    },
+    {
+      "name": "mp_6118cd12",
+      "value": "%s, tap to unsubscribe"
     },
     {
       "name": "mp_611dc14f",
@@ -5881,6 +6609,10 @@
       "value": "Strips styled/positioned effects and renders in one clean font"
     },
     {
+      "name": "mp_62a746f3",
+      "value": "Uninstall plugin “%s”? Related background tasks will stop."
+    },
+    {
       "name": "mp_62b46f24",
       "value": "Recommended"
     },
@@ -5903,6 +6635,10 @@
     {
       "name": "mp_62fb7fbb",
       "value": "Loading failed, retry"
+    },
+    {
+      "name": "mp_6303e522",
+      "value": "Search “%s”"
     },
     {
       "name": "mp_631388af",
@@ -5939,6 +6675,10 @@
     {
       "name": "mp_63c31edd",
       "value": "Tap “+” at the top right to add action nodes and arrange connections automatically; drag nodes to adjust the layout."
+    },
+    {
+      "name": "mp_63c3800d",
+      "value": "%s default subscription rules updated."
     },
     {
       "name": "mp_63ccbf20",
@@ -6021,6 +6761,10 @@
       "value": "Nickname and channel ID"
     },
     {
+      "name": "mp_6526e4ae",
+      "value": "Grant channel admin permission"
+    },
+    {
       "name": "mp_653bdf7d",
       "value": "Destination and method"
     },
@@ -6039,6 +6783,10 @@
     {
       "name": "mp_655be5c7",
       "value": "Failed to save notification channel"
+    },
+    {
+      "name": "mp_65665fd7",
+      "value": "%s. You can still create a new one; entering an old suffix keeps the existing configuration by default."
     },
     {
       "name": "mp_65847e51",
@@ -6113,6 +6861,10 @@
       "value": "This video has only one audio track"
     },
     {
+      "name": "mp_669a479f",
+      "value": "Delete notification channel connection “%s”?%s"
+    },
+    {
       "name": "mp_66adf4d3",
       "value": "Joined"
     },
@@ -6125,12 +6877,20 @@
       "value": "Example: My custom storage"
     },
     {
+      "name": "mp_66c29fba",
+      "value": "Timeout (seconds)"
+    },
+    {
       "name": "mp_66c5aa72",
       "value": "TV subscriptions"
     },
     {
       "name": "mp_66ca02c0",
       "value": "No media match · Tap the cross to retry"
+    },
+    {
+      "name": "mp_66cdbb71",
+      "value": "Linked account: %s"
     },
     {
       "name": "mp_66d040b7",
@@ -6269,12 +7029,20 @@
       "value": "Track matching"
     },
     {
+      "name": "mp_69482c29",
+      "value": "Edit subscription · %s"
+    },
+    {
       "name": "mp_694b9293",
       "value": "Not recording"
     },
     {
       "name": "mp_69521d02",
       "value": "Explore music"
+    },
+    {
+      "name": "mp_6972eb4b",
+      "value": "%s must be a boolean"
     },
     {
       "name": "mp_69813d9b",
@@ -6299,6 +7067,10 @@
     {
       "name": "mp_69b6e356",
       "value": "Resource contributor"
+    },
+    {
+      "name": "mp_69eea042",
+      "value": "Loading plugin avatar…"
     },
     {
       "name": "mp_69f62560",
@@ -6373,6 +7145,10 @@
       "value": "Recipient"
     },
     {
+      "name": "mp_6a532fe0",
+      "value": "%s away, %s more contributions needed"
+    },
+    {
       "name": "mp_6a5829e8",
       "value": "This disc has no playable playlists."
     },
@@ -6433,6 +7209,10 @@
       "value": "Used / total capacity"
     },
     {
+      "name": "mp_6b0d6f01",
+      "value": "Episode %s"
+    },
+    {
       "name": "mp_6b0f70c0",
       "value": "Pause command sent."
     },
@@ -6463,6 +7243,14 @@
     {
       "name": "mp_6b81edca",
       "value": "Switch access policy"
+    },
+    {
+      "name": "mp_6b9d450c",
+      "value": "Select target interaction channel"
+    },
+    {
+      "name": "mp_6ba1de9d",
+      "value": "Unsubscribe from album “%s”?"
     },
     {
       "name": "mp_6ba38995",
@@ -6501,6 +7289,10 @@
       "value": "Discard unconfirmed content, view server records only"
     },
     {
+      "name": "mp_6c0587a3",
+      "value": "%s min"
+    },
+    {
       "name": "mp_6c10cdb7",
       "value": "Failed to add the download. Check the download client status and try again."
     },
@@ -6511,6 +7303,10 @@
     {
       "name": "mp_6c16f214",
       "value": "This account cannot access the subscription calendar."
+    },
+    {
+      "name": "mp_6c17b849",
+      "value": "Use system wireless display or choose an audio output device."
     },
     {
       "name": "mp_6c2c7047",
@@ -6545,6 +7341,10 @@
       "value": "Proxy settings"
     },
     {
+      "name": "mp_6cab2569",
+      "value": "Limit send window"
+    },
+    {
       "name": "mp_6cbb7335",
       "value": "Port"
     },
@@ -6571,6 +7371,10 @@
     {
       "name": "mp_6d331ae9",
       "value": "Font size scaling"
+    },
+    {
+      "name": "mp_6d4347b1",
+      "value": "Permanently delete workflow “%s”?"
     },
     {
       "name": "mp_6d43583b",
@@ -6641,8 +7445,16 @@
       "value": "This account cannot search site torrents."
     },
     {
+      "name": "mp_6e829d52",
+      "value": "One release or subtitle group name per line"
+    },
+    {
       "name": "mp_6eb857b2",
       "value": "Landscape thumbnail"
+    },
+    {
+      "name": "mp_6ecb2078",
+      "value": "Failed to read global notification settings"
     },
     {
       "name": "mp_6ed2d0f9",
@@ -6671,6 +7483,10 @@
     {
       "name": "mp_6f2723f5",
       "value": "Leave blank to fetch automatically"
+    },
+    {
+      "name": "mp_6f4cdb6e",
+      "value": "No %s options available"
     },
     {
       "name": "mp_6f59bea2",
@@ -6733,8 +7549,16 @@
       "value": "Source: %s"
     },
     {
+      "name": "mp_706983ce",
+      "value": "Preparing playback…"
+    },
+    {
       "name": "mp_706df271",
       "value": "Confirm save"
+    },
+    {
+      "name": "mp_70747125",
+      "value": "Failed to upload attachment “%s”."
     },
     {
       "name": "mp_709ba614",
@@ -6861,6 +7685,10 @@
       "value": "Limit send time window"
     },
     {
+      "name": "mp_724fd423",
+      "value": "%s min · Clip %s"
+    },
+    {
       "name": "mp_7262b781",
       "value": "The page will open when ready. You can also retry now or change the server address."
     },
@@ -6885,6 +7713,10 @@
       "value": "Engine: %s"
     },
     {
+      "name": "mp_72f5ddc3",
+      "value": "Admins (%s)"
+    },
+    {
       "name": "mp_7328deeb",
       "value": "Connect"
     },
@@ -6903,6 +7735,10 @@
     {
       "name": "mp_734cc2ec",
       "value": "Top left"
+    },
+    {
+      "name": "mp_734eaa83",
+      "value": "%s nodes"
     },
     {
       "name": "mp_73660940",
@@ -6939,6 +7775,14 @@
     {
       "name": "mp_73d0f7d2",
       "value": "Auto-backup database"
+    },
+    {
+      "name": "mp_73eaa274",
+      "value": "Invalid parameter %s"
+    },
+    {
+      "name": "mp_73ee428c",
+      "value": "Linked %s, real-time session sync enabled"
     },
     {
       "name": "mp_73f8f537",
@@ -6985,6 +7829,10 @@
       "value": "Custom path"
     },
     {
+      "name": "mp_74b1d1ed",
+      "value": "Confirming only deletes the record in this instance (%s); the key in the system password manager can be removed separately."
+    },
+    {
       "name": "mp_74cebe19",
       "value": "Enter a new name"
     },
@@ -6995,6 +7843,10 @@
     {
       "name": "mp_751a4284",
       "value": "Resume download"
+    },
+    {
+      "name": "mp_754e49eb",
+      "value": "%s-%s %s"
     },
     {
       "name": "mp_75596066",
@@ -7011,6 +7863,10 @@
     {
       "name": "mp_759ac735",
       "value": "Pull to refresh later or try another tab."
+    },
+    {
+      "name": "mp_75add396",
+      "value": "Deleted font: %s"
     },
     {
       "name": "mp_75ae6a8a",
@@ -7045,8 +7901,20 @@
       "value": "No plugins match the current filters"
     },
     {
+      "name": "mp_7624ac7a",
+      "value": "Aliyun Drive sign-in QR code"
+    },
+    {
+      "name": "mp_762637a7",
+      "value": "Enter in device timezone %s; empty means never expires. Timezone is attached on submit; ambiguous or nonexistent daylight-saving times are rejected."
+    },
+    {
       "name": "mp_762ec4b3",
       "value": "Allow"
+    },
+    {
+      "name": "mp_762f4bbe",
+      "value": "Delete site “%s”? It cannot be restored."
     },
     {
       "name": "mp_7630a430",
@@ -7071,6 +7939,10 @@
     {
       "name": "mp_76852d8d",
       "value": "Select an existing record to quickly fill in its suffix and name."
+    },
+    {
+      "name": "mp_7685b2ad",
+      "value": "%s · %s seeders"
     },
     {
       "name": "mp_768d60e4",
@@ -7123,6 +7995,10 @@
     {
       "name": "mp_77457968",
       "value": "Compatible popup settings"
+    },
+    {
+      "name": "mp_77585747",
+      "value": "Link from “%s”"
     },
     {
       "name": "mp_775f8cca",
@@ -7181,6 +8057,10 @@
       "value": "Platform connection configuration"
     },
     {
+      "name": "mp_7827612b",
+      "value": "Send window "
+    },
+    {
       "name": "mp_78377361",
       "value": "The picker request identifier does not match"
     },
@@ -7217,6 +8097,14 @@
       "value": "Classify by source"
     },
     {
+      "name": "mp_789205a0",
+      "value": "Completed %s"
+    },
+    {
+      "name": "mp_78a8b129",
+      "value": "%s-%s schedule"
+    },
+    {
       "name": "mp_78d58991",
       "value": "Collapse to mini player bar"
     },
@@ -7225,8 +8113,16 @@
       "value": "Used to match media file names; on a match, the corresponding episode locator regex is generated automatically."
     },
     {
+      "name": "mp_78f549f8",
+      "value": "Removing “%s” also deletes its connection, notification routing and interaction policy. It has %s authorized member records and %s scheduled tasks (history is retained but disabled)."
+    },
+    {
       "name": "mp_78fe5b03",
       "value": "Deselect all"
+    },
+    {
+      "name": "mp_7923d38d",
+      "value": "Could not forget server; local sign-in could not be saved safely, please retry"
     },
     {
       "name": "mp_79325684",
@@ -7273,6 +8169,22 @@
       "value": "Rating ≥ 7"
     },
     {
+      "name": "mp_7a0e33ca",
+      "value": "%s entries"
+    },
+    {
+      "name": "mp_7a2555a1",
+      "value": "Albums (%s)"
+    },
+    {
+      "name": "mp_7a4a8f8c",
+      "value": "Remember this player"
+    },
+    {
+      "name": "mp_7a556af2",
+      "value": "Reset “%s”."
+    },
+    {
       "name": "mp_7a5c0fd3",
       "value": "Playback progress"
     },
@@ -7285,8 +8197,16 @@
       "value": "Notifications"
     },
     {
+      "name": "mp_7a719063",
+      "value": "Clone · %s"
+    },
+    {
       "name": "mp_7a924341",
       "value": "Share"
+    },
+    {
+      "name": "mp_7a9342e6",
+      "value": "%s (%s seasons · %s episodes)"
     },
     {
       "name": "mp_7a94d7d5",
@@ -7365,8 +8285,16 @@
       "value": "Retry loading"
     },
     {
+      "name": "mp_7b4f9b27",
+      "value": "Used %s / %s total"
+    },
+    {
       "name": "mp_7b5c6c04",
       "value": "Pin live metrics, lists or custom interactive cards from enabled plugins to the home screen."
+    },
+    {
+      "name": "mp_7b702ec8",
+      "value": "Subscribe to season %s"
     },
     {
       "name": "mp_7b8b9a0d",
@@ -7379,6 +8307,10 @@
     {
       "name": "mp_7bac1d5c",
       "value": "Callback inbound token"
+    },
+    {
+      "name": "mp_7bc641ad",
+      "value": "Updated channel order"
     },
     {
       "name": "mp_7bc92602",
@@ -7435,6 +8367,10 @@
     {
       "name": "mp_7cc6bcdf",
       "value": "Deleted the organization record and library file."
+    },
+    {
+      "name": "mp_7cc76a87",
+      "value": "Play %s"
     },
     {
       "name": "mp_7cc8d6a5",
@@ -7521,6 +8457,18 @@
       "value": "Allow all"
     },
     {
+      "name": "mp_7ddcbe76",
+      "value": "Follow default (%s)"
+    },
+    {
+      "name": "mp_7de03c25",
+      "value": "For custom storage types provided by plugins; the type ID is editable only at creation and then fixed."
+    },
+    {
+      "name": "mp_7de693e0",
+      "value": "Select local account"
+    },
+    {
       "name": "mp_7debf9cb",
       "value": "Settings"
     },
@@ -7605,6 +8553,10 @@
       "value": "Leave blank to match directory rules"
     },
     {
+      "name": "mp_7faf415a",
+      "value": "Reset run state and context progress of workflow “%s”?"
+    },
+    {
       "name": "mp_7fe40c57",
       "value": "Track matching"
     },
@@ -7661,8 +8613,16 @@
       "value": "Light"
     },
     {
+      "name": "mp_8103cb0c",
+      "value": "%s (multi-select)"
+    },
+    {
       "name": "mp_8105e9eb",
       "value": "Continue running"
+    },
+    {
+      "name": "mp_811b28ee",
+      "value": "Auto-download match rules (%s)"
     },
     {
       "name": "mp_81366d15",
@@ -7697,8 +8657,16 @@
       "value": "Music playback"
     },
     {
+      "name": "mp_81a60dce",
+      "value": "Completed %s/%s episodes · %s pending"
+    },
+    {
       "name": "mp_81a7b03c",
       "value": "Locked fields are protected by the connection identity; create a new connection to change them."
+    },
+    {
+      "name": "mp_81ae2964",
+      "value": "Permanently delete workflow “%s”? This cannot be undone."
     },
     {
       "name": "mp_81b98fd3",
@@ -7715,6 +8683,10 @@
     {
       "name": "mp_81d56e3e",
       "value": "Network Buffer"
+    },
+    {
+      "name": "mp_81de5d9f",
+      "value": "Selected %s / %s items"
     },
     {
       "name": "mp_81e25794",
@@ -7767,6 +8739,10 @@
     {
       "name": "mp_82f51682",
       "value": "Quality"
+    },
+    {
+      "name": "mp_83175774",
+      "value": "Failed to create channel authorization"
     },
     {
       "name": "mp_8319661c",
@@ -7913,6 +8889,10 @@
       "value": "Save site settings"
     },
     {
+      "name": "mp_84e3d9ec",
+      "value": "%s server"
+    },
+    {
       "name": "mp_84e431b3",
       "value": "Refresh medals"
     },
@@ -7937,6 +8917,10 @@
       "value": "Convert metadata to Simplified Chinese"
     },
     {
+      "name": "mp_852cfe3f",
+      "value": "%s · Built-in sync enabled, no separate linking needed"
+    },
+    {
       "name": "mp_8537ec3f",
       "value": "Failed to stop the background task; confirming the task status."
     },
@@ -7955,6 +8939,10 @@
     {
       "name": "mp_8555267e",
       "value": "Failed to trigger the subscription search. Try again later."
+    },
+    {
+      "name": "mp_858c16d2",
+      "value": "Permanently delete the request or authorization record for “%s”?"
     },
     {
       "name": "mp_858dbd2d",
@@ -8009,6 +8997,14 @@
       "value": "Re-enable this clone"
     },
     {
+      "name": "mp_86689a94",
+      "value": "Source (%s): %s"
+    },
+    {
+      "name": "mp_8692e02a",
+      "value": "%s episodes to upgrade"
+    },
+    {
       "name": "mp_86973bbc",
       "value": "Confirm storage deletion"
     },
@@ -8041,6 +9037,10 @@
       "value": "Server address"
     },
     {
+      "name": "mp_86fd8475",
+      "value": "Reloaded “%s”."
+    },
+    {
       "name": "mp_8707de1a",
       "value": "Enable filesystem proxy"
     },
@@ -8065,6 +9065,10 @@
       "value": "Version history"
     },
     {
+      "name": "mp_87787fcd",
+      "value": "Matched recognition words (%s)"
+    },
+    {
       "name": "mp_877e60cf",
       "value": "Per-operation time limit (seconds)"
     },
@@ -8081,8 +9085,16 @@
       "value": "No titles match the current filters"
     },
     {
+      "name": "mp_87b09ef8",
+      "value": "Allow passkey sign-in to this instance from the following address:\n%s"
+    },
+    {
       "name": "mp_87d0554f",
       "value": "Music albums and tracks"
+    },
+    {
+      "name": "mp_87f1d513",
+      "value": "%s  Priority %s"
     },
     {
       "name": "mp_8821fa3d",
@@ -8181,12 +9193,20 @@
       "value": "Source path copied."
     },
     {
+      "name": "mp_89d17fd8",
+      "value": "%s hours"
+    },
+    {
       "name": "mp_89e13784",
       "value": "Couldn't load title details right now"
     },
     {
       "name": "mp_89e77dae",
       "value": "Now playing"
+    },
+    {
+      "name": "mp_89f62590",
+      "value": "Segments · %s parts"
     },
     {
       "name": "mp_8_5920f619",
@@ -8211,6 +9231,10 @@
     {
       "name": "mp_8a391350",
       "value": "Standard layering"
+    },
+    {
+      "name": "mp_8a3f8302",
+      "value": "This month +%s"
     },
     {
       "name": "mp_8a6efbdf",
@@ -8263,6 +9287,14 @@
     {
       "name": "mp_8b1c4cb4",
       "value": "Name duplicates another storage"
+    },
+    {
+      "name": "mp_8b524374",
+      "value": "Ran %s times"
+    },
+    {
+      "name": "mp_8b554c08",
+      "value": "Last watched at %s, resume playback?"
     },
     {
       "name": "mp_8b826b8b",
@@ -8337,6 +9369,10 @@
       "value": "No content"
     },
     {
+      "name": "mp_8c7c3b8e",
+      "value": "A clone cannot create another clone; go back to the source plugin “%s”."
+    },
+    {
       "name": "mp_8c881e72",
       "value": "The current list has not finished loading. Try again later."
     },
@@ -8369,8 +9405,20 @@
       "value": "Science Fiction"
     },
     {
+      "name": "mp_8d9f6a8c",
+      "value": "The remembered player could not open; please choose again"
+    },
+    {
+      "name": "mp_8da81c0e",
+      "value": "Disable channel interaction for the selected %s members?"
+    },
+    {
       "name": "mp_8db14fa6",
       "value": "Bing"
+    },
+    {
+      "name": "mp_8db5ce17",
+      "value": "Reopen %s"
     },
     {
       "name": "mp_8dd153b4",
@@ -8433,12 +9481,20 @@
       "value": "Copy task name"
     },
     {
+      "name": "mp_8f46da7d",
+      "value": "%s more actions"
+    },
+    {
       "name": "mp_8f4f29db",
       "value": "Failed to load scraping strategy"
     },
     {
       "name": "mp_8f534407",
       "value": "Plugin widget"
+    },
+    {
+      "name": "mp_8f5df8b4",
+      "value": "Channel admins can search, subscribe, download and run scheduled tasks"
     },
     {
       "name": "mp_8f66cf24",
@@ -8467,6 +9523,10 @@
     {
       "name": "mp_8fe7d8ab",
       "value": "Only media data-source modules enabled on the server are shown; enable or disable built-in modules in Advanced Settings."
+    },
+    {
+      "name": "mp_8fea4b1d",
+      "value": "Total upload %s"
     },
     {
       "name": "mp_8feb9308",
@@ -8513,8 +9573,16 @@
       "value": "Charts, albums & playback"
     },
     {
+      "name": "mp_90e1e17c",
+      "value": "%s messages%s"
+    },
+    {
       "name": "mp_90f9250e",
       "value": "Proxy"
+    },
+    {
+      "name": "mp_91091878",
+      "value": "%s settings · %s"
     },
     {
       "name": "mp_911ed974",
@@ -8537,6 +9605,10 @@
       "value": "No matching users"
     },
     {
+      "name": "mp_9189ce81",
+      "value": "Quality and upgrade preset"
+    },
+    {
       "name": "mp_919ce0e4",
       "value": "Run from start"
     },
@@ -8549,6 +9621,10 @@
       "value": "Confirm update"
     },
     {
+      "name": "mp_91c43f71",
+      "value": "Search “%s” · %s"
+    },
+    {
       "name": "mp_91c8fea8",
       "value": "The connection version has changed; your draft has been kept. Go back and reopen to check."
     },
@@ -8559,6 +9635,10 @@
     {
       "name": "mp_91da0396",
       "value": "Quick prefix"
+    },
+    {
+      "name": "mp_91fc1b91",
+      "value": "Only when the original message has no bound target on this connection"
     },
     {
       "name": "mp_9203b76d",
@@ -8737,8 +9817,20 @@
       "value": "Auto-hide"
     },
     {
+      "name": "mp_94aee386",
+      "value": "%s seeds"
+    },
+    {
+      "name": "mp_94c5c89f",
+      "value": "The selected %s records include %s authorized members; deleting revokes their access immediately. Continue?"
+    },
+    {
       "name": "mp_94d1041d",
       "value": "Select sites"
+    },
+    {
+      "name": "mp_94ea5f02",
+      "value": "Switching to “%s” clears the current %s auto-download rules. Continue?"
     },
     {
       "name": "mp_9513052e",
@@ -8773,6 +9865,10 @@
       "value": "New folder"
     },
     {
+      "name": "mp_95e31fb7",
+      "value": "Registered"
+    },
+    {
       "name": "mp_95e94231",
       "value": "File sort order, %s"
     },
@@ -8805,8 +9901,16 @@
       "value": "Multi-share directory mode"
     },
     {
+      "name": "mp_968644c6",
+      "value": "Unsubscribe from 《%s》%s?"
+    },
+    {
       "name": "mp_96968a6d",
       "value": "Enable event notification delivery"
+    },
+    {
+      "name": "mp_969affd7",
+      "value": "Enabled message types (%s selected)"
     },
     {
       "name": "mp_969de5da",
@@ -8827,6 +9931,10 @@
     {
       "name": "mp_96e646e3",
       "value": "Danmaku Service"
+    },
+    {
+      "name": "mp_97355260",
+      "value": "Remove notification channel connection “%s”?"
     },
     {
       "name": "mp_9745b10e",
@@ -8949,6 +10057,10 @@
       "value": "Now playing"
     },
     {
+      "name": "mp_9986f32f",
+      "value": "Blu-ray titles"
+    },
+    {
       "name": "mp_9990574b",
       "value": "titles following"
     },
@@ -8963,6 +10075,10 @@
     {
       "name": "mp_999d7122",
       "value": "Quick Tools"
+    },
+    {
+      "name": "mp_99bc7cef",
+      "value": "Approve the selected %s members as regular members?"
     },
     {
       "name": "mp_99f6904f",
@@ -9001,8 +10117,16 @@
       "value": "Background status pending confirmation"
     },
     {
+      "name": "mp_9a316693",
+      "value": "%s days ago"
+    },
+    {
       "name": "mp_9a5374da",
       "value": "Cast & crew"
+    },
+    {
+      "name": "mp_9a8ec8bb",
+      "value": "View %s results"
     },
     {
       "name": "mp_9aba7b5e",
@@ -9041,6 +10165,10 @@
       "value": "Save override"
     },
     {
+      "name": "mp_9b288eeb",
+      "value": "%s · %s · %s seeders"
+    },
+    {
       "name": "mp_9b33879a",
       "value": "Server and shares"
     },
@@ -9059,6 +10187,10 @@
     {
       "name": "mp_9ba763ea",
       "value": "User"
+    },
+    {
+      "name": "mp_9bb1a0fc",
+      "value": "A system permission request is already in progress"
     },
     {
       "name": "mp_9bc7d84c",
@@ -9095,6 +10227,10 @@
     {
       "name": "mp_9c4744a8",
       "value": "In multi-share mode, the root directory is accessed as /<share name>/..."
+    },
+    {
+      "name": "mp_9c4db3f4",
+      "value": "%s seasons subscribed"
     },
     {
       "name": "mp_9c50df2a",
@@ -9151,6 +10287,10 @@
     {
       "name": "mp_9d02d121",
       "value": "Connecting…"
+    },
+    {
+      "name": "mp_9d0767c7",
+      "value": "Subscribed to %s seasons"
     },
     {
       "name": "mp_9d141a18",
@@ -9221,8 +10361,16 @@
       "value": "Create plugin clone"
     },
     {
+      "name": "mp_9e83c867",
+      "value": "%s selected"
+    },
+    {
       "name": "mp_9e857c75",
       "value": "Recognize & Rules"
+    },
+    {
+      "name": "mp_9e94a9c0",
+      "value": "%s, weekday %s%s%s"
     },
     {
       "name": "mp_9ea1ca66",
@@ -9259,6 +10407,10 @@
     {
       "name": "mp_9f7ff8ca",
       "value": "Blu-ray menus are unavailable on this device. You can still play the main feature."
+    },
+    {
+      "name": "mp_9fcefd8d",
+      "value": "Undo"
     },
     {
       "name": "mp_9fde7655",
@@ -9349,6 +10501,10 @@
       "value": "Restore defaults"
     },
     {
+      "name": "mp_a1a82788",
+      "value": "Aspect ratio · %s"
+    },
+    {
       "name": "mp_a1aaf352",
       "value": "Username"
     },
@@ -9425,6 +10581,10 @@
       "value": "View project homepage"
     },
     {
+      "name": "mp_a325e937",
+      "value": "After creation, connection settings open automatically to scan the WeChat QR code and sign in."
+    },
+    {
       "name": "mp_a326c927",
       "value": "Douban Music"
     },
@@ -9435,6 +10595,10 @@
     {
       "name": "mp_a33738a8",
       "value": "Options come from the full plugin-market snapshot and sync automatically after refresh."
+    },
+    {
+      "name": "mp_a339fefd",
+      "value": "Target address"
     },
     {
       "name": "mp_a352332e",
@@ -9533,6 +10697,10 @@
       "value": "Search community shares"
     },
     {
+      "name": "mp_a476c149",
+      "value": "Currently on mobile data"
+    },
+    {
       "name": "mp_a4ac238f",
       "value": "No custom font imported yet; using the system font"
     },
@@ -9581,6 +10749,10 @@
       "value": "Bot key"
     },
     {
+      "name": "mp_a537f609",
+      "value": "%s · Token expired, link again to restore the real-time playback session"
+    },
+    {
       "name": "mp_a5462cf0",
       "value": "Couldn’t delete the task. Try again later."
     },
@@ -9613,6 +10785,10 @@
       "value": "Select media"
     },
     {
+      "name": "mp_a5ef1d50",
+      "value": "No notification channel has bot interaction enabled; enable at least one interactive connection in Notification Channels first."
+    },
+    {
       "name": "mp_a5f8c930",
       "value": "%s remaining"
     },
@@ -9639,6 +10815,10 @@
     {
       "name": "mp_a647d26a",
       "value": "All libraries"
+    },
+    {
+      "name": "mp_a64e19de",
+      "value": "Scheduled services (%s)"
     },
     {
       "name": "mp_a661761b",
@@ -9709,6 +10889,14 @@
       "value": "New workflow"
     },
     {
+      "name": "mp_a77c8625",
+      "value": "Paused subscription “%s”"
+    },
+    {
+      "name": "mp_a79cfe2d",
+      "value": "Size"
+    },
+    {
       "name": "mp_a7d00168",
       "value": "Resolver server"
     },
@@ -9765,6 +10953,10 @@
       "value": "Discard unsaved changes?"
     },
     {
+      "name": "mp_a85b0e89",
+      "value": "Selected"
+    },
+    {
       "name": "mp_a85bc4cb",
       "value": "Enter path manually…"
     },
@@ -9781,12 +10973,20 @@
       "value": "Rebind"
     },
     {
+      "name": "mp_a8c120ba",
+      "value": "Reset connection settings and authorization for “%s”?"
+    },
+    {
       "name": "mp_a8d7c304",
       "value": "Explore the plugin marketplace"
     },
     {
       "name": "mp_a8ec18d9",
       "value": "Delivery rule identity has changed"
+    },
+    {
+      "name": "mp_a90e376c",
+      "value": "%sd %sh %sm"
     },
     {
       "name": "mp_a93b55d8",
@@ -9829,6 +11029,10 @@
       "value": "Suffix may only contain letters or digits (A-Z, a-z, 0-9)"
     },
     {
+      "name": "mp_aa2af2b4",
+      "value": "%s · Next %s"
+    },
+    {
       "name": "mp_aa3ef38c",
       "value": "New bot token"
     },
@@ -9851,6 +11055,10 @@
     {
       "name": "mp_aa9a3281",
       "value": "Follow system settings"
+    },
+    {
+      "name": "mp_aa9b0dec",
+      "value": "Time offset: %s"
     },
     {
       "name": "mp_aa9d83ef",
@@ -9883,6 +11091,10 @@
     {
       "name": "mp_aadcba4e",
       "value": "Preselect audio track"
+    },
+    {
+      "name": "mp_aaee7d77",
+      "value": "Seeders"
     },
     {
       "name": "mp_aaeeb327",
@@ -9945,6 +11157,10 @@
       "value": "Copy link"
     },
     {
+      "name": "mp_abb4d8c1",
+      "value": "Release calendar · %s-%s"
+    },
+    {
       "name": "mp_abc90ebc",
       "value": "Library playback"
     },
@@ -10005,6 +11221,10 @@
       "value": "Page resources failed to load. Check the connection and retry."
     },
     {
+      "name": "mp_accept_90facf60",
+      "value": "The system cannot represent the type in accept: %s"
+    },
+    {
       "name": "mp_accept_ad493801",
       "value": "The selection does not match the accept filter"
     },
@@ -10021,6 +11241,10 @@
       "value": "No playable audio file on the media server matched the current track."
     },
     {
+      "name": "mp_acd57553",
+      "value": "Delete subscription “%s”?"
+    },
+    {
       "name": "mp_acf014bf",
       "value": "Progress"
     },
@@ -10031,6 +11255,10 @@
     {
       "name": "mp_acoustid_712ab159",
       "value": "AcoustID key"
+    },
+    {
+      "name": "mp_ad061c9f",
+      "value": "No version history"
     },
     {
       "name": "mp_ad1a84c1",
@@ -10047,6 +11275,10 @@
     {
       "name": "mp_ad75005e",
       "value": "Clear art"
+    },
+    {
+      "name": "mp_ad9839ee",
+      "value": "Today's trending chart and lossless album picks"
     },
     {
       "name": "mp_adad9984",
@@ -10141,6 +11373,10 @@
       "value": "Could not load workflow details for now"
     },
     {
+      "name": "mp_af2f1c9c",
+      "value": "Delete subscription “%s”? This cannot be undone."
+    },
+    {
       "name": "mp_af396a31",
       "value": "Failed to reset plugin. Try again later."
     },
@@ -10151,6 +11387,10 @@
     {
       "name": "mp_af77b98a",
       "value": "%s pts"
+    },
+    {
+      "name": "mp_af7be3a0",
+      "value": "Deleted subscription history for “%s”."
     },
     {
       "name": "mp_af8a0871",
@@ -10173,8 +11413,20 @@
       "value": "Subscription sharing"
     },
     {
+      "name": "mp_afaee735",
+      "value": "Plugin dashboard"
+    },
+    {
       "name": "mp_afb3c40c",
       "value": "Music"
+    },
+    {
+      "name": "mp_afdeef39",
+      "value": "More actions %s"
+    },
+    {
+      "name": "mp_afe6993d",
+      "value": "Failed to load system modules"
     },
     {
       "name": "mp_afebfeda",
@@ -10249,6 +11501,10 @@
       "value": "Hide API Key"
     },
     {
+      "name": "mp_api_token_d63c4563",
+      "value": "Enter %s API Token"
+    },
+    {
       "name": "mp_apns_2903775f",
       "value": "APNs Alerts"
     },
@@ -10287,6 +11543,10 @@
     {
       "name": "mp_app_08c8a84f",
       "value": "Unable to load the widget profile. Check it in the App"
+    },
+    {
+      "name": "mp_app_10f07199",
+      "value": "Play in app instead"
     },
     {
       "name": "mp_app_128fbce4",
@@ -10449,8 +11709,20 @@
       "value": "Live network"
     },
     {
+      "name": "mp_b01bba6f",
+      "value": "Playback speed (%s)"
+    },
+    {
+      "name": "mp_b02712f1",
+      "value": "%s · Saved token expired, link again to restore the real-time playback session"
+    },
+    {
       "name": "mp_b03887f2",
       "value": "Organization queue"
+    },
+    {
+      "name": "mp_b03ee455",
+      "value": "Author commits %s"
     },
     {
       "name": "mp_b0596a3c",
@@ -10473,12 +11745,20 @@
       "value": "Audio quality and upgrade"
     },
     {
+      "name": "mp_b078710c",
+      "value": "Clear saved connection credentials for “%s”?"
+    },
+    {
       "name": "mp_b08c0c9f",
       "value": "Scraping strategy saved"
     },
     {
       "name": "mp_b0906ca3",
       "value": "Details link prefix"
+    },
+    {
+      "name": "mp_b09b215f",
+      "value": "One file-organizing block word per line"
     },
     {
       "name": "mp_b0b83298",
@@ -10507,6 +11787,10 @@
     {
       "name": "mp_b10aa223",
       "value": "Apply source classification?"
+    },
+    {
+      "name": "mp_b10b0633",
+      "value": "%s ratings"
     },
     {
       "name": "mp_b1148459",
@@ -10539,6 +11823,10 @@
     {
       "name": "mp_b14f0fab",
       "value": "Go back"
+    },
+    {
+      "name": "mp_b1590854",
+      "value": "Delete “%s”?"
     },
     {
       "name": "mp_b168ef48",
@@ -10599,6 +11887,14 @@
     {
       "name": "mp_b2a096d2",
       "value": "Push download ›"
+    },
+    {
+      "name": "mp_b2b6cbc4",
+      "value": "Failed to create plugin clone: %s"
+    },
+    {
+      "name": "mp_b2bcaa51",
+      "value": "Clear %s"
     },
     {
       "name": "mp_b2c69136",
@@ -10669,6 +11965,10 @@
       "value": "The service briefly stops during restart, then returns on the new version."
     },
     {
+      "name": "mp_b40cf5dc",
+      "value": "Delete subscription “%s”?"
+    },
+    {
       "name": "mp_b4290144",
       "value": "Delete this rule"
     },
@@ -10737,6 +12037,10 @@
       "value": "Credentials are sent only to this server. Saved credentials stay on this device. Verification codes are never saved."
     },
     {
+      "name": "mp_b525211e",
+      "value": "Platform user identity"
+    },
+    {
       "name": "mp_b52ce5fc",
       "value": "Name ↓"
     },
@@ -10779,6 +12083,10 @@
     {
       "name": "mp_b639d60c",
       "value": "Connection status"
+    },
+    {
+      "name": "mp_b643f755",
+      "value": "Browser emulation rendering"
     },
     {
       "name": "mp_b64804ba",
@@ -10837,6 +12145,10 @@
       "value": "Presets"
     },
     {
+      "name": "mp_b74c8397",
+      "value": "%s titles"
+    },
+    {
       "name": "mp_b74ce224",
       "value": "Seasons"
     },
@@ -10851,6 +12163,10 @@
     {
       "name": "mp_b75bb3df",
       "value": "Choose playback speed"
+    },
+    {
+      "name": "mp_b7694cf6",
+      "value": "Disable “%s”?"
     },
     {
       "name": "mp_b76afb94",
@@ -10901,6 +12217,10 @@
       "value": "Tap “+” at the top right to add action nodes and arrange connections automatically; drag nodes to adjust positions."
     },
     {
+      "name": "mp_b83ffe11",
+      "value": "No content related to “%s”"
+    },
+    {
       "name": "mp_b845758d",
       "value": "Sort and filter"
     },
@@ -10931,6 +12251,10 @@
     {
       "name": "mp_b8a81b7a",
       "value": "Discard"
+    },
+    {
+      "name": "mp_b8a83e22",
+      "value": "Quality and filter preset"
     },
     {
       "name": "mp_b8d0b7f3",
@@ -10967,6 +12291,10 @@
     {
       "name": "mp_b942231c",
       "value": "Choose Blu-ray Folder"
+    },
+    {
+      "name": "mp_b94cdac5",
+      "value": "Unlinked the personal account for %s."
     },
     {
       "name": "mp_b9655447",
@@ -11053,6 +12381,10 @@
       "value": "Cancelling and cleaning temporary files…"
     },
     {
+      "name": "mp_baa74ff0",
+      "value": "Delete directory configuration “%s”?"
+    },
+    {
       "name": "mp_baabf9e0",
       "value": "Scope"
     },
@@ -11097,6 +12429,10 @@
       "value": "Danmaku service Base URL"
     },
     {
+      "name": "mp_bb0173bd",
+      "value": "Last checked: %s"
+    },
+    {
       "name": "mp_bb123a0e",
       "value": "Enter one placeholder recognition regex per line"
     },
@@ -11137,12 +12473,20 @@
       "value": "Preview source classification"
     },
     {
+      "name": "mp_bbe53d8e",
+      "value": "%s sites"
+    },
+    {
       "name": "mp_bbfbba8b",
       "value": "Graphic badge"
     },
     {
       "name": "mp_bc1decaa",
       "value": "Generating preview…"
+    },
+    {
+      "name": "mp_bc20e38b",
+      "value": "Please check your network connection or try again later."
     },
     {
       "name": "mp_bc2b8f51",
@@ -11189,12 +12533,24 @@
       "value": "Video torrents"
     },
     {
+      "name": "mp_bcc58a86",
+      "value": "No site history statistics"
+    },
+    {
       "name": "mp_bcd3702f",
       "value": "Native"
     },
     {
       "name": "mp_bce23e8a",
       "value": "Account credentials"
+    },
+    {
+      "name": "mp_bce67174",
+      "value": "%s filter, %s selected"
+    },
+    {
+      "name": "mp_bcee9cc0",
+      "value": "Status: %s"
     },
     {
       "name": "mp_bcfca951",
@@ -11297,6 +12653,14 @@
       "value": "Blu-ray disc · BDMV detected"
     },
     {
+      "name": "mp_be08b725",
+      "value": "Link account %s"
+    },
+    {
+      "name": "mp_be100b4e",
+      "value": "Start gradient color"
+    },
+    {
       "name": "mp_be3ec1ce",
       "value": "Couldn’t identify the selected file’s media format."
     },
@@ -11341,6 +12705,10 @@
       "value": "Bearer (optional)"
     },
     {
+      "name": "mp_becb45fd",
+      "value": "Select above or enter an account ID"
+    },
+    {
       "name": "mp_bed172ef",
       "value": "About"
     },
@@ -11353,12 +12721,20 @@
       "value": "Also delete the original file in the downloads folder"
     },
     {
+      "name": "mp_bf474ba5",
+      "value": "Select same-spec site sources (%s/%s selected)"
+    },
+    {
       "name": "mp_bf5faf0b",
       "value": "Custom episode format"
     },
     {
       "name": "mp_bf744779",
       "value": "Pending library import"
+    },
+    {
+      "name": "mp_bf82c4e4",
+      "value": "Used %s"
     },
     {
       "name": "mp_bf9da781",
@@ -11373,8 +12749,16 @@
       "value": "Also delete the organized file in the library"
     },
     {
+      "name": "mp_bfcdeda0",
+      "value": "%s · Linked account %s"
+    },
+    {
       "name": "mp_bff1a407",
       "value": "Multi-name search"
+    },
+    {
+      "name": "mp_bffaf31d",
+      "value": "Plugin avatars (%s)"
     },
     {
       "name": "mp_bot_7dd639d0",
@@ -11387,6 +12771,10 @@
     {
       "name": "mp_c0080635",
       "value": "Unknown media"
+    },
+    {
+      "name": "mp_c0208432",
+      "value": "%s seconds ago"
     },
     {
       "name": "mp_c023e8d2",
@@ -11419,6 +12807,10 @@
     {
       "name": "mp_c0890ec4",
       "value": "Delete this organization directory configuration?"
+    },
+    {
+      "name": "mp_c090a515",
+      "value": "No other nodes on the canvas to link; add more action nodes first."
     },
     {
       "name": "mp_c0939594",
@@ -11669,6 +13061,10 @@
       "value": "Delivery to all platform members must be limited to “All user notifications”"
     },
     {
+      "name": "mp_c528efbf",
+      "value": "Virtual remote"
+    },
+    {
       "name": "mp_c55d54fe",
       "value": "Scrolling"
     },
@@ -11681,12 +13077,20 @@
       "value": "Reading installed plugin assistant avatars…"
     },
     {
+      "name": "mp_c595e1f4",
+      "value": "%s episodes"
+    },
+    {
       "name": "mp_c5a1305f",
       "value": "Custom icon"
     },
     {
       "name": "mp_c5ca3950",
       "value": "Torrents"
+    },
+    {
+      "name": "mp_c5d7ae57",
+      "value": "%s seasons"
     },
     {
       "name": "mp_c5db6b99",
@@ -11763,6 +13167,10 @@
     {
       "name": "mp_c6e3d9bb",
       "value": "The current screen cannot open system sharing"
+    },
+    {
+      "name": "mp_c6f7dcc8",
+      "value": "Share ratio %s%s%s"
     },
     {
       "name": "mp_c6faf48d",
@@ -11845,6 +13253,10 @@
       "value": "Password"
     },
     {
+      "name": "mp_c855666a",
+      "value": "Display name (note)"
+    },
+    {
       "name": "mp_c85d9132",
       "value": "Search…"
     },
@@ -11905,6 +13317,14 @@
       "value": "Share or folder not found."
     },
     {
+      "name": "mp_c9160ff0",
+      "value": "Guest mode carries no account or token and only accesses the %s public directory."
+    },
+    {
+      "name": "mp_c9365c4d",
+      "value": "Registered commands (%s)"
+    },
+    {
       "name": "mp_c938fbfe",
       "value": "Aurora Lime"
     },
@@ -11961,6 +13381,10 @@
       "value": "Interaction management configuration saved."
     },
     {
+      "name": "mp_c9fe2bbf",
+      "value": "History trend (last %s records)"
+    },
+    {
       "name": "mp_ca00c78d",
       "value": "Changing language reloads the current page and shares the setting with the web interface."
     },
@@ -11985,6 +13409,10 @@
       "value": "Could not get background services for now"
     },
     {
+      "name": "mp_ca6e370a",
+      "value": "Resume %s"
+    },
+    {
       "name": "mp_ca7a714a",
       "value": "Download client category"
     },
@@ -12001,6 +13429,10 @@
       "value": "Add path mapping"
     },
     {
+      "name": "mp_ca9c8cea",
+      "value": "Awarded to @%s"
+    },
+    {
       "name": "mp_ca9da187",
       "value": "Parameter content"
     },
@@ -12011,6 +13443,10 @@
     {
       "name": "mp_cac4c98e",
       "value": "Refresh authorization list"
+    },
+    {
+      "name": "mp_caf23426",
+      "value": "Deleted subscription “%s”"
     },
     {
       "name": "mp_cam_1bab86bd",
@@ -12053,6 +13489,14 @@
       "value": "Remove blocked word"
     },
     {
+      "name": "mp_cb555100",
+      "value": "Custom (%s)"
+    },
+    {
+      "name": "mp_cb5bd0b8",
+      "value": "About to play “%s”. Streaming may use significant mobile data. Continue?"
+    },
+    {
       "name": "mp_cb614875",
       "value": "Global notification scope by message type"
     },
@@ -12077,6 +13521,10 @@
       "value": "Refresh plugin data"
     },
     {
+      "name": "mp_cb9e190f",
+      "value": "%s nodes · Ran %s times · %s"
+    },
+    {
       "name": "mp_cbaa3cdf",
       "value": "Disconnect authorization"
     },
@@ -12091,6 +13539,10 @@
     {
       "name": "mp_cbd05864",
       "value": "Close player"
+    },
+    {
+      "name": "mp_cbd41bfa",
+      "value": "Registered keys"
     },
     {
       "name": "mp_cbe58211",
@@ -12111,6 +13563,10 @@
     {
       "name": "mp_cbfaa262",
       "value": "Check for site resource updates"
+    },
+    {
+      "name": "mp_cc02acbd",
+      "value": "Copy “%s” to my workflows?"
     },
     {
       "name": "mp_cc108b95",
@@ -12149,6 +13605,10 @@
       "value": "Access upstream via system proxy"
     },
     {
+      "name": "mp_cc6cfb5e",
+      "value": "Up next · %s"
+    },
+    {
       "name": "mp_cc857632",
       "value": "Preview failed: %s"
     },
@@ -12177,6 +13637,14 @@
       "value": "Server danmaku cache"
     },
     {
+      "name": "mp_ccb87016",
+      "value": "Permanently delete the selected %s authorization records?"
+    },
+    {
+      "name": "mp_ccbfc86e",
+      "value": "%s titles"
+    },
+    {
       "name": "mp_ccc3a7ae",
       "value": "Finding the main feature…"
     },
@@ -12195,6 +13663,10 @@
     {
       "name": "mp_cd9cf570",
       "value": "Live status"
+    },
+    {
+      "name": "mp_cd9deb73",
+      "value": "Skip organizing when a folder or file name contains a block word, keeping samples, extras and ads out of the library."
     },
     {
       "name": "mp_cd9dfe0b",
@@ -12253,12 +13725,24 @@
       "value": "Processing…"
     },
     {
+      "name": "mp_ceb9efc8",
+      "value": "Next: %s"
+    },
+    {
+      "name": "mp_cecaa619",
+      "value": "Contribution · %s"
+    },
+    {
       "name": "mp_cede3c34",
       "value": "No channel authorization records in this category"
     },
     {
       "name": "mp_cf0f5ebb",
       "value": "＋ Add subtitles"
+    },
+    {
+      "name": "mp_cf206ed8",
+      "value": "Workflow actions (%s)"
     },
     {
       "name": "mp_cf3fa276",
@@ -12291,6 +13775,10 @@
     {
       "name": "mp_cf892e2e",
       "value": "Reading server update status…"
+    },
+    {
+      "name": "mp_cfc08144",
+      "value": "Permanently delete account “%s”?"
     },
     {
       "name": "mp_cfc44a3b",
@@ -12429,12 +13917,20 @@
       "value": "Example: custom1"
     },
     {
+      "name": "mp_customization_25798b0c",
+      "value": "Add custom placeholder recognition regex; reference matched text in rename templates via {customization}."
+    },
+    {
       "name": "mp_customization_2bf0cbd1",
       "value": "Add custom placeholder recognition regexes; use {customization} in the rename format."
     },
     {
       "name": "mp_d013d4bd",
       "value": "Registration is unavailable. Check the OS version, app signing and domain association."
+    },
+    {
+      "name": "mp_d022b290",
+      "value": "Watched %s%% · Blu-ray disc"
     },
     {
       "name": "mp_d046ac70",
@@ -12447,6 +13943,10 @@
     {
       "name": "mp_d07e30d7",
       "value": "Popular searches"
+    },
+    {
+      "name": "mp_d083bc7a",
+      "value": "The current admission or auto-download mode will clear %s configured rules. Save anyway?"
     },
     {
       "name": "mp_d085e83e",
@@ -12509,6 +14009,10 @@
       "value": "Share subscription statistics"
     },
     {
+      "name": "mp_d137e118",
+      "value": "Title %s"
+    },
+    {
       "name": "mp_d13f0c35",
       "value": "Server update operation failed"
     },
@@ -12525,12 +14029,20 @@
       "value": "Choose what to delete for “%s”:"
     },
     {
+      "name": "mp_d18fdd6b",
+      "value": "Could not switch server; local sign-in is being restored, try again later"
+    },
+    {
       "name": "mp_d19e8611",
       "value": "Audio tracks"
     },
     {
       "name": "mp_d1a6b96b",
       "value": "Search site name or domain"
+    },
+    {
+      "name": "mp_d1ab2f0b",
+      "value": "Resumed playback from %s"
     },
     {
       "name": "mp_d1b77244",
@@ -12557,8 +14069,20 @@
       "value": "This account does not have permission for this action."
     },
     {
+      "name": "mp_d212f2e4",
+      "value": "Author: %s"
+    },
+    {
+      "name": "mp_d21ed803",
+      "value": "Reset configuration and cache for “%s”? This cannot be undone."
+    },
+    {
       "name": "mp_d26509c6",
       "value": "About and source management"
+    },
+    {
+      "name": "mp_d284473c",
+      "value": "Resubscribe %s"
     },
     {
       "name": "mp_d285886c",
@@ -12645,8 +14169,16 @@
       "value": "The selected content is unavailable for this account"
     },
     {
+      "name": "mp_d402143c",
+      "value": "Delete search term %s"
+    },
+    {
       "name": "mp_d40736bd",
       "value": "Season / episode"
+    },
+    {
+      "name": "mp_d42b3808",
+      "value": "Shared workflow “%s” to the community."
     },
     {
       "name": "mp_d42da9e2",
@@ -12673,6 +14205,10 @@
       "value": "Refreshing"
     },
     {
+      "name": "mp_d4880c8f",
+      "value": "Resume the feature from %s%%, or open the full Blu-ray menu."
+    },
+    {
       "name": "mp_d48cc3b1",
       "value": "Marketplace filters"
     },
@@ -12691,6 +14227,14 @@
     {
       "name": "mp_d4e9ca3d",
       "value": "Active"
+    },
+    {
+      "name": "mp_d4f05eba",
+      "value": "Switch loop mode, current %s"
+    },
+    {
+      "name": "mp_d4f58eaf",
+      "value": "%s airing"
     },
     {
       "name": "mp_d509b7e6",
@@ -12769,8 +14313,16 @@
       "value": "After disabling, it leaves the registered list; one row is kept in this panel for undo."
     },
     {
+      "name": "mp_d6035db0",
+      "value": "Highest tier reached"
+    },
+    {
       "name": "mp_d60537c0",
       "value": "Subscribed"
+    },
+    {
+      "name": "mp_d6227bf2",
+      "value": "Reset run state and context progress of workflow “%s”?"
     },
     {
       "name": "mp_d626470d",
@@ -12805,6 +14357,10 @@
       "value": "Loading rule groups…"
     },
     {
+      "name": "mp_d672aadd",
+      "value": "%s minutes ago"
+    },
+    {
       "name": "mp_d6740f44",
       "value": "Output language"
     },
@@ -12819,6 +14375,10 @@
     {
       "name": "mp_d6956ff9",
       "value": "Total episodes"
+    },
+    {
+      "name": "mp_d6b75779",
+      "value": "Library (%s): %s"
     },
     {
       "name": "mp_d6cc30dc",
@@ -12837,12 +14397,20 @@
       "value": "Guest mode"
     },
     {
+      "name": "mp_d706295e",
+      "value": "%s sites ▾"
+    },
+    {
       "name": "mp_d7094a5a",
       "value": "Delete selected items"
     },
     {
       "name": "mp_d70d4250",
       "value": "Saving..."
+    },
+    {
+      "name": "mp_d729683d",
+      "value": "Partially in library %s/%s episodes%s"
     },
     {
       "name": "mp_d7485244",
@@ -12873,6 +14441,10 @@
       "value": "Site options"
     },
     {
+      "name": "mp_d7981e6f",
+      "value": "Total download %s"
+    },
+    {
       "name": "mp_d7c266f9",
       "value": "Identified"
     },
@@ -12897,6 +14469,10 @@
       "value": "Widget read-only authorization"
     },
     {
+      "name": "mp_d82a2510",
+      "value": "%s nodes · %s links"
+    },
+    {
       "name": "mp_d84b7c84",
       "value": "Last day of each month"
     },
@@ -12913,12 +14489,20 @@
       "value": "Confirm allowing passkey sign-in to the current instance via the following address:\n"
     },
     {
+      "name": "mp_d8958a37",
+      "value": "%s scope"
+    },
+    {
       "name": "mp_d8be3d37",
       "value": "Deleted the organization record, source and library files."
     },
     {
       "name": "mp_d8c140ed",
       "value": "Refresh Danmaku"
+    },
+    {
+      "name": "mp_d8c67b53",
+      "value": "%s medals"
     },
     {
       "name": "mp_d8c8ed15",
@@ -12977,6 +14561,10 @@
       "value": "Subfolders by category"
     },
     {
+      "name": "mp_d984239f",
+      "value": "Switching to “%s” clears the current %s admission rules. Continue?"
+    },
+    {
       "name": "mp_d9851ada",
       "value": "Back to cover view"
     },
@@ -12987,6 +14575,10 @@
     {
       "name": "mp_d996d7ab",
       "value": "Passwords are encrypted on this device. Verification codes are never saved."
+    },
+    {
+      "name": "mp_d99bd6e7",
+      "value": "Play %s"
     },
     {
       "name": "mp_d9c32a4c",
@@ -13245,6 +14837,10 @@
       "value": "Start over"
     },
     {
+      "name": "mp_da153504",
+      "value": "No episode records match the current filters"
+    },
+    {
       "name": "mp_da391d37",
       "value": "Site URL"
     },
@@ -13293,6 +14889,10 @@
       "value": "The current screen cannot open the scanner"
     },
     {
+      "name": "mp_dafd39d0",
+      "value": "Window %s - %s"
+    },
+    {
       "name": "mp_dafeffa3",
       "value": "You are using mobile data; streaming audio/video may use a lot of data. Continue playback?"
     },
@@ -13319,6 +14919,10 @@
     {
       "name": "mp_db3fa564",
       "value": "Refresh snapshot now"
+    },
+    {
+      "name": "mp_db43a7b2",
+      "value": "Removing “%s” also deletes its connection, notification routing and interaction policy, and cannot be undone."
     },
     {
       "name": "mp_db63e48e",
@@ -13357,6 +14961,10 @@
       "value": "Identifying files…"
     },
     {
+      "name": "mp_dbf074ef",
+      "value": "Uninstall plugin “%s”? Its configuration and running tasks will be removed."
+    },
+    {
       "name": "mp_dbf1d1be",
       "value": "Couldn’t load storage locations. Pull to refresh."
     },
@@ -13393,6 +15001,10 @@
       "value": "Configured"
     },
     {
+      "name": "mp_dca60045",
+      "value": "Playback queue (%s)"
+    },
+    {
       "name": "mp_dcb650b7",
       "value": "Failed to bind plugin source."
     },
@@ -13421,6 +15033,10 @@
       "value": "Currently bound source"
     },
     {
+      "name": "mp_dcfc08f5",
+      "value": "Delete subscription history %s"
+    },
+    {
       "name": "mp_dd07e641",
       "value": "Advanced settings"
     },
@@ -13447,6 +15063,10 @@
     {
       "name": "mp_dd9f6606",
       "value": "Suggested name applied: %s"
+    },
+    {
+      "name": "mp_ddab73e3",
+      "value": "Unsubscribe from “%s”?"
     },
     {
       "name": "mp_ddbf851f",
@@ -13511,6 +15131,14 @@
     {
       "name": "mp_decc83f7",
       "value": "English name"
+    },
+    {
+      "name": "mp_dece9674",
+      "value": "Register a new key"
+    },
+    {
+      "name": "mp_deeaf57f",
+      "value": "Updated channel authorization"
     },
     {
       "name": "mp_df16deba",
@@ -13605,12 +15233,20 @@
       "value": "Save location confirmed"
     },
     {
+      "name": "mp_e0755664",
+      "value": "Delete the subscription history for “%s”?"
+    },
+    {
       "name": "mp_e07d0a41",
       "value": "Could not save device shares"
     },
     {
       "name": "mp_e09af564",
       "value": "Cancel authorization"
+    },
+    {
+      "name": "mp_e0b9d11d",
+      "value": "Selecting a storage type creates an instance automatically; remote drives and mounted storage can be configured and authorized right after creation."
     },
     {
       "name": "mp_e0c29eae",
@@ -13623,6 +15259,10 @@
     {
       "name": "mp_e0e5e237",
       "value": "Official website contributor"
+    },
+    {
+      "name": "mp_e0fa3e6a",
+      "value": "Season %s"
     },
     {
       "name": "mp_e10994d9",
@@ -13705,6 +15345,14 @@
       "value": "When video goes to the background, automatically continue in the system mini window"
     },
     {
+      "name": "mp_e254d844",
+      "value": "Saved directory “%s”"
+    },
+    {
+      "name": "mp_e264385d",
+      "value": "Switching subtitles…"
+    },
+    {
       "name": "mp_e26e1626",
       "value": "Site scope, priority rule groups, and refresh policy"
     },
@@ -13725,12 +15373,24 @@
       "value": "Direct Stream"
     },
     {
+      "name": "mp_e2afca65",
+      "value": "Recognized %s"
+    },
+    {
+      "name": "mp_e2ba72cb",
+      "value": "Search: %s"
+    },
+    {
       "name": "mp_e2c5e629",
       "value": "Storage information"
     },
     {
       "name": "mp_e2c72f15",
       "value": "English"
+    },
+    {
+      "name": "mp_e2c73d8f",
+      "value": "All filters (%s)"
     },
     {
       "name": "mp_e2d53a6d",
@@ -13751,6 +15411,10 @@
     {
       "name": "mp_e31ef097",
       "value": "Episodes"
+    },
+    {
+      "name": "mp_e3432191",
+      "value": "Unconfirmed conversation %s"
     },
     {
       "name": "mp_e3452529",
@@ -13885,6 +15549,14 @@
       "value": "Type"
     },
     {
+      "name": "mp_e4eef9db",
+      "value": "%s reused"
+    },
+    {
+      "name": "mp_e4f2d7a1",
+      "value": "Reset %s settings"
+    },
+    {
       "name": "mp_e502df4f",
       "value": "Restore global log level"
     },
@@ -13899,6 +15571,10 @@
     {
       "name": "mp_e56477bb",
       "value": "An update is available in AppGallery"
+    },
+    {
+      "name": "mp_e590319c",
+      "value": "[Main app]\n%s\n\n[Site resources]\n%s"
     },
     {
       "name": "mp_e5ac072d",
@@ -13947,6 +15623,10 @@
     {
       "name": "mp_e65f1a6c",
       "value": "Network monitoring fast mode"
+    },
+    {
+      "name": "mp_e67ac2ac",
+      "value": "@%s · Unlocked %s/%s"
     },
     {
       "name": "mp_e6920d35",
@@ -14049,6 +15729,10 @@
       "value": "Local"
     },
     {
+      "name": "mp_e86bbc37",
+      "value": "This server provides no usage guide link."
+    },
+    {
       "name": "mp_e86c7cc3",
       "value": "What's new"
     },
@@ -14057,8 +15741,20 @@
       "value": "Start time"
     },
     {
+      "name": "mp_e8c7745c",
+      "value": "Latest snapshot: %s"
+    },
+    {
       "name": "mp_e8c7918e",
       "value": "Fill in missing"
+    },
+    {
+      "name": "mp_e8dc6746",
+      "value": "Apply to the selected %s channel records the “%s” action in one transaction."
+    },
+    {
+      "name": "mp_e8e58b58",
+      "value": "Unsubscribed from “%s”"
     },
     {
       "name": "mp_e8e8a869",
@@ -14111,6 +15807,10 @@
     {
       "name": "mp_e9492d44",
       "value": "Authentication method"
+    },
+    {
+      "name": "mp_e95fae4a",
+      "value": "Updated %s / %s episodes"
     },
     {
       "name": "mp_e9663b94",
@@ -14213,6 +15913,10 @@
       "value": "Honor"
     },
     {
+      "name": "mp_eaa1de79",
+      "value": "The record version changed; the list was refreshed, please confirm again"
+    },
+    {
       "name": "mp_eac44165",
       "value": "Camera permission not granted"
     },
@@ -14233,12 +15937,20 @@
       "value": "Prefer Direct Media Server Streaming"
     },
     {
+      "name": "mp_eb44e130",
+      "value": "Watched %s%%"
+    },
+    {
       "name": "mp_eb4bc41c",
       "value": "Large memory mode"
     },
     {
       "name": "mp_eb562977",
       "value": "Automatic engine"
+    },
+    {
+      "name": "mp_eb734d6f",
+      "value": "%s-%s-%s"
     },
     {
       "name": "mp_eb7a59d5",
@@ -14317,12 +16029,20 @@
       "value": "Storage configuration"
     },
     {
+      "name": "mp_ecb3860a",
+      "value": "In library %s/%s episodes%s"
+    },
+    {
       "name": "mp_ecb3bb33",
       "value": "Edit transfer folder"
     },
     {
       "name": "mp_ecb7f55e",
       "value": "Only administrators can access system diagnostics."
+    },
+    {
+      "name": "mp_ecc1e2d3",
+      "value": "%s · %s parameters"
     },
     {
       "name": "mp_ecc9c7bb",
@@ -14365,6 +16085,10 @@
       "value": "Unconfirmed conversation"
     },
     {
+      "name": "mp_ed533b25",
+      "value": "%s · %s parameters · %s outgoing links"
+    },
+    {
       "name": "mp_ed5e4c3e",
       "value": "Search “%s”"
     },
@@ -14405,8 +16129,16 @@
       "value": "Authentication credentials"
     },
     {
+      "name": "mp_edb76423",
+      "value": "Linked %s, real-time session sync enabled."
+    },
+    {
       "name": "mp_edc19511",
       "value": "Leave blank to use default group"
+    },
+    {
+      "name": "mp_edd20171",
+      "value": "Added node “%s”; tap Save at top right to apply."
     },
     {
       "name": "mp_eddba291",
@@ -14449,8 +16181,28 @@
       "value": "Media Servers"
     },
     {
+      "name": "mp_ee676c16",
+      "value": "Could not resolve a playable stream for “%s” yet"
+    },
+    {
+      "name": "mp_ee6c3867",
+      "value": "Downloading %s%%"
+    },
+    {
       "name": "mp_ee87f6ec",
       "value": "Server Channels"
+    },
+    {
+      "name": "mp_ee9014c6",
+      "value": "Middle gradient color"
+    },
+    {
+      "name": "mp_ee90bf17",
+      "value": "Account notification ID"
+    },
+    {
+      "name": "mp_eeb32c42",
+      "value": "Search “%s”…"
     },
     {
       "name": "mp_eeb85f4f",
@@ -14459,6 +16211,10 @@
     {
       "name": "mp_eecd16ee",
       "value": "Playlist %s"
+    },
+    {
+      "name": "mp_eede9042",
+      "value": "Unlink %s?"
     },
     {
       "name": "mp_eeedf7fe",
@@ -14479,6 +16235,10 @@
     {
       "name": "mp_ef130424",
       "value": "The selection receipt does not match the current conversation. Reload the conversation record."
+    },
+    {
+      "name": "mp_ef2e0959",
+      "value": "Detail page"
     },
     {
       "name": "mp_ef345058",
@@ -14513,6 +16273,10 @@
       "value": "View plugin logs"
     },
     {
+      "name": "mp_efa9af27",
+      "value": "Resubscribed to “%s”."
+    },
+    {
       "name": "mp_efbcbf95",
       "value": "Clone description"
     },
@@ -14525,8 +16289,16 @@
       "value": "Download status"
     },
     {
+      "name": "mp_efdb7cf3",
+      "value": "%s tracks"
+    },
+    {
       "name": "mp_effb22c7",
       "value": "Test connectivity"
+    },
+    {
+      "name": "mp_efffd05d",
+      "value": "Removing “%s” deletes its connection, notifications and interaction settings. It has %s authorized member records and %s scheduled tasks (history is retained but disabled)."
     },
     {
       "name": "mp_emby_3454164f",
@@ -14637,6 +16409,10 @@
       "value": "By default, text stays high-contrast and readable with the dark/light theme (dark gray on light, soft white on dark)."
     },
     {
+      "name": "mp_f0730735",
+      "value": "%s (%s items)"
+    },
+    {
       "name": "mp_f0739f4f",
       "value": "This instance requires a client certificate. Sign in with a browser."
     },
@@ -14667,6 +16443,18 @@
     {
       "name": "mp_f12849f1",
       "value": "Switch Server"
+    },
+    {
+      "name": "mp_f134a6e6",
+      "value": "Uninstalled “%s”."
+    },
+    {
+      "name": "mp_f148b62e",
+      "value": "Current: %s · Background %s%% · "
+    },
+    {
+      "name": "mp_f14ea1c2",
+      "value": "Delete member “%s”? The account will be disabled immediately."
     },
     {
       "name": "mp_f152f119",
@@ -14701,8 +16489,16 @@
       "value": "Trusted image domains (comma-separated)"
     },
     {
+      "name": "mp_f21534fc",
+      "value": "Not registered"
+    },
+    {
       "name": "mp_f22ebb53",
       "value": "Tap \"+\" at top right to add a media server."
+    },
+    {
+      "name": "mp_f240750b",
+      "value": "Members (%s)"
     },
     {
       "name": "mp_f2460505",
@@ -14805,12 +16601,20 @@
       "value": "No per-track details yet. Tap Play or Subscribe above."
     },
     {
+      "name": "mp_f387e26e",
+      "value": "Channel order was changed elsewhere and has been refreshed"
+    },
+    {
       "name": "mp_f3931487",
       "value": "Keep the source and library files on disk"
     },
     {
       "name": "mp_f3940ada",
       "value": "Switch server"
+    },
+    {
+      "name": "mp_f39585de",
+      "value": "Could not access the Blu-ray directory; continuing playback directly"
     },
     {
       "name": "mp_f39904bd",
@@ -14877,6 +16681,10 @@
       "value": "%s · Up to date"
     },
     {
+      "name": "mp_f4682fee",
+      "value": "Reject the selected %s requests?"
+    },
+    {
       "name": "mp_f4865ac4",
       "value": "Upload rate"
     },
@@ -14927,6 +16735,10 @@
     {
       "name": "mp_f567539b",
       "value": "Unknown artist"
+    },
+    {
+      "name": "mp_f57bc7e0",
+      "value": "Install “%s” version %s?"
     },
     {
       "name": "mp_f5970b35",
@@ -15025,6 +16837,18 @@
       "value": "Enter keywords to search, or select a specific site and tap “Browse” to see the latest torrents."
     },
     {
+      "name": "mp_f7030f8a",
+      "value": "Storage instance"
+    },
+    {
+      "name": "mp_f715d0dd",
+      "value": "Reset run state and context of “%s”?"
+    },
+    {
+      "name": "mp_f735ad65",
+      "value": "Example: My drive"
+    },
+    {
       "name": "mp_f7465fdc",
       "value": "Size (largest first)"
     },
@@ -15061,6 +16885,10 @@
       "value": "configured"
     },
     {
+      "name": "mp_f7be9de6",
+      "value": "When unusual episode naming breaks season/episode detection, use regex capture groups to extract them explicitly."
+    },
+    {
       "name": "mp_f7c1f57d",
       "value": "Browse site resources"
     },
@@ -15075,6 +16903,10 @@
     {
       "name": "mp_f80b979f",
       "value": "Show plugin and system messages in the notification tray"
+    },
+    {
+      "name": "mp_f81c7f75",
+      "value": "Priority %s"
     },
     {
       "name": "mp_f81f24e0",
@@ -15181,6 +17013,14 @@
       "value": "Expand Blu-ray remote"
     },
     {
+      "name": "mp_f968d7ac",
+      "value": "Season %s subscribed"
+    },
+    {
+      "name": "mp_f9733288",
+      "value": "Interaction: %s"
+    },
+    {
       "name": "mp_f976f502",
       "value": "Specified channel"
     },
@@ -15189,12 +17029,20 @@
       "value": "Convert lyrics to Simplified Chinese"
     },
     {
+      "name": "mp_f990e39b",
+      "value": "Select platform type"
+    },
+    {
       "name": "mp_f99b01ef",
       "value": "Execution options"
     },
     {
       "name": "mp_f9ad34b9",
       "value": "Delete rule"
+    },
+    {
+      "name": "mp_f9b01efe",
+      "value": "Your parameter changes to “%s” are unsaved; leaving loses them."
     },
     {
       "name": "mp_f9b8dfc6",
@@ -15297,6 +17145,10 @@
       "value": "Enable Fanart"
     },
     {
+      "name": "mp_fb031bc6",
+      "value": "Size %s"
+    },
+    {
       "name": "mp_fb1c7dc7",
       "value": "Main navigation"
     },
@@ -15317,6 +17169,10 @@
       "value": "Clear all"
     },
     {
+      "name": "mp_fb574211",
+      "value": "Delivery rules (%s)"
+    },
+    {
       "name": "mp_fb725db7",
       "value": "Update available"
     },
@@ -15331,6 +17187,10 @@
     {
       "name": "mp_fb970295",
       "value": "Couldn’t read the selected media file. Check its permissions or format."
+    },
+    {
+      "name": "mp_fbb8acf1",
+      "value": "%s · Parameters %s · Outgoing %s"
     },
     {
       "name": "mp_fbc6c8ab",
@@ -15377,8 +17237,32 @@
       "value": "Customize discovery"
     },
     {
+      "name": "mp_fc5f9005",
+      "value": "Created channel connection “%s”"
+    },
+    {
+      "name": "mp_fc6cdca0",
+      "value": "Link %s"
+    },
+    {
+      "name": "mp_fc733bc1",
+      "value": "Could not fetch the media file from storage (%s)"
+    },
+    {
       "name": "mp_fc77675a",
       "value": "Close the active camera or file picker first"
+    },
+    {
+      "name": "mp_fc8040c5",
+      "value": "Resetting clears configuration and local data for “%s”. Continue?"
+    },
+    {
+      "name": "mp_fc892c62",
+      "value": "Notifications: %s rules"
+    },
+    {
+      "name": "mp_fca61dcf",
+      "value": "Equipped"
     },
     {
       "name": "mp_fca84496",
@@ -15501,8 +17385,16 @@
       "value": "Failed to uninstall plugin. Try again later."
     },
     {
+      "name": "mp_fe462d03",
+      "value": "%s items%s"
+    },
+    {
       "name": "mp_fe5633a8",
       "value": "Show, hide, and reorder Home modules"
+    },
+    {
+      "name": "mp_fe6a1126",
+      "value": "Featured music"
     },
     {
       "name": "mp_fe6e6b2d",
@@ -15533,12 +17425,20 @@
       "value": "Image preview"
     },
     {
+      "name": "mp_febcbae1",
+      "value": "Missing %s"
+    },
+    {
       "name": "mp_febd151a",
       "value": "Switch to Bluetooth headphones, a Huawei speaker or a playback-center audio device"
     },
     {
       "name": "mp_fecb8b70",
       "value": "View subscription file details"
+    },
+    {
+      "name": "mp_fed07200",
+      "value": "Push notification types (%s selected)"
     },
     {
       "name": "mp_fed2ed5d",
@@ -15573,6 +17473,10 @@
       "value": "Delete node"
     },
     {
+      "name": "mp_ff4ac36e",
+      "value": "%s seconds"
+    },
+    {
       "name": "mp_ff5acbda",
       "value": "The action failed. Try again."
     },
@@ -15591,6 +17495,10 @@
     {
       "name": "mp_ff9435a1",
       "value": "Keep at least one Explore source enabled. Changes sync to the Explore tab as soon as you save."
+    },
+    {
+      "name": "mp_ffa5d401",
+      "value": "Deleted site “%s”"
     },
     {
       "name": "mp_ffbc3e9f",
@@ -15619,6 +17527,14 @@
     {
       "name": "mp_flaresolverr_56a2967b",
       "value": "FlareSolverr URL"
+    },
+    {
+      "name": "mp_gb_79aa7034",
+      "value": "Latest %s records · GB"
+    },
+    {
+      "name": "mp_gb_cf956f74",
+      "value": "Last %s days · GB"
     },
     {
       "name": "mp_github_09419830",
@@ -15725,6 +17641,10 @@
       "value": "Send time must be a valid HH:MM format (00:00 - 23:59)"
     },
     {
+      "name": "mp_hh_mm_00_00_23_59_7a18f26d",
+      "value": "Time must be HH:MM (00:00–23:59)"
+    },
+    {
       "name": "mp_hh_mm_24_08_00_23_00_3b0fa681",
       "value": "Enter a valid 24-hour HH:MM time (for example 08:00 to 23:00)."
     },
@@ -15805,6 +17725,10 @@
       "value": "Unable to establish a secure HTTPS connection. Check the server's TLS settings."
     },
     {
+      "name": "mp_id_0b1b0a74",
+      "value": "Instance ID: %s"
+    },
+    {
       "name": "mp_id_160_c639e87b",
       "value": "Topic ID must not exceed 160 characters"
     },
@@ -15833,8 +17757,16 @@
       "value": "Enter original platform ID"
     },
     {
+      "name": "mp_id_50487489",
+      "value": "Plugin ID: %s"
+    },
+    {
       "name": "mp_id_58463f5d",
       "value": "Episode group ID"
+    },
+    {
+      "name": "mp_id_5bc9fc44",
+      "value": "Storage type: %s · ID: %s"
     },
     {
       "name": "mp_id_5e58d8ba",
@@ -15885,6 +17817,10 @@
       "value": "Topic ID (optional)"
     },
     {
+      "name": "mp_id_af2536c2",
+      "value": "Account ID: %s"
+    },
+    {
       "name": "mp_id_bedbbfe7",
       "value": "Enter episode group ID manually…"
     },
@@ -15915,6 +17851,14 @@
     {
       "name": "mp_id_id_51bed219",
       "value": "Full platform user ID (not group ID)"
+    },
+    {
+      "name": "mp_id_v_5d2f580a",
+      "value": "Connection ID: %s · Version v%s"
+    },
+    {
+      "name": "mp_identity_62f172a8",
+      "value": "Account Identity"
     },
     {
       "name": "mp_ignore_duration_ebb4c43b",
@@ -16001,6 +17945,10 @@
       "value": "Upload limit (KB/s)"
     },
     {
+      "name": "mp_key_99607e32",
+      "value": "Example: key"
+    },
+    {
       "name": "mp_key_c4a932fe",
       "value": "User key"
     },
@@ -16033,12 +17981,20 @@
       "value": "maxCount must be an integer from 1 to 20"
     },
     {
+      "name": "mp_mb_b8903726",
+      "value": "Cached %s episodes · %s / %s MB"
+    },
+    {
       "name": "mp_mb_bfb89169",
       "value": "Per-file limit (MB)"
     },
     {
       "name": "mp_mb_ecbe90c1",
       "value": "Cache limit (MB)"
+    },
+    {
+      "name": "mp_mb_f8f8dd71",
+      "value": "%s episodes · %s / %s MB"
     },
     {
       "name": "mp_media3_09c5a764",
@@ -16141,6 +18097,10 @@
       "value": "MoviePilot instance settings"
     },
     {
+      "name": "mp_moviepilot_7602ca3f",
+      "value": "Keep MoviePilot open during external playback; watch progress will not sync automatically"
+    },
+    {
       "name": "mp_moviepilot_7bfb64f1",
       "value": "Connect and sign in to the MoviePilot service first; you will be taken to the target page after sign-in."
     },
@@ -16219,6 +18179,10 @@
     {
       "name": "mp_moviepilot_e852673a",
       "value": "MoviePilot AI assistant"
+    },
+    {
+      "name": "mp_moviepilot_efd2bce1",
+      "value": "Uninstalling will remove “%s” from this MoviePilot instance."
     },
     {
       "name": "mp_moviepilot_f316a1fc",
@@ -16349,6 +18313,10 @@
       "value": "User OpenID"
     },
     {
+      "name": "mp_p_c6ea0805",
+      "value": "Priority P%s"
+    },
+    {
       "name": "mp_part1_07da17d8",
       "value": "e.g. part1 (optional)"
     },
@@ -16381,6 +18349,10 @@
       "value": "Auto picture-in-picture (PiP) in background"
     },
     {
+      "name": "mp_pixel_9_e700dcc0",
+      "value": "Example: Pixel 9 / Main phone"
+    },
+    {
       "name": "mp_play_api_32323a11",
       "value": "Admins configure a custom dandanplay-compatible API, authentication and server-side danmaku cache"
     },
@@ -16403,6 +18375,14 @@
     {
       "name": "mp_plex_x_plex_token_4678f466",
       "value": "Plex Access Token (X-Plex-Token)"
+    },
+    {
+      "name": "mp_pr_4290197e",
+      "value": "PRs %s · Commits %s"
+    },
+    {
+      "name": "mp_pr_4eeb7e63",
+      "value": "Merged PRs %s"
     },
     {
       "name": "mp_pr_8b1378e2",
@@ -16461,6 +18441,14 @@
       "value": "Rclone copy"
     },
     {
+      "name": "mp_rclone_cf1f7df4",
+      "value": "RClone settings · %s"
+    },
+    {
+      "name": "mp_rclone_d5667267",
+      "value": "Clear saved RClone configuration for “%s”?"
+    },
+    {
       "name": "mp_rclone_e7c1575a",
       "value": "Reset RClone settings"
     },
@@ -16505,6 +18493,18 @@
       "value": "Rust acceleration"
     },
     {
+      "name": "mp_s_09329117",
+      "value": "🎙 Recording %ss (tap the microphone to stop uploading)"
+    },
+    {
+      "name": "mp_s_42b79744",
+      "value": "Up next in %ss"
+    },
+    {
+      "name": "mp_s_ffec19d6",
+      "value": "Time offset: %s%ss"
+    },
+    {
       "name": "mp_safari_app_24c9c662",
       "value": "Open the notification page in Safari and add it to the Home Screen. Open it there and enter the pairing code. Tap a notification to return to the App."
     },
@@ -16531,6 +18531,14 @@
     {
       "name": "mp_smb_3cff8e8f",
       "value": "SMB server and shares"
+    },
+    {
+      "name": "mp_smb_40e1e12f",
+      "value": "SMB settings · %s"
+    },
+    {
+      "name": "mp_smb_6dccd2ba",
+      "value": "Clear saved SMB connection settings for “%s”?"
     },
     {
       "name": "mp_smb_7b0d030e",
@@ -16797,6 +18805,14 @@
       "value": "Version %s is available"
     },
     {
+      "name": "mp_v_53aab0be",
+      "value": "Current version: v%s"
+    },
+    {
+      "name": "mp_v_5b38dadf",
+      "value": "v%s · by %s"
+    },
+    {
       "name": "mp_v_8bf03728",
       "value": "You're up to date (v%s)"
     },
@@ -16863,6 +18879,10 @@
     {
       "name": "mp_webhook_9ee8db92",
       "value": "This connection's webhook"
+    },
+    {
+      "name": "mp_webpush_e68d0d97",
+      "value": "WebPush needs no extra connection parameters; after creating it, configure event delivery rules in Notification Management."
     },
     {
       "name": "mp_websocket_0d32d879",
