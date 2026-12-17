@@ -196,9 +196,9 @@ public struct SubscribeProgressProjection: Equatable, Sendable {
       } else {
         summary = "洗版 \(completed) / \(total) 集"
         if acquired > completed {
-          detail = "已有 \(acquired) 集"
+          detail = L10n.format("已有 %@ 集", "\(acquired)")
         } else {
-          detail = "待洗 \(total - completed) 集"
+          detail = L10n.format("待洗 %@ 集", "\(total - completed)")
         }
       }
       return SubscribeProgressProjection(
@@ -283,7 +283,7 @@ public struct SubscribeProgressProjection: Equatable, Sendable {
       detail = nil
     } else {
       summary = "已收 \(completed) / \(total) 首"
-      detail = "缺 \(total - completed) 首"
+      detail = L10n.format("缺 %@ 首", "\(total - completed)")
     }
     return SubscribeProgressProjection(
       isBestVersion: false,
@@ -431,17 +431,17 @@ public struct SubscribeProgressProjection: Equatable, Sendable {
     if !missingNumbers.isEmpty {
       if missingNumbers.count <= 3 {
         let joined = missingNumbers.map(formatEpisodeCode).joined(separator: ", ")
-        return "缺 \(joined)"
+        return L10n.format("缺 %@", "\(joined)")
       }
       if let highestCollected {
         let internalGaps = missingNumbers.filter { $0 < highestCollected }
         if !internalGaps.isEmpty {
           let preview = internalGaps.prefix(2).map(formatEpisodeCode).joined(separator: ", ")
-          return "缺 \(preview) 等 \(missingCount) 集"
+          return L10n.format("缺 %@ 等 %@ 集", "\(preview)", "\(missingCount)")
         }
       }
     }
-    return "缺 \(missingCount) 集"
+    return L10n.format("缺 %@ 集", "\(missingCount)")
   }
 
   /// 格式化单集短码（如 `E04`、`E12`、`E108`）。

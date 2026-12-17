@@ -143,9 +143,9 @@ public enum SubscribeAirSchedule {
     let month = parts.month ?? 1
     let dayOfMonth = parts.day ?? 1
     if year != currentYear {
-      return "\(year)年\(month)月\(dayOfMonth)日"
+      return L10n.format("%@年%@月%@日", "\(year)", "\(month)", "\(dayOfMonth)")
     }
-    return "\(month)月\(dayOfMonth)日 \(weekdayText(parts.weekday ?? 1))"
+    return L10n.format("%@月%@日 %@", "\(month)", "\(dayOfMonth)", "\(weekdayText(parts.weekday ?? 1))")
   }
 
   /// 集号短码（`E05` / `E108`）。
