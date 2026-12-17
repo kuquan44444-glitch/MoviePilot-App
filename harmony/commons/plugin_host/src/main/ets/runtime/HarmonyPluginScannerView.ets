@@ -59,7 +59,7 @@ struct HarmonyPluginScannerContent {
     Column() {
       Row() {
         Button(harmonyText(this.locale, this.getUIContext(), '关闭'))
-          .accessibilityText('关闭扫码')
+          .accessibilityText(harmonyText(this.locale, this.getUIContext(), '关闭扫码'))
           .enabled(this.presentation.phase !== 'closing')
           .onClick(() => { HarmonyPluginScanManager.shared().cancelByUser(this.presentation.token); })
         Blank()
