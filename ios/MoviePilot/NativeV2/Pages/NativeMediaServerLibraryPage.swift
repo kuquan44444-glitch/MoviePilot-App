@@ -536,7 +536,7 @@ struct NativeMediaServerLibraryPage: View {
             committedSearch = ""
             applyPreferences()
           } label: {
-            filterChipLabel(title: "重置", symbol: "xmark.circle", isActive: false)
+            filterChipLabel(title: L10n.text("重置"), symbol: "xmark.circle", isActive: false)
           }
           .buttonStyle(.plain)
           .accessibilityIdentifier("native-mediaserver-filter-reset")

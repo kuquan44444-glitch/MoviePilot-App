@@ -93,7 +93,7 @@ struct NativeSitesPage: View {
     .navigationTitle(sites.isEmpty ? "站点管理" : "站点管理 (\(sites.count))")
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
-    .searchable(text: $searchText, prompt: "搜索站点名称或域名")
+    .searchable(text: $searchText, prompt: L10n.text("搜索站点名称或域名"))
     .toolbar {
       if session.user.isSuperuser {
         ToolbarItem(placement: .topBarTrailing) {
@@ -112,7 +112,7 @@ struct NativeSitesPage: View {
           Image(systemName: "plus")
         }
         .tint(.primary)
-        .accessibilityLabel("新增站点")
+        .accessibilityLabel(L10n.text("新增站点"))
         .accessibilityIdentifier("native-sites-add")
       }
     }
@@ -170,7 +170,7 @@ struct NativeSitesPage: View {
       )
     }
     .alert(
-      "删除站点",
+      L10n.text("删除站点"),
       isPresented: Binding(
         get: { pendingDeleteSite != nil },
         set: { if !$0 { pendingDeleteSite = nil } }),
@@ -292,7 +292,7 @@ struct NativeSitesPage: View {
       Button(role: .destructive) {
         pendingDeleteSite = site
       } label: {
-        Label("删除站点", systemImage: "trash")
+        Label(L10n.text("删除站点"), systemImage: "trash")
       }
     }
   }
@@ -379,7 +379,7 @@ struct NativeSitesPage: View {
         .foregroundStyle(NativeTheme.success)
         .accessibilityIdentifier("native-site-test-passed")
     case .failed:
-      Label("连接测试失败", systemImage: "exclamationmark.triangle.fill")
+      Label(L10n.text("连接测试失败"), systemImage: "exclamationmark.triangle.fill")
         .font(.caption2.weight(.semibold))
         .foregroundStyle(NativeTheme.danger)
     }
@@ -718,7 +718,7 @@ private struct NativeSiteDataSheet: View {
                 Button(action: onEdit) {
                   HStack {
                     Image(systemName: "pencil").foregroundStyle(.primary)
-                    Text("编辑站点配置").font(.subheadline.weight(.medium)).foregroundStyle(.primary)
+                    Text(L10n.text("编辑站点配置")).font(.subheadline.weight(.medium)).foregroundStyle(.primary)
                     Spacer()
                     Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.secondary)
                   }
@@ -730,7 +730,7 @@ private struct NativeSiteDataSheet: View {
                 Button(role: .destructive, action: onDelete) {
                   HStack {
                     Image(systemName: "trash").foregroundStyle(NativeTheme.danger)
-                    Text("删除此站点").font(.subheadline.weight(.medium)).foregroundStyle(
+                    Text(L10n.text("删除此站点")).font(.subheadline.weight(.medium)).foregroundStyle(
                       NativeTheme.danger)
                     Spacer()
                   }
@@ -1307,7 +1307,7 @@ private struct NativeSiteEditorSheet: View {
               if let onDelete {
                 CinematicPanel(padding: 0) {
                   Button(role: .destructive, action: onDelete) {
-                    Text("删除此站点").font(.subheadline.weight(.semibold)).foregroundStyle(
+                    Text(L10n.text("删除此站点")).font(.subheadline.weight(.semibold)).foregroundStyle(
                       NativeTheme.danger
                     )
                     .frame(maxWidth: .infinity, minHeight: 46)
@@ -1324,7 +1324,7 @@ private struct NativeSiteEditorSheet: View {
           .accessibilityIdentifier("native-site-editor")
         } else if loadFailed {
           VStack(spacing: 12) {
-            Label("无法读取完整站点配置", systemImage: "exclamationmark.triangle")
+            Label(L10n.text("无法读取完整站点配置"), systemImage: "exclamationmark.triangle")
             Button(L10n.text("重试")) { attempt += 1 }.accessibilityIdentifier("native-site-retry")
           }
         } else {
@@ -1374,7 +1374,7 @@ private struct NativeSiteEditorSheet: View {
   private var basicFields: some View {
     section("基本信息") {
       if !isCreate {
-        rowField("站点名称", text: $draft.name, key: "name", placeholder: "必填")
+        rowField("站点名称", text: $draft.name, key: "name", placeholder: L10n.text("必填"))
         CinematicFormDivider()
       }
       rowField("站点地址", text: $draft.url, key: "url", placeholder: "https://example.com")
@@ -1408,7 +1408,7 @@ private struct NativeSiteEditorSheet: View {
       rowField("请求超时（秒）", text: $draft.timeout, key: "timeout", number: true)
       CinematicFormDivider()
       Menu {
-        Button("默认下载器") { draft.downloader = "" }
+        Button(L10n.text("默认下载器")) { draft.downloader = "" }
         ForEach(clients, id: \.self) { name in
           Button {
             draft.downloader = name
@@ -1585,11 +1585,11 @@ private struct NativeSitePolicySheet: View {
                 group(cloud: true)
                 CinematicPanel(padding: 0) {
                   VStack(spacing: 0) {
-                    Button("立即同步 CookieCloud") { Task { await maintain(reset: false) } }
+                    Button(L10n.text("立即同步 CookieCloud")) { Task { await maintain(reset: false) } }
                       .frame(maxWidth: .infinity, minHeight: 48).accessibilityIdentifier(
                         "site-policy-sync")
                     CinematicFormDivider()
-                    Button("重置站点", role: .destructive) { confirm = true }
+                    Button(L10n.text("重置站点"), role: .destructive) { confirm = true }
                       .frame(maxWidth: .infinity, minHeight: 48).accessibilityIdentifier(
                         "site-policy-reset")
                   }.disabled(changed)
@@ -1608,7 +1608,7 @@ private struct NativeSitePolicySheet: View {
         }
 
       }
-      .navigationTitle("站点设置").navigationBarTitleDisplayMode(.inline).nativeTopNavigationBar()
+      .navigationTitle(L10n.text("站点设置")).navigationBarTitleDisplayMode(.inline).nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
           Button(L10n.text("取消")) { dismiss() }.disabled(busy).tint(.primary).accessibilityIdentifier(
@@ -1622,11 +1622,11 @@ private struct NativeSitePolicySheet: View {
         }
       }
       .interactiveDismissDisabled(busy)
-      .alert("重置所有站点？", isPresented: $confirm) {
+      .alert(L10n.text("重置所有站点？"), isPresented: $confirm) {
         Button(L10n.text("取消"), role: .cancel) {}
         Button(L10n.text("确认重置"), role: .destructive) { Task { await maintain(reset: true) } }
       } message: {
-        Text("将清空站点数据及影视、音乐的订阅和搜索站点范围，随后重新同步 CookieCloud。此操作无法撤销。")
+        Text(L10n.text("将清空站点数据及影视、音乐的订阅和搜索站点范围，随后重新同步 CookieCloud。此操作无法撤销。"))
       }
       .task(id: attempt) {
         notice = ""

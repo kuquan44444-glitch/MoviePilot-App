@@ -86,7 +86,7 @@ struct NativeUsersPage: View {
     .navigationTitle(users.isEmpty ? "用户管理" : "用户管理 (\(users.count))")
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
-    .searchable(text: $searchText, prompt: "按用户名或邮箱筛选")
+    .searchable(text: $searchText, prompt: L10n.text("按用户名或邮箱筛选"))
     .toolbar {
       ToolbarItem(placement: .topBarTrailing) {
         Button {
@@ -95,7 +95,7 @@ struct NativeUsersPage: View {
           Image(systemName: "person.badge.plus")
         }
         .tint(.primary)
-        .accessibilityLabel("新增用户")
+        .accessibilityLabel(L10n.text("新增用户"))
         .accessibilityIdentifier("native-users-add")
       }
     }
@@ -125,13 +125,13 @@ struct NativeUsersPage: View {
       }
     }
     .alert(
-      "删除用户",
+      L10n.text("删除用户"),
       isPresented: Binding(
         get: { pendingDeleteUser != nil },
         set: { if !$0 { pendingDeleteUser = nil } }),
       presenting: pendingDeleteUser
     ) { target in
-      Button("删除用户", role: .destructive) {
+      Button(L10n.text("删除用户"), role: .destructive) {
         Task { await deleteUser(target) }
       }
       Button(L10n.text("取消"), role: .cancel) {}
@@ -226,13 +226,13 @@ struct NativeUsersPage: View {
       Button {
         editingUser = user
       } label: {
-        Label("编辑用户", systemImage: "pencil")
+        Label(L10n.text("编辑用户"), systemImage: "pencil")
       }
       if canDeleteUser(user) {
         Button(role: .destructive) {
           pendingDeleteUser = user
         } label: {
-          Label("删除用户", systemImage: "trash")
+          Label(L10n.text("删除用户"), systemImage: "trash")
         }
       }
     }
@@ -245,7 +245,7 @@ struct NativeUsersPage: View {
         Image(systemName: "person.2")
           .font(.largeTitle)
           .foregroundStyle(.secondary)
-        Text("暂无匹配的用户").font(.headline)
+        Text(L10n.text("暂无匹配的用户")).font(.headline)
       }
       .frame(maxWidth: .infinity, minHeight: 150)
     }
@@ -421,7 +421,7 @@ private struct NativeUserEditorSheet: View {
             }
 
             VStack(alignment: .leading, spacing: 7) {
-              Text("账号资料")
+              Text(L10n.text("账号资料"))
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 6)
@@ -429,7 +429,7 @@ private struct NativeUserEditorSheet: View {
                 VStack(spacing: 0) {
                   HStack(spacing: 12) {
                     Text(L10n.text("用户名")).font(.subheadline).frame(width: 78, alignment: .leading)
-                    TextField("必填", text: $name)
+                    TextField(L10n.text("必填"), text: $name)
                       .font(.subheadline)
                       .multilineTextAlignment(.trailing)
                       .textInputAutocapitalization(.never)
@@ -439,7 +439,7 @@ private struct NativeUserEditorSheet: View {
                   .padding(.horizontal, 15).padding(.vertical, 12)
                   CinematicFormDivider()
                   HStack(spacing: 12) {
-                    Text("邮箱").font(.subheadline).frame(width: 78, alignment: .leading)
+                    Text(L10n.text("邮箱")).font(.subheadline).frame(width: 78, alignment: .leading)
                     TextField(L10n.text("可选"), text: $email)
                       .font(.subheadline)
                       .multilineTextAlignment(.trailing)
@@ -463,13 +463,13 @@ private struct NativeUserEditorSheet: View {
                     CinematicFormDivider()
                     HStack(spacing: 12) {
                       Text(L10n.text("确认密码")).font(.subheadline).frame(width: 78, alignment: .leading)
-                      SecureField("再次输入密码", text: $confirmation)
+                      SecureField(L10n.text("再次输入密码"), text: $confirmation)
                         .font(.subheadline).multilineTextAlignment(.trailing)
                         .accessibilityIdentifier("native-user-editor-confirmation")
                     }
                     .padding(.horizontal, 15).padding(.vertical, 12)
                     if !confirmation.isEmpty && confirmation != password {
-                      Text("两次密码不一致").font(.caption).foregroundStyle(NativeTheme.danger)
+                      Text(L10n.text("两次密码不一致")).font(.caption).foregroundStyle(NativeTheme.danger)
                     }
                   }
                 }
@@ -477,13 +477,13 @@ private struct NativeUserEditorSheet: View {
             }
 
             VStack(alignment: .leading, spacing: 7) {
-              Text("昵称与渠道标识")
+              Text(L10n.text("昵称与渠道标识"))
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 6)
               CinematicPanel(padding: 0) {
                 VStack(spacing: 0) {
-                  userProfileField(title: "昵称", key: "nickname")
+                  userProfileField(title: L10n.text("昵称"), key: "nickname")
                   ForEach(UserFormOptions.channels.indices, id: \.self) { index in
                     CinematicFormDivider()
                     userProfileField(
@@ -496,13 +496,13 @@ private struct NativeUserEditorSheet: View {
 
             if !isCurrent {
               VStack(alignment: .leading, spacing: 7) {
-                Text("状态与角色")
+                Text(L10n.text("状态与角色"))
                   .font(.footnote.weight(.medium))
                   .foregroundStyle(.secondary)
                   .padding(.horizontal, 6)
                 CinematicPanel(padding: 0) {
                   VStack(spacing: 0) {
-                    Toggle("启用账号", isOn: $isActive)
+                    Toggle(L10n.text("启用账号"), isOn: $isActive)
                       .font(.subheadline)
                       .tint(appearance.accentColor)
                       .padding(.horizontal, 15).padding(.vertical, 10)
@@ -530,7 +530,7 @@ private struct NativeUserEditorSheet: View {
             if canDelete, let onDelete {
               CinematicPanel(padding: 0) {
                 Button(role: .destructive, action: onDelete) {
-                  Text("删除此用户")
+                  Text(L10n.text("删除此用户"))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(NativeTheme.danger)
                     .frame(maxWidth: .infinity, minHeight: 46)
@@ -638,7 +638,7 @@ private struct NativeUserEditorSheet: View {
     HStack(spacing: 12) {
       Text(title).font(.subheadline).frame(minWidth: 96, alignment: .leading).layoutPriority(1)
       TextField(
-        "可选",
+        L10n.text("可选"),
         text: Binding(
           get: { profileValues[key] ?? originalProfileValue(key) },
           set: { profileValues[key] = $0 })

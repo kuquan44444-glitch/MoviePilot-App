@@ -219,7 +219,7 @@ struct NativeSubscriptionsPage: View {
     }
     .sheet(item: $editingItem) { item in
       NativeSubscribeEditorSheet(session: session, subscribeID: item.id, title: item.displayTitle) {
-        feedback = NativeSubscribeFeedback(isError: false, message: "订阅规则已更新。")
+        feedback = NativeSubscribeFeedback(isError: false, message: L10n.text("订阅规则已更新。"))
         NativePageDataCache.shared.remove("subscriptions|list", session: session)
         attempt += 1
       }
@@ -1331,7 +1331,7 @@ struct NativeSubscriptionsPage: View {
     } catch is CancellationError {
       return
     } catch {
-      feedback = NativeSubscribeFeedback(isError: true, message: "取消订阅失败，请稍后重试。")
+      feedback = NativeSubscribeFeedback(isError: true, message: L10n.text("取消订阅失败，请稍后重试。"))
     }
   }
 }

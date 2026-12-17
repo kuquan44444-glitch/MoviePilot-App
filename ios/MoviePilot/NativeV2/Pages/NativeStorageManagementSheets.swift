@@ -300,7 +300,7 @@ struct NativeStorageAddSheet: View {
 
   private var catalogSelectionSection: some View {
     VStack(alignment: .leading, spacing: 12) {
-      Text("选择存储类型")
+      Text(L10n.text("选择存储类型"))
         .font(.footnote.weight(.medium))
         .foregroundStyle(.secondary)
         .padding(.horizontal, 4)
@@ -355,7 +355,7 @@ struct NativeStorageAddSheet: View {
               }
               .frame(width: 42, height: 42)
               VStack(spacing: 3) {
-                Text("自定义存储")
+                Text(L10n.text("自定义存储"))
                   .font(.subheadline.weight(.semibold))
                   .foregroundStyle(.primary)
                   .lineLimit(1)
@@ -381,7 +381,7 @@ struct NativeStorageAddSheet: View {
 
   private var customStorageFormSection: some View {
     VStack(alignment: .leading, spacing: 10) {
-      Text("自定义存储信息")
+      Text(L10n.text("自定义存储信息"))
         .font(.footnote.weight(.medium))
         .foregroundStyle(.secondary)
         .padding(.horizontal, 4)
@@ -522,7 +522,7 @@ struct NativeStorageRenameSheet: View {
           .padding(.vertical, 16)
         }
       }
-      .navigationTitle("重命名存储")
+      .navigationTitle(L10n.text("重命名存储"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -628,7 +628,7 @@ private struct NativeLocalStorageInfoSheet: View {
               HStack(spacing: 12) {
                 NativeBrandIcon(kind: .storage, type: "local", size: 40, cornerRadius: 10)
                 VStack(alignment: .leading, spacing: 4) {
-                  Text("本地存储无需额外连接配置")
+                  Text(L10n.text("本地存储无需额外连接配置"))
                     .font(.subheadline.weight(.semibold))
                   Text("直接使用 MoviePilot 宿主容器挂载的本地文件系统，可按需修改显示名称。")
                     .font(.caption)
@@ -740,7 +740,7 @@ private struct NativeCustomStorageEditSheet: View {
                   Text(L10n.text("显示名称"))
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(.secondary)
-                  TextField("输入存储名称", text: $name)
+                  TextField(L10n.text("输入存储名称"), text: $name)
                     .font(.body)
                 }
                 .padding(.horizontal, 16)
@@ -752,7 +752,7 @@ private struct NativeCustomStorageEditSheet: View {
           .padding(.vertical, 16)
         }
       }
-      .navigationTitle("自定义存储")
+      .navigationTitle(L10n.text("自定义存储"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
@@ -860,7 +860,7 @@ private struct NativeAlipanAuthSheet: View {
               Button {
                 authSessionToken = UUID()
               } label: {
-                Label("刷新二维码", systemImage: "arrow.clockwise")
+                Label(L10n.text("刷新二维码"), systemImage: "arrow.clockwise")
                   .font(.subheadline.weight(.semibold))
                   .foregroundStyle(.white)
                   .frame(maxWidth: .infinity, minHeight: 46)
@@ -872,7 +872,7 @@ private struct NativeAlipanAuthSheet: View {
               Button(role: .destructive) {
                 showsResetConfirm = true
               } label: {
-                Label("重置配置", systemImage: "arrow.counterclockwise")
+                Label(L10n.text("重置配置"), systemImage: "arrow.counterclockwise")
                   .font(.subheadline.weight(.semibold))
                   .foregroundStyle(NativeTheme.danger)
                   .frame(maxWidth: .infinity, minHeight: 46)
@@ -1060,7 +1060,7 @@ private struct NativeU115AuthSheet: View {
             CinematicPanel(padding: 16) {
               VStack(spacing: 12) {
                 NativeBrandIcon(kind: .storage, type: "u115", size: 54, cornerRadius: 14)
-                Text("115 网盘 OAuth 授权")
+                Text(L10n.text("115 网盘 OAuth 授权"))
                   .font(.headline)
                 Text("点击下方按钮跳转浏览器完成 115 账号授权，返回 App 后将自动同步授权结果。")
                   .font(.caption)
@@ -1117,7 +1117,7 @@ private struct NativeU115AuthSheet: View {
                 Button(role: .destructive) {
                   showsResetConfirm = true
                 } label: {
-                  Label("重置配置", systemImage: "arrow.counterclockwise")
+                  Label(L10n.text("重置配置"), systemImage: "arrow.counterclockwise")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(NativeTheme.danger)
                     .frame(maxWidth: .infinity, minHeight: 44)
@@ -1306,7 +1306,7 @@ private struct NativeRcloneConfigSheet: View {
 
             CinematicPanel(padding: 0) {
               VStack(alignment: .leading, spacing: 6) {
-                Text("配置文件路径")
+                Text(L10n.text("配置文件路径"))
                   .font(.footnote.weight(.medium))
                   .foregroundStyle(.secondary)
                 TextField("/moviepilot/.config/rclone/rclone.conf", text: $filepath)
@@ -1336,7 +1336,7 @@ private struct NativeRcloneConfigSheet: View {
             Button(role: .destructive) {
               showsResetConfirm = true
             } label: {
-              Label("重置配置", systemImage: "arrow.counterclockwise")
+              Label(L10n.text("重置配置"), systemImage: "arrow.counterclockwise")
                 .font(.body.weight(.semibold))
                 .foregroundStyle(NativeTheme.danger)
                 .frame(maxWidth: .infinity, minHeight: 48)
@@ -1375,7 +1375,7 @@ private struct NativeRcloneConfigSheet: View {
           .disabled(isSaving)
         }
       }
-      .alert("重置 RClone 配置", isPresented: $showsResetConfirm) {
+      .alert(L10n.text("重置 RClone 配置"), isPresented: $showsResetConfirm) {
         Button(L10n.text("重置"), role: .destructive) { Task { await resetConfig() } }
         Button(L10n.text("取消"), role: .cancel) {}
       } message: {
@@ -1432,7 +1432,7 @@ private struct NativeRcloneConfigSheet: View {
         errorMessage = res.message.isEmpty ? "重置配置失败。" : res.message
       }
     } catch {
-      errorMessage = "重置配置失败，请稍后重试。"
+      errorMessage = L10n.text("重置配置失败，请稍后重试。")
     }
   }
 }
@@ -1487,7 +1487,7 @@ private struct NativeAlistConfigSheet: View {
             CinematicPanel(padding: 0) {
               VStack(spacing: 0) {
                 VStack(alignment: .leading, spacing: 6) {
-                  Text("服务器地址")
+                  Text(L10n.text("服务器地址"))
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(.secondary)
                   TextField("http://127.0.0.1:5244", text: $url)
@@ -1502,10 +1502,10 @@ private struct NativeAlistConfigSheet: View {
                 CinematicFormDivider()
 
                 VStack(alignment: .leading, spacing: 10) {
-                  Text("登录方式")
+                  Text(L10n.text("登录方式"))
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(.secondary)
-                  Picker("登录方式", selection: $loginMode) {
+                  Picker(L10n.text("登录方式"), selection: $loginMode) {
                     ForEach(AlistLoginMode.allCases) { mode in
                       Text(mode.title).tag(mode)
                     }
@@ -1534,7 +1534,7 @@ private struct NativeAlistConfigSheet: View {
                     Text(L10n.text("密码"))
                       .font(.footnote.weight(.medium))
                       .foregroundStyle(.secondary)
-                    SecureField("输入密码", text: $password)
+                    SecureField(L10n.text("输入密码"), text: $password)
                       .textInputAutocapitalization(.never)
                       .autocorrectionDisabled()
                       .font(.body)
@@ -1561,7 +1561,7 @@ private struct NativeAlistConfigSheet: View {
             Button(role: .destructive) {
               showsResetConfirm = true
             } label: {
-              Label("重置配置", systemImage: "arrow.counterclockwise")
+              Label(L10n.text("重置配置"), systemImage: "arrow.counterclockwise")
                 .font(.body.weight(.semibold))
                 .foregroundStyle(NativeTheme.danger)
                 .frame(maxWidth: .infinity, minHeight: 48)
@@ -1659,7 +1659,7 @@ private struct NativeAlistConfigSheet: View {
         errorMessage = res.message.isEmpty ? "重置配置失败。" : res.message
       }
     } catch {
-      errorMessage = "重置配置失败，请稍后重试。"
+      errorMessage = L10n.text("重置配置失败，请稍后重试。")
     }
   }
 }
@@ -1735,7 +1735,7 @@ private struct NativeSMBConfigSheet: View {
               VStack(spacing: 0) {
                 labeledField("服务器地址", placeholder: "192.168.1.100", text: $host)
                 CinematicFormDivider()
-                labeledField("端口（可选）", placeholder: "默认 445", text: $port, keyboard: .numberPad)
+                labeledField("端口（可选）", placeholder: L10n.text("默认 445"), text: $port, keyboard: .numberPad)
                 CinematicFormDivider()
                 Toggle("多共享模式", isOn: $multiShare)
                   .font(.body)
@@ -1802,7 +1802,7 @@ private struct NativeSMBConfigSheet: View {
             Button(role: .destructive) {
               showsResetConfirm = true
             } label: {
-              Label("重置配置", systemImage: "arrow.counterclockwise")
+              Label(L10n.text("重置配置"), systemImage: "arrow.counterclockwise")
                 .font(.body.weight(.semibold))
                 .foregroundStyle(NativeTheme.danger)
                 .frame(maxWidth: .infinity, minHeight: 48)
@@ -1841,7 +1841,7 @@ private struct NativeSMBConfigSheet: View {
           .disabled(isSaving || sharesValidationError != nil)
         }
       }
-      .alert("重置 SMB 配置", isPresented: $showsResetConfirm) {
+      .alert(L10n.text("重置 SMB 配置"), isPresented: $showsResetConfirm) {
         Button(L10n.text("重置"), role: .destructive) { Task { await resetConfig() } }
         Button(L10n.text("取消"), role: .cancel) {}
       } message: {
@@ -1924,7 +1924,7 @@ private struct NativeSMBConfigSheet: View {
         errorMessage = res.message.isEmpty ? "重置配置失败。" : res.message
       }
     } catch {
-      errorMessage = "重置配置失败，请稍后重试。"
+      errorMessage = L10n.text("重置配置失败，请稍后重试。")
     }
   }
 }

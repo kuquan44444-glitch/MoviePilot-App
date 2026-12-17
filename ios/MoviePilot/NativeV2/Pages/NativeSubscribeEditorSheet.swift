@@ -413,7 +413,7 @@ struct NativeSubscribeEditorSheet: View {
         inputRow(
           "搜索关键词",
           text: $draft.keyword,
-          placeholder: "默认使用片名",
+          placeholder: L10n.text("默认使用片名"),
           id: "keyword"
         )
       }
@@ -422,7 +422,7 @@ struct NativeSubscribeEditorSheet: View {
           CinematicFormDivider()
         }
         episodeNumberRow(
-          label: "总集数",
+          label: L10n.text("总集数"),
           text: $draft.totalText,
           emptyPlaceholder: "自动获取",
           unitSuffix: "集",
@@ -430,7 +430,7 @@ struct NativeSubscribeEditorSheet: View {
         )
         CinematicFormDivider()
         episodeNumberRow(
-          label: "开始集数",
+          label: L10n.text("开始集数"),
           text: $draft.startText,
           emptyPlaceholder: "从第 1 集起",
           unitSuffix: "集",
@@ -1452,7 +1452,7 @@ struct NativeSubscribeEditorSheet: View {
       }
       dismiss()
     } catch {
-      errorMessage = "取消订阅失败，请稍后重试。"
+      errorMessage = L10n.text("取消订阅失败，请稍后重试。")
     }
   }
 

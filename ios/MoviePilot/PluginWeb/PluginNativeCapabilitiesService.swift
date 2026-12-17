@@ -749,7 +749,7 @@ final class PluginNativeCapabilitiesService: NSObject {
 
   private func handleRecordPause(requestId: String) {
     guard let recorder = audioRecorder, let recID = recordingID else {
-      sendError(requestId: requestId, code: "NOT_RECORDING", status: 400, message: "当前未在录音")
+      sendError(requestId: requestId, code: "NOT_RECORDING", status: 400, message: L10n.text("当前未在录音"))
       return
     }
     if !isRecordingPaused {
@@ -770,7 +770,7 @@ final class PluginNativeCapabilitiesService: NSObject {
 
   private func handleRecordResume(requestId: String) {
     guard let recorder = audioRecorder, let recID = recordingID else {
-      sendError(requestId: requestId, code: "NOT_RECORDING", status: 400, message: "当前未在录音")
+      sendError(requestId: requestId, code: "NOT_RECORDING", status: 400, message: L10n.text("当前未在录音"))
       return
     }
     if isRecordingPaused {
@@ -1040,7 +1040,7 @@ final class PluginNativeCapabilitiesService: NSObject {
       runManagedTask { [weak self] in
         guard let self else { return }
         guard let context = self.sessionContextProvider() else {
-          self.sendError(requestId: requestId, code: "NO_SESSION", status: 401, message: "当前无活跃会话")
+          self.sendError(requestId: requestId, code: "NO_SESSION", status: 401, message: L10n.text("当前无活跃会话"))
           return
         }
         do {
@@ -1086,7 +1086,7 @@ final class PluginNativeCapabilitiesService: NSObject {
       guard let context = sessionContextProvider(),
         let targetURL = buildSameOriginURL(address: context.address, apiPath: normalized)
       else {
-        sendError(requestId: requestId, code: "NO_SESSION", status: 401, message: "当前无活跃会话")
+        sendError(requestId: requestId, code: "NO_SESSION", status: 401, message: L10n.text("当前无活跃会话"))
         return
       }
       var headers: [String: String] = [
@@ -2644,7 +2644,7 @@ final class PluginNativeCapabilitiesService: NSObject {
     let pluginId = resolvedActivePluginID()
     guard !pluginId.isEmpty else {
       sendError(
-        requestId: requestId, code: "NO_ACTIVE_PLUGIN", status: 400, message: "当前无活跃插件上下文")
+        requestId: requestId, code: "NO_ACTIVE_PLUGIN", status: 400, message: L10n.text("当前无活跃插件上下文"))
       return
     }
     let title = (payload["title"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
@@ -2776,7 +2776,7 @@ final class PluginNativeCapabilitiesService: NSObject {
     let pluginId = resolvedActivePluginID()
     guard !pluginId.isEmpty else {
       sendError(
-        requestId: requestId, code: "NO_ACTIVE_PLUGIN", status: 400, message: "当前无活跃插件上下文")
+        requestId: requestId, code: "NO_ACTIVE_PLUGIN", status: 400, message: L10n.text("当前无活跃插件上下文"))
       return
     }
     let widgetKey = Self.normalizeWidgetKey(payload["widgetKey"])
@@ -2925,7 +2925,7 @@ final class PluginNativeCapabilitiesService: NSObject {
       let path = payload["path"] as? String, !path.isEmpty
     {
       guard let session = nativeSessionProvider() else {
-        sendError(requestId: requestId, code: "NO_SESSION", status: 401, message: "当前无活跃会话")
+        sendError(requestId: requestId, code: "NO_SESSION", status: 401, message: L10n.text("当前无活跃会话"))
         return
       }
       let fileName =
@@ -2946,7 +2946,7 @@ final class PluginNativeCapabilitiesService: NSObject {
 
     if let itemId = payload["itemId"] as? String, !itemId.isEmpty {
       guard let session = nativeSessionProvider() else {
-        sendError(requestId: requestId, code: "NO_SESSION", status: 401, message: "当前无活跃会话")
+        sendError(requestId: requestId, code: "NO_SESSION", status: 401, message: L10n.text("当前无活跃会话"))
         return
       }
       let server = (payload["server"] as? String).flatMap { $0.isEmpty ? nil : $0 }
@@ -3090,7 +3090,7 @@ final class PluginNativeCapabilitiesService: NSObject {
       let options = try PluginDevicePickerOptions(
         payload: payload, requestID: requestId, isMedia: true)
       guard let lease = interactionCoordinator.acquire(owner: UUID(), kind: "picker") else {
-        throw PluginDevicePickerFailure("PICKER_BUSY", 409, "已有打开或正在关闭的相机或选择器")
+        throw PluginDevicePickerFailure("PICKER_BUSY", 409, L10n.text("已有打开或正在关闭的相机或选择器"))
       }
       let token: PluginDevicePickerCoordinator.Token
       do {
@@ -3199,7 +3199,7 @@ final class PluginNativeCapabilitiesService: NSObject {
         payload: payload, requestID: requestId, isMedia: false)
       let types = try options.documentTypes()
       guard let lease = interactionCoordinator.acquire(owner: UUID(), kind: "picker") else {
-        throw PluginDevicePickerFailure("PICKER_BUSY", 409, "已有打开或正在关闭的相机或选择器")
+        throw PluginDevicePickerFailure("PICKER_BUSY", 409, L10n.text("已有打开或正在关闭的相机或选择器"))
       }
       let token: PluginDevicePickerCoordinator.Token
       do {

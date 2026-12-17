@@ -244,7 +244,7 @@ enum MediaServerAccountBindingError: LocalizedError {
   var errorDescription: String? {
     switch self {
     case .unauthorized:
-      return "登录已过期，请重新登录。"
+      return L10n.text("登录已过期，请重新登录。")
     case .message(let text):
       return text
     }
@@ -315,7 +315,7 @@ enum MediaServerAccountBindingClient {
     request.setValue("application/json", forHTTPHeaderField: "Accept")
     let (data, response) = try await makeSession().data(for: request)
     guard let http = response as? HTTPURLResponse else {
-      throw MediaServerAccountBindingError.message("无法连接服务器")
+      throw MediaServerAccountBindingError.message(L10n.text("无法连接服务器"))
     }
     if http.statusCode == 401
       || (http.statusCode == 403 && APIClient.isTokenInvalidForbiddenBody(data))
@@ -369,7 +369,7 @@ enum MediaServerAccountBindingClient {
     request.httpBody = try JSONSerialization.data(withJSONObject: payload)
     let (data, response) = try await makeSession().data(for: request)
     guard let http = response as? HTTPURLResponse else {
-      throw MediaServerAccountBindingError.message("无法连接服务器")
+      throw MediaServerAccountBindingError.message(L10n.text("无法连接服务器"))
     }
     if http.statusCode == 401
       || (http.statusCode == 403 && APIClient.isTokenInvalidForbiddenBody(data))
@@ -398,7 +398,7 @@ enum MediaServerAccountBindingClient {
     request.setValue("application/json", forHTTPHeaderField: "Accept")
     let (data, response) = try await makeSession().data(for: request)
     guard let http = response as? HTTPURLResponse else {
-      throw MediaServerAccountBindingError.message("无法连接服务器")
+      throw MediaServerAccountBindingError.message(L10n.text("无法连接服务器"))
     }
     if http.statusCode == 401
       || (http.statusCode == 403 && APIClient.isTokenInvalidForbiddenBody(data))

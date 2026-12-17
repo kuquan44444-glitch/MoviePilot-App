@@ -515,12 +515,12 @@ struct NativeSubscribeFilesSheet: View {
   private var progressSummarySkeletonStrip: some View {
     immersiveGlassContainer(cornerRadius: 18, padding: 0, prominence: .elevated) {
       HStack(spacing: 0) {
-        progressMetricColumn(label: "已下载", valueText: "--", fraction: 0, tint: NativeTheme.info)
+        progressMetricColumn(label: L10n.text("已下载"), valueText: "--", fraction: 0, tint: NativeTheme.info)
         verticalMetricDivider
-        progressMetricColumn(label: "已入库", valueText: "--", fraction: 0, tint: NativeTheme.success)
+        progressMetricColumn(label: L10n.text("已入库"), valueText: "--", fraction: 0, tint: NativeTheme.success)
         verticalMetricDivider
         progressMetricColumn(
-          label: "缺失", valueText: "--", fraction: 0, tint: NativeTheme.badgeMutedText)
+          label: L10n.text("缺失"), valueText: "--", fraction: 0, tint: NativeTheme.badgeMutedText)
       }
       .padding(.horizontal, 4)
       .padding(.vertical, 12)
@@ -661,21 +661,21 @@ struct NativeSubscribeFilesSheet: View {
     return immersiveGlassContainer(cornerRadius: 18, padding: 0, prominence: .elevated) {
       HStack(spacing: 0) {
         progressMetricColumn(
-          label: "已下载",
+          label: L10n.text("已下载"),
           valueText: "\(downloadedCount)/\(episodeTotal)",
           fraction: Double(downloadedCount) / Double(max(episodeTotal, 1)),
           tint: NativeTheme.info
         )
         verticalMetricDivider
         progressMetricColumn(
-          label: "已入库",
+          label: L10n.text("已入库"),
           valueText: "\(libraryCount)/\(episodeTotal)",
           fraction: Double(libraryCount) / Double(max(episodeTotal, 1)),
           tint: NativeTheme.success
         )
         verticalMetricDivider
         progressMetricColumn(
-          label: "缺失",
+          label: L10n.text("缺失"),
           valueText: "\(missingCount)",
           fraction: Double(missingCount) / Double(max(episodeTotal, 1)),
           tint: missingCount > 0 ? NativeTheme.warning : NativeTheme.badgeMutedText

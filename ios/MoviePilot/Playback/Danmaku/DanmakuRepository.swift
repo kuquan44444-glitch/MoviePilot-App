@@ -333,7 +333,7 @@ final class DanmakuRepository {
     }
     let (data, response) = try await session.data(for: request)
     guard let http = response as? HTTPURLResponse else {
-      throw DanmakuRepositoryError.message("拉取弹幕失败")
+      throw DanmakuRepositoryError.message(L10n.text("拉取弹幕失败"))
     }
     if http.statusCode == 304, let cached = commentsMemoryCache[episodeId] {
       return DanmakuCommentsRawResponse(
@@ -350,7 +350,7 @@ final class DanmakuRepository {
     guard (200..<300).contains(http.statusCode),
       let text = String(data: data, encoding: .utf8)
     else {
-      throw DanmakuRepositoryError.message(parseError(data, fallback: "拉取弹幕失败"))
+      throw DanmakuRepositoryError.message(parseError(data, fallback: L10n.text("拉取弹幕失败")))
     }
     let etag = http.value(forHTTPHeaderField: "ETag")
     if let etag, !etag.isEmpty {

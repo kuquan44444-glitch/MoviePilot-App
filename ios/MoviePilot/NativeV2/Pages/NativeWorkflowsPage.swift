@@ -91,7 +91,7 @@ struct NativeWorkflowsPage: View {
           Image(systemName: "plus")
         }
         .tint(.primary)
-        .accessibilityLabel("新增工作流")
+        .accessibilityLabel(L10n.text("新增工作流"))
         .accessibilityIdentifier("native-workflows-add")
       }
     }
@@ -136,7 +136,7 @@ struct NativeWorkflowsPage: View {
       Text("确认重置「\(workflow.name)」的执行状态与上下文吗？")
     }
     .alert(
-      "删除工作流",
+      L10n.text("删除工作流"),
       isPresented: Binding(
         get: { pendingDelete != nil },
         set: { if !$0 { pendingDelete = nil } }
@@ -210,7 +210,7 @@ struct NativeWorkflowsPage: View {
               } else {
                 Image(systemName: "play.fill").font(.caption2.weight(.semibold))
               }
-              Text("运行").font(.caption.weight(.semibold))
+              Text(L10n.text("运行")).font(.caption.weight(.semibold))
             }
             .foregroundStyle(.white)
             .padding(.horizontal, 12)
@@ -261,17 +261,17 @@ struct NativeWorkflowsPage: View {
       Button {
         editingWorkflow = workflow
       } label: {
-        Label("编辑工作流", systemImage: "pencil")
+        Label(L10n.text("编辑工作流"), systemImage: "pencil")
       }
       Button {
         Task { await performRun(workflow, fromBegin: true) }
       } label: {
-        Label("从头运行", systemImage: "play.fill")
+        Label(L10n.text("从头运行"), systemImage: "play.fill")
       }
       Button {
         Task { await performRun(workflow, fromBegin: false) }
       } label: {
-        Label("继续运行", systemImage: "forward.end.fill")
+        Label(L10n.text("继续运行"), systemImage: "forward.end.fill")
       }
       Button {
         let nextAction = workflow.isPaused ? "start" : "pause"
@@ -285,18 +285,18 @@ struct NativeWorkflowsPage: View {
       Button {
         Task { await shareWorkflow(workflow) }
       } label: {
-        Label("分享到社区", systemImage: "square.and.arrow.up")
+        Label(L10n.text("分享到社区"), systemImage: "square.and.arrow.up")
       }
       Divider()
       Button {
         pendingReset = workflow
       } label: {
-        Label("重置状态", systemImage: "arrow.counterclockwise")
+        Label(L10n.text("重置状态"), systemImage: "arrow.counterclockwise")
       }
       Button(role: .destructive) {
         pendingDelete = workflow
       } label: {
-        Label("删除工作流", systemImage: "trash")
+        Label(L10n.text("删除工作流"), systemImage: "trash")
       }
     }
   }
@@ -499,41 +499,41 @@ private struct NativeWorkflowEditorSheet: View {
             }
             CinematicPanel(padding: 0) {
               VStack(spacing: 0) {
-                rowField("工作流名称", placeholder: "必填", text: $name, identifier: "name")
+                rowField("工作流名称", placeholder: L10n.text("必填"), text: $name, identifier: "name")
                 CinematicFormDivider()
-                rowField("描述说明", placeholder: "可选", text: $description, identifier: "description")
+                rowField("描述说明", placeholder: L10n.text("可选"), text: $description, identifier: "description")
                 CinematicFormDivider()
                 Menu {
                   Button {
                     triggerType = "timer"
                   } label: {
                     if triggerType == "timer" {
-                      Label("定时任务", systemImage: "checkmark")
+                      Label(L10n.text("定时任务"), systemImage: "checkmark")
                     } else {
-                      Text("定时任务")
+                      Text(L10n.text("定时任务"))
                     }
                   }
                   Button {
                     triggerType = "event"
                   } label: {
                     if triggerType == "event" {
-                      Label("事件触发", systemImage: "checkmark")
+                      Label(L10n.text("事件触发"), systemImage: "checkmark")
                     } else {
-                      Text("事件触发")
+                      Text(L10n.text("事件触发"))
                     }
                   }
                   Button {
                     triggerType = "manual"
                   } label: {
                     if triggerType == "manual" {
-                      Label("手动触发", systemImage: "checkmark")
+                      Label(L10n.text("手动触发"), systemImage: "checkmark")
                     } else {
-                      Text("手动触发")
+                      Text(L10n.text("手动触发"))
                     }
                   }
                 } label: {
                   HStack(spacing: 10) {
-                    Text("触发方式").font(.body).foregroundStyle(.primary)
+                    Text(L10n.text("触发方式")).font(.body).foregroundStyle(.primary)
                     Spacer()
                     Text(
                       triggerType == "timer"
@@ -823,7 +823,7 @@ private struct NativeWorkflowCommunityPage: View {
           if failedPage == 1 && currentSearch {
             CinematicPanel {
               VStack(spacing: 8) {
-                Text("暂时无法载入社区工作流").foregroundStyle(.secondary)
+                Text(L10n.text("暂时无法载入社区工作流")).foregroundStyle(.secondary)
                 Button(L10n.text("重试")) { Task { await loadPage(reset: true) } }
                   .frame(minHeight: 44)
                   .accessibilityIdentifier("native-workflow-share-retry")
@@ -926,7 +926,7 @@ private struct NativeWorkflowCommunityPage: View {
     .navigationTitle(L10n.text("社区分享"))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
-    .searchable(text: $searchDraft, prompt: "搜索社区工作流")
+    .searchable(text: $searchDraft, prompt: L10n.text("搜索社区工作流"))
     .onSubmit(of: .search) { submitSearch() }
     .onChange(of: searchDraft) { value in
       if value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !searchName.isEmpty {
@@ -1063,9 +1063,9 @@ private struct NativeWorkflowItem: Decodable, Sendable, Identifiable {
     switch (triggerType ?? "").lowercased() {
     case "event":
       if let eventType, !eventType.isEmpty { return eventType }
-      return "事件触发"
+      return L10n.text("事件触发")
     case "manual":
-      return "手动触发"
+      return L10n.text("手动触发")
     default:
       if let timer, !timer.isEmpty { return timer }
       return (triggerType ?? "").lowercased() == "timer" ? "定时任务" : nil
@@ -1125,9 +1125,9 @@ private struct NativeWorkflowShareItem: Codable, Sendable, Identifiable {
     switch (triggerType ?? "").lowercased() {
     case "event":
       if let eventType, !eventType.isEmpty { return eventType }
-      return "事件触发"
+      return L10n.text("事件触发")
     case "manual":
-      return "手动触发"
+      return L10n.text("手动触发")
     default:
       if let timer, !timer.isEmpty { return timer }
       return (triggerType ?? "").lowercased() == "timer" ? "定时任务" : nil

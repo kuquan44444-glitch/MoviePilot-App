@@ -257,7 +257,7 @@ struct NativeSystemModulesPage: View {
         Text("确认删除存储「\(pendingDeleteStorage?.name ?? "")」吗？关联该存储的整理目录需重新检查。")
       }
       .alert(
-        "重置存储配置",
+        L10n.text("重置存储配置"),
         isPresented: Binding(
           get: { pendingResetStorage != nil },
           set: { if !$0 { pendingResetStorage = nil } })
@@ -378,7 +378,7 @@ struct NativeSystemModulesPage: View {
               } label: {
                 Image(systemName: "slider.horizontal.3")
               }
-              .accessibilityLabel("全局通知设置")
+              .accessibilityLabel(L10n.text("全局通知设置"))
               .accessibilityIdentifier("native-sysmod-notification-global")
 
               Button {
@@ -386,7 +386,7 @@ struct NativeSystemModulesPage: View {
               } label: {
                 Image(systemName: "plus")
               }
-              .accessibilityLabel("新建渠道连接")
+              .accessibilityLabel(L10n.text("新建渠道连接"))
               .accessibilityIdentifier("native-sysmod-notification-add")
             }
           } else if domain == .directories {
@@ -394,17 +394,17 @@ struct NativeSystemModulesPage: View {
               Button {
                 showsDirectoryCreate = true
               } label: {
-                Label("新增目录", systemImage: "folder.badge.plus")
+                Label(L10n.text("新增目录"), systemImage: "folder.badge.plus")
               }
               Button {
                 showsStorageCreate = true
               } label: {
-                Label("新增存储", systemImage: "externaldrive.badge.plus")
+                Label(L10n.text("新增存储"), systemImage: "externaldrive.badge.plus")
               }
             } label: {
               Image(systemName: "plus")
             }
-            .accessibilityLabel("新增目录或存储")
+            .accessibilityLabel(L10n.text("新增目录或存储"))
             .accessibilityIdentifier("native-sysmod-directory-add")
           }
         }
@@ -426,7 +426,7 @@ struct NativeSystemModulesPage: View {
   private var contentSection: some View {
     if domain == .siteScope && !policyStore.isResourceSearchEnabled {
       CinematicPanel {
-        Label("当前服务器已关闭 APP 资源搜索功能。", systemImage: "lock.shield")
+        Label(L10n.text("当前服务器已关闭 APP 资源搜索功能。"), systemImage: "lock.shield")
           .font(.subheadline)
           .foregroundStyle(.secondary)
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -915,7 +915,7 @@ struct NativeSystemModulesPage: View {
       }
 
       HStack {
-        Text("存储管理")
+        Text(L10n.text("存储管理"))
           .font(.footnote.weight(.medium))
           .foregroundStyle(.secondary)
           .accessibilityAddTraits(.isHeader)
@@ -926,7 +926,7 @@ struct NativeSystemModulesPage: View {
         Button {
           showsStorageCreate = true
         } label: {
-          Label("新增存储", systemImage: "plus.circle.fill")
+          Label(L10n.text("新增存储"), systemImage: "plus.circle.fill")
             .font(.caption.weight(.semibold))
             .foregroundStyle(NativeTheme.brand)
         }
@@ -1087,14 +1087,14 @@ struct NativeSystemModulesPage: View {
         Button(role: .destructive) {
           pendingResetStorage = storage
         } label: {
-          Label("重置配置", systemImage: "arrow.counterclockwise")
+          Label(L10n.text("重置配置"), systemImage: "arrow.counterclockwise")
         }
       }
       Divider()
       Button(role: .destructive) {
         pendingDeleteStorage = storage
       } label: {
-        Label("删除存储", systemImage: "trash")
+        Label(L10n.text("删除存储"), systemImage: "trash")
       }
     }
   }
@@ -1187,18 +1187,18 @@ struct NativeSystemModulesPage: View {
       Button {
         editingChannelTarget = ChannelEditorTarget(connectionID: conn.id, tab: .connection)
       } label: {
-        Label("连接配置", systemImage: "link")
+        Label(L10n.text("连接配置"), systemImage: "link")
       }
       Button {
         editingChannelTarget = ChannelEditorTarget(connectionID: conn.id, tab: .notification)
       } label: {
-        Label("通知管理", systemImage: "bell")
+        Label(L10n.text("通知管理"), systemImage: "bell")
       }
       if policy != nil {
         Button {
           editingChannelTarget = ChannelEditorTarget(connectionID: conn.id, tab: .interaction)
         } label: {
-          Label("交互管理", systemImage: "bubble.left.and.bubble.right")
+          Label(L10n.text("交互管理"), systemImage: "bubble.left.and.bubble.right")
         }
       }
       if index > 0 {
@@ -2421,7 +2421,7 @@ private struct NativeDirectoryEditorSheet: View {
           .frame(minHeight: 54)
           CinematicFormDivider()
           dirMenuRow(
-            title: "媒体类型",
+            title: L10n.text("媒体类型"),
             value: mediaType.isEmpty ? "全部" : mediaType,
             options: [("", "全部"), ("电影", "电影"), ("电视剧", "电视剧"), ("音乐", "音乐")].filter {
               policyStore.isMusicEnabled || $0.0 != "音乐"
@@ -2436,7 +2436,7 @@ private struct NativeDirectoryEditorSheet: View {
               ProgressView().padding(12)
             } else {
               dirMenuRow(
-                title: "媒体分类",
+                title: L10n.text("媒体分类"),
                 value: selectedCategory?.label
                   ?? (hasReference ? (categoryID.isEmpty ? mediaCategory : categoryID) : "全部"),
                 options: categoryOptions, selection: categorySelection
@@ -2482,7 +2482,7 @@ private struct NativeDirectoryEditorSheet: View {
           .padding(.vertical, 12)
           if mediaType.isEmpty {
             CinematicFormDivider()
-            Toggle("按媒体类型建子目录", isOn: $downloadTypeFolder)
+            Toggle(L10n.text("按媒体类型建子目录"), isOn: $downloadTypeFolder)
               .font(.body)
               .tint(appearance.accentColor)
               .padding(.horizontal, 16)
@@ -2490,7 +2490,7 @@ private struct NativeDirectoryEditorSheet: View {
           }
           if !hasReference {
             CinematicFormDivider()
-            Toggle("按媒体分类建子目录", isOn: $downloadCategoryFolder)
+            Toggle(L10n.text("按媒体分类建子目录"), isOn: $downloadCategoryFolder)
               .font(.body)
               .tint(appearance.accentColor)
               .padding(.horizontal, 16)
@@ -2510,7 +2510,7 @@ private struct NativeDirectoryEditorSheet: View {
       CinematicPanel(padding: 0) {
         VStack(spacing: 0) {
           dirMenuRow(
-            title: "监控方式",
+            title: L10n.text("监控方式"),
             value: monitorType == "monitor"
               ? "目录监控" : (monitorType == "downloader" ? "下载器监控" : "不监控"),
             options: [("", "不监控"), ("downloader", "下载器监控"), ("monitor", "目录监控")],
@@ -2519,7 +2519,7 @@ private struct NativeDirectoryEditorSheet: View {
           if monitorType == "monitor" {
             CinematicFormDivider()
             dirMenuRow(
-              title: "监控模式",
+              title: L10n.text("监控模式"),
               value: monitorMode == "compatibility" ? "兼容模式" : "性能模式",
               options: [("fast", "性能模式"), ("compatibility", "兼容模式")],
               selection: $monitorMode
@@ -2532,14 +2532,14 @@ private struct NativeDirectoryEditorSheet: View {
             ProgressView().padding(12)
           } else {
             dirMenuRow(
-              title: "整理方式",
+              title: L10n.text("整理方式"),
               value: transferChoices.first(where: { $0.0 == transferType })?.1 ?? transferType,
               options: transferChoices, selection: $transferType
             ).accessibilityIdentifier("directory-transfer-mode")
           }
           CinematicFormDivider()
           dirMenuRow(
-            title: "覆盖模式",
+            title: L10n.text("覆盖模式"),
             value: [
               ("", "默认"), ("never", "从不覆盖"), ("always", "总是覆盖"), ("size", "按文件大小覆盖"),
               ("latest", "仅保留最新版本"),
@@ -2574,7 +2574,7 @@ private struct NativeDirectoryEditorSheet: View {
       CinematicPanel(padding: 0) {
         VStack(spacing: 0) {
           VStack(alignment: .leading, spacing: 6) {
-            Text("媒体库路径")
+            Text(L10n.text("媒体库路径"))
               .font(.footnote.weight(.medium))
               .foregroundStyle(.secondary)
             TextField("/media", text: $libraryPath)
@@ -2586,7 +2586,7 @@ private struct NativeDirectoryEditorSheet: View {
           .padding(.vertical, 12)
           if mediaType.isEmpty {
             CinematicFormDivider()
-            Toggle("按媒体类型建子目录", isOn: $libraryTypeFolder)
+            Toggle(L10n.text("按媒体类型建子目录"), isOn: $libraryTypeFolder)
               .font(.body)
               .tint(appearance.accentColor)
               .padding(.horizontal, 16)
@@ -2594,7 +2594,7 @@ private struct NativeDirectoryEditorSheet: View {
           }
           if !hasReference {
             CinematicFormDivider()
-            Toggle("按媒体分类建子目录", isOn: $libraryCategoryFolder)
+            Toggle(L10n.text("按媒体分类建子目录"), isOn: $libraryCategoryFolder)
               .font(.body)
               .tint(appearance.accentColor)
               .padding(.horizontal, 16)
@@ -2648,7 +2648,7 @@ private struct NativeDirectoryEditorSheet: View {
         .padding(.horizontal, 4)
       CinematicPanel(padding: 0) {
         VStack(spacing: 0) {
-          Toggle("智能重命名", isOn: $renaming)
+          Toggle(L10n.text("智能重命名"), isOn: $renaming)
             .font(.body)
             .tint(appearance.accentColor)
             .padding(.horizontal, 16)

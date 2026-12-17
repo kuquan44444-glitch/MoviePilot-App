@@ -479,7 +479,7 @@ struct NativeWorkflowCanvasPage: View {
           Button {
             showsInspectorSheet = true
           } label: {
-            Label("编辑参数", systemImage: "slider.horizontal.3")
+            Label(L10n.text("编辑参数"), systemImage: "slider.horizontal.3")
               .font(.caption.weight(.semibold))
               .foregroundStyle(.primary)
               .padding(.horizontal, 10)
@@ -496,7 +496,7 @@ struct NativeWorkflowCanvasPage: View {
           Button {
             showsLinkSheet = true
           } label: {
-            Label("连线", systemImage: "arrow.triangle.branch")
+            Label(L10n.text("连线"), systemImage: "arrow.triangle.branch")
               .font(.caption.weight(.semibold))
               .foregroundStyle(.primary)
               .padding(.horizontal, 10)
@@ -531,7 +531,7 @@ struct NativeWorkflowCanvasPage: View {
               .frame(width: 28, height: 30)
           }
           .buttonStyle(.plain)
-          .accessibilityLabel("取消选中")
+          .accessibilityLabel(L10n.text("取消选中"))
         }
       }
     } else {
@@ -559,7 +559,7 @@ struct NativeWorkflowCanvasPage: View {
             Button {
               showsInspectorSheet = true
             } label: {
-              Label("编辑参数", systemImage: "slider.horizontal.3")
+              Label(L10n.text("编辑参数"), systemImage: "slider.horizontal.3")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.primary)
                 .padding(.horizontal, 12)
@@ -577,7 +577,7 @@ struct NativeWorkflowCanvasPage: View {
             Button {
               showsLinkSheet = true
             } label: {
-              Label("连线", systemImage: "arrow.triangle.branch")
+              Label(L10n.text("连线"), systemImage: "arrow.triangle.branch")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.primary)
                 .padding(.horizontal, 12)
@@ -869,10 +869,10 @@ struct NativeWorkflowCanvasPage: View {
           canReload: true)
       } else {
         feedback = NativeWorkflowCanvasFeedback(
-          isError: true, message: "保存工作流失败，请检查节点配置后重试。")
+          isError: true, message: L10n.text("保存工作流失败，请检查节点配置后重试。"))
       }
     } catch {
-      feedback = NativeWorkflowCanvasFeedback(isError: true, message: "保存工作流失败，请检查节点配置后重试。")
+      feedback = NativeWorkflowCanvasFeedback(isError: true, message: L10n.text("保存工作流失败，请检查节点配置后重试。"))
     }
   }
 
@@ -1014,7 +1014,7 @@ private struct NativeWorkflowNodeEditorSheet: View {
                   CinematicFormDivider()
                   settingInputRow(
                     "节点描述",
-                    placeholder: "可选说明",
+                    placeholder: L10n.text("可选说明"),
                     text: $descText
                   )
                   CinematicFormDivider()

@@ -212,7 +212,7 @@ private struct NativeSystemEnvSettingsView: View {
   private var floatingAssistantSection: some View {
     if petStore.canShowFloatingAssistant {
       VStack(alignment: .leading, spacing: 8) {
-        mutedSectionHeader("悬浮入口")
+        mutedSectionHeader(L10n.text("悬浮入口"))
         CinematicPanel {
           toggleSettingRow(
             L10n.text("悬浮智能助手"),
@@ -283,7 +283,7 @@ private struct NativeSystemEnvSettingsView: View {
 
   /// 弱化后的统一设置分区标题。
   private func mutedSectionHeader(_ title: String) -> some View {
-    Text(title)
+    Text(L10n.text(title))
       .font(.footnote.weight(.medium))
       .foregroundStyle(.secondary)
       .padding(.horizontal, 4)
@@ -309,19 +309,19 @@ private struct NativeSystemEnvSettingsView: View {
           selection.wrappedValue = item.value
         } label: {
           if selection.wrappedValue == item.value {
-            Label(item.label, systemImage: "checkmark")
+            Label(L10n.text(item.label), systemImage: "checkmark")
           } else {
-            Text(item.label)
+            Text(L10n.text(item.label))
           }
         }
       }
     } label: {
       HStack(spacing: 10) {
-        Text(title)
+        Text(L10n.text(title))
           .font(.body)
           .foregroundStyle(.primary)
         Spacer(minLength: 8)
-        Text(value)
+        Text(L10n.text(value))
           .font(.subheadline)
           .foregroundStyle(.secondary)
         Image(systemName: "chevron.up.chevron.down")
@@ -341,7 +341,7 @@ private struct NativeSystemEnvSettingsView: View {
     isOn: Binding<Bool>,
     id: String
   ) -> some View {
-    Toggle(title, isOn: isOn)
+    Toggle(L10n.text(title), isOn: isOn)
       .font(.body)
       .foregroundStyle(.primary)
       .tint(NativeAppearanceStore.shared.accentColor)
@@ -405,7 +405,7 @@ private struct NativeSystemEnvSettingsView: View {
         options: Array(zip(field.options, field.labels)), selection: value, id: id)
     } else if usesMultilineLayout(field) {
       VStack(alignment: .leading, spacing: 6) {
-        Text(field.title)
+        Text(L10n.text(field.title))
           .font(.body)
           .foregroundStyle(.primary)
         TextField(L10n.text("未设置"), text: value, axis: .vertical)
@@ -417,7 +417,7 @@ private struct NativeSystemEnvSettingsView: View {
       }
     } else {
       HStack(spacing: 12) {
-        Text(field.title)
+        Text(L10n.text(field.title))
           .font(.body)
           .foregroundStyle(.primary)
           .layoutPriority(1)
@@ -510,7 +510,7 @@ private struct NativeSystemEnvSettingsView: View {
       feedback = nil
     } catch is CancellationError { return } catch {
       loadFailed = true
-      if loaded != nil { feedback = NativeSettingsFeedback(isError: true, message: "刷新设置失败") }
+      if loaded != nil { feedback = NativeSettingsFeedback(isError: true, message: L10n.text("刷新设置失败")) }
     }
   }
 
@@ -553,9 +553,9 @@ private struct NativeSystemEnvSettingsView: View {
       }
       feedback = NativeSettingsFeedback(isError: false, message: scope.savedFeedbackMessage)
     } catch is CancellationError { return } catch SystemPolicy.Failure.conflict {
-      feedback = NativeSettingsFeedback(isError: true, message: "设置已在其他位置修改，请重新打开核对")
+      feedback = NativeSettingsFeedback(isError: true, message: L10n.text("设置已在其他位置修改，请重新打开核对"))
     } catch {
-      feedback = NativeSettingsFeedback(isError: true, message: "未能保存全部设置，请检查输入后重试")
+      feedback = NativeSettingsFeedback(isError: true, message: L10n.text("未能保存全部设置，请检查输入后重试"))
     }
   }
 }
@@ -902,12 +902,12 @@ enum NativeSystemUpdateAPI {
     )
     let envelope = try await session.request(endpoint, as: NativeSystemUpdateEnvelope.self).value
     guard envelope.success else {
-      throw NativeSystemUpdateError.failed(envelope.message ?? "安装失败")
+      throw NativeSystemUpdateError.failed(envelope.message ?? L10n.text("安装失败"))
     }
     if let message = envelope.message, !message.isEmpty {
       return message
     }
-    return "已触发重启安装"
+    return L10n.text("已触发重启安装")
   }
 
   private static func request(
@@ -932,7 +932,7 @@ enum NativeSystemUpdateAPI {
     )
     let envelope = try await session.request(endpoint, as: NativeSystemUpdateEnvelope.self).value
     guard envelope.success, let status = envelope.data else {
-      throw NativeSystemUpdateError.failed(envelope.message ?? "服务器更新操作失败")
+      throw NativeSystemUpdateError.failed(envelope.message ?? L10n.text("服务器更新操作失败"))
     }
     return status
   }
@@ -1017,12 +1017,12 @@ struct NativeServerUpdateSheet: View {
 
   private var installConfirmMessage: String {
     if confirmTarget == "all" && policyStore.isResourceSearchEnabled {
-      return "将重启服务并一次性安装主程序与站点资源更新，重启期间会短暂断连。"
+      return L10n.text("将重启服务并一次性安装主程序与站点资源更新，重启期间会短暂断连。")
     }
     if confirmTarget == "resources" {
-      return "将重启服务并安装站点资源更新，重启期间会短暂断连。"
+      return L10n.text("将重启服务并安装站点资源更新，重启期间会短暂断连。")
     }
-    return "将重启服务并安装主程序更新，重启期间会短暂断连。"
+    return L10n.text("将重启服务并安装主程序更新，重启期间会短暂断连。")
   }
 
   /// 唯一聚合更新卡片：顶部状态、版本号、各组件明细、更新日志、进度条与统一主操作按钮。
@@ -1066,7 +1066,7 @@ struct NativeServerUpdateSheet: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
               Spacer(minLength: 0)
-              Text(status.autoUpdate == true ? "自动检查已开启" : "自动检查未开启")
+              Text(status.autoUpdate == true ? L10n.text("自动检查已开启") : L10n.text("自动检查未开启"))
                 .font(.caption)
                 .foregroundStyle(status.autoUpdate == true ? Color.accentColor : .secondary)
             }
@@ -1222,7 +1222,7 @@ struct NativeServerUpdateSheet: View {
           .frame(maxWidth: .infinity)
       } else if plan.state == "failed", let target = plan.downloadTarget {
         Button {
-          Task { await download(target: target, label: "重试下载") }
+          Task { await download(target: target, label: L10n.text("重试下载")) }
         } label: {
           Text(L10n.text("重试下载")).frame(maxWidth: .infinity)
         }
@@ -1234,7 +1234,7 @@ struct NativeServerUpdateSheet: View {
         Button {
           Task { await check() }
         } label: {
-          Text(busyLabel == "检测更新" ? "正在检测…" : "检测更新")
+          Text(busyLabel == "检测更新" ? L10n.text("正在检测…") : "检测更新")
             .frame(maxWidth: .infinity)
         }
         .buttonStyle(.bordered)
@@ -1248,7 +1248,7 @@ struct NativeServerUpdateSheet: View {
     Button {
       Task { await check() }
     } label: {
-      Text(busyLabel == "检测更新" ? "正在检测…" : "重新检测")
+      Text(busyLabel == "检测更新" ? L10n.text("正在检测…") : L10n.text("重新检测"))
         .font(.caption.weight(.medium))
         .foregroundStyle(.secondary)
         .padding(.vertical, 4)
@@ -1369,7 +1369,7 @@ struct NativeServerUpdateSheet: View {
   }
 
   private func downloadLabel(_ plan: NativeServerUpdatePlan) -> String {
-    let base = plan.updatesBoth ? "同时下载更新" : "下载更新"
+    let base = plan.updatesBoth ? L10n.text("同时下载更新") : L10n.text("下载更新")
     if plan.downloadSizeBytes > 0 {
       return "\(base) · \(byteText(plan.downloadSizeBytes))"
     }
@@ -1378,7 +1378,7 @@ struct NativeServerUpdateSheet: View {
 
   private func frontendText(_ item: NativeSystemUpdateItem?) -> String {
     let frontend = item?.frontendVersion ?? ""
-    return frontend.isEmpty ? "随主程序" : frontend
+    return frontend.isEmpty ? L10n.text("随主程序") : frontend
   }
 
   private func hasVersionUpgrade(current: String?, target: String?) -> Bool {
@@ -1407,12 +1407,12 @@ struct NativeServerUpdateSheet: View {
 
   private func stateLabel(_ state: String) -> String {
     switch state {
-    case "available": return "有可用更新"
-    case "downloading": return "正在下载"
-    case "ready": return "待安装"
-    case "installing": return "正在安装"
-    case "failed": return "更新失败"
-    default: return "已是最新"
+    case "available": return L10n.text("有可用更新")
+    case "downloading": return L10n.text("正在下载")
+    case "ready": return L10n.text("待安装")
+    case "installing": return L10n.text("正在安装")
+    case "failed": return L10n.text("更新失败")
+    default: return L10n.text("已是最新")
     }
   }
 

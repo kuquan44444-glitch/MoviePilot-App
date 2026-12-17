@@ -325,7 +325,7 @@ struct NativeWidgetSettingsSheet: View {
                 CinematicPanel(padding: 16) {
                   VStack(alignment: .leading, spacing: 10) {
                     HStack {
-                      Label("小组件只读授权", systemImage: "square.grid.2x2.fill")
+                      Label(L10n.text("小组件只读授权"), systemImage: "square.grid.2x2.fill")
                         .font(.headline)
                         .foregroundStyle(.primary)
                       Spacer()
@@ -334,7 +334,7 @@ struct NativeWidgetSettingsSheet: View {
                     NativeSkeletonBlock(height: 12, cornerRadius: 4)
                     Divider().overlay(.primary.opacity(0.10))
                     HStack(spacing: 12) {
-                      Text("小组件名称")
+                      Text(L10n.text("小组件名称"))
                         .font(.subheadline)
                         .foregroundStyle(.primary)
                       Spacer()
@@ -351,7 +351,7 @@ struct NativeWidgetSettingsSheet: View {
               CinematicPanel(padding: 16) {
                 VStack(alignment: .leading, spacing: 10) {
                   HStack {
-                    Label("小组件只读授权", systemImage: "square.grid.2x2.fill")
+                    Label(L10n.text("小组件只读授权"), systemImage: "square.grid.2x2.fill")
                       .font(.headline)
                       .foregroundStyle(.primary)
                     Spacer()
@@ -371,7 +371,7 @@ struct NativeWidgetSettingsSheet: View {
 
                   Divider().overlay(.primary.opacity(0.10))
                   HStack(spacing: 12) {
-                    Text("小组件名称")
+                    Text(L10n.text("小组件名称"))
                       .font(.subheadline)
                       .foregroundStyle(.primary)
                       .layoutPriority(1)
@@ -609,7 +609,7 @@ struct NativePasskeySettingsSheet: View {
                     .font(.caption).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                   if canConfirmInstance {
-                    Button("启用当前地址") { confirmingInstance = true }
+                    Button(L10n.text("启用当前地址")) { confirmingInstance = true }
                       .buttonStyle(.bordered).disabled(busy)
                       .accessibilityIdentifier("native-passkey-confirm-instance")
                   }
@@ -640,7 +640,7 @@ struct NativePasskeySettingsSheet: View {
       .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L10n.text("完成")) { dismiss() } } }
       .task { await reload() }
       .onDisappear { operation?.cancel(); password = "" }
-      .alert("启用当前地址", isPresented: $confirmingInstance) {
+      .alert(L10n.text("启用当前地址"), isPresented: $confirmingInstance) {
         Button(L10n.text("取消"), role: .cancel) {}
         Button(L10n.text("启用")) { confirmInstance() }
       } message: {
@@ -674,7 +674,7 @@ struct NativePasskeySettingsSheet: View {
         try await NativePasskeyManagement.confirmInstance(session: session, platform: "ios")
         await reload()
       } catch is CancellationError {
-      } catch { message = "启用失败，请确认管理员权限并更新服务端后重试。" }
+      } catch { message = L10n.text("启用失败，请确认管理员权限并更新服务端后重试。") }
     }
   }
 
@@ -682,15 +682,15 @@ struct NativePasskeySettingsSheet: View {
   private var unavailableHint: String {
     switch unavailableReason {
     case .instanceURLNotConfigured:
-      return "请管理员在此确认当前地址，启用本实例的原生通行密钥。"
+      return L10n.text("请管理员在此确认当前地址，启用本实例的原生通行密钥。")
     case .instanceURLMismatch:
-      return "当前地址尚未启用，请管理员确认，或切换到已启用的实例地址。"
+      return L10n.text("当前地址尚未启用，请管理员确认，或切换到已启用的实例地址。")
     case .platformNotConfigured:
-      return "当前服务端暂未开启此平台的原生通行密钥支持。"
+      return L10n.text("当前服务端暂未开启此平台的原生通行密钥支持。")
     case .backendOutdated:
-      return "当前服务端版本暂不支持原生通行密钥，请先将 MoviePilot 升级到最新版本。"
+      return L10n.text("当前服务端版本暂不支持原生通行密钥，请先将 MoviePilot 升级到最新版本。")
     case .unknown, .none:
-      return "当前实例尚未启用原生通行密钥。"
+      return L10n.text("当前实例尚未启用原生通行密钥。")
     }
   }
 
@@ -702,7 +702,7 @@ struct NativePasskeySettingsSheet: View {
     available = status.available
     unavailableReason = status.reason
     do { keys = try await NativePasskeyManagement.list(session: session) }
-    catch { message = "读取通行密钥失败，请稍后重试。" }
+    catch { message = L10n.text("读取通行密钥失败，请稍后重试。") }
   }
 
   /// 由用户明确点击启动一次注册，取消后不自动重试或打开浏览器。
@@ -715,14 +715,14 @@ struct NativePasskeySettingsSheet: View {
         try await NativePasskeyManagement.register(session: session, platform: "ios", name: name) { request in
           try await NativePasskeyAuthenticator().register(request: request)
         }
-        message = "通行密钥已添加。"
+        message = L10n.text("通行密钥已添加。")
         await reload()
       } catch is CancellationError {
       } catch PasskeyFailure.canceled {
       } catch PasskeyFailure.unsupported {
-        message = "当前系统无法完成注册，请检查系统版本、签名和域名关联。"
+        message = L10n.text("当前系统无法完成注册，请检查系统版本、签名和域名关联。")
       } catch {
-        message = "添加失败，请检查实例配置和 App 的域名关联后重试。"
+        message = L10n.text("添加失败，请检查实例配置和 App 的域名关联后重试。")
       }
     }
   }
@@ -740,7 +740,7 @@ struct NativePasskeySettingsSheet: View {
         try await NativePasskeyManagement.delete(session: session, id: key.id, password: confirmation)
         await reload()
       } catch is CancellationError {
-      } catch { message = "删除失败，请检查登录密码后重试。" }
+      } catch { message = L10n.text("删除失败，请检查登录密码后重试。") }
     }
   }
 }

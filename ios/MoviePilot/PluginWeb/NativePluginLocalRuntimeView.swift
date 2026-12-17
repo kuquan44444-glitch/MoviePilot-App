@@ -905,7 +905,7 @@ struct NativePluginFloatingCapsuleOverlay: View {
           .frame(width: 23, height: 25)
       }
       .buttonStyle(.plain)
-      .accessibilityLabel("关闭插件胶囊")
+      .accessibilityLabel(L10n.text("关闭插件胶囊"))
     }
     .padding(.leading, 6)
     .padding(.trailing, 4)

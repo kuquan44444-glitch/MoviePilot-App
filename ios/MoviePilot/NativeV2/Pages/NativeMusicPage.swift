@@ -46,7 +46,7 @@ struct NativeMusicPage: View {
     .navigationTitle(L10n.text("音乐探索"))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
-    .searchable(text: $searchText, prompt: "筛选专辑或艺人名称")
+    .searchable(text: $searchText, prompt: L10n.text("筛选专辑或艺人名称"))
   }
 }
 
@@ -380,7 +380,7 @@ struct NativeMusicAlbumDetailPage: View {
         onDeleted: {
           isSubscribed = false
           NativePageDataCache.shared.remove("subscriptions|list", session: session)
-          feedback = NativeMusicFeedback(isError: false, message: "已取消专辑订阅。")
+          feedback = NativeMusicFeedback(isError: false, message: L10n.text("已取消专辑订阅。"))
         }
       )
       .nativeAdaptiveSheetSizing()
@@ -741,7 +741,7 @@ struct NativeMusicAlbumDetailPage: View {
         ])
       try await session.perform(endpoint, requiring: .init(category: .subscribe))
       isSubscribed = false
-      feedback = NativeMusicFeedback(isError: false, message: "已取消专辑订阅。")
+      feedback = NativeMusicFeedback(isError: false, message: L10n.text("已取消专辑订阅。"))
     } catch {
       feedback = NativeMusicFeedback(isError: true, message: "取消音乐订阅失败，请稍后重试。")
     }

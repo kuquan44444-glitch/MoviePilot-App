@@ -423,7 +423,7 @@ struct NativeSubscribeCommunityPage: View {
   private var popularGrid: some View {
     let items = visiblePopularItems
     if items.isEmpty {
-      emptyCard(title: "暂无热门订阅数据", subtitle: "稍后下拉刷新或切换其他分区查看。")
+      emptyCard(title: L10n.text("暂无热门订阅数据"), subtitle: L10n.text("稍后下拉刷新或切换其他分区查看。"))
     } else {
       LazyVGrid(columns: columns, spacing: 16) {
         ForEach(items) { item in
@@ -516,7 +516,7 @@ struct NativeSubscribeCommunityPage: View {
   @ViewBuilder
   private var sharesContent: some View {
     if shareItems.isEmpty {
-      emptyCard(title: "暂无匹配的订阅分享", subtitle: "尝试修改搜索关键词或下拉刷新。")
+      emptyCard(title: L10n.text("暂无匹配的订阅分享"), subtitle: L10n.text("尝试修改搜索关键词或下拉刷新。"))
     } else {
       LazyVStack(spacing: 12) {
         ForEach(shareItems) { share in
@@ -950,7 +950,7 @@ struct NativeSubscribeCommunityPage: View {
     } catch is CancellationError {
       return
     } catch {
-      feedback = NativeCommunityFeedback(isError: true, message: "复用订阅失败，可能已存在相同订阅或网络异常。")
+      feedback = NativeCommunityFeedback(isError: true, message: L10n.text("复用订阅失败，可能已存在相同订阅或网络异常。"))
     }
   }
 }

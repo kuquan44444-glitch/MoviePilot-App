@@ -77,7 +77,7 @@ struct NativeMessagesPage: View {
     .toolbar {
       ToolbarItem(placement: .topBarTrailing) {
         Menu {
-          Section("筛选消息") {
+          Section(L10n.text("筛选消息")) {
             ForEach(visibleCategories) { option in
               Button {
                 category = option
@@ -94,7 +94,7 @@ struct NativeMessagesPage: View {
           Image(systemName: "line.3.horizontal.decrease.circle")
         }
         .tint(.primary)
-        .accessibilityLabel("筛选消息")
+        .accessibilityLabel(L10n.text("筛选消息"))
         .accessibilityIdentifier("native-messages-filter")
       }
     }

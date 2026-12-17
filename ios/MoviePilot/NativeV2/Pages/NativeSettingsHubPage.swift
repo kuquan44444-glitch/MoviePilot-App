@@ -1983,7 +1983,7 @@ struct NativeSubscribeSearchSettingsPage: View {
                     CinematicFormDivider()
                     NavigationLink {
                       NativeSiteScopePickerView(
-                        session: session, title: "音乐搜索站点",
+                        session: session, title: L10n.text("音乐搜索站点"),
                         sites: allSites.filter { musicSiteIDs.contains($0.id) },
                         selection: $musicIndexerSites)
                     } label: {
@@ -1999,7 +1999,7 @@ struct NativeSubscribeSearchSettingsPage: View {
                     CinematicFormDivider()
                     NavigationLink {
                       NativeSiteScopePickerView(
-                        session: session, title: "音乐订阅站点",
+                        session: session, title: L10n.text("音乐订阅站点"),
                         sites: allSites.filter { musicSiteIDs.contains($0.id) },
                         selection: $musicRssSites)
                     } label: {
@@ -2431,7 +2431,7 @@ struct NativeMediaSourceSettingsPage: View {
   private static let builtInPresets: [String: NativeBrandChoiceItem] = Dictionary(
     uniqueKeysWithValues: [
       NativeBrandChoiceItem(id: "themoviedb", title: "TheMovieDb", subtitle: "全球影视元数据"),
-      NativeBrandChoiceItem(id: "douban", title: "豆瓣", subtitle: "中文影评与榜单"),
+      NativeBrandChoiceItem(id: "douban", title: L10n.text("豆瓣"), subtitle: "中文影评与榜单"),
       NativeBrandChoiceItem(id: "bangumi", title: "Bangumi", subtitle: "番剧与动画索引"),
       NativeBrandChoiceItem(id: "anilist", title: "AniList", subtitle: "全球番剧与动画数据"),
       NativeBrandChoiceItem(id: "imdb", title: "IMDb", subtitle: "全球影视评分与资料"),
@@ -3132,7 +3132,7 @@ private struct NativeDownloaderEditorSheet: View {
 
             CinematicPanel(padding: 0) {
               VStack(spacing: 0) {
-                rowField("名称", placeholder: "例如：qBittorrent", text: $name)
+                rowField("名称", placeholder: L10n.text("例如：qBittorrent"), text: $name)
                 CinematicFormDivider()
                 Toggle(L10n.text("启用下载器"), isOn: $enabled)
                   .font(.body).tint(appearance.accentColor)
@@ -3160,7 +3160,7 @@ private struct NativeDownloaderEditorSheet: View {
                   }.padding(.horizontal, 15).padding(.vertical, 11)
                   CinematicFormDivider()
                 }
-                rowField("用户名", placeholder: "可选", text: $username).disabled(usingKey)
+                rowField("用户名", placeholder: L10n.text("可选"), text: $username).disabled(usingKey)
                 CinematicFormDivider()
                 HStack(spacing: 12) {
                   Text(L10n.text("密码")).font(.subheadline).frame(width: 82, alignment: .leading)
@@ -3285,9 +3285,9 @@ private struct NativeDownloaderEditorSheet: View {
           }.font(.subheadline).padding(14)
         }.accessibilityIdentifier("native-downloader-storage-\(index)")
         CinematicFormDivider()
-        rowField("存储路径", placeholder: "绝对路径", text: $mappings[index].path)
+        rowField("存储路径", placeholder: L10n.text("绝对路径"), text: $mappings[index].path)
         CinematicFormDivider()
-        rowField("下载器路径", placeholder: "绝对路径", text: $mappings[index].destination)
+        rowField("下载器路径", placeholder: L10n.text("绝对路径"), text: $mappings[index].destination)
         if !row.valid { Text(L10n.text("请填写两侧绝对路径")).font(.caption).foregroundStyle(.secondary) }
         Button(L10n.text("移除映射"), role: .destructive) { mappings.remove(at: index) }.padding(10)
       }
@@ -3833,11 +3833,11 @@ private struct NativeMediaServerEditorSheet: View {
   @ViewBuilder private var connectionFields: some View {
     if type == "emby" || NativeMediaServerConf.accounts.contains(type) {
       CinematicFormDivider()
-      rowField("用户名", placeholder: "登录账号", text: $username)
+      rowField("用户名", placeholder: L10n.text("登录账号"), text: $username)
     }
     if NativeMediaServerConf.accounts.contains(type) {
       CinematicFormDivider()
-      rowSecureField("密码", placeholder: "登录密码", text: $password)
+      rowSecureField("密码", placeholder: L10n.text("登录密码"), text: $password)
     }
     if NativeMediaServerConf.keys.contains(type) {
       CinematicFormDivider()
@@ -3845,13 +3845,13 @@ private struct NativeMediaServerEditorSheet: View {
     }
     if type == "trimemedia" {
       CinematicFormDivider()
-      rowSecureField("访问码", placeholder: "可选", text: $accessCode)
+      rowSecureField("访问码", placeholder: L10n.text("可选"), text: $accessCode)
     }
     if type == "plex" {
       CinematicFormDivider()
       rowSecureField("Token", placeholder: "X-Plex-Token", text: $token)
       CinematicFormDivider()
-      rowField("超时（秒）", placeholder: "正整数", text: $timeout)
+      rowField("超时（秒）", placeholder: L10n.text("正整数"), text: $timeout)
     }
     if type == "ugreen" {
       CinematicFormDivider()
@@ -3875,7 +3875,7 @@ private struct NativeMediaServerEditorSheet: View {
   private var syncFields: some View {
     CinematicPanel(padding: 0) {
       VStack(alignment: .leading, spacing: 0) {
-        rowField("间隔（小时）", placeholder: "留空继承，0 关闭", text: $interval)
+        rowField("间隔（小时）", placeholder: L10n.text("留空继承，0 关闭"), text: $interval)
         ForEach(
           ["all"] + Set(available.keys).union(libraries).subtracting(["all"]).sorted(), id: \.self
         ) { id in

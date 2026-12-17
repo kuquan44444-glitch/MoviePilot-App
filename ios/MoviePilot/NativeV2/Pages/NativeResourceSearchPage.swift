@@ -180,12 +180,12 @@ struct NativeResourceSearchPage: View {
               Button {
                 sortDescending = true
               } label: {
-                if sortDescending { Label("降序", systemImage: "checkmark") } else { Text("降序") }
+                if sortDescending { Label(L10n.text("降序"), systemImage: "checkmark") } else { Text(L10n.text("降序")) }
               }
               Button {
                 sortDescending = false
               } label: {
-                if !sortDescending { Label("升序", systemImage: "checkmark") } else { Text("升序") }
+                if !sortDescending { Label(L10n.text("升序"), systemImage: "checkmark") } else { Text(L10n.text("升序")) }
               }
             }
           } label: {
@@ -373,7 +373,7 @@ struct NativeResourceSearchPage: View {
               .contentShape(Rectangle())
           }
           .buttonStyle(.plain)
-          .accessibilityLabel("清空关键词")
+          .accessibilityLabel(L10n.text("清空关键词"))
         }
         if !sites.isEmpty {
           Menu {
@@ -390,9 +390,9 @@ struct NativeResourceSearchPage: View {
               siteScope = .allSites
             } label: {
               if siteScope == .allSites {
-                Label("全部站点", systemImage: "checkmark")
+                Label(L10n.text("全部站点"), systemImage: "checkmark")
               } else {
-                Text("全部站点")
+                Text(L10n.text("全部站点"))
               }
             }
             Divider()
@@ -510,11 +510,11 @@ struct NativeResourceSearchPage: View {
   private func scopeLabel(for scope: SiteScopeSelection) -> String {
     switch scope {
     case .systemDefault:
-      return "默认"
+      return L10n.text("默认")
     case .allSites:
       return "全站"
     case .custom(let ids):
-      if ids.isEmpty { return "默认" }
+      if ids.isEmpty { return L10n.text("默认") }
       if ids.count == 1, let id = ids.first,
         let match = sites.first(where: { $0.id == id })
       {
@@ -606,15 +606,15 @@ struct NativeResourceSearchPage: View {
           .buttonStyle(.plain)
         }
 
-        facetMenuPill(title: "站点", options: facets.sites, selection: $filter.sites)
-        facetMenuPill(title: "促销", options: facets.freeStates, selection: $filter.freeStates)
-        facetMenuPill(title: "分辨率", options: facets.resolutions, selection: $filter.resolutions)
-        facetMenuPill(title: "字幕", options: facets.subtitles, selection: $filter.subtitles)
-        facetMenuPill(title: "版本", options: facets.editions, selection: $filter.editions)
-        facetMenuPill(title: "编码", options: facets.videoCodes, selection: $filter.videoCodes)
-        facetMenuPill(title: "季集", options: facets.seasons, selection: $filter.seasons)
-        facetMenuPill(title: "来源", options: facets.webSources, selection: $filter.webSources)
-        facetMenuPill(title: "制作组", options: facets.releaseGroups, selection: $filter.releaseGroups)
+        facetMenuPill(title: L10n.text("站点"), options: facets.sites, selection: $filter.sites)
+        facetMenuPill(title: L10n.text("促销"), options: facets.freeStates, selection: $filter.freeStates)
+        facetMenuPill(title: L10n.text("分辨率"), options: facets.resolutions, selection: $filter.resolutions)
+        facetMenuPill(title: L10n.text("字幕"), options: facets.subtitles, selection: $filter.subtitles)
+        facetMenuPill(title: L10n.text("版本"), options: facets.editions, selection: $filter.editions)
+        facetMenuPill(title: L10n.text("编码"), options: facets.videoCodes, selection: $filter.videoCodes)
+        facetMenuPill(title: L10n.text("季集"), options: facets.seasons, selection: $filter.seasons)
+        facetMenuPill(title: L10n.text("来源"), options: facets.webSources, selection: $filter.webSources)
+        facetMenuPill(title: L10n.text("制作组"), options: facets.releaseGroups, selection: $filter.releaseGroups)
       }
       .padding(.vertical, 2)
     }
@@ -1351,9 +1351,9 @@ private struct NativeDownloadConfirmSheet: View {
                         selectedDownloader = ""
                       } label: {
                         if selectedDownloader.isEmpty {
-                          Label("默认下载器", systemImage: "checkmark")
+                          Label(L10n.text("默认下载器"), systemImage: "checkmark")
                         } else {
-                          Text("默认下载器")
+                          Text(L10n.text("默认下载器"))
                         }
                       }
                       ForEach(downloaders, id: \.self) { name in
@@ -1384,7 +1384,7 @@ private struct NativeDownloadConfirmSheet: View {
                   .frame(minHeight: 50)
                   CinematicFormDivider()
                   HStack(spacing: 12) {
-                    Label("保存目录", systemImage: "folder")
+                    Label(L10n.text("保存目录"), systemImage: "folder")
                       .font(.subheadline)
                       .foregroundStyle(.primary)
                       .lineLimit(1)
@@ -1902,9 +1902,9 @@ private struct NativeResourceContext: Decodable, Sendable, Identifiable {
     let raw = (mediaInfo?.type ?? meta?.type)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     if raw.isEmpty { return nil }
     switch raw.lowercased() {
-    case "movie", "电影": return "电影"
-    case "tv", "电视剧": return "电视剧"
-    case "music", "音乐": return "音乐"
+    case "movie", L10n.text("电影"): return L10n.text("电影")
+    case "tv", L10n.text("电视剧"): return L10n.text("电视剧")
+    case "music", L10n.text("音乐"): return L10n.text("音乐")
     default: return raw
     }
   }
@@ -1940,8 +1940,8 @@ private struct NativeResourceContext: Decodable, Sendable, Identifiable {
   var promoBadge: String? {
     if let dl = torrent.downloadVolumeFactor {
       let ul = torrent.uploadVolumeFactor ?? 1.0
-      if dl == 0 && ul >= 2 { return "2X免费" }
-      if dl == 0 { return "免费" }
+      if dl == 0 && ul >= 2 { return L10n.text("2X免费") }
+      if dl == 0 { return L10n.text("免费") }
       if dl > 0 && dl < 1 { return "\(Int((dl * 100).rounded()))%" }
     }
     if let vf = torrent.volumeFactor?.trimmingCharacters(in: .whitespacesAndNewlines),

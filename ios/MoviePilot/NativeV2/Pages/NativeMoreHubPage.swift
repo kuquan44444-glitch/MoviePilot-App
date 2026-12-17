@@ -64,7 +64,7 @@ struct NativeMoreHubPage: View {
       list.append(
         FeatureCardItem(
           id: "native-overflow-plugin-market",
-          title: "插件中心",
+          title: L10n.text("插件中心"),
           subtitle: "已安装 · 市场",
           symbol: "puzzlepiece.extension.fill",
           tint: appearance.accentColor
@@ -75,7 +75,7 @@ struct NativeMoreHubPage: View {
       list.append(
         FeatureCardItem(
           id: "native-workspace-workflows",
-          title: "工作流",
+          title: L10n.text("工作流"),
           subtitle: "节点自动化",
           symbol: "flowchart.fill",
           tint: Color(red: 0.43, green: 0.46, blue: 0.96)
@@ -91,7 +91,7 @@ struct NativeMoreHubPage: View {
       list.append(
         ToolDockItem(
           id: "native-shortcut-系统检查",
-          title: "系统检查",
+          title: L10n.text("系统检查"),
           accessibilitySummary: "组件健康与运行状态",
           symbol: "checkmark.shield.fill",
           tint: NativeTheme.success
@@ -100,7 +100,7 @@ struct NativeMoreHubPage: View {
       list.append(
         ToolDockItem(
           id: "native-shortcut-定时服务",
-          title: "定时服务",
+          title: L10n.text("定时服务"),
           accessibilitySummary: "后台任务查看与触发",
           symbol: "clock.fill",
           tint: NativeTheme.info
@@ -109,7 +109,7 @@ struct NativeMoreHubPage: View {
       list.append(
         ToolDockItem(
           id: "native-shortcut-实时日志",
-          title: "实时日志",
+          title: L10n.text("实时日志"),
           accessibilitySummary: "结构化查看与级别过滤",
           symbol: "terminal.fill",
           tint: NativeTheme.cyan
@@ -118,7 +118,7 @@ struct NativeMoreHubPage: View {
       list.append(
         ToolDockItem(
           id: "native-shortcut-词表",
-          title: "词表管理",
+          title: L10n.text("词表管理"),
           accessibilitySummary: "识别词、屏蔽词与规则",
           symbol: "book.closed.fill",
           tint: NativeTheme.brand
@@ -140,7 +140,7 @@ struct NativeMoreHubPage: View {
       list.append(
         ToolDockItem(
           id: "native-shortcut-网络测试",
-          title: "网络测试",
+          title: L10n.text("网络测试"),
           accessibilitySummary: "自动测速与连通检测",
           symbol: "network",
           tint: NativeTheme.cyan
@@ -214,14 +214,14 @@ struct NativeMoreHubPage: View {
           resourcesHeroCard(minHeight: 112)
           compactHorizontalBentoCard(
             id: "native-workspace-downloads",
-            title: "下载管理",
+            title: L10n.text("下载管理"),
             symbol: "arrow.down.circle.fill",
             tint: NativeTheme.info,
             height: 64
           ) { onNavigate(.downloads) }
           compactHorizontalBentoCard(
             id: "native-workspace-files",
-            title: "文件管理",
+            title: L10n.text("文件管理"),
             symbol: "folder.fill",
             tint: Color(red: 0.36, green: 0.72, blue: 0.98),
             height: 64
@@ -234,7 +234,7 @@ struct NativeMoreHubPage: View {
             VStack(spacing: 12) {
               compactHorizontalBentoCard(
                 id: "native-workspace-downloads",
-                title: "下载管理",
+                title: L10n.text("下载管理"),
                 symbol: "arrow.down.circle.fill",
                 tint: NativeTheme.info,
                 height: 68
@@ -242,7 +242,7 @@ struct NativeMoreHubPage: View {
 
               compactHorizontalBentoCard(
                 id: "native-workspace-files",
-                title: "文件管理",
+                title: L10n.text("文件管理"),
                 symbol: "folder.fill",
                 tint: Color(red: 0.36, green: 0.72, blue: 0.98),
                 height: 68
@@ -260,7 +260,7 @@ struct NativeMoreHubPage: View {
           HStack(alignment: .top, spacing: 12) {
             compactHorizontalBentoCard(
               id: "native-workspace-downloads",
-              title: "下载管理",
+              title: L10n.text("下载管理"),
               symbol: "arrow.down.circle.fill",
               tint: NativeTheme.info,
               height: 68
@@ -269,7 +269,7 @@ struct NativeMoreHubPage: View {
 
             compactHorizontalBentoCard(
               id: "native-workspace-files",
-              title: "文件管理",
+              title: L10n.text("文件管理"),
               symbol: "folder.fill",
               tint: Color(red: 0.36, green: 0.72, blue: 0.98),
               height: 68
@@ -279,7 +279,7 @@ struct NativeMoreHubPage: View {
         } else {
           compactHorizontalBentoCard(
             id: "native-workspace-files",
-            title: "文件管理",
+            title: L10n.text("文件管理"),
             symbol: "folder.fill",
             tint: Color(red: 0.36, green: 0.72, blue: 0.98),
             height: 64
