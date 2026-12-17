@@ -166,7 +166,7 @@ fun DanmakuSettingsBottomSheet(
                             }
                         },
                     ) {
-                        Icon(Icons.Rounded.Refresh, contentDescription = "强制刷新弹幕", tint = colors.accent)
+                        Icon(Icons.Rounded.Refresh, contentDescription = moviePilotText("强制刷新弹幕"), tint = colors.accent)
                     }
                 }
             }
@@ -300,7 +300,7 @@ fun DanmakuSettingsBottomSheet(
                                 }
                             },
                         ) {
-                            Icon(Icons.Rounded.Add, contentDescription = "添加屏蔽词", tint = colors.accent)
+                            Icon(Icons.Rounded.Add, contentDescription = moviePilotText("添加屏蔽词"), tint = colors.accent)
                         }
                     },
                 )
@@ -320,7 +320,7 @@ fun DanmakuSettingsBottomSheet(
                                 Text(kw, color = colors.textPrimary, fontSize = 12.sp)
                                 Icon(
                                     Icons.Rounded.Close,
-                                    contentDescription = "移除屏蔽词",
+                                    contentDescription = moviePilotText("移除屏蔽词"),
                                     tint = colors.textMuted,
                                     modifier = Modifier
                                         .size(16.dp)
@@ -412,7 +412,7 @@ fun DanmakuManualMatchBottomSheet(
                     ) {
                         Icon(Icons.Rounded.DeleteOutline, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.size(4.dp))
-                        Text("解绑恢复自动", fontSize = 12.sp)
+                        Text(moviePilotText("解绑恢复自动"), fontSize = 12.sp)
                     }
                 }
             }
@@ -433,7 +433,7 @@ fun DanmakuManualMatchBottomSheet(
                     onClick = { triggerSearch() },
                     colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.primaryButtonFg),
                 ) {
-                    Icon(Icons.Rounded.Search, contentDescription = "搜索", modifier = Modifier.size(18.dp))
+                    Icon(Icons.Rounded.Search, contentDescription = moviePilotText("搜索"), modifier = Modifier.size(18.dp))
                 }
             }
 
@@ -445,7 +445,7 @@ fun DanmakuManualMatchBottomSheet(
                 ) {
                     CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = colors.accent)
                     Spacer(Modifier.size(10.dp))
-                    Text("正在查询弹幕库…", color = colors.textMuted, fontSize = 13.sp)
+                    Text(moviePilotText("正在查询弹幕库…"), color = colors.textMuted, fontSize = 13.sp)
                 }
             }
 
@@ -464,7 +464,7 @@ fun DanmakuManualMatchBottomSheet(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "返回作品列表", tint = colors.accent, modifier = Modifier.size(18.dp))
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = moviePilotText("返回作品列表"), tint = colors.accent, modifier = Modifier.size(18.dp))
                     Text(bangumi.animeTitle, color = colors.textPrimary, fontSize = 14.5.sp, fontWeight = FontWeight.SemiBold)
                 }
                 LazyColumn(
@@ -522,7 +522,7 @@ fun DanmakuManualMatchBottomSheet(
                     }
                 }
             } else if (initialCandidates.isNotEmpty()) {
-                Text("推荐候选", color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text(moviePilotText("推荐候选"), color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 LazyColumn(
                     modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
                     verticalArrangement = Arrangement.spacedBy(8.dp),

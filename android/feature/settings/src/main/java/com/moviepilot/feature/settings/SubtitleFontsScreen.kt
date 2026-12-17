@@ -235,9 +235,8 @@ fun SubtitleFontsScreen(onBack: () -> Unit) {
                                 modifier = Modifier.fillMaxWidth().padding(16.dp),
                                 verticalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
-                                Text("尚未导入自定义字体", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                                Text(
-                                    "字幕字体按「自定义字体 → 系统字体」顺序查找；系统也没有对应字形时会显示为空白。",
+                                Text(moviePilotText("尚未导入自定义字体"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                Text(moviePilotText("字幕字体按「自定义字体 → 系统字体」顺序查找；系统也没有对应字形时会显示为空白。"),
                                     color = colors.textMuted,
                                     fontSize = 12.sp,
                                 )
@@ -306,7 +305,7 @@ fun SubtitleFontsScreen(onBack: () -> Unit) {
                                     ) {
                                         Icon(
                                             Icons.Rounded.KeyboardArrowUp,
-                                            contentDescription = "上移字体",
+                                            contentDescription = moviePilotText("上移字体"),
                                             tint = colors.textMuted.copy(alpha = if (index > 0) 1f else 0.3f),
                                             modifier = Modifier.size(20.dp),
                                         )
@@ -318,7 +317,7 @@ fun SubtitleFontsScreen(onBack: () -> Unit) {
                                     ) {
                                         Icon(
                                             Icons.Rounded.KeyboardArrowDown,
-                                            contentDescription = "下移字体",
+                                            contentDescription = moviePilotText("下移字体"),
                                             tint = colors.textMuted.copy(alpha = if (index < fonts.lastIndex) 1f else 0.3f),
                                             modifier = Modifier.size(20.dp),
                                         )
@@ -329,7 +328,7 @@ fun SubtitleFontsScreen(onBack: () -> Unit) {
                                     ) {
                                         Icon(
                                             Icons.Rounded.Delete,
-                                            contentDescription = "删除字体",
+                                            contentDescription = moviePilotText("删除字体"),
                                             tint = colors.textMuted,
                                             modifier = Modifier.size(18.dp),
                                         )

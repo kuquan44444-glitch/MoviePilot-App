@@ -21,12 +21,20 @@
       "value": "Episodes this season"
     },
     {
+      "name": "mp_00d6e625",
+      "value": "Refresh details"
+    },
+    {
       "name": "mp_00e69bd1",
       "value": "Signed in"
     },
     {
       "name": "mp_011c7e01",
       "value": "Recording"
+    },
+    {
+      "name": "mp_01488992",
+      "value": "This file format is not supported yet; only audio/video playback is supported."
     },
     {
       "name": "mp_014b4d16",
@@ -39,6 +47,10 @@
     {
       "name": "mp_015d168b",
       "value": "Push Notifications"
+    },
+    {
+      "name": "mp_0173d3cd",
+      "value": "Delete this notification channel"
     },
     {
       "name": "mp_01826e41",
@@ -89,8 +101,16 @@
       "value": "Enhanced lighting"
     },
     {
+      "name": "mp_02f8a958",
+      "value": "Playlist"
+    },
+    {
       "name": "mp_03c62efa",
       "value": "Embedded · %s"
+    },
+    {
+      "name": "mp_03e210a6",
+      "value": "Reject"
     },
     {
       "name": "mp_0437116b",
@@ -111,6 +131,10 @@
     {
       "name": "mp_056421f9",
       "value": "Save name"
+    },
+    {
+      "name": "mp_0592e4cd",
+      "value": "Refresh season info"
     },
     {
       "name": "mp_05c46fa3",
@@ -145,12 +169,44 @@
       "value": "Web"
     },
     {
+      "name": "mp_06d4df3e",
+      "value": "Panel appearance"
+    },
+    {
+      "name": "mp_0700cca9",
+      "value": "Automatic match candidates"
+    },
+    {
       "name": "mp_0705816c",
       "value": "Delete task"
     },
     {
+      "name": "mp_072af34e",
+      "value": "Highlight duration"
+    },
+    {
+      "name": "mp_072efaae",
+      "value": "The two passwords do not match"
+    },
+    {
+      "name": "mp_076065f6",
+      "value": "View media details"
+    },
+    {
+      "name": "mp_07b1e70a",
+      "value": "Enter a non-negative whole number"
+    },
+    {
       "name": "mp_07c1bdfb",
       "value": "Refresh Account"
+    },
+    {
+      "name": "mp_07e1ea38",
+      "value": "+ Add storage"
+    },
+    {
+      "name": "mp_07fc6802",
+      "value": "Loading danmaku service settings…"
     },
     {
       "name": "mp_08128200",
@@ -177,6 +233,22 @@
       "value": "Buffering “%s”…"
     },
     {
+      "name": "mp_08822d39",
+      "value": "Retry loading downloader list"
+    },
+    {
+      "name": "mp_088836f4",
+      "value": "Landscape"
+    },
+    {
+      "name": "mp_0889c349",
+      "value": "Large"
+    },
+    {
+      "name": "mp_08947b00",
+      "value": "Now-playing badge"
+    },
+    {
       "name": "mp_08dce40f",
       "value": "Enter whole minutes."
     },
@@ -187,6 +259,14 @@
     {
       "name": "mp_0916caca",
       "value": "Removed “%s” from the organization queue."
+    },
+    {
+      "name": "mp_091ca521",
+      "value": "Storage"
+    },
+    {
+      "name": "mp_092214ce",
+      "value": "Custom regex…"
     },
     {
       "name": "mp_0933cd7f",
@@ -213,6 +293,10 @@
       "value": "Unable to connect to this instance. Check the address, network and server status."
     },
     {
+      "name": "mp_0_100_7de82136",
+      "value": "Enter season number manually (0–100)…"
+    },
+    {
       "name": "mp_0_19b148c9",
       "value": "0 means no limit"
     },
@@ -229,6 +313,14 @@
       "value": "0 for unlimited"
     },
     {
+      "name": "mp_0_5_7069d8f9",
+      "value": "0.5 seconds"
+    },
+    {
+      "name": "mp_0_specials_ab441476",
+      "value": "Season 0 (Specials)"
+    },
+    {
       "name": "mp_0a12f2eb",
       "value": "Reload"
     },
@@ -243,6 +335,10 @@
     {
       "name": "mp_0a7c0047",
       "value": "Copy destination path"
+    },
+    {
+      "name": "mp_0abc1e56",
+      "value": "Plugin menu"
     },
     {
       "name": "mp_0abe26f8",
@@ -285,12 +381,32 @@
       "value": "Could not verify this account. Sign in again."
     },
     {
+      "name": "mp_0db13b58",
+      "value": "Search / change episode"
+    },
+    {
       "name": "mp_0dcd0942",
       "value": "Lightweight lighting"
     },
     {
       "name": "mp_0df05ba1",
       "value": "Unable to resume audio. Resume playback manually."
+    },
+    {
+      "name": "mp_0e1842f5",
+      "value": "Album details"
+    },
+    {
+      "name": "mp_0e8b96b7",
+      "value": "No subscriptions in this category yet"
+    },
+    {
+      "name": "mp_0ea262ca",
+      "value": "Card corner radius"
+    },
+    {
+      "name": "mp_0eaa71c7",
+      "value": "Album cover loaded"
     },
     {
       "name": "mp_0eb7a887",
@@ -317,6 +433,10 @@
       "value": "Couldn’t load the task’s current settings. Try again."
     },
     {
+      "name": "mp_0fe6b540",
+      "value": "Media search data sources"
+    },
+    {
       "name": "mp_0fecb1ba",
       "value": "Resume listening"
     },
@@ -333,6 +453,18 @@
       "value": "Tap an item to select or deselect it"
     },
     {
+      "name": "mp_102d692a",
+      "value": "Displayed content"
+    },
+    {
+      "name": "mp_1084e319",
+      "value": "Confirm authorization"
+    },
+    {
+      "name": "mp_10_a36b014f",
+      "value": "10 seconds"
+    },
+    {
       "name": "mp_10_e4d73412",
       "value": "Back 10 seconds"
     },
@@ -347,6 +479,10 @@
     {
       "name": "mp_10e20c82",
       "value": "This service is already set up. Please sign in."
+    },
+    {
+      "name": "mp_10f81f20",
+      "value": "Search this episode"
     },
     {
       "name": "mp_112c8584",
@@ -377,6 +513,10 @@
       "value": "Back"
     },
     {
+      "name": "mp_11f5d8c2",
+      "value": "Search media, library, people or collections..."
+    },
+    {
       "name": "mp_1204486f",
       "value": "Music"
     },
@@ -393,8 +533,16 @@
       "value": "Save Offset to Server"
     },
     {
+      "name": "mp_1275f6fe",
+      "value": "File name"
+    },
+    {
       "name": "mp_12de74a2",
       "value": "Disconnected"
+    },
+    {
+      "name": "mp_12e178e6",
+      "value": "Filter by album or artist name"
     },
     {
       "name": "mp_12e3972d",
@@ -403,6 +551,10 @@
     {
       "name": "mp_130448bc",
       "value": "Pause"
+    },
+    {
+      "name": "mp_13143e50",
+      "value": "Lock screen"
     },
     {
       "name": "mp_1350781c",
@@ -425,6 +577,10 @@
       "value": "Test notification sent"
     },
     {
+      "name": "mp_14067ad7",
+      "value": "In this collection"
+    },
+    {
       "name": "mp_1434c1dc",
       "value": "Find a media match"
     },
@@ -437,6 +593,10 @@
       "value": "Largest first"
     },
     {
+      "name": "mp_14ecb8c9",
+      "value": "Retry download"
+    },
+    {
       "name": "mp_14f4d5c3",
       "value": "Album"
     },
@@ -445,8 +605,20 @@
       "value": "Switch server"
     },
     {
+      "name": "mp_151a243f",
+      "value": "Disk cache usage"
+    },
+    {
       "name": "mp_152d07be",
       "value": "The device code expired"
+    },
+    {
+      "name": "mp_155fd94c",
+      "value": "Badge style"
+    },
+    {
+      "name": "mp_157c855c",
+      "value": "Couldn't load subscriptions right now"
     },
     {
       "name": "mp_15_3e0c2a0a",
@@ -455,6 +627,10 @@
     {
       "name": "mp_15af8908",
       "value": "Couldn’t scrape metadata"
+    },
+    {
+      "name": "mp_15b59a9c",
+      "value": "Highlight value changes"
     },
     {
       "name": "mp_15cdd697",
@@ -467,6 +643,10 @@
     {
       "name": "mp_163aec91",
       "value": "Content"
+    },
+    {
+      "name": "mp_16439e5d",
+      "value": "Completion search strategy"
     },
     {
       "name": "mp_1646a8aa",
@@ -497,6 +677,10 @@
       "value": "Matching conditions"
     },
     {
+      "name": "mp_176228fd",
+      "value": "Colored"
+    },
+    {
       "name": "mp_178375d9",
       "value": "No widget content is available for this account."
     },
@@ -513,6 +697,10 @@
       "value": "Edit one field here. Enter a full custom value on the previous page."
     },
     {
+      "name": "mp_18181737",
+      "value": "Library sync"
+    },
+    {
       "name": "mp_1831c346",
       "value": "Installing update…"
     },
@@ -525,8 +713,16 @@
       "value": "Root folder"
     },
     {
+      "name": "mp_187f0d63",
+      "value": "No options available"
+    },
+    {
       "name": "mp_1883b092",
       "value": "%s, page categories"
+    },
+    {
+      "name": "mp_188d0207",
+      "value": "Online media"
     },
     {
       "name": "mp_18b1353a",
@@ -539,6 +735,10 @@
     {
       "name": "mp_1911c530",
       "value": "Media Data Sources"
+    },
+    {
+      "name": "mp_191d68f0",
+      "value": "Pick an episode to start cinema autoplay"
     },
     {
       "name": "mp_19255173",
@@ -581,6 +781,14 @@
       "value": "Font settings are unavailable. Try again."
     },
     {
+      "name": "mp_1_0x_201d5d00",
+      "value": "Default playback speed (video only; audio always starts at 1.0x)"
+    },
+    {
+      "name": "mp_1_0x_c6090bad",
+      "value": "Normal speed (1.0x)"
+    },
+    {
       "name": "mp_1_12_9f3386d4",
       "value": "e.g. 1–12"
     },
@@ -591,6 +799,14 @@
     {
       "name": "mp_1_1_d1d3a4ce",
       "value": "January 1 each year"
+    },
+    {
+      "name": "mp_1_5a101618",
+      "value": "1 second"
+    },
+    {
+      "name": "mp_1_8760_1f6f3da4",
+      "value": "Enter a whole number of hours from 1 to 8760"
     },
     {
       "name": "mp_1_996309ac",
@@ -613,8 +829,20 @@
       "value": "Sign-in password"
     },
     {
+      "name": "mp_1a362c1a",
+      "value": "Default picture mode"
+    },
+    {
       "name": "mp_1a5c2087",
       "value": "Organizing…"
+    },
+    {
+      "name": "mp_1a8a2d9e",
+      "value": "Full details"
+    },
+    {
+      "name": "mp_1aa61da4",
+      "value": "Loading episode list…"
     },
     {
       "name": "mp_1ac7a893",
@@ -629,8 +857,20 @@
       "value": "Test title parsing & rules"
     },
     {
+      "name": "mp_1af322e2",
+      "value": "Top albums"
+    },
+    {
       "name": "mp_1b036ebe",
       "value": "No active downloads"
+    },
+    {
+      "name": "mp_1b215fb9",
+      "value": "To prevent empty data from overwriting the real server configuration, no dummy form is generated. Refresh to retry or switch to the web view."
+    },
+    {
+      "name": "mp_1b268bf6",
+      "value": "Seasons"
     },
     {
       "name": "mp_1b7b00f5",
@@ -665,6 +905,10 @@
       "value": "Discard changes"
     },
     {
+      "name": "mp_1ceeaf25",
+      "value": "Enhances voice and dialogue clarity for more balanced night viewing"
+    },
+    {
       "name": "mp_1cf36235",
       "value": "Clears cached posters and page snapshots on this device without affecting server data."
     },
@@ -687,6 +931,14 @@
     {
       "name": "mp_1e1c4ea8",
       "value": "Hidden modules will not appear on Discover. You can turn them back on at any time."
+    },
+    {
+      "name": "mp_1e1dc6c6",
+      "value": "Episode progress"
+    },
+    {
+      "name": "mp_1e3dd778",
+      "value": "Searching the danmaku library…"
     },
     {
       "name": "mp_1e6fa7f9",
@@ -725,6 +977,10 @@
       "value": "Run in background"
     },
     {
+      "name": "mp_1fa1a43f",
+      "value": "Subscribed"
+    },
+    {
       "name": "mp_1fc1afc5",
       "value": "Resume"
     },
@@ -739,6 +995,10 @@
     {
       "name": "mp_2061df73",
       "value": "Downloader list is currently unavailable"
+    },
+    {
+      "name": "mp_20a06985",
+      "value": "No library content matches the current filters"
     },
     {
       "name": "mp_20a396d9",
@@ -785,8 +1045,20 @@
       "value": "Check the highlighted settings."
     },
     {
+      "name": "mp_21c91cad",
+      "value": "Preselect subtitles"
+    },
+    {
+      "name": "mp_21d8eddf",
+      "value": "No filmography records yet"
+    },
+    {
       "name": "mp_21f1e882",
       "value": "Sign in"
+    },
+    {
+      "name": "mp_220e687c",
+      "value": "Scrolling"
     },
     {
       "name": "mp_2229547e",
@@ -849,8 +1121,16 @@
       "value": "Release / subtitle group"
     },
     {
+      "name": "mp_24aea4b8",
+      "value": "Turn on danmaku"
+    },
+    {
       "name": "mp_24c380e3",
       "value": "Couldn’t load storage locations. Refresh and try again."
+    },
+    {
+      "name": "mp_24c5fdf5",
+      "value": "Danmaku speed"
     },
     {
       "name": "mp_24e1b9a7",
@@ -865,12 +1145,20 @@
       "value": "Date modified (oldest first)"
     },
     {
+      "name": "mp_2523db3d",
+      "value": "Browse downloaded torrents, library media paths and direct-play entries"
+    },
+    {
       "name": "mp_252720cc",
       "value": "Delete Subtitle Font?"
     },
     {
       "name": "mp_256783b7",
       "value": "On"
+    },
+    {
+      "name": "mp_25cd4fa8",
+      "value": "Collapse remote"
     },
     {
       "name": "mp_25e74dce",
@@ -889,12 +1177,24 @@
       "value": "Plugin recommendation · %s"
     },
     {
+      "name": "mp_26497881",
+      "value": "Default track"
+    },
+    {
       "name": "mp_264e364b",
       "value": "Scrape metadata"
     },
     {
+      "name": "mp_26cf9afd",
+      "value": "Previous episode"
+    },
+    {
       "name": "mp_26d6bbe5",
       "value": "Retry loading settings"
+    },
+    {
+      "name": "mp_26f50a23",
+      "value": "Delete this user"
     },
     {
       "name": "mp_26ffe55b",
@@ -905,16 +1205,32 @@
       "value": "No synopsis found."
     },
     {
+      "name": "mp_270f8595",
+      "value": "Bind personal message channel"
+    },
+    {
       "name": "mp_2734d825",
       "value": "Take Photo or Video"
+    },
+    {
+      "name": "mp_2738aee6",
+      "value": "Delete this media server configuration?"
     },
     {
       "name": "mp_273926ce",
       "value": "Show media names"
     },
     {
+      "name": "mp_2747969e",
+      "value": "Sync to downloader global settings"
+    },
+    {
       "name": "mp_2765af1b",
       "value": "Load previous page"
+    },
+    {
+      "name": "mp_279dd70f",
+      "value": "Loading artist discography…"
     },
     {
       "name": "mp_27a14feb",
@@ -949,8 +1265,16 @@
       "value": "Popular recommendations"
     },
     {
+      "name": "mp_286f6c1c",
+      "value": "Path mapping"
+    },
+    {
       "name": "mp_287bcbe0",
       "value": "Enter token manually"
+    },
+    {
+      "name": "mp_2882281b",
+      "value": "Library type filter"
     },
     {
       "name": "mp_28846eb2",
@@ -973,8 +1297,16 @@
       "value": "Disconnect"
     },
     {
+      "name": "mp_28febba2",
+      "value": "Run"
+    },
+    {
       "name": "mp_2918633a",
       "value": "Explore"
+    },
+    {
+      "name": "mp_291c8993",
+      "value": "Delete this configuration"
     },
     {
       "name": "mp_295d363d",
@@ -985,12 +1317,28 @@
       "value": "Popularity"
     },
     {
+      "name": "mp_298e152f",
+      "value": "Reset filters"
+    },
+    {
       "name": "mp_29b71a2f",
       "value": "Folder names can’t contain path separators"
     },
     {
       "name": "mp_29bbce3e",
       "value": "Ocean Aurora"
+    },
+    {
+      "name": "mp_2_0x_6972dc54",
+      "value": "Playing at 2.0x speed"
+    },
+    {
+      "name": "mp_2_51989504",
+      "value": "2 seconds"
+    },
+    {
+      "name": "mp_2a545de6",
+      "value": "Subscriptions and refresh"
     },
     {
       "name": "mp_2a73ffdf",
@@ -1001,12 +1349,20 @@
       "value": "Couldn't check for updates. Check your proxy or connection and try again."
     },
     {
+      "name": "mp_2ac0affd",
+      "value": "Clear filter keyword"
+    },
+    {
       "name": "mp_2ac5edea",
       "value": "Couldn’t load storage locations"
     },
     {
       "name": "mp_2af06d6a",
       "value": "Apply source classification"
+    },
+    {
+      "name": "mp_2af6febd",
+      "value": "The disc path isn't accessible, so this is playing as a regular video"
     },
     {
       "name": "mp_2b0dc614",
@@ -1065,6 +1421,10 @@
       "value": "Connection failed"
     },
     {
+      "name": "mp_2c4aa20e",
+      "value": "No storage configured. Tap + Add storage at top right to add local or cloud storage."
+    },
+    {
       "name": "mp_2c788eb0",
       "value": "Enter a finite number."
     },
@@ -1077,6 +1437,14 @@
       "value": "Poster available"
     },
     {
+      "name": "mp_2cc528bf",
+      "value": "No matching subscriptions"
+    },
+    {
+      "name": "mp_2ce15510",
+      "value": "Played"
+    },
+    {
       "name": "mp_2d526151",
       "value": "Download incomplete"
     },
@@ -1087,6 +1455,18 @@
     {
       "name": "mp_2e151582",
       "value": "Loading poster"
+    },
+    {
+      "name": "mp_2e2ea180",
+      "value": "You may also like"
+    },
+    {
+      "name": "mp_2e4c91ac",
+      "value": "Default TV subscription rules"
+    },
+    {
+      "name": "mp_2e58a0e9",
+      "value": "Edit subscription rules"
     },
     {
       "name": "mp_2e728a38",
@@ -1113,6 +1493,10 @@
       "value": "Switch"
     },
     {
+      "name": "mp_2f17ec14",
+      "value": "Search results"
+    },
+    {
       "name": "mp_2f319001",
       "value": "Popular music"
     },
@@ -1129,12 +1513,20 @@
       "value": "Remove"
     },
     {
+      "name": "mp_2f7be3eb",
+      "value": "Plugin order"
+    },
+    {
       "name": "mp_2fb28563",
       "value": "Organization request failed: %s"
     },
     {
       "name": "mp_2ff7d8aa",
       "value": "Discover community extensions"
+    },
+    {
+      "name": "mp_30018710",
+      "value": "Default music subscription rules"
     },
     {
       "name": "mp_30196140",
@@ -1181,6 +1573,10 @@
       "value": "Dark"
     },
     {
+      "name": "mp_314e9fbf",
+      "value": "Delete this authorization record"
+    },
+    {
       "name": "mp_31666400",
       "value": "Do not include a username or password in the address. Sign in securely after connecting."
     },
@@ -1189,8 +1585,20 @@
       "value": "Task"
     },
     {
+      "name": "mp_317cce70",
+      "value": "Remove duplicates"
+    },
+    {
+      "name": "mp_318ea18e",
+      "value": "Clear search"
+    },
+    {
       "name": "mp_31961ac9",
       "value": "This installation is unpaired."
+    },
+    {
+      "name": "mp_3196ff2f",
+      "value": "Collapse to floating mini player when leaving"
     },
     {
       "name": "mp_31aa8066",
@@ -1205,12 +1613,20 @@
       "value": "Blu-ray Disc"
     },
     {
+      "name": "mp_325fbb84",
+      "value": "Clone"
+    },
+    {
       "name": "mp_327d59b5",
       "value": "Downloading"
     },
     {
       "name": "mp_32_bae478a7",
       "value": "Enter whole minutes within the 32-bit integer range."
+    },
+    {
+      "name": "mp_32ac1307",
+      "value": "Enable now-playing badge"
     },
     {
       "name": "mp_32b754b9",
@@ -1221,12 +1637,28 @@
       "value": "LAN Direct"
     },
     {
+      "name": "mp_32d17e92",
+      "value": "Search this season"
+    },
+    {
+      "name": "mp_32e38637",
+      "value": "Automatically prefer Simplified/Traditional Chinese subtitle tracks at start"
+    },
+    {
+      "name": "mp_32eeb186",
+      "value": "Update to the latest version"
+    },
+    {
       "name": "mp_33236a45",
       "value": "Leave blank to keep current"
     },
     {
       "name": "mp_33246f6a",
       "value": "Done"
+    },
+    {
+      "name": "mp_33292ab3",
+      "value": "Restart and install"
     },
     {
       "name": "mp_332d4e54",
@@ -1237,12 +1669,20 @@
       "value": "Native passkeys are not enabled for this instance."
     },
     {
+      "name": "mp_33989b89",
+      "value": "Unlock conditions and contribution records"
+    },
+    {
       "name": "mp_33a51c57",
       "value": "This removes the record from this instance. You can remove the key separately in your password manager."
     },
     {
       "name": "mp_33b6a458",
       "value": "Server unavailable. Retrying automatically…"
+    },
+    {
+      "name": "mp_34085051",
+      "value": "Library details"
     },
     {
       "name": "mp_342c27e7",
@@ -1265,6 +1705,14 @@
       "value": "%s free"
     },
     {
+      "name": "mp_34ae376b",
+      "value": "Choose a version to play"
+    },
+    {
+      "name": "mp_34f14b0c",
+      "value": "Top right"
+    },
+    {
       "name": "mp_34f7dc93",
       "value": "Auto-detect"
     },
@@ -1277,6 +1725,10 @@
       "value": "Too many requests. Please try again later."
     },
     {
+      "name": "mp_35879f65",
+      "value": "The data source hasn't provided an episode list for this season yet."
+    },
+    {
       "name": "mp_35888510",
       "value": "Unable to open this widget. Check account permissions or enable the profile again."
     },
@@ -1285,12 +1737,28 @@
       "value": "See all categories"
     },
     {
+      "name": "mp_3618a5d6",
+      "value": "Delete this media server"
+    },
+    {
+      "name": "mp_363f06f8",
+      "value": "Search now"
+    },
+    {
       "name": "mp_363fa37e",
       "value": "Add widgets"
     },
     {
+      "name": "mp_36487031",
+      "value": "Unbind and restore automatic matching"
+    },
+    {
       "name": "mp_365b0a07",
       "value": "Filtered by: %s"
+    },
+    {
+      "name": "mp_3679e201",
+      "value": "Refresh file status"
     },
     {
       "name": "mp_368edb50",
@@ -1305,8 +1773,16 @@
       "value": "Pairing code generated. Pair the Home Screen page, then send a test notification."
     },
     {
+      "name": "mp_36e6b468",
+      "value": "Text pill"
+    },
+    {
       "name": "mp_36ec2fad",
       "value": "Quick access"
+    },
+    {
+      "name": "mp_3735ab61",
+      "value": "Explore source settings"
     },
     {
       "name": "mp_374db7d1",
@@ -1315,6 +1791,14 @@
     {
       "name": "mp_3755f56f",
       "value": "Delete"
+    },
+    {
+      "name": "mp_375f1cad",
+      "value": "Approval and edit permissions"
+    },
+    {
+      "name": "mp_377d5e6e",
+      "value": "Automatic upgrade"
     },
     {
       "name": "mp_37dea08b",
@@ -1369,6 +1853,10 @@
       "value": "Enter your authenticator verification code."
     },
     {
+      "name": "mp_395b985a",
+      "value": "Panel size"
+    },
+    {
       "name": "mp_398aa996",
       "value": "Couldn’t verify the classification. Preview again."
     },
@@ -1377,8 +1865,24 @@
       "value": "Added"
     },
     {
+      "name": "mp_39d83998",
+      "value": "Open playback page in browser"
+    },
+    {
+      "name": "mp_39dfd33c",
+      "value": "View related downloads and library files"
+    },
+    {
+      "name": "mp_39fd1c21",
+      "value": "Old transcode cleanup not confirmed"
+    },
+    {
       "name": "mp_3_3eb12c9a",
       "value": "New torrents and subscription downloads will appear here. Refreshes every 3 seconds."
+    },
+    {
+      "name": "mp_3_453c0c2a",
+      "value": "3 seconds"
     },
     {
       "name": "mp_3a0fab49",
@@ -1389,8 +1893,28 @@
       "value": "Authorized"
     },
     {
+      "name": "mp_3a2f84ec",
+      "value": "Synced lyrics"
+    },
+    {
+      "name": "mp_3a481bc7",
+      "value": "Continue editing"
+    },
+    {
+      "name": "mp_3a60e12f",
+      "value": "Reset plugin data?"
+    },
+    {
+      "name": "mp_3a6e607f",
+      "value": "Authorize"
+    },
+    {
       "name": "mp_3a81536e",
       "value": "Retry applying classification"
+    },
+    {
+      "name": "mp_3a8ea504",
+      "value": "Add blocked word"
     },
     {
       "name": "mp_3a9710f2",
@@ -1405,8 +1929,24 @@
       "value": "Couldn’t stream “%s”. Update the server or check the storage configuration."
     },
     {
+      "name": "mp_3aad7541",
+      "value": "Check your network connection or tap Retry"
+    },
+    {
+      "name": "mp_3ab93ccd",
+      "value": "Delete downloader"
+    },
+    {
       "name": "mp_3ac4649d",
       "value": "Delete “%s”? Choose which files to remove:"
+    },
+    {
+      "name": "mp_3b811588",
+      "value": "Token"
+    },
+    {
+      "name": "mp_3bae626d",
+      "value": "Please sign in to the service first."
     },
     {
       "name": "mp_3be4ccb2",
@@ -1433,6 +1973,18 @@
       "value": "TV Movie"
     },
     {
+      "name": "mp_3c96fd9d",
+      "value": "No media matches the current filters"
+    },
+    {
+      "name": "mp_3cc7a5af",
+      "value": "Locked"
+    },
+    {
+      "name": "mp_3ce422a5",
+      "value": "Tap Search in the bottom bar to add titles, or Subscription Hub at top left to discover popular shares."
+    },
+    {
       "name": "mp_3d014f36",
       "value": "The queue is empty. Completed downloads are added automatically."
     },
@@ -1451,6 +2003,14 @@
     {
       "name": "mp_3d813453",
       "value": "Reset"
+    },
+    {
+      "name": "mp_3d8d2b5f",
+      "value": "Never"
+    },
+    {
+      "name": "mp_3dd5429e",
+      "value": "Picture fitted"
     },
     {
       "name": "mp_3dec7f67",
@@ -1477,6 +2037,10 @@
       "value": "Remove previous destination and reorganize"
     },
     {
+      "name": "mp_3e8b76c8",
+      "value": "Delete this subscription"
+    },
+    {
       "name": "mp_3ed4150b",
       "value": "Disconnected"
     },
@@ -1497,8 +2061,20 @@
       "value": "Ignore duration"
     },
     {
+      "name": "mp_3f404689",
+      "value": "Bottom left"
+    },
+    {
+      "name": "mp_3f6f812d",
+      "value": "Watched"
+    },
+    {
       "name": "mp_3f8d8bf6",
       "value": "Member"
+    },
+    {
+      "name": "mp_3f9c50b9",
+      "value": "New and changed"
     },
     {
       "name": "mp_3fa69858",
@@ -1513,6 +2089,22 @@
       "value": "Enable system notifications"
     },
     {
+      "name": "mp_3fdf3c85",
+      "value": "Softens the top light layers with the current HarmonyOS palette"
+    },
+    {
+      "name": "mp_3fe9a74f",
+      "value": "Restart and install now"
+    },
+    {
+      "name": "mp_40197eba",
+      "value": "Scan mode"
+    },
+    {
+      "name": "mp_404dd96e",
+      "value": "Status comes from the server check. Download and installation run on the server; installing restarts the service and briefly disconnects."
+    },
+    {
       "name": "mp_40750b8f",
       "value": "Files only"
     },
@@ -1523,6 +2115,10 @@
     {
       "name": "mp_40bbd75c",
       "value": "Episode offset"
+    },
+    {
+      "name": "mp_40efaca9",
+      "value": "Loading subtitles…"
     },
     {
       "name": "mp_40fc30c6",
@@ -1537,8 +2133,16 @@
       "value": "Clear Danmaku Cache"
     },
     {
+      "name": "mp_41bbd532",
+      "value": "Default movie subscription rules"
+    },
+    {
       "name": "mp_41e5243e",
       "value": "Folder"
+    },
+    {
+      "name": "mp_41ffd73f",
+      "value": "Back on the audio screen collapses to the bottom mini bar without stopping playback"
     },
     {
       "name": "mp_4204338b",
@@ -1565,8 +2169,16 @@
       "value": "Enable Danmaku Proxy"
     },
     {
+      "name": "mp_42c3d7fd",
+      "value": "← Back to titles"
+    },
+    {
       "name": "mp_4304c8d4",
       "value": "Execution uses the server and plugin time zones."
+    },
+    {
+      "name": "mp_435b2d89",
+      "value": "Bottom"
     },
     {
       "name": "mp_435c5259",
@@ -1605,6 +2217,14 @@
       "value": "Native passkeys are not yet enabled on this server for this platform."
     },
     {
+      "name": "mp_450e3f18",
+      "value": "Choose a search source"
+    },
+    {
+      "name": "mp_45289c96",
+      "value": "Try another music chart or pull to refresh."
+    },
+    {
       "name": "mp_45561b8a",
       "value": "Save location"
     },
@@ -1619,6 +2239,10 @@
     {
       "name": "mp_4584cd2c",
       "value": "New file name"
+    },
+    {
+      "name": "mp_459cd823",
+      "value": "System notifications are off. Allow notifications in system settings."
     },
     {
       "name": "mp_45b9874b",
@@ -1649,8 +2273,16 @@
       "value": "Camera or microphone access was not granted"
     },
     {
+      "name": "mp_465efd12",
+      "value": "Specify season"
+    },
+    {
       "name": "mp_46602a26",
       "value": "In “%s”, delete the task “%s” and its files? This cannot be undone."
+    },
+    {
+      "name": "mp_46b2749c",
+      "value": "Refresh subscription history"
     },
     {
       "name": "mp_46e63764",
@@ -1659,6 +2291,10 @@
     {
       "name": "mp_46e66f63",
       "value": "Installed version"
+    },
+    {
+      "name": "mp_46e672a8",
+      "value": "Download tag"
     },
     {
       "name": "mp_46ecac29",
@@ -1679,6 +2315,14 @@
     {
       "name": "mp_4771a689",
       "value": "Delete record, source and library files"
+    },
+    {
+      "name": "mp_47b1abc6",
+      "value": "Animated flowing-light background"
+    },
+    {
+      "name": "mp_47ba684c",
+      "value": "Fit to screen"
     },
     {
       "name": "mp_48316b8e",
@@ -1717,12 +2361,36 @@
       "value": "Community medals"
     },
     {
+      "name": "mp_498ddf2b",
+      "value": "Search priority order"
+    },
+    {
       "name": "mp_49c9780b",
       "value": "Couldn’t verify task settings. Refresh and try again."
     },
     {
+      "name": "mp_49deaf7d",
+      "value": "Files"
+    },
+    {
+      "name": "mp_4_4cb51794",
+      "value": "4 seconds"
+    },
+    {
+      "name": "mp_4a1ae3cd",
+      "value": "White"
+    },
+    {
+      "name": "mp_4a8bb8ab",
+      "value": "Display mode"
+    },
+    {
       "name": "mp_4a9676ba",
       "value": "Import Font"
+    },
+    {
+      "name": "mp_4ac2c968",
+      "value": "Search interval (hours)"
     },
     {
       "name": "mp_4ad838e2",
@@ -1777,8 +2445,16 @@
       "value": "Unable to load"
     },
     {
+      "name": "mp_4c367967",
+      "value": "Advanced filter and recognition rules"
+    },
+    {
       "name": "mp_4c3e1c16",
       "value": "New folder name"
+    },
+    {
+      "name": "mp_4c4fa6da",
+      "value": "Music quality and upgrades"
     },
     {
       "name": "mp_4c83e11c",
@@ -1829,6 +2505,10 @@
       "value": "Oldest first"
     },
     {
+      "name": "mp_4e3dcc2b",
+      "value": "Show a freely draggable AI assistant floating entry on the main screen"
+    },
+    {
       "name": "mp_4e9e7c57",
       "value": "Location and category"
     },
@@ -1853,8 +2533,16 @@
       "value": "%s, %s"
     },
     {
+      "name": "mp_4f40bbb3",
+      "value": "Episodes"
+    },
+    {
       "name": "mp_4f4e3344",
       "value": "Back to parent menu"
+    },
+    {
+      "name": "mp_4f55ee1e",
+      "value": "Details"
     },
     {
       "name": "mp_4f59fb2f",
@@ -1893,8 +2581,20 @@
       "value": "Delete record and source file"
     },
     {
+      "name": "mp_5009cb2e",
+      "value": "Follow system download folder"
+    },
+    {
+      "name": "mp_500caa74",
+      "value": "Cast and AirPlay"
+    },
+    {
       "name": "mp_5020d33a",
       "value": "Retry identification"
+    },
+    {
+      "name": "mp_504ebc36",
+      "value": "Refresh file details"
     },
     {
       "name": "mp_5053e7a8",
@@ -1921,12 +2621,24 @@
       "value": "Pairing code copied. Paste it in the Home Screen notification page."
     },
     {
+      "name": "mp_50e2cf5b",
+      "value": "Uninstall this plugin"
+    },
+    {
+      "name": "mp_51036ad4",
+      "value": "No media items match"
+    },
+    {
       "name": "mp_513189d7",
       "value": "Airing Schedule"
     },
     {
       "name": "mp_513c1c63",
       "value": "Expression"
+    },
+    {
+      "name": "mp_513ce494",
+      "value": "Cast and output devices"
     },
     {
       "name": "mp_5156d0c2",
@@ -1965,6 +2677,14 @@
       "value": "Smart recognition failed"
     },
     {
+      "name": "mp_52bc5284",
+      "value": "Album tracks"
+    },
+    {
+      "name": "mp_52c212db",
+      "value": "Display duration"
+    },
+    {
       "name": "mp_52c9bac7",
       "value": "Delete record, source and library files"
     },
@@ -1989,12 +2709,20 @@
       "value": "Delete passkey"
     },
     {
+      "name": "mp_53e0027b",
+      "value": "View the title metadata page"
+    },
+    {
       "name": "mp_53e32830",
       "value": "Optional"
     },
     {
       "name": "mp_54a45c1f",
       "value": "No active torrents in “%s”. To check other clients, choose All download clients."
+    },
+    {
+      "name": "mp_55a04b58",
+      "value": "Not set"
     },
     {
       "name": "mp_55a8b99f",
@@ -2009,8 +2737,28 @@
       "value": "Play Main Feature"
     },
     {
+      "name": "mp_560c03c3",
+      "value": "Failed to load. Tap to retry"
+    },
+    {
       "name": "mp_564901bc",
       "value": "Created folder “%s”."
+    },
+    {
+      "name": "mp_564e6ec6",
+      "value": "Open in external media server"
+    },
+    {
+      "name": "mp_5666f391",
+      "value": "Play or pause"
+    },
+    {
+      "name": "mp_567a4c84",
+      "value": "Device status"
+    },
+    {
+      "name": "mp_567c1e44",
+      "value": "Unsupported notification action."
     },
     {
       "name": "mp_567cb450",
@@ -2033,8 +2781,20 @@
       "value": "Reused subscription “%s”"
     },
     {
+      "name": "mp_57523737",
+      "value": "Full-screen player and mini bar tint automatically from the cover"
+    },
+    {
       "name": "mp_5799d90a",
       "value": "Auto (directory settings)"
+    },
+    {
+      "name": "mp_57c3a66a",
+      "value": "Next episode starting soon"
+    },
+    {
+      "name": "mp_57ec8dec",
+      "value": "Previous track"
     },
     {
       "name": "mp_57fce0c4",
@@ -2045,8 +2805,20 @@
       "value": "Douban movies"
     },
     {
+      "name": "mp_581821c9",
+      "value": "Custom text foreground color"
+    },
+    {
       "name": "mp_58421bd3",
       "value": "Picture in Picture is not ready. Wait for the video to start, then try again."
+    },
+    {
+      "name": "mp_5849000b",
+      "value": "Reset plugin data"
+    },
+    {
+      "name": "mp_588d1704",
+      "value": "Library menu"
     },
     {
       "name": "mp_58ce18ea",
@@ -2055,6 +2827,10 @@
     {
       "name": "mp_58d5873b",
       "value": "Playback Engine"
+    },
+    {
+      "name": "mp_58f79346",
+      "value": "Couldn't read subscription rules right now"
     },
     {
       "name": "mp_591f3aa5",
@@ -2085,6 +2861,14 @@
       "value": "Matching danmaku…"
     },
     {
+      "name": "mp_59d67892",
+      "value": "Check for updates"
+    },
+    {
+      "name": "mp_59f6f57b",
+      "value": "Bottom navigation bar style"
+    },
+    {
       "name": "mp_5_31dad6cc",
       "value": "Generate a 5-minute channel bind code"
     },
@@ -2097,12 +2881,32 @@
       "value": "5-minute pairing code"
     },
     {
+      "name": "mp_5_e84b5425",
+      "value": "5 seconds"
+    },
+    {
+      "name": "mp_5a3855ca",
+      "value": "Promotion milestones"
+    },
+    {
+      "name": "mp_5a428ff7",
+      "value": "Choose notification channel"
+    },
+    {
       "name": "mp_5a60ab93",
       "value": "No popular recommendations"
     },
     {
       "name": "mp_5a781bec",
       "value": "Resume listening?"
+    },
+    {
+      "name": "mp_5a7e9da4",
+      "value": "Full-screen lyrics view"
+    },
+    {
+      "name": "mp_5aadf3ad",
+      "value": "Copy command"
     },
     {
       "name": "mp_5aeba377",
@@ -2141,6 +2945,14 @@
       "value": "Add passkey"
     },
     {
+      "name": "mp_5c4db22d",
+      "value": "Cast and audio handoff"
+    },
+    {
+      "name": "mp_5c69e0f3",
+      "value": "Media details"
+    },
+    {
       "name": "mp_5c8a9476",
       "value": "This installation"
     },
@@ -2149,20 +2961,40 @@
       "value": "Limits and seeding"
     },
     {
+      "name": "mp_5cbb7475",
+      "value": "Picture filled"
+    },
+    {
       "name": "mp_5ccb4684",
       "value": "Search titles"
+    },
+    {
+      "name": "mp_5d135cf6",
+      "value": "Presets for quality, full-season upgrades and the subscribe-time editor"
     },
     {
       "name": "mp_5d581564",
       "value": "Show less"
     },
     {
+      "name": "mp_5d7886a4",
+      "value": "This media has a default main audio track and no other tracks to switch to"
+    },
+    {
       "name": "mp_5d9fd0a8",
       "value": "Download task settings"
     },
     {
+      "name": "mp_5dc366ea",
+      "value": "Retry loading media server list"
+    },
+    {
       "name": "mp_5e308f6f",
       "value": "Local media"
+    },
+    {
+      "name": "mp_5e47977c",
+      "value": "About this album"
     },
     {
       "name": "mp_5e5103e0",
@@ -2175,6 +3007,10 @@
     {
       "name": "mp_5e8c6fba",
       "value": "%s\nSaved credentials, sign-in status and web data for this server will be removed."
+    },
+    {
+      "name": "mp_5e927fb5",
+      "value": "No episodes match the current filters"
     },
     {
       "name": "mp_5ea2e0cd",
@@ -2205,8 +3041,16 @@
       "value": "Completed subscription history will be displayed here"
     },
     {
+      "name": "mp_5fda817f",
+      "value": "Unlock screen"
+    },
+    {
       "name": "mp_600c360b",
       "value": "Identifying “%s”…"
+    },
+    {
+      "name": "mp_60_81ede71d",
+      "value": "Compact 60%"
     },
     {
       "name": "mp_60e1e91d",
@@ -2237,6 +3081,10 @@
       "value": "Font Size"
     },
     {
+      "name": "mp_615609e1",
+      "value": "Clear cache"
+    },
+    {
       "name": "mp_6158ff4d",
       "value": "Find and select media"
     },
@@ -2251,6 +3099,10 @@
     {
       "name": "mp_62490685",
       "value": "This folder is empty"
+    },
+    {
+      "name": "mp_62813f5a",
+      "value": "Strips styled/positioned effects and renders in one clean font"
     },
     {
       "name": "mp_62bb65b1",
@@ -2333,6 +3185,14 @@
       "value": "River Teal"
     },
     {
+      "name": "mp_65514b6d",
+      "value": "Close music playback"
+    },
+    {
+      "name": "mp_65847e51",
+      "value": "Back to titles"
+    },
+    {
       "name": "mp_65a876f5",
       "value": "Invalid notification server response."
     },
@@ -2357,6 +3217,14 @@
       "value": "Suggest a name"
     },
     {
+      "name": "mp_665ea633",
+      "value": "Repeat mode"
+    },
+    {
+      "name": "mp_668d8bff",
+      "value": "This video has only one audio track"
+    },
+    {
       "name": "mp_66b4e346",
       "value": "Thriller"
     },
@@ -2373,12 +3241,20 @@
       "value": "No chart data"
     },
     {
+      "name": "mp_66e5e89c",
+      "value": "This collection has no linked titles yet"
+    },
+    {
       "name": "mp_66efa37e",
       "value": "Wait for the page to sign in and finish loading."
     },
     {
       "name": "mp_6702d4c9",
       "value": "Couldn’t create the folder"
+    },
+    {
+      "name": "mp_6735f9d3",
+      "value": "Reload plugin"
     },
     {
       "name": "mp_67842d71",
@@ -2401,12 +3277,28 @@
       "value": "Choose interface language"
     },
     {
+      "name": "mp_687fcaf4",
+      "value": "Automatic category management"
+    },
+    {
+      "name": "mp_6896fc71",
+      "value": "Move font down"
+    },
+    {
       "name": "mp_68a38ff4",
       "value": "This notification belongs to another instance or account. Switch to it to view the notification center."
     },
     {
       "name": "mp_68e23f90",
       "value": "Select values"
+    },
+    {
+      "name": "mp_68ff8b85",
+      "value": "Collapse to mini music bar"
+    },
+    {
+      "name": "mp_690c65ec",
+      "value": "Approvals and permissions"
     },
     {
       "name": "mp_690dc083",
@@ -2425,8 +3317,16 @@
       "value": "Clear Address"
     },
     {
+      "name": "mp_69fe4310",
+      "value": "Default aspect ratio"
+    },
+    {
       "name": "mp_6_50_api_key_f3631cf2",
       "value": "Use 6–50 characters with at least two of letters, numbers, or symbols. The API key is sent only to this service."
+    },
+    {
+      "name": "mp_6_806e6326",
+      "value": "6 seconds"
     },
     {
       "name": "mp_6_acc819f9",
@@ -2445,6 +3345,10 @@
       "value": "Couldn’t verify the save. Check your input or reload the task."
     },
     {
+      "name": "mp_6a266e09",
+      "value": "Quality and upgrades"
+    },
+    {
       "name": "mp_6a283e04",
       "value": "Replace the destination files from history"
     },
@@ -2461,8 +3365,20 @@
       "value": "Successful matches are kept. Tap the cross beside a failed item to retry it."
     },
     {
+      "name": "mp_6ae20950",
+      "value": "Video playback"
+    },
+    {
       "name": "mp_6ae52c1c",
       "value": "Background sync is off"
+    },
+    {
+      "name": "mp_6ae7cc66",
+      "value": "External subtitles failed to load; tap Retry in the menu"
+    },
+    {
+      "name": "mp_6aed7c48",
+      "value": "Bind"
     },
     {
       "name": "mp_6af274b8",
@@ -2477,6 +3393,14 @@
       "value": "Pause command sent."
     },
     {
+      "name": "mp_6b26695e",
+      "value": "Role"
+    },
+    {
+      "name": "mp_6b320379",
+      "value": "Switch audio output device"
+    },
+    {
       "name": "mp_6b576e0f",
       "value": "Enter your username and password."
     },
@@ -2487,6 +3411,10 @@
     {
       "name": "mp_6ba4b7be",
       "value": "Resume watching?"
+    },
+    {
+      "name": "mp_6bb1d499",
+      "value": "Default (no overwrite)"
     },
     {
       "name": "mp_6bba0929",
@@ -2501,6 +3429,10 @@
       "value": "%s · %s"
     },
     {
+      "name": "mp_6c41e2b0",
+      "value": "Loading external subtitles…"
+    },
+    {
       "name": "mp_6c85e1de",
       "value": "Decode Mode"
     },
@@ -2513,6 +3445,10 @@
       "value": "Port"
     },
     {
+      "name": "mp_6d02ca8c",
+      "value": "Open link"
+    },
+    {
       "name": "mp_6d09dc34",
       "value": "Plugin Center"
     },
@@ -2521,12 +3457,32 @@
       "value": "Music organization mode"
     },
     {
+      "name": "mp_6d2ea42a",
+      "value": "Cancel music subscription"
+    },
+    {
+      "name": "mp_6d331ae9",
+      "value": "Font size scaling"
+    },
+    {
+      "name": "mp_6d7a63b7",
+      "value": "No synced lyrics yet"
+    },
+    {
       "name": "mp_6d941b90",
       "value": "Leave blank to use %s"
     },
     {
+      "name": "mp_6d9e8964",
+      "value": "Play this track"
+    },
+    {
       "name": "mp_6da021f2",
       "value": "Hard link"
+    },
+    {
+      "name": "mp_6daf316e",
+      "value": "Appearance and layout"
     },
     {
       "name": "mp_6db9e6f1",
@@ -2561,6 +3517,18 @@
       "value": "Administrator"
     },
     {
+      "name": "mp_6f59bea2",
+      "value": "Try switching the category or status filter above, or clear the search keyword."
+    },
+    {
+      "name": "mp_6f61fe23",
+      "value": "Subscription mode"
+    },
+    {
+      "name": "mp_6fe4ca85",
+      "value": "Loading server danmaku settings…"
+    },
+    {
       "name": "mp_6fec0191",
       "value": "Popular charts & rule shares"
     },
@@ -2573,6 +3541,10 @@
       "value": "Plugin icon loaded"
     },
     {
+      "name": "mp_703c7fdd",
+      "value": "Connecting…"
+    },
+    {
       "name": "mp_70459b0d",
       "value": "Source: %s"
     },
@@ -2583,6 +3555,10 @@
     {
       "name": "mp_70cac825",
       "value": "Playback info"
+    },
+    {
+      "name": "mp_710f7ed6",
+      "value": "Couldn't load episode info for this season right now"
     },
     {
       "name": "mp_71502205",
@@ -2601,6 +3577,14 @@
       "value": "Add tags"
     },
     {
+      "name": "mp_72044d4f",
+      "value": "Visit the subscription hub for trending lists and community rules, or search directly for movies and shows you want."
+    },
+    {
+      "name": "mp_72116d76",
+      "value": "Cache limit"
+    },
+    {
       "name": "mp_72250c59",
       "value": "Couldn’t delete"
     },
@@ -2609,8 +3593,16 @@
       "value": "The page will open when ready. You can also retry now or change the server address."
     },
     {
+      "name": "mp_7277f5c3",
+      "value": "Place the QR code or barcode inside the frame to scan"
+    },
+    {
       "name": "mp_72ab398f",
       "value": "External subtitles"
+    },
+    {
+      "name": "mp_72d2ec56",
+      "value": "Keeps your current position when switching engines, without interrupting playback on the media server"
     },
     {
       "name": "mp_72ebb59c",
@@ -2621,6 +3613,10 @@
       "value": "Connect"
     },
     {
+      "name": "mp_73337f06",
+      "value": "Simulated playback picture"
+    },
+    {
       "name": "mp_73394ea6",
       "value": "Edit Discover modules"
     },
@@ -2629,12 +3625,20 @@
       "value": "Close settings"
     },
     {
+      "name": "mp_734cc2ec",
+      "value": "Top left"
+    },
+    {
       "name": "mp_73660940",
       "value": "Biography"
     },
     {
       "name": "mp_73660eda",
       "value": "Hide search"
+    },
+    {
+      "name": "mp_73a911c5",
+      "value": "Restore default appearance"
     },
     {
       "name": "mp_73f8f537",
@@ -2653,6 +3657,10 @@
       "value": "Selected"
     },
     {
+      "name": "mp_74b0d1f6",
+      "value": "Unlocked"
+    },
+    {
       "name": "mp_74b154be",
       "value": "Custom path"
     },
@@ -2665,6 +3673,10 @@
       "value": "Resume download"
     },
     {
+      "name": "mp_75606307",
+      "value": "Reuse global proxy"
+    },
+    {
       "name": "mp_75930b7d",
       "value": "Theme & Appearance"
     },
@@ -2675,6 +3687,10 @@
     {
       "name": "mp_75ae6a8a",
       "value": "Display name"
+    },
+    {
+      "name": "mp_75bea88b",
+      "value": "No media server configured. Tap Add at top right."
     },
     {
       "name": "mp_762ec4b3",
@@ -2701,8 +3717,20 @@
       "value": "Test notification"
     },
     {
+      "name": "mp_76f5e773",
+      "value": "Prioritize first and last pieces"
+    },
+    {
       "name": "mp_76fcd732",
       "value": "Plugins"
+    },
+    {
+      "name": "mp_772f4de8",
+      "value": "Couldn't load collection details right now"
+    },
+    {
+      "name": "mp_775f8cca",
+      "value": "No playable episodes were found for this show. Open its details page to check."
     },
     {
       "name": "mp_7782eed1",
@@ -2739,6 +3767,10 @@
     {
       "name": "mp_7877a7d4",
       "value": "Classify by source"
+    },
+    {
+      "name": "mp_78d58991",
+      "value": "Collapse to mini player bar"
     },
     {
       "name": "mp_78fe5b03",
@@ -2781,6 +3813,10 @@
       "value": "Playback progress"
     },
     {
+      "name": "mp_7a5dcd6d",
+      "value": "Search interval"
+    },
+    {
       "name": "mp_7a66c0d0",
       "value": "Notifications"
     },
@@ -2801,8 +3837,20 @@
       "value": "Suggested name applied."
     },
     {
+      "name": "mp_7b15e5e8",
+      "value": "Clear"
+    },
+    {
       "name": "mp_7b189487",
       "value": "Pause download task"
+    },
+    {
+      "name": "mp_7b1a92f8",
+      "value": "Opening folders is not supported yet. Choose a specific audio/video file."
+    },
+    {
+      "name": "mp_7b1f146d",
+      "value": "Media server password"
     },
     {
       "name": "mp_7b36766b",
@@ -2833,6 +3881,14 @@
       "value": "Enter a new name"
     },
     {
+      "name": "mp_7c86997e",
+      "value": "Sites, schedule and download storage"
+    },
+    {
+      "name": "mp_7cabf2e2",
+      "value": "Request headers"
+    },
+    {
       "name": "mp_7cc6bcdf",
       "value": "Deleted the organization record and library file."
     },
@@ -2841,8 +3897,16 @@
       "value": "Family"
     },
     {
+      "name": "mp_7cc9c16b",
+      "value": "Loading album tracks…"
+    },
+    {
       "name": "mp_7cce5660",
       "value": "Automatic source"
+    },
+    {
+      "name": "mp_7ce00817",
+      "value": "Enable downloader"
     },
     {
       "name": "mp_7d126146",
@@ -2851,6 +3915,10 @@
     {
       "name": "mp_7d1f7897",
       "value": "Identifiers, blocks & rules"
+    },
+    {
+      "name": "mp_7d215dbe",
+      "value": "Full-season upgrade (complete packs only)"
     },
     {
       "name": "mp_7d34369f",
@@ -2889,6 +3957,10 @@
       "value": "Invalid authentication options. Check the configured instance address."
     },
     {
+      "name": "mp_7f5812a4",
+      "value": "No subscribed episode updates on this day"
+    },
+    {
       "name": "mp_7f7ff784",
       "value": "Leave blank to match directory rules"
     },
@@ -2899,6 +3971,10 @@
     {
       "name": "mp_7fefa4a7",
       "value": "Directories, storage and scraping"
+    },
+    {
+      "name": "mp_803fb4fe",
+      "value": "Dynamic color engine"
     },
     {
       "name": "mp_80ccbe80",
@@ -2913,12 +3989,32 @@
       "value": "Light"
     },
     {
+      "name": "mp_81366d15",
+      "value": "View each episode's downloaded torrents, library paths and one-tap playback"
+    },
+    {
       "name": "mp_814bafdb",
       "value": "Type (by extension)"
     },
     {
       "name": "mp_8150b51b",
       "value": "Format unsupported by native engine; switched to enhanced engine"
+    },
+    {
+      "name": "mp_8177497c",
+      "value": "No music items yet"
+    },
+    {
+      "name": "mp_817af187",
+      "value": "Save settings"
+    },
+    {
+      "name": "mp_819df15f",
+      "value": "Music playback"
+    },
+    {
+      "name": "mp_81b98fd3",
+      "value": "Delete font"
     },
     {
       "name": "mp_81c80048",
@@ -2937,8 +4033,24 @@
       "value": "Airing Calendar"
     },
     {
+      "name": "mp_8246b4b7",
+      "value": "The disc path isn't accessible. The main feature will play directly."
+    },
+    {
+      "name": "mp_8270f634",
+      "value": "View scraped metadata details"
+    },
+    {
+      "name": "mp_82c50c3c",
+      "value": "Dynamic light engine"
+    },
+    {
       "name": "mp_8319661c",
       "value": "Reuse previous match"
+    },
+    {
+      "name": "mp_831e2de6",
+      "value": "Works with all playback engines, external subtitles and live danmaku"
     },
     {
       "name": "mp_834a629f",
@@ -2961,12 +4073,24 @@
       "value": "Uses the pre-warmed local runtime by default for native visual fusion, instant opening, and API-only servers. Enable this to fall back to the legacy full web frontend."
     },
     {
+      "name": "mp_8395c8da",
+      "value": "Flows slowly within the current color scheme; pauses automatically in pure black mode, low battery or reduced motion"
+    },
+    {
+      "name": "mp_83aa2b00",
+      "value": "Watched"
+    },
+    {
       "name": "mp_83c68005",
       "value": "Select items"
     },
     {
       "name": "mp_83dc943e",
       "value": "System overview"
+    },
+    {
+      "name": "mp_83de998e",
+      "value": "Reading plugin logs…"
     },
     {
       "name": "mp_83e48d7c",
@@ -2977,12 +4101,36 @@
       "value": "This protected disc cannot be played."
     },
     {
+      "name": "mp_8408bdd3",
+      "value": "Video technical details"
+    },
+    {
+      "name": "mp_8427ea05",
+      "value": "Download and storage"
+    },
+    {
+      "name": "mp_84427845",
+      "value": "Save failed. Check the name or refresh and try again."
+    },
+    {
+      "name": "mp_845d1da8",
+      "value": "Cyan"
+    },
+    {
+      "name": "mp_84813019",
+      "value": "Search plugin name, author or tag"
+    },
+    {
       "name": "mp_8483cd2b",
       "value": "Workspace"
     },
     {
       "name": "mp_848aaab0",
       "value": "Check this value"
+    },
+    {
+      "name": "mp_84_d859694b",
+      "value": "Standard 84%"
     },
     {
       "name": "mp_84c5f125",
@@ -2993,8 +4141,16 @@
       "value": "Clear"
     },
     {
+      "name": "mp_8505bd41",
+      "value": "Leave blank for automatic recognition"
+    },
+    {
       "name": "mp_850ce2d8",
       "value": "Time Offset"
+    },
+    {
+      "name": "mp_853acd92",
+      "value": "Previous chapter"
     },
     {
       "name": "mp_854a9a88",
@@ -3005,8 +4161,20 @@
       "value": "Ready to install"
     },
     {
+      "name": "mp_85dc1bc4",
+      "value": "Deleting stops automatic tracking of this title; files already in the library are not affected."
+    },
+    {
+      "name": "mp_85e8ce20",
+      "value": "Clear all filters"
+    },
+    {
       "name": "mp_85f5a413",
       "value": "Douban"
+    },
+    {
+      "name": "mp_85ff6675",
+      "value": "Delete this downloader configuration?"
     },
     {
       "name": "mp_8616e254",
@@ -3049,12 +4217,28 @@
       "value": "Media recognition (optional)"
     },
     {
+      "name": "mp_8770418b",
+      "value": "Version history"
+    },
+    {
       "name": "mp_878af01d",
       "value": "Bottom Fixed"
     },
     {
+      "name": "mp_879ead5a",
+      "value": "No titles match the current filters"
+    },
+    {
       "name": "mp_886237e7",
       "value": "Western"
+    },
+    {
+      "name": "mp_88c20e65",
+      "value": "No subscriptions being tracked yet"
+    },
+    {
+      "name": "mp_88c34452",
+      "value": "Position"
     },
     {
       "name": "mp_88f1fef7",
@@ -3075,6 +4259,10 @@
     {
       "name": "mp_89266e3e",
       "value": "Storage space"
+    },
+    {
+      "name": "mp_892e0a51",
+      "value": "Upgrade subscriptions always use full search"
     },
     {
       "name": "mp_892fa44d",
@@ -3101,6 +4289,10 @@
       "value": "Source path copied."
     },
     {
+      "name": "mp_89e13784",
+      "value": "Couldn't load title details right now"
+    },
+    {
       "name": "mp_89e77dae",
       "value": "Now playing"
     },
@@ -3109,8 +4301,20 @@
       "value": "Move Up"
     },
     {
+      "name": "mp_8a1b5b81",
+      "value": "Install this update?"
+    },
+    {
+      "name": "mp_8a201e94",
+      "value": "No lyrics available for this track"
+    },
+    {
       "name": "mp_8a391350",
       "value": "Standard layering"
+    },
+    {
+      "name": "mp_8a878371",
+      "value": "Subscription sites"
     },
     {
       "name": "mp_8a895958",
@@ -3125,6 +4329,10 @@
       "value": "Stretch"
     },
     {
+      "name": "mp_8acbe429",
+      "value": "Default playback speed"
+    },
+    {
       "name": "mp_8b826b8b",
       "value": "First-time Setup"
     },
@@ -3135,6 +4343,14 @@
     {
       "name": "mp_8b86ab2c",
       "value": "Couldn’t complete the operation. Check your connection and try again."
+    },
+    {
+      "name": "mp_8b97f8e2",
+      "value": "Keeps your current position when switching, without interrupting playback on the media server"
+    },
+    {
+      "name": "mp_8bcb82de",
+      "value": "The data source hasn't provided episode info for this season yet."
     },
     {
       "name": "mp_8bdb724c",
@@ -3173,8 +4389,20 @@
       "value": "Notifications & AI"
     },
     {
+      "name": "mp_8e48c9ea",
+      "value": "Next episode"
+    },
+    {
+      "name": "mp_8ef48860",
+      "value": "Color"
+    },
+    {
       "name": "mp_8f085bab",
       "value": "Saved servers"
+    },
+    {
+      "name": "mp_8f22c990",
+      "value": "Delete record"
     },
     {
       "name": "mp_8f468b9f",
@@ -3189,8 +4417,16 @@
       "value": "This workflow has no nodes yet"
     },
     {
+      "name": "mp_8fe7d8ab",
+      "value": "Only media data-source modules enabled on the server are shown; enable or disable built-in modules in Advanced Settings."
+    },
+    {
       "name": "mp_8feb9308",
       "value": "Sci-Fi & Fantasy"
+    },
+    {
+      "name": "mp_8febad82",
+      "value": "Retry loading sources"
     },
     {
       "name": "mp_8ff09352",
@@ -3209,6 +4445,10 @@
       "value": "Clear"
     },
     {
+      "name": "mp_90_679fc407",
+      "value": "Spacious 90%"
+    },
+    {
       "name": "mp_90c6b995",
       "value": "Charts, albums & playback"
     },
@@ -3217,12 +4457,28 @@
       "value": "Proxy"
     },
     {
+      "name": "mp_9185ec40",
+      "value": "No matching users"
+    },
+    {
+      "name": "mp_91d3df93",
+      "value": "Couldn't read subscription file details right now"
+    },
+    {
       "name": "mp_91da0396",
       "value": "Quick prefix"
     },
     {
       "name": "mp_9203b76d",
       "value": "Movie subscriptions"
+    },
+    {
+      "name": "mp_922214a1",
+      "value": "Couldn't read library content"
+    },
+    {
+      "name": "mp_922517cc",
+      "value": "Small"
     },
     {
       "name": "mp_922c1189",
@@ -3237,6 +4493,14 @@
       "value": "Optional"
     },
     {
+      "name": "mp_924c2ee4",
+      "value": "Open data page"
+    },
+    {
+      "name": "mp_926b0525",
+      "value": "Reading media data sources…"
+    },
+    {
       "name": "mp_926bbca1",
       "value": "Disc path unavailable. Playback resumed."
     },
@@ -3245,8 +4509,20 @@
       "value": "WAN Direct"
     },
     {
+      "name": "mp_932bc895",
+      "value": "No Explore items yet"
+    },
+    {
+      "name": "mp_9331bfde",
+      "value": "No widget data to display yet"
+    },
+    {
       "name": "mp_935cd54e",
       "value": "Delete file"
+    },
+    {
+      "name": "mp_93623725",
+      "value": "Approval status"
     },
     {
       "name": "mp_936694b4",
@@ -3269,20 +4545,44 @@
       "value": "Interval"
     },
     {
+      "name": "mp_94191ce2",
+      "value": "Add"
+    },
+    {
       "name": "mp_942134a3",
       "value": "Play main feature"
+    },
+    {
+      "name": "mp_942fb54a",
+      "value": "Close playback info"
     },
     {
       "name": "mp_945d4823",
       "value": "No changes to save"
     },
     {
+      "name": "mp_94802b18",
+      "value": "Authorized role"
+    },
+    {
+      "name": "mp_949c237d",
+      "value": "Auto-hide"
+    },
+    {
       "name": "mp_94d1041d",
       "value": "Select sites"
     },
     {
+      "name": "mp_9524a5ab",
+      "value": "No subtitles available"
+    },
+    {
       "name": "mp_952e3d7c",
       "value": "Download client path"
+    },
+    {
+      "name": "mp_95966d53",
+      "value": "Default audio track"
     },
     {
       "name": "mp_95cf3cd4",
@@ -3293,6 +4593,18 @@
       "value": "File sort order, %s"
     },
     {
+      "name": "mp_95ece9a2",
+      "value": "Dynamic color from playback cover"
+    },
+    {
+      "name": "mp_96412d59",
+      "value": "Current: fill and crop"
+    },
+    {
+      "name": "mp_96b1bbf0",
+      "value": "Refresh media server binding status"
+    },
+    {
       "name": "mp_96e646e3",
       "value": "Danmaku Service"
     },
@@ -3301,8 +4613,20 @@
       "value": "Advanced options"
     },
     {
+      "name": "mp_97cca7e2",
+      "value": "Presets for quality, upgrades and the subscribe-time editor"
+    },
+    {
+      "name": "mp_9800f313",
+      "value": "Update plugin version"
+    },
+    {
       "name": "mp_9803e76e",
       "value": "Renamed to “%s”."
+    },
+    {
+      "name": "mp_9812aa5e",
+      "value": "Couldn't read the plugin widget right now"
     },
     {
       "name": "mp_9823a28c",
@@ -3321,8 +4645,32 @@
       "value": "Not selected"
     },
     {
+      "name": "mp_99175640",
+      "value": "Decoding and buffering"
+    },
+    {
       "name": "mp_992e823e",
       "value": "Video / audio codec"
+    },
+    {
+      "name": "mp_99340c4a",
+      "value": "Could not read this local audio/video file. Confirm it has been downloaded to this device."
+    },
+    {
+      "name": "mp_99854c7c",
+      "value": "Now playing"
+    },
+    {
+      "name": "mp_9990574b",
+      "value": "titles following"
+    },
+    {
+      "name": "mp_999365fe",
+      "value": "Connection method"
+    },
+    {
+      "name": "mp_999798c6",
+      "value": "Danmaku service"
     },
     {
       "name": "mp_999d7122",
@@ -3337,6 +4685,10 @@
       "value": "Checking server connection…"
     },
     {
+      "name": "mp_9a098744",
+      "value": "Couldn't load subscription history right now"
+    },
+    {
       "name": "mp_9a236964",
       "value": "Shares"
     },
@@ -3347,6 +4699,10 @@
     {
       "name": "mp_9aba7b5e",
       "value": "Unknown file"
+    },
+    {
+      "name": "mp_9afc90fa",
+      "value": "Max danmaku on screen"
     },
     {
       "name": "mp_9b0519a1",
@@ -3373,8 +4729,16 @@
       "value": "To: %s"
     },
     {
+      "name": "mp_9bd44b79",
+      "value": "Blu-ray subtitle layer"
+    },
+    {
       "name": "mp_9c15ac62",
       "value": "Use the sort menu next to the path to change filters."
+    },
+    {
+      "name": "mp_9c3601aa",
+      "value": "Accent foreground color"
     },
     {
       "name": "mp_9c619be3",
@@ -3383,6 +4747,10 @@
     {
       "name": "mp_9c679efb",
       "value": "Scheduler"
+    },
+    {
+      "name": "mp_9c6d39ea",
+      "value": "Presets for audio quality and the subscribe-time editor"
     },
     {
       "name": "mp_9c703e90",
@@ -3405,12 +4773,20 @@
       "value": "Separate with commas or new lines. Existing tags are kept."
     },
     {
+      "name": "mp_9cf78f31",
+      "value": "Custom hours…"
+    },
+    {
       "name": "mp_9d02d121",
       "value": "Connecting…"
     },
     {
       "name": "mp_9d141a18",
       "value": "Smart automatic"
+    },
+    {
+      "name": "mp_9d4a0e54",
+      "value": "Upgrading searches again for higher-priority resources; a full-season upgrade only accepts complete season packs."
     },
     {
       "name": "mp_9d6444b2",
@@ -3423,6 +4799,10 @@
     {
       "name": "mp_9ddee32f",
       "value": "Enable or drag to reorder modules"
+    },
+    {
+      "name": "mp_9de3ce6e",
+      "value": "Font density"
     },
     {
       "name": "mp_9e04f2f9",
@@ -3439,6 +4819,10 @@
     {
       "name": "mp_9ea1ca66",
       "value": "Resume download task"
+    },
+    {
+      "name": "mp_9eed0cb6",
+      "value": "External subtitles failed to load; tap again to retry"
     },
     {
       "name": "mp_9f206633",
@@ -3461,8 +4845,16 @@
       "value": "Task paused"
     },
     {
+      "name": "mp_a0314056",
+      "value": "Force start"
+    },
+    {
       "name": "mp_a05cd5bf",
       "value": "Default avatar"
+    },
+    {
+      "name": "mp_a082646b",
+      "value": "Skip the menu and start now"
     },
     {
       "name": "mp_a0e50002",
@@ -3481,8 +4873,20 @@
       "value": "Username"
     },
     {
+      "name": "mp_a20f6c3a",
+      "value": "No matching subscription entries"
+    },
+    {
       "name": "mp_a210a9b6",
       "value": "Couldn’t save %s. Try again."
+    },
+    {
+      "name": "mp_a21e109e",
+      "value": "No custom fonts imported yet"
+    },
+    {
+      "name": "mp_a2381f8d",
+      "value": "Reset to default"
     },
     {
       "name": "mp_a24de631",
@@ -3493,16 +4897,36 @@
       "value": "Inspect & run background jobs"
     },
     {
+      "name": "mp_a29abd96",
+      "value": "Couldn't read system settings right now"
+    },
+    {
+      "name": "mp_a2df4274",
+      "value": "Make sure the media server is online and check the connection settings."
+    },
+    {
       "name": "mp_a2f3a2f0",
       "value": "No playable clips in the Blu-ray playlist"
+    },
+    {
+      "name": "mp_a2f5a8a0",
+      "value": "Media server username"
     },
     {
       "name": "mp_a3148a4e",
       "value": "Sign in to manage your subscriptions and media."
     },
     {
+      "name": "mp_a324c783",
+      "value": "View project homepage"
+    },
+    {
       "name": "mp_a336277e",
       "value": "Bind Media Server Account"
+    },
+    {
+      "name": "mp_a33738a8",
+      "value": "Options come from the full plugin-market snapshot and sync automatically after refresh."
     },
     {
       "name": "mp_a352332e",
@@ -3519,6 +4943,10 @@
     {
       "name": "mp_a3b34076",
       "value": "%s available"
+    },
+    {
+      "name": "mp_a3b8fce6",
+      "value": "Bottom right"
     },
     {
       "name": "mp_a3ccf702",
@@ -3541,6 +4969,10 @@
       "value": "Watched"
     },
     {
+      "name": "mp_a430e2b7",
+      "value": "Albums"
+    },
+    {
       "name": "mp_a43f23c3",
       "value": "Default order"
     },
@@ -3557,8 +4989,16 @@
       "value": "Could not read the Blu-ray disc. Check the file or folder."
     },
     {
+      "name": "mp_a46528e3",
+      "value": "Failed to load downloaders. Tap to retry."
+    },
+    {
       "name": "mp_a46f5f42",
       "value": "Search community shares"
+    },
+    {
+      "name": "mp_a4beee9b",
+      "value": "Token prefix"
     },
     {
       "name": "mp_a4d7e920",
@@ -3571,6 +5011,10 @@
     {
       "name": "mp_a4f86772",
       "value": "Offline, tap to retry"
+    },
+    {
+      "name": "mp_a4fe5926",
+      "value": "Fit"
     },
     {
       "name": "mp_a5205f23",
@@ -3587,6 +5031,10 @@
     {
       "name": "mp_a5d9fdec",
       "value": "Welcome back"
+    },
+    {
+      "name": "mp_a5e04d04",
+      "value": "Clear source filter"
     },
     {
       "name": "mp_a5ed50dd",
@@ -3609,6 +5057,10 @@
       "value": "Test notification submitted. Check the notification center."
     },
     {
+      "name": "mp_a661761b",
+      "value": "Play all"
+    },
+    {
       "name": "mp_a690898d",
       "value": "This signature uses Home Screen notifications"
     },
@@ -3619,6 +5071,10 @@
     {
       "name": "mp_a6e4cf57",
       "value": "Show, hide, and reorder built-in and plugin modules"
+    },
+    {
+      "name": "mp_a6e50a8b",
+      "value": "Custom recognition words"
     },
     {
       "name": "mp_a708baea",
@@ -3645,12 +5101,20 @@
       "value": "Specific values"
     },
     {
+      "name": "mp_a7d28b80",
+      "value": "Please confirm"
+    },
+    {
       "name": "mp_a7db207f",
       "value": "TV show"
     },
     {
       "name": "mp_a7f814c0",
       "value": "Edit"
+    },
+    {
+      "name": "mp_a8003e86",
+      "value": "Switch to a dotted date above to see upcoming scheduled episodes"
     },
     {
       "name": "mp_a827abed",
@@ -3673,16 +5137,40 @@
       "value": "Discard unsaved changes?"
     },
     {
+      "name": "mp_a85bc4cb",
+      "value": "Enter path manually…"
+    },
+    {
+      "name": "mp_a8816e47",
+      "value": "Not in library"
+    },
+    {
+      "name": "mp_a898151d",
+      "value": "Media server progress sync"
+    },
+    {
       "name": "mp_a8a0e7bb",
       "value": "Rebind"
+    },
+    {
+      "name": "mp_a9483110",
+      "value": "Failed to load media servers. Please retry."
     },
     {
       "name": "mp_a95436c3",
       "value": "Last played at %s."
     },
     {
+      "name": "mp_a9d35ab0",
+      "value": "Top"
+    },
+    {
       "name": "mp_a_z_8f255721",
       "value": "Name (A to Z)"
+    },
+    {
+      "name": "mp_aa9a3281",
+      "value": "Follow system settings"
     },
     {
       "name": "mp_aa9d83ef",
@@ -3697,12 +5185,28 @@
       "value": "No recommendations yet"
     },
     {
+      "name": "mp_aacb021e",
+      "value": "This plugin has not returned data-page content yet"
+    },
+    {
+      "name": "mp_aad19f73",
+      "value": "Couldn't load Explore results right now"
+    },
+    {
+      "name": "mp_aadcba4e",
+      "value": "Preselect audio track"
+    },
+    {
       "name": "mp_ab107fd4",
       "value": "This cannot be undone."
     },
     {
       "name": "mp_ab324996",
       "value": "Unable to enable system notifications. Check the notification server and system settings."
+    },
+    {
+      "name": "mp_ab55dc7f",
+      "value": "Next chapter"
     },
     {
       "name": "mp_ab5b27de",
@@ -3749,6 +5253,10 @@
       "value": "Quiet Pine"
     },
     {
+      "name": "mp_acc16a53",
+      "value": "Refresh content"
+    },
+    {
       "name": "mp_acc35bb4",
       "value": "Page resources failed to load. Check the connection and retry."
     },
@@ -3785,12 +5293,20 @@
       "value": "%s poster"
     },
     {
+      "name": "mp_ae424f22",
+      "value": "Plugin configuration form not available yet"
+    },
+    {
       "name": "mp_ae55450b",
       "value": "More advanced options (metadata scraping / category subfolders / history policy)"
     },
     {
       "name": "mp_ae740598",
       "value": "Built-in Font"
+    },
+    {
+      "name": "mp_ae97fb97",
+      "value": "Switch the category pills above to search each type precisely"
     },
     {
       "name": "mp_aeab9521",
@@ -3809,6 +5325,10 @@
       "value": "Mode"
     },
     {
+      "name": "mp_af9c34c6",
+      "value": "Set as default downloader"
+    },
+    {
       "name": "mp_afb3c40c",
       "value": "Music"
     },
@@ -3819,6 +5339,10 @@
     {
       "name": "mp_album_30062d00",
       "value": "Album"
+    },
+    {
+      "name": "mp_amoled_1afdf173",
+      "value": "AMOLED pure black mode"
     },
     {
       "name": "mp_api_key_10faa9d8",
@@ -3845,8 +5369,28 @@
       "value": "APNs Alerts"
     },
     {
+      "name": "mp_apns_637c0c8f",
+      "value": "This build is not signed with APNs push capability. Sign with a push-enabled certificate, then enable it."
+    },
+    {
       "name": "mp_apns_6a627c59",
       "value": "APNs registration failed. Check signing capabilities or use Home Screen notifications."
+    },
+    {
+      "name": "mp_apns_8e038be2",
+      "value": "APNs push is on and this device is registered with the server."
+    },
+    {
+      "name": "mp_apns_apppush_d193ef9b",
+      "value": "APNs device registration failed. Check the server AppPush channel configuration and retry."
+    },
+    {
+      "name": "mp_apns_cde567dd",
+      "value": "The system could not register for APNs push. Check signing push capability or network, then retry."
+    },
+    {
+      "name": "mp_apns_d68333ad",
+      "value": "Could not prepare APNs registration parameters. Turn push on again."
     },
     {
       "name": "mp_app_08c8a84f",
@@ -3917,8 +5461,20 @@
       "value": "Update the instance's frontend before signing in with a passkey in the App."
     },
     {
+      "name": "mp_appid_9c12f8fd",
+      "value": "Enter AppId"
+    },
+    {
+      "name": "mp_apple_apns_88301159",
+      "value": "Could not get this device APNs token from Apple. Confirm the signing includes push capability and the network works, then retry."
+    },
+    {
       "name": "mp_apple_apns_server_c371983a",
       "value": "Free Apple personal signing does not support APNs. Home Screen notifications use the same private Server and need no developer account."
+    },
+    {
+      "name": "mp_apppush_4915a4ba",
+      "value": "Could not enable system notifications. Check the server AppPush channel and system settings."
     },
     {
       "name": "mp_apppush_52bb00c6",
@@ -3937,8 +5493,16 @@
       "value": "The instance AppPush channel uses %s. Use the same address or select Use instance settings before pairing."
     },
     {
+      "name": "mp_apppush_f316753e",
+      "value": "The server notification service returned a failure. Check the AppPush channel configuration."
+    },
+    {
       "name": "mp_ass_43d9c16b",
       "value": "Ignore ASS Subtitle Styles"
+    },
+    {
+      "name": "mp_avplayer_4191578b",
+      "value": "AVPlayer native engine"
     },
     {
       "name": "mp_avplayer_acd36c1d",
@@ -3949,8 +5513,24 @@
       "value": "Organization queue"
     },
     {
+      "name": "mp_b0596a3c",
+      "value": "No music albums on this chart yet"
+    },
+    {
+      "name": "mp_b0624019",
+      "value": "Discard unsaved configuration?"
+    },
+    {
       "name": "mp_b068f026",
       "value": "Suggest a name"
+    },
+    {
+      "name": "mp_b0b83298",
+      "value": "The floating AI assistant entry is not enabled on the server."
+    },
+    {
+      "name": "mp_b0bad52c",
+      "value": "Open plugin settings"
     },
     {
       "name": "mp_b0e24833",
@@ -3977,12 +5557,24 @@
       "value": "Go back"
     },
     {
+      "name": "mp_b1a2f8cc",
+      "value": "Enabled media search data sources; earlier sources return results first:"
+    },
+    {
       "name": "mp_b1bbf815",
       "value": "Couldn’t start playback from storage"
     },
     {
       "name": "mp_b1c8b488",
       "value": "Could not reuse the subscription. Try again later."
+    },
+    {
+      "name": "mp_b22d200d",
+      "value": "Uninstall this plugin?"
+    },
+    {
+      "name": "mp_b273cf21",
+      "value": "Prefer Chinese subtitles"
     },
     {
       "name": "mp_b2d4bcee",
@@ -3997,6 +5589,10 @@
       "value": "Add server"
     },
     {
+      "name": "mp_b3131a75",
+      "value": "Current offset"
+    },
+    {
       "name": "mp_b3542290",
       "value": "Release group"
     },
@@ -4005,12 +5601,20 @@
       "value": "Unable to load shared subscriptions"
     },
     {
+      "name": "mp_b395b96b",
+      "value": "More episodes this season"
+    },
+    {
       "name": "mp_b3a9a877",
       "value": "Couldn’t rename: %s"
     },
     {
       "name": "mp_b3bd0804",
       "value": "No matching items"
+    },
+    {
+      "name": "mp_b3f87b78",
+      "value": "The service briefly stops during restart, then returns on the new version."
     },
     {
       "name": "mp_b4573f61",
@@ -4023,6 +5627,10 @@
     {
       "name": "mp_b4a74a0e",
       "value": "Switch Playback Engine"
+    },
+    {
+      "name": "mp_b4d1da54",
+      "value": "Previous week"
     },
     {
       "name": "mp_b4d9b610",
@@ -4065,6 +5673,14 @@
       "value": "Quick subscribe"
     },
     {
+      "name": "mp_b59df8c4",
+      "value": "Gold"
+    },
+    {
+      "name": "mp_b5a02395",
+      "value": "Bluetooth and wireless audio output"
+    },
+    {
       "name": "mp_b60a5de0",
       "value": "Continue watching, %s, %s"
     },
@@ -4077,12 +5693,20 @@
       "value": "Plugin recommendations"
     },
     {
+      "name": "mp_b6642f50",
+      "value": "Enable server"
+    },
+    {
       "name": "mp_b68b59e8",
       "value": "Plugin Market"
     },
     {
       "name": "mp_b6dd4c32",
       "value": "All content displayed"
+    },
+    {
+      "name": "mp_b6f4afaf",
+      "value": "Recent searches"
     },
     {
       "name": "mp_b6fed9af",
@@ -4109,12 +5733,28 @@
       "value": "System notifications"
     },
     {
+      "name": "mp_b75bb3df",
+      "value": "Choose playback speed"
+    },
+    {
+      "name": "mp_b76afb94",
+      "value": "Danmaku service (admin)"
+    },
+    {
       "name": "mp_b7cf9908",
       "value": "Preview the destination based on download history and folder rules before moving anything."
     },
     {
       "name": "mp_b7d4128d",
       "value": "Task status"
+    },
+    {
+      "name": "mp_b7d9ea3d",
+      "value": "Blocked words"
+    },
+    {
+      "name": "mp_b8115f50",
+      "value": "Subscription status"
     },
     {
       "name": "mp_b819becc",
@@ -4129,12 +5769,20 @@
       "value": "Sort and filter"
     },
     {
+      "name": "mp_b8525c80",
+      "value": "Close remote"
+    },
+    {
       "name": "mp_b8659855",
       "value": "New name"
     },
     {
       "name": "mp_b887c18d",
       "value": "Destination path copied."
+    },
+    {
+      "name": "mp_b8a3cb93",
+      "value": "Parameter settings"
     },
     {
       "name": "mp_b8d0b7f3",
@@ -4161,6 +5809,14 @@
       "value": "Photo Library"
     },
     {
+      "name": "mp_b9aa8590",
+      "value": "Keep subscription"
+    },
+    {
+      "name": "mp_b9b75688",
+      "value": "File details"
+    },
+    {
       "name": "mp_b9d1a421",
       "value": "Use subscription"
     },
@@ -4177,6 +5833,10 @@
       "value": "Unable to load. Unlock your device, check the connection and retry."
     },
     {
+      "name": "mp_ba53d79c",
+      "value": "Search keywords"
+    },
+    {
       "name": "mp_ba723f5f",
       "value": "Movie"
     },
@@ -4187,6 +5847,10 @@
     {
       "name": "mp_bac95e1e",
       "value": "Reconnect"
+    },
+    {
+      "name": "mp_bacea782",
+      "value": "Next track"
     },
     {
       "name": "mp_baf84751",
@@ -4221,6 +5885,10 @@
       "value": "Preview source classification"
     },
     {
+      "name": "mp_bbfbba8b",
+      "value": "Graphic badge"
+    },
+    {
       "name": "mp_bc1decaa",
       "value": "Generating preview…"
     },
@@ -4233,6 +5901,10 @@
       "value": "The system did not provide a valid local file"
     },
     {
+      "name": "mp_bc5fde4f",
+      "value": "Could not read the album cover."
+    },
+    {
       "name": "mp_bc728216",
       "value": "In library"
     },
@@ -4243,6 +5915,10 @@
     {
       "name": "mp_bc7fec36",
       "value": "Could not load more titles"
+    },
+    {
+      "name": "mp_bc82cd3c",
+      "value": "No plugin audio playing right now"
     },
     {
       "name": "mp_bca94a63",
@@ -4285,6 +5961,10 @@
       "value": "%s · Offline"
     },
     {
+      "name": "mp_bdcc90b7",
+      "value": "More music options"
+    },
+    {
       "name": "mp_bde0b46a",
       "value": "Passwords are stored securely on this device only. Verification codes are never saved."
     },
@@ -4309,12 +5989,20 @@
       "value": "Delete Subscription History"
     },
     {
+      "name": "mp_bed172ef",
+      "value": "About"
+    },
+    {
       "name": "mp_bf03cc95",
       "value": "Also delete the original file in the downloads folder"
     },
     {
       "name": "mp_bf5faf0b",
       "value": "Custom episode format"
+    },
+    {
+      "name": "mp_bf9da781",
+      "value": "Title details"
     },
     {
       "name": "mp_bfc04721",
@@ -4337,8 +6025,16 @@
       "value": "To Traditional"
     },
     {
+      "name": "mp_c0939594",
+      "value": "Behavior"
+    },
+    {
       "name": "mp_c0f1bd7a",
       "value": "New torrents and subscription downloads will appear here."
+    },
+    {
+      "name": "mp_c14920a0",
+      "value": "Search and downloads"
     },
     {
       "name": "mp_c15ac3ec",
@@ -4361,8 +6057,16 @@
       "value": "Calendar"
     },
     {
+      "name": "mp_c2660d77",
+      "value": "Unbind account?"
+    },
+    {
       "name": "mp_c2868a12",
       "value": "Filter download clients"
+    },
+    {
+      "name": "mp_c2b36696",
+      "value": "Add channel authorization"
     },
     {
       "name": "mp_c2e7e96e",
@@ -4377,6 +6081,10 @@
       "value": "Remove server %s"
     },
     {
+      "name": "mp_c3148f7e",
+      "value": "No more album records"
+    },
+    {
       "name": "mp_c3206229",
       "value": "Enter destination directory"
     },
@@ -4387,6 +6095,18 @@
     {
       "name": "mp_c366be11",
       "value": "Check server version and updates"
+    },
+    {
+      "name": "mp_c4110f40",
+      "value": "Subtitle fonts are looked up in order: custom fonts, then system fonts. If the system also lacks a glyph, it shows as blank."
+    },
+    {
+      "name": "mp_c41c2116",
+      "value": "Confirm unsubscribe"
+    },
+    {
+      "name": "mp_c455c06c",
+      "value": "Browse subscription hub"
     },
     {
       "name": "mp_c4575785",
@@ -4409,12 +6129,24 @@
       "value": "Return to full screen"
     },
     {
+      "name": "mp_c4c0fbce",
+      "value": "Library service"
+    },
+    {
       "name": "mp_c4d56d43",
       "value": "Dynamic lighting"
     },
     {
+      "name": "mp_c4dcd680",
+      "value": "Prefer launching an external app via the system for direct links without main credentials or local files"
+    },
+    {
       "name": "mp_c4e4c1a7",
       "value": "Settings saved"
+    },
+    {
+      "name": "mp_c504d13e",
+      "value": "No media files in the library yet"
     },
     {
       "name": "mp_c51c69cc",
@@ -4427,6 +6159,14 @@
     {
       "name": "mp_c5ca3950",
       "value": "Torrents"
+    },
+    {
+      "name": "mp_c5fcc73a",
+      "value": "Confirm granting administrator permission"
+    },
+    {
+      "name": "mp_c620893e",
+      "value": "Dismiss tip"
     },
     {
       "name": "mp_c6215495",
@@ -4461,6 +6201,14 @@
       "value": "Resume task"
     },
     {
+      "name": "mp_c72907b3",
+      "value": "Next week"
+    },
+    {
+      "name": "mp_c7370e03",
+      "value": "Remove mapping"
+    },
+    {
       "name": "mp_c753c38b",
       "value": "Reopen"
     },
@@ -4477,6 +6225,14 @@
       "value": "HarmonyOS push is currently unavailable."
     },
     {
+      "name": "mp_c7c3e48e",
+      "value": "Data source preferred for parsing titles and season/episode info during download and organizing:"
+    },
+    {
+      "name": "mp_c7d0b8ae",
+      "value": "Show entry in player More menu"
+    },
+    {
       "name": "mp_c7e611a3",
       "value": "Device notifications are off"
     },
@@ -4489,6 +6245,14 @@
       "value": "Password"
     },
     {
+      "name": "mp_c85f3c2b",
+      "value": "Playback info panel"
+    },
+    {
+      "name": "mp_c8719c2b",
+      "value": "Play this episode"
+    },
+    {
       "name": "mp_c871a5c6",
       "value": "Couldn’t update the task. Try again later."
     },
@@ -4499,6 +6263,10 @@
     {
       "name": "mp_c8bea479",
       "value": "Checking for updates…"
+    },
+    {
+      "name": "mp_c8d09cf9",
+      "value": "Default"
     },
     {
       "name": "mp_c8f0f69d",
@@ -4529,8 +6297,16 @@
       "value": "Library"
     },
     {
+      "name": "mp_c9d8a110",
+      "value": "Next track"
+    },
+    {
       "name": "mp_c9eebe84",
       "value": "The notification token is not paired yet. Check the server channel and enable again."
+    },
+    {
+      "name": "mp_c9efbca7",
+      "value": "Ask before playing remote audio/video streams over cellular data"
     },
     {
       "name": "mp_ca00c78d",
@@ -4541,6 +6317,10 @@
       "value": "Suggesting a name…"
     },
     {
+      "name": "mp_ca3cbd92",
+      "value": "Loading album cover"
+    },
+    {
       "name": "mp_ca7a714a",
       "value": "Download client category"
     },
@@ -4549,12 +6329,28 @@
       "value": "Select media match"
     },
     {
+      "name": "mp_ca8fd426",
+      "value": "Add path mapping"
+    },
+    {
+      "name": "mp_cast_74273266",
+      "value": "Wireless casting (Cast+ / smart display mirroring)"
+    },
+    {
+      "name": "mp_cast_a69e7718",
+      "value": "Use HarmonyOS wireless casting (Cast+) or the playback control center to send audio and video to a smart display, TV or wireless speaker."
+    },
+    {
       "name": "mp_cb042c78",
       "value": "Match every value in this field"
     },
     {
       "name": "mp_cb20077e",
       "value": "Retry now"
+    },
+    {
+      "name": "mp_cb431cef",
+      "value": "Remove blocked word"
     },
     {
       "name": "mp_cb63c62e",
@@ -4569,6 +6365,14 @@
       "value": "Search"
     },
     {
+      "name": "mp_cb7f4c58",
+      "value": "Follow theme"
+    },
+    {
+      "name": "mp_cb9412b2",
+      "value": "Refresh plugin data"
+    },
+    {
       "name": "mp_cbaa3cdf",
       "value": "Disconnect authorization"
     },
@@ -4579,6 +6383,10 @@
     {
       "name": "mp_cbd05864",
       "value": "Close player"
+    },
+    {
+      "name": "mp_cbe58211",
+      "value": "Failed to load users. Reload."
     },
     {
       "name": "mp_cbeffbe8",
@@ -4605,6 +6413,10 @@
       "value": "Please wait"
     },
     {
+      "name": "mp_cc4e4223",
+      "value": "Filmography"
+    },
+    {
       "name": "mp_cc857632",
       "value": "Preview failed: %s"
     },
@@ -4621,12 +6433,28 @@
       "value": "Show Danmaku"
     },
     {
+      "name": "mp_ccaf17ef",
+      "value": "Server danmaku cache"
+    },
+    {
       "name": "mp_ccc3a7ae",
       "value": "Finding the main feature…"
     },
     {
+      "name": "mp_cd78251e",
+      "value": "No playable episodes found"
+    },
+    {
       "name": "mp_cd99b225",
       "value": "Language"
+    },
+    {
+      "name": "mp_cd9cf570",
+      "value": "Live status"
+    },
+    {
+      "name": "mp_cdb14463",
+      "value": "Current: fit"
     },
     {
       "name": "mp_cdc02134",
@@ -4669,6 +6497,14 @@
       "value": "Reading server update status…"
     },
     {
+      "name": "mp_cfc44a3b",
+      "value": "Quality · Original"
+    },
+    {
+      "name": "mp_cfeeb5d6",
+      "value": "Blu-ray menu layer"
+    },
+    {
       "name": "mp_cloudflare_a5b966cd",
       "value": "Cloudflare"
     },
@@ -4681,12 +6517,20 @@
       "value": "Cloudflare Access authorized"
     },
     {
+      "name": "mp_cloudflare_access_24b5a09c",
+      "value": "Cloudflare Access gateway credentials obtained"
+    },
+    {
       "name": "mp_cloudflare_access_968d4266",
       "value": "Authenticating with Cloudflare Access…"
     },
     {
       "name": "mp_cloudflare_access_a264c4e5",
       "value": "Reauthenticate with Cloudflare Access"
+    },
+    {
+      "name": "mp_cloudflare_access_a2a6ecf1",
+      "value": "This service is behind Cloudflare Access. Complete gateway authorization before connecting."
     },
     {
       "name": "mp_cloudflare_access_e90242be",
@@ -4697,6 +6541,10 @@
       "value": "Clear Cloudflare Access authorization"
     },
     {
+      "name": "mp_cloudflare_access_oauth__decb5bc8",
+      "value": "If the service is behind a Cloudflare Access gateway, complete OAuth authorization first; it does not affect your MoviePilot account token."
+    },
+    {
       "name": "mp_cloudflare_access_oauth_e04d0fbf",
       "value": "Complete OAuth first if this server uses Cloudflare Access."
     },
@@ -4705,24 +6553,56 @@
       "value": "Registration is unavailable. Check the OS version, app signing and domain association."
     },
     {
+      "name": "mp_d046ac70",
+      "value": "Keep"
+    },
+    {
       "name": "mp_d04f51a0",
       "value": "No matches. You can add the entered value."
+    },
+    {
+      "name": "mp_d07e30d7",
+      "value": "Popular searches"
     },
     {
       "name": "mp_d0a726da",
       "value": "Notifications and Personalization"
     },
     {
+      "name": "mp_d0ca85c3",
+      "value": "Fill screen"
+    },
+    {
       "name": "mp_d0d89915",
       "value": "Force Software"
+    },
+    {
+      "name": "mp_d0db716f",
+      "value": "Show floating AI assistant"
+    },
+    {
+      "name": "mp_d0e18621",
+      "value": "No information to display"
+    },
+    {
+      "name": "mp_d0f18830",
+      "value": "Enter absolute paths on both sides"
     },
     {
       "name": "mp_d0ff6b41",
       "value": "Loading icon"
     },
     {
+      "name": "mp_d1043f72",
+      "value": "Audio and channels"
+    },
+    {
       "name": "mp_d121eaef",
       "value": "Tap to switch · Swipe left to delete"
+    },
+    {
+      "name": "mp_d15e9e8d",
+      "value": "Unbind and restore automatic matching"
     },
     {
       "name": "mp_d171944c",
@@ -4735,6 +6615,10 @@
     {
       "name": "mp_d19e8611",
       "value": "Audio tracks"
+    },
+    {
+      "name": "mp_d1e72d99",
+      "value": "Transcode failed to load; switched back to original"
     },
     {
       "name": "mp_d1edda3e",
@@ -4765,6 +6649,10 @@
       "value": "Touch and hold for actions"
     },
     {
+      "name": "mp_d319af5a",
+      "value": "Playback queue"
+    },
+    {
       "name": "mp_d32927cc",
       "value": "Invalid file link"
     },
@@ -4773,12 +6661,24 @@
       "value": "Some settings aren’t supported yet. Saving is disabled."
     },
     {
+      "name": "mp_d3715245",
+      "value": "Works with all playback engines, external styled subtitles and live danmaku"
+    },
+    {
       "name": "mp_d39a51b8",
       "value": "Crime"
     },
     {
+      "name": "mp_d3a3095c",
+      "value": "Shape and navigation layout"
+    },
+    {
       "name": "mp_d3ab568b",
       "value": "Replace previous destination and reorganize"
+    },
+    {
+      "name": "mp_d3b5cac1",
+      "value": "Episode list"
     },
     {
       "name": "mp_d3d59c09",
@@ -4787,6 +6687,10 @@
     {
       "name": "mp_d3ee3a2b",
       "value": "Episode numbers"
+    },
+    {
+      "name": "mp_d3ef11fc",
+      "value": "Username and password"
     },
     {
       "name": "mp_d3fe9d44",
@@ -4809,6 +6713,10 @@
       "value": "Your sign-in status changed. Reopen notification settings."
     },
     {
+      "name": "mp_d4b6c162",
+      "value": "No downloaded torrent file records yet"
+    },
+    {
       "name": "mp_d4ca35d0",
       "value": "AI, Plugins & Automation"
     },
@@ -4825,12 +6733,20 @@
       "value": "Obsidian Rose"
     },
     {
+      "name": "mp_d5394585",
+      "value": "All years"
+    },
+    {
       "name": "mp_d53f301f",
       "value": "Full expression"
     },
     {
       "name": "mp_d552fc46",
       "value": "Couldn’t verify the save. Check the task and try again."
+    },
+    {
+      "name": "mp_d572cc89",
+      "value": "Add downloader"
     },
     {
       "name": "mp_d59f45e8",
@@ -4841,8 +6757,20 @@
       "value": "Waiting for the connection and page resources to finish loading."
     },
     {
+      "name": "mp_d5cf29ae",
+      "value": "Portrait"
+    },
+    {
       "name": "mp_d5d8edd1",
       "value": "Language"
+    },
+    {
+      "name": "mp_d60537c0",
+      "value": "Subscribed"
+    },
+    {
+      "name": "mp_d626470d",
+      "value": "Background opacity"
     },
     {
       "name": "mp_d62baf64",
@@ -4853,12 +6781,20 @@
       "value": "A new folder will be created in %s."
     },
     {
+      "name": "mp_d6639620",
+      "value": "Loading rule groups…"
+    },
+    {
       "name": "mp_d67ab5bc",
       "value": "Delete the original download and keep the library file"
     },
     {
       "name": "mp_d6887f43",
       "value": "%s used"
+    },
+    {
+      "name": "mp_d6cc30dc",
+      "value": "Force refresh"
     },
     {
       "name": "mp_d7094a5a",
@@ -4879,6 +6815,10 @@
     {
       "name": "mp_d7c266f9",
       "value": "Identified"
+    },
+    {
+      "name": "mp_d7d7ce79",
+      "value": "Configure"
     },
     {
       "name": "mp_d806ebc1",
@@ -4909,8 +6849,16 @@
       "value": "Could not load storage options. Close and try again."
     },
     {
+      "name": "mp_d91aaa3c",
+      "value": "Couldn't load person details right now"
+    },
+    {
       "name": "mp_d91f9f56",
       "value": "Too many items selected"
+    },
+    {
+      "name": "mp_d93802e9",
+      "value": "More plugin actions"
     },
     {
       "name": "mp_d949ea44",
@@ -4923,6 +6871,14 @@
     {
       "name": "mp_d96ad3a8",
       "value": "Subfolders by category"
+    },
+    {
+      "name": "mp_d9851ada",
+      "value": "Back to cover view"
+    },
+    {
+      "name": "mp_d989e551",
+      "value": "Disable"
     },
     {
       "name": "mp_d996d7ab",
@@ -5153,6 +7109,14 @@
       "value": "Enable notifications in system settings"
     },
     {
+      "name": "mp_daff0cf9",
+      "value": "Expressive theme palette"
+    },
+    {
+      "name": "mp_db099c15",
+      "value": "Add media server"
+    },
+    {
       "name": "mp_db1dab7b",
       "value": "Leave blank for default"
     },
@@ -5173,6 +7137,10 @@
       "value": "Download limit"
     },
     {
+      "name": "mp_dbb525d7",
+      "value": "Confirm delete subscription"
+    },
+    {
       "name": "mp_dbb69929",
       "value": "Identifying files…"
     },
@@ -5181,8 +7149,16 @@
       "value": "Couldn’t load storage locations. Pull to refresh."
     },
     {
+      "name": "mp_dc09ab8b",
+      "value": "Failed to load · Tap to retry"
+    },
+    {
       "name": "mp_dc366956",
       "value": "Failed"
+    },
+    {
+      "name": "mp_dcb7b5e8",
+      "value": "Long-press to edit the widget and choose an enabled plugin card to pin"
     },
     {
       "name": "mp_dcc20da0",
@@ -5201,12 +7177,20 @@
       "value": "Unable to update saved servers. Try again."
     },
     {
+      "name": "mp_dd6daeb6",
+      "value": "Blu-ray and chapter info"
+    },
+    {
       "name": "mp_dd8303f2",
       "value": "Actions menu"
     },
     {
       "name": "mp_dd9f6606",
       "value": "Suggested name applied: %s"
+    },
+    {
+      "name": "mp_ddc10059",
+      "value": "System hardware decoding: power-efficient, instant start, full picture-in-picture support"
     },
     {
       "name": "mp_ddc722f7",
@@ -5221,8 +7205,16 @@
       "value": "The session or server changed. Close and reopen settings to continue."
     },
     {
+      "name": "mp_ddfad028",
+      "value": "Embedded lyrics (plain text, no timing)"
+    },
+    {
       "name": "mp_de0ce7ec",
       "value": "Settings for this download client are read-only. Update the app or server and try again."
+    },
+    {
+      "name": "mp_de61aa8e",
+      "value": "Preview"
     },
     {
       "name": "mp_de82a284",
@@ -5237,12 +7229,28 @@
       "value": "Identify and rename video, audio, and subtitle files using the current naming rules."
     },
     {
+      "name": "mp_df7fa645",
+      "value": "Search site resources"
+    },
+    {
+      "name": "mp_dfa3fb2f",
+      "value": "Back to subtitle list"
+    },
+    {
+      "name": "mp_dfd99945",
+      "value": "More options"
+    },
+    {
       "name": "mp_dns_daec2d0d",
       "value": "Unable to resolve the server address. Check the hostname and DNS settings."
     },
     {
       "name": "mp_e0498999",
       "value": "Copy source path"
+    },
+    {
+      "name": "mp_e04bb564",
+      "value": "Loading more…"
     },
     {
       "name": "mp_e0508b9a",
@@ -5261,6 +7269,14 @@
       "value": "Cancel authorization"
     },
     {
+      "name": "mp_e0c29eae",
+      "value": "Copy path"
+    },
+    {
+      "name": "mp_e0ce99ef",
+      "value": "Installing…"
+    },
+    {
       "name": "mp_e10994d9",
       "value": "Unable to verify the passkey. Try again."
     },
@@ -5273,8 +7289,16 @@
       "value": "All tasks"
     },
     {
+      "name": "mp_e1311a72",
+      "value": "Play in external player"
+    },
+    {
       "name": "mp_e16e03cb",
       "value": "Passkey name"
+    },
+    {
+      "name": "mp_e16ea065",
+      "value": "Overwrite all"
     },
     {
       "name": "mp_e188ebca",
@@ -5289,6 +7313,10 @@
       "value": "Automatic crawler"
     },
     {
+      "name": "mp_e1c9902d",
+      "value": "View artist details"
+    },
+    {
       "name": "mp_e1dd68f5",
       "value": "Smart recognition failed: %s"
     },
@@ -5297,8 +7325,20 @@
       "value": "Floating assistant off"
     },
     {
+      "name": "mp_e225ac18",
+      "value": "Specify episode group"
+    },
+    {
+      "name": "mp_e2504bd0",
+      "value": "When video goes to the background, automatically continue in the system mini window"
+    },
+    {
       "name": "mp_e27c25f0",
       "value": "See all %s"
+    },
+    {
+      "name": "mp_e29d895f",
+      "value": "Browse the full disc menu"
     },
     {
       "name": "mp_e2a97512",
@@ -5309,8 +7349,16 @@
       "value": "Retry"
     },
     {
+      "name": "mp_e31ef097",
+      "value": "Episodes"
+    },
+    {
       "name": "mp_e3526937",
       "value": "Weekday"
+    },
+    {
+      "name": "mp_e37c64ba",
+      "value": "Couldn't load the music chart right now"
     },
     {
       "name": "mp_e396d3e8",
@@ -5329,12 +7377,28 @@
       "value": "Could not load. Tap to retry."
     },
     {
+      "name": "mp_e40e9f5e",
+      "value": "This plugin has no output log records yet."
+    },
+    {
+      "name": "mp_e41ce24c",
+      "value": "Request timeout"
+    },
+    {
       "name": "mp_e41d3674",
       "value": "Fill"
     },
     {
+      "name": "mp_e434cfd9",
+      "value": "Stop and close"
+    },
+    {
       "name": "mp_e46c3100",
       "value": "Search media"
+    },
+    {
+      "name": "mp_e470684b",
+      "value": "Currently bound manually"
     },
     {
       "name": "mp_e487d5ce",
@@ -5357,6 +7421,10 @@
       "value": "Permanently remove the record, source and library files"
     },
     {
+      "name": "mp_e54d3bce",
+      "value": "Chapters"
+    },
+    {
       "name": "mp_e56477bb",
       "value": "An update is available in AppGallery"
     },
@@ -5369,8 +7437,20 @@
       "value": "The authentication response is unsupported. Update the instance or check the server, then retry."
     },
     {
+      "name": "mp_e60a0762",
+      "value": "Searching the danmaku library…"
+    },
+    {
       "name": "mp_e63a92c5",
       "value": "Poster"
+    },
+    {
+      "name": "mp_e6920d35",
+      "value": "Recommended matches"
+    },
+    {
+      "name": "mp_e6a518a6",
+      "value": "Tap to open plugin"
     },
     {
       "name": "mp_e6c08b10",
@@ -5387,6 +7467,10 @@
     {
       "name": "mp_e712045a",
       "value": "Soap"
+    },
+    {
+      "name": "mp_e71dadae",
+      "value": "Move font up"
     },
     {
       "name": "mp_e749788b",
@@ -5417,8 +7501,20 @@
       "value": "Local"
     },
     {
+      "name": "mp_e86c7cc3",
+      "value": "What's new"
+    },
+    {
+      "name": "mp_e8c7918e",
+      "value": "Fill in missing"
+    },
+    {
       "name": "mp_e8e8a869",
       "value": "Horror"
+    },
+    {
+      "name": "mp_e8fa515a",
+      "value": "Previous track"
     },
     {
       "name": "mp_e9111376",
@@ -5427,6 +7523,10 @@
     {
       "name": "mp_e91365cf",
       "value": "Free"
+    },
+    {
+      "name": "mp_e915080b",
+      "value": "Subscription file details"
     },
     {
       "name": "mp_e921821c",
@@ -5441,8 +7541,16 @@
       "value": "Unable to remove saved credentials. Try again."
     },
     {
+      "name": "mp_e9492d44",
+      "value": "Authentication method"
+    },
+    {
       "name": "mp_e9663b94",
       "value": "Roles"
+    },
+    {
+      "name": "mp_e97d637a",
+      "value": "Warn before playing on mobile data"
     },
     {
       "name": "mp_e97e9cef",
@@ -5481,6 +7589,14 @@
       "value": "The page has not finished restoring. Reopen it. Unconfirmed actions will not be retried automatically."
     },
     {
+      "name": "mp_ea792a46",
+      "value": "Picture-in-picture auto-continue"
+    },
+    {
+      "name": "mp_ea7d2b48",
+      "value": "Turn off danmaku"
+    },
+    {
       "name": "mp_ea8443d8",
       "value": "Unpair this installation and paired web pages"
     },
@@ -5501,12 +7617,20 @@
       "value": "Installed"
     },
     {
+      "name": "mp_eb910601",
+      "value": "Generate expressive theme colors from the system wallpaper"
+    },
+    {
       "name": "mp_ebae0ec4",
       "value": "The messages below haven't been confirmed as saved"
     },
     {
       "name": "mp_ebf0f69d",
       "value": "Video Surface"
+    },
+    {
+      "name": "mp_ec2ca283",
+      "value": "Enter category manually…"
     },
     {
       "name": "mp_ec37c5dd",
@@ -5519,6 +7643,22 @@
     {
       "name": "mp_ec86bf74",
       "value": "Recently added"
+    },
+    {
+      "name": "mp_ec99551e",
+      "value": "Couldn't read media details"
+    },
+    {
+      "name": "mp_ec9e1681",
+      "value": "Download and library organizing folders"
+    },
+    {
+      "name": "mp_eca2a518",
+      "value": "Shuffle"
+    },
+    {
+      "name": "mp_ecaada72",
+      "value": "Couldn't load subscription-related files right now"
     },
     {
       "name": "mp_ecc9c7bb",
@@ -5537,6 +7677,10 @@
       "value": "Strict matching"
     },
     {
+      "name": "mp_ed16460f",
+      "value": "No file coverage records yet"
+    },
+    {
       "name": "mp_ed340e9b",
       "value": "This account is inactive. Please contact an administrator."
     },
@@ -5547,6 +7691,10 @@
     {
       "name": "mp_ed5e4c3e",
       "value": "Search “%s”"
+    },
+    {
+      "name": "mp_ed82d62b",
+      "value": "Delete media server"
     },
     {
       "name": "mp_ed8d91c1",
@@ -5593,6 +7741,10 @@
       "value": "Server Channels"
     },
     {
+      "name": "mp_eeb85f4f",
+      "value": "All genres"
+    },
+    {
       "name": "mp_eecd16ee",
       "value": "Playlist %s"
     },
@@ -5609,6 +7761,10 @@
       "value": "Administrator"
     },
     {
+      "name": "mp_efa570f8",
+      "value": "View plugin logs"
+    },
+    {
       "name": "mp_efd4d978",
       "value": "Could not use this subscription. It may already exist, or the network may be unavailable."
     },
@@ -5617,8 +7773,28 @@
       "value": "Download status"
     },
     {
+      "name": "mp_emby_ff389972",
+      "value": "No new Emby playback session; keeping current quality"
+    },
+    {
+      "name": "mp_emby_hls_d6cf2d9b",
+      "value": "Emby transcode · HLS"
+    },
+    {
       "name": "mp_emby_jellyfin_plex_377a4835",
       "value": "Bind your media server account to sync live Now Playing status and accurate progress to Emby, Jellyfin, and Plex."
+    },
+    {
+      "name": "mp_emby_jellyfin_plex_4dbb4a29",
+      "value": "After binding your Emby, Jellyfin or Plex account, playback progress appears live on the media server Now Playing dashboard. Your password is only used once to obtain an encrypted token and is never stored locally."
+    },
+    {
+      "name": "mp_emby_jellyfin_plex_9340aead",
+      "value": "No media servers yet. Tap + at top right to add Emby, Jellyfin, Plex, fnOS or similar services."
+    },
+    {
+      "name": "mp_emby_jellyfin_plex_c541dec6",
+      "value": "After binding your Emby, Jellyfin or Plex account, playback progress appears live on the media server Now Playing dashboard. Your password is only used once to obtain a token and is never stored locally."
     },
     {
       "name": "mp_emby_jellyfin_plex_e2951fb0",
@@ -5641,6 +7817,10 @@
       "value": "e.g. {ep} (optional)"
     },
     {
+      "name": "mp_f011ec04",
+      "value": "HarmonyOS theme palette"
+    },
+    {
       "name": "mp_f036bced",
       "value": "Destination path"
     },
@@ -5653,8 +7833,20 @@
       "value": "Connected. No shares were listed for this account. Enter a share name."
     },
     {
+      "name": "mp_f054ad7a",
+      "value": "Choose Bluetooth headphones, a wireless speaker or system media output"
+    },
+    {
+      "name": "mp_f06629f4",
+      "value": "By default, text stays high-contrast and readable with the dark/light theme (dark gray on light, soft white on dark)."
+    },
+    {
       "name": "mp_f0739f4f",
       "value": "This instance requires a client certificate. Sign in with a browser."
+    },
+    {
+      "name": "mp_f07948e5",
+      "value": "Search movies & TV, library, people or music"
     },
     {
       "name": "mp_f082afa3",
@@ -5663,6 +7855,14 @@
     {
       "name": "mp_f1145038",
       "value": "Queue on the server and return immediately"
+    },
+    {
+      "name": "mp_f1147858",
+      "value": "No downloader configured. Tap Add at top right."
+    },
+    {
+      "name": "mp_f1163bae",
+      "value": "Site scope"
     },
     {
       "name": "mp_f12849f1",
@@ -5675,6 +7875,10 @@
     {
       "name": "mp_f1aff11d",
       "value": "Community Hub"
+    },
+    {
+      "name": "mp_f1ece4e3",
+      "value": "Enable sources or drag to reorder them"
     },
     {
       "name": "mp_f1f14f8c",
@@ -5713,8 +7917,20 @@
       "value": "The category is invalid or not unique. Please select again"
     },
     {
+      "name": "mp_f33be3f7",
+      "value": "Downloader type"
+    },
+    {
       "name": "mp_f3543ee2",
       "value": "Match by path order"
+    },
+    {
+      "name": "mp_f368b4f2",
+      "value": "Waiting for picture"
+    },
+    {
+      "name": "mp_f382ee7c",
+      "value": "No per-track details yet. Tap Play or Subscribe above."
     },
     {
       "name": "mp_f3931487",
@@ -5753,6 +7969,10 @@
       "value": "Sites"
     },
     {
+      "name": "mp_f435166a",
+      "value": "This window cannot change orientation"
+    },
+    {
       "name": "mp_f4513001",
       "value": "%s · Up to date"
     },
@@ -5769,6 +7989,14 @@
       "value": "Standard"
     },
     {
+      "name": "mp_f4dbf6d7",
+      "value": "Top light glow"
+    },
+    {
+      "name": "mp_f4ec6ca0",
+      "value": "Approve / enable"
+    },
+    {
       "name": "mp_f526c899",
       "value": "Confirm"
     },
@@ -5781,12 +8009,28 @@
       "value": "Unknown artist"
     },
     {
+      "name": "mp_f5970b35",
+      "value": "Subscribe to this season"
+    },
+    {
+      "name": "mp_f598157f",
+      "value": "Toggle landscape/portrait"
+    },
+    {
+      "name": "mp_f5e307db",
+      "value": "Adjust the author, tag or repository filters; the search keyword keeps applying on top."
+    },
+    {
       "name": "mp_f5f4160a",
       "value": "Home Screen Widgets"
     },
     {
       "name": "mp_f60cb7b6",
       "value": "Show password"
+    },
+    {
+      "name": "mp_f61c84d9",
+      "value": "Cache lifetime"
     },
     {
       "name": "mp_f625997d",
@@ -5797,12 +8041,20 @@
       "value": "Background sync"
     },
     {
+      "name": "mp_f65d2f85",
+      "value": "Delete this downloader"
+    },
+    {
       "name": "mp_f67c9a79",
       "value": "%s, selected"
     },
     {
       "name": "mp_f6d211c8",
       "value": "Resume command sent."
+    },
+    {
+      "name": "mp_f6f6d113",
+      "value": "Not specified (default season/episodes)"
     },
     {
       "name": "mp_f7465fdc",
@@ -5813,12 +8065,20 @@
       "value": "Widgets"
     },
     {
+      "name": "mp_f7578004",
+      "value": "Toggle full-screen lyrics"
+    },
+    {
       "name": "mp_f79b3cea",
       "value": "Sites & Rules"
     },
     {
       "name": "mp_f7b2a6ee",
       "value": "configured"
+    },
+    {
+      "name": "mp_f7cef9cf",
+      "value": "This plugin has no output log records yet"
     },
     {
       "name": "mp_f7e92045",
@@ -5833,6 +8093,10 @@
       "value": "Media type"
     },
     {
+      "name": "mp_f836388a",
+      "value": "Filter subscribed titles…"
+    },
+    {
       "name": "mp_f84589c8",
       "value": "Some sign-in information could not be saved securely. You may need to enter it again next time."
     },
@@ -5845,12 +8109,24 @@
       "value": "Reuse count"
     },
     {
+      "name": "mp_f86a551e",
+      "value": "After a subscription triggers downloads or library organizing, related files will be shown here by episode."
+    },
+    {
+      "name": "mp_f872cec5",
+      "value": "Custom category"
+    },
+    {
       "name": "mp_f87d24fe",
       "value": "No content to show yet"
     },
     {
       "name": "mp_f898a624",
       "value": "Task settings"
+    },
+    {
+      "name": "mp_f8a910d6",
+      "value": "Sequential download"
     },
     {
       "name": "mp_f8d2d907",
@@ -5873,8 +8149,16 @@
       "value": "Top Fixed"
     },
     {
+      "name": "mp_f95aacf3",
+      "value": "Live preview"
+    },
+    {
       "name": "mp_f99b01ef",
       "value": "Execution options"
+    },
+    {
+      "name": "mp_f9b8dfc6",
+      "value": "Subtitle timing offset"
     },
     {
       "name": "mp_f9e28a4f",
@@ -5929,8 +8213,16 @@
       "value": "Main navigation"
     },
     {
+      "name": "mp_fb283ada",
+      "value": "Play from start"
+    },
+    {
       "name": "mp_fb725db7",
       "value": "Update available"
+    },
+    {
+      "name": "mp_fb7d3283",
+      "value": "Media server type"
     },
     {
       "name": "mp_fb970295",
@@ -5943,6 +8235,10 @@
     {
       "name": "mp_fbc9e2d0",
       "value": "Unknown task"
+    },
+    {
+      "name": "mp_fbe5c9f7",
+      "value": "No related file records match the filters"
     },
     {
       "name": "mp_fc2d686b",
@@ -6049,8 +8345,16 @@
       "value": "Video"
     },
     {
+      "name": "mp_fe895487",
+      "value": "No channel-authorized members in this category yet"
+    },
+    {
       "name": "mp_fea82dd2",
       "value": "Clear expression"
+    },
+    {
+      "name": "mp_febd151a",
+      "value": "Switch to Bluetooth headphones, a Huawei speaker or a playback-center audio device"
     },
     {
       "name": "mp_fecb8b70",
@@ -6065,6 +8369,10 @@
       "value": "Keep already organized files as they are"
     },
     {
+      "name": "mp_ff310944",
+      "value": "Show more rule options when subscribing"
+    },
+    {
       "name": "mp_ff5acbda",
       "value": "The action failed. Try again."
     },
@@ -6075,6 +8383,10 @@
     {
       "name": "mp_ff8cad73",
       "value": "Incorrect username, password or verification code."
+    },
+    {
+      "name": "mp_ff9435a1",
+      "value": "Keep at least one Explore source enabled. Changes sync to the Explore tab as soon as you save."
     },
     {
       "name": "mp_ffbc3e9f",
@@ -6129,8 +8441,24 @@
       "value": "The GitHub IPA requires a valid certificate and provisioning profile before installation."
     },
     {
+      "name": "mp_global_9679a0c3",
+      "value": "One per line: blocked word, or replaced word => replacement, or a lone @global line to include global words"
+    },
+    {
       "name": "mp_harmonyos_6_0_d857c546",
       "value": "This device OS does not support native passkeys (requires HarmonyOS 6.0 or later)."
+    },
+    {
+      "name": "mp_harmonyos_7_06243579",
+      "value": "HarmonyOS 7 dynamic light material"
+    },
+    {
+      "name": "mp_harmonyos_api_18_f3c63f33",
+      "value": "Switching quality requires HarmonyOS API 18 or later"
+    },
+    {
+      "name": "mp_hdr_bf4a905b",
+      "value": "HDR depth"
     },
     {
       "name": "mp_http_https_5ce090ea",
@@ -6177,6 +8505,10 @@
       "value": "Trust self-signed HTTPS certificates"
     },
     {
+      "name": "mp_https_edd3372b",
+      "value": "Verify HTTPS certificate"
+    },
+    {
       "name": "mp_https_f56d307b",
       "value": "Supports HTTPS, local networks, and deployment subpaths."
     },
@@ -6221,12 +8553,28 @@
       "value": "Enter media ID manually"
     },
     {
+      "name": "mp_id_bedbbfe7",
+      "value": "Enter episode group ID manually…"
+    },
+    {
       "name": "mp_ignore_duration_ebb4c43b",
       "value": "Ignore duration"
     },
     {
+      "name": "mp_ijk_avplayer_ijk_283fcdd0",
+      "value": "Only the IJK enhanced engine supports software video decoding. AVPlayer is currently fixed; switch to Auto or the IJK enhanced engine."
+    },
+    {
       "name": "mp_ijk_dda147c6",
       "value": "IJK Enhanced"
+    },
+    {
+      "name": "mp_ijk_ffmpeg_37349b17",
+      "value": "IJK enhanced engine (FFmpeg)"
+    },
+    {
+      "name": "mp_imdb_id_9ff3ebee",
+      "value": "Search precisely by IMDb ID"
     },
     {
       "name": "mp_ipv6_local_ec409aad",
@@ -6281,8 +8629,16 @@
       "value": "Minimum file size (MiB)"
     },
     {
+      "name": "mp_miracast_739f0b92",
+      "value": "System wireless display (Miracast)"
+    },
+    {
       "name": "mp_mkv_d2679df8",
       "value": "Use system native engine for fast, power-efficient standard playback; switch automatically to enhanced engine for MKV, surround audio, or rich subtitles"
+    },
+    {
+      "name": "mp_mkv_ts_flv_dts_truehd_ac_0c90beb9",
+      "value": "Adds MKV / TS / FLV, DTS / TrueHD / AC3 / EAC3 and software decoding"
     },
     {
       "name": "mp_moviepilot_00c24418",
@@ -6293,8 +8649,16 @@
       "value": "MoviePilot will notify you when the task is complete."
     },
     {
+      "name": "mp_moviepilot_0b617a30",
+      "value": "Preparing MoviePilot…"
+    },
+    {
       "name": "mp_moviepilot_0d734971",
       "value": "The notification server returned no account identity. Update the MoviePilot backend and retry."
+    },
+    {
+      "name": "mp_moviepilot_129649ab",
+      "value": "MoviePilot file path"
     },
     {
       "name": "mp_moviepilot_1313e380",
@@ -6307,6 +8671,10 @@
     {
       "name": "mp_moviepilot_19ecc094",
       "value": "This server version does not support native passkeys. Upgrade MoviePilot to the latest version."
+    },
+    {
+      "name": "mp_moviepilot_25c7c51e",
+      "value": "Tap to open MoviePilot"
     },
     {
       "name": "mp_moviepilot_44bc8971",
@@ -6335,6 +8703,10 @@
     {
       "name": "mp_moviepilot_6b736b19",
       "value": "MoviePilot instance settings"
+    },
+    {
+      "name": "mp_moviepilot_7bfb64f1",
+      "value": "Connect and sign in to the MoviePilot service first; you will be taken to the target page after sign-in."
     },
     {
       "name": "mp_moviepilot_87d8dff1",
@@ -6369,6 +8741,10 @@
       "value": "Update MoviePilot and enable its AppPush channel."
     },
     {
+      "name": "mp_moviepilot_b841a4be",
+      "value": "The current storage or server version does not support online streaming playback. Upgrade the MoviePilot server or check the storage configuration."
+    },
+    {
       "name": "mp_moviepilot_c99aa416",
       "value": "Let the main MoviePilot widget refresh this account’s data when the app is closed."
     },
@@ -6383,6 +8759,14 @@
     {
       "name": "mp_moviepilot_d84ce510",
       "value": "MoviePilot server"
+    },
+    {
+      "name": "mp_moviepilot_dandanplay_91da6467",
+      "value": "Admins only. MoviePilot has no built-in danmaku API; enter your self-hosted or authorized DandanPlay-compatible danmaku service address."
+    },
+    {
+      "name": "mp_moviepilot_df28cc90",
+      "value": "Could not recognize this MoviePilot link path. Check the link format."
     },
     {
       "name": "mp_moviepilot_e7f15286",
@@ -6429,6 +8813,10 @@
       "value": "Removed NAS “%s”"
     },
     {
+      "name": "mp_nas_98303bf9",
+      "value": "NAS internal API"
+    },
+    {
       "name": "mp_nas_a32198c1",
       "value": "The NAS configuration was removed. Add it again."
     },
@@ -6465,6 +8853,14 @@
       "value": "Enter the NAS address (local IP or device name)"
     },
     {
+      "name": "mp_nfo_065eaa72",
+      "value": "Data source preferred when generating local NFO and poster/backdrop images:"
+    },
+    {
+      "name": "mp_oled_39f7cba9",
+      "value": "OLED pure black mode"
+    },
+    {
       "name": "mp_oled_b5cccaba",
       "value": "OLED black"
     },
@@ -6487,6 +8883,10 @@
     {
       "name": "mp_part_9e3bfe69",
       "value": "Specify PART segment"
+    },
+    {
+      "name": "mp_play_api_32323a11",
+      "value": "Admins configure a custom dandanplay-compatible API, authentication and server-side danmaku cache"
     },
     {
       "name": "mp_play_api_972d0fcb",
@@ -6515,6 +8915,10 @@
     {
       "name": "mp_qbittorrent_84ec263f",
       "value": "qBittorrent only"
+    },
+    {
+      "name": "mp_qbittorrent_transmission_81c757e8",
+      "value": "No downloaders yet. Tap + at top right to add qBittorrent or Transmission."
     },
     {
       "name": "mp_rclone_9d688bf0",
@@ -6573,6 +8977,10 @@
       "value": "Some subtitles could not be read. Select SRT, ASS, SSA or VTT files."
     },
     {
+      "name": "mp_ssl_a0ddb0d2",
+      "value": "Verify SSL certificate"
+    },
+    {
       "name": "mp_strict_b8e2c049",
       "value": "Strict matching"
     },
@@ -6587,6 +8995,22 @@
     {
       "name": "mp_strm_895f2616",
       "value": "STRM Direct"
+    },
+    {
+      "name": "mp_strm_cfda32c4",
+      "value": "STRM direct-link playback"
+    },
+    {
+      "name": "mp_strm_http_https_8b05db36",
+      "value": "Could not parse a valid HTTP/HTTPS playback link from the STRM file."
+    },
+    {
+      "name": "mp_strm_http_s_973531c1",
+      "value": "When on, .strm entries connect directly to the source HTTP(S) link, falling back to the proxy if unreachable"
+    },
+    {
+      "name": "mp_telegram_moviepilot_5_cb7dc9a8",
+      "value": "Send the full binding command in a private chat with the bot (Telegram, WeCom, etc.) to securely link your channel identity to this MoviePilot account. Do not send it to a group chat; valid for 5 minutes."
     },
     {
       "name": "mp_themoviedb_57342832",
@@ -6779,6 +9203,10 @@
     {
       "name": "mp_workmanager_c578a828",
       "value": "WorkManager syncs messages periodically in the background."
+    },
+    {
+      "name": "mp_x_plex_token_70c2bbd2",
+      "value": "Paste X-Plex-Token"
     },
     {
       "name": "mp_z_a_8c610007",

@@ -222,7 +222,7 @@ struct NativeSubscribeEditorSheet: View {
             } else if loadFailed && loaded == nil {
               CinematicPanel {
                 VStack(alignment: .leading, spacing: 10) {
-                  Label("暂时无法读取订阅规则", systemImage: "exclamationmark.triangle")
+                  Label(L10n.text("暂时无法读取订阅规则"), systemImage: "exclamationmark.triangle")
                     .font(.headline)
                   Button(L10n.text("重试")) { Task { await load() } }
                     .frame(minHeight: 44)
@@ -286,8 +286,8 @@ struct NativeSubscribeEditorSheet: View {
         }
       }
       .alert(L10n.text("取消订阅"), isPresented: $showsDeleteConfirm) {
-        Button("确认取消订阅", role: .destructive) { Task { await deleteSubscribe() } }
-        Button("保留", role: .cancel) {}
+        Button(L10n.text("确认取消订阅"), role: .destructive) { Task { await deleteSubscribe() } }
+        Button(L10n.text("保留"), role: .cancel) {}
       } message: {
         if case .subscribe(_, let subTitle) = mode {
           Text("确认取消并删除「\(subTitle)」的订阅吗？")
@@ -397,7 +397,7 @@ struct NativeSubscribeEditorSheet: View {
       }
       .buttonStyle(.plain)
       .disabled(isDeleting)
-      .accessibilityLabel("删除此订阅")
+      .accessibilityLabel(L10n.text("删除此订阅"))
       .accessibilityIdentifier("native-subscribe-editor-delete")
     }
   }
@@ -538,9 +538,9 @@ struct NativeSubscribeEditorSheet: View {
           draft.searchInterval = nil
         } label: {
           if draft.intervalText == nil {
-            Label("跟随系统设置", systemImage: "checkmark")
+            Label(L10n.text("跟随系统设置"), systemImage: "checkmark")
           } else {
-            Text("跟随系统设置")
+            Text(L10n.text("跟随系统设置"))
           }
         }
         Divider()
@@ -556,7 +556,7 @@ struct NativeSubscribeEditorSheet: View {
           }
         }
         if draft.intervalText == nil {
-          Button("自定义小时数…") {
+          Button(L10n.text("自定义小时数…")) {
             draft.searchInterval = 24
           }
         }
@@ -573,9 +573,9 @@ struct NativeSubscribeEditorSheet: View {
         CinematicFormDivider()
         HStack(spacing: 8) {
           VStack(alignment: .leading, spacing: 2) {
-            Text("搜索间隔（小时）").font(.body).foregroundStyle(.primary)
+            Text(L10n.text("搜索间隔（小时）")).font(.body).foregroundStyle(.primary)
             if !isSearchIntervalValid {
-              Text("请输入 1–8760 的整数小时")
+              Text(L10n.text("请输入 1–8760 的整数小时"))
                 .font(.caption2)
                 .foregroundStyle(NativeTheme.danger)
             }
@@ -611,9 +611,9 @@ struct NativeSubscribeEditorSheet: View {
           draft.downloader = ""
         } label: {
           if draft.downloader.isEmpty {
-            Label("默认", systemImage: "checkmark")
+            Label(L10n.text("默认"), systemImage: "checkmark")
           } else {
-            Text("默认")
+            Text(L10n.text("默认"))
           }
         }
         ForEach(downloaders, id: \.self) { client in
@@ -642,9 +642,9 @@ struct NativeSubscribeEditorSheet: View {
             draft.savePath = ""
           } label: {
             if draft.savePath.isEmpty {
-              Label("跟随系统下载目录", systemImage: "checkmark")
+              Label(L10n.text("跟随系统下载目录"), systemImage: "checkmark")
             } else {
-              Text("跟随系统下载目录")
+              Text(L10n.text("跟随系统下载目录"))
             }
           }
           if !uniqueSavePathSuggestions.isEmpty {
@@ -665,7 +665,7 @@ struct NativeSubscribeEditorSheet: View {
           Button {
             openCustomPrompt(.savePath, initial: draft.savePath)
           } label: {
-            Label("手动输入路径…", systemImage: "pencil")
+            Label(L10n.text("手动输入路径…"), systemImage: "pencil")
           }
         } label: {
           HStack(spacing: 10) {
@@ -739,9 +739,9 @@ struct NativeSubscribeEditorSheet: View {
           draft.episodeGroup = ""
         } label: {
           if draft.episodeGroup.isEmpty {
-            Label("不指定（默认季集）", systemImage: "checkmark")
+            Label(L10n.text("不指定（默认季集）"), systemImage: "checkmark")
           } else {
-            Text("不指定（默认季集）")
+            Text(L10n.text("不指定（默认季集）"))
           }
         }
         if !episodeGroups.isEmpty {
@@ -763,12 +763,12 @@ struct NativeSubscribeEditorSheet: View {
         Button {
           openCustomPrompt(.episodeGroup, initial: draft.episodeGroup)
         } label: {
-          Label("手动填写剧集组 ID…", systemImage: "pencil")
+          Label(L10n.text("手动填写剧集组 ID…"), systemImage: "pencil")
         }
       } label: {
         let matchedName = episodeGroups.first(where: { $0.id == draft.episodeGroup })?.name
         HStack(spacing: 10) {
-          Text("指定剧集组").font(.body).foregroundStyle(.primary)
+          Text(L10n.text("指定剧集组")).font(.body).foregroundStyle(.primary)
           Spacer(minLength: 8)
           Text(draft.episodeGroup.isEmpty ? "不指定" : (matchedName ?? draft.episodeGroup))
             .font(
@@ -802,9 +802,9 @@ struct NativeSubscribeEditorSheet: View {
         draft.season = nil
       } label: {
         if draft.season == nil {
-          Label("默认（不覆盖）", systemImage: "checkmark")
+          Label(L10n.text("默认（不覆盖）"), systemImage: "checkmark")
         } else {
-          Text("默认（不覆盖）")
+          Text(L10n.text("默认（不覆盖）"))
         }
       }
       Divider()
@@ -812,9 +812,9 @@ struct NativeSubscribeEditorSheet: View {
         draft.season = 0
       } label: {
         if draft.season == 0 {
-          Label("第 0 季（特别篇 / Specials）", systemImage: "checkmark")
+          Label(L10n.text("第 0 季（特别篇 / Specials）"), systemImage: "checkmark")
         } else {
-          Text("第 0 季（特别篇 / Specials）")
+          Text(L10n.text("第 0 季（特别篇 / Specials）"))
         }
       }
       ForEach(1...30, id: \.self) { s in
@@ -832,7 +832,7 @@ struct NativeSubscribeEditorSheet: View {
       Button {
         openCustomPrompt(.season, initial: draft.season.map(String.init) ?? "")
       } label: {
-        Label("手动输入季号（0–100）…", systemImage: "number")
+        Label(L10n.text("手动输入季号（0–100）…"), systemImage: "number")
       }
     } label: {
       menuRowLabel(
@@ -873,11 +873,11 @@ struct NativeSubscribeEditorSheet: View {
           Button {
             openCustomPrompt(.mediaCategory, initial: draft.mediaCategory)
           } label: {
-            Label("手动输入类别…", systemImage: "pencil")
+            Label(L10n.text("手动输入类别…"), systemImage: "pencil")
           }
         } label: {
           HStack(spacing: 10) {
-            Text("自定义类别").font(.body).foregroundStyle(.primary)
+            Text(L10n.text("自定义类别")).font(.body).foregroundStyle(.primary)
             Spacer(minLength: 8)
             Text(draft.mediaCategory.isEmpty ? "自动识别" : draft.mediaCategory)
               .font(.subheadline)
@@ -897,9 +897,9 @@ struct NativeSubscribeEditorSheet: View {
           clearValueButton { draft.mediaCategory = "" }
         }
       } else {
-        Text("自定义类别").font(.body).foregroundStyle(.primary)
+        Text(L10n.text("自定义类别")).font(.body).foregroundStyle(.primary)
         Spacer(minLength: 8)
-        TextField("留空自动识别", text: $draft.mediaCategory)
+        TextField(L10n.text("留空自动识别"), text: $draft.mediaCategory)
           .textFieldStyle(.plain)
           .font(.subheadline)
           .foregroundStyle(.primary)
@@ -920,7 +920,7 @@ struct NativeSubscribeEditorSheet: View {
   private var customWordsRow: some View {
     VStack(alignment: .leading, spacing: 6) {
       HStack {
-        Text("自定义识别词")
+        Text(L10n.text("自定义识别词"))
           .font(.body)
           .foregroundStyle(.primary)
         Spacer()
@@ -928,8 +928,7 @@ struct NativeSubscribeEditorSheet: View {
           clearValueButton { draft.customWords = "" }
         }
       }
-      TextField(
-        "每行一条：屏蔽词、被替换词 => 替换词，或单独一行 @global 引入全局词",
+      TextField(L10n.text("每行一条：屏蔽词、被替换词 => 替换词，或单独一行 @global 引入全局词"),
         text: $draft.customWords,
         axis: .vertical
       )
@@ -1045,7 +1044,7 @@ struct NativeSubscribeEditorSheet: View {
       Button {
         openCustomPrompt(customTarget, initial: selection.wrappedValue)
       } label: {
-        Label("自定义正则…", systemImage: "pencil")
+        Label(L10n.text("自定义正则…"), systemImage: "pencil")
       }
     } label: {
       menuRowLabel(label, value: displayTitle)
@@ -1125,7 +1124,7 @@ struct NativeSubscribeEditorSheet: View {
       VStack(alignment: .leading, spacing: 2) {
         Text(label).font(.body).foregroundStyle(.primary)
         if !valid {
-          Text("请填写非负整数").font(.caption2).foregroundStyle(NativeTheme.danger)
+          Text(L10n.text("请填写非负整数")).font(.caption2).foregroundStyle(NativeTheme.danger)
         }
       }
       Spacer(minLength: 8)
@@ -1555,7 +1554,7 @@ private struct NativeSubSiteSelectorView: View {
         .padding(.horizontal, CinematicStyle.margin).padding(.vertical, 14)
       }
     }
-    .navigationTitle("订阅站点")
+    .navigationTitle(L10n.text("订阅站点"))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
     .toolbar {

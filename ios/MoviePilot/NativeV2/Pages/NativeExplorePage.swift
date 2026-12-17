@@ -520,7 +520,7 @@ struct NativeExplorePage: View {
         Image(systemName: "film.stack")
           .font(.largeTitle)
           .foregroundStyle(.primary.opacity(0.55))
-        Text("当前筛选条件下暂无片目").font(.headline)
+        Text(L10n.text("当前筛选条件下暂无片目")).font(.headline)
       }
       .frame(maxWidth: .infinity, minHeight: 160)
     }
@@ -531,7 +531,7 @@ struct NativeExplorePage: View {
   private var failureCard: some View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
-        Label("暂时无法载入探索结果", systemImage: "exclamationmark.triangle").font(.headline)
+        Label(L10n.text("暂时无法载入探索结果"), systemImage: "exclamationmark.triangle").font(.headline)
         Button(L10n.text("重试")) { reloadToken += 1 }
           .frame(minHeight: 44)
           .accessibilityIdentifier("native-explore-retry")
@@ -1229,11 +1229,11 @@ private struct NativeExploreSourcesSheet: View {
               items.move(fromOffsets: source, toOffset: destination)
             }
           } header: {
-            Text("开启或拖动调整探索来源顺序")
+            Text(L10n.text("开启或拖动调整探索来源顺序"))
               .font(.footnote)
               .foregroundStyle(.secondary)
           } footer: {
-            Text("至少保留一个开启的探索来源，保存后立即同步到探索栏。")
+            Text(L10n.text("至少保留一个开启的探索来源，保存后立即同步到探索栏。"))
               .font(.caption)
               .foregroundStyle(.secondary)
           }
@@ -1241,7 +1241,7 @@ private struct NativeExploreSourcesSheet: View {
         .scrollContentBackground(.hidden)
         .environment(\.editMode, $editMode)
       }
-      .navigationTitle("探索来源配置")
+      .navigationTitle(L10n.text("探索来源配置"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {

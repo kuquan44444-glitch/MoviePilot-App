@@ -815,7 +815,7 @@ fun AppearanceSettingsScreen(onBack: () -> Unit) {
         actions = {
             ExpressiveHeaderActionButton(
                 icon = Icons.Rounded.Refresh,
-                contentDescription = "恢复默认外观",
+                contentDescription = moviePilotText("恢复默认外观"),
                 onClick = { store.resetToDefaults() },
             )
         },
@@ -829,7 +829,7 @@ fun AppearanceSettingsScreen(onBack: () -> Unit) {
             // 1. 实时表现力预览舞台（可点击测试形变主钮与流动波浪进度条）
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("实时预览", color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
+                    Text(moviePilotText("实时预览"), color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -952,7 +952,7 @@ fun AppearanceSettingsScreen(onBack: () -> Unit) {
             // 2. 外观模式 + AMOLED 纯黑开关
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("显示模式", color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
+                    Text(moviePilotText("显示模式"), color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
                     val modes = listOf(
                         Triple(NativeAppearanceMode.Dark, "深色", Icons.Rounded.DarkMode),
                         Triple(NativeAppearanceMode.Light, "浅色", Icons.Rounded.LightMode),
@@ -973,7 +973,7 @@ fun AppearanceSettingsScreen(onBack: () -> Unit) {
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                    Text("AMOLED 纯黑模式", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                                    Text(moviePilotText("AMOLED 纯黑模式"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                                     Text(moviePilotText("深色画布切换纯黑 #000000，极致对比与省电"), color = colors.textMuted, fontSize = 12.sp)
                                 }
                                 Switch(
@@ -993,7 +993,7 @@ fun AppearanceSettingsScreen(onBack: () -> Unit) {
             // 3. 精选 Material 3 Expressive 主题色板（5 套高辨识度双色调色板，宽屏 3 列自适应）
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("表现力主题色板", color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
+                    Text(moviePilotText("表现力主题色板"), color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
                     ExpressivePalettes.all.chunked(paletteCols).forEach { row ->
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             row.forEach { preset ->
@@ -1073,7 +1073,7 @@ fun AppearanceSettingsScreen(onBack: () -> Unit) {
             // 4. 动态取色开关组（Material You 壁纸 + 播放封面自动着色）
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("动态配色引擎", color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
+                    Text(moviePilotText("动态配色引擎"), color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
                     CinematicPanel(padding = 0.dp) {
                         Column {
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -1089,7 +1089,7 @@ fun AppearanceSettingsScreen(onBack: () -> Unit) {
                                             Text(moviePilotText("Material You 壁纸取色"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                                             NativeAdaptiveBadge("Android 12+", tint = colors.accent)
                                         }
-                                        Text("跟随系统壁纸自动生成表现力主题色", color = colors.textMuted, fontSize = 12.sp)
+                                        Text(moviePilotText("跟随系统壁纸自动生成表现力主题色"), color = colors.textMuted, fontSize = 12.sp)
                                     }
                                     Switch(
                                         checked = store.dynamicColorEnabled,
@@ -1110,8 +1110,8 @@ fun AppearanceSettingsScreen(onBack: () -> Unit) {
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                    Text("播放封面动态取色", color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                                    Text("全屏播放与迷你条随封面自动着色", color = colors.textMuted, fontSize = 12.sp)
+                                    Text(moviePilotText("播放封面动态取色"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                                    Text(moviePilotText("全屏播放与迷你条随封面自动着色"), color = colors.textMuted, fontSize = 12.sp)
                                 }
                                 Switch(
                                     checked = store.albumArtDynamicColor,
@@ -1130,11 +1130,11 @@ fun AppearanceSettingsScreen(onBack: () -> Unit) {
             // 5. 界面形状与导航栏样式自定义
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("形状与导航布局", color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
+                    Text(moviePilotText("形状与导航布局"), color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
                     CinematicPanel(padding = 16.dp) {
                         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text("卡片圆角尺度", color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                                Text(moviePilotText("卡片圆角尺度"), color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                                 val cornerOptions = ExpressiveCornerStyle.entries
                                 NativeSegmentedControl(
                                     options = cornerOptions.map { it.title },
@@ -1144,7 +1144,7 @@ fun AppearanceSettingsScreen(onBack: () -> Unit) {
                             }
                             HorizontalDivider(color = colors.divider)
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text("底部导航栏形态", color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                                Text(moviePilotText("底部导航栏形态"), color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                                 val navOptions = ExpressiveNavBarStyle.entries
                                 NativeSegmentedControl(
                                     options = navOptions.map { it.title },
@@ -1411,7 +1411,7 @@ fun PluginsCenterScreen(
             ) {
                 if (options.isEmpty()) {
                     DropdownMenuItem(
-                        text = { Text("暂无可选项", color = colors.textMuted) },
+                        text = { Text(moviePilotText("暂无可选项"), color = colors.textMuted) },
                         enabled = false,
                         onClick = {},
                     )
@@ -1450,7 +1450,7 @@ fun PluginsCenterScreen(
             Box {
                 ExpressiveHeaderActionButton(
                     icon = Icons.Rounded.Tune,
-                    contentDescription = "插件排序",
+                    contentDescription = moviePilotText("插件排序"),
                     onClick = { showSortMenu = true },
                 )
                 DropdownMenu(
@@ -1493,7 +1493,7 @@ fun PluginsCenterScreen(
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Icon(Icons.Rounded.Search, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(18.dp))
                     Box(modifier = Modifier.weight(1f)) {
-                        if (searchQuery.isEmpty()) Text("搜索插件名称、作者或标签", color = colors.textMuted, fontSize = 14.sp)
+                        if (searchQuery.isEmpty()) Text(moviePilotText("搜索插件名称、作者或标签"), color = colors.textMuted, fontSize = 14.sp)
                         BasicTextField(
                             value = searchQuery,
                             onValueChange = { searchQuery = it },
@@ -1505,7 +1505,7 @@ fun PluginsCenterScreen(
                     }
                     if (searchQuery.isNotEmpty()) {
                         IconButton(onClick = { searchQuery = "" }, modifier = Modifier.size(22.dp)) {
-                            Icon(Icons.Rounded.Close, contentDescription = "清除", tint = colors.textMuted, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Rounded.Close, contentDescription = moviePilotText("清除"), tint = colors.textMuted, modifier = Modifier.size(16.dp))
                         }
                     }
                 }
@@ -2045,7 +2045,7 @@ fun PluginsCenterScreen(
                         },
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Text("查看项目主页", color = colors.textSecondary)
+                        Text(moviePilotText("查看项目主页"), color = colors.textSecondary)
                     }
                 }
                 Spacer(Modifier.height(8.dp))
@@ -2064,7 +2064,7 @@ fun PluginsCenterScreen(
     pendingResetPlugin?.let { target ->
         AlertDialog(
             onDismissRequest = { pendingResetPlugin = null },
-            title = { Text("确认重置插件数据？") },
+            title = { Text(moviePilotText("确认重置插件数据？")) },
             text = { Text("确定要重置「${target.name}」的配置与缓存数据吗？此操作不可撤销。") },
             dismissButton = {
                 TextButton(onClick = { pendingResetPlugin = null }) { Text(moviePilotText("取消")) }
@@ -2088,7 +2088,7 @@ fun PluginsCenterScreen(
     pendingUninstallPlugin?.let { target ->
         AlertDialog(
             onDismissRequest = { pendingUninstallPlugin = null },
-            title = { Text("确认卸载插件？") },
+            title = { Text(moviePilotText("确认卸载插件？")) },
             text = { Text("卸载后将从 MoviePilot 实例移除「${target.name}」。") },
             dismissButton = {
                 TextButton(onClick = { pendingUninstallPlugin = null }) { Text(moviePilotText("取消")) }
@@ -2434,7 +2434,7 @@ private fun PluginCardItem(
                         ) {
                             Icon(
                                 Icons.Rounded.MoreVert,
-                                contentDescription = "插件更多操作",
+                                contentDescription = moviePilotText("插件更多操作"),
                                 tint = colors.textSecondary,
                                 modifier = Modifier.size(18.dp),
                             )
@@ -2652,7 +2652,7 @@ private fun PluginDetailContent(
                 Box {
                     ExpressiveHeaderActionButton(
                         icon = Icons.Rounded.MoreVert,
-                        contentDescription = "插件菜单",
+                        contentDescription = moviePilotText("插件菜单"),
                         onClick = { showOverflowMenu = true },
                     )
                     DropdownMenu(
@@ -2660,12 +2660,12 @@ private fun PluginDetailContent(
                         onDismissRequest = { showOverflowMenu = false },
                     ) {
                         DropdownMenuItem(
-                            text = { Text("关于") },
+                            text = { Text(moviePilotText("关于")) },
                             leadingIcon = { Icon(Icons.Rounded.Info, contentDescription = null) },
                             onClick = { showOverflowMenu = false; managementPage = PluginManagementPage.About },
                         )
                         DropdownMenuItem(
-                            text = { Text("分身") },
+                            text = { Text(moviePilotText("分身")) },
                             enabled = canManagePlugin && !isInstallingOrMutating && pluginRuntimeActionsAvailable(plugin),
                             leadingIcon = { Icon(Icons.Rounded.ContentCopy, contentDescription = null) },
                             onClick = { showOverflowMenu = false; managementPage = PluginManagementPage.Clone },
@@ -2689,7 +2689,7 @@ private fun PluginDetailContent(
                         }
                         if (!hasUpdate) {
                             DropdownMenuItem(
-                                text = { Text("版本历史") },
+                                text = { Text(moviePilotText("版本历史")) },
                                 leadingIcon = { Icon(Icons.Rounded.History, contentDescription = null) },
                                 onClick = { showOverflowMenu = false; managementPage = PluginManagementPage.History },
                             )
@@ -2718,7 +2718,7 @@ private fun PluginDetailContent(
                         }
                         if (hasUpdate) {
                             DropdownMenuItem(
-                                text = { Text("更新插件版本") },
+                                text = { Text(moviePilotText("更新插件版本")) },
                                 enabled = !hasUnsavedChanges && !isSavingConfig,
                                 leadingIcon = { Icon(Icons.Rounded.Download, contentDescription = null) },
                                 onClick = {
@@ -2753,7 +2753,7 @@ private fun PluginDetailContent(
                             )
                         }
                         DropdownMenuItem(
-                            text = { Text("查看插件日志") },
+                            text = { Text(moviePilotText("查看插件日志")) },
                             leadingIcon = { Icon(Icons.Rounded.Description, contentDescription = null) },
                             onClick = {
                                 showOverflowMenu = false
@@ -2761,7 +2761,7 @@ private fun PluginDetailContent(
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text("重新加载插件") },
+                            text = { Text(moviePilotText("重新加载插件")) },
                             enabled = !hasUnsavedChanges && !isSavingConfig,
                             leadingIcon = { Icon(Icons.Rounded.Refresh, contentDescription = null) },
                             onClick = {
@@ -2776,7 +2776,7 @@ private fun PluginDetailContent(
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text("刷新插件数据") },
+                            text = { Text(moviePilotText("刷新插件数据")) },
                             enabled = !hasUnsavedChanges && !isSavingConfig,
                             leadingIcon = { Icon(Icons.Rounded.Refresh, contentDescription = null) },
                             onClick = {
@@ -2785,7 +2785,7 @@ private fun PluginDetailContent(
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text("重置插件数据") },
+                            text = { Text(moviePilotText("重置插件数据")) },
                             enabled = !isSavingConfig && !isInstallingOrMutating,
                             leadingIcon = { Icon(Icons.Rounded.RestartAlt, contentDescription = null) },
                             onClick = {
@@ -2794,7 +2794,7 @@ private fun PluginDetailContent(
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text("卸载此插件", color = colors.danger) },
+                            text = { Text(moviePilotText("卸载此插件"), color = colors.danger) },
                             enabled = !isSavingConfig,
                             leadingIcon = { Icon(Icons.Rounded.Delete, contentDescription = null, tint = colors.danger) },
                             onClick = {
@@ -2922,7 +2922,7 @@ private fun PluginDetailContent(
                         val raw = pageJson
                         if (raw.isNullOrBlank()) {
                             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                Text("该插件暂未返回数据页内容", color = colors.textSecondary, fontSize = 14.sp)
+                                Text(moviePilotText("该插件暂未返回数据页内容"), color = colors.textSecondary, fontSize = 14.sp)
                             }
                         } else if (raw.contains("\"render_mode\":\"vue\"") || raw.contains("\"render_mode\": \"vue\"")) {
                             IsolatedVuePluginWebView(
@@ -2956,9 +2956,8 @@ private fun PluginDetailContent(
                                         verticalArrangement = Arrangement.spacedBy(10.dp),
                                         modifier = Modifier.fillMaxWidth(),
                                     ) {
-                                        Text("暂未获取到插件配置表单", color = colors.textPrimary, fontSize = 15.5.sp, fontWeight = FontWeight.Bold)
-                                        Text(
-                                            "为防止空数据覆盖服务端真实配置，系统不会生成虚拟表单。您可点击刷新重试或切换网页视图查看。",
+                                        Text(moviePilotText("暂未获取到插件配置表单"), color = colors.textPrimary, fontSize = 15.5.sp, fontWeight = FontWeight.Bold)
+                                        Text(moviePilotText("为防止空数据覆盖服务端真实配置，系统不会生成虚拟表单。您可点击刷新重试或切换网页视图查看。"),
                                             color = colors.textSecondary,
                                             fontSize = 12.5.sp,
                                         )
@@ -3029,7 +3028,7 @@ private fun PluginDetailContent(
     if (showResetConfirm) {
         AlertDialog(
             onDismissRequest = { showResetConfirm = false },
-            title = { Text("确认重置插件数据？") },
+            title = { Text(moviePilotText("确认重置插件数据？")) },
             text = { Text("确定要重置「${plugin.name}」的配置与缓存数据吗？此操作不可撤销。") },
             dismissButton = {
                 TextButton(onClick = { showResetConfirm = false }) { Text(moviePilotText("取消")) }
@@ -3066,7 +3065,7 @@ private fun PluginDetailContent(
     if (showUninstallConfirm) {
         AlertDialog(
             onDismissRequest = { showUninstallConfirm = false },
-            title = { Text("确认卸载插件？") },
+            title = { Text(moviePilotText("确认卸载插件？")) },
             text = { Text("卸载后将从 MoviePilot 实例移除「${plugin.name}」。") },
             dismissButton = {
                 TextButton(onClick = { showUninstallConfirm = false }) { Text(moviePilotText("取消")) }
@@ -3125,11 +3124,11 @@ private fun PluginDetailContent(
     if (showDiscardDialog) {
         AlertDialog(
             onDismissRequest = { showDiscardDialog = false },
-            title = { Text("放弃未保存的配置？") },
+            title = { Text(moviePilotText("放弃未保存的配置？")) },
             text = { Text("您对「${plugin.name}」所做的参数修改尚未保存，离开页面将丢失这些更改。") },
             dismissButton = {
                 TextButton(onClick = { showDiscardDialog = false }) {
-                    Text("继续编辑")
+                    Text(moviePilotText("继续编辑"))
                 }
             },
             confirmButton = {
@@ -3231,7 +3230,7 @@ private fun PluginLogsSheet(
                 }
             } else if (lines.isEmpty()) {
                 CinematicPanel(padding = 20.dp, showsShadow = false) {
-                    Text("当前插件暂无输出日志记录。", color = colors.textSecondary, fontSize = 13.5.sp)
+                    Text(moviePilotText("当前插件暂无输出日志记录。"), color = colors.textSecondary, fontSize = 13.5.sp)
                 }
             } else {
                 CinematicPanel(padding = 10.dp, showsShadow = false, modifier = Modifier.weight(1f, fill = false)) {

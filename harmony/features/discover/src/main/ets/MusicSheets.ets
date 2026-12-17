@@ -15,7 +15,8 @@ import {
   HarmonyThemeColors,
   NativeAdaptivePill,
   mpPrimaryText,
-  mpSecondaryText
+  mpSecondaryText,
+  harmonyText,
 } from '@moviepilot/design_system';
 import {
   HarmonyPlaybackRequest,
@@ -40,6 +41,7 @@ function formatTrackDurationSec(sec: number): string {
 @Component
 export struct MusicAlbumArtistSheetHost {
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @Link visible: boolean;
   @Prop @Watch('onSeedChanged') seedAlbum: MpMusicAlbum | null = null;
@@ -294,7 +296,7 @@ export struct MusicAlbumArtistSheetHost {
           .width(34)
           .height(34)
           .color(this.accentHex)
-        Text('正在加载专辑曲目…')
+        Text(harmonyText(this.locale, this.getUIContext(), '正在加载专辑曲目…'))
           .fontSize(13)
           .fontColor(mpSecondaryText(this.isDark))
       }
@@ -388,7 +390,7 @@ export struct MusicAlbumArtistSheetHost {
                 .fontSize(16)
                 .fontColor([Color.White])
             }
-            Text('播放全部')
+            Text(harmonyText(this.locale, this.getUIContext(), '播放全部'))
               .fontSize(14)
               .fontWeight(FontWeight.Bold)
               .fontColor(Color.White)
@@ -436,7 +438,7 @@ export struct MusicAlbumArtistSheetHost {
             SymbolGlyph($r('sys.symbol.music'))
               .fontSize(30)
               .fontColor([mpSecondaryText(this.isDark)])
-            Text('暂无分轨曲目明细，可直接点击上方播放或订阅')
+            Text(harmonyText(this.locale, this.getUIContext(), '暂无分轨曲目明细，可直接点击上方播放或订阅'))
               .fontSize(12.5)
               .fontColor(mpSecondaryText(this.isDark))
           }
@@ -518,7 +520,7 @@ export struct MusicAlbumArtistSheetHost {
           .width(34)
           .height(34)
           .color(this.accentHex)
-        Text('正在加载歌手作品集…')
+        Text(harmonyText(this.locale, this.getUIContext(), '正在加载歌手作品集…'))
           .fontSize(13)
           .fontColor(mpSecondaryText(this.isDark))
       }
@@ -575,14 +577,14 @@ export struct MusicAlbumArtistSheetHost {
               .width('100%')
           }
 
-          Text('代表专辑')
+          Text(harmonyText(this.locale, this.getUIContext(), '代表专辑'))
             .fontSize(16)
             .fontWeight(FontWeight.Bold)
             .fontColor(mpPrimaryText(this.isDark))
             .width('100%')
 
           if (this.artistDetail.albums.length === 0) {
-            Text('暂无更多专辑记录')
+            Text(harmonyText(this.locale, this.getUIContext(), '暂无更多专辑记录'))
               .fontSize(13)
               .fontColor(mpSecondaryText(this.isDark))
               .padding({ top: 12, bottom: 12 })
@@ -656,7 +658,7 @@ export struct MusicAlbumArtistSheetHost {
             SymbolGlyph($r('sys.symbol.chevron_backward'))
               .fontSize(16)
               .fontColor([this.accentHex])
-            Text('专辑')
+            Text(harmonyText(this.locale, this.getUIContext(), '专辑'))
               .fontSize(13.5)
               .fontWeight(FontWeight.Medium)
               .fontColor(this.accentHex)
@@ -668,7 +670,7 @@ export struct MusicAlbumArtistSheetHost {
             this.mode = 'album';
           })
         } else {
-          Text('音乐专辑')
+          Text(harmonyText(this.locale, this.getUIContext(), '音乐专辑'))
             .fontSize(17)
             .fontWeight(FontWeight.Bold)
             .fontColor(mpPrimaryText(this.isDark))
@@ -757,6 +759,7 @@ export struct MusicAlbumArtistSheetHost {
 @Component
 export struct LibrarySeriesEpisodeSheetHost {
   @StorageLink(HarmonyAppearanceStore.KEY_IS_DARK) isDark: boolean = true;
+  @StorageLink(HarmonyAppearanceStore.KEY_LOCALE) locale: string = 'zh-CN';
   @StorageLink(HarmonyAppearanceStore.KEY_ACCENT_HEX) accentHex: string = '#317AF7';
   @Link visible: boolean;
   @Prop @Watch('onTargetChanged') seriesItem: MpMediaItem | null = null;
@@ -875,7 +878,7 @@ export struct LibrarySeriesEpisodeSheetHost {
             .fontColor(mpPrimaryText(this.isDark))
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
-          Text('选择单集直接进入影院连播')
+          Text(harmonyText(this.locale, this.getUIContext(), '选择单集直接进入影院连播'))
             .fontSize(11.5)
             .fontColor(mpSecondaryText(this.isDark))
         }
@@ -883,7 +886,7 @@ export struct LibrarySeriesEpisodeSheetHost {
         .alignItems(HorizontalAlign.Start)
 
         if (this.seriesItem) {
-          Text('完整详情')
+          Text(harmonyText(this.locale, this.getUIContext(), '完整详情'))
             .fontSize(12.5)
             .fontWeight(FontWeight.Medium)
             .fontColor(this.accentHex)
@@ -948,7 +951,7 @@ export struct LibrarySeriesEpisodeSheetHost {
             .width(32)
             .height(32)
             .color(this.accentHex)
-          Text('正在读取剧集列表…')
+          Text(harmonyText(this.locale, this.getUIContext(), '正在读取剧集列表…'))
             .fontSize(13)
             .fontColor(mpSecondaryText(this.isDark))
         }
@@ -957,7 +960,7 @@ export struct LibrarySeriesEpisodeSheetHost {
         .justifyContent(FlexAlign.Center)
       } else if (this.episodes.length === 0) {
         Column({ space: 8 }) {
-          Text('未查询到可播放单集')
+          Text(harmonyText(this.locale, this.getUIContext(), '未查询到可播放单集'))
             .fontSize(13.5)
             .fontColor(mpSecondaryText(this.isDark))
         }

@@ -361,8 +361,7 @@ struct NativeMediaServerDetailPage: View {
       NativeSubscribeFilesSheet(session: session, target: target)
         .nativeAdaptiveSheetSizing()
     }
-    .alert(
-      "取消订阅",
+    .alert(L10n.text("取消订阅"),
       isPresented: Binding(
         get: { pendingCancelSubscribe != nil },
         set: { if !$0 { pendingCancelSubscribe = nil } }
@@ -372,12 +371,11 @@ struct NativeMediaServerDetailPage: View {
       Button(L10n.text("取消订阅"), role: .destructive) {
         Task { await performUnsubscribe(target) }
       }
-      Button("保留", role: .cancel) {}
+      Button(L10n.text("保留"), role: .cancel) {}
     } message: { target in
       Text(target.message)
     }
-    .confirmationDialog(
-      "选择播放版本",
+    .confirmationDialog(L10n.text("选择播放版本"),
       isPresented: Binding(
         get: { pendingEpisodeVersionPicker != nil },
         set: { if !$0 { pendingEpisodeVersionPicker = nil } }
@@ -637,7 +635,7 @@ struct NativeMediaServerDetailPage: View {
         }
 
         if detail.played == true {
-          Label("已看", systemImage: "checkmark.circle.fill")
+          Label(L10n.text("已看"), systemImage: "checkmark.circle.fill")
             .font(.caption2.weight(.semibold))
             .foregroundStyle(NativeTheme.success)
         } else if detail.kind == .episode {
@@ -887,7 +885,7 @@ struct NativeMediaServerDetailPage: View {
               Button {
                 openSubscribeFiles(detail, external: ext)
               } label: {
-                Label("订阅文件详情", systemImage: "doc.text.magnifyingglass")
+                Label(L10n.text("订阅文件详情"), systemImage: "doc.text.magnifyingglass")
               }
             }
           }
@@ -950,13 +948,13 @@ struct NativeMediaServerDetailPage: View {
               source: ext.source, mediaID: ext.mediaID, type: ext.type)
           )
         } label: {
-          Label("查看刮削元数据详情", systemImage: "info.circle")
+          Label(L10n.text("查看刮削元数据详情"), systemImage: "info.circle")
         }
         if canSubscribe && isCurrentlySubscribed(detail, external: ext) {
           Button {
             openSubscribeFiles(detail, external: ext)
           } label: {
-            Label("订阅文件详情", systemImage: "doc.text.magnifyingglass")
+            Label(L10n.text("订阅文件详情"), systemImage: "doc.text.magnifyingglass")
           }
         }
       }
@@ -964,7 +962,7 @@ struct NativeMediaServerDetailPage: View {
         Button {
           UIApplication.shared.open(url)
         } label: {
-          Label("在外部媒体服务器打开", systemImage: "arrow.up.right.square")
+          Label(L10n.text("在外部媒体服务器打开"), systemImage: "arrow.up.right.square")
         }
       }
     } label: {
@@ -979,7 +977,7 @@ struct NativeMediaServerDetailPage: View {
         }
         .contentShape(Circle())
     }
-    .accessibilityLabel("更多选项")
+    .accessibilityLabel(L10n.text("更多选项"))
     .accessibilityIdentifier("native-mediaserver-detail-menu")
   }
 
@@ -1226,7 +1224,7 @@ struct NativeMediaServerDetailPage: View {
   ) -> some View {
     VStack(alignment: .leading, spacing: 12) {
       HStack {
-        Text("合集内容")
+        Text(L10n.text("合集内容"))
           .font(.title3.weight(.bold))
           .accessibilityAddTraits(.isHeader)
         Spacer()
@@ -1312,7 +1310,7 @@ struct NativeMediaServerDetailPage: View {
   private func seasonsSection(_ detail: MediaServerItemDetailDTO) -> some View {
     VStack(alignment: .leading, spacing: 12) {
       HStack {
-        Text("分季")
+        Text(L10n.text("分季"))
           .font(.title3.weight(.bold))
           .accessibilityAddTraits(.isHeader)
         Spacer()
@@ -1706,7 +1704,7 @@ struct NativeMediaServerDetailPage: View {
   /// 集详情页下方的本季分集横向速览条，优先使用单集横版截图。
   private func adjacentEpisodesStrip(_ detail: MediaServerItemDetailDTO) -> some View {
     VStack(alignment: .leading, spacing: 10) {
-      Text("本季更多剧集")
+      Text(L10n.text("本季更多剧集"))
         .font(.headline)
         .accessibilityAddTraits(.isHeader)
       ScrollView(.horizontal, showsIndicators: false) {
@@ -2314,7 +2312,7 @@ struct NativeMediaServerDetailPage: View {
         Image(systemName: "exclamationmark.triangle")
           .font(.title2)
           .foregroundStyle(.orange)
-        Text("无法读取媒体详情")
+        Text(L10n.text("无法读取媒体详情"))
           .font(.headline)
         Button(L10n.text("重试")) {
           Task { await loadAll() }
@@ -3612,7 +3610,7 @@ struct NativeMediaServerDetailSkeletonView: View {
       )
       VStack(alignment: .leading, spacing: 12) {
         HStack {
-          Text("合集内容")
+          Text(L10n.text("合集内容"))
             .font(.title3.weight(.bold))
           Spacer()
           NativeSkeletonBlock(width: 48, height: 12, cornerRadius: 5)
@@ -3641,7 +3639,7 @@ struct NativeMediaServerDetailSkeletonView: View {
   private var seasonsStripSkeleton: some View {
     VStack(alignment: .leading, spacing: 12) {
       HStack {
-        Text("分季")
+        Text(L10n.text("分季"))
           .font(.title3.weight(.bold))
         Spacer()
         NativeSkeletonBlock(width: 48, height: 12, cornerRadius: 5)
@@ -3667,7 +3665,7 @@ struct NativeMediaServerDetailSkeletonView: View {
     let thumbHeight: CGFloat = isWide ? 142 : 126
     return VStack(alignment: .leading, spacing: 12) {
       HStack {
-        Text("剧集列表")
+        Text(L10n.text("剧集列表"))
           .font(.title3.weight(.bold))
         Spacer()
         NativeSkeletonBlock(width: 58, height: 22, cornerRadius: 11)
@@ -3691,7 +3689,7 @@ struct NativeMediaServerDetailSkeletonView: View {
 
   private var adjacentEpisodesSkeleton: some View {
     VStack(alignment: .leading, spacing: 10) {
-      Text("本季更多剧集")
+      Text(L10n.text("本季更多剧集"))
         .font(.headline)
       ScrollView(.horizontal, showsIndicators: false) {
         HStack(alignment: .top, spacing: 10) {
