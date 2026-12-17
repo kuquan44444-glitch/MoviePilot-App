@@ -612,7 +612,7 @@ struct NativePluginLocalRuntimeView: View {
 
     slot.onProcessTerminated = {
       isMounted = false
-      errorMessage = "插件渲染进程异常中断，请重新加载。"
+      errorMessage = L10n.text("插件渲染进程异常中断，请重新加载。")
       sheetBridge?.isReady = false
     }
 
@@ -850,7 +850,7 @@ struct NativePluginFloatingCapsuleOverlay: View {
           )
       )
       .shadow(color: .black.opacity(0.22), radius: 10, y: 4)
-      .accessibilityLabel("展开插件胶囊")
+      .accessibilityLabel(L10n.text("展开插件胶囊"))
       .accessibilityIdentifier("native-plugin-floating-capsule-docked")
     } else {
       capsulePill(session: session, snap: snap)

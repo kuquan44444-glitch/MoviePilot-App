@@ -4498,7 +4498,7 @@ export struct HarmonySettingsHubPage {
                   onTap: () => { this.recognizeSource = 'themoviedb'; }
                 })
                 HarmonyEntityLogoPill({
-                  kind: 'media_source', value: 'douban', title: '豆瓣',
+                  kind: 'media_source', value: 'douban', title: harmonyText(this.locale, this.getUIContext(), '豆瓣'),
                   selected: this.recognizeSource === 'douban',
                   onTap: () => { this.recognizeSource = 'douban'; }
                 })
@@ -4518,7 +4518,7 @@ export struct HarmonySettingsHubPage {
                   onTap: () => { this.scrapSource = 'themoviedb'; }
                 })
                 HarmonyEntityLogoPill({
-                  kind: 'media_source', value: 'douban', title: '豆瓣',
+                  kind: 'media_source', value: 'douban', title: harmonyText(this.locale, this.getUIContext(), '豆瓣'),
                   selected: this.scrapSource === 'douban',
                   onTap: () => { this.scrapSource = 'douban'; }
                 })
