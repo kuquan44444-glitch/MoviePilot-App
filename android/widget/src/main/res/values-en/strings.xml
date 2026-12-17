@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mp_main_widget_label">MoviePilot</string>
+    <string name="mp_main_widget_description">View the system overview, download status, recent imports and subscription progress, with adaptive sizes and privacy masking</string>
+    <string name="mp_now_playing_widget_label">MoviePilot Now Playing</string>
+    <string name="mp_now_playing_widget_description">See plugin audio, album artwork and synced lyrics in real time, with playback controls on the Home Screen</string>
+    <string name="mp_plugin_widget_label">MoviePilot Plugin</string>
+    <string name="mp_plugin_widget_description">Bind custom plugin metrics, task progress lists, posters or declarative custom layout cards</string>
+</resources>

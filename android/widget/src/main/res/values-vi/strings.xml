@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mp_main_widget_label">MoviePilot</string>
+    <string name="mp_main_widget_description">Xem tổng quan hệ thống, trạng thái tải xuống, nội dung mới vào thư viện và tiến độ đăng ký theo dõi, với kích thước tự thích ứng và che thông tin riêng tư</string>
+    <string name="mp_now_playing_widget_label">MoviePilot đang phát</string>
+    <string name="mp_now_playing_widget_description">Xem âm thanh plugin, ảnh bìa album và lời đồng bộ theo thời gian thực, điều khiển phát ngay trên màn hình chính</string>
+    <string name="mp_plugin_widget_label">Plugin MoviePilot</string>
+    <string name="mp_plugin_widget_description">Liên kết chỉ số plugin tùy chỉnh, danh sách tiến độ tác vụ, poster hoặc thẻ bố cục tùy chỉnh khai báo</string>
+</resources>
