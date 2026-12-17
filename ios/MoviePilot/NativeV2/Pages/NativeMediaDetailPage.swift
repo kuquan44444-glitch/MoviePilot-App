@@ -713,7 +713,8 @@ struct NativeMediaDetailPage: View {
           applyLocalSubscribeDeletion(season: target.season, subscribeID: target.subscribeID)
           actionFeedback = NativeDetailActionFeedback(
             isError: false,
-            message: target.season.map { "已取消第 \($0) 季订阅。" } ?? "已取消订阅。")
+            message: target.season.map { L10n.format("已取消第 %@ 季订阅。", "\($0)") }
+              ?? L10n.text("已取消订阅。"))
           Task { await refreshStatusAfterSubscribeEdit(removedSeason: target.season) }
         }
       )
@@ -934,7 +935,7 @@ struct NativeMediaDetailPage: View {
   ) -> some View {
     let isLight = colorScheme == .light
     let source = detail.mediaSource ?? identity.source
-    let titleText = detail.title ?? "未命名作品"
+    let titleText = detail.title ?? L10n.text("未命名作品")
     let logoRef = Self.resolveArtwork(detail.logoPath, source: source, tmdbSize: "w500")
     return VStack(alignment: .center, spacing: isCompactLandscape ? 5 : 10) {
       Spacer(minLength: isCompactLandscape ? 44 : 0)
@@ -1008,7 +1009,7 @@ struct NativeMediaDetailPage: View {
           }
         }
       }
-      let genres = detail.genreNames.prefix(isWide ? 4 : 3)
+      let genres = detail.displayGenreNames.prefix(isWide ? 4 : 3)
       if !genres.isEmpty {
         HStack(spacing: 8) {
           ForEach(Array(genres), id: \.self) { genre in
@@ -1062,7 +1063,8 @@ struct NativeMediaDetailPage: View {
             }
           } label: {
             detailCapsuleLabel(
-              title: isLaunchingPlayback ? "准备播放…" : "立即播放\(serverSuffix)",
+              title: isLaunchingPlayback
+                ? L10n.text("准备播放…") : L10n.format("立即播放%@", serverSuffix),
               symbol: "play.fill",
               prominent: true,
               accentFilled: false
@@ -1087,15 +1089,15 @@ struct NativeMediaDetailPage: View {
                 let firstSubscribedSeason = status.seasons.keys.sorted().first
                 let tvButtonTitle: String =
                   if mutatingSeason != nil {
-                    "提交中…"
+                    L10n.text("提交中…")
                   } else if allSeasonsSubscribed {
-                    "已订阅全部季"
+                    L10n.text("已订阅全部季")
                   } else if subscribedCount > 0 {
-                    "已订阅 \(subscribedCount) 季"
+                    L10n.format("已订阅 %@ 季", "\(subscribedCount)")
                   } else if status.subscribed {
-                    "已订阅"
+                    L10n.text("已订阅")
                   } else {
-                    "订阅第 \(primarySeason) 季"
+                    L10n.format("订阅第 %@ 季", "\(primarySeason)")
                   }
                 Button {
                   if !anySubscribed {
@@ -1104,8 +1106,12 @@ struct NativeMediaDetailPage: View {
                     pendingCancelSeason = NativeSeasonCancelTarget(
                       season: firstSubscribedSeason,
                       message: firstSubscribedSeason.map {
-                        "确认取消《\(detail.title ?? "该剧集")》第 \($0) 季的订阅吗？"
-                      } ?? "确认取消《\(detail.title ?? "该剧集")》的订阅吗？"
+                        L10n.format(
+                          "确认取消《%@》第 %@ 季的订阅吗？",
+                          detail.title ?? L10n.text("该剧集"), "\($0)")
+                      }
+                        ?? L10n.format(
+                          "确认取消《%@》的订阅吗？", detail.title ?? L10n.text("该剧集"))
                     )
                   }
                 } label: {
@@ -1132,7 +1138,7 @@ struct NativeMediaDetailPage: View {
                       Button {
                         activeEditorTarget = NativeMediaSubscribeEditTarget(
                           subscribeID: subID,
-                          title: "\(detail.title ?? "剧集") S\(String(format: "%02d", targetSeason))",
+                          title: "\(detail.title ?? L10n.text("剧集")) S\(String(format: "%02d", targetSeason))",
                           season: targetSeason
                         )
                       } label: {
@@ -1143,8 +1149,12 @@ struct NativeMediaDetailPage: View {
                       pendingCancelSeason = NativeSeasonCancelTarget(
                         season: firstSubscribedSeason,
                         message: firstSubscribedSeason.map {
-                          "确认取消《\(detail.title ?? "该剧集")》第 \($0) 季的订阅吗？"
-                        } ?? "确认取消《\(detail.title ?? "该剧集")》的订阅吗？"
+                          L10n.format(
+                            "确认取消《%@》第 %@ 季的订阅吗？",
+                            detail.title ?? L10n.text("该剧集"), "\($0)")
+                        }
+                          ?? L10n.format(
+                            "确认取消《%@》的订阅吗？", detail.title ?? L10n.text("该剧集"))
                       )
                     } label: {
                       Label(L10n.text("取消订阅"), systemImage: "trash")
@@ -1169,8 +1179,9 @@ struct NativeMediaDetailPage: View {
                   }
                 } label: {
                   detailCapsuleLabel(
-                    title: isMutatingMovie
-                      ? "提交中…" : (status.subscribed ? "已订阅" : "添加订阅"),
+                    title: L10n.text(
+                      isMutatingMovie
+                        ? "提交中…" : (status.subscribed ? "已订阅" : "添加订阅")),
                     symbol: status.subscribed ? "checkmark.circle.fill" : "bookmark",
                     prominent: !hasPlay && !status.subscribed,
                     accentFilled: status.subscribed
@@ -1188,7 +1199,7 @@ struct NativeMediaDetailPage: View {
                     if let subID = subscribedRecordIDs[-1], subID > 0 {
                       Button {
                         activeEditorTarget = NativeMediaSubscribeEditTarget(
-                          subscribeID: subID, title: detail.title ?? "订阅"
+                          subscribeID: subID, title: detail.title ?? L10n.text("订阅")
                         )
                       } label: {
                         Label(L10n.text("编辑订阅规则"), systemImage: "slider.horizontal.3")
@@ -1239,7 +1250,7 @@ struct NativeMediaDetailPage: View {
   private func resourceSearchDestination(_ detail: MediaDetailPayload) -> some View {
     let resolvedTitle =
       detail.title?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
-      ? detail.title! : "作品资源"
+      ? detail.title! : L10n.text("作品资源")
     let resolvedSource =
       (detail.mediaSource?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
       ? detail.mediaSource! : identity.source)
@@ -1304,7 +1315,7 @@ struct NativeMediaDetailPage: View {
       MediaSummaryItem.normalizeMediaType(detail.type)
       ?? MediaSummaryItem.normalizeMediaType(identity.type)
       ?? "电影"
-    let baseTitle = detail.title ?? "订阅文件"
+    let baseTitle = detail.title ?? L10n.text("订阅文件")
     let displayTitle =
       if let season, mediaType == "电视剧" {
         "\(baseTitle) S\(String(format: "%02d", season))"
@@ -1424,7 +1435,7 @@ struct NativeMediaDetailPage: View {
             .accessibilityAddTraits(.isHeader)
           Spacer(minLength: 8)
           if overview.count > 120 {
-            Button(synopsisExpanded ? "收起" : "展开全部") {
+            Button(L10n.text(synopsisExpanded ? "收起" : "展开全部")) {
               withAnimation(.easeInOut(duration: 0.2)) { synopsisExpanded.toggle() }
             }
             .font(.caption.weight(.semibold))
@@ -1534,7 +1545,7 @@ struct NativeMediaDetailPage: View {
                     Image(systemName: isSubscribed ? "checkmark.circle.fill" : "plus")
                       .font(.caption2.weight(.semibold))
                   }
-                  Text(isSubscribed ? "已订阅" : "订阅本季")
+                  Text(L10n.text(isSubscribed ? "已订阅" : "订阅本季"))
                     .font(.caption.weight(.semibold))
                 }
                 .foregroundStyle(isSubscribed ? .white : .primary)
@@ -1607,14 +1618,14 @@ struct NativeMediaDetailPage: View {
     if existingCount > 0 {
       if totalCount > 0 && existingCount < totalCount {
         NativeAdaptiveBadge(
-          "已入库 \(existingCount)/\(totalCount)",
+          L10n.format("已入库 %@/%@", "\(existingCount)", "\(totalCount)"),
           tint: NativeTheme.warning
         )
       } else {
-        NativeAdaptiveBadge("已入库", tint: NativeTheme.success)
+        NativeAdaptiveBadge(L10n.text("已入库"), tint: NativeTheme.success)
       }
     } else if hasLoadedEpisodeExistence {
-      NativeAdaptiveBadge("未入库", tint: NativeTheme.badgeMutedText)
+      NativeAdaptiveBadge(L10n.text("未入库"), tint: NativeTheme.badgeMutedText)
     }
   }
 
@@ -1760,7 +1771,7 @@ struct NativeMediaDetailPage: View {
           type: resolved?.type ?? item.type
         )
         .nativeMediaZoomSource(id: zoomSourceID, in: detailZoomNamespace, cornerRadius: 13)
-      Text(item.title ?? "未命名作品")
+      Text(item.title ?? L10n.text("未命名作品"))
         .font(.footnote.weight(.medium))
         .foregroundStyle(.primary)
         .lineLimit(1)
@@ -1790,7 +1801,7 @@ struct NativeMediaDetailPage: View {
               Divider().overlay(NativeTheme.divider)
             }
             HStack(alignment: .top, spacing: 12) {
-              Text(row.label)
+              Text(L10n.text(row.label))
                 .font(.subheadline)
                 .foregroundStyle(.primary.opacity(0.60))
                 .frame(minWidth: 68, alignment: .leading)
@@ -2176,12 +2187,13 @@ struct NativeMediaDetailPage: View {
       }
       actionFeedback = NativeDetailActionFeedback(
         isError: false,
-        message: (tv ? season : nil).map { "已添加第 \($0) 季订阅。" } ?? "已添加订阅。")
+        message: (tv ? season : nil).map { L10n.format("已添加第 %@ 季订阅。", "\($0)") }
+          ?? L10n.text("已添加订阅。"))
       if shouldOpenEdit, let createdID, createdID > 0 {
         let editorTitle =
           tv
-          ? "\(detail.title ?? "剧集") S\(String(format: "%02d", season ?? 1))"
-          : (detail.title ?? "订阅")
+          ? "\(detail.title ?? L10n.text("剧集")) S\(String(format: "%02d", season ?? 1))"
+          : (detail.title ?? L10n.text("订阅"))
         activeEditorTarget = NativeMediaSubscribeEditTarget(
           subscribeID: createdID,
           title: editorTitle,
@@ -2257,7 +2269,8 @@ struct NativeMediaDetailPage: View {
       }
       actionFeedback = NativeDetailActionFeedback(
         isError: false,
-        message: (tv ? season : nil).map { "已取消第 \($0) 季订阅。" } ?? "已取消订阅。")
+        message: (tv ? season : nil).map { L10n.format("已取消第 %@ 季订阅。", "\($0)") }
+          ?? L10n.text("已取消订阅。"))
     } catch is CancellationError {
       return
     } catch {
@@ -2329,15 +2342,17 @@ struct NativeMediaDetailPage: View {
     var parts: [String] = []
     if let year = detail.year, !year.isEmpty { parts.append(year) }
     parts.append(
-      MediaSummaryItem.normalizeMediaType(detail.type)
-        ?? MediaSummaryItem.normalizeMediaType(identity.type)
-        ?? identity.type)
+      detail.typeLabel
+        ?? L10n.text(
+          MediaSummaryItem.normalizeMediaType(detail.type)
+            ?? MediaSummaryItem.normalizeMediaType(identity.type)
+            ?? identity.type))
     if let runtime = detail.runtime, runtime > 0 {
-      parts.append("\(runtime) 分钟")
+      parts.append(L10n.format("%@ 分钟", "\(runtime)"))
     } else if let seasonsCount = detail.numberOfSeasons, seasonsCount > 0 {
-      parts.append("\(seasonsCount) 季")
+      parts.append(L10n.format("%@ 季", "\(seasonsCount)"))
     } else if isTelevision(detail), !detail.resolvedSeasons.isEmpty {
-      parts.append("\(detail.resolvedSeasons.count) 季")
+      parts.append(L10n.format("%@ 季", "\(detail.resolvedSeasons.count)"))
     }
     if let rating = detail.contentRating, !rating.isEmpty {
       parts.append(rating)
@@ -2352,7 +2367,7 @@ struct NativeMediaDetailPage: View {
       parts.append(String(date.prefix(4)))
     }
     if let count = season.episodeCount, count > 0 {
-      parts.append("\(count) 集")
+      parts.append(L10n.format("%@ 集", "\(count)"))
     }
     return parts.joined(separator: " · ")
   }
@@ -2367,13 +2382,15 @@ struct NativeMediaDetailPage: View {
     if !directors.isEmpty {
       rows.append(("导演", directors.prefix(3).joined(separator: "、")))
     }
-    if let release = detail.releaseDate, !release.isEmpty {
+    if let release = detail.releaseDateLabel ?? detail.releaseDate, !release.isEmpty {
       rows.append(("上映/首播", release))
     }
-    if let statusText = detail.status, !statusText.isEmpty {
+    if let statusText = detail.statusLabel ?? detail.status.map({ L10n.text($0) }),
+      !statusText.isEmpty
+    {
       rows.append(("状态", statusText))
     }
-    let countries = (detail.productionCountries ?? []).compactMap(\.name).filter { !$0.isEmpty }
+    let countries = detail.displayCountryNames.filter { !$0.isEmpty }
     if !countries.isEmpty {
       rows.append(("地区", countries.prefix(3).joined(separator: " / ")))
     }
@@ -2427,7 +2444,7 @@ struct NativeMediaDetailPage: View {
       {
         let sortedEps = seasonMap.keys.sorted()
         if let firstEp = sortedEps.first, let epItemID = seasonMap[firstEp] {
-          let seriesTitle = detail.title ?? "播放"
+          let seriesTitle = detail.title ?? L10n.text("播放")
           let queue = sortedEps.compactMap { epNum -> MediaPlaybackQueueItem? in
             guard let qid = seasonMap[epNum] else { return nil }
             let code = String(format: "S%02dE%02d", firstSeason, epNum)
@@ -2457,7 +2474,7 @@ struct NativeMediaDetailPage: View {
       session: session,
       itemID: itemID,
       server: status.server,
-      title: detail.title ?? "播放",
+      title: detail.title ?? L10n.text("播放"),
       artworkURL: artworkURL
     )
   }
@@ -2689,7 +2706,7 @@ struct NativeMediaSeasonDetailPage: View {
       .compactMap { NativeMediaDetailPage.resolveArtwork($0, source: effectiveSource) }
       .first
     let vote = seasonVoteAverage ?? seriesDetail.voteAverage
-    let genres = seriesDetail.genreNames.prefix(3)
+    let genres = seriesDetail.displayGenreNames.prefix(3)
 
     return CinematicPanel(padding: 16) {
       HStack(alignment: .top, spacing: 16) {
@@ -2777,22 +2794,22 @@ struct NativeMediaSeasonDetailPage: View {
     if count > 0 {
       if total > 0 && count < total {
         NativeAdaptiveBadge(
-          "部分入库 \(count)/\(total) 集\(srvSuffix)",
+          L10n.format("部分入库 %@/%@ 集%@", "\(count)", "\(total)", srvSuffix),
           tint: NativeTheme.warning
         )
       } else if total > 0 {
         NativeAdaptiveBadge(
-          "已入库 \(count)/\(total) 集\(srvSuffix)",
+          L10n.format("已入库 %@/%@ 集%@", "\(count)", "\(total)", srvSuffix),
           tint: NativeTheme.success
         )
       } else {
         NativeAdaptiveBadge(
-          "已入库 \(count) 集\(srvSuffix)",
+          L10n.format("已入库 %@ 集%@", "\(count)", srvSuffix),
           tint: NativeTheme.success
         )
       }
     } else if !isLoading {
-      NativeAdaptiveBadge("未入库", tint: NativeTheme.badgeMutedText)
+      NativeAdaptiveBadge(L10n.text("未入库"), tint: NativeTheme.badgeMutedText)
     }
   }
 
@@ -2831,7 +2848,8 @@ struct NativeMediaSeasonDetailPage: View {
           } label: {
             seasonCapsuleLabel(
               title: isStartingFirst
-                ? "准备播放…" : "播放第 \(firstEp) 集\(srvSuffix)",
+                ? L10n.text("准备播放…")
+                : L10n.format("播放第 %@ 集%@", "\(firstEp)", srvSuffix),
               symbol: "play.fill",
               prominent: true,
               accentFilled: false
@@ -2853,8 +2871,9 @@ struct NativeMediaSeasonDetailPage: View {
                 }
               } label: {
                 seasonCapsuleLabel(
-                  title: isMutatingSubscribe
-                    ? "提交中…" : (isSubscribed ? "本季已订阅" : "订阅本季"),
+                  title: L10n.text(
+                    isMutatingSubscribe
+                      ? "提交中…" : (isSubscribed ? "本季已订阅" : "订阅本季")),
                   symbol: isSubscribed ? "checkmark.circle.fill" : "bookmark",
                   prominent: !hasPlayable && !isSubscribed,
                   accentFilled: isSubscribed
@@ -2874,7 +2893,7 @@ struct NativeMediaSeasonDetailPage: View {
                       activeEditorTarget = NativeMediaSubscribeEditTarget(
                         subscribeID: subID,
                         title:
-                          "\(seriesDetail.title ?? "剧集") S\(String(format: "%02d", seasonNumber))"
+                          "\(seriesDetail.title ?? L10n.text("剧集")) S\(String(format: "%02d", seasonNumber))"
                       )
                     } label: {
                       Label(L10n.text("编辑订阅规则"), systemImage: "slider.horizontal.3")
@@ -2961,7 +2980,7 @@ struct NativeMediaSeasonDetailPage: View {
             .foregroundStyle(.primary.opacity(0.84))
             .lineLimit(synopsisExpanded ? nil : 4)
           if overview.count > 110 {
-            Button(synopsisExpanded ? "收起简介" : "展开全部") {
+            Button(L10n.text(synopsisExpanded ? "收起简介" : "展开全部")) {
               withAnimation(.easeInOut(duration: 0.2)) { synopsisExpanded.toggle() }
             }
             .font(.caption.weight(.semibold))
@@ -2986,8 +3005,9 @@ struct NativeMediaSeasonDetailPage: View {
         if !episodes.isEmpty {
           Text(
             inLibraryCount > 0
-              ? "已入库 \(inLibraryCount) / 共 \(episodes.count) 集"
-              : "共 \(episodes.count) 集"
+              ? L10n.format(
+                "已入库 %@ / 共 %@ 集", "\(inLibraryCount)", "\(episodes.count)")
+              : L10n.format("共 %@ 集", "\(episodes.count)")
           )
           .font(.caption)
           .foregroundStyle(.secondary)
@@ -3121,7 +3141,7 @@ struct NativeMediaSeasonDetailPage: View {
                     Image(systemName: "play.fill")
                       .font(.caption2.weight(.bold))
                   }
-                  Text(isPlayingThis ? "准备播放…" : "播放本集")
+                  Text(L10n.text(isPlayingThis ? "准备播放…" : "播放本集"))
                     .font(.caption.weight(.semibold))
                 }
                 .foregroundStyle(.white)
@@ -3232,11 +3252,11 @@ struct NativeMediaSeasonDetailPage: View {
   @ViewBuilder
   private func episodeStatusBadge(inLibrary: Bool, airDate: String?) -> some View {
     if inLibrary {
-      NativeAdaptiveBadge("已入库", tint: NativeTheme.success)
+      NativeAdaptiveBadge(L10n.text("已入库"), tint: NativeTheme.success)
     } else if Self.isFutureAirDate(airDate) {
-      NativeAdaptiveBadge("未开播", tint: NativeTheme.info)
+      NativeAdaptiveBadge(L10n.text("未开播"), tint: NativeTheme.info)
     } else {
-      NativeAdaptiveBadge("未入库", tint: NativeTheme.badgeMutedText)
+      NativeAdaptiveBadge(L10n.text("未入库"), tint: NativeTheme.badgeMutedText)
     }
   }
 
@@ -3304,7 +3324,7 @@ struct NativeMediaSeasonDetailPage: View {
 
   @ViewBuilder
   private func seasonResourceSearchDestination(episode: Int?) -> some View {
-    let baseTitle = seriesDetail.title ?? "作品资源"
+    let baseTitle = seriesDetail.title ?? L10n.text("作品资源")
     let resolvedSource =
       (seriesDetail.mediaSource?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
       ? seriesDetail.mediaSource! : identity.source)
@@ -3346,7 +3366,7 @@ struct NativeMediaSeasonDetailPage: View {
   }
 
   private func openSeasonSubscribeFiles() {
-    let baseTitle = seriesDetail.title ?? "订阅文件"
+    let baseTitle = seriesDetail.title ?? L10n.text("订阅文件")
     activeFilesTarget = NativeSubscribeFilesTarget(
       subscribeID: subscribeRecordID,
       mediaLookup: NativeSubscribeMediaLookup(
@@ -3612,7 +3632,7 @@ struct NativeMediaSeasonDetailPage: View {
     playingEpisodeNumber = target.episodeNumber
     defer { playingEpisodeNumber = nil }
 
-    let seriesTitle = seriesDetail.title ?? "剧集"
+    let seriesTitle = seriesDetail.title ?? L10n.text("剧集")
     let sortedPlayableNums = playableEpisodeIDs.keys.sorted()
     let epLookup = Dictionary(uniqueKeysWithValues: episodes.map { ($0.episodeNumber, $0) })
 
@@ -3706,7 +3726,7 @@ struct NativeMediaSeasonDetailPage: View {
       {
         activeEditorTarget = NativeMediaSubscribeEditTarget(
           subscribeID: cid,
-          title: "\(seriesDetail.title ?? "剧集") S\(String(format: "%02d", seasonNumber))",
+          title: "\(seriesDetail.title ?? L10n.text("剧集")) S\(String(format: "%02d", seasonNumber))",
           season: seasonNumber
         )
       }
@@ -3981,7 +4001,7 @@ struct NativePersonDetailPage: View {
                     .foregroundStyle(.primary.opacity(0.84))
                     .lineLimit(bioExpanded ? nil : 5)
                   if bio.count > 120 {
-                    Button(bioExpanded ? "收起简介" : "展开全部") {
+                    Button(L10n.text(bioExpanded ? "收起简介" : "展开全部")) {
                       withAnimation(.easeInOut(duration: 0.2)) { bioExpanded.toggle() }
                     }
                     .font(.caption.weight(.semibold))
@@ -4118,7 +4138,7 @@ struct NativePersonDetailPage: View {
             .strokeBorder(.white.opacity(0.10), lineWidth: 0.5)
         }
         .nativeMediaZoomSource(id: zoomSourceID, in: detailZoomNamespace, cornerRadius: 13)
-      Text(item.title ?? "未命名作品").font(.footnote.weight(.medium)).lineLimit(2)
+      Text(item.title ?? L10n.text("未命名作品")).font(.footnote.weight(.medium)).lineLimit(2)
       if let year = item.year, !year.isEmpty {
         Text(year).font(.caption).foregroundStyle(.primary.opacity(0.56))
       }

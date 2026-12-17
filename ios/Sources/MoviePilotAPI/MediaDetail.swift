@@ -103,9 +103,23 @@ public struct MediaImageSet: Decodable, Equatable, Sendable {
 /// 后端影视风格或制作国家标签，同时兼容 `{"name": "..."}` 对象与纯字符串元素。
 public struct MediaNamedTag: Decodable, Equatable, Sendable {
   public let name: String?
+  /// 后端按 `X-MoviePilot-Locale` 返回的本地化标签（`label` / `name_i18n` / `label_i18n`）。
+  public let label: String?
 
-  public init(name: String?) {
+  public init(name: String?, label: String? = nil) {
     self.name = name
+    self.label = label
+  }
+
+  /// 展示名优先后端本地化标签，缺失时用共享词条映射已知枚举（体裁/国家），未知值原样保留。
+  public var displayName: String? {
+    if let label, !label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+      return label
+    }
+    guard let name, !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+      return nil
+    }
+    return L10n.text(name)
   }
 
   public init(from decoder: Decoder) throws {
@@ -113,14 +127,22 @@ public struct MediaNamedTag: Decodable, Equatable, Sendable {
       let text = try? single.decode(String.self)
     {
       self.name = text
+      self.label = nil
       return
     }
     let container = try decoder.container(keyedBy: CodingKeys.self)
     self.name = try container.decodeIfPresent(String.self, forKey: .name)
+    self.label =
+      ((try? container.decodeIfPresent(String.self, forKey: .label)) ?? nil)
+      ?? ((try? container.decodeIfPresent(String.self, forKey: .nameI18n)) ?? nil)
+      ?? ((try? container.decodeIfPresent(String.self, forKey: .labelI18n)) ?? nil)
   }
 
   private enum CodingKeys: String, CodingKey {
     case name
+    case label
+    case nameI18n = "name_i18n"
+    case labelI18n = "label_i18n"
   }
 }
 
@@ -377,13 +399,19 @@ public struct MediaDetailPayload: Decodable, Equatable, Sendable {
   public let anilistID: Int?
   public let imdbID: String?
   public let type: String?
+  /// 后端本地化类型标签（`type_label`/`media_type_label` 及 `_i18n` 变体），仅供展示。
+  public let typeLabel: String?
   public let title: String?
   public let originalTitle: String?
   public let originalLanguage: String?
   public let year: String?
   public let releaseDate: String?
+  /// 后端本地化上映日期标签（`release_date_label`/`_i18n`），仅供展示。
+  public let releaseDateLabel: String?
   public let runtime: Int?
   public let status: String?
+  /// 后端本地化状态标签（`status_label`/`_i18n`），仅供展示。
+  public let statusLabel: String?
   public let tagline: String?
   public let contentRating: String?
   public let numberOfSeasons: Int?
@@ -402,10 +430,20 @@ public struct MediaDetailPayload: Decodable, Equatable, Sendable {
   public let actors: [MediaPersonSummary]?
   public let directors: [MediaPersonSummary]?
 
-  /// 提取清洗后的风格名称列表。
+  /// 提取清洗后的风格名称列表（后端原始枚举，供逻辑判断，勿直接展示）。
   public var genreNames: [String] {
     (genres ?? []).compactMap { $0.name?.trimmingCharacters(in: .whitespacesAndNewlines) }
       .filter { !$0.isEmpty }
+  }
+
+  /// 风格展示名：优先后端 `label`/`name_i18n`，缺失时共享词条映射。
+  public var displayGenreNames: [String] {
+    (genres ?? []).compactMap(\.displayName)
+  }
+
+  /// 制作地区展示名：优先后端 `label`/`name_i18n`，缺失时共享词条映射。
+  public var displayCountryNames: [String] {
+    (productionCountries ?? []).compactMap(\.displayName)
   }
 
   /// 优先展示 `season_info`，当豆瓣剧集仅提供 `seasons` / `season_years` 时自动拼装单季卡片。
@@ -445,6 +483,12 @@ public struct MediaDetailPayload: Decodable, Equatable, Sendable {
     self.anilistID = MediaDetailDecoding.flexibleInt(container, forKey: .anilistID)
     self.imdbID = try? container.decodeIfPresent(String.self, forKey: .imdbID)
     self.type = try? container.decodeIfPresent(String.self, forKey: .type)
+    self.typeLabel =
+      Self.firstNonEmpty(
+        try? container.decodeIfPresent(String.self, forKey: .typeLabel),
+        try? container.decodeIfPresent(String.self, forKey: .mediaTypeLabel),
+        try? container.decodeIfPresent(String.self, forKey: .typeI18n),
+        try? container.decodeIfPresent(String.self, forKey: .mediaTypeI18n))
     self.title = try? container.decodeIfPresent(String.self, forKey: .title)
 
     let rawOriginalTitle = try? container.decodeIfPresent(String.self, forKey: .originalTitle)
@@ -457,6 +501,10 @@ public struct MediaDetailPayload: Decodable, Equatable, Sendable {
     let rawReleaseDate = try? container.decodeIfPresent(String.self, forKey: .releaseDate)
     let rawFirstAirDate = try? container.decodeIfPresent(String.self, forKey: .firstAirDate)
     self.releaseDate = Self.firstNonEmpty(rawReleaseDate, rawFirstAirDate)
+    self.releaseDateLabel =
+      Self.firstNonEmpty(
+        try? container.decodeIfPresent(String.self, forKey: .releaseDateLabel),
+        try? container.decodeIfPresent(String.self, forKey: .releaseDateI18n))
 
     let parsedRuntime = MediaDetailDecoding.flexibleInt(container, forKey: .runtime)
     if let parsedRuntime, parsedRuntime > 0 {
@@ -470,6 +518,10 @@ public struct MediaDetailPayload: Decodable, Equatable, Sendable {
     }
 
     self.status = try? container.decodeIfPresent(String.self, forKey: .status)
+    self.statusLabel =
+      Self.firstNonEmpty(
+        try? container.decodeIfPresent(String.self, forKey: .statusLabel),
+        try? container.decodeIfPresent(String.self, forKey: .statusI18n))
     self.tagline = try? container.decodeIfPresent(String.self, forKey: .tagline)
     self.contentRating = try? container.decodeIfPresent(String.self, forKey: .contentRating)
     self.numberOfSeasons = MediaDetailDecoding.flexibleInt(container, forKey: .numberOfSeasons)
@@ -535,16 +587,24 @@ public struct MediaDetailPayload: Decodable, Equatable, Sendable {
     case anilistID = "anilist_id"
     case imdbID = "imdb_id"
     case type
+    case typeLabel = "type_label"
+    case mediaTypeLabel = "media_type_label"
+    case typeI18n = "type_i18n"
+    case mediaTypeI18n = "media_type_i18n"
     case title
     case originalTitle = "original_title"
     case originalName = "original_name"
     case originalLanguage = "original_language"
     case year
     case releaseDate = "release_date"
+    case releaseDateLabel = "release_date_label"
+    case releaseDateI18n = "release_date_i18n"
     case firstAirDate = "first_air_date"
     case runtime
     case episodeRunTime = "episode_run_time"
     case status
+    case statusLabel = "status_label"
+    case statusI18n = "status_i18n"
     case tagline
     case contentRating = "content_rating"
     case numberOfSeasons = "number_of_seasons"
@@ -636,15 +696,16 @@ public struct MediaSummaryItem: Decodable, Equatable, Sendable, Identifiable {
     return (source: resolvedSource, mediaID: idValue, type: resolvedType)
   }
 
-  /// 将后端或别名影视类型规范为 `电影` 或 `电视剧`，非法/未知类型返回 `nil` 供调用方回退。
+  /// 将后端或别名影视类型规范为协议枚举 `电影` 或 `电视剧`（不本地化，展示时再经 `L10n` 映射），
+  /// 非法/未知类型返回 `nil` 供调用方回退。
   public static func normalizeMediaType(_ raw: String?) -> String? {
     guard let trimmed = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty
     else { return nil }
     switch trimmed.lowercased() {
     case "电影", "movie":
-      return L10n.text("电影")
+      return "电影"
     case "电视剧", "剧集", "tv":
-      return L10n.text("电视剧")
+      return "电视剧"
     default:
       return nil
     }

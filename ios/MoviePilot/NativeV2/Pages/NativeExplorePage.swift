@@ -231,8 +231,8 @@ struct NativeExplorePage: View {
           } else if let extra = extraSources.first(where: { "extra:\($0.id)" == config.id }) {
             let active = selectedExtraID == extra.id
             sourceBrandCard(
-              brand: extra.name,
-              category: "插件源",
+              brand: extra.displayName,
+              category: L10n.text("插件源"),
               logoAsset: "logo-plugin",
               fallbackSymbol: "puzzlepiece.extension",
               brandTint: accent,
@@ -283,11 +283,11 @@ struct NativeExplorePage: View {
         .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
 
         VStack(alignment: .leading, spacing: 1.5) {
-          Text(brand)
+          Text(L10n.text(brand))
             .font(.caption.weight(active ? .bold : .semibold))
             .foregroundStyle(.primary.opacity(active ? 1.0 : 0.80))
             .lineLimit(1)
-          Text(category)
+          Text(L10n.text(category))
             .font(.system(size: 10, weight: active ? .semibold : .regular))
             .foregroundStyle(active ? accent : .secondary)
             .lineLimit(1)
@@ -418,7 +418,7 @@ struct NativeExplorePage: View {
           Button {
             onSelect(option.value)
           } label: {
-            Text(option.label)
+            Text(L10n.text(option.label))
               .font(.caption.weight(active ? .semibold : .medium))
               .foregroundStyle(active ? .white : .primary.opacity(0.72))
               .padding(.horizontal, 11)
@@ -871,6 +871,8 @@ enum NativeExploreSourceKind: String, CaseIterable, Identifiable, Hashable {
 /// 插件注册的扩展发现源投影。
 private struct NativeExtraDiscoverSource: Decodable, Sendable, Identifiable {
   let name: String
+  /// 后端本地化来源名（`label`/`name_i18n`），缺失时回退原始 `name`。
+  let nameLabel: String?
   let prefix: String
   let apiPath: String
   let type: String?
@@ -878,10 +880,31 @@ private struct NativeExtraDiscoverSource: Decodable, Sendable, Identifiable {
   /// 使用前缀与路径构造稳定标识。
   var id: String { prefix.isEmpty ? apiPath : prefix }
 
+  /// 展示名优先后端本地化标签。
+  var displayName: String {
+    if let nameLabel, !nameLabel.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+      return nameLabel
+    }
+    return name
+  }
+
   private enum CodingKeys: String, CodingKey {
     case name, type
+    case label
+    case nameI18n = "name_i18n"
     case prefix = "mediaid_prefix"
     case apiPath = "api_path"
+  }
+
+  init(from decoder: Decoder) throws {
+    let container = try decoder.container(keyedBy: CodingKeys.self)
+    name = try container.decode(String.self, forKey: .name)
+    nameLabel =
+      ((try? container.decodeIfPresent(String.self, forKey: .label)) ?? nil)
+      ?? ((try? container.decodeIfPresent(String.self, forKey: .nameI18n)) ?? nil)
+    prefix = ((try? container.decodeIfPresent(String.self, forKey: .prefix)) ?? nil) ?? ""
+    apiPath = ((try? container.decodeIfPresent(String.self, forKey: .apiPath)) ?? nil) ?? ""
+    type = try? container.decodeIfPresent(String.self, forKey: .type)
   }
 }
 
@@ -1106,7 +1129,7 @@ private struct NativeExploreAPIItem: Decodable, Sendable {
     let ratingText = voteAverage.flatMap { $0 > 0 ? String(format: "%.1f", $0) : nil }
     return NativeExploreItem(
       identity: identity,
-      title: title ?? "未命名作品",
+      title: title ?? L10n.text("未命名作品"),
       subtitle: year,
       posterReference: posterPath,
       ratingText: ratingText
@@ -1160,7 +1183,7 @@ private struct NativeExploreSourceConfig: Identifiable, Codable, Equatable, Send
     for extra in extras {
       let key = "extra:\(extra.id)"
       available[key] = NativeExploreSourceConfig(
-        id: key, title: extra.name, symbol: "puzzlepiece.extension", enabled: true)
+        id: key, title: extra.displayName, symbol: "puzzlepiece.extension", enabled: true)
     }
     var seen: Set<String> = []
     var result: [NativeExploreSourceConfig] = []
@@ -1215,7 +1238,7 @@ private struct NativeExploreSourcesSheet: View {
                   .font(.body.weight(.medium))
                   .foregroundStyle(appearance.accentColor)
                   .frame(width: 24)
-                Text(item.title)
+                Text(L10n.text(item.title))
                   .font(.subheadline.weight(.medium))
                   .foregroundStyle(.primary)
                 Spacer(minLength: 8)
