@@ -24,7 +24,7 @@ struct MoviePilotHomeWidget: Widget {
       MoviePilotWidgetView(entry: $0)
     }
     .configurationDisplayName("MoviePilot")
-    .description("查看服务概览、下载、近期入库与订阅。")
+    .description(L10n.text("查看服务概览、下载、近期入库与订阅。"))
     .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
   }
 }
@@ -39,7 +39,7 @@ struct MoviePilotStatusWidget: Widget {
       MoviePilotWidgetView(entry: $0)
     }
     .configurationDisplayName("MoviePilot 状态")
-    .description("在锁屏查看下载、上传速度及只读状态。")
+    .description(L10n.text("在锁屏查看下载、上传速度及只读状态。"))
     .supportedFamilies([.accessoryInline, .accessoryCircular, .accessoryRectangular])
   }
 }

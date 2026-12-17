@@ -31,7 +31,7 @@ public struct PluginDeviceNotificationRequest: Equatable, Sendable {
       guard let string = value as? String,
         !string.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
       else {
-        throw PluginDeviceNotificationFailure.invalid("通知标识不能为空")
+        throw PluginDeviceNotificationFailure.invalid(L10n.text("通知标识不能为空"))
       }
     }
     let delay: Double
@@ -48,7 +48,7 @@ public struct PluginDeviceNotificationRequest: Equatable, Sendable {
     }
     let notificationID = (payload["id"] as? String) ?? makeID()
     guard !notificationID.isEmpty else {
-      throw PluginDeviceNotificationFailure.invalid("通知标识不能为空")
+      throw PluginDeviceNotificationFailure.invalid(L10n.text("通知标识不能为空"))
     }
     id = notificationID
     systemIdentifier = "mp.plugin.notify:\(pluginID.utf8.count):\(pluginID)\(notificationID)"

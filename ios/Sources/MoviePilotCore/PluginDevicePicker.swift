@@ -201,7 +201,7 @@ public enum PluginDevicePickerReader {
       guard attributes[.type] as? FileAttributeType == .typeRegular,
         let size = attributes[.size] as? NSNumber, size.int64Value >= 0,
         size.uint64Value <= UInt64(Int.max)
-      else { throw PluginDevicePickerFailure("READ_FAILED", 500, "无法获取所选文件大小") }
+      else { throw PluginDevicePickerFailure("READ_FAILED", 500, L10n.text("无法获取所选文件大小")) }
       let actualName = name ?? url.lastPathComponent
       let values = try url.resourceValues(forKeys: [.contentTypeKey])
       let suppliedType = providerType.flatMap(UTType.init)
@@ -229,7 +229,7 @@ public enum PluginDevicePickerReader {
     name: String, mimeType: String, sizeBytes: Int, options: PluginDevicePickerOptions,
     open: () throws -> (read: (Int) throws -> Data, close: () throws -> Void)
   ) throws -> PluginDevicePickedFile {
-    guard sizeBytes >= 0 else { throw PluginDevicePickerFailure("READ_FAILED", 500, "无法获取所选文件大小") }
+    guard sizeBytes >= 0 else { throw PluginDevicePickerFailure("READ_FAILED", 500, L10n.text("无法获取所选文件大小")) }
     try options.validate(name: name, mimeType: mimeType)
     if !options.includeBase64 {
       return PluginDevicePickedFile(

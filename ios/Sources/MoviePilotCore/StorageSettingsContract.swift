@@ -216,7 +216,7 @@ public enum AlistLoginMode: String, CaseIterable, Identifiable, Sendable {
   public var title: String {
     switch self {
     case .username: return "用户名密码"
-    case .token: return "令牌 Token"
+    case .token: return L10n.text("令牌 Token")
     case .guest: return "访客模式"
     }
   }
@@ -242,9 +242,9 @@ public enum StorageManagementHelper {
   /// 返回存储提供方类型的中文显示名称。
   public static func displayTypeLabel(for type: String) -> String {
     switch type.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
-    case "local": return "本地存储"
-    case "alipan": return "阿里云盘"
-    case "u115": return "115网盘"
+    case "local": return L10n.text("本地存储")
+    case "alipan": return L10n.text("阿里云盘")
+    case "u115": return L10n.text("115网盘")
     case "rclone": return "RClone"
     case "alist": return "OpenList"
     case "alistgo": return "AList"

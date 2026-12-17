@@ -163,7 +163,7 @@ final class PluginAVCaptureScanBackend: NSObject, PluginScanCaptureBackend,
   init(
     makeInput: @escaping () throws -> AVCaptureDeviceInput = {
       guard let device = PluginAVCaptureScanBackend.camera() else {
-        throw PluginDeviceScanFailure("UNSUPPORTED", 501, "当前设备没有可用扫码相机")
+        throw PluginDeviceScanFailure("UNSUPPORTED", 501, L10n.text("当前设备没有可用扫码相机"))
       }
       return try AVCaptureDeviceInput(device: device)
     }

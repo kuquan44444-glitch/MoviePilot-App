@@ -10,10 +10,10 @@ public enum PlaybackRouteKind: String, Codable, Sendable, Equatable, Hashable {
   /// 面向用户展示的默认简体中文路由标签键（对应 `shared/l10n/app.strings.json`）。
   public var labelKey: String {
     switch self {
-    case .strmDirect: return "STRM 直链"
-    case .serverLan: return "局域网直连"
-    case .serverWan: return "外网直连"
-    case .mpProxy: return "后台中转"
+    case .strmDirect: return L10n.text("STRM 直链")
+    case .serverLan: return L10n.text("局域网直连")
+    case .serverWan: return L10n.text("外网直连")
+    case .mpProxy: return L10n.text("后台中转")
     }
   }
 }

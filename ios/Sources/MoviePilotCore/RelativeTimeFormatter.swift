@@ -24,7 +24,7 @@ public enum RelativeTimeFormatter {
   public static func format(date: Date, now: Date = Date()) -> String {
     let elapsed = Int(now.timeIntervalSince(date))
     if elapsed < 1 {
-      return "刚刚"
+      return L10n.text("刚刚")
     }
     if elapsed < 60 {
       return "\(elapsed)秒前"

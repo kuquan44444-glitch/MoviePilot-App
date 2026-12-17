@@ -186,10 +186,10 @@ public final class PluginDeviceScanHandler {
     do {
       let options = try PluginDeviceScanOptions(payload: payload, requestID: requestID)
       guard environment.available() else {
-        throw PluginDeviceScanFailure("UNSUPPORTED", 501, "当前设备没有可用扫码相机")
+        throw PluginDeviceScanFailure("UNSUPPORTED", 501, L10n.text("当前设备没有可用扫码相机"))
       }
       guard request == nil, let lease = interactions.acquire(owner: owner, kind: "scan") else {
-        throw PluginDeviceScanFailure("SCAN_BUSY", 409, "已有打开或正在关闭的相机或选择器")
+        throw PluginDeviceScanFailure("SCAN_BUSY", 409, L10n.text("已有打开或正在关闭的相机或选择器"))
       }
       let current = Request(id: UUID(), requestID: requestID, options: options, lease: lease)
       request = current

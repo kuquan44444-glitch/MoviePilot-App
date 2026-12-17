@@ -366,7 +366,7 @@ struct MoviePilotNowPlayingWidgetView: View {
           .font(.subheadline)
           .foregroundStyle(.tint)
           .widgetAccentable()
-        Text("正在播放")
+        Text(L10n.text("正在播放"))
           .font(.caption.weight(.semibold))
           .lineLimit(1)
         Spacer(minLength: 0)

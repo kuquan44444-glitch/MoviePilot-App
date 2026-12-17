@@ -1784,7 +1784,7 @@ struct NativeMediaDetailSkeletonView: View {
         }
 
         VStack(alignment: .leading, spacing: 14) {
-          Text("你可能也喜欢")
+          Text(L10n.text("你可能也喜欢"))
             .font(.title3.weight(.bold))
           ScrollView(.horizontal, showsIndicators: false) {
             HStack(alignment: .top, spacing: 12) {
@@ -1803,7 +1803,7 @@ struct NativeMediaDetailSkeletonView: View {
 
         CinematicPanel(padding: 18) {
           VStack(alignment: .leading, spacing: 12) {
-            Text("作品资料")
+            Text(L10n.text("作品资料"))
               .font(.headline)
             ForEach(0..<4, id: \.self) { idx in
               if idx > 0 {

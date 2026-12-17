@@ -74,10 +74,10 @@ struct MoviePilotConfiguration: WidgetConfigurationIntent {
   static let title: LocalizedStringResource = "MoviePilot 小组件"
   static let description = IntentDescription("选择已在 App 中启用的服务与只读内容。")
 
-  @Parameter(title: "服务") var account: WidgetAccountEntity?
-  @Parameter(title: "内容", optionsProvider: WidgetContentOptions()) var content:
+  @Parameter(title: L10n.text("服务")) var account: WidgetAccountEntity?
+  @Parameter(title: L10n.text("内容"), optionsProvider: WidgetContentOptions()) var content:
     WidgetSelectionContent?
-  @Parameter(title: "显示媒体名称", default: true) var showMediaNames: Bool
+  @Parameter(title: L10n.text("显示媒体名称"), default: true) var showMediaNames: Bool
 }
 
 /// 插件桌面小组件可选择的单个卡片条目，仅携带插件标识与子键，不含服务器地址或凭据。
@@ -170,7 +170,7 @@ struct MoviePilotPluginConfiguration: WidgetConfigurationIntent {
   static let title: LocalizedStringResource = "MoviePilot 插件小组件"
   static let description = IntentDescription("选择已在 App 中启用的服务与插件桌面小组件。")
 
-  @Parameter(title: "服务") var account: WidgetAccountEntity?
+  @Parameter(title: L10n.text("服务")) var account: WidgetAccountEntity?
   @Parameter(title: "插件小组件", optionsProvider: PluginWidgetOptionsProvider())
   var widget: PluginWidgetSelectionEntity?
 }
@@ -181,7 +181,7 @@ struct NowPlayingControlIntent: AppIntent {
   static let description = IntentDescription("向正在运行的音频插件发送播放、切歌或喜欢指令。")
 
   @Parameter(title: "指令") var command: String
-  @Parameter(title: "插件标识") var pluginId: String
+  @Parameter(title: L10n.text("插件标识")) var pluginId: String
 
   /// 供系统序列化的默认空构造器。
   init() {
@@ -213,7 +213,7 @@ struct PluginWidgetActionIntent: AppIntent {
   static let title: LocalizedStringResource = "触发插件小组件动作"
   static let description = IntentDescription("向目标插件派发桌面小组件自定义按钮动作。")
 
-  @Parameter(title: "插件标识") var pluginId: String
+  @Parameter(title: L10n.text("插件标识")) var pluginId: String
   @Parameter(title: "小组件键") var widgetKey: String
   @Parameter(title: "动作标识") var actionId: String
 

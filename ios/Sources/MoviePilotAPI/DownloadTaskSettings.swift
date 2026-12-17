@@ -136,9 +136,9 @@ public struct DownloadTaskSettings: Sendable {
     if field.numeric {
       guard text.count <= 128, text.allSatisfy({ "0123456789+-.eE".contains($0) }),
         let number = Double(text), number.isFinite
-      else { return "请输入有效数字" }
-      if (field == .download || field == .upload) && number < 0 { return "限速不能为负数" }
-      if field == .minutes && Int32(exactly: number) == nil { return "请输入整数分钟" }
+      else { return L10n.text("请输入有效数字") }
+      if (field == .download || field == .upload) && number < 0 { return L10n.text("限速不能为负数") }
+      if field == .minutes && Int32(exactly: number) == nil { return L10n.text("请输入整数分钟") }
     }
     if field == .trackers {
       for address in entries(field) {
@@ -146,7 +146,7 @@ public struct DownloadTaskSettings: Sendable {
           let url = URLComponents(string: address),
           let scheme = url.scheme?.lowercased(), ["http", "https", "udp"].contains(scheme),
           let host = url.host, !host.isEmpty
-        else { return "每行填写一个 HTTP、HTTPS 或 UDP 地址" }
+        else { return L10n.text("每行填写一个 HTTP、HTTPS 或 UDP 地址") }
       }
     }
     return nil

@@ -1,4 +1,5 @@
 import Foundation
+import MoviePilotCore
 
 /// 跨媒体源兼容的人物图片集合，既支持单个字符串 URL，也支持后端 `MediaImageSet` 多尺寸字典。
 public struct MediaImageSet: Decodable, Equatable, Sendable {
@@ -230,7 +231,7 @@ public struct MediaPersonSummary: Decodable, Equatable, Sendable, Identifiable {
         return trimmed
       }
     }
-    return "演职员"
+    return L10n.text("演职员")
   }
 
   /// 角色或职业副标（兼容 TMDB `character`、豆瓣 `roles` 与 Bangumi `career`）。
@@ -641,9 +642,9 @@ public struct MediaSummaryItem: Decodable, Equatable, Sendable, Identifiable {
     else { return nil }
     switch trimmed.lowercased() {
     case "电影", "movie":
-      return "电影"
+      return L10n.text("电影")
     case "电视剧", "剧集", "tv":
-      return "电视剧"
+      return L10n.text("电视剧")
     default:
       return nil
     }

@@ -422,7 +422,7 @@ public struct ChannelNotificationRule: Codable, Sendable, Equatable, Identifiabl
   ) -> String? {
     let normalized = normalizedForSubmit()
     if normalized.name.count > 80 {
-      return "规则名称不能超过 80 个字符"
+      return L10n.text("规则名称不能超过 80 个字符")
     }
     if !allowedKinds.isEmpty && !allowedKinds.contains(normalized.kind)
       && normalized.kind != "review"
@@ -579,11 +579,11 @@ public struct ChannelInteractionMatch: Codable, Sendable, Equatable, Identifiabl
   /// 校验匹配规则（私聊无需目标 ID，用户/群组必填目标 ID）。
   public var validationError: String? {
     if name.trimmingCharacters(in: .whitespacesAndNewlines).count > 80 {
-      return "规则名称不能超过 80 个字符"
+      return L10n.text("规则名称不能超过 80 个字符")
     }
     let trimmed = target?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     if kind != "private" && trimmed.isEmpty {
-      return "用户或群组匹配规则必须填写目标 ID"
+      return L10n.text("用户或群组匹配规则必须填写目标 ID")
     }
     return nil
   }
@@ -651,11 +651,11 @@ public struct ChannelAdmissionRule: Codable, Sendable, Equatable, Identifiable {
   /// 校验准入规则（目标 ID + 至少勾选一项权限范围）。
   public var validationError: String? {
     if name.trimmingCharacters(in: .whitespacesAndNewlines).count > 80 {
-      return "规则名称不能超过 80 个字符"
+      return L10n.text("规则名称不能超过 80 个字符")
     }
     let trimmed = target?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     if kind != "private" && trimmed.isEmpty {
-      return "用户或群组匹配规则必须填写目标 ID"
+      return L10n.text("用户或群组匹配规则必须填写目标 ID")
     }
     if scopes.isEmpty {
       return "请至少勾选一项允许的操作权限"
@@ -1322,9 +1322,9 @@ public enum ChannelSettingsHelper {
   public static func localizedCapabilityLabel(key: String, fallback: String) -> String {
     switch key {
     case "channelSettings.ruleKind.channel": return "频道"
-    case "channelSettings.ruleKind.group": return "群组"
-    case "channelSettings.ruleKind.user": return "用户"
-    case "channelSettings.ruleKind.private": return "私聊"
+    case "channelSettings.ruleKind.group": return L10n.text("群组")
+    case "channelSettings.ruleKind.user": return L10n.text("用户")
+    case "channelSettings.ruleKind.private": return L10n.text("私聊")
     case "channelSettings.deliveryRules.channel": return "指定频道"
     case "channelSettings.newCredential": return "新的机器人令牌"
     case "channelSettings.rotateCredential": return "核验并轮换令牌"
@@ -1362,7 +1362,7 @@ public enum ChannelSettingsHelper {
   /// 自动下载模式中文标签。
   public static func autoDownloadModeLabel(_ mode: String) -> String {
     switch mode {
-    case "off": return "关闭"
+    case "off": return L10n.text("关闭")
     case "specified": return "指定规则"
     case "all": return "全部允许"
     default: return mode
@@ -1391,9 +1391,9 @@ public enum ChannelSettingsHelper {
 
   private static func defaultRuleKindLabel(_ kind: String) -> String {
     switch kind {
-    case "user": return "用户"
-    case "group": return "群组"
-    case "private": return "私聊"
+    case "user": return L10n.text("用户")
+    case "group": return L10n.text("群组")
+    case "private": return L10n.text("私聊")
     default: return kind
     }
   }
