@@ -48,15 +48,13 @@ import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.rounded.Album
 import androidx.compose.material.icons.rounded.HourglassEmpty
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.PlayCircle
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Subtitles
 import androidx.compose.material.icons.rounded.UnfoldMore
@@ -126,13 +124,14 @@ import com.moviepilot.designsystem.NativeEpisodeShelfSkeleton
 import com.moviepilot.designsystem.NativeGlassSheet
 import com.moviepilot.designsystem.NativeMediaDetailSkeleton
 import com.moviepilot.designsystem.NativePosterShelfSkeleton
+import com.moviepilot.designsystem.NativeSavedBadge
+import com.moviepilot.feature.subscribe.isSavedToWatchLater
+import com.moviepilot.feature.subscribe.rememberWatchLaterSubscriptions
 import com.moviepilot.designsystem.NativeSectionHeader
 import com.moviepilot.designsystem.NativeTopStatusBarProgressiveBlur
 import com.moviepilot.designsystem.PlaybackPreferencesStore
 import com.moviepilot.designsystem.ProvideSkeletonShimmer
 import com.moviepilot.designsystem.moviePilotText
-import com.moviepilot.feature.subscribe.SubscribeFilesSheet
-import com.moviepilot.feature.subscribe.SubscribeEditorSheet
 import com.moviepilot.media.ExternalPlayerLauncher
 import com.moviepilot.media.MediaPlaybackRequest
 import com.moviepilot.media.QueueTrackSpec
@@ -165,13 +164,6 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
-
-/** 将新增订阅草稿收拢为一个页面状态，避免大型 Compose 详情方法产生超限的 DEX 寄存器。 */
-private class MediaLibrarySubscriptionState {
-    var draft by mutableStateOf<SubscribeItemDto?>(null)
-    var complete by mutableStateOf<Boolean?>(null)
-    var preparing by mutableStateOf(false)
-}
 
 /** 外部媒体站点入口的标题和地址。 */
 private data class ExternalLinkChipItem(
@@ -445,7 +437,6 @@ fun MediaServerDetailScreen(
     }
     val density = LocalDensity.current
     val heroHeightPx = with(density) { heroHeight.toPx().coerceAtLeast(1f) }
-    val resourceSearchEnabled = false // 精简版：不提供站点资源搜索入口
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
 
@@ -488,7 +479,7 @@ fun MediaServerDetailScreen(
     var blurayPrechecked by remember(screenKey) { mutableStateOf(false) }
     var blurayDialogOpen by remember(screenKey) { mutableStateOf(false) }
 
-    // 权威乐观订阅状态（跨异步加载保活，支持退订与查看订阅文件详情）
+    // 权威乐观保存状态（跨异步加载保活，支持从稍后观看移除）
     var libraryStatus by remember(screenKey) { mutableStateOf(MediaLibraryStatusDto(inLibrary = true, server = server, itemId = itemId)) }
     var subscribedMovie by remember(screenKey) { mutableStateOf(false) }
     var subscribedSeasons by remember(screenKey) { mutableStateOf<Set<Int>>(emptySet()) }
@@ -497,9 +488,9 @@ fun MediaServerDetailScreen(
     var movieSubscribeId by remember(screenKey) { mutableStateOf<Int?>(null) }
     val seasonSubscribeIds = remember(screenKey) { mutableStateMapOf<Int, Int>() }
     var showUnsubscribeDialog by remember(screenKey) { mutableStateOf(false) }
-    var activeSubscribeFilesId by remember(screenKey) { mutableStateOf<Int?>(null) }
     var isMutatingSubscribe by remember(screenKey) { mutableStateOf(false) }
-    val subscriptionState = remember(screenKey) { MediaLibrarySubscriptionState() }
+    // 类似作品海报「已保存」徽标按稍后观看列表判定
+    val watchLaterSubscriptions = rememberWatchLaterSubscriptions(repository)
 
     fun toCardSeed(d: MediaServerItemDetailDto): MediaCardItem {
         val isTvItem = MoviePilotRepository.isTvType(d.mediaType.ifBlank { d.itemType })
@@ -929,13 +920,6 @@ fun MediaServerDetailScreen(
     } else {
         effectiveMovieSubscribed
     }
-    LaunchedEffect(screenKey, d?.itemId, currentSeasonNum) {
-        subscriptionState.complete = null
-        val current = d ?: return@LaunchedEffect
-        val complete = repository.fetchMediaLibraryComplete(toCardSeed(current), if (isTv) currentSeasonNum else null)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        subscriptionState.complete = complete
-    }
     val subscribedEmeraldBg = Color(0xFF1F9D55)
     val subscribedEmeraldBorder = if (colors.isDark) Color(0xFF34C759) else Color(0xFF1F9D55)
 
@@ -1063,29 +1047,37 @@ fun MediaServerDetailScreen(
         )
     }
 
-    /** 只在用户确认完整表单后创建订阅，取消弹层不会产生写请求。 */
-    suspend fun handleSubscribeCurrent(draft: SubscribeItemDto) {
+    /** 一键保存到稍后观看：只发送作品与季信息，不弹出 torrent 规则编辑框，也不带洗版参数。 */
+    suspend fun saveToWatchLater(detail: MediaServerItemDetailDto) {
         if (isMutatingSubscribe) return
         isMutatingSubscribe = true
-        val sNum = draft.season
+        val seed = toCardSeed(detail)
+        val sNum = if (isTv) currentSeasonNum else null
         val (ok, msg, createdId) = try {
-            repository.createOrUpdateSubscriptionFull(draft)
+            repository.createQuickSubscription(
+                SubscribeItemDto(
+                    name = seed.title,
+                    year = seed.year,
+                    type = seed.type,
+                    season = sNum,
+                    mediaSource = seed.source,
+                    mediaId = seed.mediaId.orEmpty(),
+                ),
+            )
         } finally {
             isMutatingSubscribe = false
         }
         if (ok) {
-            subscriptionState.draft = null
             if (isTv && sNum != null) {
                 userSeasonOverrides[sNum] = true
                 subscribedSeasons = subscribedSeasons + sNum
                 if (createdId != null && createdId > 0) seasonSubscribeIds[sNum] = createdId
-                feedback = moviePilotCoreText("已订阅第 %@ 季", sNum)
             } else {
                 userMovieOverride = true
                 subscribedMovie = true
                 if (createdId != null && createdId > 0) movieSubscribeId = createdId
-                feedback = moviePilotCoreText("已添加到我的订阅")
             }
+            feedback = moviePilotCoreText("已保存")
             feedbackIsError = false
         } else {
             feedbackIsError = true
@@ -1147,8 +1139,8 @@ fun MediaServerDetailScreen(
         screenKey = screenKey,
         listState = listState,
         active = remoteFocusActive,
-        blocked = showTopMoreMenu || showUnsubscribeDialog || activeSubscribeFilesId != null ||
-            subscriptionState.draft != null || showVersionPickerSheet || showPrePlayAudioSheet || showPrePlaySubtitleSheet,
+        blocked = showTopMoreMenu || showUnsubscribeDialog ||
+            showVersionPickerSheet || showPrePlayAudioSheet || showPrePlaySubtitleSheet,
         ready = d != null && !isLoading,
     )
 
@@ -1472,22 +1464,10 @@ fun MediaServerDetailScreen(
                                                 if (isCurrentSubscribed) {
                                                     showUnsubscribeDialog = true
                                                 } else {
-                                                    scope.launch {
-                                                        subscriptionState.preparing = true
-                                                        try {
-                                                            val seed = toCardSeed(d)
-                                                            val season = if (isTv) currentSeasonNum else null
-                                                            val complete = subscriptionState.complete ?: repository.fetchMediaLibraryComplete(seed, season)
-                                                            subscriptionState.draft = repository.prepareMediaLibrarySubscription(seed, season, complete)
-                                                            if (subscriptionState.draft == null) {
-                                                                feedbackIsError = true
-                                                                feedback = moviePilotText("无法获取媒体标识或默认订阅规则，请重试")
-                                                            }
-                                                        } finally { subscriptionState.preparing = false }
-                                                    }
+                                                    scope.launch { saveToWatchLater(d) }
                                                 }
                                             },
-                                            enabled = !isMutatingSubscribe && !subscriptionState.preparing,
+                                            enabled = !isMutatingSubscribe,
                                             colors = ButtonDefaults.buttonColors(
                                                 containerColor = if (isCurrentSubscribed) subscribedEmeraldBg else colors.surfaceContainerHigh,
                                                 contentColor = if (isCurrentSubscribed) Color.White else colors.textPrimary,
@@ -1506,23 +1486,16 @@ fun MediaServerDetailScreen(
                                                 ),
                                         ) {
                                             Icon(
-                                                if (isCurrentSubscribed) Icons.Rounded.CheckCircle else Icons.Outlined.BookmarkBorder,
+                                                if (isCurrentSubscribed) Icons.Rounded.Bookmark else Icons.Outlined.BookmarkBorder,
                                                 contentDescription = null,
                                                 modifier = Modifier.size(18.dp),
                                             )
                                             Spacer(Modifier.width(6.dp))
                                             Text(
                                                 text = when {
-                                                    isCurrentSubscribed && isTv && effectiveSubscribedSeasons.size > 1 ->
-                                                        moviePilotText("已订阅 %@ 季", effectiveSubscribedSeasons.size)
-                                                    isCurrentSubscribed && isTv ->
-                                                        moviePilotText("第 %@ 季已订阅", if (currentSeasonNum in effectiveSubscribedSeasons) currentSeasonNum else (effectiveSubscribedSeasons.firstOrNull() ?: currentSeasonNum))
-                                                    isCurrentSubscribed -> moviePilotText("已订阅")
-                                                    subscriptionState.preparing -> moviePilotText("准备中…")
-                                                    subscriptionState.complete == true && isTv -> moviePilotText("洗版第 %@ 季", currentSeasonNum)
-                                                    subscriptionState.complete == true -> moviePilotText("洗版")
-                                                    isTv -> moviePilotText("订阅第 %@ 季", currentSeasonNum)
-                                                    else -> moviePilotText("添加订阅")
+                                                    isMutatingSubscribe -> moviePilotText("提交中…")
+                                                    isCurrentSubscribed -> moviePilotText("已保存")
+                                                    else -> moviePilotText("保存到稍后观看")
                                                 },
                                                 fontSize = if (isCompactLandscape) 13.5.sp else 14.5.sp,
                                                 fontWeight = FontWeight.Bold,
@@ -2164,6 +2137,11 @@ fun MediaServerDetailScreen(
                                                             modifier = Modifier.fillMaxSize(),
                                                         )
                                                     }
+                                                    if (sim.isSavedToWatchLater(watchLaterSubscriptions)) {
+                                                        NativeSavedBadge(
+                                                            modifier = Modifier.align(Alignment.TopEnd).padding(6.dp),
+                                                        )
+                                                    }
                                                     if (sim.voteAverage > 0.0) {
                                                         Box(
                                                             modifier = Modifier
@@ -2290,7 +2268,6 @@ fun MediaServerDetailScreen(
             backModifier = remoteNavigation.backModifier(),
             toolbarModifier = remoteNavigation.toolbarModifier(),
             onBack = onBack,
-            resourceSearchEnabled = resourceSearchEnabled,
             showMoreMenu = showTopMoreMenu,
             onShowMoreMenuChange = { showTopMoreMenu = it },
             detail = d,
@@ -2314,9 +2291,6 @@ fun MediaServerDetailScreen(
                     prePlayOverride = prePlayOverride,
                 )
             },
-            onOpenMetadataPage = { current ->
-                onOpenMedia(toCardSeed(current).copy(serverItemId = null, serverName = null))
-            },
             onRefresh = {
                 isRefreshing = true
                 scope.launch { loadAll(clearOverrides = true) }
@@ -2324,17 +2298,7 @@ fun MediaServerDetailScreen(
         )
     }
 
-    // 取消订阅或查看关联订阅文件详情弹窗
-    subscriptionState.draft?.let { draft ->
-        SubscribeEditorSheet(
-            item = draft,
-            repository = repository,
-            onDismiss = { if (!isMutatingSubscribe) subscriptionState.draft = null },
-            isSaving = isMutatingSubscribe,
-            onSave = { edited -> scope.launch { handleSubscribeCurrent(edited) } },
-        )
-    }
-
+    // 从稍后观看移除确认弹窗
     if (blurayDialogOpen) {
         MediaServerBlurayDialog(
             isIso = blurayPresence?.isIso == true,
@@ -2375,16 +2339,9 @@ fun MediaServerDetailScreen(
         } else {
             null
         }
-        val knownSubId = if (isTv && targetSeason != null) {
-            seasonSubscribeIds[targetSeason] ?: libraryStatus.seasonSubscribeIds[targetSeason]
-        } else {
-            movieSubscribeId ?: libraryStatus.subscribeId
-        }
         MediaServerUnsubscribeDialog(
-            title = if (isTv && targetSeason != null) moviePilotCoreText("第 %@ 季已订阅", targetSeason) else moviePilotCoreText("《%@》已订阅", d.seriesName.ifBlank { d.title }),
-            knownSubscribeId = knownSubId,
+            title = moviePilotCoreText("已保存"),
             onDismiss = { showUnsubscribeDialog = false },
-            onViewFiles = { subId -> activeSubscribeFilesId = subId },
             onConfirm = {
                 scope.launch {
                     isMutatingSubscribe = true
@@ -2407,32 +2364,6 @@ fun MediaServerDetailScreen(
                         feedbackIsError = true
                         feedback = msg
                     }
-                }
-            },
-        )
-    }
-
-    if (activeSubscribeFilesId != null && d != null) {
-        val subId = activeSubscribeFilesId!!
-        SubscribeFilesSheet(
-            subscribeId = subId,
-            seedSubscribe = SubscribeItemDto(
-                id = subId,
-                name = d.seriesName.ifBlank { d.title },
-                year = d.year,
-                type = if (isTv) "电视剧" else "电影",
-                season = if (isTv) currentSeasonNum else null,
-                poster = d.poster ?: fallbackPoster,
-                backdrop = d.backdrop,
-                vote = d.rating,
-            ),
-            repository = repository,
-            onDismiss = { activeSubscribeFilesId = null },
-            onPlayMedia = onPlayMedia,
-            onOpenServerItem = { targetId, targetSrv, title ->
-                activeSubscribeFilesId = null
-                if (targetId != itemId || targetSrv != activeServerName) {
-                    onOpenServerDetail(targetId, targetSrv, title, d.poster)
                 }
             },
         )
@@ -2522,7 +2453,6 @@ private fun BoxScope.MediaServerDetailTopBar(
     backModifier: Modifier,
     toolbarModifier: Modifier,
     onBack: () -> Unit,
-    resourceSearchEnabled: Boolean,
     showMoreMenu: Boolean,
     onShowMoreMenuChange: (Boolean) -> Unit,
     detail: MediaServerItemDetailDto?,
@@ -2543,7 +2473,6 @@ private fun BoxScope.MediaServerDetailTopBar(
         sourceId: String?,
         prePlayOverride: ResolvedPrePlayPlayback?,
     ) -> Unit,
-    onOpenMetadataPage: (MediaServerItemDetailDto) -> Unit,
     onRefresh: () -> Unit,
 ) {
     val colors = LocalMoviePilotColors.current
@@ -2574,7 +2503,7 @@ private fun BoxScope.MediaServerDetailTopBar(
             .then(backModifier),
     )
 
-    // 右上角搜索 + 更多操作胶囊（1:1 对应图2右上角胶囊）
+    // 右上角更多操作胶囊
     Box(
         modifier = Modifier
             .align(Alignment.TopEnd)
@@ -2586,17 +2515,6 @@ private fun BoxScope.MediaServerDetailTopBar(
             .padding(end = 16.dp, top = if (isCompactLandscape) 6.dp else 8.dp),
     ) {
         CinematicGlassCapsule {
-            if (resourceSearchEnabled) {
-                IconButton(
-                    onClick = {
-                        val q = d?.seriesName?.ifBlank { d.title } ?: fallbackTitle
-                        Unit
-                    },
-                    modifier = Modifier.size(if (isCompactLandscape) 36.dp else 40.dp).then(toolbarModifier),
-                ) {
-                    Icon(Icons.Rounded.Search, contentDescription = moviePilotText("搜索资源"), tint = colors.textPrimary, modifier = Modifier.size(20.dp))
-                }
-            }
             IconButton(
                 onClick = { onShowMoreMenuChange(true) },
                 modifier = Modifier.size(if (isCompactLandscape) 36.dp else 40.dp).then(toolbarModifier),
@@ -2645,24 +2563,6 @@ private fun BoxScope.MediaServerDetailTopBar(
                             itemId = ep?.itemId ?: d.itemId,
                             playUrl = d.playUrl,
                         )
-                    },
-                )
-            }
-            if (d != null && (!d.tmdbId.isNullOrBlank() || !d.doubanId.isNullOrBlank())) {
-                DropdownMenuItem(
-                    text = { Text(moviePilotText("查看影视元数据页")) },
-                    onClick = {
-                        onShowMoreMenuChange(false)
-                        onOpenMetadataPage(d)
-                    },
-                )
-            }
-            if (!d?.playUrl.isNullOrBlank()) {
-                DropdownMenuItem(
-                    text = { Text(moviePilotText("在浏览器打开播放页")) },
-                    onClick = {
-                        onShowMoreMenuChange(false)
-                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(d.playUrl))) }
                     },
                 )
             }
@@ -3120,43 +3020,18 @@ private fun MediaServerBlurayDialog(
     )
 }
 
-/** 已订阅条目的取消订阅确认弹窗。 */
+/** 已保存条目从稍后观看移除的确认弹窗。 */
 @Composable
 private fun MediaServerUnsubscribeDialog(
     title: String,
-    knownSubscribeId: Int?,
     onDismiss: () -> Unit,
-    onViewFiles: (Int) -> Unit,
     onConfirm: () -> Unit,
 ) {
-    val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(
-                    if (knownSubscribeId != null && knownSubscribeId > 0) {
-                        moviePilotText("可查看当前订阅关联的下载任务与媒体库文件详情，或取消该订阅。")
-                    } else {
-                        moviePilotText("确认取消该订阅吗？已入库的媒体文件不会受任何影响。")
-                    },
-                )
-                if (knownSubscribeId != null && knownSubscribeId > 0) {
-                    NativeAdaptivePill(
-                        title = strings.text("查看订阅文件详情"),
-                        selected = true,
-                        icon = Icons.Rounded.FolderOpen,
-                        tint = colors.accent,
-                        onClick = {
-                            onDismiss()
-                            onViewFiles(knownSubscribeId)
-                        },
-                    )
-                }
-            }
-        },
+        text = { Text(moviePilotText("确认取消该订阅吗？已入库的媒体文件不会受任何影响。")) },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(moviePilotText("保留订阅")) }
         },

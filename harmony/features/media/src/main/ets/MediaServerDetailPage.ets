@@ -2,7 +2,6 @@ import { common, Want } from '@kit.AbilityKit';
 import {
   MoviePilotRepository,
   MpMediaItem,
-  MpSubscribeCreateOptions,
   MpMediaRatingBadge,
   MpCastMember,
   MpMediaServerDetail,
@@ -20,7 +19,6 @@ import {
   moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
 import {
-  CinematicPanel,
   PetCardEdge,
   HarmonySheetHeader,
   NativeAdaptiveBadge,
@@ -37,9 +35,6 @@ import {
   HarmonySkeletonHost,
   HarmonyEpisodeStripSkeleton,
   HarmonyMediaDetailBodySkeleton,
-  HarmonyFormDivider,
-  HarmonyFormSectionHeader,
-  HarmonyFormInputRow,
   PlaybackPreferencesStore,
   mpPrimaryText,
   mpSecondaryText,
@@ -95,7 +90,6 @@ export struct HarmonyMediaServerDetailPage {
   @StorageLink(HarmonyAppearanceStore.KEY_SAFE_TOP_VP) safeTopVp: number = 38;
   @StorageLink(HarmonyAppearanceStore.KEY_SAFE_BOTTOM_VP) safeBottomVp: number = 16;
   @StorageProp(PLAYBACK_SYNC_REVISION_KEY) @Watch('onPlaybackSyncRevisionChanged') playbackSyncRevision: number = 0;
-  resourceSearchEnable: boolean = false; // 精简版：不提供站点资源搜索入口
   @Prop @Watch('onItemChanged') item: MpMediaItem = {
     id: '', mediaId: '', tmdbId: '', doubanId: '', title: '', enTitle: '', year: '', type: '电影',
     overview: '', vote: 0, posterUrl: '', backdropUrl: '', logoUrl: '', source: 'mediaserver',
@@ -133,16 +127,6 @@ export struct HarmonyMediaServerDetailPage {
   @State private subscribed: boolean = false;
   @State private subscribedSeasons: number[] = [];
   @State private mutatingSubscribe: boolean = false;
-  @State private libraryComplete: boolean | undefined = undefined;
-  @State private showSubscribeOptions: boolean = false;
-  @State private subscribeMode: number = 0;
-  @State private subscribeQuality: string = '';
-  @State private subscribeResolution: string = '';
-  @State private subscribeEffect: string = '';
-  @State private subscribeKeyword: string = '';
-  private coverageSeq: number = 0;
-  private subscribeTarget: MpMediaItem | null = null;
-  private subscribeSeason: number | undefined = undefined;
   @State private statusMsg: string = '';
   @State private statusIsError: boolean = false;
   private userMutatedSubscribe: boolean = false;
@@ -164,9 +148,6 @@ export struct HarmonyMediaServerDetailPage {
     this.partDetailSeq++;
     this.partDetail = null;
     this.detail = null;
-    this.libraryComplete = undefined;
-    this.coverageSeq++;
-    this.showSubscribeOptions = false;
     this.multiRatings = [];
     this.seasons = [];
     this.activeSeasonIdx = 0;
@@ -425,7 +406,6 @@ export struct HarmonyMediaServerDetailPage {
         canPlay: fetched.canPlay
       };
 
-      this.refreshLibraryCoverage();
       const subProxy = this.buildSubscribeProxyItem(this.detail);
       if (!this.isMusicAlbum(this.detail)) {
         this.multiRatings = repo.seedRatingsForItem(
@@ -773,27 +753,12 @@ export struct HarmonyMediaServerDetailPage {
     }
   }
 
-  /** 查询当前季的完整性；切季、离页或换片后的旧响应不更新按钮。 */
-  private async refreshLibraryCoverage(): Promise<void> {
-    const generation = ++this.coverageSeq;
-    this.libraryComplete = undefined;
-    const detail = this.detail;
-    if (!detail) { return; }
-    try {
-      const complete = await MoviePilotRepository.shared().fetchMediaLibraryComplete(
-        this.buildSubscribeProxyItem(detail), this.currentSeasonNumber());
-      if (generation === this.coverageSeq) { this.libraryComplete = complete; }
-    } catch { /* 保持未知，不推断洗版。 */ }
-  }
-
-  /** 离页时废弃完整性查询与尚未提交的表单。 */
+  /** 离页时废弃在途加载响应。 */
   aboutToDisappear(): void {
-    this.coverageSeq++;
     this.loadSeq++;
-    this.showSubscribeOptions = false;
   }
 
-  /** 已订阅保留取消确认；未订阅只打开草稿，不直接发送创建请求。 */
+  /** 已保存保留取消确认；未保存一键保存到稍后观看，不打开 torrent 规则表单，也不发送 best_version。 */
   private async handleToggleSubscribe(): Promise<void> {
     if (this.mutatingSubscribe) { return; }
     const proxy = this.buildSubscribeProxyItem(this.detail);
@@ -834,34 +799,13 @@ export struct HarmonyMediaServerDetailPage {
       return;
     }
 
-    this.subscribeTarget = proxy;
-    this.subscribeSeason = sn;
-    this.subscribeMode = this.libraryComplete === true ? (sn !== undefined ? 2 : 1) : 0;
-    this.subscribeQuality = '';
-    this.subscribeResolution = '';
-    this.subscribeEffect = '';
-    this.subscribeKeyword = '';
-    this.showSubscribeOptions = true;
-  }
-
-  /** 用户确认后才提交固定作品与季号；失败保留所选模式以便重试。 */
-  private async confirmSubscribe(): Promise<void> {
-    const proxy = this.subscribeTarget;
-    const sn = this.subscribeSeason;
-    if (!proxy || this.mutatingSubscribe) { return; }
     const seq = this.loadSeq;
     this.mutatingSubscribe = true;
     this.userMutatedSubscribe = true;
-    const options: MpSubscribeCreateOptions = {
-      bestVersion: this.subscribeMode > 0, bestVersionFull: this.subscribeMode === 2,
-      quality: this.subscribeQuality, resolution: this.subscribeResolution,
-      effect: this.subscribeEffect, keyword: this.subscribeKeyword
-    };
     try {
-      const res = await MoviePilotRepository.shared().addSubscribeWithMessage(proxy, sn, options);
+      const res = await MoviePilotRepository.shared().addSubscribeWithMessage(proxy, sn);
       if (seq !== this.loadSeq) { return; }
       if (res.ok) {
-        this.showSubscribeOptions = false;
         this.subscribed = true;
         if (sn !== undefined && !this.subscribedSeasons.includes(sn)) {
           const next = [...this.subscribedSeasons, sn];
@@ -1093,96 +1037,6 @@ export struct HarmonyMediaServerDetailPage {
     .padding({ top: 12 })
   }
 
-  /** 复用原生半模态表单选择订阅模式及常用过滤规则。 */
-  @Builder
-  subscribeOptionsBuilder() {
-    Column({ space: 12 }) {
-      HarmonySheetHeader({
-        title: this.subscribeMode > 0 ? harmonyText(this.locale, this.getUIContext(), '洗版订阅') : harmonyText(this.locale, this.getUIContext(), '添加订阅'),
-        cancelText: harmonyText(this.locale, this.getUIContext(), '取消'),
-        actionText: this.mutatingSubscribe ? harmonyText(this.locale, this.getUIContext(), '提交中…') : harmonyText(this.locale, this.getUIContext(), '确认添加'),
-        actionEnabled: !this.mutatingSubscribe,
-        onCancel: () => { if (!this.mutatingSubscribe) { this.showSubscribeOptions = false; } },
-        onAction: () => { this.confirmSubscribe(); }
-      })
-      Scroll() {
-        Column({ space: 14 }) {
-          CinematicPanel({ panelPadding: 14, cornerRadius: 16 }) {
-            Column({ space: 10 }) {
-              Text(this.subscribeTarget?.title ?? '')
-                .fontSize(16)
-                .fontWeight(FontWeight.Bold)
-                .fontColor(mpPrimaryText(this.isDark))
-                .width('100%')
-              if (this.subscribeSeason !== undefined) {
-                Text(harmonyText(this.locale, this.getUIContext(), '第 %@ 季', `${this.subscribeSeason}`))
-                  .fontSize(12.5)
-                  .fontColor(mpSecondaryText(this.isDark))
-                  .width('100%')
-              }
-              Row({ space: 8 }) {
-                NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '普通订阅'), selected: this.subscribeMode === 0, onTap: () => { this.subscribeMode = 0; } })
-                NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '自动洗版'), selected: this.subscribeMode === 1, onTap: () => { this.subscribeMode = 1; } })
-                if (this.subscribeSeason !== undefined) {
-                  NativeAdaptivePill({ title: harmonyText(this.locale, this.getUIContext(), '全集洗版'), selected: this.subscribeMode === 2, onTap: () => { this.subscribeMode = 2; } })
-                }
-              }.width('100%')
-              Text(harmonyText(this.locale, this.getUIContext(), '洗版会重新寻找更高优先级资源；全集洗版只接受完整季合集。'))
-                .fontSize(12)
-                .fontColor(mpSecondaryText(this.isDark))
-                .width('100%')
-            }.width('100%').alignItems(HorizontalAlign.Start)
-          }
-
-          HarmonyFormSectionHeader({ title: harmonyText(this.locale, this.getUIContext(), '过滤规则（可选）') })
-          CinematicPanel({ panelPadding: 0, cornerRadius: 16 }) {
-            Column() {
-              if (this.resourceSearchEnable) {
-                HarmonyFormInputRow({
-                  label: harmonyText(this.locale, this.getUIContext(), '搜索关键词'),
-                  value: this.subscribeKeyword,
-                  placeholder: harmonyText(this.locale, this.getUIContext(), '留空跟随默认规则'),
-                  onChange: (value: string) => { this.subscribeKeyword = value; }
-                })
-                HarmonyFormDivider()
-              }
-              HarmonyFormInputRow({
-                label: harmonyText(this.locale, this.getUIContext(), '质量'),
-                value: this.subscribeQuality,
-                placeholder: harmonyText(this.locale, this.getUIContext(), '如 WEB-DL、Remux 或正则'),
-                onChange: (value: string) => { this.subscribeQuality = value; }
-              })
-              HarmonyFormDivider()
-              HarmonyFormInputRow({
-                label: harmonyText(this.locale, this.getUIContext(), '分辨率'),
-                value: this.subscribeResolution,
-                placeholder: harmonyText(this.locale, this.getUIContext(), '如 4K、1080p 或正则'),
-                onChange: (value: string) => { this.subscribeResolution = value; }
-              })
-              HarmonyFormDivider()
-              HarmonyFormInputRow({
-                label: harmonyText(this.locale, this.getUIContext(), '特效'),
-                value: this.subscribeEffect,
-                placeholder: harmonyText(this.locale, this.getUIContext(), '如 HDR、杜比视界或正则'),
-                onChange: (value: string) => { this.subscribeEffect = value; }
-              })
-            }.width('100%')
-          }
-
-          if (this.statusIsError && this.statusMsg.length > 0) {
-            Text(harmonyText(this.locale, this.getUIContext(), this.statusMsg)).fontSize(13).fontColor('#E84855').width('100%')
-          }
-        }.width('100%').alignItems(HorizontalAlign.Start).padding({ bottom: 24 })
-      }
-      .align(Alignment.Top)
-      .scrollBar(BarState.Off)
-      .layoutWeight(1)
-    }
-    .padding(20)
-    .width('100%')
-    .height('100%')
-  }
-
   @Builder
   musicAlbumTracksSectionBuilder() {
     if (this.isMusicAlbum(this.detail) && (this.episodes.length > 0 || this.loadingEpisodes)) {
@@ -1285,7 +1139,6 @@ export struct HarmonyMediaServerDetailPage {
                   onTap: () => {
                     if (this.activeSeasonIdx === idx) { return; }
                     this.activeSeasonIdx = idx;
-                    this.refreshLibraryCoverage();
                     if (this.detail) {
                       this.loadSeasonEpisodes(
                         this.detail.itemId,
@@ -1810,7 +1663,7 @@ export struct HarmonyMediaServerDetailPage {
           }
           .clip(true)
 
-          // 2. 主播放与订阅/搜索动作条
+          // 2. 主播放与「保存到稍后观看 / 已保存」动作条
           Column({ space: 10 }) {
             Button() {
               Row({ space: 6 }) {
@@ -1927,7 +1780,7 @@ export struct HarmonyMediaServerDetailPage {
                     SymbolGlyph($r('sys.symbol.checkmark_circle_fill'))
                       .fontSize(16)
                       .fontColor([Color.White])
-                    Text(harmonyText(this.locale, this.getUIContext(), '已订阅'))
+                    Text(harmonyText(this.locale, this.getUIContext(), '已保存'))
                       .fontSize(14.5)
                       .fontWeight(FontWeight.Bold)
                       .fontColor(Color.White)
@@ -1945,7 +1798,7 @@ export struct HarmonyMediaServerDetailPage {
                     SymbolGlyph($r('sys.symbol.bookmark_fill'))
                       .fontSize(16)
                       .fontColor([mpPrimaryText(this.isDark)])
-                    Text(this.mutatingSubscribe ? harmonyText(this.locale, this.getUIContext(), '处理中…') : (this.libraryComplete === true ? moviePilotCoreText('洗版') : moviePilotCoreText('添加订阅')))
+                    Text(this.mutatingSubscribe ? harmonyText(this.locale, this.getUIContext(), '处理中…') : harmonyText(this.locale, this.getUIContext(), '保存到稍后观看'))
                       .fontSize(14.5)
                       .fontWeight(FontWeight.Medium)
                       .fontColor(mpPrimaryText(this.isDark))
@@ -1957,26 +1810,6 @@ export struct HarmonyMediaServerDetailPage {
                 .backgroundColor(HarmonyThemeColors.chipFill(this.isDark))
                 .enabled(!this.mutatingSubscribe)
                 .onClick(() => { this.handleToggleSubscribe(); })
-              }
-
-              if (this.resourceSearchEnable) {
-                Button() {
-                  Row({ space: 6 }) {
-                    SymbolGlyph($r('sys.symbol.magnifyingglass'))
-                      .fontSize(16)
-                      .fontColor([mpPrimaryText(this.isDark)])
-                    Text(harmonyText(this.locale, this.getUIContext(), '搜索资源'))
-                      .fontSize(14.5)
-                      .fontWeight(FontWeight.Medium)
-                      .fontColor(mpPrimaryText(this.isDark))
-                  }
-                }
-                .layoutWeight(1)
-                .height(44)
-                .borderRadius(22)
-                .backgroundColor(Color.Transparent)
-                .attributeModifier(new HarmonySurfaceModifier(this.isDark, 'pill', 22, this.accentHex, true, this.dynamicLight))
-                .onClick(() => {})
               }
             }
             .width('100%')
@@ -2162,13 +1995,5 @@ export struct HarmonyMediaServerDetailPage {
     }
     .width('100%')
     .height('100%')
-    .bindSheet($$this.showSubscribeOptions, this.subscribeOptionsBuilder(), {
-      detents: [SheetSize.LARGE],
-      preferType: HarmonyAdaptiveLayout.sheetPreferType(this.windowWidthVp),
-      blurStyle: BlurStyle.COMPONENT_REGULAR,
-      dragBar: true,
-      showClose: false,
-      backgroundColor: HarmonyThemeColors.overlayFallback(this.isDark)
-    })
   }
 }

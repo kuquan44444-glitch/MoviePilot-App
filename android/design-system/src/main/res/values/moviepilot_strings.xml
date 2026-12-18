@@ -847,6 +847,7 @@
     <string name="mp_1bba57c5" formatted="false">请先预览并确认需要调整的目标路径</string>
     <string name="mp_1bba67ac" formatted="false">全站 ▾</string>
     <string name="mp_1bc45c74" formatted="false">删除站点</string>
+    <string name="mp_1bc5c4ef" formatted="false">暂无剧情简介，可点击上方按钮保存到稍后观看。</string>
     <string name="mp_1bca8290" formatted="false">未命名剧集</string>
     <string name="mp_1bd62cb4" formatted="false">正在返回蓝光主菜单</string>
     <string name="mp_1bdc31f7" formatted="false">搜索弹幕失败</string>
@@ -5160,6 +5161,7 @@
     <string name="mp_b3bbf288" formatted="false">核验并轮换密钥</string>
     <string name="mp_b3bc992c" formatted="false">正在检索匹配站点资源…</string>
     <string name="mp_b3bd0804" formatted="false">无符合筛选条件的项目</string>
+    <string name="mp_b3cab402" formatted="false">暂无剧情简介</string>
     <string name="mp_b3cc4d00" formatted="false">按指定规则</string>
     <string name="mp_b3dc7a00" formatted="false">数据待更新 · %1$s</string>
     <string name="mp_b3e55858" formatted="false">新建对话</string>

@@ -35,9 +35,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BookmarkBorder
-import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.rounded.Bookmark
-import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -75,14 +73,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * Android Material 3 Expressive 顶级 4+1 对等导航目标：
- * 发现 · 订阅 · 我的 · 更多 + 右侧分离「搜索」圆钮（1:1 对齐 iOS 与鸿蒙导航架构）。
+ * Android Material 3 Expressive 顶级 3+1 对等导航目标：
+ * 发现 · 稍后观看 · 我的 + 右侧分离「搜索」圆钮（精简版已移除「更多」Tab，
+ * 音乐与设置入口收进「我的」；1:1 对齐 iOS 与鸿蒙导航架构）。
  */
 enum class MainTab(val id: String, val label: String) {
     Discover("discover", "发现"),
-    Subscribe("subscribe", "订阅"),
+    Subscribe("subscribe", "稍后观看"),
     Dashboard("dashboard", "我的"),
-    Workspace("workspace", "更多"),
 }
 
 /** 品牌特色带闪星镂空的圆角电视屏图标，用于「发现」主导航（离屏图层镂空，适配激活胶囊与半透磨砂玻璃）。 */
@@ -176,14 +174,6 @@ private fun MainTabIcon(
                 )
             }
         }
-        MainTab.Workspace -> {
-            Icon(
-                imageVector = if (active) Icons.Rounded.GridView else Icons.Outlined.GridView,
-                contentDescription = moviePilotText(tab.label),
-                tint = tint,
-                modifier = Modifier.size(baseSize),
-            )
-        }
     }
 }
 
@@ -267,7 +257,7 @@ private fun FloatingNavGlassCapsule(
 
 /**
  * Material 3 Expressive 底部 4+1 分离式悬浮磨砂玻璃胶囊导航栏：
- * - 左侧 `62.dp` 实时背板模糊圆胶囊承载「发现、订阅、我的、更多」4 大主入口；
+ * - 左侧 `62.dp` 实时背板模糊圆胶囊承载「发现、稍后观看、我的」3 大主入口；
  * - 右侧独立分离 `62.dp` 圆形实时磨砂玻璃「全局搜索」按钮，与 iOS / 鸿蒙形成统一视觉节奏；
  * - 兼容「外观与主题」中的 `FloatingPill`（通透晶体悬浮）与 `RoundedDock`（高对比贴底 4+1 胶囊）模式。
  */
@@ -412,7 +402,7 @@ fun MoviePilotBottomNavigationBar(
 
 /**
  * Android Material 3 Expressive 宽屏 / 手机横屏 / 折叠屏展开 / 平板侧边导航栏（NavigationRail 规范）：
- * - 当窗口宽度 >= 600dp 时自动替换底部 NavigationBar，渲染 4 个一级主 Tab（发现、订阅、我的、更多）与独立分离圆形「搜索」按钮；
+ * - 当窗口宽度 >= 600dp 时自动替换底部 NavigationBar，渲染 3 个一级主 Tab（发现、稍后观看、我的）与独立分离圆形「搜索」按钮；
  * - 单一合并消费 `systemBars + displayCutout` 的 `Start + Vertical` 安全区，消除双重内边距叠加；
  * - 手机短屏横屏（`< 480dp`）自动压缩按钮与指示胶囊高度，确保全部入口完整同屏展示，并在分屏/大字号下平滑纵向滚动。
  */

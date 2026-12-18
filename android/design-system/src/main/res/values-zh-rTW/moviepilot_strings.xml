@@ -847,6 +847,7 @@
     <string name="mp_1bba57c5" formatted="false">請先預覽並確認需要調整的目標路徑</string>
     <string name="mp_1bba67ac" formatted="false">全站 ▾</string>
     <string name="mp_1bc45c74" formatted="false">刪除站點</string>
+    <string name="mp_1bc5c4ef" formatted="false">暫無劇情簡介，可點擊上方按鈕儲存到稍後觀看。</string>
     <string name="mp_1bca8290" formatted="false">未命名劇集</string>
     <string name="mp_1bd62cb4" formatted="false">正在返回藍光主選單</string>
     <string name="mp_1bdc31f7" formatted="false">搜尋彈幕失敗</string>
@@ -5160,6 +5161,7 @@
     <string name="mp_b3bbf288" formatted="false">核驗並輪換金鑰</string>
     <string name="mp_b3bc992c" formatted="false">正在檢索符合站點資源…</string>
     <string name="mp_b3bd0804" formatted="false">沒有符合篩選條件的項目</string>
+    <string name="mp_b3cab402" formatted="false">暫無劇情簡介</string>
     <string name="mp_b3cc4d00" formatted="false">按指定規則</string>
     <string name="mp_b3dc7a00" formatted="false">資料待更新 · %1$s</string>
     <string name="mp_b3e55858" formatted="false">新建對話</string>

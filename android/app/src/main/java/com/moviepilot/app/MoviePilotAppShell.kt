@@ -111,7 +111,6 @@ import com.moviepilot.feature.auth.LoginScreen
 import com.moviepilot.feature.auth.ServerConnectionScreen
 import com.moviepilot.feature.dashboard.DashboardScreen
 import com.moviepilot.feature.dashboard.MessagesCenterScreen
-import com.moviepilot.feature.dashboard.WorkspaceHubScreen
 import com.moviepilot.feature.discover.DiscoverScreen
 import com.moviepilot.feature.discover.ExploreScreen
 import com.moviepilot.feature.discover.GlobalSearchScreen
@@ -290,8 +289,8 @@ private fun isMeteredCellularOnly(context: Context): Boolean {
 
 /**
  * MoviePilot Android Material Design 3 根容器与全局播放协调器：
- * 1. 维护 4 个一级 Tab 各自独立的子路由栈（`tabStacks`）并配合 `rememberSaveableStateHolder` 保活状态；
- * 2. 窄屏提供 4+1 分离式磨砂玻璃底栏，宽屏常驻左侧 `FloatingNavigationRail`；
+ * 1. 维护 3 个一级 Tab 各自独立的子路由栈（`tabStacks`）并配合 `rememberSaveableStateHolder` 保活状态；
+ * 2. 窄屏提供 3+1 分离式磨砂玻璃底栏，宽屏常驻左侧 `FloatingNavigationRail`；
  * 3. 全局托管后台音乐 `ExoPlayer`、Media3 系统媒体通知栏/锁屏会话、延迟解析队列自动连播、15 秒持续进度上报（最小化至迷你条绝不误报 `stopped`）与受管缓存清理；
  * 4. 在 401 会话过期、主动登出与实例切换时自动终止会话绑定播放并保留本机离线媒体播放。
  */
@@ -360,7 +359,6 @@ fun MoviePilotRootShell(
             MainTab.Discover to emptyList(),
             MainTab.Subscribe to emptyList(),
             MainTab.Dashboard to emptyList(),
-            MainTab.Workspace to emptyList(),
         )
     }
 
@@ -1385,12 +1383,13 @@ fun MoviePilotRootShell(
                         pushRoute(AppRoute.Explore(src), MainTab.Discover)
                     }
                     "dashboard" -> pushRoute(AppRoute.TabRoot, MainTab.Dashboard)
-                    "workspace", "more" -> pushRoute(AppRoute.TabRoot, MainTab.Workspace)
+                    // 精简版已移除「更多」Tab：旧深链落到「我的」（音乐与设置入口在此）
+                    "workspace", "more" -> pushRoute(AppRoute.TabRoot, MainTab.Dashboard)
                     "messages" -> pushRoute(AppRoute.Messages, MainTab.Dashboard)
                     "settings" -> {
                         val sub = obj["sub"]?.jsonPrimitive?.content?.takeIf { it != "null" }
-                        clearTabStack(MainTab.Workspace)
-                        pushRoute(AppRoute.SettingsHub, MainTab.Workspace)
+                        clearTabStack(MainTab.Dashboard)
+                        pushRoute(AppRoute.SettingsHub, MainTab.Dashboard)
                         val target = when (sub) {
                             "mediaservers" -> AppRoute.MediaServersSettings
                             "mediaserver-bindings", "account-bindings" -> AppRoute.MediaServerAccountBindings
@@ -1398,9 +1397,9 @@ fun MoviePilotRootShell(
                             "appearance" -> AppRoute.Appearance
                             else -> null
                         }
-                        if (target != null) pushRoute(target, MainTab.Workspace)
+                        if (target != null) pushRoute(target, MainTab.Dashboard)
                     }
-                    "playbackSettings" -> pushRoute(AppRoute.PlaybackSettings, MainTab.Workspace)
+                    "playbackSettings" -> pushRoute(AppRoute.PlaybackSettings, MainTab.Dashboard)
                     "search" -> pushRoute(
                         AppRoute.GlobalSearch(
                             query = obj["query"]?.jsonPrimitive?.content?.takeIf { it != "null" }.orEmpty(),
@@ -1416,7 +1415,7 @@ fun MoviePilotRootShell(
                         }
                     }
                     "music" -> pushRoute(AppRoute.Music, MainTab.Discover)
-                    "appearance" -> pushRoute(AppRoute.Appearance, MainTab.Workspace)
+                    "appearance" -> pushRoute(AppRoute.Appearance, MainTab.Dashboard)
                     "mediaDetail" -> pushRoute(
                         AppRoute.MediaDetail(
                             MediaCardItem(
@@ -1663,10 +1662,19 @@ fun MoviePilotRootShell(
                                                                 isVisible = isActiveRoot && activePlayerRequest == null &&
                                                                     activeMedalShowcase == null && !isInPipMode,
                                                                 onBackToDiscover = { selectedTabId = MainTab.Discover.id },
-                                                            )
-                                                            MainTab.Workspace -> WorkspaceHubScreen(
-                                                                onOpenSettings = { pushRoute(AppRoute.SettingsHub) },
+                                                                onOpenContinueWatching = {
+                                                                    clearTabStack(MainTab.Discover)
+                                                                    selectedTabId = MainTab.Discover.id
+                                                                },
+                                                                onOpenWatchLater = {
+                                                                    clearTabStack(MainTab.Subscribe)
+                                                                    selectedTabId = MainTab.Subscribe.id
+                                                                },
                                                                 onOpenMusic = { pushRoute(AppRoute.Music) },
+                                                                onOpenAppearance = { pushRoute(AppRoute.Appearance) },
+                                                                onOpenPlaybackSettings = { pushRoute(AppRoute.PlaybackSettings) },
+                                                                onOpenMediaServers = { pushRoute(AppRoute.MediaServersSettings) },
+                                                                onOpenSettingsHub = { pushRoute(AppRoute.SettingsHub) },
                                                             )
                                                         }
                                                     }

@@ -6,11 +6,9 @@ import {
   MpMusicArtistDetail,
   MpMediaItem,
   MpMediaServerEpisode,
-  MpSubscribeItem,
   MpRemoteImage,
   moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
-import { HarmonySubscribeEditorSheet } from '@moviepilot/subscribe';
 import {
   HarmonyAppearanceStore,
   HarmonyThemeColors,
@@ -57,8 +55,6 @@ export struct MusicAlbumArtistSheetHost {
   @State private mutatingSubscribe: boolean = false;
   @State private resolvingTrackIdx: number = -1;
   @State private statusTip: string = '';
-  @State private activeSubscribeEditor: MpSubscribeItem | null = null;
-  @State private showSubscribeEditorSheet: boolean = false;
 
   onPlayMedia: (req: HarmonyPlaybackRequest) => void = () => {};
 
@@ -157,7 +153,7 @@ export struct MusicAlbumArtistSheetHost {
     this.loadingArtist = false;
   }
 
-  /** 以专辑身份订阅或取消，规则读取失败仍保留订阅状态。 */
+  /** 一键保存专辑到稍后观看或取消保存，不打开 torrent 规则表单。 */
   private async handleToggleSubscribe(): Promise<void> {
     const detail = this.albumDetail;
     if (!detail || this.mutatingSubscribe) {
@@ -182,15 +178,6 @@ export struct MusicAlbumArtistSheetHost {
         if (res.ok) {
           this.isSubscribed = true;
           this.statusTip = res.message || moviePilotCoreText('已添加音乐专辑订阅');
-          if (res.id > 0 && await repo.shouldShowEditDialogOnSubscribe('音乐')) {
-            const loadedSub = await repo.fetchSubscriptionDetail(res.id);
-            if (loadedSub !== null) {
-              this.activeSubscribeEditor = loadedSub;
-              this.showSubscribeEditorSheet = true;
-            } else {
-              this.statusTip = moviePilotCoreText('已订阅，规则读取失败，请到我的订阅中编辑');
-            }
-          }
         } else {
           this.statusTip = res.message || moviePilotCoreText('订阅专辑失败');
         }
@@ -378,7 +365,7 @@ export struct MusicAlbumArtistSheetHost {
         .width('100%')
         .padding({ left: 18, right: 18 })
 
-        // 主操作行：播放全部 + 订阅切换
+        // 主操作行：播放全部 + 保存到稍后观看切换
         Row({ space: 10 }) {
           Row({ space: 6 }) {
             if (this.resolvingTrackIdx === 0) {
@@ -406,10 +393,10 @@ export struct MusicAlbumArtistSheetHost {
           })
 
           Row({ space: 6 }) {
-            SymbolGlyph($r(this.isSubscribed ? 'sys.symbol.checkmark_circle_fill' : 'sys.symbol.plus_circle_fill'))
+            SymbolGlyph($r(this.isSubscribed ? 'sys.symbol.bookmark_fill' : 'sys.symbol.bookmark'))
               .fontSize(16)
               .fontColor([this.isSubscribed ? '#34C759' : mpPrimaryText(this.isDark)])
-            Text(this.isSubscribed ? harmonyText(this.locale, this.getUIContext(), '已订阅') : harmonyText(this.locale, this.getUIContext(), '订阅专辑'))
+            Text(this.isSubscribed ? harmonyText(this.locale, this.getUIContext(), '已保存') : harmonyText(this.locale, this.getUIContext(), '保存到稍后观看'))
               .fontSize(13.5)
               .fontWeight(FontWeight.Medium)
               .fontColor(this.isSubscribed ? '#34C759' : mpPrimaryText(this.isDark))
@@ -706,27 +693,6 @@ export struct MusicAlbumArtistSheetHost {
     .backgroundColor(HarmonyThemeColors.overlayFallback(this.isDark))
   }
 
-  @Builder
-  private subscribeEditorSheetBuilder() {
-    if (this.activeSubscribeEditor !== null) {
-      HarmonySubscribeEditorSheet({
-        item: this.activeSubscribeEditor,
-        isDefaultRule: false,
-        onDismiss: () => {
-          this.showSubscribeEditorSheet = false;
-          this.activeSubscribeEditor = null;
-        },
-        onSaved: (_updated: MpSubscribeItem, msg: string) => {
-          this.statusTip = msg;
-        },
-        onDeleted: () => {
-          this.isSubscribed = false;
-          this.statusTip = moviePilotCoreText('已取消专辑订阅');
-        }
-      })
-    }
-  }
-
   build() {
     Column() {
       Blank()
@@ -734,15 +700,6 @@ export struct MusicAlbumArtistSheetHost {
         .height(0)
         .bindSheet($$this.visible, this.sheetContentBuilder(), {
           detents: [SheetSize.MEDIUM, SheetSize.LARGE],
-          preferType: SheetType.BOTTOM,
-          showClose: false,
-          backgroundColor: HarmonyThemeColors.overlayFallback(this.isDark)
-        })
-      Blank()
-        .width(0)
-        .height(0)
-        .bindSheet($$this.showSubscribeEditorSheet, this.subscribeEditorSheetBuilder(), {
-          detents: [SheetSize.LARGE],
           preferType: SheetType.BOTTOM,
           showClose: false,
           backgroundColor: HarmonyThemeColors.overlayFallback(this.isDark)

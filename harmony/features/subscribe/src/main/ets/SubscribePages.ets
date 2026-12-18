@@ -120,7 +120,7 @@ export struct HarmonySubscriptionsPage {
   @StorageProp(MoviePilotRepository.KEY_APP_RESOURCE_SEARCH_ENABLE) resourceSearchEnable: boolean = true;
   @Prop @Watch('onRulePermissionChanged') canAdmin: boolean = false;
   @Prop showBack: boolean = false;
-  @Prop initialTitle: string = '订阅';
+  @Prop initialTitle: string = '稍后观看';
   @Prop initialMode: string = 'mine'; // 'mine' | 'square' | 'calendar' | 'history'
   @Prop initialHistoryType: string = '电影';
   @State private mainTabIndex: number = 0;
@@ -2081,7 +2081,7 @@ export struct HarmonySubscriptionsPage {
         })
       } else {
         HarmonyPageHeader({
-          title: harmonyText(this.locale, this.getUIContext(), '订阅'),
+          title: harmonyText(this.locale, this.getUIContext(), '稍后观看'),
           centerTitle: true,
           primarySymbol: 'sys.symbol.clock',
           primaryAccessibility: harmonyText(this.locale, this.getUIContext(), '订阅历史'),

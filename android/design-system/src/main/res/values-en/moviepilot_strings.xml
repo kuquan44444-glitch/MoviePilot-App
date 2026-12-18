@@ -847,6 +847,7 @@
     <string name="mp_1bba57c5" formatted="false">Preview and confirm target paths to adjust first</string>
     <string name="mp_1bba67ac" formatted="false">All sites ▾</string>
     <string name="mp_1bc45c74" formatted="false">Delete site</string>
+    <string name="mp_1bc5c4ef" formatted="false">No synopsis yet. Tap the button above to save it to Watch Later.</string>
     <string name="mp_1bca8290" formatted="false">Untitled TV show</string>
     <string name="mp_1bd62cb4" formatted="false">Returning to the Blu-ray main menu</string>
     <string name="mp_1bdc31f7" formatted="false">Danmaku search failed</string>
@@ -5160,6 +5161,7 @@
     <string name="mp_b3bbf288" formatted="false">Verify and rotate secret</string>
     <string name="mp_b3bc992c" formatted="false">Searching for matching site torrents…</string>
     <string name="mp_b3bd0804" formatted="false">No matching items</string>
+    <string name="mp_b3cab402" formatted="false">No synopsis yet</string>
     <string name="mp_b3cc4d00" formatted="false">By specified rules</string>
     <string name="mp_b3dc7a00" formatted="false">Data pending update · %1$s</string>
     <string name="mp_b3e55858" formatted="false">New conversation</string>
