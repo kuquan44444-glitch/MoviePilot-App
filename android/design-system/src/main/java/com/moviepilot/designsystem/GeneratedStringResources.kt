@@ -6257,6 +6257,7 @@ internal val moviePilotStringResources = mapOf(
     "稍后" to R.string.mp_479fcc1c,
     "稍后下拉刷新或切换其他分区查看。" to R.string.mp_759ac735,
     "稍后处理" to R.string.mp_1f55a34a,
+    "稍后观看" to R.string.mp_bd54d569,
     "空值" to R.string.mp_f152f119,
     "空闲" to R.string.mp_837e7a10,
     "穿过静谧星海，听见光年的回响\n在夜色尽头点亮下一段航程\n每一帧旋律都与光影同行" to R.string.mp_dbfe36b9,
