@@ -72,7 +72,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moviepilot.designsystem.NativeAsyncImage as AsyncImage
-import com.moviepilot.feature.subscribe.SubscribeEditorSheet
 import com.moviepilot.designsystem.AdaptiveDeviceLayout
 import com.moviepilot.designsystem.CinematicPanel
 import com.moviepilot.designsystem.ExpressiveTintedScaffold
@@ -95,7 +94,6 @@ import com.moviepilot.rustbridge.MusicAlbumDetailDto
 import com.moviepilot.rustbridge.MusicAlbumDto
 import com.moviepilot.rustbridge.MusicArtistDetailDto
 import com.moviepilot.rustbridge.MusicTrackDto
-import com.moviepilot.rustbridge.SubscribeItemDto
 import kotlinx.coroutines.launch
 
 private fun formatTrackDurationSeconds(seconds: Int): String {
@@ -133,8 +131,6 @@ fun MusicAlbumDetailScreen(
     var isSubscribed by remember(lookupKey) { mutableStateOf(false) }
     var isMutatingSub by remember(lookupKey) { mutableStateOf(false) }
     var showUnsubscribeConfirm by remember(lookupKey) { mutableStateOf(false) }
-    var activeSubscribeEditor by remember(lookupKey) { mutableStateOf<SubscribeItemDto?>(null) }
-    var isSavingSubscribeEditor by remember(lookupKey) { mutableStateOf(false) }
     var resolvingTrackIndex by remember(lookupKey) { mutableStateOf<Int?>(null) }
     var feedback by remember(lookupKey) { mutableStateOf<Pair<String, Boolean>?>(null) }
 
@@ -406,7 +402,7 @@ fun MusicAlbumDetailScreen(
                                     scope.launch {
                                         isMutatingSub = true
                                         val resolvedSource = detail?.source ?: seed.source
-                                        val (ok, msg, subId) = repository.subscribeMusicAlbumFull(
+                                        val (ok, msg, _) = repository.subscribeMusicAlbumFull(
                                             title = resolvedTitle,
                                             mediaSource = resolvedSource,
                                             mediaId = seed.id,
@@ -416,12 +412,6 @@ fun MusicAlbumDetailScreen(
                                         isMutatingSub = false
                                         if (ok) isSubscribed = true
                                         feedback = msg to !ok
-                                        if (ok && subId != null && subId > 0 && repository.shouldShowEditDialogOnSubscribe("音乐")) {
-                                            activeSubscribeEditor = repository.fetchSubscriptionDetail(subId)
-                                            if (activeSubscribeEditor == null) {
-                                                feedback = "已订阅，规则读取失败，请到我的订阅中编辑" to true
-                                            }
-                                        }
                                     }
                                 }
                             },
@@ -610,43 +600,6 @@ fun MusicAlbumDetailScreen(
         )
     }
 
-    activeSubscribeEditor?.let { editing ->
-        SubscribeEditorSheet(
-            item = editing,
-            repository = repository,
-            isSaving = isSavingSubscribeEditor,
-            onDismiss = { if (!isSavingSubscribeEditor) activeSubscribeEditor = null },
-            onDelete = if (editing.id > 0) {
-                {
-                    scope.launch {
-                        isSavingSubscribeEditor = true
-                        val ok = repository.deleteSubscription(editing.id)
-                        isSavingSubscribeEditor = false
-                        if (ok) {
-                            activeSubscribeEditor = null
-                            isSubscribed = false
-                            feedback = "已取消专辑订阅" to false
-                        } else {
-                            feedback = "取消订阅失败，请稍后重试" to true
-                        }
-                    }
-                }
-            } else null,
-            onSave = { updated ->
-                scope.launch {
-                    isSavingSubscribeEditor = true
-                    val (ok, msg) = repository.createOrUpdateSubscriptionWithMessage(updated, isUpdate = true)
-                    isSavingSubscribeEditor = false
-                    if (ok) {
-                        activeSubscribeEditor = null
-                        feedback = "专辑订阅规则已更新" to false
-                    } else {
-                        feedback = msg to true
-                    }
-                }
-            },
-        )
-    }
 }
 
 /**

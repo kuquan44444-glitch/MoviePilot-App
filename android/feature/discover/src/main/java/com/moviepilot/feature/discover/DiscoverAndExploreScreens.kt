@@ -119,7 +119,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moviepilot.designsystem.NativeAsyncImage as AsyncImage
-import com.moviepilot.feature.subscribe.SubscribeEditorSheet
+import com.moviepilot.feature.subscribe.isSavedToWatchLater
+import com.moviepilot.feature.subscribe.rememberWatchLaterSubscriptions
 import com.moviepilot.designsystem.AdaptiveDeviceLayout
 import com.moviepilot.designsystem.CinematicGlassSurface
 import com.moviepilot.designsystem.CinematicPanel
@@ -161,7 +162,6 @@ import com.moviepilot.rustbridge.MediaServerLibraryDto
 import com.moviepilot.rustbridge.MoviePilotRepository
 import com.moviepilot.rustbridge.MusicAlbumDto
 import com.moviepilot.rustbridge.RecommendSourceDto
-import com.moviepilot.rustbridge.SubscribeItemDto
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
@@ -472,8 +472,8 @@ fun DiscoverScreen(
         }
     }
     var selectedAlbum by remember { mutableStateOf<MusicAlbumDto?>(null) }
-    var activeQuickSubscribeEditor by remember { mutableStateOf<SubscribeItemDto?>(null) }
-    var isSavingQuickEditor by remember { mutableStateOf(false) }
+    // 海报「已保存」徽标按稍后观看列表判定；快捷保存后递增刷新信号
+    var watchLaterRefresh by remember { mutableIntStateOf(0) }
     val heroLogos = remember {
         mutableStateMapOf<String, String>().apply {
             initialSnapshot?.heroLogos?.let { putAll(it) }
@@ -488,6 +488,7 @@ fun DiscoverScreen(
     var isInitialLoading by remember { mutableStateOf(initialSnapshot == null) }
     var isRefreshing by remember { mutableStateOf(false) }
     val foregroundRevision = rememberForegroundRevision()
+    val watchLaterSubscriptions = rememberWatchLaterSubscriptions(repository, watchLaterRefresh + foregroundRevision)
     val isResumed = rememberIsResumed()
     var mediaSyncedAtMs by remember { mutableLongStateOf(initialSnapshot?.mediaSyncedAtMs ?: 0L) }
     var isSyncingMediaContent by remember { mutableStateOf(false) }
@@ -519,10 +520,9 @@ fun DiscoverScreen(
         )
     }
 
-    /** 详情入口与快捷订阅菜单，仅读回当前订阅后进入编辑。 */
+    /** 详情入口与一键保存到稍后观看菜单（不弹出 torrent 规则编辑框）。 */
     @Composable
     fun PosterQuickMenu(item: MediaCardItem, dismiss: () -> Unit) {
-        val readbackFailed = moviePilotText("已订阅，规则读取失败，请到我的订阅中编辑")
         DropdownMenuItem(
             text = { Text(moviePilotText("查看影视详情")) },
             leadingIcon = { Icon(Icons.Rounded.ChevronRight, contentDescription = null) },
@@ -532,17 +532,14 @@ fun DiscoverScreen(
             },
         )
         DropdownMenuItem(
-            text = { Text(moviePilotText("快捷添加订阅")) },
+            text = { Text(moviePilotText("保存到稍后观看")) },
             leadingIcon = { Icon(Icons.Rounded.BookmarkAdd, contentDescription = null) },
             onClick = {
                 dismiss()
                 scope.launch {
-                    val (ok, msg, subId) = repository.quickSubscribeMediaCardFull(item)
-                    snackbar?.showSnackbar(msg)
-                    if (ok && subId != null && subId > 0 && repository.shouldShowEditDialogOnSubscribe(item.type)) {
-                        activeQuickSubscribeEditor = repository.fetchSubscriptionDetail(subId)
-                        if (activeQuickSubscribeEditor == null) snackbar?.showSnackbar(readbackFailed)
-                    }
+                    val (ok, msg, _) = repository.quickSubscribeMediaCardFull(item)
+                    if (ok) watchLaterRefresh++
+                    snackbar?.showSnackbar(if (ok) moviePilotText("已保存") else msg)
                 }
             },
         )
@@ -717,7 +714,6 @@ fun DiscoverScreen(
         if (!musicFeatureEnabled) {
             musicAlbums = emptyList()
             selectedAlbum = null
-            activeQuickSubscribeEditor = null
         }
     }
     val visibleContinueItems = continueItems.filter { repository.allowsMediaType(it.type) }
@@ -1259,7 +1255,7 @@ fun DiscoverScreen(
                                                     year = item.year,
                                                     posterUrl = item.posterPath,
                                                     voteAverage = item.voteAverage,
-                                                    inLibrary = item.inLibrary,
+                                                    saved = item.isSavedToWatchLater(watchLaterSubscriptions),
                                                     onClick = { onOpenMedia(item) },
                                                     contextMenuContent = { dismiss -> PosterQuickMenu(item, dismiss) },
                                                     modifier = Modifier.width(posterWidth),
@@ -1288,7 +1284,7 @@ fun DiscoverScreen(
                                                     year = item.year,
                                                     posterUrl = item.posterPath,
                                                     voteAverage = item.voteAverage,
-                                                    inLibrary = item.inLibrary,
+                                                    saved = item.isSavedToWatchLater(watchLaterSubscriptions),
                                                     onClick = { onOpenMedia(item) },
                                                     contextMenuContent = { dismiss -> PosterQuickMenu(item, dismiss) },
                                                     modifier = Modifier.width(posterWidth),
@@ -1441,7 +1437,7 @@ fun DiscoverScreen(
                                                     year = item.year,
                                                     posterUrl = item.posterPath,
                                                     voteAverage = item.voteAverage,
-                                                    inLibrary = item.inLibrary,
+                                                    saved = item.isSavedToWatchLater(watchLaterSubscriptions),
                                                     onClick = { onOpenMedia(item) },
                                                     contextMenuContent = { dismiss -> PosterQuickMenu(item, dismiss) },
                                                     modifier = Modifier.width(posterWidth),
@@ -1470,7 +1466,7 @@ fun DiscoverScreen(
                                                     year = item.year,
                                                     posterUrl = item.posterPath,
                                                     voteAverage = item.voteAverage,
-                                                    inLibrary = item.inLibrary,
+                                                    saved = item.isSavedToWatchLater(watchLaterSubscriptions),
                                                     onClick = { onOpenMedia(item) },
                                                     contextMenuContent = { dismiss -> PosterQuickMenu(item, dismiss) },
                                                     modifier = Modifier.width(posterWidth),
@@ -1498,6 +1494,7 @@ fun DiscoverScreen(
                                                     year = item.year,
                                                     posterUrl = item.posterPath,
                                                     voteAverage = 0.0,
+                                                    saved = item.isSavedToWatchLater(watchLaterSubscriptions),
                                                     unplayedCount = item.unplayedEpisodeCount,
                                                     watched = item.showsWatchedBadge,
                                                     onClick = { onOpenMedia(item) },
@@ -1691,7 +1688,7 @@ fun DiscoverScreen(
                                                         year = item.year,
                                                         posterUrl = item.posterPath,
                                                         voteAverage = item.voteAverage,
-                                                        inLibrary = item.inLibrary,
+                                                        saved = item.isSavedToWatchLater(watchLaterSubscriptions),
                                                         onClick = { onOpenMedia(item) },
                                                         contextMenuContent = { dismiss -> PosterQuickMenu(item, dismiss) },
                                                         modifier = Modifier.width(posterWidth),
@@ -1902,21 +1899,11 @@ fun DiscoverScreen(
                             adding = true
                             scope.launch {
                                 try {
-                                    val (ok, msg, subId) = repository.subscribeMusicAlbumFull(
+                                    val (ok, msg, _) = repository.subscribeMusicAlbumFull(
                                         album.title, album.source, album.lookupAlbumId, album.year, album.totalTracks,
                                     )
                                     added = ok
                                     subMsg = if (ok) moviePilotText("已添加音乐专辑订阅") else msg
-                                    if (ok && subId != null && subId > 0 && repository.shouldShowEditDialogOnSubscribe("音乐")) {
-                                        val detail = repository.fetchSubscriptionDetail(subId)
-                                        if (selectedAlbum != album) return@launch
-                                        if (detail != null) {
-                                            selectedAlbum = null
-                                            activeQuickSubscribeEditor = detail
-                                        } else {
-                                            subMsg = moviePilotText("已订阅，规则读取失败，请到我的订阅中编辑")
-                                        }
-                                    }
                                 } finally {
                                     adding = false
                                 }
@@ -1981,42 +1968,6 @@ fun DiscoverScreen(
         }
     }
 
-    activeQuickSubscribeEditor?.let { editing ->
-        SubscribeEditorSheet(
-            item = editing,
-            repository = repository,
-            isSaving = isSavingQuickEditor,
-            onDismiss = { if (!isSavingQuickEditor) activeQuickSubscribeEditor = null },
-            onDelete = if (editing.id > 0) {
-                {
-                    scope.launch {
-                        isSavingQuickEditor = true
-                        val ok = repository.deleteSubscription(editing.id)
-                        isSavingQuickEditor = false
-                        if (ok) {
-                            activeQuickSubscribeEditor = null
-                            snackbar?.showSnackbar(strings.text("已取消订阅「%@」", "${editing.name}"))
-                        } else {
-                            snackbar?.showSnackbar(strings.text("取消订阅失败，请稍后重试"))
-                        }
-                    }
-                }
-            } else null,
-            onSave = { updated ->
-                scope.launch {
-                    isSavingQuickEditor = true
-                    val (ok, msg) = repository.createOrUpdateSubscriptionWithMessage(updated, isUpdate = true)
-                    isSavingQuickEditor = false
-                    if (ok) {
-                        activeQuickSubscribeEditor = null
-                        snackbar?.showSnackbar(strings.text("订阅规则已更新"))
-                    } else {
-                        snackbar?.showSnackbar(msg)
-                    }
-                }
-            },
-        )
-    }
 
     pendingBlurayContinue?.let { pending ->
         AlertDialog(
@@ -2331,8 +2282,9 @@ fun ExploreScreen(
     var musicAlbums by remember(cacheKey) { mutableStateOf(initialCached?.musicAlbums.orEmpty()) }
     val musicAlbumItems = remember(musicAlbums) { buildMusicAlbumLazyItems(musicAlbums) }
     var selectedAlbum by remember { mutableStateOf<MusicAlbumDto?>(null) }
-    var activeQuickSubscribeEditor by remember { mutableStateOf<SubscribeItemDto?>(null) }
-    var isSavingQuickEditor by remember { mutableStateOf(false) }
+    // 海报「已保存」徽标按稍后观看列表判定；快捷保存后递增刷新信号
+    var watchLaterRefresh by remember { mutableIntStateOf(0) }
+    val watchLaterSubscriptions = rememberWatchLaterSubscriptions(repository, watchLaterRefresh)
 
     suspend fun reloadCurrent(showMainLoader: Boolean = true) {
         if (!repository.musicEnabled.value && activeSource == "music") { activeSource = "tmdb_movies"; return }
@@ -2648,7 +2600,7 @@ fun ExploreScreen(
                                 year = item.year,
                                 posterUrl = item.posterPath,
                                 voteAverage = item.voteAverage,
-                                inLibrary = item.inLibrary,
+                                saved = item.isSavedToWatchLater(watchLaterSubscriptions),
                                 onClick = { onOpenMedia(item) },
                                 contextMenuContent = { dismiss ->
                                     DropdownMenuItem(
@@ -2660,17 +2612,14 @@ fun ExploreScreen(
                                         },
                                     )
                                     DropdownMenuItem(
-                                        text = { Text(moviePilotText("快捷添加订阅")) },
+                                        text = { Text(moviePilotText("保存到稍后观看")) },
                                         leadingIcon = { Icon(Icons.Rounded.BookmarkAdd, contentDescription = null) },
                                         onClick = {
                                             dismiss()
                                             scope.launch {
-                                                val (ok, msg, subId) = repository.quickSubscribeMediaCardFull(item)
-                                                snackbar?.showSnackbar(msg)
-                                                if (ok && subId != null && subId > 0 && repository.shouldShowEditDialogOnSubscribe(item.type)) {
-                                                    activeQuickSubscribeEditor = repository.fetchSubscriptionDetail(subId)
-                                                    if (activeQuickSubscribeEditor == null) snackbar?.showSnackbar(strings.text("已订阅，规则读取失败，请到我的订阅中编辑"))
-                                                }
+                                                val (ok, msg, _) = repository.quickSubscribeMediaCardFull(item)
+                                                if (ok) watchLaterRefresh++
+                                                snackbar?.showSnackbar(if (ok) moviePilotText("已保存") else msg)
                                             }
                                         },
                                     )
@@ -2727,21 +2676,11 @@ fun ExploreScreen(
                             adding = true
                             scope.launch {
                                 try {
-                                    val (ok, msg, subId) = repository.subscribeMusicAlbumFull(
+                                    val (ok, msg, _) = repository.subscribeMusicAlbumFull(
                                         album.title, album.source, album.lookupAlbumId, album.year, album.totalTracks,
                                     )
                                     added = ok
                                     subMsg = if (ok) moviePilotText("已添加音乐专辑订阅") else msg
-                                    if (ok && subId != null && subId > 0 && repository.shouldShowEditDialogOnSubscribe("音乐")) {
-                                        val detail = repository.fetchSubscriptionDetail(subId)
-                                        if (selectedAlbum != album) return@launch
-                                        if (detail != null) {
-                                            selectedAlbum = null
-                                            activeQuickSubscribeEditor = detail
-                                        } else {
-                                            subMsg = moviePilotText("已订阅，规则读取失败，请到我的订阅中编辑")
-                                        }
-                                    }
                                 } finally {
                                     adding = false
                                 }
@@ -2818,42 +2757,6 @@ fun ExploreScreen(
         }
     }
 
-    activeQuickSubscribeEditor?.let { editing ->
-        SubscribeEditorSheet(
-            item = editing,
-            repository = repository,
-            isSaving = isSavingQuickEditor,
-            onDismiss = { if (!isSavingQuickEditor) activeQuickSubscribeEditor = null },
-            onDelete = if (editing.id > 0) {
-                {
-                    scope.launch {
-                        isSavingQuickEditor = true
-                        val ok = repository.deleteSubscription(editing.id)
-                        isSavingQuickEditor = false
-                        if (ok) {
-                            activeQuickSubscribeEditor = null
-                            snackbar?.showSnackbar(strings.text("已取消订阅「%@」", "${editing.name}"))
-                        } else {
-                            snackbar?.showSnackbar(strings.text("取消订阅失败，请稍后重试"))
-                        }
-                    }
-                }
-            } else null,
-            onSave = { updated ->
-                scope.launch {
-                    isSavingQuickEditor = true
-                    val (ok, msg) = repository.createOrUpdateSubscriptionWithMessage(updated, isUpdate = true)
-                    isSavingQuickEditor = false
-                    if (ok) {
-                        activeQuickSubscribeEditor = null
-                        snackbar?.showSnackbar(strings.text("订阅规则已更新"))
-                    } else {
-                        snackbar?.showSnackbar(msg)
-                    }
-                }
-            },
-        )
-    }
 }
 
 /**
@@ -2874,6 +2777,8 @@ fun GlobalSearchScreen(
     val strings = rememberMoviePilotStrings()
     val musicFeatureEnabled by repository.musicEnabled.collectAsState()
     val searchSessionOwner by repository.globalSearchSession.collectAsState()
+    // 海报「已保存」徽标按稍后观看列表判定
+    val watchLaterSubscriptions = rememberWatchLaterSubscriptions(repository)
     searchState.bindSession(searchSessionOwner) { repository.isGlobalSearchSessionCurrent(searchSessionOwner) }
     val colors = LocalMoviePilotColors.current
     val snackbar = LocalSnackbarHostState.current
@@ -3406,7 +3311,7 @@ fun GlobalSearchScreen(
                             year = item.year,
                             posterUrl = item.posterPath,
                             voteAverage = item.voteAverage,
-                            inLibrary = item.inLibrary || kind == "library",
+                            saved = item.isSavedToWatchLater(watchLaterSubscriptions),
                             onClick = {
                                 val hasServerTarget = !item.serverItemId.isNullOrBlank() && !item.serverName.isNullOrBlank()
                                 if (kind == "library" && MoviePilotRepository.isTvType(item.type) && (hasServerTarget || !item.mediaId.isNullOrBlank())) {

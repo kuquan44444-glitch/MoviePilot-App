@@ -43,6 +43,8 @@ import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.rounded.ArrowDownward
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Book
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CloudDownload
@@ -52,10 +54,12 @@ import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.Movie
+import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Terminal
@@ -257,6 +261,14 @@ fun DashboardScreen(
     permissions: PermissionsFfi? = null,
     isVisible: Boolean = true,
     onBackToDiscover: (() -> Unit)? = null,
+    // 精简版「我的」快捷入口（对齐 iOS：我的媒体库 + 设置分组，「更多」Tab 已移除）
+    onOpenContinueWatching: (() -> Unit)? = null,
+    onOpenWatchLater: (() -> Unit)? = null,
+    onOpenMusic: (() -> Unit)? = null,
+    onOpenAppearance: (() -> Unit)? = null,
+    onOpenPlaybackSettings: (() -> Unit)? = null,
+    onOpenMediaServers: (() -> Unit)? = null,
+    onOpenSettingsHub: (() -> Unit)? = null,
 ) {
     val strings = rememberMoviePilotStrings()
     val musicFeatureEnabled by repository.musicEnabled.collectAsState()
@@ -902,6 +914,76 @@ fun DashboardScreen(
                     }
                 }
 
+                // 「我的媒体库」分组：继续观看、稍后观看、历史记录与音乐（原「更多」Tab 入口收进此处）
+                item(key = "dash_mine_library") {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        NativeSectionHeader(title = strings.text("我的媒体库"))
+                        CinematicPanel(padding = 6.dp, showsShadow = false) {
+                            Column {
+                                MineEntryRow(
+                                    title = strings.text("继续观看"),
+                                    icon = Icons.Rounded.PlayArrow,
+                                    onClick = { onOpenContinueWatching?.invoke() },
+                                )
+                                NativeFormDivider()
+                                MineEntryRow(
+                                    title = strings.text("稍后观看"),
+                                    icon = Icons.Rounded.Bookmark,
+                                    onClick = { onOpenWatchLater?.invoke() },
+                                )
+                                NativeFormDivider()
+                                MineEntryRow(
+                                    title = strings.text("历史记录"),
+                                    icon = Icons.Rounded.History,
+                                    onClick = { onOpenContinueWatching?.invoke() },
+                                )
+                                if (musicFeatureEnabled && onOpenMusic != null) {
+                                    NativeFormDivider()
+                                    MineEntryRow(
+                                        title = strings.text("音乐"),
+                                        icon = Icons.Rounded.MusicNote,
+                                        onClick = { onOpenMusic.invoke() },
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // 「设置」分组：外观主题、播放偏好、媒体服务器与设置中心
+                item(key = "dash_mine_settings") {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        NativeSectionHeader(title = strings.text("设置"))
+                        CinematicPanel(padding = 6.dp, showsShadow = false) {
+                            Column {
+                                MineEntryRow(
+                                    title = strings.text("外观主题"),
+                                    icon = Icons.Rounded.Palette,
+                                    onClick = { onOpenAppearance?.invoke() },
+                                )
+                                NativeFormDivider()
+                                MineEntryRow(
+                                    title = strings.text("播放偏好"),
+                                    icon = Icons.Rounded.Tune,
+                                    onClick = { onOpenPlaybackSettings?.invoke() },
+                                )
+                                NativeFormDivider()
+                                MineEntryRow(
+                                    title = strings.text("媒体服务器"),
+                                    icon = Icons.Rounded.Dns,
+                                    onClick = { onOpenMediaServers?.invoke() },
+                                )
+                                NativeFormDivider()
+                                MineEntryRow(
+                                    title = strings.text("设置"),
+                                    icon = Icons.Rounded.Settings,
+                                    onClick = { onOpenSettingsHub?.invoke() },
+                                )
+                            }
+                        }
+                    }
+                }
+
                 var idx = 0
                 while (idx < enabledModules.size) {
                     val mod = enabledModules[idx]
@@ -1242,6 +1324,45 @@ fun DashboardScreen(
  * 以及当前连接的 MoviePilot 实例域名地址。
  */
 @OptIn(ExperimentalLayoutApi::class)
+/** 「我的」分组单行入口：图标 + 标题 + 右箭头（对齐 iOS `mineRow`）。 */
+@Composable
+private fun MineEntryRow(
+    title: String,
+    icon: ImageVector,
+    onClick: () -> Unit,
+) {
+    val colors = LocalMoviePilotColors.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = colors.accent,
+            modifier = Modifier.size(22.dp),
+        )
+        Text(
+            text = title,
+            color = colors.textPrimary,
+            fontSize = 15.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        Icon(
+            imageVector = Icons.Rounded.ChevronRight,
+            contentDescription = null,
+            tint = colors.textSecondary.copy(alpha = 0.55f),
+            modifier = Modifier.size(18.dp),
+        )
+    }
+}
+
 @Composable
 private fun DashboardUserProfileCard(
     identity: UserIdentity,

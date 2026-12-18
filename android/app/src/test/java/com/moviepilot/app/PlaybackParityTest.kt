@@ -257,7 +257,6 @@ class PlaybackParityTest {
             com.moviepilot.designsystem.MainTab.Discover to mutableListOf<String>(),
             com.moviepilot.designsystem.MainTab.Subscribe to mutableListOf<String>(),
             com.moviepilot.designsystem.MainTab.Dashboard to mutableListOf<String>(),
-            com.moviepilot.designsystem.MainTab.Workspace to mutableListOf<String>(),
         )
         fun currentTab(): com.moviepilot.designsystem.MainTab =
             com.moviepilot.designsystem.MainTab.entries.firstOrNull { it.id == selectedTabId }
@@ -278,11 +277,9 @@ class PlaybackParityTest {
         memoizedOnTabClick(com.moviepilot.designsystem.MainTab.Discover)
         assertEquals(com.moviepilot.designsystem.MainTab.Discover, currentTab())
 
-        // 依次访问「我的」「更多」后再点「发现」依然能切回 Discover
+        // 访问「我的」后再点「发现」依然能切回 Discover（精简版已移除「更多」Tab）
         memoizedOnTabClick(com.moviepilot.designsystem.MainTab.Dashboard)
         assertEquals(com.moviepilot.designsystem.MainTab.Dashboard, currentTab())
-        memoizedOnTabClick(com.moviepilot.designsystem.MainTab.Workspace)
-        assertEquals(com.moviepilot.designsystem.MainTab.Workspace, currentTab())
         memoizedOnTabClick(com.moviepilot.designsystem.MainTab.Discover)
         assertEquals(com.moviepilot.designsystem.MainTab.Discover, currentTab())
 

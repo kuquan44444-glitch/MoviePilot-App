@@ -847,6 +847,7 @@
     <string name="mp_1bba57c5" formatted="false">Hãy xem trước và xác nhận đường dẫn đích cần điều chỉnh trước</string>
     <string name="mp_1bba67ac" formatted="false">Tất cả trang nguồn ▾</string>
     <string name="mp_1bc45c74" formatted="false">Xóa trang nguồn</string>
+    <string name="mp_1bc5c4ef" formatted="false">Chưa có tóm tắt cốt truyện, có thể chạm nút phía trên để lưu xem sau.</string>
     <string name="mp_1bca8290" formatted="false">Phim truyền hình chưa đặt tên</string>
     <string name="mp_1bd62cb4" formatted="false">Đang quay về menu chính Blu-ray</string>
     <string name="mp_1bdc31f7" formatted="false">Tìm kiếm bình luận chạy thất bại</string>
@@ -5160,6 +5161,7 @@
     <string name="mp_b3bbf288" formatted="false">Kiểm chứng và thay mới khóa bí mật</string>
     <string name="mp_b3bc992c" formatted="false">Đang tìm torrent khớp trên trang nguồn…</string>
     <string name="mp_b3bd0804" formatted="false">Không có mục nào khớp điều kiện lọc</string>
+    <string name="mp_b3cab402" formatted="false">Chưa có tóm tắt cốt truyện</string>
     <string name="mp_b3cc4d00" formatted="false">Theo quy tắc chỉ định</string>
     <string name="mp_b3dc7a00" formatted="false">Dữ liệu chờ cập nhật · %1$s</string>
     <string name="mp_b3e55858" formatted="false">Hội thoại mới</string>

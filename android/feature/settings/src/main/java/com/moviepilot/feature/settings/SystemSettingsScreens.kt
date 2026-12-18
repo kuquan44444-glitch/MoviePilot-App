@@ -731,7 +731,7 @@ private fun SubscriptionPolicyForm(settings: SubscribeSearchSettingsDto, enabled
         NativeFormDivider()
         NativeFormToggleRow(moviePilotCoreText("定时搜索"), policy.timedSearch == true,
             { update(settings.copy(policy = policy.copy(timedSearch = it))) },
-            enabled = enabled && policy.timedSearch != null, subtitle = moviePilotText("洗版订阅始终使用全量搜索"))
+            enabled = enabled && policy.timedSearch != null)
         if (policy.timedSearch == true) {
             NativeFormDivider()
             SubscriptionChoice(moviePilotText("搜索周期"), policy.searchHours?.toString(),
@@ -958,8 +958,6 @@ fun SubscribeSearchSettingsScreen(
                                 Column {
                                     SimpleSettingRow(moviePilotCoreText("订阅优先级规则"), if ("SubscribeFilterRuleGroups" !in settings.loadedValues) moviePilotCoreText("读取失败") else if (settings.subscribeRuleGroups.isEmpty()) moviePilotCoreText("默认") else moviePilotCoreText("已选 %@ 组", settings.subscribeRuleGroups.size)) { if (!isSaving) rulePickerTarget = "subscribe" }
                                     HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
-                                    SimpleSettingRow(moviePilotCoreText("洗版优先级规则"), if ("BestVersionFilterRuleGroups" !in settings.loadedValues) moviePilotCoreText("读取失败") else if (settings.bestVersionRuleGroups.isEmpty()) moviePilotCoreText("默认") else moviePilotCoreText("已选 %@ 组", settings.bestVersionRuleGroups.size)) { if (!isSaving) rulePickerTarget = "best" }
-                                    HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
                                     SimpleSettingRow(moviePilotCoreText("搜索优先级规则"), if ("SearchFilterRuleGroups" !in settings.loadedValues) moviePilotCoreText("读取失败") else if (settings.searchRuleGroups.isEmpty()) moviePilotCoreText("默认") else moviePilotCoreText("已选 %@ 组", settings.searchRuleGroups.size)) { if (!isSaving) rulePickerTarget = "search" }
                                 }
                             }
@@ -981,7 +979,7 @@ fun SubscribeSearchSettingsScreen(
                                         loadDefaultRule("电影")
                                     }
                                     HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
-                                    SimpleSettingRow(moviePilotCoreText("电视剧默认订阅规则"), moviePilotCoreText("画质与洗版预设")) {
+                                    SimpleSettingRow(moviePilotCoreText("电视剧默认订阅规则"), moviePilotCoreText("画质与过滤预设")) {
                                         loadDefaultRule("电视剧")
                                     }
                                     if (musicFeatureEnabled) {
@@ -1030,7 +1028,7 @@ fun SubscribeSearchSettingsScreen(
         }
         NativeGlassSheet(onDismissRequest = { rulePickerTarget = null }) {
             Column(modifier = Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(when (target) { "subscribe" -> moviePilotText("订阅优先级规则"); "best" -> moviePilotText("洗版优先级规则"); else -> moviePilotText("搜索优先级规则") }, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
+                Text(if (target == "subscribe") moviePilotText("订阅优先级规则") else moviePilotText("搜索优先级规则"), fontSize = 17.sp, fontWeight = FontWeight.Bold, color = colors.textPrimary)
                 if (!settings.ruleGroupsLoaded) {
                     Text(moviePilotText("规则组加载失败，请重试"), color = colors.textSecondary)
                     TextButton(onClick = { scope.launch { reloadSettings() } }) { Text(moviePilotText("重新加载")) }

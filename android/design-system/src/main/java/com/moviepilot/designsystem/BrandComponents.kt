@@ -46,6 +46,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.MoreVert
@@ -998,8 +999,36 @@ fun NativeBrandDrawable(
     }
 }
 
+/** 「已保存」胶囊徽标：条目在稍后观看列表中时显示（对齐 iOS `NativeMediaExistsBadge`）。 */
+@Composable
+fun NativeSavedBadge(modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier
+            .clip(CircleShape)
+            .background(Color(0xFF21C45E).copy(alpha = 0.92f))
+            .padding(horizontal = 7.dp, vertical = 3.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        Icon(
+            imageVector = Icons.Rounded.Bookmark,
+            contentDescription = null,
+            tint = Color.White,
+            modifier = Modifier.size(10.dp),
+        )
+        Text(
+            text = moviePilotText("已保存"),
+            color = Color.White,
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+        )
+    }
+}
+
 /**
- * 通用 2:3 竖版影视海报卡（像素级对齐 iOS：右上角高对比绿圆白勾已入库标 / 黑透评分胶囊，底部居中标题与年份；
+ * 通用 2:3 竖版影视海报卡（像素级对齐 iOS：右上角「已保存」绿色胶囊按稍后观看列表显示，
+ * 不再用绿色对勾表示已入库；无保存标时显示黑透评分胶囊，底部居中标题与年份；
  * 支持可选长按震动反馈 + 原生 `DropdownMenu` 快捷上下文菜单，保持海报构图干净无遮挡）。
  */
 @OptIn(ExperimentalFoundationApi::class)
@@ -1009,7 +1038,7 @@ fun NativePosterCard(
     year: String,
     posterUrl: String?,
     voteAverage: Double = 0.0,
-    inLibrary: Boolean = false,
+    saved: Boolean = false,
     unplayedCount: Int? = null,
     watched: Boolean = false,
     bottomBadgeText: String? = null,
@@ -1121,28 +1150,34 @@ fun NativePosterCard(
                     )
                 }
             }
-            if (unplayedCount != null && unplayedCount > 0) {
-                NativeUnplayedCountBadge(
-                    unplayedCount = unplayedCount,
+            if (saved || (unplayedCount != null && unplayedCount > 0) || watched) {
+                Column(
                     modifier = Modifier.align(Alignment.TopEnd).padding(6.dp),
-                )
-            } else if (watched || inLibrary) {
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(6.dp)
-                        .size(21.dp)
-                        .clip(CircleShape)
-                        .background(Color(0xFF2CC856))
-                        .border(1.4.dp, Color.White.copy(alpha = 0.92f), CircleShape),
-                    contentAlignment = Alignment.Center,
+                    horizontalAlignment = Alignment.End,
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Check,
-                        contentDescription = moviePilotText(if (watched) "已看完" else "已入库"),
-                        tint = Color.White,
-                        modifier = Modifier.size(13.dp),
-                    )
+                    if (saved) {
+                        NativeSavedBadge()
+                    }
+                    if (unplayedCount != null && unplayedCount > 0) {
+                        NativeUnplayedCountBadge(unplayedCount = unplayedCount)
+                    } else if (watched) {
+                        Box(
+                            modifier = Modifier
+                                .size(21.dp)
+                                .clip(CircleShape)
+                                .background(Color(0xFF2CC856))
+                                .border(1.4.dp, Color.White.copy(alpha = 0.92f), CircleShape),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Check,
+                                contentDescription = moviePilotText("已看完"),
+                                tint = Color.White,
+                                modifier = Modifier.size(13.dp),
+                            )
+                        }
+                    }
                 }
             } else if (voteAverage > 0.0) {
                 Box(

@@ -46,16 +46,15 @@ import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.BookmarkAdded
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -99,13 +98,11 @@ import androidx.compose.ui.unit.sp
 import com.moviepilot.designsystem.NativeAsyncImage as AsyncImage
 import com.moviepilot.designsystem.AdaptiveDeviceLayout
 import com.moviepilot.designsystem.CinematicCircleButton
-import com.moviepilot.designsystem.CinematicGlassSurface
 import com.moviepilot.designsystem.CinematicPanel
 import com.moviepilot.designsystem.ExpressiveHeaderActionButton
 import com.moviepilot.designsystem.ExpressiveTintedScaffold
 import com.moviepilot.designsystem.LocalBottomOverlayInset
 import com.moviepilot.designsystem.LocalMoviePilotColors
-import com.moviepilot.feature.subscribe.SubscribeEditorSheet
 import com.moviepilot.designsystem.MultiSourceRatingsRow
 import com.moviepilot.designsystem.NativeAdaptiveBadge
 import com.moviepilot.designsystem.NativeAdaptivePill
@@ -126,7 +123,8 @@ import com.moviepilot.designsystem.SkeletonSurfaceRole
 import com.moviepilot.designsystem.nativePosterGridSkeletonItems
 import com.moviepilot.designsystem.remoteFocusHighlight
 import com.moviepilot.designsystem.moviePilotText
-import com.moviepilot.feature.subscribe.SubscribeFilesSheet
+import com.moviepilot.feature.subscribe.isSavedToWatchLater
+import com.moviepilot.feature.subscribe.rememberWatchLaterSubscriptions
 import com.moviepilot.media.MediaPlaybackRequest
 import com.moviepilot.media.QueueTrackSpec
 import com.moviepilot.media.SubtitleTrackItem
@@ -180,7 +178,6 @@ fun MediaDetailScreen(
     val density = LocalDensity.current
     val heroHeightPx = with(density) { heroHeight.toPx().coerceAtLeast(1f) }
     val scope = rememberCoroutineScope()
-    val resourceSearchEnabled = false // 精简版：不提供站点资源搜索入口
     val listState = rememberLazyListState()
 
     var detail by remember(item.resolvedId) { mutableStateOf(item) }
@@ -198,9 +195,6 @@ fun MediaDetailScreen(
     val seasonSubscribeIds = remember(item.resolvedId) { mutableStateMapOf<Int, Int>() }
     var pendingUnsubscribeSeason by remember(item.resolvedId) { mutableStateOf<Int?>(null) }
     var showUnsubscribeDialog by remember(item.resolvedId) { mutableStateOf(false) }
-    var activeSubscribeFilesId by remember(item.resolvedId) { mutableStateOf<Int?>(null) }
-    var activeSubscribeEditor by remember(item.resolvedId) { mutableStateOf<SubscribeItemDto?>(null) }
-    var isSavingSubscribeEditor by remember(item.resolvedId) { mutableStateOf(false) }
     var isMutatingSubscribe by remember(item.resolvedId) { mutableStateOf(false) }
     var libraryStatus by remember(item.resolvedId) { mutableStateOf(MediaLibraryStatusDto(inLibrary = item.inLibrary)) }
     var playableEpisodesBySeason by remember(item.resolvedId) { mutableStateOf<Map<Int, Map<Int, String>>>(emptyMap()) }
@@ -343,7 +337,7 @@ fun MediaDetailScreen(
     val subscribedEmeraldBg = if (colors.isDark) Color(0xFF1F9D55) else Color(0xFF1F9D55)
     val subscribedEmeraldAccent = if (colors.isDark) Color(0xFF34C759) else Color(0xFF1F9D55)
 
-    /** 只发送当前作品和季信息，成功后按服务端实际规则打开编辑器。 */
+    /** 一键保存到稍后观看：只发送作品与季信息，不弹出 torrent 规则编辑框。 */
     suspend fun subscribeTarget(targetSeason: Int?, totalEps: Int = 0) {
         if (isMutatingSubscribe) return
         isMutatingSubscribe = true
@@ -374,21 +368,14 @@ fun MediaDetailScreen(
                 userSeasonOverrides[sNum] = true
                 subscribedSeasons = subscribedSeasons + sNum
                 if (subId != null && subId > 0) seasonSubscribeIds[sNum] = subId
-                feedback = moviePilotCoreText("已订阅第 %@ 季", sNum)
+                feedback = moviePilotCoreText("已保存")
             } else {
                 userMovieOverride = true
                 subscribedMovie = true
                 if (subId != null && subId > 0) movieSubscribeId = subId
-                feedback = moviePilotCoreText("已添加到我的订阅")
+                feedback = moviePilotCoreText("已保存")
             }
             feedbackIsError = false
-            if (subId != null && subId > 0 && repository.shouldShowEditDialogOnSubscribe(mediaType)) {
-                activeSubscribeEditor = repository.fetchSubscriptionDetail(subId)
-                if (activeSubscribeEditor == null) {
-                    feedbackIsError = true
-                    feedback = moviePilotCoreText("已订阅，规则读取失败，请到我的订阅中编辑")
-                }
-            }
         } else {
             feedbackIsError = true
             feedback = msg
@@ -399,7 +386,7 @@ fun MediaDetailScreen(
         screenKey = item.resolvedId,
         listState = listState,
         active = remoteFocusActive,
-        blocked = showUnsubscribeDialog || activeSubscribeFilesId != null || activeSubscribeEditor != null,
+        blocked = showUnsubscribeDialog,
         ready = !isDetailLoading && (detail.inLibrary || isLibraryStatusReady),
     )
 
@@ -782,49 +769,18 @@ fun MediaDetailScreen(
                                     modifier = Modifier.weight(1f).height(actionBtnHeight).then(remoteNavigation.actionButtonModifier()),
                                 ) {
                                     Icon(
-                                        if (primarySubscribed) Icons.Rounded.CheckCircle else Icons.Outlined.BookmarkBorder,
+                                        if (primarySubscribed) Icons.Rounded.Bookmark else Icons.Outlined.BookmarkBorder,
                                         contentDescription = null,
                                         modifier = Modifier.size(19.dp),
                                     )
                                     Spacer(Modifier.width(6.dp))
                                     Text(
-                                        text = when {
-                                            primarySubscribed && isTv && effectiveSubscribedSeasons.size > 1 ->
-                                                moviePilotText("已订阅 %@ 季", effectiveSubscribedSeasons.size)
-                                            primarySubscribed && isTv ->
-                                                moviePilotText("第 %@ 季已订阅", effectiveSubscribedSeasons.firstOrNull() ?: primarySeason)
-                                            primarySubscribed -> moviePilotText("已订阅")
-                                            isTv -> moviePilotText("订阅第 %@ 季", primarySeason)
-                                            else -> moviePilotText("添加订阅")
-                                        },
+                                        text = if (primarySubscribed) moviePilotText("已保存") else moviePilotText("保存到稍后观看"),
                                         fontSize = if (isCompactLandscape) 14.sp else 15.sp,
                                         fontWeight = FontWeight.Bold,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
                                     )
-                                }
-
-                                if (resourceSearchEnabled) {
-                                    CinematicGlassSurface(
-                                        shape = CircleShape,
-                                        blurRadiusDp = 18.dp,
-                                        useLiveBackdropBlur = false,
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .height(actionBtnHeight)
-                                            .then(remoteNavigation.actionButtonModifier())
-                                            .clickable { Unit },
-                                    ) {
-                                        Row(
-                                            modifier = Modifier.fillMaxSize(),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.Center,
-                                        ) {
-                                            Icon(Icons.Rounded.Search, contentDescription = null, tint = colors.textPrimary, modifier = Modifier.size(19.dp))
-                                            Spacer(Modifier.width(6.dp))
-                                            Text(moviePilotText("搜索资源"), color = colors.textPrimary, fontSize = if (isCompactLandscape) 14.sp else 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                                        }
-                                    }
                                 }
 
                                 if (inlinePlayInRow) {
@@ -893,11 +849,7 @@ fun MediaDetailScreen(
                     item {
                         val showOverviewShimmer = isDetailLoading && detail.overview.isBlank()
                         val overviewText = detail.overview.ifBlank {
-                            if (resourceSearchEnabled) {
-                                moviePilotCoreText("暂无剧情简介，可点击上方按钮快速检索站点高清片源或加入自动追剧订阅。")
-                            } else {
-                                moviePilotCoreText("暂无剧情简介，可点击上方按钮加入自动追剧订阅。")
-                            }
+                            moviePilotCoreText("暂无剧情简介，可点击上方按钮保存到稍后观看。")
                         }
                         Column(
                             modifier = Modifier
@@ -1084,7 +1036,7 @@ fun MediaDetailScreen(
                                                                 modifier = Modifier.size(14.dp),
                                                             )
                                                             Text(
-                                                                if (isSeasonSub) moviePilotText("第 %@ 季已订阅", season.seasonNumber) else moviePilotText("订阅本季"),
+                                                                if (isSeasonSub) moviePilotText("已保存") else moviePilotText("保存到稍后观看"),
                                                                 color = if (isSeasonSub) Color.White else colors.textPrimary,
                                                                 fontSize = 12.sp,
                                                                 fontWeight = FontWeight.SemiBold,
@@ -1304,44 +1256,17 @@ fun MediaDetailScreen(
         )
     }
 
-    // 点击已订阅按钮：支持查看关联文件详情（若已知 subscribeId）或二次确认取消订阅
+    // 点击「已保存」：二次确认后从稍后观看移除（不再提供订阅文件/规则入口）
     if (showUnsubscribeDialog) {
         val targetSeason = pendingUnsubscribeSeason
-        val knownSubId = if (isTv && targetSeason != null) {
-            seasonSubscribeIds[targetSeason] ?: libraryStatus.seasonSubscribeIds[targetSeason]
-        } else {
-            movieSubscribeId ?: libraryStatus.subscribeId
-        }
         AlertDialog(
             onDismissRequest = { showUnsubscribeDialog = false },
             title = {
                 Text(
-                    if (isTv && targetSeason != null) moviePilotText("第 %@ 季已订阅", targetSeason) else moviePilotText("《%@》已订阅", detail.title),
+                    moviePilotText("已保存"),
                 )
             },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        if (knownSubId != null && knownSubId > 0) {
-                            moviePilotText("你可以查看当前订阅关联的下载任务与媒体库文件详情，或取消该订阅。")
-                        } else {
-                            moviePilotText("确认取消该订阅吗？取消后将不再自动搜索与下载更新。")
-                        },
-                    )
-                    if (knownSubId != null && knownSubId > 0) {
-                        NativeAdaptivePill(
-                            title = strings.text("查看订阅文件详情"),
-                            selected = true,
-                            icon = Icons.Rounded.FolderOpen,
-                            tint = colors.accent,
-                            onClick = {
-                                showUnsubscribeDialog = false
-                                activeSubscribeFilesId = knownSubId
-                            },
-                        )
-                    }
-                }
-            },
+            text = { Text(moviePilotText("确认取消该订阅吗？取消后将不再自动搜索与下载更新。")) },
             dismissButton = {
                 TextButton(onClick = { showUnsubscribeDialog = false }) {
                     Text(moviePilotText("保留订阅"))
@@ -1381,98 +1306,6 @@ fun MediaDetailScreen(
         )
     }
 
-    activeSubscribeEditor?.let { editing ->
-        SubscribeEditorSheet(
-            item = editing,
-            repository = repository,
-            isSaving = isSavingSubscribeEditor,
-            onDismiss = { if (!isSavingSubscribeEditor) activeSubscribeEditor = null },
-            onDelete = if (editing.id > 0) {
-                {
-                    scope.launch {
-                        isSavingSubscribeEditor = true
-                        val ok = repository.deleteSubscription(editing.id)
-                        isSavingSubscribeEditor = false
-                        if (ok) {
-                            activeSubscribeEditor = null
-                            if (isTv) {
-                                val deletedSeason = editing.season
-                                if (deletedSeason != null) {
-                                    userSeasonOverrides[deletedSeason] = false
-                                    subscribedSeasons = subscribedSeasons - deletedSeason
-                                    seasonSubscribeIds.remove(deletedSeason)
-                                    feedback = moviePilotCoreText("已取消第 %@ 季订阅", deletedSeason)
-                                } else {
-                                    feedback = moviePilotCoreText("已取消订阅")
-                                }
-                            } else {
-                                userMovieOverride = false
-                                subscribedMovie = false
-                                movieSubscribeId = null
-                                feedback = moviePilotCoreText("已取消订阅")
-                            }
-                            feedbackIsError = false
-                        } else {
-                            feedbackIsError = true
-                            feedback = moviePilotCoreText("取消订阅失败，请稍后重试")
-                        }
-                    }
-                }
-            } else null,
-            onSave = { updated ->
-                scope.launch {
-                    isSavingSubscribeEditor = true
-                    val (ok, msg) = repository.createOrUpdateSubscriptionWithMessage(updated, isUpdate = true)
-                    isSavingSubscribeEditor = false
-                    if (ok) {
-                        if (isTv && editing.season != updated.season) {
-                            editing.season?.let { oldSeason ->
-                                userSeasonOverrides[oldSeason] = false
-                                subscribedSeasons = subscribedSeasons - oldSeason
-                                seasonSubscribeIds.remove(oldSeason)
-                            }
-                            updated.season?.let { newSeason ->
-                                userSeasonOverrides[newSeason] = true
-                                subscribedSeasons = subscribedSeasons + newSeason
-                                if (updated.id > 0) seasonSubscribeIds[newSeason] = updated.id
-                            }
-                        }
-                        activeSubscribeEditor = null
-                        feedbackIsError = false
-                        feedback = moviePilotCoreText("订阅规则已更新")
-                    } else {
-                        feedbackIsError = true
-                        feedback = msg
-                    }
-                }
-            },
-        )
-    }
-
-    activeSubscribeFilesId?.let { subId ->
-        SubscribeFilesSheet(
-            subscribeId = subId,
-            seedSubscribe = SubscribeItemDto(
-                id = subId,
-                name = detail.title,
-                year = detail.year,
-                type = if (isTv) "电视剧" else "电影",
-                season = pendingUnsubscribeSeason ?: (if (isTv) primarySeason else null),
-                poster = detail.posterPath,
-                backdrop = detail.backdropPath,
-                vote = detail.voteAverage,
-            ),
-            repository = repository,
-            onDismiss = { activeSubscribeFilesId = null },
-            onPlayMedia = onPlayMedia,
-            onOpenServerItem = onOpenServerDetail?.let { cb ->
-                { itemId, server, fallbackTitle ->
-                    activeSubscribeFilesId = null
-                    cb(itemId, server, fallbackTitle)
-                }
-            },
-        )
-    }
 }
 
 /**
@@ -1498,6 +1331,8 @@ fun PersonDetailScreen(
     var works by remember(seed.id) { mutableStateOf<List<MediaCardItem>>(emptyList()) }
     var isLoading by remember(seed.id) { mutableStateOf(true) }
     var bioExpanded by remember(seed.id) { mutableStateOf(false) }
+    // 参演作品海报「已保存」徽标按稍后观看列表判定
+    val watchLaterSubscriptions = rememberWatchLaterSubscriptions(repository)
 
     LaunchedEffect(seed.id) {
         isLoading = true
@@ -1689,7 +1524,7 @@ fun PersonDetailScreen(
                         year = work.year,
                         posterUrl = work.posterPath,
                         voteAverage = work.voteAverage,
-                        inLibrary = work.inLibrary,
+                        saved = work.isSavedToWatchLater(watchLaterSubscriptions),
                         onClick = { onOpenMedia(work) },
                     )
                 }
@@ -1726,7 +1561,6 @@ fun MediaSeasonDetailScreen(
     val margin = AdaptiveDeviceLayout.horizontalMargin()
     val cardCols = AdaptiveDeviceLayout.cardGridColumns()
     val scope = rememberCoroutineScope()
-    val resourceSearchEnabled = false // 精简版：不提供站点资源搜索入口
 
     val seasonNum = initialSeason.seasonNumber
     val seasonTitle = initialSeason.name.ifBlank { if (seasonNum == 0) moviePilotCoreText("特别篇") else moviePilotCoreText("第 %@ 季", seasonNum) }
@@ -1745,9 +1579,6 @@ fun MediaSeasonDetailScreen(
     var playingEpisodeNum by remember { mutableStateOf<Int?>(null) }
     var expandOverview by remember { mutableStateOf(false) }
     var showUnsubscribeConfirm by remember { mutableStateOf(false) }
-    var activeSubscribeFilesId by remember { mutableStateOf<Int?>(null) }
-    var activeSubscribeEditor by remember { mutableStateOf<SubscribeItemDto?>(null) }
-    var isSavingSubscribeEditor by remember { mutableStateOf(false) }
     var feedback by remember { mutableStateOf<String?>(null) }
     var feedbackIsError by remember { mutableStateOf(false) }
     var reloadTrigger by remember { mutableStateOf(0) }
@@ -1959,7 +1790,6 @@ fun MediaSeasonDetailScreen(
                         isPlayingFirst = firstPlayableNum != null && playingEpisodeNum == firstPlayableNum,
                         isSubscribed = isSubscribed,
                         isMutatingSub = isMutatingSub,
-                        hasSubscribeFiles = isSubscribed && (subscribeRecordId ?: 0) > 0,
                         onPlayFirst = {
                             val num = firstPlayableNum ?: return@SeasonDetailActionRow
                             val ep = episodes.firstOrNull { it.episodeNumber == num }
@@ -1997,25 +1827,13 @@ fun MediaSeasonDetailScreen(
                                         isSubscribed = true
                                         if (subId != null && subId > 0) subscribeRecordId = subId
                                         feedbackIsError = false
-                                        feedback = moviePilotCoreText("已订阅 %@", seasonTitle)
-                                        if (subId != null && subId > 0 && repository.shouldShowEditDialogOnSubscribe("电视剧")) {
-                                            activeSubscribeEditor = repository.fetchSubscriptionDetail(subId)
-                                            if (activeSubscribeEditor == null) {
-                                                feedbackIsError = true
-                                                feedback = moviePilotCoreText("已订阅，规则读取失败，请到我的订阅中编辑")
-                                            }
-                                        }
+                                        feedback = moviePilotCoreText("已保存")
                                     } else {
                                         feedbackIsError = true
                                         feedback = msg
                                     }
                                 }
                             }
-                        },
-                        onOpenFiles = { subscribeRecordId?.let { activeSubscribeFilesId = it } },
-                        showSearchSeason = resourceSearchEnabled,
-                        onSearchSeason = {
-                            Unit
                         },
                     )
                 }
@@ -2112,10 +1930,6 @@ fun MediaSeasonDetailScreen(
                             isPlaying = playingEpisodeNum == ep.episodeNumber,
                             busy = playingEpisodeNum != null,
                             onPlay = { launchEpisodePlayback(ep) },
-                            showSearchEpisode = resourceSearchEnabled,
-                            onSearchEpisode = {
-                                Unit
-                            },
                         )
                     }
                 }
@@ -2159,70 +1973,6 @@ fun MediaSeasonDetailScreen(
         )
     }
 
-    activeSubscribeEditor?.let { editing ->
-        SubscribeEditorSheet(
-            item = editing,
-            repository = repository,
-            isSaving = isSavingSubscribeEditor,
-            onDismiss = { if (!isSavingSubscribeEditor) activeSubscribeEditor = null },
-            onDelete = if (editing.id > 0) {
-                {
-                    scope.launch {
-                        isSavingSubscribeEditor = true
-                        val ok = repository.deleteSubscription(editing.id)
-                        isSavingSubscribeEditor = false
-                        if (ok) {
-                            activeSubscribeEditor = null
-                            isSubscribed = false
-                            subscribeRecordId = null
-                            feedbackIsError = false
-                            feedback = moviePilotCoreText("已取消 %@ 订阅", seasonTitle)
-                        } else {
-                            feedbackIsError = true
-                            feedback = moviePilotCoreText("取消订阅失败，请稍后重试")
-                        }
-                    }
-                }
-            } else null,
-            onSave = { updated ->
-                scope.launch {
-                    isSavingSubscribeEditor = true
-                    val (ok, msg) = repository.createOrUpdateSubscriptionWithMessage(updated, isUpdate = true)
-                    isSavingSubscribeEditor = false
-                    if (ok) {
-                        if (updated.season != seasonNum) {
-                            isSubscribed = false
-                            subscribeRecordId = null
-                        }
-                        activeSubscribeEditor = null
-                        feedbackIsError = false
-                        feedback = moviePilotCoreText("本季订阅规则已更新")
-                    } else {
-                        feedbackIsError = true
-                        feedback = msg
-                    }
-                }
-            },
-        )
-    }
-
-    activeSubscribeFilesId?.let { subId ->
-        SubscribeFilesSheet(
-            subscribeId = subId,
-            seedSubscribe = SubscribeItemDto(
-                id = subId,
-                name = seriesItem.title,
-                year = seriesItem.year,
-                type = "电视剧",
-                season = seasonNum,
-                poster = seasonInfo.posterPath ?: seriesItem.posterPath,
-                backdrop = seriesItem.backdropPath,
-            ),
-            repository = repository,
-            onDismiss = { activeSubscribeFilesId = null },
-            onPlayMedia = onPlayMedia,
-        )
-    }
 }
 
 /** 分季列表内的加载占位：使用静态行列，避免嵌套纵向懒加载容器的无限高度测量。 */
@@ -2363,12 +2113,8 @@ private fun SeasonDetailActionRow(
     isPlayingFirst: Boolean,
     isSubscribed: Boolean,
     isMutatingSub: Boolean,
-    hasSubscribeFiles: Boolean,
     onPlayFirst: () -> Unit,
     onToggleSubscribe: () -> Unit,
-    onOpenFiles: () -> Unit,
-    showSearchSeason: Boolean = true,
-    onSearchSeason: () -> Unit,
 ) {
     val colors = LocalMoviePilotColors.current
     val emeraldBg = Color(0xFF1F9D55)
@@ -2421,7 +2167,7 @@ private fun SeasonDetailActionRow(
                 modifier = Modifier.weight(1f).height(46.dp).remoteFocusHighlight(CircleShape),
             ) {
                 Icon(
-                    imageVector = if (isSubscribed) Icons.Rounded.CheckCircle else Icons.Outlined.BookmarkBorder,
+                    imageVector = if (isSubscribed) Icons.Rounded.Bookmark else Icons.Outlined.BookmarkBorder,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )
@@ -2429,54 +2175,14 @@ private fun SeasonDetailActionRow(
                 Text(
                     text = when {
                         isMutatingSub -> moviePilotText("处理中…")
-                        isSubscribed -> moviePilotText("本季已订阅")
-                        else -> moviePilotText("订阅本季")
+                        isSubscribed -> moviePilotText("已保存")
+                        else -> moviePilotText("保存到稍后观看")
                     },
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                 )
             }
 
-            if (hasSubscribeFiles) {
-                Box(
-                    modifier = Modifier
-                        .size(46.dp)
-                        .clip(CircleShape)
-                        .background(emeraldBg.copy(alpha = 0.20f))
-                        .border(0.8.dp, emeraldBg.copy(alpha = 0.45f), CircleShape)
-                        .clickable(onClick = onOpenFiles),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.FolderOpen,
-                        contentDescription = moviePilotText("查看订阅文件详情"),
-                        tint = Color(0xFF34C759),
-                        modifier = Modifier.size(20.dp),
-                    )
-                }
-            }
-
-            if (showSearchSeason) {
-                CinematicGlassSurface(
-                    shape = CircleShape,
-                    blurRadiusDp = 16.dp,
-                    useLiveBackdropBlur = false,
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(46.dp)
-                        .clickable(onClick = onSearchSeason),
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxSize(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center,
-                    ) {
-                        Icon(Icons.Rounded.Search, contentDescription = null, tint = colors.textPrimary, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text(moviePilotText("搜索本季"), color = colors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                    }
-                }
-            }
         }
     }
 }
@@ -2490,8 +2196,6 @@ private fun SeasonDetailEpisodeCard(
     isPlaying: Boolean,
     busy: Boolean,
     onPlay: () -> Unit,
-    showSearchEpisode: Boolean = true,
-    onSearchEpisode: () -> Unit,
 ) {
     val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
@@ -2630,7 +2334,7 @@ private fun SeasonDetailEpisodeCard(
                 }
             }
 
-            if (isPlayable || showSearchEpisode) {
+            if (isPlayable) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -2643,13 +2347,6 @@ private fun SeasonDetailEpisodeCard(
                             icon = Icons.Rounded.PlayArrow,
                             tint = colors.accent,
                             onClick = { if (!busy) onPlay() },
-                        )
-                    } else if (showSearchEpisode) {
-                        NativeAdaptivePill(
-                            title = strings.text("搜本集"),
-                            selected = false,
-                            icon = Icons.Rounded.Search,
-                            onClick = onSearchEpisode,
                         )
                     }
                 }
