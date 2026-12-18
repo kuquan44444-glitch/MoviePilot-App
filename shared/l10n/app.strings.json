@@ -48756,6 +48756,12 @@
       "zh-Hant": "稍後觀看",
       "en": "Watch Later",
       "vi": "Xem sau"
+    },
+    "保存到稍后观看": {
+      "zh-Hans": "保存到稍后观看",
+      "zh-Hant": "儲存到稍後觀看",
+      "en": "Save to Watch Later",
+      "vi": "Lưu xem sau"
     }
   }
 }
