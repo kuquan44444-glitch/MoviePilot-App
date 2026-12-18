@@ -154,7 +154,6 @@ fun MediaDetailScreen(
     item: MediaCardItem,
     repository: MoviePilotRepository,
     onBack: () -> Unit,
-    onSearchResource: (String) -> Unit,
     onPlayMedia: (MediaPlaybackRequest) -> Unit,
     onOpenPerson: (MediaPersonDto) -> Unit,
     onOpenMedia: (MediaCardItem) -> Unit = {},
@@ -181,7 +180,7 @@ fun MediaDetailScreen(
     val density = LocalDensity.current
     val heroHeightPx = with(density) { heroHeight.toPx().coerceAtLeast(1f) }
     val scope = rememberCoroutineScope()
-    val resourceSearchEnabled by repository.resourceSearchEnabled.collectAsState()
+    val resourceSearchEnabled = false // 精简版：不提供站点资源搜索入口
     val listState = rememberLazyListState()
 
     var detail by remember(item.resolvedId) { mutableStateOf(item) }
@@ -814,7 +813,7 @@ fun MediaDetailScreen(
                                             .weight(1f)
                                             .height(actionBtnHeight)
                                             .then(remoteNavigation.actionButtonModifier())
-                                            .clickable { onSearchResource(detail.title) },
+                                            .clickable { Unit },
                                     ) {
                                         Row(
                                             modifier = Modifier.fillMaxSize(),
@@ -1720,7 +1719,6 @@ fun MediaSeasonDetailScreen(
     initialServer: String = "",
     repository: MoviePilotRepository,
     onBack: () -> Unit,
-    onSearchResource: (String) -> Unit,
     onPlayMedia: (MediaPlaybackRequest) -> Unit,
 ) {
     val colors = LocalMoviePilotColors.current
@@ -1728,7 +1726,7 @@ fun MediaSeasonDetailScreen(
     val margin = AdaptiveDeviceLayout.horizontalMargin()
     val cardCols = AdaptiveDeviceLayout.cardGridColumns()
     val scope = rememberCoroutineScope()
-    val resourceSearchEnabled by repository.resourceSearchEnabled.collectAsState()
+    val resourceSearchEnabled = false // 精简版：不提供站点资源搜索入口
 
     val seasonNum = initialSeason.seasonNumber
     val seasonTitle = initialSeason.name.ifBlank { if (seasonNum == 0) moviePilotCoreText("特别篇") else moviePilotCoreText("第 %@ 季", seasonNum) }
@@ -2017,7 +2015,7 @@ fun MediaSeasonDetailScreen(
                         onOpenFiles = { subscribeRecordId?.let { activeSubscribeFilesId = it } },
                         showSearchSeason = resourceSearchEnabled,
                         onSearchSeason = {
-                            onSearchResource("${seriesItem.title} S%02d".format(seasonNum))
+                            Unit
                         },
                     )
                 }
@@ -2116,7 +2114,7 @@ fun MediaSeasonDetailScreen(
                             onPlay = { launchEpisodePlayback(ep) },
                             showSearchEpisode = resourceSearchEnabled,
                             onSearchEpisode = {
-                                onSearchResource("${seriesItem.title} S%02dE%02d".format(seasonNum, ep.episodeNumber))
+                                Unit
                             },
                         )
                     }

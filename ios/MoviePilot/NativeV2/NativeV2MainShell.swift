@@ -82,14 +82,12 @@ struct NativeV2MainShell<PluginDestination: View>: View {
   }
 
   @State private var showsAgentSheet = false
-  @State private var showsPetPickerSheet = false
   @State private var showsMessagesSheet = false
   @State private var restoredCapsuleSheetTarget: MinimizedPluginSession?
   @State private var deepLinkPluginTarget: DeepLinkPluginTarget?
   @State private var quickSubscribeEditorTarget: NativeQuickSubscribeEditorTarget?
   @State private var userTabAvatar: UIImage?
   @State private var userTabAvatarInactive: UIImage?
-  @AppStorage("nativeV2.showFloatingAssistant") private var showFloatingAssistant = true
   @State private var discoverModules = NativeDiscoverModuleItem.defaults
   @State private var extraRecommendSources: [RecommendSource] = []
   @State private var showsModuleSheet = false
@@ -164,39 +162,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
           }
           .zIndex(46)
         }
-        // 全界面 Agent 助手形象宿主（独立穿透 UIWindow 覆盖主 Tab 与全部二级子页面；仅后端启用 Agent 且未隐藏入口时挂载）
-        if petStore.canShowFloatingAssistant && showFloatingAssistant && !usesDuoSideOperationBar
-          && !playbackLauncher.hasActivePlayer
-        {
-          NativeAgentPetOverlayHost(
-            session: session,
-            petStore: petStore,
-            isVisible: !showsMessagesSheet && !showsPetPickerSheet && !showsModuleSheet
-              && restoredCapsuleSheetTarget == nil && deepLinkPluginTarget == nil
-              && quickSubscribeEditorTarget == nil,
-            panelOpen: showsAgentSheet,
-            dockVisible: !NativeDeviceLayout.isIPad && !usesDuoSideOperationBar,
-            thinking: NativeAgentChatStore.shared(for: session).isSending,
-            onOpenAgent: { draft in
-              guard petStore.isAgentEnabled else { return }
-              if let draft, !draft.isEmpty {
-                pendingAgentPrompt = draft
-              }
-              showsAgentSheet = true
-            },
-            onCloseAgent: {
-              showsAgentSheet = false
-            },
-            onOpenPetPicker: {
-              guard petStore.canShowFloatingAssistant else { return }
-              showsPetPickerSheet = true
-            },
-            onHideFloating: {
-              showFloatingAssistant = false
-            }
-          )
-          .zIndex(48)
-        }
         if let banner = routeHub.bannerMessage {
           systemBannerOverlay(banner)
         }
@@ -218,10 +183,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
     .environmentObject(dynamicActionCenter)
     .onAppear {
       consumeSystemRouteIfNeeded()
-      dashboardScheduleCoordinator.setActive(
-        selectedTab == .mine && UIApplication.shared.applicationState == .active)
     }
-    .onDisappear { dashboardScheduleCoordinator.setActive(false) }
     .onChange(of: routeHub.pendingTarget) { _ in consumeSystemRouteIfNeeded() }
     .onChange(of: pluginCapsuleManager.restoreRequestNonce) { _ in
       if let target = pluginCapsuleManager.currentSession {
@@ -237,19 +199,8 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         policyStore.refresh()
       }
     }
-    .onChange(of: selectedTab) { next in
-      dashboardScheduleCoordinator.setActive(
-        next == .mine && UIApplication.shared.applicationState == .active)
-    }
     .onReceive(NotificationCenter.default.publisher(for: UIScene.didActivateNotification)) { _ in
       policyStore.refresh()
-      dashboardScheduleCoordinator.setActive(selectedTab == .mine)
-    }
-    .onReceive(
-      NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)
-    ) {
-      _ in
-      dashboardScheduleCoordinator.setActive(false)
     }
     .onChange(of: policyStore.isResourceSearchEnabled) { enabled in
       if !enabled {
@@ -297,28 +248,10 @@ struct NativeV2MainShell<PluginDestination: View>: View {
       }
       discoveryAttempt += 1
     }
-    .onChange(of: petStore.canShowFloatingAssistant) { allowed in
-      if !allowed {
-        showsPetPickerSheet = false
-      }
-    }
     .onChange(of: petStore.isAgentEnabled) { enabled in
       if !enabled {
         showsAgentSheet = false
-        showsPetPickerSheet = false
       }
-    }
-    .sheet(
-      isPresented: $showsPetPickerSheet,
-      onDismiss: {
-        showsPetPickerSheet = false
-        NativeAgentPetWindowCoordinator.shared.refreshAfterModalDismissal()
-      }
-    ) {
-      NativeAgentPetPickerSheet(
-        session: session,
-        petStore: petStore
-      )
     }
     .sheet(item: $restoredCapsuleSheetTarget) { restored in
       NativeVuePluginSheet(
@@ -563,7 +496,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
       items.append(
         NativeLegacyFloatingTabItem(
           id: "subscriptions",
-          title: t("订阅"),
+          title: t("稍后观看"),
           symbol: "bookmark",
           activeSymbol: "bookmark.fill",
           isAvatar: false,
@@ -762,7 +695,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
       }
       if canSubscribe {
         duoNavToolbarButton(
-          title: t("订阅"),
+          title: t("稍后观看"),
           symbol: selectedTab == .subscriptions ? "bookmark.fill" : "bookmark",
           isSelected: selectedTab == .subscriptions,
           id: "native-v2-tab-订阅"
@@ -797,17 +730,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         id: "native-v2-tab-更多"
       ) {
         selectDuoRootTab(.more)
-      }
-
-      if petStore.isAgentEnabled {
-        duoNavToolbarButton(
-          title: t("助手"),
-          symbol: "text.bubble",
-          isSelected: showsAgentSheet,
-          id: "native-duo-agent"
-        ) {
-          showsAgentSheet = true
-        }
       }
 
       if canDiscover || hasTrailingCustomAction {
@@ -900,7 +822,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         .accessibilityIdentifier("native-v2-tab-发现")
       }
       if canSubscribe {
-        Tab(t("订阅"), systemImage: "bookmark", value: Page.subscriptions) {
+        Tab(t("稍后观看"), systemImage: "bookmark", value: Page.subscriptions) {
           NativeIPadTabRoot { subscriptionsTab }
         }
         .accessibilityIdentifier("native-v2-tab-订阅")
@@ -937,82 +859,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         .accessibilityIdentifier("native-v2-search-tab-item")
       }
 
-      if canSubscribe || canSearchResources || canManageDownloads || snapshot.user.isSuperuser {
-        TabSection(t("工作台")) {
-          if canSubscribe {
-            Tab(
-              t("我的订阅"), systemImage: "bookmark.fill",
-              value: Page.sidebarWorkspace(.subscriptions)
-            ) {
-              NativeIPadTabRoot { sidebarWorkspaceTab(.subscriptions) }
-            }
-            .accessibilityIdentifier("native-sidebar-subscriptions")
-
-            Tab(
-              t("订阅日历"), systemImage: "calendar",
-              value: Page.sidebarWorkspace(.calendar)
-            ) {
-              NativeIPadTabRoot { sidebarWorkspaceTab(.calendar) }
-            }
-            .accessibilityIdentifier("native-sidebar-calendar")
-          }
-          if canSearchResources {
-            Tab(
-              t("站点资源"), systemImage: "magnifyingglass.circle.fill",
-              value: Page.sidebarWorkspace(.resources)
-            ) {
-              NativeIPadTabRoot { sidebarWorkspaceTab(.resources) }
-            }
-            .accessibilityIdentifier("native-sidebar-resources")
-          }
-          if canManageDownloads {
-            if policyStore.isResourceSearchEnabled {
-              Tab(
-                t("下载"), systemImage: "arrow.down.circle.fill",
-                value: Page.sidebarWorkspace(.downloads)
-              ) {
-                NativeIPadTabRoot { sidebarWorkspaceTab(.downloads) }
-              }
-              .accessibilityIdentifier("native-sidebar-downloads")
-            }
-
-            Tab(
-              t("文件管理"), systemImage: "folder.fill",
-              value: Page.sidebarWorkspace(.files)
-            ) {
-              NativeIPadTabRoot { sidebarWorkspaceTab(.files) }
-            }
-            .accessibilityIdentifier("native-sidebar-files")
-
-            Tab(
-              t("整理历史"), systemImage: "clock.arrow.circlepath",
-              value: Page.sidebarWorkspace(.history)
-            ) {
-              NativeIPadTabRoot { sidebarWorkspaceTab(.history) }
-            }
-            .accessibilityIdentifier("native-sidebar-history")
-
-            Tab(
-              t("工作流"), systemImage: "flowchart",
-              value: Page.sidebarWorkspace(.workflows)
-            ) {
-              NativeIPadTabRoot { sidebarWorkspaceTab(.workflows) }
-            }
-            .accessibilityIdentifier("native-sidebar-workflows")
-          }
-          if snapshot.user.isSuperuser {
-            Tab(
-              t("插件"), systemImage: "puzzlepiece.extension.fill",
-              value: Page.sidebarWorkspace(.pluginMarket)
-            ) {
-              NativeIPadTabRoot { sidebarWorkspaceTab(.pluginMarket) }
-            }
-            .accessibilityIdentifier("native-sidebar-plugins")
-          }
-        }
-        .tabPlacement(.sidebarOnly)
-      }
-
       TabSection(t("快捷工具")) {
         if canDiscover && policyStore.isMusicEnabled {
           Tab(t("音乐"), systemImage: "music.note.list", value: Page.sidebarWorkspace(.music)) {
@@ -1025,10 +871,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         }
         .accessibilityIdentifier("native-sidebar-messages")
 
-        Tab(t("智能助手"), systemImage: "text.bubble", value: Page.sidebarWorkspace(.agent)) {
-          NativeIPadTabRoot { sidebarWorkspaceTab(.agent) }
-        }
-        .accessibilityIdentifier("native-sidebar-agent")
       }
       .tabPlacement(.sidebarOnly)
     }
@@ -1056,7 +898,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         .accessibilityIdentifier("native-v2-tab-发现")
       }
       if canSubscribe {
-        Tab(t("订阅"), systemImage: "bookmark", value: Page.subscriptions) {
+        Tab(t("稍后观看"), systemImage: "bookmark", value: Page.subscriptions) {
           subscriptionsTab
         }
         .accessibilityIdentifier("native-v2-tab-订阅")
@@ -1110,7 +952,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         subscriptionsTab
           .tag(Page.subscriptions)
           .tabItem {
-            Label(t("订阅"), systemImage: "bookmark")
+            Label(t("稍后观看"), systemImage: "bookmark")
               .accessibilityIdentifier("native-v2-tab-订阅")
           }
       }
@@ -1232,27 +1074,15 @@ struct NativeV2MainShell<PluginDestination: View>: View {
             currentLanguage: currentLanguage
           )
 
-          if canSubscribe {
-            HStack(spacing: 12) {
+          HStack(spacing: 12) {
+            if canSubscribe {
               memberShortcutCard(title: t("我的订阅"), symbol: "bookmark.fill") {
                 subscriptionsPath = []
                 selectedTab = .subscriptions
               }
-              memberShortcutCard(title: t("追剧日历"), symbol: "calendar") {
-                selectedTab = .subscriptions
-                subscriptionsPath = [.calendar]
-              }
             }
-          }
-
-          HStack(spacing: 12) {
             memberShortcutCard(title: L10n.text("消息中心"), symbol: "bell.fill") {
               showsMessagesSheet = true
-            }
-            if petStore.isAgentEnabled {
-              memberShortcutCard(title: t("智能助手"), symbol: "text.bubble") {
-                showsAgentSheet = true
-              }
             }
           }
         }

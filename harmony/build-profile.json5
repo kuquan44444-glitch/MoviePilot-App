@@ -34,11 +34,8 @@
     { "name": "discover", "srcPath": "./features/discover" },
     { "name": "media", "srcPath": "./features/media" },
     { "name": "subscribe", "srcPath": "./features/subscribe" },
-    { "name": "download", "srcPath": "./features/download" },
     { "name": "library", "srcPath": "./features/library" },
     { "name": "dashboard", "srcPath": "./features/dashboard" },
-    { "name": "automation", "srcPath": "./features/automation" },
-    { "name": "agent", "srcPath": "./features/agent" },
     { "name": "settings", "srcPath": "./features/settings" }
   ]
 }

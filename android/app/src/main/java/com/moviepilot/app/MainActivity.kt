@@ -39,7 +39,6 @@ import com.moviepilot.feature.settings.AppUpdateRepository
 import com.moviepilot.media.LocalMediaMetadataExtractor
 import com.moviepilot.media.MediaPlaybackRequest
 import com.moviepilot.media.PlaybackPipBridge
-import com.moviepilot.pluginhost.runtime.AndroidPluginCapsuleManager
 import com.moviepilot.rustbridge.CloudflareAccessOAuthManager
 import com.moviepilot.rustbridge.MoviePilotRepository
 import com.moviepilot.rustbridge.SessionState
@@ -168,7 +167,6 @@ class MainActivity : ComponentActivity() {
     /** 前台恢复插件胶囊。 */
     override fun onStart() {
         super.onStart()
-        AndroidPluginCapsuleManager.onHostAppForegrounded(applicationContext)
     }
 
     /** 恢复系统通行密钥回调。 */
@@ -181,7 +179,6 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         if (!isChangingConfigurations) {
-            AndroidPluginCapsuleManager.onHostAppBackgrounded(applicationContext)
         }
     }
 

@@ -58,7 +58,7 @@ export struct HarmonyMediaDetailPage {
   @StorageLink(HarmonyAppearanceStore.KEY_WINDOW_HEIGHT_VP) windowHeightVp: number = 892;
   @StorageLink(HarmonyAppearanceStore.KEY_SAFE_TOP_VP) safeTopVp: number = 38;
   @StorageLink(HarmonyAppearanceStore.KEY_SAFE_BOTTOM_VP) safeBottomVp: number = 16;
-  @StorageProp(MoviePilotRepository.KEY_APP_RESOURCE_SEARCH_ENABLE) resourceSearchEnable: boolean = true;
+  resourceSearchEnable: boolean = false; // 精简版：不提供站点资源搜索入口
   @Prop @Watch('onItemChanged') item: MpMediaItem = {
     id: '', mediaId: '', tmdbId: '', doubanId: '', title: '', enTitle: '', year: '', type: '电影',
     overview: '', vote: 0, posterUrl: '', backdropUrl: '', logoUrl: '', source: 'themoviedb',
@@ -88,7 +88,6 @@ export struct HarmonyMediaDetailPage {
   private detailLoadSeq: number = 0;
   private scroller: Scroller = new Scroller();
   onBack: () => void = () => {};
-  onSearchResource: (kw: string) => void = () => {};
   onOpenPerson: (person: MpCastMember) => void = () => {};
   onOpenSeasonDetail: (series: MpMediaItem, season: MpSeasonInfo, seriesItemId: string, server: string) => void = () => {};
   onPlayMedia: (req: HarmonyPlaybackRequest) => void = () => {};
@@ -1080,7 +1079,7 @@ export struct HarmonyMediaDetailPage {
                 .borderRadius(23)
                 .backgroundColor(Color.Transparent)
                 .attributeModifier(new HarmonySurfaceModifier(this.isDark, 'pill', 23, this.accentHex, true, this.dynamicLight))
-                .onClick(() => this.onSearchResource(this.activeMedia().title))
+                .onClick(() => {})
               }
             }
             .width('100%')
@@ -1487,7 +1486,7 @@ export struct HarmonyMediaSeasonDetailPage {
   @StorageLink(HarmonyAppearanceStore.KEY_DYNAMIC_LIGHT) dynamicLight: boolean = true;
   @StorageLink(HarmonyAppearanceStore.KEY_WINDOW_WIDTH_VP) windowWidthVp: number = 412;
   @StorageLink(HarmonyAppearanceStore.KEY_SAFE_BOTTOM_VP) safeBottomVp: number = 16;
-  @StorageProp(MoviePilotRepository.KEY_APP_RESOURCE_SEARCH_ENABLE) resourceSearchEnable: boolean = true;
+  resourceSearchEnable: boolean = false; // 精简版：不提供站点资源搜索入口
 
   @Prop seriesItem: MpMediaItem = {
     id: '', mediaId: '', tmdbId: '', doubanId: '', title: '', enTitle: '', year: '', type: '电视剧',
@@ -1519,7 +1518,6 @@ export struct HarmonyMediaSeasonDetailPage {
   @State private showSubscribeEditorSheet: boolean = false;
 
   onBack: () => void = () => {};
-  onSearchResource: (kw: string) => void = () => {};
   onPlayMedia: (req: HarmonyPlaybackRequest) => void = () => {};
 
   aboutToAppear(): void {
@@ -1933,7 +1931,6 @@ export struct HarmonyMediaSeasonDetailPage {
                 .backgroundColor(Color.Transparent)
                 .attributeModifier(new HarmonySurfaceModifier(this.isDark, 'pill', 22, this.accentHex, true, this.dynamicLight))
                 .onClick(() => {
-                  this.onSearchResource(`${this.seriesItem.title} S${String(this.seasonInfo.seasonNumber).padStart(2, '0')}`);
                 })
               }
             }
@@ -2156,7 +2153,7 @@ export struct HarmonyMediaSeasonDetailPage {
                               .backgroundColor(HarmonyThemeColors.chipFill(this.isDark))
                               .onClick(() => {
                                 const code = `S${String(this.seasonInfo.seasonNumber).padStart(2, '0')}E${String(ep.episodeNumber).padStart(2, '0')}`;
-                                this.onSearchResource(`${this.seriesItem.title} ${code}`);
+
                               })
                             }
                             Blank().layoutWeight(1)

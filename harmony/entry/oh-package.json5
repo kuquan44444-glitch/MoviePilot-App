@@ -13,11 +13,8 @@
     "@moviepilot/discover": "file:../features/discover",
     "@moviepilot/media": "file:../features/media",
     "@moviepilot/subscribe": "file:../features/subscribe",
-    "@moviepilot/download": "file:../features/download",
     "@moviepilot/library": "file:../features/library",
     "@moviepilot/dashboard": "file:../features/dashboard",
-    "@moviepilot/automation": "file:../features/automation",
-    "@moviepilot/agent": "file:../features/agent",
     "@moviepilot/settings": "file:../features/settings"
   }
 }

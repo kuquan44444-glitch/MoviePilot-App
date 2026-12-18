@@ -1,67 +1,33 @@
 package com.moviepilot.app
 
 import com.moviepilot.rustcore.PermissionsFfi
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** 原生入口与后端 manage/admin 权限边界及 `APP_RESOURCE_SEARCH_ENABLE` 策略一致。 */
+/** 精简版入口与后端 discovery/subscribe/admin 权限边界一致。 */
 class RoutePermissionTest {
-    /** 有管理权限的普通账号可进入站点和工作流，不能进入超级管理员用户管理。 */
-    @Test fun manageUserCanOpenManageRoutes() {
-        val permissions = PermissionsFfi(false, false, false, true, false)
-        assertNull(checkRoutePermission(AppRoute.Sites, permissions))
-        assertNull(checkRoutePermission(AppRoute.Workflows, permissions))
-        assertNotNull(checkRoutePermission(AppRoute.Users, permissions))
-        assertNotNull(checkRoutePermission(AppRoute.SystemSettings, permissions))
-    }
-
-    /** 缺少 manage 的普通账号仍被拦截，超级管理员维持既有全权限。 */
-    @Test fun deniedAndAdministratorRoutesRemainProtected() {
-        assertNotNull(checkRoutePermission(AppRoute.Workflows, PermissionsFfi(true, true, true, false, false)))
-        assertNull(checkRoutePermission(AppRoute.Users, PermissionsFfi(false, false, false, false, true)))
-    }
-
     /** 非超级管理员即使无任何业务子权限，也可进入设置与个人媒体服务器账号绑定，而实例级媒体服务器配置仍受保护。 */
     @Test fun nonAdminCanAccessSettingsAndPersonalMediaServerAccountBindings() {
         val memberPermissions = PermissionsFfi(false, false, false, false, false)
         assertNull(checkRoutePermission(AppRoute.SettingsHub, memberPermissions))
         assertNull(checkRoutePermission(AppRoute.MediaServerAccountBindings, memberPermissions))
         assertNotNull(checkRoutePermission(AppRoute.MediaServersSettings, memberPermissions))
+        assertNull(checkRoutePermission(AppRoute.MediaServersSettings, PermissionsFfi(false, false, false, false, true)))
     }
 
-    /** 后端关闭 `APP_RESOURCE_SEARCH_ENABLE` 时，即使超级管理员也会被拦截资源搜索相关路由，而非受控路由保持放行。 */
-    @Test fun resourceSearchPolicyGatesAffectedRoutesEvenForAdmin() {
-        val adminPermissions = PermissionsFfi(true, true, true, true, true)
-        val gatedRoutes = listOf(
-            AppRoute.Sites,
-            AppRoute.Resources("dune"),
-            AppRoute.Downloads,
-            AppRoute.SubscribeSearchSettings,
-            AppRoute.MediaSourcesSettings,
-            AppRoute.DownloadersSettings,
-        )
-        val nonGatedRoutes = listOf(
-            AppRoute.Files(),
-            AppRoute.History(),
-            AppRoute.SettingsHub,
-            AppRoute.SystemSettings,
-            AppRoute.GlobalSearch("dune"),
-        )
-
-        gatedRoutes.forEach { route ->
-            assertNull("开启开关时应放行 $route", checkRoutePermission(route, adminPermissions, resourceSearchEnabled = true))
-            assertEquals(
-                "当前服务器已关闭 APP 资源搜索功能",
-                checkRoutePermission(route, adminPermissions, resourceSearchEnabled = false),
-            )
-        }
-        nonGatedRoutes.forEach { route ->
-            assertNull("开启开关时非受控路由应放行 $route", checkRoutePermission(route, adminPermissions, resourceSearchEnabled = true))
-            assertNull("关闭开关时非受控路由应保持放行 $route", checkRoutePermission(route, adminPermissions, resourceSearchEnabled = false))
-        }
+    /** 发现与订阅入口分别受 discovery/subscribe 子权限管控。 */
+    @Test fun discoveryAndSubscribeRoutesRequireTheirPermissions() {
+        val none = PermissionsFfi(false, false, false, false, false)
+        assertNotNull(checkRoutePermission(AppRoute.Explore("tmdb_movies"), none))
+        assertNotNull(checkRoutePermission(AppRoute.Subscriptions(), none))
+        assertNotNull(checkRoutePermission(AppRoute.SubscribeHistory(), none))
+        val allowed = PermissionsFfi(true, false, true, false, false)
+        assertNull(checkRoutePermission(AppRoute.Explore("tmdb_movies"), allowed))
+        assertNull(checkRoutePermission(AppRoute.Subscriptions(), allowed))
+        assertNull(checkRoutePermission(AppRoute.SubscribeHistory(), allowed))
     }
+
     /** 关闭音乐时管理员同样不能通过深链进入音乐页，影视与设置入口保持可用。 */
     @Test fun musicPolicyGatesRoutesBeforeAdministratorBypass() {
         val admin = PermissionsFfi(true, true, true, true, true)
@@ -72,5 +38,4 @@ class RoutePermissionTest {
         assertNull(checkRoutePermission(AppRoute.Explore("tmdb_movies"), admin, musicEnabled = false))
         assertNull(checkRoutePermission(AppRoute.SettingsHub, admin, musicEnabled = false))
     }
-
 }

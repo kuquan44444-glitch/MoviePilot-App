@@ -19,32 +19,18 @@ struct NativeSettingsHubPage: View {
   let onSwitchServer: () -> Void
   let onLogout: () -> Void
 
-  @State private var storage: NativeSettingsStorageBrief?
-  @State private var siteCount: Int?
-  @State private var userCount: Int?
-  @State private var pendingAuthCount: Int = 0
-  @State private var approvedAuthCount: Int = 0
-  @State private var downloaderCount: Int?
   @State private var mediaServerCount: Int?
-  @State private var isOverviewLoading: Bool
   @State private var cacheBytes: Int64 = 0
   @State private var showsNotificationSettings = false
   @State private var showsWidgetSettings = false
-  @State private var showsPasskeySettings = false
-  @State private var showsGitHubAuthorization = false
-  @State private var showsServerUpdate = false
   @State private var showsClientUpdate = false
-  @State private var serverUpdateStatus: NativeSystemUpdateStatus?
   @State private var showsClearCacheConfirm = false
   @State private var showsLogoutConfirm = false
   @State private var cacheClearedNotice = false
-  @Environment(\.scenePhase) private var scenePhase
   @EnvironmentObject private var policyStore: NativeGlobalUserPolicyStore
-  @AppStorage("nativeV2.showFloatingAssistant") private var showFloatingAssistant = true
   @AppStorage("nativeV2.playback.aspectFill") private var playbackAspectFill = false
   @AppStorage("nativeV2.playback.defaultRate") private var playbackDefaultRate = 1.0
   @ObservedObject private var appearance = NativeAppearanceStore.shared
-  @ObservedObject private var petStore: NativeAgentPetStore
 
   init(
     session: NativeSession,
@@ -66,22 +52,6 @@ struct NativeSettingsHubPage: View {
     self.onSelectLanguage = onSelectLanguage
     self.onSwitchServer = onSwitchServer
     self.onLogout = onLogout
-    _petStore = ObservedObject(wrappedValue: NativeAgentPetStore.shared(for: session))
-    if snapshot.user.isSuperuser,
-      let cached: NativeSettingsHubOverviewCache = NativePageDataCache.shared.get(
-        "settingsHub|overview.v2", session: session)
-    {
-      _storage = State(initialValue: cached.storage)
-      _siteCount = State(initialValue: cached.siteCount)
-      _userCount = State(initialValue: cached.userCount)
-      _pendingAuthCount = State(initialValue: cached.pendingAuthCount)
-      _approvedAuthCount = State(initialValue: cached.approvedAuthCount)
-      _downloaderCount = State(initialValue: cached.downloaderCount)
-      _mediaServerCount = State(initialValue: cached.mediaServerCount)
-      _isOverviewLoading = State(initialValue: false)
-    } else {
-      _isOverviewLoading = State(initialValue: snapshot.user.isSuperuser)
-    }
   }
 
   /// 使用当前实例的界面语言展示固定文案、状态和计数。
@@ -98,25 +68,12 @@ struct NativeSettingsHubPage: View {
       ScrollView {
         VStack(alignment: .leading, spacing: 24) {
           if snapshot.user.isSuperuser {
-            if let storage, storage.total > 0 {
-              storageTelemetryCard(storage)
-            } else if isOverviewLoading && storage == nil {
-              storageTelemetrySkeletonCard
-            }
-            adminTopStatusGrid
             coreWorkflowSection
           } else {
-            if policyStore.isResourceSearchEnabled && snapshot.user.allows(siteManagement) {
-              compactStatusCard(
-                title: t("站点管理"), statusText: t("索引与流量"), symbol: "globe",
-                statusTint: NativeTheme.success, id: "native-workspace-sites"
-              ) { onNavigate(.sites) }
-            }
-            memberAccountBindingSection
             memberPlaybackSection
           }
 
-          notificationAndAssistantSection
+          notificationSection
           appearanceAndDeviceSection
           accountAndServerSection
           appVersionFooter
@@ -131,7 +88,6 @@ struct NativeSettingsHubPage: View {
       .refreshable {
         _ = await policyStore.fetchLatestPolicy()
         await loadOverview(forceRefresh: true)
-        await loadServerUpdateStatus()
       }
       .modifier(NativeSoftTopScrollEdge())
       .accessibilityIdentifier("native-settings-scroll")
@@ -143,26 +99,12 @@ struct NativeSettingsHubPage: View {
       NativeNotificationSettingsSheet(session: session)
         .nativeAdaptiveSheetSizing()
     }
-    .sheet(isPresented: $showsGitHubAuthorization) {
-      NativeGitHubAuthorizationSheet(session: session, language: currentLanguage)
-        .nativeAdaptiveSheetSizing()
-    }
-    .sheet(isPresented: $showsPasskeySettings) {
-      NativePasskeySettingsSheet(session: session).nativeAdaptiveSheetSizing()
-    }
     .sheet(isPresented: $showsWidgetSettings) {
       NativeWidgetSettingsSheet(session: session)
         .nativeAdaptiveSheetSizing()
     }
     .sheet(isPresented: $showsClientUpdate) {
       NativeClientUpdateSheet(currentLanguage: currentLanguage)
-    }
-    .sheet(
-      isPresented: $showsServerUpdate,
-      onDismiss: { Task { await loadServerUpdateStatus() } }
-    ) {
-      NativeServerUpdateSheet(session: session)
-        .nativeAdaptiveSheetSizing()
     }
     .alert(t("清理本地缓存"), isPresented: $showsClearCacheConfirm) {
       Button(t("清理"), role: .destructive) {
@@ -185,15 +127,7 @@ struct NativeSettingsHubPage: View {
       Text(t("退出后需要重新输入账号密码或凭据登录当前 MoviePilot 服务。"))
     }
     .task(id: snapshot.scope) {
-      petStore.refresh()
       await loadOverview(forceRefresh: false)
-      await loadServerUpdateStatus(resetBeforeLoad: true)
-    }
-    .onChange(of: scenePhase) { phase in
-      if phase == .active {
-        petStore.refresh()
-        Task { await loadServerUpdateStatus() }
-      }
     }
     .onAppear {
       Task {
@@ -204,190 +138,10 @@ struct NativeSettingsHubPage: View {
     }
   }
 
-  // MARK: - 1. 顶部概览与快捷状态卡
-
-  /// 概览加载期间预留与 `storageTelemetryCard` 完全等高（~96pt）的存储卡片占位骨架，防止设置页首帧下沉跳动。
-  private var storageTelemetrySkeletonCard: some View {
-    let host = session.instance.address.url.host ?? session.instance.address.url.absoluteString
-    return CinematicPanel(padding: 16) {
-      VStack(alignment: .leading, spacing: 12) {
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
-          Circle()
-            .fill(NativeTheme.success)
-            .frame(width: 7, height: 7)
-          Text(host)
-            .font(.footnote.monospaced())
-            .foregroundStyle(.secondary)
-            .lineLimit(1)
-          Spacer(minLength: 8)
-          NativeSkeletonBlock(width: 108, height: 13, cornerRadius: 5)
-        }
-        NativeSkeletonBlock(height: 8, cornerRadius: 4)
-        HStack {
-          NativeSkeletonBlock(width: 76, height: 12, cornerRadius: 5)
-          Spacer()
-          NativeSkeletonBlock(width: 86, height: 12, cornerRadius: 5)
-        }
-      }
-      .frame(minHeight: 64)
-    }
-    .nativeSkeletonShimmer()
-  }
-
-  private func storageTelemetryCard(_ storage: NativeSettingsStorageBrief) -> some View {
-    let host = session.instance.address.url.host ?? session.instance.address.url.absoluteString
-    let ratio = storage.usedRatio
-    let percentText = "\(Int((ratio * 100).rounded()))%"
-    let freeBytes = max(storage.total - storage.used, 0)
-    return CinematicPanel(padding: 16) {
-      VStack(alignment: .leading, spacing: 12) {
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
-          Circle()
-            .fill(NativeTheme.success)
-            .frame(width: 7, height: 7)
-          Text(host)
-            .font(.footnote.monospaced())
-            .foregroundStyle(.secondary)
-            .lineLimit(1)
-          Spacer(minLength: 8)
-          Text("\(Self.formatBytes(storage.used)) / \(Self.formatBytes(storage.total))")
-            .font(.footnote.monospacedDigit().weight(.medium))
-            .foregroundStyle(.primary.opacity(0.88))
-        }
-        GeometryReader { bar in
-          let w = max(bar.size.width, 1)
-          let usedW = max(w * min(max(ratio, 0.04), 1.0), 8)
-          ZStack(alignment: .leading) {
-            Capsule().fill(NativeTheme.chipFill)
-            Capsule()
-              .fill(
-                LinearGradient(
-                  colors: [appearance.accentColor, NativeTheme.pink],
-                  startPoint: .leading, endPoint: .trailing)
-              )
-              .frame(width: usedW)
-          }
-        }
-        .frame(height: 8)
-        HStack {
-          HStack(spacing: 5) {
-            Circle().fill(appearance.accentColor).frame(width: 6.5, height: 6.5)
-            Text(t("已用 %@", percentText))
-              .font(.caption)
-              .foregroundStyle(.secondary)
-          }
-          Spacer()
-          Text(t("可用 %@", Self.formatBytes(freeBytes)))
-            .font(.caption.monospacedDigit())
-            .foregroundStyle(.secondary)
-        }
-      }
-    }
-  }
-
-  /// 第二行状态卡：资源搜索开启时为 3 列（站点管理、用户管理、渠道授权），关闭时隐藏站点管理为 2 列。
-  private var adminTopStatusGrid: some View {
-    HStack(spacing: 12) {
-      if policyStore.isResourceSearchEnabled {
-        compactStatusCard(
-          title: t("站点管理"),
-          statusText: siteCount.map { t("%d 启用", $0) } ?? t("索引与流量"),
-          symbol: "globe",
-          statusTint: NativeTheme.success,
-          id: "native-workspace-sites"
-        ) { onNavigate(.sites) }
-      }
-
-      compactStatusCard(
-        title: t("用户管理"),
-        statusText: userCount.map { t("%d 位成员", $0) } ?? t("权限角色"),
-        symbol: "person.2",
-        statusTint: NativeTheme.brand,
-        id: "native-workspace-users"
-      ) { onNavigate(.users) }
-
-      compactStatusCard(
-        title: t("渠道授权"),
-        statusText: pendingAuthCount > 0
-          ? t("%d 待审批", pendingAuthCount) : t("已授 %d", approvedAuthCount),
-        symbol: "person.badge.key",
-        statusTint: pendingAuthCount > 0 ? NativeTheme.warning : NativeTheme.success,
-        id: "native-workspace-channel-auth"
-      ) { onNavigate(.channelAuth) }
-    }
-  }
-
-  private func compactStatusCard(
-    title: String,
-    statusText: String,
-    symbol: String,
-    statusTint: Color,
-    id: String,
-    action: @escaping () -> Void
-  ) -> some View {
-    Button(action: action) {
-      CinematicPanel(padding: 14) {
-        VStack(alignment: .leading, spacing: 12) {
-          Image(systemName: symbol)
-            .font(.system(size: 20, weight: .medium))
-            .foregroundStyle(.primary)
-            .frame(width: 26, height: 26, alignment: .leading)
-          VStack(alignment: .leading, spacing: 4) {
-            Text(L10n.text(title))
-              .font(.subheadline.weight(.semibold))
-              .foregroundStyle(.primary)
-              .lineLimit(1)
-              .minimumScaleFactor(0.85)
-            HStack(spacing: 4) {
-              Circle().fill(statusTint).frame(width: 5.5, height: 5.5)
-              Text(statusText)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.82)
-            }
-          }
-        }
-        .frame(maxWidth: .infinity, minHeight: 88, alignment: .leading)
-      }
-    }
-    .buttonStyle(.plain)
-    .accessibilityIdentifier(id)
-  }
-
-  /// 非超级管理员顶部展示渠道授权绑定入口（媒体服务器账号绑定已统一收纳于「播放偏好」中）。
-  private var memberAccountBindingSection: some View {
-    settingsGroup(t("账号与绑定")) {
-      navRow(
-        title: t("渠道授权与绑定"), subtitle: t("生成 5 分钟渠道关联绑定码"),
-        symbol: "person.badge.key",
-        id: "native-workspace-channel-auth"
-      ) { onNavigate(.channelAuth) }
-    }
-  }
-
-  // MARK: - 2. 分组一：基础
+  // MARK: - 1. 分组一：基础
 
   private var coreWorkflowSection: some View {
     settingsGroup(t("基础")) {
-      if policyStore.isResourceSearchEnabled {
-        navRow(
-          title: t("订阅与搜索"), subtitle: t("站点范围 · 规则组"), symbol: "magnifyingglass.circle",
-          id: "native-settings-subscribe-search"
-        ) { onNavigate(.subscribeSearchSettings) }
-        settingsRowDivider
-        navRow(
-          title: t("媒体数据源"), subtitle: t("搜索与元数据来源"), symbol: "globe.asia.australia",
-          id: "native-settings-media-sources"
-        ) { onNavigate(.mediaSourceSettings) }
-        settingsRowDivider
-        navRow(
-          title: t("下载器"), subtitle: downloaderCount.map { t("%d 个", $0) } ?? t("新增与管理"),
-          symbol: "arrow.down.circle",
-          id: "native-settings-downloaders"
-        ) { onNavigate(.downloadersManage) }
-        settingsRowDivider
-      }
       navRow(
         title: t("媒体服务器"), subtitle: mediaServerCount.map { t("%d 个", $0) } ?? t("新增与管理"),
         symbol: "server.rack",
@@ -395,17 +149,12 @@ struct NativeSettingsHubPage: View {
       ) { onNavigate(.mediaServersManage) }
       settingsRowDivider
       navRow(
-        title: t("整理与目录"), subtitle: t("目录、存储与刮削"), symbol: "folder.badge.gearshape",
-        id: "native-settings-hub-directories"
-      ) { onNavigate(.systemModule(.directories)) }
-      settingsRowDivider
-      navRow(
         title: t("播放偏好"), subtitle: playbackSummaryText, symbol: "play.rectangle",
         id: "native-settings-playback"
       ) { onNavigate(.playbackSettings) }
       settingsRowDivider
       navRow(
-        title: t("高级设置"), subtitle: t("网络、更新与系统参数"), symbol: "slider.horizontal.3",
+        title: t("高级设置"), subtitle: t("网络与代理"), symbol: "slider.horizontal.3",
         id: "native-workspace-settings"
       ) { onNavigate(.settings) }
     }
@@ -426,60 +175,18 @@ struct NativeSettingsHubPage: View {
     return "\(fill) · \(rate)"
   }
 
-  /// 仅在管理员会话下静默读取服务端更新状态，切换会话时清空旧值；失败或旧服务端 404 时保留入口可点击查看原因。
-  private func loadServerUpdateStatus(resetBeforeLoad: Bool = false) async {
-    guard snapshot.user.isSuperuser else {
-      serverUpdateStatus = nil
-      return
-    }
-    if resetBeforeLoad {
-      serverUpdateStatus = nil
-    }
-    do {
-      serverUpdateStatus = try await NativeSystemUpdateAPI.status(session: session)
-    } catch is CancellationError {
-      return
-    } catch {
-      return
-    }
-  }
+  // MARK: - 2. 分组二：通知
 
-  // MARK: - 3. 分组二：通知与智能
-
-  private var notificationAndAssistantSection: some View {
-    settingsGroup(t("通知与智能")) {
+  private var notificationSection: some View {
+    settingsGroup(t("通知")) {
       navRow(
         title: t("本机推送通知"), subtitle: t("APNs 提醒"), symbol: "bell.and.waves.left.and.right",
         id: "native-settings-hub-push"
       ) { showsNotificationSettings = true }
-      if snapshot.user.isSuperuser {
-        settingsRowDivider
-        navRow(
-          title: t("服务端通知渠道"), subtitle: t("连接、通知与交互"), symbol: "bell.badge",
-          id: "native-settings-hub-notifications"
-        ) { onNavigate(.systemModule(.notifications)) }
-      }
-      if snapshot.user.isSuperuser || petStore.canShowFloatingAssistant {
-        settingsRowDivider
-        navRow(
-          title: t("智能助手"),
-          subtitle: assistantSummaryText,
-          symbol: "text.bubble",
-          id: "native-settings-hub-assistant"
-        ) { onNavigate(.assistantSettings) }
-      }
     }
   }
 
-  /// 管理员可管理服务端模型，普通用户仅查看本机悬浮开关的状态。
-  private var assistantSummaryText: String {
-    if snapshot.user.isSuperuser {
-      return t("悬浮开关、模型与音频")
-    }
-    return showFloatingAssistant ? t("悬浮助手已开启") : t("悬浮助手已关闭")
-  }
-
-  // MARK: - 4. 分组三：外观与本机
+  // MARK: - 3. 分组三：外观与本机
 
   private var appearanceAndDeviceSection: some View {
     settingsGroup(t("外观与本机")) {
@@ -537,42 +244,17 @@ struct NativeSettingsHubPage: View {
     }
   }
 
-  // MARK: - 5. 分组四：服务与账号
+  // MARK: - 4. 分组四：服务与账号
 
-  /// 服务更新和授权入口按当前用户权限放在设置首页。
+  /// 客户端更新、切换服务与退出登录入口。
   private var accountAndServerSection: some View {
     let host = session.instance.address.url.host ?? session.instance.address.url.absoluteString
     return settingsGroup(t("服务与账号")) {
-      if snapshot.user.isSuperuser {
-        navRow(
-          title: t("服务器更新"),
-          subtitle: serverUpdateStatus?.entrySummary(
-            resourceSearchEnabled: policyStore.isResourceSearchEnabled, language: currentLanguage
-          ) ?? t("检查服务端版本与更新"),
-          symbol: "arrow.clockwise.circle",
-          id: "native-settings-hub-server-update"
-        ) { showsServerUpdate = true }
-        settingsRowDivider
-      }
       navRow(
         title: t("客户端更新"), subtitle: NativeClientUpdateSheet.installedVersion,
         symbol: "arrow.down.app", id: "native-settings-client-update"
       ) { showsClientUpdate = true }
       settingsRowDivider
-      if NativePasskeyAuthenticator.isAvailable {
-        navRow(
-          title: t("通行密钥"), subtitle: t("管理当前账号的登录密钥"), symbol: "key",
-          id: "native-settings-passkeys"
-        ) { showsPasskeySettings = true }
-        settingsRowDivider
-      }
-      if snapshot.user.isSuperuser {
-        navRow(
-          title: t("GitHub 授权"), symbol: "person.badge.key",
-          id: "native-github-authorization"
-        ) { showsGitHubAuthorization = true }
-        settingsRowDivider
-      }
       navRow(
         title: t("切换服务"), subtitle: host, symbol: "arrow.left.arrow.right.circle",
         id: "native-v2-switch"
@@ -695,99 +377,18 @@ struct NativeSettingsHubPage: View {
 
   // MARK: - 概览数据加载
 
+  /// 仅加载精简设置页仍展示的数据：本地缓存大小与媒体服务器数量。
   private func loadOverview(forceRefresh: Bool = false) async {
     let artworkBytes = await NativeMediaArtworkCache.shared.diskCacheSizeBytes(for: session)
     let pluginBytes = await PluginRemoteDiskCache.shared.diskUsageBytes()
     cacheBytes = artworkBytes + pluginBytes
-    guard snapshot.user.isSuperuser else {
-      isOverviewLoading = false
-      return
-    }
-    let cacheKey = "settingsHub|overview.v2"
-    if !forceRefresh,
-      let cached: NativeSettingsHubOverviewCache = NativePageDataCache.shared.get(
-        cacheKey, session: session)
-    {
-      storage = cached.storage
-      siteCount = cached.siteCount
-      userCount = cached.userCount
-      pendingAuthCount = cached.pendingAuthCount
-      approvedAuthCount = cached.approvedAuthCount
-      downloaderCount = cached.downloaderCount
-      mediaServerCount = cached.mediaServerCount
-      isOverviewLoading = false
-      return
-    }
-    if storage == nil {
-      isOverviewLoading = true
-    }
-    defer { isOverviewLoading = false }
-    async let storageTask: NativeSettingsStorageBrief? = {
-      guard let ep = try? APIEndpoint(path: ["dashboard", "storage"]) else { return nil }
-      return try? await session.request(
-        ep, as: NativeSettingsStorageBrief.self, requiring: .init(category: .admin)
-      ).value
-    }()
-    let allowResourceSearchFetch = policyStore.isResourceSearchEnabled
-    async let sitesTask: [NativeSettingsSiteBrief]? = {
-      guard allowResourceSearchFetch else { return nil }
-      guard let ep = try? APIEndpoint(path: ["site"], trailingSlash: true) else { return nil }
-      return try? await session.request(
-        ep, as: [NativeSettingsSiteBrief].self, requiring: .init(category: .admin)
-      ).value
-    }()
-    async let usersTask: [NativeSettingsIDBrief]? = {
-      guard let ep = try? APIEndpoint(path: ["user"], trailingSlash: true) else { return nil }
-      return try? await session.request(
-        ep, as: [NativeSettingsIDBrief].self, requiring: .init(category: .admin)
-      ).value
-    }()
-    async let authTask: NativeChannelAuthListData? = {
-      guard let ep = try? APIEndpoint(path: ["authorization"], trailingSlash: true) else {
-        return nil
-      }
-      return try? await session.request(
-        ep, as: NativeChannelAuthListData.self, requiring: .init(category: .admin)
-      ).value
-    }()
-    async let dlTask: [NativeDownloaderConf]? = {
-      guard allowResourceSearchFetch else { return nil }
-      guard let ep = try? APIEndpoint(path: ["system", "setting", "Downloaders"]) else {
-        return nil
-      }
-      return try? await session.request(
-        ep, as: NativeSettingBox<[NativeDownloaderConf]>.self, requiring: .init(category: .admin)
-      ).value.value
-    }()
-    async let msTask: [NativeMediaServerConf]? = {
-      guard let ep = try? APIEndpoint(path: ["system", "setting", "MediaServers"]) else {
-        return nil
-      }
-      return try? await session.request(
-        ep, as: NativeSettingBox<[NativeMediaServerConf]>.self, requiring: .init(category: .admin)
-      ).value.value
-    }()
-
-    let (s, sites, users, auth, dls, mss) = await (
-      storageTask, sitesTask, usersTask, authTask, dlTask, msTask
-    )
+    guard snapshot.user.isSuperuser else { return }
+    guard let ep = try? APIEndpoint(path: ["system", "setting", "MediaServers"]) else { return }
+    let servers = try? await session.request(
+      ep, as: NativeSettingBox<[NativeMediaServerConf]>.self, requiring: .init(category: .admin)
+    ).value.value
     guard !Task.isCancelled else { return }
-    if let s, s.total > 0 { storage = s }
-    if let sites { siteCount = sites.filter(\.isActive).count }
-    if let users { userCount = users.count }
-    if let auth {
-      pendingAuthCount = auth.members.filter { $0.status == "pending" }.count
-      approvedAuthCount = auth.members.filter { $0.status == "approved" }.count
-    }
-    if let dls { downloaderCount = dls.count }
-    if let mss { mediaServerCount = mss.count }
-
-    NativePageDataCache.shared.set(
-      NativeSettingsHubOverviewCache(
-        storage: storage, siteCount: siteCount, userCount: userCount,
-        pendingAuthCount: pendingAuthCount, approvedAuthCount: approvedAuthCount,
-        downloaderCount: downloaderCount, mediaServerCount: mediaServerCount),
-      for: cacheKey, session: session)
+    if let servers { mediaServerCount = servers.count }
   }
 
   private static func formatBytes(_ bytes: Double) -> String {

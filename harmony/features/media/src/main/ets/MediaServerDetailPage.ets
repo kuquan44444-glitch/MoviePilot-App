@@ -95,7 +95,7 @@ export struct HarmonyMediaServerDetailPage {
   @StorageLink(HarmonyAppearanceStore.KEY_SAFE_TOP_VP) safeTopVp: number = 38;
   @StorageLink(HarmonyAppearanceStore.KEY_SAFE_BOTTOM_VP) safeBottomVp: number = 16;
   @StorageProp(PLAYBACK_SYNC_REVISION_KEY) @Watch('onPlaybackSyncRevisionChanged') playbackSyncRevision: number = 0;
-  @StorageProp(MoviePilotRepository.KEY_APP_RESOURCE_SEARCH_ENABLE) resourceSearchEnable: boolean = true;
+  resourceSearchEnable: boolean = false; // 精简版：不提供站点资源搜索入口
   @Prop @Watch('onItemChanged') item: MpMediaItem = {
     id: '', mediaId: '', tmdbId: '', doubanId: '', title: '', enTitle: '', year: '', type: '电影',
     overview: '', vote: 0, posterUrl: '', backdropUrl: '', logoUrl: '', source: 'mediaserver',
@@ -153,7 +153,6 @@ export struct HarmonyMediaServerDetailPage {
   onPlayMedia: (req: HarmonyPlaybackRequest) => void = () => {};
   onOpenMedia: (item: MpMediaItem) => void = () => {};
   onOpenPerson: (person: MpCastMember) => void = () => {};
-  onSearchResource: (kw: string) => void = () => {};
 
   /** 进入详情后读取当前库内条目与订阅状态。 */
   aboutToAppear(): void {
@@ -1977,7 +1976,7 @@ export struct HarmonyMediaServerDetailPage {
                 .borderRadius(22)
                 .backgroundColor(Color.Transparent)
                 .attributeModifier(new HarmonySurfaceModifier(this.isDark, 'pill', 22, this.accentHex, true, this.dynamicLight))
-                .onClick(() => this.onSearchResource(this.detail ? this.detail.title : this.item.title))
+                .onClick(() => {})
               }
             }
             .width('100%')

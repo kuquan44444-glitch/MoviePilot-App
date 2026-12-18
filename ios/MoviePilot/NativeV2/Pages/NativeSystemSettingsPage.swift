@@ -52,7 +52,7 @@ private enum NativeSystemSettingsScope: Equatable {
 
   /// 模块开关只在高级系统设置中使用。
   var includesModulesCatalog: Bool {
-    self == .advanced
+    false
   }
 
   /// 保存后显示当前设置页对应的反馈。
@@ -63,11 +63,16 @@ private enum NativeSystemSettingsScope: Equatable {
     }
   }
 
-  /// 根据服务端同源表单定义划分设置页可见的分组。
-  func includes(group: String) -> Bool {
+  /// 精简版高级设置仅保留网络与代理分组及缓存相关字段，其余服务端参数不再在客户端展示。
+  static let advancedCacheFieldKeys: Set<String> = ["GLOBAL_IMAGE_CACHE", "META_CACHE_EXPIRE"]
+
+  /// 根据服务端同源表单定义划分设置页可见的字段。
+  func includes(field: SystemField) -> Bool {
     switch self {
-    case .advanced: !Self.assistantGroups.contains(group)
-    case .assistant: Self.assistantGroups.contains(group)
+    case .advanced:
+      field.group == "网络与代理" || Self.advancedCacheFieldKeys.contains(field.key)
+    case .assistant:
+      Self.assistantGroups.contains(field.group)
     }
   }
 }
@@ -191,7 +196,7 @@ private struct NativeSystemEnvSettingsView: View {
   /// 根据当前作用域、草稿和资源开关动态决定可见项与保存范围。
   private var visibleFields: [SystemField] {
     (loaded?.fields ?? []).filter {
-      scope.includes(group: $0.group)
+      scope.includes(field: $0)
         && $0.visible(in: draft, search: policyStore.isResourceSearchEnabled)
     }
   }
@@ -247,9 +252,6 @@ private struct NativeSystemEnvSettingsView: View {
       ]
       : [
         (L10n.text("网络与代理"), 4, 1),
-        (L10n.text("媒体与元数据"), 3, 1),
-        (L10n.text("性能与订阅"), 2, 2),
-        (L10n.text("更新与日志"), 2, 2),
       ]
     return VStack(alignment: .leading, spacing: 20) {
       ForEach(Array(sections.enumerated()), id: \.offset) { _, section in

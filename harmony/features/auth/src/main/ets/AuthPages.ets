@@ -54,7 +54,6 @@ export struct HarmonyServerConnectionPage {
   onConnectSuccess: (normalizedUrl: string, allowSelfSigned: boolean) => void = () => {};
   onSelectSaved: (entry: SavedServerEntry) => void = () => {};
   onDeleteSaved: (entry: SavedServerEntry) => void = () => {};
-  onOpenDeviceSmb: () => void = () => {};
 
   /** 在短横屏中压缩表单留白。 */
   private isShortLandscape(): boolean {
@@ -204,8 +203,6 @@ export struct HarmonyServerConnectionPage {
         }
       }
 
-      Button(harmonyText(this.pendingLocale || this.locale, this.getUIContext(), '设备 SMB'))
-        .onClick(() => { this.onOpenDeviceSmb(); })
 
       if (this.savedServers.length > 0) {
         Text(harmonyText(this.pendingLocale || this.locale, this.getUIContext(), '已保存的服务'))
@@ -491,7 +488,6 @@ export struct HarmonyLoginPage {
   @State private cfAuthorized: boolean = false;
   @State private cfChallengeDetected: boolean = false;
   onSwitchServer: () => void = () => {};
-  onOpenDeviceSmb: () => void = () => {};
   onLoginSuccess: (result: MpLoginResult) => void = () => {};
 
   /** 页面进入时恢复当前实例凭据与可用的登录方式。 */
@@ -732,11 +728,8 @@ export struct HarmonyLoginPage {
         .width('100%')
 
       this.primaryLoginButtonBuilder()
-      if (this.passkeySupported || this.serverUrl.trim().length > 0) {
+      if (this.serverUrl.trim().length > 0) {
         Row({ space: 10 }) {
-          if (this.passkeySupported) {
-            this.passkeyButtonBuilder()
-          }
           if (this.serverUrl.trim().length > 0) {
             this.cloudflareButtonBuilder()
           }
@@ -1010,9 +1003,6 @@ export struct HarmonyLoginPage {
           Scroll() {
             Column() {
               this.loginFormBodyBuilder()
-              Button(harmonyText(this.locale, this.getUIContext(), '设备 SMB'))
-                .margin({ top: 12 })
-                .onClick(() => { this.onOpenDeviceSmb(); })
             }
             .width('100%')
             .alignItems(HorizontalAlign.Center)
@@ -1043,8 +1033,6 @@ export struct HarmonyLoginPage {
             this.serverPillBuilder()
 
             this.loginFormBodyBuilder()
-            Button(harmonyText(this.locale, this.getUIContext(), '设备 SMB'))
-              .onClick(() => { this.onOpenDeviceSmb(); })
           }
           .width('100%')
           .alignItems(HorizontalAlign.Center)

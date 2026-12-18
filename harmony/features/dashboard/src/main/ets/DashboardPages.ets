@@ -230,7 +230,6 @@ export struct HarmonyDashboardPage {
   @State private sendingReply: boolean = false;
   @State private msgFeedback: string = '';
 
-  onOpenShortcutRoute: (routeId: string) => void = () => {};
   onOpenMedia: (item: MpMediaItem) => void = () => {};
 
   /** 恢复模块及首次汇总，实时速率等待页面可见。 */
@@ -258,7 +257,7 @@ export struct HarmonyDashboardPage {
 
   /** 组件隐藏或权限关闭时不拉取速率，后台和非当前标签只标记旧值。 */
   private syncRates(): void {
-    const enabled = this.modules.some((m: CustomModulePref): boolean => m.id === 'downloader' && m.enabled);
+    const enabled = false; // 精简版：不采样下载器速率
     this.rateMonitor.update(this.dashboardVisible && this.appForeground, this.resourceSearchEnable && this.isSuperuser && enabled,
       (value: DownloaderReadings): void => { this.rates = value; });
   }
@@ -322,17 +321,13 @@ export struct HarmonyDashboardPage {
       this.pluginCards = [];
       this.pluginRefreshFailed = false;
       this.onModulesRawChanged();
-    } else if (this.dashboardVisible) {
-      this.refreshPluginCards();
     }
   }
 
   /** 判断指定仪表盘模块在当前策略下是否可见（隐藏下载器模块时保留持久化配置）。 */
   private isDashboardModuleVisible(modId: string): boolean {
-    if (modId.startsWith('plugin_dashboard:')) {
-      return this.isSuperuser && this.pluginCards.some((card: DashboardPluginCard): boolean => card.id === modId);
-    }
-    return modId !== 'downloader' || (this.resourceSearchEnable && this.isSuperuser);
+    // 精简版仪表盘：仅保留媒体库统计与社区勋章。
+    return modId === 'media_stats' || modId === 'medals';
   }
 
   /** 返回当前策略下可见的仪表盘模块列表，完整保持原有排序。 */
@@ -356,7 +351,7 @@ export struct HarmonyDashboardPage {
 
   /** 站点分类随全局资源搜索策略显隐。 */
   private messageTabs(): string[] {
-    return this.resourceSearchEnable ? ['全部', '订阅', '整理', '下载', '站点'] : ['全部', '订阅', '整理', '下载'];
+    return ['全部', '订阅'];
   }
 
   /** 分类切换在已读取的时间线上即时生效。 */
@@ -483,19 +478,14 @@ export struct HarmonyDashboardPage {
     const operation = ++this.dashboardRequest;
     this.loading = true;
     const repo = MoviePilotRepository.shared();
-    const pluginLoad = this.refreshPluginCards();
     try {
       const res = await Promise.all([
         repo.fetchDashboardStats(false),
-        repo.fetchCommunityMedals(),
-        repo.fetchTransferHistory(1, 8, true),
-        repo.fetchSchedulers()
+        repo.fetchCommunityMedals()
       ]);
       if (operation === this.dashboardRequest) {
         this.stats = res[0];
         this.community = res[1];
-        this.recentImports = res[2].slice(0, 6);
-        this.schedulers = res[3];
       }
     } catch {
       // 保留当前仪表盘汇总数据。
@@ -503,10 +493,9 @@ export struct HarmonyDashboardPage {
       if (operation === this.dashboardRequest) {
         this.hasLoadedOnce = true;
         this.loading = false;
+        this.refreshing = false;
       }
     }
-    await pluginLoad;
-    if (operation === this.dashboardRequest) { this.refreshing = false; }
   }
 
   /** 读取一张原生卡片。临时读取失败时保留当前账号已有的内容。 */
@@ -1479,7 +1468,6 @@ export struct HarmonyDashboardPage {
             .fontWeight(FontWeight.Medium)
             .fontColor(this.accentHex)
             .margin({ left: 10 })
-            .onClick(() => this.onOpenShortcutRoute('diag_schedulers'))
         }.width('100%')
 
         if (this.schedulers.length === 0) {
@@ -1494,7 +1482,6 @@ export struct HarmonyDashboardPage {
             }
           }
           .width('100%')
-          .onClick(() => this.onOpenShortcutRoute('diag_schedulers'))
         } else {
           CinematicPanel({ panelPadding: 0, cornerRadius: 18 }) {
             Column() {
@@ -1552,7 +1539,6 @@ export struct HarmonyDashboardPage {
                   .width('100%')
                   .padding({ left: 14, right: 14, top: 10, bottom: 10 })
                   .alignItems(VerticalAlign.Center)
-                  .onClick(() => this.onOpenShortcutRoute('diag_schedulers'))
 
                   if (idx < (this.schedulersExpanded ? this.sortedSchedulers().length : Math.min(4, this.sortedSchedulers().length)) - 1) {
                     HarmonyFormDivider({ indent: 14 })

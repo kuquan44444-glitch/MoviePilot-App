@@ -254,7 +254,8 @@ private fun mergeDiscoverModules(
 ): List<DiscoverModuleToggle> {
     val defaults = defaultDiscoverModules()
     val defaultById = defaults.associateBy { it.id }
-    val extraById = extraSources.associateBy { "$PLUGIN_RECOMMEND_PREFIX${it.apiPath}" }
+    // 精简版：不合并插件推荐榜单模块。
+    val extraById = emptyMap<String, RecommendSourceDto>()
     val persisted = if (forceResetDefaults) emptyList() else readRawDiscoverModulePrefs(context)
 
     val seen = LinkedHashSet<String>()
@@ -285,7 +286,7 @@ private fun mergeDiscoverModules(
         if (seen.add(def.id)) result += def
     }
 
-    extraSources.forEach { src ->
+    emptyList<RecommendSourceDto>().forEach { src ->
         val modId = "$PLUGIN_RECOMMEND_PREFIX${src.apiPath}"
         if (seen.add(modId)) {
             val newItem = DiscoverModuleToggle(
@@ -548,9 +549,8 @@ fun DiscoverScreen(
     }
 
     suspend fun loadAll() {
-        repository.fetchGlobalAgentPolicy()
         coroutineScope {
-            val extraSourcesDef = async { repository.fetchRecommendSources() }
+            val extraSourcesDef = async { emptyList<RecommendSourceDto>() }
             val trendingDef = async { repository.fetchDiscoverTrending(1) }
             val moviesDef = async { repository.fetchExplore("tmdb_movies", 1) }
             val tvsDef = async { repository.fetchExplore("tmdb_tvs", 1) }
@@ -1311,7 +1311,7 @@ fun DiscoverScreen(
                                             contentPadding = PaddingValues(horizontal = margin),
                                             horizontalArrangement = Arrangement.spacedBy(14.dp),
                                         ) {
-                                            items(trending, key = { "tr_${it.resolvedId}" }) { item ->
+                                            items(trending, key = { "tr_${it.resolvedId}" }, contentType = { "poster" }) { item ->
                                                 val (trZoomTrackModifier, captureTrZoomSource) = rememberMediaZoomSourceTracker(cornerRadius = 16.dp)
                                                 Column(
                                                     modifier = Modifier
@@ -1382,7 +1382,7 @@ fun DiscoverScreen(
                                             contentPadding = PaddingValues(horizontal = margin),
                                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                                         ) {
-                                            items(musicAlbumItems, key = { it.key }) { entry ->
+                                            items(musicAlbumItems, key = { it.key }, contentType = { "music_album" }) { entry ->
                                                 val album = entry.album
                                                 val side = posterWidth + 14.dp
                                                 Column(
@@ -1533,7 +1533,7 @@ fun DiscoverScreen(
                                             contentPadding = PaddingValues(horizontal = margin),
                                             horizontalArrangement = Arrangement.spacedBy(14.dp),
                                         ) {
-                                            items(visibleMediaLibraries, key = { "${it.server}_${it.id}" }) { lib ->
+                                            items(visibleMediaLibraries, key = { "${it.server}_${it.id}" }, contentType = { "library" }) { lib ->
                                                 var coverLoaded by remember(lib.imageUrl) { mutableStateOf(false) }
                                                 // 纯净封面呈现（不叠标题遮罩避免挡住封面自带文字），左上角展示服务器品牌图标，右上角展示入库数量；与继续观看/本周趋势共用 16:9 尺寸。
                                                 Box(
@@ -1685,7 +1685,7 @@ fun DiscoverScreen(
                                                 contentPadding = PaddingValues(horizontal = margin),
                                                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                                             ) {
-                                                items(railList, key = { "${mod.id}_${it.resolvedId}_${it.title}" }) { item ->
+                                                items(railList, key = { "${mod.id}_${it.resolvedId}_${it.title}" }, contentType = { "poster" }) { item ->
                                                     NativePosterCard(
                                                         title = item.title,
                                                         year = item.year,
@@ -2501,7 +2501,7 @@ fun ExploreScreen(
                             )
                         }
                     }
-                    items(musicAlbumItems, key = { it.key }) { entry ->
+                    items(musicAlbumItems, key = { it.key }, contentType = { "music_album" }) { entry ->
                         val album = entry.album
                         CinematicPanel(
                             padding = 10.dp,

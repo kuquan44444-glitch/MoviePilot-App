@@ -460,7 +460,6 @@ fun LoginScreen(
     var keepLogin by remember { mutableStateOf(repository.secretStore.keepLogin) }
     var rememberCreds by remember(serverUrl) { mutableStateOf(repository.secretStore.remembersCredentials(serverUrl)) }
     var loading by remember(serverUrl) { mutableStateOf(false) }
-    var passkeySupported by remember(serverUrl) { mutableStateOf(false) }
     var passkeyLoading by remember(serverUrl) { mutableStateOf(false) }
     var authJob by remember(serverUrl) { mutableStateOf<Job?>(null) }
     var authAttempt by remember(serverUrl) { mutableStateOf<LoginAttemptSnapshot?>(null) }
@@ -503,11 +502,7 @@ fun LoginScreen(
         repository.secretStore.authenticationRecoveryNotice?.let { notice = it }
     }
 
-    LaunchedEffect(serverUrl, cfRevision) {
-        val supported = repository.probeNativePasskeyEnabled(serverUrl)
-        currentCoroutineContext().ensureActive()
-        passkeySupported = supported
-    }
+    // 精简版：不提供通行密钥登录入口。
 
     /** 当前提交实例的可见入口，切换时先撤销页面认证。 */
     @Composable
@@ -709,7 +704,6 @@ fun LoginScreen(
                 }
             }
             val submitPasswordLogin: () -> Unit = { submitAuthentication(false) }
-            val submitPasskeyLogin: () -> Unit = { submitAuthentication(true) }
 
             val startCfAuth: () -> Unit = {
                 cancelAuthentication()
@@ -751,23 +745,13 @@ fun LoginScreen(
                 onClick = submitPasswordLogin,
             )
 
-            if (passkeySupported || serverUrl.isNotBlank()) {
+            if (serverUrl.isNotBlank()) {
                 Spacer(Modifier.height(10.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    if (passkeySupported) {
-                        SecondaryAuthPillButton(
-                            title = moviePilotText("通行密钥"),
-                            icon = Icons.Outlined.Key,
-                            enabled = !anyBusy,
-                            loading = passkeyLoading,
-                            modifier = Modifier.weight(1f),
-                            onClick = submitPasskeyLogin,
-                        )
-                    }
                     if (serverUrl.isNotBlank()) {
                         SecondaryAuthPillButton(
                             title = "Cloudflare",

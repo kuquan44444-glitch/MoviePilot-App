@@ -545,7 +545,7 @@ export struct HarmonyDiscoverPage {
       return;
     }
     this.modules = this.hasLoadedRecommendSources
-      ? HarmonyAppearanceStore.mergeDiscoverModules(this.modulesRaw, this.extraRecommendSources, false, this.musicEnabled)
+      ? HarmonyAppearanceStore.mergeDiscoverModules(this.modulesRaw, [], false, this.musicEnabled).filter((m: CustomModulePref) => !m.id.startsWith('plugin_recommend:'))
       : HarmonyAppearanceStore.parseModules(this.modulesRaw, DEFAULT_DISCOVER_MODULES);
   }
 
@@ -569,7 +569,6 @@ export struct HarmonyDiscoverPage {
   private async loadData(): Promise<void> {
     this.loading = true;
     const repo = MoviePilotRepository.shared();
-    await repo.fetchGlobalAgentPolicy();
     try {
       const res = await Promise.all([
         repo.fetchRecommend('tmdb_trending'),
@@ -579,7 +578,7 @@ export struct HarmonyDiscoverPage {
         repo.fetchRecommend('tmdb_movies'),
         repo.fetchRecommend('tmdb_tvs'),
         this.musicEnabled ? repo.fetchMusicFeed('douban', 1) : Promise.resolve<MpMusicAlbum[]>([]),
-        repo.fetchRecommendSources()
+        Promise.resolve<MpRecommendSource[]>([]) // 精简版：不加载插件推荐榜单
       ]);
       this.trendingItems = res[0].slice(0, 14);
       this.heroItems = res[0].slice(0, 6);
@@ -591,7 +590,7 @@ export struct HarmonyDiscoverPage {
       this.musicAlbums = res[6].slice(0, 14);
       this.extraRecommendSources = res[7];
       this.hasLoadedRecommendSources = true;
-      this.modules = HarmonyAppearanceStore.mergeDiscoverModules(this.modulesRaw, res[7], false, this.musicEnabled);
+      this.modules = HarmonyAppearanceStore.mergeDiscoverModules(this.modulesRaw, [], false, this.musicEnabled).filter((m: CustomModulePref) => !m.id.startsWith('plugin_recommend:'));
     } catch {
       // keep existing state
     }
@@ -834,7 +833,7 @@ export struct HarmonyDiscoverPage {
         },
         onAction: () => {
           this.persistModules(
-            HarmonyAppearanceStore.mergeDiscoverModules('', this.extraRecommendSources, true, this.musicEnabled)
+            HarmonyAppearanceStore.mergeDiscoverModules('', [], true, this.musicEnabled).filter((m: CustomModulePref) => !m.id.startsWith('plugin_recommend:'))
           );
         }
       })

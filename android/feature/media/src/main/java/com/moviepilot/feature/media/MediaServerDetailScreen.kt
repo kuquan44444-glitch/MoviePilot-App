@@ -408,7 +408,6 @@ fun MediaServerDetailScreen(
     repository: MoviePilotRepository,
     onBack: () -> Unit,
     onPlayMedia: (MediaPlaybackRequest) -> Unit,
-    onSearchResource: (String) -> Unit,
     onOpenMedia: (MediaCardItem) -> Unit,
     onOpenServerDetail: (itemId: String, server: String, title: String, poster: String?) -> Unit,
     onOpenPerson: (MediaPersonDto) -> Unit,
@@ -446,7 +445,7 @@ fun MediaServerDetailScreen(
     }
     val density = LocalDensity.current
     val heroHeightPx = with(density) { heroHeight.toPx().coerceAtLeast(1f) }
-    val resourceSearchEnabled by repository.resourceSearchEnabled.collectAsState()
+    val resourceSearchEnabled = false // 精简版：不提供站点资源搜索入口
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
 
@@ -2315,7 +2314,6 @@ fun MediaServerDetailScreen(
                     prePlayOverride = prePlayOverride,
                 )
             },
-            onSearchResource = onSearchResource,
             onOpenMetadataPage = { current ->
                 onOpenMedia(toCardSeed(current).copy(serverItemId = null, serverName = null))
             },
@@ -2545,7 +2543,6 @@ private fun BoxScope.MediaServerDetailTopBar(
         sourceId: String?,
         prePlayOverride: ResolvedPrePlayPlayback?,
     ) -> Unit,
-    onSearchResource: (String) -> Unit,
     onOpenMetadataPage: (MediaServerItemDetailDto) -> Unit,
     onRefresh: () -> Unit,
 ) {
@@ -2593,7 +2590,7 @@ private fun BoxScope.MediaServerDetailTopBar(
                 IconButton(
                     onClick = {
                         val q = d?.seriesName?.ifBlank { d.title } ?: fallbackTitle
-                        onSearchResource(q)
+                        Unit
                     },
                     modifier = Modifier.size(if (isCompactLandscape) 36.dp else 40.dp).then(toolbarModifier),
                 ) {

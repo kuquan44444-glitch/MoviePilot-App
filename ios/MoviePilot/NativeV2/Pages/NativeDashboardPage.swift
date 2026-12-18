@@ -147,7 +147,6 @@ struct NativeDashboardPage: View {
   @State private var presentedMedalKey: PresentedCommunityMedalKey?
   @State private var widgetItems: [NativeDashboardWidgetConfig] =
     NativeDashboardWidgetConfig.defaults
-  @State private var showsWidgetEditor = false
   @State private var loading = false
   @State private var hasLoadedOnce = false
   @State private var failedSections: [String] = []
@@ -186,16 +185,17 @@ struct NativeDashboardPage: View {
       _pluginWidgets = State(initialValue: cached.pluginWidgets)
       _communityProfile = State(initialValue: cached.communityProfile)
       _hasLoadedOnce = State(initialValue: true)
+    } else {
+      _hasLoadedOnce = State(initialValue: true)
     }
     _realtime = State(initialValue: realtimeModel)
   }
 
   /// 判断某项仪表盘组件在当前全局用户策略下是否允许展示。
   private func isWidgetAllowed(_ item: NativeDashboardWidgetConfig) -> Bool {
-    if item.id == "downloader" {
-      return policyStore.isResourceSearchEnabled
-    }
-    return true
+    // 精简版「我的」仅保留账号卡片与消息入口：存储、下载器、统计、实时遥测、
+    // 最近入库（来源为整理历史而非媒体库）等 NAS 组件一律不再展示。
+    false
   }
 
   /// 是否已有任意已载入的仪表盘数据块。
@@ -258,30 +258,6 @@ struct NativeDashboardPage: View {
                 dashboardWidgetView(for: item)
               }
             }
-
-            HStack {
-              Spacer()
-              Button {
-                showsWidgetEditor = true
-              } label: {
-                Label(L10n.text("编辑仪表盘组件"), systemImage: "slider.horizontal.3")
-                  .font(.footnote.weight(.medium))
-                  .foregroundStyle(NativeTheme.chipText)
-                  .padding(.horizontal, 16)
-                  .padding(.vertical, 10)
-                  .background {
-                    Capsule()
-                      .fill(NativeTheme.chipFill)
-                      .overlay {
-                        Capsule().strokeBorder(NativeTheme.chipBorder, lineWidth: 0.7)
-                      }
-                  }
-              }
-              .buttonStyle(.plain)
-              .accessibilityIdentifier("native-dashboard-edit-widgets")
-              Spacer()
-            }
-            .padding(.top, 4)
           }
         }
         .frame(maxWidth: useTwoColumns ? 1200 : 820, alignment: .leading)
@@ -308,38 +284,6 @@ struct NativeDashboardPage: View {
     }
     .onDisappear { isPageVisible = false }
     .task(id: reloadID) { await load(forceRefresh: false) }
-    .task(id: scheduleCoordinator.isActive) {
-      guard scheduleCoordinator.isActive else {
-        realtime.invalidateRates()
-        return
-      }
-      var tick = 0
-      while !Task.isCancelled && scheduleCoordinator.isActive {
-        try? await Task.sleep(nanoseconds: 5_000_000_000)
-        guard !Task.isCancelled && scheduleCoordinator.isActive else { break }
-        tick += 1
-        await pollRealtimeMetrics(includeMemory: tick % 2 == 0)
-        if tick % 2 == 0, scheduleCoordinator.isActive, !Task.isCancelled {
-          await scheduleCoordinator.refresh()
-        }
-      }
-    }
-    .onChange(of: downloaderEnabled) { enabled in
-      if !enabled { realtime.invalidateRates() }
-      if enabled, isPageVisible, hasLoadedOnce {
-        Task { await loadDownloaderTelemetryIfNeeded() }
-      }
-    }
-    .sheet(isPresented: $showsWidgetEditor) {
-      NativeDashboardWidgetsSheet(
-        initialItems: widgetItems,
-        hiddenIDs: policyStore.isResourceSearchEnabled ? [] : ["downloader"]
-      ) { updated in
-        widgetItems = updated
-        saveWidgetsToStorage(updated)
-      }
-      .nativeAdaptiveSheetSizing()
-    }
     .fullScreenCover(item: $presentedMedalKey) { selected in
       if let binding = Binding($communityProfile) {
         NativeCommunityMedalShowcaseView(
@@ -511,14 +455,6 @@ struct NativeDashboardPage: View {
       decoded = list
     }
     widgetItems = NativeDashboardWidgetConfig.merged(saved: decoded, plugins: pluginWidgets)
-  }
-
-  /// 持久化仪表盘组件显隐与排序。
-  private func saveWidgetsToStorage(_ items: [NativeDashboardWidgetConfig]) {
-    guard let data = try? JSONEncoder().encode(items),
-      let raw = String(data: data, encoding: .utf8)
-    else { return }
-    storedWidgetsJSON = raw
   }
 
   // MARK: - 1. 媒体库统计
@@ -1135,299 +1071,9 @@ struct NativeDashboardPage: View {
   // MARK: - 网络请求与实时轮询
 
   /// 载入仪表盘数据；命中缓存时立即恢复旧列表，网络刷新失败则保留旧数据并标记状态。
+  /// 精简版「我的」不再拉取仪表盘统计、存储、下载器或实时遥测数据。
   private func load(forceRefresh: Bool = false) async {
-    guard !loading, !Task.isCancelled else { return }
-    guard session.user.isSuperuser else {
-      hasLoadedOnce = true
-      return
-    }
-    let cacheKey = "dashboard|overview.v3"
-    if !forceRefresh,
-      let cached: NativeDashboardCacheSnapshot = NativePageDataCache.shared.get(
-        cacheKey, session: session)
-    {
-      statistics = cached.statistics
-      storage = cached.storage
-      recentImports = cached.recentImports
-      activeDownloads = cached.activeDownloads
-      realtime.restore(
-        cpuSamples: cached.cpuSamples, memory: cached.memory,
-        networkSamples: cached.networkSamples, downloader: cached.downloader)
-      syncRealtimePresence()
-      transferTrend = cached.transferTrend
-      systemInfo = cached.systemInfo
-      pluginWidgets = cached.pluginWidgets
-      communityProfile = cached.communityProfile
-      hasLoadedOnce = true
-      syncWidgetsFromStorage()
-      await scheduleCoordinator.refresh(force: true)
-      await pollRealtimeMetrics(includeMemory: true)
-      if communityProfile == nil {
-        if let loadedMedals = await loadCommunityProfile() {
-          communityProfile = loadedMedals
-          saveCache(cacheKey)
-        }
-      }
-      return
-    }
-    let hadContent = hasAnyContent
-    loading = true
-    defer { loading = false }
-
-    let allowDownloaderFetch = downloaderEnabled
-    let rateRequest = allowDownloaderFetch ? realtime.beginRates() : nil
-    async let statsTask = readDashboard("statistic", as: NativeDashboardStatistics.self)
-    async let storageTask = readDashboard("storage", as: NativeDashboardStorage.self)
-    async let recentTask = loadRecentImports()
-    async let downloaderTask: DashboardDownloaderInfo? =
-      allowDownloaderFetch
-      ? readDashboard("downloader", as: DashboardDownloaderInfo.self) : nil
-    async let downloadsTask: [NativeDashboardDownloadTask]? =
-      allowDownloaderFetch ? loadActiveDownloads() : nil
-    async let cpuTask = readDashboard("cpu", as: Double.self)
-    async let memTask = readDashboard("memory", as: NativeDashboardMemoryInfo.self)
-    async let netTask = readDashboard("network", as: [Double].self)
-    async let trendTask = loadTransferTrend()
-    async let schedulesTask: Void = scheduleCoordinator.refresh(force: true)
-    async let sysTask = readDashboard("system", as: NativeDashboardSystemInfo.self)
-    async let widgetsTask = loadPluginWidgets()
-    async let medalsTask = loadCommunityProfile()
-
-    let (
-      newStats, newStorage, newRecent, newDownloader, newDownloads,
-      newCPU, newMem, newNet, newTrend, _, newSys, newWidgets, newMedals
-    ) = await (
-      statsTask, storageTask, recentTask, downloaderTask, downloadsTask,
-      cpuTask, memTask, netTask, trendTask, schedulesTask, sysTask, widgetsTask, medalsTask
-    )
-
-    guard session.user.isSuperuser, !Task.isCancelled else { return }
-    guard (try? session.checkActive()) != nil else { return }
-
-    failedSections = []
-    if let newStats { statistics = newStats } else if !hadContent { failedSections.append(L10n.text("媒体库统计")) }
-    if let newStorage { storage = newStorage } else if !hadContent { failedSections.append(L10n.text("存储空间")) }
-    if let newRecent { recentImports = newRecent }
-    if let newDownloads { activeDownloads = newDownloads }
-    realtime.apply(
-      cpu: newCPU, network: newNet, downloader: newDownloader, memory: newMem,
-      rateRequest: rateRequest)
-    syncRealtimePresence()
-    if let newTrend { transferTrend = newTrend }
-    if let newSys { systemInfo = newSys }
-    if let newWidgets { pluginWidgets = newWidgets }
-    if let newMedals { communityProfile = newMedals }
     hasLoadedOnce = true
-    syncWidgetsFromStorage()
-    saveCache(cacheKey)
-  }
-
-  /// 只有允许资源搜索且启用了下载器组件时才加载下载器统计。
-  private var downloaderEnabled: Bool {
-    policyStore.isResourceSearchEnabled
-      && widgetItems.contains { $0.enabled && $0.id == "downloader" }
-  }
-
-  /// 策略重新开启时补拉下载器遥测与活跃任务，确保卡片即时恢复而无需等待下轮全量刷新。
-  private func loadDownloaderTelemetryIfNeeded() async {
-    guard scheduleCoordinator.isActive, session.user.isSuperuser,
-      downloaderEnabled, !Task.isCancelled, (try? session.checkActive()) != nil
-    else {
-      return
-    }
-    let rateRequest = realtime.beginRates()
-    async let downloaderTask = readDashboard("downloader", as: DashboardDownloaderInfo.self)
-    async let downloadsTask = loadActiveDownloads()
-    let (newDownloader, newDownloads) = await (downloaderTask, downloadsTask)
-    guard scheduleCoordinator.isActive, session.user.isSuperuser,
-      downloaderEnabled, !Task.isCancelled, (try? session.checkActive()) != nil
-    else {
-      return
-    }
-    if let newDownloads { activeDownloads = newDownloads }
-    realtime.apply(
-      cpu: nil, network: nil, downloader: newDownloader, memory: nil, rateRequest: rateRequest)
-    syncRealtimePresence()
-  }
-
-  /// 轻量轮询实时遥测（仅对当前启用的组件发起请求，节省电量与流量）。
-  private func pollRealtimeMetrics(includeMemory: Bool) async {
-    guard scheduleCoordinator.isActive, session.user.isSuperuser, !Task.isCancelled else { return }
-    let enabledIDs = Set(widgetItems.filter(\.enabled).map(\.id))
-    let needCPU = enabledIDs.contains("cpu")
-    let needNet = enabledIDs.contains("network")
-    let needDL = enabledIDs.contains("downloader") && policyStore.isResourceSearchEnabled
-    let needMem = includeMemory && enabledIDs.contains("memory")
-    guard needCPU || needNet || needDL || needMem else { return }
-
-    async let cpuVal: Double? = needCPU ? readDashboard("cpu", as: Double.self) : nil
-    async let netVal: [Double]? = needNet ? readDashboard("network", as: [Double].self) : nil
-    let rateRequest = needDL ? realtime.beginRates() : nil
-    async let dlVal: DashboardDownloaderInfo? =
-      needDL ? readDashboard("downloader", as: DashboardDownloaderInfo.self) : nil
-    async let memVal: NativeDashboardMemoryInfo? =
-      needMem ? readDashboard("memory", as: NativeDashboardMemoryInfo.self) : nil
-
-    let (cpu, net, dl, mem) = await (cpuVal, netVal, dlVal, memVal)
-    guard scheduleCoordinator.isActive, !Task.isCancelled, (try? session.checkActive()) != nil
-    else { return }
-    realtime.apply(cpu: cpu, network: net, downloader: dl, memory: mem, rateRequest: rateRequest)
-    syncRealtimePresence()
-  }
-
-  /// 仅在某张实时卡片从无数据变为有数据（或相反）时才写入页面状态，数值刷新不触发整页重算。
-  private func syncRealtimePresence() {
-    let latest = realtime.presence
-    if latest != realtimePresence { realtimePresence = latest }
-  }
-
-  /// 保存当前页面与协调器的同代数据，返回标签时可以先恢复内容再更新后台服务。
-  private func saveCache(_ cacheKey: String) {
-    guard statistics != nil || storage != nil || scheduleCoordinator.schedules != nil else {
-      return
-    }
-    NativePageDataCache.shared.set(
-      NativeDashboardCacheSnapshot(
-        statistics: statistics, storage: storage, recentImports: recentImports,
-        downloader: realtime.downloader, activeDownloads: activeDownloads,
-        cpuSamples: realtime.cpuSamples, memory: realtime.memory,
-        networkSamples: realtime.networkSamples,
-        transferTrend: transferTrend, schedules: scheduleCoordinator.schedules,
-        systemInfo: systemInfo,
-        pluginWidgets: pluginWidgets, communityProfile: communityProfile),
-      for: cacheKey, session: session)
-  }
-
-  /// 拉取超级管理员关联的 GitHub 社区勋章档案（兼容旧版后端与未启用场景，静默回退不报错）。
-  private func loadCommunityProfile() async -> CommunityProfile? {
-    guard session.user.isSuperuser, !Task.isCancelled else { return nil }
-    do {
-      let endpoint = try APIEndpoint(path: ["github", "community"])
-      return try await session.request(
-        endpoint, as: CommunityProfile.self,
-        requiring: .init(category: .admin)
-      ).value
-    } catch {
-      return nil
-    }
-  }
-
-  /// 读取管理员仪表盘的一项统计，保留失败与合法零值的区别。
-  private func readDashboard<Value: Decodable & Sendable>(
-    _ path: String, as type: Value.Type
-  ) async -> Value? {
-    guard session.user.isSuperuser, !Task.isCancelled else { return nil }
-    do {
-      return try await session.request(
-        try APIEndpoint(path: ["dashboard", path]), as: type, requiring: .init(category: .admin)
-      ).value
-    } catch {
-      return nil
-    }
-  }
-
-  private func loadTransferTrend() async -> [Int]? {
-    guard session.user.isSuperuser, !Task.isCancelled else { return nil }
-    do {
-      let ep = try APIEndpoint(
-        path: ["dashboard", "transfer"], query: [URLQueryItem(name: "days", value: "7")])
-      return try await session.request(
-        ep, as: [Int].self, requiring: .init(category: .admin)
-      ).value
-    } catch {
-      return nil
-    }
-  }
-
-  private func loadRecentImports() async -> [NativeDashboardRecentImport]? {
-    guard session.user.isSuperuser, !Task.isCancelled else { return nil }
-    do {
-      let ep = try APIEndpoint(
-        path: ["history", "transfer"],
-        query: [
-          URLQueryItem(name: "page", value: "1"),
-          URLQueryItem(name: "count", value: "8"),
-          URLQueryItem(name: "status", value: "true"),
-        ])
-      let wrapper = try await session.request(
-        ep, as: NativeDashboardRecentImportsResponse.self, requiring: .init(category: .admin)
-      ).value
-      return wrapper.list ?? []
-    } catch {
-      return nil
-    }
-  }
-
-  private func loadActiveDownloads() async -> [NativeDashboardDownloadTask]? {
-    guard session.user.isSuperuser, policyStore.isResourceSearchEnabled, !Task.isCancelled else {
-      return nil
-    }
-    do {
-      let ep = try APIEndpoint(path: ["download"], trailingSlash: true)
-      return try await session.request(
-        ep, as: [NativeDashboardDownloadTask].self, requiring: .init(category: .admin)
-      ).value
-    } catch {
-      return nil
-    }
-  }
-
-  /// 读取全部插件仪表板元信息并逐项解析 JSON 节点与 `attrs`（border/title/subtitle）。
-  private func loadPluginWidgets() async -> [NativeDashboardPluginWidget]? {
-    guard session.user.isSuperuser, !Task.isCancelled else { return nil }
-    do {
-      let metaEndpoint = try APIEndpoint(path: ["plugin", "dashboard", "meta"])
-      let metas = try await session.request(
-        metaEndpoint, as: [NativeDashboardPluginMeta].self,
-        requiring: PermissionRequirement(category: .admin)
-      ).value
-      var loaded: [NativeDashboardPluginWidget] = []
-      for meta in metas where !meta.id.isEmpty {
-        if loaded.count == 16 { break }
-        try Task.checkCancellation()
-        let path: [String] =
-          if let key = meta.key, !key.isEmpty {
-            ["plugin", "dashboard", meta.id, key]
-          } else {
-            ["plugin", "dashboard", meta.id]
-          }
-        let endpoint = try APIEndpoint(path: path)
-        guard
-          let payload = try? await session.request(
-            endpoint, as: NativeDashboardPluginPayload.self,
-            requiring: PermissionRequirement(category: .admin)
-          ).value
-        else { continue }
-        // 「我的」只渲染原生节点，Vue 的 elements 可能包含远程组件参数。
-        let mode = payload.renderMode?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        guard mode != "vue" else { continue }
-        var budget = 1200
-        let nodes = NativePluginJSONNode.parseArray(
-          payload.elements ?? [], depth: 0, budget: &budget)
-        guard !nodes.isEmpty else { continue }
-        let title =
-          if let name = payload.displayName, !name.isEmpty {
-            name
-          } else if let metaName = meta.displayName, !metaName.isEmpty {
-            metaName
-          } else {
-            meta.id
-          }
-        loaded.append(
-          NativeDashboardPluginWidget(
-            id: "\(meta.id)-\(meta.key ?? "")",
-            pluginID: meta.id,
-            title: title,
-            attrTitle: payload.attrs?.displayTitle,
-            subtitle: payload.attrs?.displaySubtitle,
-            showBorder: payload.attrs?.border ?? true,
-            nodes: nodes
-          ))
-      }
-      return loaded
-    } catch {
-      return nil
-    }
   }
 
   /// 手动刷新仪表盘，避免重复触发在途任务。
@@ -2564,11 +2210,6 @@ struct NativeDashboardUserProfileCard: View {
   @ObservedObject private var appearance = NativeAppearanceStore.shared
   @Environment(\.colorScheme) private var colorScheme
 
-  /// 按当前界面语言解析文案。
-  private func t(_ key: String) -> String {
-    L10n.text(key, language: currentLanguage)
-  }
-
   /// 服务器主机名或完整连接地址。
   private var serverHostText: String {
     session.instance.address.url.host ?? session.instance.address.url.absoluteString
@@ -2612,21 +2253,6 @@ struct NativeDashboardUserProfileCard: View {
             .lineLimit(1)
             .accessibilityIdentifier("native-v2-account")
 
-          ViewThatFits(in: .horizontal) {
-            HStack(spacing: 6) {
-              profileBadges
-            }
-            VStack(alignment: .leading, spacing: 5) {
-              HStack(spacing: 6) {
-                roleBadge
-                levelBadge
-              }
-              if earnedMedalCount > 0 {
-                medalBadge
-              }
-            }
-          }
-
           HStack(spacing: 5) {
             Image(systemName: "server.rack")
               .font(.caption2.weight(.semibold))
@@ -2644,53 +2270,5 @@ struct NativeDashboardUserProfileCard: View {
     }
     .accessibilityElement(children: .contain)
     .accessibilityIdentifier("native-dashboard-user-card")
-  }
-
-  @ViewBuilder
-  private var profileBadges: some View {
-    roleBadge
-    levelBadge
-    if earnedMedalCount > 0 {
-      medalBadge
-    }
-  }
-
-  private var roleBadge: some View {
-    NativeAdaptiveBadge(
-      user.isSuperuser ? t("超级管理员") : t("普通成员"),
-      tint: user.isSuperuser ? appearance.accentColor : NativeTheme.info
-    )
-  }
-
-  private var levelBadge: some View {
-    let isVerified = user.level >= 2
-    return NativeAdaptiveBadge(
-      isVerified ? t("已认证") : t("未认证"),
-      tint: isVerified ? NativeTheme.success : NativeTheme.warning
-    )
-  }
-
-  private var medalBadge: some View {
-    let champagne = Color(red: 0.90, green: 0.76, blue: 0.44)
-    let ink =
-      colorScheme == .light
-      ? Color(red: 0.62, green: 0.44, blue: 0.12)
-      : Color(red: 0.96, green: 0.85, blue: 0.56)
-    return HStack(spacing: 4) {
-      Image(systemName: "rosette")
-        .font(.system(size: 10, weight: .semibold))
-      Text(L10n.format("%@ 枚勋章", "\(earnedMedalCount)"))
-        .font(.caption2.monospacedDigit().weight(.semibold))
-    }
-    .foregroundStyle(ink)
-    .padding(.horizontal, 8)
-    .padding(.vertical, 3)
-    .background {
-      Capsule()
-        .fill(champagne.opacity(colorScheme == .light ? 0.14 : 0.16))
-        .overlay {
-          Capsule().strokeBorder(champagne.opacity(0.36), lineWidth: 0.6)
-        }
-    }
   }
 }

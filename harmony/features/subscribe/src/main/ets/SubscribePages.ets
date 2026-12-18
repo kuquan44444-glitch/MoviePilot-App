@@ -200,12 +200,9 @@ export struct HarmonySubscriptionsPage {
   private filesGeneration: number = 0;
 
   onBack: () => void = () => {};
-  onOpenCalendar: () => void = () => {};
-  onOpenSquare: () => void = () => {};
   onOpenHistory: (mtype: string) => void = () => {};
   onOpenMedia: (item: MpMediaItem) => void = () => {};
   onPlayServerItem: (itemId: string, server: string, title: string) => void = () => {};
-  onPlayStorageFile: (storage: string, filePath: string, title: string) => void = () => {};
 
   /** 页面销毁后拒绝迟到的规则、文件转场与推荐结果。 */
   aboutToDisappear(): void {
@@ -967,18 +964,10 @@ export struct HarmonySubscriptionsPage {
   @Builder
   private subscribeCardMenuBuilder(sub: MpSubscribeItem) {
     Menu() {
-      if (this.resourceSearchEnable) {
-        MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '立即搜索') })
-          .onClick(() => { this.triggerSubSearch(sub); })
-      }
-      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '查看关联文件') })
-        .onClick(() => { this.openFilesSheet(sub); })
       if (sub.mediaSource && sub.mediaId && (sub.type === '电影' || sub.type === '电视剧')) {
         MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '查看媒体详情') })
           .onClick(() => { this.openSubMediaDetail(sub); })
       }
-      MenuItem({ content: harmonyText(this.locale, this.getUIContext(), '编辑订阅规则') })
-        .onClick(() => { this.openEditor(sub.type, sub.id); })
       MenuItem({ content: sub.state === 'S' ? harmonyText(this.locale, this.getUIContext(), '恢复订阅') : harmonyText(this.locale, this.getUIContext(), '暂停订阅') })
         .onClick(async () => {
           await MoviePilotRepository.shared().toggleSubscribeState(sub);
@@ -1236,11 +1225,6 @@ export struct HarmonySubscriptionsPage {
           .backgroundColor(this.accentHex)
           .onClick(() => {
             this.showFilesSheet = false;
-            this.onPlayStorageFile(
-              lib.storage || 'local',
-              lib.filePath,
-              activeSub ? activeSub.name : harmonyText(this.locale, this.getUIContext(), '订阅文件播放')
-            );
           })
         }
       }
@@ -2099,21 +2083,8 @@ export struct HarmonySubscriptionsPage {
         HarmonyPageHeader({
           title: harmonyText(this.locale, this.getUIContext(), '订阅'),
           centerTitle: true,
-          leadingPrimarySymbol: 'sys.symbol.calendar',
-          leadingPrimaryAccessibility: harmonyText(this.locale, this.getUIContext(), '追剧日历'),
-          leadingSecondarySymbol: 'sys.symbol.flame',
-          leadingSecondaryAccessibility: harmonyText(this.locale, this.getUIContext(), '订阅广场'),
           primarySymbol: 'sys.symbol.clock',
           primaryAccessibility: harmonyText(this.locale, this.getUIContext(), '订阅历史'),
-          secondarySymbol: this.canAdmin ? 'sys.symbol.slider_horizontal_2' : '',
-          secondaryAccessibility: harmonyText(this.locale, this.getUIContext(), '默认订阅规则'),
-          onSecondaryClick: () => { this.chooseDefaultRule(); },
-          onLeadingPrimaryClick: () => {
-            this.onOpenCalendar();
-          },
-          onLeadingSecondaryClick: () => {
-            this.onOpenSquare();
-          },
           onPrimaryClick: () => {
             const ht = (this.filter === '电视剧' || this.filter === '音乐') ? this.filter : '电影';
             this.onOpenHistory(ht);
@@ -2177,7 +2148,7 @@ export struct HarmonySubscriptionsPage {
                     })
                   }
                   .width('100%')
-                  .onClick(() => { this.openFilesSheet(sub); })
+                  .onClick(() => { this.openSubMediaDetail(sub); })
                   .bindContextMenu(this.subscribeCardMenuBuilder(sub), ResponseType.LongPress)
                 }
               }, (sub: MpSubscribeItem) => `${sub.id}_${sub.state}_${sub.season}_${sub.hasSeason ? 1 : 0}_${sub.totalEpisode}_${sub.lackEpisode}_${sub.completedEpisode ?? -1}_${sub.startEpisode ?? 0}_${sub.bestVersion ? 1 : 0}_${sub.episodeGroup ?? ''}_${sub.posterUrl}_${sub.backdropUrl}_${(sub.note ?? []).join(',')}`)

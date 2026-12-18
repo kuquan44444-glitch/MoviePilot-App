@@ -253,7 +253,6 @@ private fun successfulPluginDashboardBody(body: String): Boolean {
 fun DashboardScreen(
     repository: MoviePilotRepository,
     onOpenMessages: () -> Unit,
-    onOpenDiagnosticTab: (String) -> Unit,
     onOpenMedalShowcase: (CommunityProfile, String) -> Unit,
     permissions: PermissionsFfi? = null,
     isVisible: Boolean = true,
@@ -286,8 +285,9 @@ fun DashboardScreen(
     var savedModules by remember(repository, resourceSession, dashboardScopeKey) {
         mutableStateOf(loadPersistedDashboardModules(context, dashboardScopeKey))
     }
+    // 精简版：不加载插件仪表盘模块。
     var pluginMetas by remember(repository, resourceSession, dashboardScopeKey) {
-        mutableStateOf(initialCache?.pluginMetas.orEmpty().distinctBy(::pluginDashboardModuleId))
+        mutableStateOf(emptyList<PluginDashboardMetaDto>())
     }
     var stats by remember(repository, resourceSession, dashboardScopeKey) { mutableStateOf(initialCache?.stats ?: DashboardStatsDto()) }
     var communityProfile by remember(repository, resourceSession, dashboardScopeKey) {
@@ -317,7 +317,8 @@ fun DashboardScreen(
     }
     val modules = remember(repository, resourceSession, dashboardScopeKey) {
         mutableStateListOf<DashboardModuleToggle>().apply {
-            addAll(mergeDashboardModules(savedModules, pluginMetas))
+            // 精简版仪表盘：仅保留媒体库统计与社区勋章，移除存储/下载器/CPU/内存/趋势/后台服务/插件模块。
+            addAll(mergeDashboardModules(savedModules, pluginMetas).filter { it.id == "media_stats" || it.id == "community" })
         }
     }
 
@@ -542,13 +543,13 @@ fun DashboardScreen(
     }
 
     suspend fun loadDashboard(expected: DashboardResourceSessionSnapshot, requestRevision: Int) {
-        val allowDownloader = repository.resourceSearchEnabled.value
+        val allowDownloader = false
         try {
             coroutineScope {
                 val statsDef = async { repository.fetchDashboardStats(includeDownloader = allowDownloader) }
                 val medalDef = async { repository.fetchCommunityProfileJson() }
-                val svcDef = async { if (isAdmin) repository.fetchScheduledServices() else emptyList() }
-                val metaDef = async { fetchCompletePluginMetadata(expected) }
+                val svcDef = async { emptyList<com.moviepilot.rustbridge.ScheduledServiceDto>() }
+                val metaDef = async { null as List<PluginDashboardMetaDto>? }
 
                 val loadedStats = statsDef.await()
                 val rawMedal = medalDef.await()
@@ -570,6 +571,7 @@ fun DashboardScreen(
                     pluginMetas = metas
                     successfulPluginMetadata = requestRevision to metas.map(::pluginDashboardModuleId).toSet()
                     val mergedModules = mergeDashboardModules(savedModules, metas)
+                        .filter { it.id == "media_stats" || it.id == "community" }
                     modules.clear()
                     modules.addAll(mergedModules)
                 }
@@ -830,13 +832,13 @@ fun DashboardScreen(
                             NativeSectionHeader(
                                 title = moviePilotText("后台服务"),
                                 subtitle = moviePilotText("%@ 项 · 查看全部", "${bgServices.size}"),
-                                onClickMore = { onOpenDiagnosticTab("定时服务") },
+                                onClickMore = null,
                             )
                             CinematicPanel(padding = 14.dp, showsShadow = false) {
                                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                     bgServices.take(5).forEach { svc ->
                                         Row(
-                                            modifier = Modifier.fillMaxWidth().clickable { onOpenDiagnosticTab("定时服务") },
+                                            modifier = Modifier.fillMaxWidth(),
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                                         ) {

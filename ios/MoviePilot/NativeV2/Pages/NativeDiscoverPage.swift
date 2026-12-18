@@ -261,7 +261,7 @@ private struct NativeDiscoverScrollClipping: ViewModifier {
 private struct NativeDiscoverScrollObservation: ViewModifier {
   @Binding var offset: CGFloat
 
-  /// 保留半像素精度以支持丝滑过渡，旧系统继续使用命名坐标空间。
+  /// 以 2pt 步进量化偏移，减少滚动期间的状态更新与整页重算；旧系统继续使用命名坐标空间。
   @ViewBuilder
   func body(content: Content) -> some View {
     if #available(iOS 18, *) {
@@ -269,14 +269,14 @@ private struct NativeDiscoverScrollObservation: ViewModifier {
         let raw = -(geometry.contentOffset.y + geometry.contentInsets.top)
         // 主视觉完全退场后（超过 720pt）底色与柔焦均已定格，截断深滚动偏移避免无意义重算与布局振荡。
         let clamped = max(min(raw, 240), -720)
-        return (clamped * 2).rounded() / 2
+        return (clamped / 2).rounded() * 2
       } action: { _, value in
-        if abs(offset - value) >= 0.5 { offset = value }
+        if abs(offset - value) >= 2 { offset = value }
       }
     } else {
       content.onPreferenceChange(NativeDiscoverScrollOffsetKey.self) { raw in
-        let clamped = max(min(raw, 240), -720)
-        if abs(offset - clamped) >= 0.5 { offset = clamped }
+        let clamped = (max(min(raw, 240), -720) / 2).rounded() * 2
+        if abs(offset - clamped) >= 2 { offset = clamped }
       }
     }
   }
@@ -719,7 +719,7 @@ struct NativeDiscoverPage: View {
     let parallax = reduceMotion ? 0 : -min(scrollUp, height) * 0.07
     let heroScale = MediaDetailHeroMotion.scrollUpScale(
       scrollOffset: scrollOffset, heroHeight: height, reduceMotion: reduceMotion)
-    let blurRadius: CGFloat = (reduceMotion || reduceTransparency) ? 0 : eased * 18
+    let blurRadius: CGFloat = (reduceMotion || reduceTransparency) ? 0 : eased * 10
     let visibility = max(0, 1 - Double(eased) * 0.94)
     let isLight = colorScheme == .light
     let fadeBase =

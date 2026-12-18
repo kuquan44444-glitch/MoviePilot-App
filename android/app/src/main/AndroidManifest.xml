@@ -177,29 +177,6 @@
                 android:resource="@xml/moviepilot_now_playing_widget_info" />
         </receiver>
 
-        <!-- 自定义插件预设模板与声明式布局桌面小组件 -->
-        <activity
-            android:name="com.moviepilot.widget.PluginWidgetConfigureActivity"
-            android:exported="true"
-            android:theme="@style/Theme.MoviePilot">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
-            </intent-filter>
-        </activity>
-
-        <receiver
-            android:name="com.moviepilot.widget.MoviePilotPluginWidgetReceiver"
-            android:exported="true"
-            android:label="@string/mp_plugin_widget_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.moviepilot.widget.ACTION_PLUGIN_WIDGET_RUNTIME_UPDATED" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/moviepilot_plugin_widget_info" />
-        </receiver>
-
         <!-- 受管缓存文件安全共享（用于 3D 社区勋章荣誉海报分享回退） -->
         <provider
             android:name="androidx.core.content.FileProvider"

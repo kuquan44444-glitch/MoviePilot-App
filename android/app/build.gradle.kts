@@ -96,11 +96,8 @@ dependencies {
     implementation(project(":feature:discover"))
     implementation(project(":feature:media"))
     implementation(project(":feature:subscribe"))
-    implementation(project(":feature:download"))
     implementation(project(":feature:library"))
     implementation(project(":feature:dashboard"))
-    implementation(project(":feature:automation"))
-    implementation(project(":feature:agent"))
     implementation(project(":feature:settings"))
 
     implementation(libs.androidx.core.ktx)

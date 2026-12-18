@@ -50,8 +50,6 @@ import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.FilterList
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.LocalFireDepartment
@@ -201,8 +199,6 @@ fun SubscriptionsScreen(
     repository: MoviePilotRepository,
     initialCategory: String? = null,
     onBack: (() -> Unit)? = null,
-    onOpenCalendar: () -> Unit,
-    onOpenCommunity: () -> Unit,
     onOpenSubscribeHistory: (initialType: String) -> Unit = {},
     onOpenMedia: (MediaCardItem) -> Unit = {},
     onPlayMedia: ((MediaPlaybackRequest) -> Unit)? = null,
@@ -397,40 +393,7 @@ fun SubscriptionsScreen(
         title = if (onBack == null) moviePilotCoreText("订阅") else moviePilotCoreText("我的订阅"),
         onBack = onBack,
         centerTitle = true,
-        leadingActions = {
-            ExpressiveHeaderActionButton(
-                icon = Icons.Rounded.CalendarMonth,
-                contentDescription = moviePilotText("追剧日历"),
-                onClick = onOpenCalendar,
-            )
-            ExpressiveHeaderActionButton(
-                icon = Icons.Rounded.LocalFireDepartment,
-                contentDescription = moviePilotText("订阅广场"),
-                onClick = onOpenCommunity,
-            )
-        },
         actions = {
-            if (editor.defaultTypes.isNotEmpty()) {
-                var expanded by remember(editor) { mutableStateOf(false) }
-                Box {
-                    ExpressiveHeaderActionButton(
-                        icon = Icons.Rounded.FilterList,
-                        contentDescription = moviePilotText("默认订阅规则"),
-                        onClick = { expanded = true },
-                    )
-                    DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                        editor.defaultTypes.forEach { type ->
-                            DropdownMenuItem(
-                                text = { Text(strings.text("%@默认订阅规则", "${type}")) },
-                                onClick = {
-                                    expanded = false
-                                    openRules(type)
-                                },
-                            )
-                        }
-                    }
-                }
-            }
             ExpressiveHeaderActionButton(
                 icon = Icons.Rounded.History,
                 contentDescription = moviePilotText("订阅历史"),
@@ -518,7 +481,6 @@ fun SubscriptionsScreen(
                                 ) {
                                     Icon(Icons.Rounded.VideoLibrary, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(36.dp))
                                     Text(moviePilotText("当前分类暂无订阅条目"), color = colors.textPrimary, fontSize = 15.5.sp, fontWeight = FontWeight.Bold)
-                                    Text(moviePilotText("可点击底栏「搜索」添加影视剧，或点击左上角「订阅广场」发现热门分享。"), color = colors.textSecondary, fontSize = 13.sp, textAlign = TextAlign.Center)
                                 }
                             }
                         }
@@ -567,8 +529,8 @@ fun SubscriptionsScreen(
                                     Color.Black.copy(alpha = 0.12f)
                                 },
                                 modifier = Modifier.combinedClickable(
-                                    onClickLabel = moviePilotCoreText("查看关联下载与媒体库文件"),
-                                    onClick = { viewingFilesItem = sub },
+                                    onClickLabel = moviePilotCoreText("更多订阅操作"),
+                                    onClick = { actionSheetSub = sub },
                                     onLongClickLabel = moviePilotCoreText("更多订阅操作"),
                                     onLongClick = {
                                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -759,38 +721,6 @@ fun SubscriptionsScreen(
                 Spacer(Modifier.height(4.dp))
                 CinematicPanel(padding = 4.dp, showsShadow = false) {
                     Column {
-                        if (resourceSearchEnabled) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable(enabled = searchingSubId == null) {
-                                        actionSheetSub = null
-                                        triggerSubSearch(target)
-                                    }
-                                    .padding(horizontal = 14.dp, vertical = 13.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            ) {
-                                Icon(Icons.Rounded.Search, contentDescription = null, tint = colors.accent, modifier = Modifier.size(20.dp))
-                                Text(moviePilotText("立即搜索"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                            }
-                            HorizontalDivider(color = colors.divider)
-                        }
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    actionSheetSub = null
-                                    viewingFilesItem = target
-                                }
-                                .padding(horizontal = 14.dp, vertical = 13.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            Icon(Icons.Rounded.FolderOpen, contentDescription = null, tint = colors.accent, modifier = Modifier.size(20.dp))
-                            Text(moviePilotText("查看关联下载与媒体库文件"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                        }
-                        HorizontalDivider(color = colors.divider)
                         if (target.mediaId.isNotBlank() && target.mediaSource.isNotBlank() && target.type in setOf("电影", "电视剧")) {
                             Row(
                                 modifier = Modifier
@@ -808,21 +738,6 @@ fun SubscriptionsScreen(
                             }
                             HorizontalDivider(color = colors.divider)
                         }
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    actionSheetSub = null
-                                    openRules(target.type, target.id)
-                                }
-                                .padding(horizontal = 14.dp, vertical = 13.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            Icon(Icons.Rounded.Edit, contentDescription = null, tint = colors.textPrimary, modifier = Modifier.size(20.dp))
-                            Text(moviePilotText("编辑订阅规则"), color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                        }
-                        HorizontalDivider(color = colors.divider)
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()

@@ -33,10 +33,7 @@ include(
     ":feature:discover",
     ":feature:media",
     ":feature:subscribe",
-    ":feature:download",
     ":feature:library",
     ":feature:dashboard",
-    ":feature:automation",
-    ":feature:agent",
     ":feature:settings",
 )

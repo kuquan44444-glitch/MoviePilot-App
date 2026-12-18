@@ -59,13 +59,8 @@ struct NativeSubscriptionsPage: View {
   @State private var loadFailed = false
   @State private var attempt = 0
   @State private var mutatingID: Int?
-  @State private var viewingFilesItem: NativeSubscribeItem?
-  /// 文件详情弹窗内点击摘要卡后待跳转的订阅，等弹窗收起后再推入影片详情页。
-  @State private var pendingFilesDetailItem: NativeSubscribeItem?
   @State private var detailDestination: NativeMediaIdentity?
   @State private var detailZoomSourceID: String?
-  @State private var defaultRuleType: Filter?
-  @State private var editingItem: NativeSubscribeItem?
   @State private var pendingDelete: NativeSubscribeItem?
   @State private var feedback: NativeSubscribeFeedback?
   /// 下拉刷新时递增，驱动卡片上映/播出时间条丢弃缓存重新拉取。
@@ -106,36 +101,7 @@ struct NativeSubscriptionsPage: View {
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
     .toolbar {
-      ToolbarItemGroup(placement: .topBarLeading) {
-        NavigationLink {
-          NativeCalendarPage(session: session)
-        } label: {
-          Image(systemName: "calendar")
-        }
-        .tint(.primary)
-        .accessibilityLabel(L10n.text("追剧日历"))
-        .accessibilityIdentifier("native-subscriptions-calendar")
-
-        NavigationLink {
-          NativeSubscribeCommunityPage(
-            session: session,
-            onSubscribed: {
-              NativePageDataCache.shared.remove("subscriptions|list", session: session)
-              attempt += 1
-            }
-          )
-        } label: {
-          Image(systemName: "flame.fill")
-        }
-        .tint(.primary)
-        .accessibilityLabel(L10n.text("订阅广场"))
-        .accessibilityIdentifier("native-subscriptions-community")
-      }
-
       ToolbarItemGroup(placement: .topBarTrailing) {
-        if session.user.allows(.init(category: .admin)) {
-          defaultRuleMenu
-        }
         NavigationLink {
           NativeSubscribeHistoryPage(
             session: session,
@@ -157,10 +123,8 @@ struct NativeSubscriptionsPage: View {
       consumeExternalRequestsIfNeeded()
     }
     .onChange(of: policyStore.isMusicEnabled) { enabled in
-      if !enabled {
-        if filter == .music { filter = .all }
-        if defaultRuleType == .music { defaultRuleType = nil }
-        if editingItem?.type == "音乐" { editingItem = nil }
+      if !enabled, filter == .music {
+        filter = .all
       }
     }
     .onChange(of: requestedFilter) { _ in
@@ -194,37 +158,6 @@ struct NativeSubscriptionsPage: View {
           .nativeMediaZoomDestination(sourceID: detailZoomSourceID, in: detailZoomNamespace)
       }
     }
-    .sheet(item: $viewingFilesItem, onDismiss: openPendingFilesDetail) { item in
-      NativeSubscribeFilesSheet(
-        session: session,
-        subscribeID: item.id,
-        fallbackTitle: item.displayTitle,
-        seedPoster: item.poster,
-        seedBackdrop: item.backdrop,
-        seedMediaSource: item.mediaSource,
-        onOpenMediaDetail: item.detailIdentity == nil
-          ? nil
-          : {
-            pendingFilesDetailItem = item
-            viewingFilesItem = nil
-          }
-      )
-      .nativeAdaptiveSheetSizing()
-    }
-    .sheet(item: $defaultRuleType) { type in
-      NativeSubscribeEditorSheet(session: session, defaultMediaType: type.rawValue) {
-        feedback = NativeSubscribeFeedback(isError: false, message: L10n.format("%@默认订阅规则已更新。", L10n.text(type.rawValue)))
-      }
-      .nativeAdaptiveSheetSizing()
-    }
-    .sheet(item: $editingItem) { item in
-      NativeSubscribeEditorSheet(session: session, subscribeID: item.id, title: item.displayTitle) {
-        feedback = NativeSubscribeFeedback(isError: false, message: L10n.text("订阅规则已更新。"))
-        NativePageDataCache.shared.remove("subscriptions|list", session: session)
-        attempt += 1
-      }
-      .nativeAdaptiveSheetSizing()
-    }
     .alert(L10n.text("取消订阅"),
       isPresented: Binding(
         get: { pendingDelete != nil },
@@ -239,34 +172,6 @@ struct NativeSubscriptionsPage: View {
     } message: { item in
       Text(L10n.format("确认删除「%@」订阅吗？", "\(item.displayTitle)"))
     }
-  }
-
-  /// 管理员可直接选择要维护的媒体类型，空列表也可设定首次订阅规则。
-  private var defaultRuleMenu: some View {
-    Menu {
-      ForEach(Filter.allCases.filter { $0 != .all && ($0 != .music || policyStore.isMusicEnabled) })
-      { type in
-        Button(L10n.format("%@默认订阅规则", L10n.text(type.rawValue))) {
-          guard type != .music || policyStore.isMusicEnabled else { return }
-          defaultRuleType = type
-        }
-        .accessibilityIdentifier("native-subscriptions-rule-\(type.rawValue)")
-      }
-    } label: {
-      Image(systemName: "slider.horizontal.3")
-    }
-    .tint(.primary)
-    .accessibilityLabel(L10n.text("默认订阅规则"))
-    .accessibilityIdentifier("native-subscriptions-default-rules")
-  }
-
-  /// 文件详情弹窗收起后，推入其摘要卡请求的影片详情页（与卡片菜单「媒体详情」同一路径）。
-  private func openPendingFilesDetail() {
-    guard let item = pendingFilesDetailItem else { return }
-    pendingFilesDetailItem = nil
-    guard let identity = item.detailIdentity else { return }
-    detailZoomSourceID = "sub-card|\(item.id)"
-    detailDestination = identity
   }
 
   /// 消费来自深链或小组件的分类筛选请求。
@@ -858,7 +763,10 @@ struct NativeSubscriptionsPage: View {
     }
     .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
     .onTapGesture {
-      viewingFilesItem = item
+      if let identity = item.detailIdentity {
+        detailZoomSourceID = "sub-card|\(item.id)"
+        detailDestination = identity
+      }
     }
     .contextMenu {
       cardMenuActions(for: item)
@@ -884,20 +792,6 @@ struct NativeSubscriptionsPage: View {
   /// 订阅卡片长按菜单操作项（对齐 Web `SubscribeCard.vue`）。
   @ViewBuilder
   private func cardMenuActions(for item: NativeSubscribeItem) -> some View {
-    if policyStore.isResourceSearchEnabled {
-      Button {
-        Task { await searchSubscribe(item) }
-      } label: {
-        Label(L10n.text("立即搜索"), systemImage: "magnifyingglass")
-      }
-      .disabled(mutatingID != nil)
-    }
-
-    Button {
-      viewingFilesItem = item
-    } label: {
-      Label(L10n.text("文件详情"), systemImage: "doc.text.magnifyingglass")
-    }
     if let identity = item.detailIdentity {
       Button {
         detailZoomSourceID = "sub-card|\(item.id)"
@@ -905,11 +799,6 @@ struct NativeSubscriptionsPage: View {
       } label: {
         Label(L10n.text("媒体详情"), systemImage: "film")
       }
-    }
-    Button {
-      editingItem = item
-    } label: {
-      Label(L10n.text("编辑订阅规则"), systemImage: "slider.horizontal.3")
     }
     Button {
       Task { await toggleStatus(item) }
@@ -1108,7 +997,7 @@ struct NativeSubscriptionsPage: View {
     .accessibilityIdentifier("native-subscriptions-feedback")
   }
 
-  /// 尚无任何订阅时的引导空态卡片：一键前往订阅广场或打开全局搜索。
+  /// 尚无任何订阅时的引导空态卡片：打开全局搜索添加。
   private var welcomingEmptyCard: some View {
     let accent = appearance.accentColor
     return CinematicPanel(padding: 24) {
@@ -1125,34 +1014,9 @@ struct NativeSubscriptionsPage: View {
           Text(L10n.text("还没有正在追踪的订阅"))
             .font(.title3.weight(.bold))
             .foregroundStyle(.primary)
-          Text(L10n.text("去订阅广场发现热门榜单与社区规则，或直接搜索想看的电影与剧集。"))
-            .font(.footnote)
-            .foregroundStyle(.secondary)
-            .multilineTextAlignment(.center)
         }
 
         HStack(spacing: 10) {
-          NavigationLink {
-            NativeSubscribeCommunityPage(
-              session: session,
-              onSubscribed: {
-                NativePageDataCache.shared.remove("subscriptions|list", session: session)
-                attempt += 1
-              }
-            )
-          } label: {
-            Label(L10n.text("逛逛订阅广场"), systemImage: "flame.fill")
-              .font(.subheadline.weight(.semibold))
-              .foregroundStyle(.white)
-              .padding(.horizontal, 16)
-              .frame(minHeight: 40)
-              .background {
-                Capsule().fill(accent)
-              }
-          }
-          .buttonStyle(.plain)
-          .accessibilityIdentifier("native-subscriptions-empty-community")
-
           if let onOpenGlobalSearch {
             Button(action: onOpenGlobalSearch) {
               Label(L10n.text("全局搜索"), systemImage: "magnifyingglass")
@@ -1257,46 +1121,6 @@ struct NativeSubscriptionsPage: View {
       return
     } catch {
       if items.isEmpty { loadFailed = true }
-    }
-  }
-
-  /// 触发单条订阅立即搜索（对齐 Web `POST /api/v1/subscribe/search/{id}`），防连点并按排队/进行中状态提示。
-  private func searchSubscribe(_ item: NativeSubscribeItem) async {
-    guard mutatingID == nil else { return }
-    mutatingID = item.id
-    defer { mutatingID = nil }
-    do {
-      let endpoint = try APIEndpoint(
-        path: ["subscribe", "search", String(item.id)],
-        method: .post,
-        responseContract: .payload
-      )
-      let raw = try await session.requestPayload(
-        endpoint, requiring: .init(category: .subscribe)
-      ).value
-      try Task.checkCancellation()
-      let envelope = try? JSONDecoder().decode(NativeSubscribeSearchEnvelope.self, from: raw)
-      if envelope?.success == false {
-        let errMsg = envelope?.message?.trimmingCharacters(in: .whitespacesAndNewlines)
-        feedback = NativeSubscribeFeedback(
-          isError: true,
-          message: (errMsg?.isEmpty == false ? errMsg! : L10n.text("触发订阅搜索失败，请稍后重试。"))
-        )
-        return
-      }
-      let alreadyRunning =
-        envelope?.data?.queuedCount == 0 && (envelope?.data?.ongoingCount ?? 0) > 0
-      feedback = NativeSubscribeFeedback(
-        isError: false,
-        message: alreadyRunning
-          ? L10n.format("%@ 已经在搜索中，请稍候", item.name)
-          : L10n.format("%@ 已安排搜索，很快开始", item.name)
-      )
-      await load(forceRefresh: true)
-    } catch is CancellationError {
-      return
-    } catch {
-      feedback = NativeSubscribeFeedback(isError: true, message: L10n.text("触发订阅搜索失败，请稍后重试。"))
     }
   }
 
