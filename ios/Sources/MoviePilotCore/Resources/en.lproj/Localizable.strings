@@ -1089,6 +1089,7 @@
 "保存全局通知设置失败" = "Failed to save global notification settings";
 "保存刮削策略失败" = "Failed to save scraping strategy";
 "保存到服务端" = "Save to server";
+"保存到稍后观看" = "Save to Watch Later";
 "保存助手形象失败，请稍后重试。" = "Failed to save the assistant avatar. Please try again later.";
 "保存发送时段" = "Save sending windows";
 "保存发送时间失败" = "Failed to save send time";
