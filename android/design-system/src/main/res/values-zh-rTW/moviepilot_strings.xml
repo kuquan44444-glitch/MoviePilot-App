@@ -5416,6 +5416,7 @@
     <string name="mp_bd1adecb" formatted="false">通知管理配置已儲存。</string>
     <string name="mp_bd3488d0" formatted="false">等待中</string>
     <string name="mp_bd47ceb6" formatted="false">僅支援將有效圖片儲存至系統相簿</string>
+    <string name="mp_bd54d569" formatted="false">稍後觀看</string>
     <string name="mp_bd5d568b" formatted="false">無法確認此任務的下載器類型，請檢查下載器配置後重試</string>
     <string name="mp_bd63113a" formatted="false">已鎖定（不可變更身份字段）</string>
     <string name="mp_bd63f469" formatted="false">整理</string>

@@ -6255,6 +6255,7 @@ export const moviePilotStringResources: Map<string, string> = new Map<string, st
   ["稍后", 'mp_479fcc1c'],
   ["稍后下拉刷新或切换其他分区查看。", 'mp_759ac735'],
   ["稍后处理", 'mp_1f55a34a'],
+  ["稍后观看", 'mp_bd54d569'],
   ["空值", 'mp_f152f119'],
   ["空闲", 'mp_837e7a10'],
   ["穿过静谧星海，听见光年的回响\n在夜色尽头点亮下一段航程\n每一帧旋律都与光影同行", 'mp_dbfe36b9'],
