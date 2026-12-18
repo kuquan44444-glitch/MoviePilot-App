@@ -4902,6 +4902,7 @@
     <string name="mp_afebfeda" formatted="false">启用多共享目录模式</string>
     <string name="mp_afee55cd" formatted="false">展开最小化胶囊</string>
     <string name="mp_aff30649" formatted="false">同步歌词视图</string>
+    <string name="mp_aff9b612" formatted="false">保存到稍后观看</string>
     <string name="mp_agent_0ede4c1e" formatted="false">Agent 会话合同：字符串字段错误 </string>
     <string name="mp_agent_21321237" formatted="false">Agent 会话合同：%1$s</string>
     <string name="mp_agent_35975038" formatted="false">Agent 会话合同：未知字段 </string>

@@ -4902,6 +4902,7 @@
     <string name="mp_afebfeda" formatted="false">啟用多共享資料夾模式</string>
     <string name="mp_afee55cd" formatted="false">展開最小化膠囊</string>
     <string name="mp_aff30649" formatted="false">同步歌詞視圖</string>
+    <string name="mp_aff9b612" formatted="false">儲存到稍後觀看</string>
     <string name="mp_agent_0ede4c1e" formatted="false">Agent 會話合同：字串欄位錯誤 </string>
     <string name="mp_agent_21321237" formatted="false">Agent 會話合同：%1$s</string>
     <string name="mp_agent_35975038" formatted="false">Agent 會話合同：未知欄位 </string>
