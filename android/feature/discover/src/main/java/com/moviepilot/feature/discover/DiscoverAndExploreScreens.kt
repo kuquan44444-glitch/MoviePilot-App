@@ -119,8 +119,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moviepilot.designsystem.NativeAsyncImage as AsyncImage
-import com.moviepilot.feature.subscribe.isSavedToWatchLater
-import com.moviepilot.feature.subscribe.rememberWatchLaterSubscriptions
 import com.moviepilot.designsystem.AdaptiveDeviceLayout
 import com.moviepilot.designsystem.CinematicGlassSurface
 import com.moviepilot.designsystem.CinematicPanel
@@ -472,8 +470,6 @@ fun DiscoverScreen(
         }
     }
     var selectedAlbum by remember { mutableStateOf<MusicAlbumDto?>(null) }
-    // 海报「已保存」徽标按稍后观看列表判定；快捷保存后递增刷新信号
-    var watchLaterRefresh by remember { mutableIntStateOf(0) }
     val heroLogos = remember {
         mutableStateMapOf<String, String>().apply {
             initialSnapshot?.heroLogos?.let { putAll(it) }
@@ -488,7 +484,6 @@ fun DiscoverScreen(
     var isInitialLoading by remember { mutableStateOf(initialSnapshot == null) }
     var isRefreshing by remember { mutableStateOf(false) }
     val foregroundRevision = rememberForegroundRevision()
-    val watchLaterSubscriptions = rememberWatchLaterSubscriptions(repository, watchLaterRefresh + foregroundRevision)
     val isResumed = rememberIsResumed()
     var mediaSyncedAtMs by remember { mutableLongStateOf(initialSnapshot?.mediaSyncedAtMs ?: 0L) }
     var isSyncingMediaContent by remember { mutableStateOf(false) }
@@ -538,7 +533,6 @@ fun DiscoverScreen(
                 dismiss()
                 scope.launch {
                     val (ok, msg, _) = repository.quickSubscribeMediaCardFull(item)
-                    if (ok) watchLaterRefresh++
                     snackbar?.showSnackbar(if (ok) moviePilotText("已保存") else msg)
                 }
             },
@@ -1255,7 +1249,7 @@ fun DiscoverScreen(
                                                     year = item.year,
                                                     posterUrl = item.posterPath,
                                                     voteAverage = item.voteAverage,
-                                                    saved = item.isSavedToWatchLater(watchLaterSubscriptions),
+                                                    inLibrary = item.inLibrary,
                                                     onClick = { onOpenMedia(item) },
                                                     contextMenuContent = { dismiss -> PosterQuickMenu(item, dismiss) },
                                                     modifier = Modifier.width(posterWidth),
@@ -1284,7 +1278,7 @@ fun DiscoverScreen(
                                                     year = item.year,
                                                     posterUrl = item.posterPath,
                                                     voteAverage = item.voteAverage,
-                                                    saved = item.isSavedToWatchLater(watchLaterSubscriptions),
+                                                    inLibrary = item.inLibrary,
                                                     onClick = { onOpenMedia(item) },
                                                     contextMenuContent = { dismiss -> PosterQuickMenu(item, dismiss) },
                                                     modifier = Modifier.width(posterWidth),
@@ -1437,7 +1431,7 @@ fun DiscoverScreen(
                                                     year = item.year,
                                                     posterUrl = item.posterPath,
                                                     voteAverage = item.voteAverage,
-                                                    saved = item.isSavedToWatchLater(watchLaterSubscriptions),
+                                                    inLibrary = item.inLibrary,
                                                     onClick = { onOpenMedia(item) },
                                                     contextMenuContent = { dismiss -> PosterQuickMenu(item, dismiss) },
                                                     modifier = Modifier.width(posterWidth),
@@ -1466,7 +1460,7 @@ fun DiscoverScreen(
                                                     year = item.year,
                                                     posterUrl = item.posterPath,
                                                     voteAverage = item.voteAverage,
-                                                    saved = item.isSavedToWatchLater(watchLaterSubscriptions),
+                                                    inLibrary = item.inLibrary,
                                                     onClick = { onOpenMedia(item) },
                                                     contextMenuContent = { dismiss -> PosterQuickMenu(item, dismiss) },
                                                     modifier = Modifier.width(posterWidth),
@@ -1494,7 +1488,6 @@ fun DiscoverScreen(
                                                     year = item.year,
                                                     posterUrl = item.posterPath,
                                                     voteAverage = 0.0,
-                                                    saved = item.isSavedToWatchLater(watchLaterSubscriptions),
                                                     unplayedCount = item.unplayedEpisodeCount,
                                                     watched = item.showsWatchedBadge,
                                                     onClick = { onOpenMedia(item) },
@@ -1688,7 +1681,7 @@ fun DiscoverScreen(
                                                         year = item.year,
                                                         posterUrl = item.posterPath,
                                                         voteAverage = item.voteAverage,
-                                                        saved = item.isSavedToWatchLater(watchLaterSubscriptions),
+                                                        inLibrary = item.inLibrary,
                                                         onClick = { onOpenMedia(item) },
                                                         contextMenuContent = { dismiss -> PosterQuickMenu(item, dismiss) },
                                                         modifier = Modifier.width(posterWidth),
@@ -2282,9 +2275,6 @@ fun ExploreScreen(
     var musicAlbums by remember(cacheKey) { mutableStateOf(initialCached?.musicAlbums.orEmpty()) }
     val musicAlbumItems = remember(musicAlbums) { buildMusicAlbumLazyItems(musicAlbums) }
     var selectedAlbum by remember { mutableStateOf<MusicAlbumDto?>(null) }
-    // 海报「已保存」徽标按稍后观看列表判定；快捷保存后递增刷新信号
-    var watchLaterRefresh by remember { mutableIntStateOf(0) }
-    val watchLaterSubscriptions = rememberWatchLaterSubscriptions(repository, watchLaterRefresh)
 
     suspend fun reloadCurrent(showMainLoader: Boolean = true) {
         if (!repository.musicEnabled.value && activeSource == "music") { activeSource = "tmdb_movies"; return }
@@ -2600,7 +2590,7 @@ fun ExploreScreen(
                                 year = item.year,
                                 posterUrl = item.posterPath,
                                 voteAverage = item.voteAverage,
-                                saved = item.isSavedToWatchLater(watchLaterSubscriptions),
+                                inLibrary = item.inLibrary,
                                 onClick = { onOpenMedia(item) },
                                 contextMenuContent = { dismiss ->
                                     DropdownMenuItem(
@@ -2618,8 +2608,7 @@ fun ExploreScreen(
                                             dismiss()
                                             scope.launch {
                                                 val (ok, msg, _) = repository.quickSubscribeMediaCardFull(item)
-                                                if (ok) watchLaterRefresh++
-                                                snackbar?.showSnackbar(if (ok) moviePilotText("已保存") else msg)
+                                                                            snackbar?.showSnackbar(if (ok) moviePilotText("已保存") else msg)
                                             }
                                         },
                                     )
@@ -2777,8 +2766,6 @@ fun GlobalSearchScreen(
     val strings = rememberMoviePilotStrings()
     val musicFeatureEnabled by repository.musicEnabled.collectAsState()
     val searchSessionOwner by repository.globalSearchSession.collectAsState()
-    // 海报「已保存」徽标按稍后观看列表判定
-    val watchLaterSubscriptions = rememberWatchLaterSubscriptions(repository)
     searchState.bindSession(searchSessionOwner) { repository.isGlobalSearchSessionCurrent(searchSessionOwner) }
     val colors = LocalMoviePilotColors.current
     val snackbar = LocalSnackbarHostState.current
@@ -3311,7 +3298,7 @@ fun GlobalSearchScreen(
                             year = item.year,
                             posterUrl = item.posterPath,
                             voteAverage = item.voteAverage,
-                            saved = item.isSavedToWatchLater(watchLaterSubscriptions),
+                            inLibrary = item.inLibrary || kind == "library",
                             onClick = {
                                 val hasServerTarget = !item.serverItemId.isNullOrBlank() && !item.serverName.isNullOrBlank()
                                 if (kind == "library" && MoviePilotRepository.isTvType(item.type) && (hasServerTarget || !item.mediaId.isNullOrBlank())) {

@@ -4317,7 +4317,8 @@ final class NativeMediaLibraryStatusStore {
   }
 
   private struct StatusResult: Decodable, Sendable {
-    let subscribed: Bool?
+    let itemID: String?
+    private enum CodingKeys: String, CodingKey { case itemID = "item_id" }
   }
 
   private struct CacheEntry {
@@ -4363,7 +4364,7 @@ final class NativeMediaLibraryStatusStore {
     type: String?
   ) async -> Bool {
     let rawType = (type ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-
+    if rawType == "音乐" || rawType.lowercased() == "music" { return false }
     let payload = Self.normalizeQuery(
       source: source, mediaID: mediaID, title: title, year: year, type: type)
     guard let key = Self.cacheKey(session: session, payload: payload) else { return false }
@@ -4421,7 +4422,7 @@ final class NativeMediaLibraryStatusStore {
           {
             let expires = Date().addingTimeInterval(180)
             for (idx, key) in sliceKeys.enumerated() {
-              let exists = results[idx].subscribed == true
+              let exists = !(results[idx].itemID ?? "").isEmpty
               resolved[key] = exists
               cache[key] = CacheEntry(exists: exists, expiresAt: expires)
             }
@@ -4478,16 +4479,21 @@ final class NativeMediaLibraryStatusStore {
 @MainActor
 struct NativeMediaExistsBadge: View {
   var size: CGFloat = 20
+
   var body: some View {
-    HStack(spacing: 3) {
-      Image(systemName: "bookmark.fill").font(.system(size: size * 0.42, weight: .bold))
-      Text(L10n.text("已保存")).font(.system(size: size * 0.52, weight: .bold))
+    ZStack {
+      Circle()
+        .fill(Color(red: 0.13, green: 0.77, blue: 0.37).opacity(0.92))
+        .overlay {
+          Circle().strokeBorder(Color(red: 0.52, green: 0.94, blue: 0.67), lineWidth: 1)
+        }
+        .shadow(color: .black.opacity(0.32), radius: 3, y: 1)
+      Image(systemName: "checkmark")
+        .font(.system(size: size * 0.52, weight: .bold))
+        .foregroundStyle(.white)
     }
-    .foregroundStyle(.white)
-    .padding(.horizontal, 7).padding(.vertical, 3)
-    .background { Capsule().fill(Color(red: 0.13, green: 0.77, blue: 0.37).opacity(0.92)) }
-    .shadow(color: .black.opacity(0.32), radius: 3, y: 1)
-    .accessibilityLabel(L10n.text("已保存"))
+    .frame(width: size, height: size)
+    .accessibilityLabel(L10n.text("媒体库已存在"))
   }
 }
 

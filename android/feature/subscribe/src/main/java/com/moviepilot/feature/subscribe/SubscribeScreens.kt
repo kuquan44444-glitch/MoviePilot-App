@@ -2283,7 +2283,6 @@ private fun PopularSubscriptionsContent(
     val owner = repository.session.collectAsState().value as? SessionState.Authenticated
     val authScope = repository.globalSearchSession.collectAsState().value
     // 海报「已保存」徽标按稍后观看列表判定
-    val watchLaterSubscriptions = rememberWatchLaterSubscriptions(repository)
     val margin = AdaptiveDeviceLayout.horizontalMargin()
     val columns = AdaptiveDeviceLayout.posterGridColumns()
     val colors = LocalMoviePilotColors.current
@@ -2437,7 +2436,7 @@ private fun PopularSubscriptionsContent(
                                 year = item.year,
                                 posterUrl = item.posterPath,
                                 voteAverage = item.voteAverage,
-                                saved = item.isSavedToWatchLater(watchLaterSubscriptions),
+                                inLibrary = item.inLibrary,
                                 bottomBadgeText = hotText,
                                 onClick = { onOpenMedia(item) },
                             )

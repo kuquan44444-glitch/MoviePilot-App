@@ -124,9 +124,6 @@ import com.moviepilot.designsystem.NativeEpisodeShelfSkeleton
 import com.moviepilot.designsystem.NativeGlassSheet
 import com.moviepilot.designsystem.NativeMediaDetailSkeleton
 import com.moviepilot.designsystem.NativePosterShelfSkeleton
-import com.moviepilot.designsystem.NativeSavedBadge
-import com.moviepilot.feature.subscribe.isSavedToWatchLater
-import com.moviepilot.feature.subscribe.rememberWatchLaterSubscriptions
 import com.moviepilot.designsystem.NativeSectionHeader
 import com.moviepilot.designsystem.NativeTopStatusBarProgressiveBlur
 import com.moviepilot.designsystem.PlaybackPreferencesStore
@@ -490,7 +487,6 @@ fun MediaServerDetailScreen(
     var showUnsubscribeDialog by remember(screenKey) { mutableStateOf(false) }
     var isMutatingSubscribe by remember(screenKey) { mutableStateOf(false) }
     // 类似作品海报「已保存」徽标按稍后观看列表判定
-    val watchLaterSubscriptions = rememberWatchLaterSubscriptions(repository)
 
     fun toCardSeed(d: MediaServerItemDetailDto): MediaCardItem {
         val isTvItem = MoviePilotRepository.isTvType(d.mediaType.ifBlank { d.itemType })
@@ -2135,11 +2131,6 @@ fun MediaServerDetailScreen(
                                                             contentDescription = sim.title,
                                                             contentScale = ContentScale.Crop,
                                                             modifier = Modifier.fillMaxSize(),
-                                                        )
-                                                    }
-                                                    if (sim.isSavedToWatchLater(watchLaterSubscriptions)) {
-                                                        NativeSavedBadge(
-                                                            modifier = Modifier.align(Alignment.TopEnd).padding(6.dp),
                                                         )
                                                     }
                                                     if (sim.voteAverage > 0.0) {

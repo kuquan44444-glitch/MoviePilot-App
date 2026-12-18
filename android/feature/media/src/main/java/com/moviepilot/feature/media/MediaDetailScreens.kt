@@ -123,8 +123,6 @@ import com.moviepilot.designsystem.SkeletonSurfaceRole
 import com.moviepilot.designsystem.nativePosterGridSkeletonItems
 import com.moviepilot.designsystem.remoteFocusHighlight
 import com.moviepilot.designsystem.moviePilotText
-import com.moviepilot.feature.subscribe.isSavedToWatchLater
-import com.moviepilot.feature.subscribe.rememberWatchLaterSubscriptions
 import com.moviepilot.media.MediaPlaybackRequest
 import com.moviepilot.media.QueueTrackSpec
 import com.moviepilot.media.SubtitleTrackItem
@@ -1332,7 +1330,6 @@ fun PersonDetailScreen(
     var isLoading by remember(seed.id) { mutableStateOf(true) }
     var bioExpanded by remember(seed.id) { mutableStateOf(false) }
     // 参演作品海报「已保存」徽标按稍后观看列表判定
-    val watchLaterSubscriptions = rememberWatchLaterSubscriptions(repository)
 
     LaunchedEffect(seed.id) {
         isLoading = true
@@ -1524,7 +1521,7 @@ fun PersonDetailScreen(
                         year = work.year,
                         posterUrl = work.posterPath,
                         voteAverage = work.voteAverage,
-                        saved = work.isSavedToWatchLater(watchLaterSubscriptions),
+                        inLibrary = work.inLibrary,
                         onClick = { onOpenMedia(work) },
                     )
                 }
