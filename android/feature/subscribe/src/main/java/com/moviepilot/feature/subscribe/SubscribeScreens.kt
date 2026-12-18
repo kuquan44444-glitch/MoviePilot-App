@@ -390,7 +390,7 @@ fun SubscriptionsScreen(
     }
 
     ExpressiveTintedScaffold(
-        title = if (onBack == null) moviePilotCoreText("订阅") else moviePilotCoreText("我的订阅"),
+        title = if (onBack == null) moviePilotCoreText("稍后观看") else moviePilotCoreText("我的订阅"),
         onBack = onBack,
         centerTitle = true,
         actions = {
@@ -509,15 +509,15 @@ fun SubscriptionsScreen(
                             } else {
                                 lerp(colors.accent, Color.White, 0.32f)
                             }
-                            val badgeText = when {
-                                isPaused -> moviePilotCoreText("已暂停")
-                                sub.bestVersion -> moviePilotCoreText("洗版")
-                                else -> moviePilotCoreText("订阅中")
+                            val badgeText = if (isPaused) {
+                                moviePilotCoreText("已暂停")
+                            } else {
+                                moviePilotCoreText("已保存")
                             }
-                            val badgeTint = when {
-                                isPaused -> Color(0xFFE2E8F0).copy(alpha = 0.84f)
-                                sub.bestVersion -> Color(0xFFFFD070)
-                                else -> Color(0xFF6EE7A8)
+                            val badgeTint = if (isPaused) {
+                                Color(0xFFE2E8F0).copy(alpha = 0.84f)
+                            } else {
+                                Color(0xFF6EE7A8)
                             }
 
                             CinematicPanel(
@@ -869,7 +869,7 @@ fun SubscriptionsScreen(
     }
 }
 
-/** 全量订阅编辑弹窗（1:1 对齐 iOS：基础集数 / 画质洗版 / 下载保存 / 多选站点与规则组 / 过滤识别规则 / 默认订阅规则）。 */
+/** 全量订阅编辑弹窗（基础集数 / 画质 / 下载保存 / 多选站点与规则组 / 过滤识别规则 / 默认订阅规则；精简版不提供洗版入口，保存时保留原值）。 */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun SubscribeEditorSheet(
@@ -903,8 +903,9 @@ fun SubscribeEditorSheet(
     var minBitrate by remember(item) { mutableIntStateOf(item.minBitrate) }
     var minBitDepth by remember(item) { mutableIntStateOf(item.minBitDepth) }
     var minSampleRate by remember(item) { mutableIntStateOf(item.minSampleRate) }
-    var bestVersion by remember(item) { mutableStateOf(item.bestVersion) }
-    var bestVersionFull by remember(item) { mutableStateOf(item.bestVersion && item.bestVersionFull) }
+    // 精简版不提供洗版入口：原值只读保留，保存时原样带回
+    val bestVersion = item.bestVersion
+    val bestVersionFull = item.bestVersion && item.bestVersionFull
 
     var downloader by remember(item) { mutableStateOf(item.downloader.ifBlank { moviePilotCoreText("默认") }) }
     var savePath by remember(item) { mutableStateOf(item.savePath) }
@@ -914,7 +915,7 @@ fun SubscribeEditorSheet(
     var showSitesPicker by remember { mutableStateOf(false) }
     var showGroupsPicker by remember { mutableStateOf(false) }
     var searchImdbId by remember(item) { mutableStateOf(item.searchImdbId) }
-    var showEditDialog by remember(item) { mutableStateOf(item.showEditDialog) }
+    val showEditDialog = item.showEditDialog
     var interval by remember(item) { mutableStateOf(SubscriptionInterval(item.searchInterval?.toString())) }
     val validSeason = validSubscriptionNumber(seasonText, 100) || seasonText == item.season?.toString()
     val validTotal = validSubscriptionNumber(totalEpText)
@@ -992,7 +993,7 @@ fun SubscribeEditorSheet(
                     text = if (isDefaultRule) {
                         moviePilotText("默认订阅规则 · %@", item.type)
                     } else {
-                        "${if (item.id > 0) "编辑订阅" else if (item.bestVersion) "洗版订阅" else "添加订阅"} · ${item.name}"
+                        "${if (item.id > 0) "编辑订阅" else "添加订阅"} · ${item.name}"
                     },
                     color = colors.textPrimary,
                     fontSize = 16.sp,
@@ -1126,8 +1127,8 @@ fun SubscribeEditorSheet(
                 }
             }
 
-            // 分组 1：画质与洗版 / 音乐音质与洗版
-            Text(if (item.type == "音乐") moviePilotText("音乐音质与洗版") else moviePilotText("画质与洗版"), color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
+            // 分组 1：画质 / 音乐音质（精简版已移除自动洗版与订阅时弹规则框入口）
+            Text(if (item.type == "音乐") moviePilotText("音质等级") else moviePilotText("质量"), color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
             CinematicPanel(padding = 0.dp, showsShadow = false) {
                 Column {
                     if (item.type == "音乐") {
@@ -1146,48 +1147,6 @@ fun SubscribeEditorSheet(
                         EditorMappedPickerRow(moviePilotCoreText("分辨率"), resolution, SUBSCRIBE_RESOLUTION_OPTIONS) { resolution = it }
                         HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
                         EditorMappedPickerRow(moviePilotCoreText("特效"), effect, SUBSCRIBE_EFFECT_OPTIONS) { effect = it }
-                    }
-                    HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(moviePilotText("自动洗版"), color = colors.textPrimary, fontSize = 15.sp)
-                        Switch(
-                            checked = bestVersion,
-                            onCheckedChange = {
-                                bestVersion = it
-                                if (!it) bestVersionFull = false
-                            },
-                            colors = SwitchDefaults.colors(checkedTrackColor = colors.accent, checkedThumbColor = colors.primaryButtonFg),
-                        )
-                    }
-                    if (bestVersion && item.type == "电视剧") {
-                        HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(moviePilotText("全集洗版（仅整季合集）"), color = colors.textPrimary, fontSize = 15.sp)
-                            Switch(checked = bestVersionFull, onCheckedChange = { bestVersionFull = it }, colors = SwitchDefaults.colors(checkedTrackColor = colors.accent, checkedThumbColor = colors.primaryButtonFg))
-                        }
-                    }
-                    if (isDefaultRule) {
-                        HorizontalDivider(color = colors.divider, modifier = Modifier.padding(horizontal = 16.dp))
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(moviePilotText("订阅时弹出更多规则编辑框"), color = colors.textPrimary, fontSize = 15.sp)
-                            Switch(
-                                checked = showEditDialog,
-                                onCheckedChange = { showEditDialog = it },
-                                colors = SwitchDefaults.colors(checkedTrackColor = colors.accent, checkedThumbColor = colors.primaryButtonFg),
-                            )
-                        }
                     }
                 }
             }
@@ -2323,6 +2282,8 @@ private fun PopularSubscriptionsContent(
 ) {
     val owner = repository.session.collectAsState().value as? SessionState.Authenticated
     val authScope = repository.globalSearchSession.collectAsState().value
+    // 海报「已保存」徽标按稍后观看列表判定
+    val watchLaterSubscriptions = rememberWatchLaterSubscriptions(repository)
     val margin = AdaptiveDeviceLayout.horizontalMargin()
     val columns = AdaptiveDeviceLayout.posterGridColumns()
     val colors = LocalMoviePilotColors.current
@@ -2476,7 +2437,7 @@ private fun PopularSubscriptionsContent(
                                 year = item.year,
                                 posterUrl = item.posterPath,
                                 voteAverage = item.voteAverage,
-                                inLibrary = item.inLibrary,
+                                saved = item.isSavedToWatchLater(watchLaterSubscriptions),
                                 bottomBadgeText = hotText,
                                 onClick = { onOpenMedia(item) },
                             )

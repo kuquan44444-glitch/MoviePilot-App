@@ -9,17 +9,16 @@ import {
 } from './HarmonyDynamicLight';
 
 /**
- * 鸿蒙原生 4 大主导航目标：
- * 发现 · 订阅 · 我的 · 更多（手机底部采用 4+1 分离式圆角悬浮动态光感胶囊栏，折叠屏/平板自动切换为左侧竖向侧栏）。
+ * 鸿蒙原生 3 大主导航目标：
+ * 发现 · 稍后观看 · 我的（手机底部采用 3+1 分离式圆角悬浮动态光感胶囊栏，折叠屏/平板自动切换为左侧竖向侧栏）。
  */
-export type HarmonyMainTab = 'discover' | 'subscribe' | 'dashboard' | 'more';
+export type HarmonyMainTab = 'discover' | 'subscribe' | 'dashboard';
 
 /** 手机和宽屏共用导航词条，保持面向辅助功能和可见标签的一致性。 */
 function harmonyMainTabLabel(tab: HarmonyMainTab, locale: string, context: UIContext): string {
   if (tab === 'discover') { return harmonyText(locale, context, '发现'); }
-  if (tab === 'subscribe') { return harmonyText(locale, context, '订阅'); }
-  if (tab === 'dashboard') { return harmonyText(locale, context, '我的'); }
-  return harmonyText(locale, context, '更多');
+  if (tab === 'subscribe') { return harmonyText(locale, context, '稍后观看'); }
+  return harmonyText(locale, context, '我的');
 }
 
 /** 使用同一语种读出名称和选中状态。 */
@@ -28,34 +27,6 @@ function harmonyMainTabAccessibility(tab: HarmonyMainTab, selected: HarmonyMainT
   const title = harmonyMainTabLabel(tab, locale, context);
   return selected === tab ? harmonyText(locale, context, '%@，已选中', title) : title;
 }
-
-/** 「更多」中心业务入口定义（按三大清晰业务域归类，站点管理归属设置页，追剧日历与订阅广场归属订阅页）。 */
-export interface MoreToolItem {
-  id: string;
-  title: string;
-  subtitle: string;
-  symbolName: string;
-  tintHex: string;
-  group: number; // 0: 资源与媒体流转, 1: 插件与工作流, 2: 快捷工具与系统诊断
-}
-
-export const MORE_TOOL_ITEMS: MoreToolItem[] = [
-  // 0. 资源与媒体流转（冷静蓝青色系收束）
-  { id: 'resources', title: '站点资源', subtitle: '多站搜索与精细筛选', symbolName: 'sys.symbol.magnifyingglass', tintHex: '#317AF7', group: 0 },
-  { id: 'downloads', title: '下载管理', subtitle: '实时速率与任务控制', symbolName: 'sys.symbol.arrow_down_circle', tintHex: '#38B2AC', group: 0 },
-  { id: 'files', title: '文件管理', subtitle: '多存储浏览与整理播放', symbolName: 'sys.symbol.folder', tintHex: '#5AC8FA', group: 0 },
-  { id: 'history', title: '整理历史', subtitle: '入库记录与手动重整理', symbolName: 'sys.symbol.clock', tintHex: '#64A2FF', group: 0 },
-  // 1. 插件与工作流（品牌紫青收束）
-  { id: 'plugins', title: '插件中心', subtitle: '已安装与市场扩展', symbolName: 'sys.symbol.puzzle', tintHex: '#8E7BFF', group: 1 },
-  { id: 'workflows', title: '工作流', subtitle: '自动化流程与节点画布', symbolName: 'sys.symbol.share', tintHex: '#7A68F0', group: 1 },
-  // 2. 快捷工具与系统诊断（清爽克制系统诊断色系）
-  { id: 'diag_check', title: '系统检查', subtitle: '核心状态自检', symbolName: 'sys.symbol.checkmark_shield', tintHex: '#34C759', group: 2 },
-  { id: 'diag_schedulers', title: '定时服务', subtitle: '查看与手动触发', symbolName: 'sys.symbol.clock', tintHex: '#64A2FF', group: 2 },
-  { id: 'diag_logs', title: '实时日志', subtitle: '服务端日志追踪', symbolName: 'sys.symbol.doc_text', tintHex: '#5AC8FA', group: 2 },
-  { id: 'diag_words', title: '词表管理', subtitle: '识别与过滤规则', symbolName: 'sys.symbol.bookmark', tintHex: '#8E7BFF', group: 2 },
-  { id: 'diag_recognize', title: '识别和规则', subtitle: '名称识别与规则测试', symbolName: 'sys.symbol.magnifyingglass', tintHex: '#64A2FF', group: 2 },
-  { id: 'diag_network', title: '网络测试', subtitle: '连通与延迟检测', symbolName: 'sys.symbol.worldclock', tintHex: '#38B2AC', group: 2 }
-];
 
 export function mpPrimaryText(isDark: boolean): string {
   return HarmonyThemeColors.primaryText(isDark);
@@ -790,8 +761,8 @@ export struct HarmonySheetHeader {
 }
 
 /**
- * 鸿蒙底部 4+1 分离式圆角悬浮动态光感导航栏：
- * - 左侧圆角悬浮胶囊承载「发现 · 订阅 · 我的 · 更多」4 大主导航；
+ * 鸿蒙底部 3+1 分离式圆角悬浮动态光感导航栏：
+ * - 左侧圆角悬浮胶囊承载「发现 · 稍后观看 · 我的」3 大主导航；
  * - 右侧独立悬浮圆形动态光感「搜索」按钮，与主胶囊共享一致材质与高度。
  */
 @Component
@@ -816,7 +787,7 @@ export struct HarmonyBottomNavBar {
     const tabs: HarmonyMainTab[] = [];
     if (this.canDiscover) { tabs.push('discover'); }
     if (this.canSubscribe) { tabs.push('subscribe'); }
-    tabs.push('dashboard', 'more');
+    tabs.push('dashboard');
     return tabs;
   }
 
@@ -942,7 +913,7 @@ export struct HarmonyBottomNavBar {
 }
 
 /**
- * 鸿蒙宽屏/折叠屏展开/平板侧边竖向导航栏（顶部独立搜索圆钮 + 发现 · 订阅 · 我的 · 更多）。
+ * 鸿蒙宽屏/折叠屏展开/平板侧边竖向导航栏（顶部独立搜索圆钮 + 发现 · 稍后观看 · 我的）。
  */
 @Component
 export struct HarmonySideNavRail {
@@ -968,7 +939,7 @@ export struct HarmonySideNavRail {
     const tabs: HarmonyMainTab[] = [];
     if (this.canDiscover) { tabs.push('discover'); }
     if (this.canSubscribe) { tabs.push('subscribe'); }
-    tabs.push('dashboard', 'more');
+    tabs.push('dashboard');
     return tabs;
   }
 

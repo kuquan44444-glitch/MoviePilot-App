@@ -60,13 +60,13 @@ import {
   HarmonyPersonDetailPage
 } from '@moviepilot/media';
 import { HarmonySubscriptionsPage } from '@moviepilot/subscribe';
-import { HarmonyDashboardPage, HarmonyMoreHubPage } from '@moviepilot/dashboard';
+import { HarmonyDashboardPage } from '@moviepilot/dashboard';
 import { HarmonySettingsHubPage } from '@moviepilot/settings';
 
 import EntryAbility from '../entryability/EntryAbility';
 import { HarmonyWidgetSyncService } from '../widget/HarmonyWidgetSyncService';
 
-const MAIN_TAB_ORDER: HarmonyMainTab[] = ['discover', 'subscribe', 'dashboard', 'more'];
+const MAIN_TAB_ORDER: HarmonyMainTab[] = ['discover', 'subscribe', 'dashboard'];
 
 /** 尚未显示的主 Tab 保留路由、转场标识和当前页面的入口参数。 */
 interface HarmonyTabRouteState {
@@ -87,7 +87,7 @@ interface HarmonyTabRouteState {
 /**
  * MoviePilot HarmonyOS NEXT / HarmonyOS 7 主入口页面：
  * - 启动时自动恢复 HUKS 安全凭据会话、已保存服务器与主题外观快照，401/令牌失效自动全局登出；
- * - 4 大主导航（发现 · 订阅 · 我的 · 更多）常驻挂载于隐藏标签栏的 `Tabs` 容器，搭配独立悬浮搜索圆钮，二级页面叠加于上方并保留滚动位置；
+ * - 3 大主导航（发现 · 稍后观看 · 我的）常驻挂载于隐藏标签栏的 `Tabs` 容器，搭配独立悬浮搜索圆钮，二级页面叠加于上方并保留滚动位置；
  * - 联动 `HarmonyAudioSession` 迷你音乐条无缝续播、可拖拽紫色机器人吉祥物避让及深度链接分发。
  */
 @Entry
@@ -1112,19 +1112,19 @@ struct Index {
           isSuperuser: this.isSuperuser,
           userLevel: this.userLevel,
           serverUrl: this.serverUrl,
-          onOpenMedia: (it: MpMediaItem) => this.openMediaSmart(it)
-        })
-      }
-
-      TabContent() {
-        HarmonyMoreHubPage({
-          onSelectRoute: (routeId: string) => {
+          onOpenMedia: (it: MpMediaItem) => this.openMediaSmart(it),
+          onOpenContinueWatching: () => this.switchTab('discover', true),
+          onOpenWatchLater: () => this.switchTab('subscribe', true),
+          onNavigate: (routeId: string) => {
             if (routeId === 'music') {
               this.exploreSource = 'music';
               this.pushRoute('explore');
               return;
             }
-            this.pushRoute(routeId);
+            if (routeId === 'appearance' || routeId === 'playback' || routeId === 'mediaservers') {
+              AppStorage.setOrCreate('mp_open_settings_sheet', routeId);
+            }
+            this.pushRoute('settings');
           }
         })
       }

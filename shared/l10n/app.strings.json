@@ -44815,11 +44815,23 @@
       "zh-Hans": "暂无下载任务文件",
       "zh-Hant": "暫無下載任務檔案"
     },
+    "暂无剧情简介": {
+      "en": "No synopsis yet",
+      "vi": "Chưa có tóm tắt cốt truyện",
+      "zh-Hans": "暂无剧情简介",
+      "zh-Hant": "暫無劇情簡介"
+    },
     "暂无剧情简介，可添加自动追剧订阅或检索 4K 高清片源。": {
       "en": "No synopsis yet. Add an auto-tracking subscription or search for 4K sources.",
       "vi": "Chưa có tóm tắt cốt truyện, có thể thêm đăng ký theo dõi tự động hoặc tìm nguồn 4K chất lượng cao.",
       "zh-Hans": "暂无剧情简介，可添加自动追剧订阅或检索 4K 高清片源。",
       "zh-Hant": "暫無劇情簡介，可新增自動追劇訂閱或檢索 4K 高清片源。"
+    },
+    "暂无剧情简介，可点击上方按钮保存到稍后观看。": {
+      "zh-Hans": "暂无剧情简介，可点击上方按钮保存到稍后观看。",
+      "zh-Hant": "暫無劇情簡介，可點擊上方按鈕儲存到稍後觀看。",
+      "en": "No synopsis yet. Tap the button above to save it to Watch Later.",
+      "vi": "Chưa có tóm tắt cốt truyện, có thể chạm nút phía trên để lưu xem sau."
     },
     "暂无剧情简介，可点击上方按钮加入自动追剧订阅。": {
       "en": "No synopsis yet. Tap the button above to add an auto-tracking subscription.",

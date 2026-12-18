@@ -2826,6 +2826,8 @@ export struct HarmonySettingsHubPage {
       this.openMediaServerBindingsSheet();
     } else if (req === 'appearance') {
       this.showAppearanceSheet = true;
+    } else if (req === 'mediaservers') {
+      this.showMediaServersSheet = true;
     }
   }
 

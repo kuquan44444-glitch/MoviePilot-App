@@ -68,8 +68,6 @@ export {
 
 export {
   HarmonyMainTab,
-  MoreToolItem,
-  MORE_TOOL_ITEMS,
   mpPrimaryText,
   mpSecondaryText,
   mpMutedText,

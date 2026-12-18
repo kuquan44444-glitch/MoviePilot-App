@@ -168,6 +168,7 @@ const WORD_CATEGORIES: WordCategoryDef[] = [
 /**
  * 鸿蒙「我的」主仪表盘：
  * - 顶部呈现用户头像、权限角色、社区勋章数与连接服务端信息卡片，右上角仅保留消息中心入口；
+ * - 账号卡下方为「我的媒体库」（继续观看 / 稍后观看 / 历史记录 / 音乐）与「设置」（外观主题 / 播放偏好 / 媒体服务器 / 设置）分组；
  * - 媒体库统计 4 宫格为「电影 / 剧集 / 剧集单集 / 音乐」+ 分类图标与本月 `+N` 角标；
  * - 消息中心支持交互式回复（`POST /api/v1/message/web`）；
  * - 3D 社区勋章弹窗支持等级徽标、解锁条件、佩戴勋章（`/medals/wear`）与刷新勋章（`/medals/refresh`）。
@@ -231,6 +232,10 @@ export struct HarmonyDashboardPage {
   @State private msgFeedback: string = '';
 
   onOpenMedia: (item: MpMediaItem) => void = () => {};
+  /** 「我的」快捷入口：继续观看、稍后观看与设置分组导航。 */
+  onOpenContinueWatching: () => void = () => {};
+  onOpenWatchLater: () => void = () => {};
+  onNavigate: (routeId: string) => void = () => {};
 
   /** 恢复模块及首次汇总，实时速率等待页面可见。 */
   aboutToAppear(): void {
@@ -1591,6 +1596,72 @@ export struct HarmonyDashboardPage {
     }
   }
 
+  /** 「我的」分组单行入口。 */
+  @Builder
+  private mineRow(title: string, symbolName: string, tintHex: string, action: () => void) {
+    Row({ space: 14 }) {
+      Stack({ alignContent: Alignment.Center }) {
+        SymbolGlyph($r(symbolName)).fontSize(16).fontColor([tintHex])
+      }
+      .width(32).height(32).borderRadius(10)
+      .backgroundColor(HarmonyAppearanceStore.withAlpha(tintHex, this.isDark ? '26' : '18'))
+      Text(harmonyText(this.locale, this.getUIContext(), title))
+        .fontSize(15)
+        .fontColor(mpPrimaryText(this.isDark))
+        .layoutWeight(1)
+      SymbolGlyph($r('sys.symbol.chevron_forward'))
+        .fontSize(13)
+        .fontColor([mpMutedText(this.isDark)])
+    }
+    .width('100%')
+    .padding({ left: 10, right: 10, top: 10, bottom: 10 })
+    .hoverEffect(HoverEffect.Highlight)
+    .accessibilityText(harmonyText(this.locale, this.getUIContext(), title))
+    .onClick(action)
+  }
+
+  /** 「我的媒体库」分组：继续观看、稍后观看、历史记录与音乐。 */
+  @Builder
+  private mineLibrarySection() {
+    Column({ space: 10 }) {
+      Text(harmonyText(this.locale, this.getUIContext(), '我的媒体库'))
+        .fontSize(18).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).width('100%')
+      CinematicPanel({ panelPadding: 6, cornerRadius: 18 }) {
+        Column() {
+          this.mineRow('继续观看', 'sys.symbol.play_circle_fill', this.accentHex, () => this.onOpenContinueWatching())
+          HarmonyFormDivider({ indent: 56 })
+          this.mineRow('稍后观看', 'sys.symbol.bookmark_fill', '#F29B38', () => this.onOpenWatchLater())
+          HarmonyFormDivider({ indent: 56 })
+          this.mineRow('历史记录', 'sys.symbol.clock', '#64A2FF', () => this.onOpenContinueWatching())
+          if (this.musicEnabled) {
+            HarmonyFormDivider({ indent: 56 })
+            this.mineRow('音乐', 'sys.symbol.music', '#F58FBD', () => this.onNavigate('music'))
+          }
+        }.width('100%')
+      }
+    }
+  }
+
+  /** 「设置」分组：外观主题、播放偏好、媒体服务器与设置中心。 */
+  @Builder
+  private mineSettingsSection() {
+    Column({ space: 10 }) {
+      Text(harmonyText(this.locale, this.getUIContext(), '设置'))
+        .fontSize(18).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).width('100%')
+      CinematicPanel({ panelPadding: 6, cornerRadius: 18 }) {
+        Column() {
+          this.mineRow('外观主题', 'sys.symbol.paintbrush', '#BF5AF2', () => this.onNavigate('appearance'))
+          HarmonyFormDivider({ indent: 56 })
+          this.mineRow('播放偏好', 'sys.symbol.play_circle', '#32ADE6', () => this.onNavigate('playback'))
+          HarmonyFormDivider({ indent: 56 })
+          this.mineRow('媒体服务器', 'sys.symbol.tray_full', '#26B8A8', () => this.onNavigate('mediaservers'))
+          HarmonyFormDivider({ indent: 56 })
+          this.mineRow('设置', 'sys.symbol.gearshape', this.accentHex, () => this.onNavigate('settings'))
+        }.width('100%')
+      }
+    }
+  }
+
   /** 组合「我的」原生导航、刷新列表与模块编辑入口。 */
   build() {
     Column() {
@@ -1608,6 +1679,9 @@ export struct HarmonyDashboardPage {
               HarmonyBentoDashboardSkeleton()
             } else {
               this.userProfileCardBuilder()
+
+              this.mineLibrarySection()
+              this.mineSettingsSection()
 
               ForEach(this.visibleDashboardModules(), (mod: CustomModulePref) => {
                 if (mod.enabled) {

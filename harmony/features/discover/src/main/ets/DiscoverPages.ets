@@ -17,12 +17,10 @@ import {
   MpVideoStreamInfo,
   MpMusicAlbum,
   MpRecommendSource,
-  MpSubscribeItem,
   MpRemoteImage,
   PLAYBACK_SYNC_REVISION_KEY,
   moviePilotCoreText
 } from '@moviepilot/core_rust_bridge';
-import { HarmonySubscribeEditorSheet } from '@moviepilot/subscribe';
 import {
   CinematicPanel,
   PetCardEdge,
@@ -254,7 +252,62 @@ function formatCommaInt(n: number): string {
   return out;
 }
 
-/** 通用 2:3 海报，最新入库的观看角标与普通推荐的库存标记相互独立。 */
+/**
+ * 「稍后观看」名单共享缓存：海报「已保存」角标按订阅列表判断，不再按媒体库库存打绿勾。
+ * 多张海报共用同一次请求，60 秒内复用；保存成功后立即写入本地集合。
+ */
+class WatchLaterBadgeCache {
+  private static keys: Set<string> = new Set<string>();
+  private static loadedAtMs: number = 0;
+  private static pending: Promise<void> | null = null;
+
+  /** 媒体身份键：数据源 + 原生 ID，与订阅记录的 media_source/media_id 对齐。 */
+  static keyForItem(item: MpMediaItem): string {
+    const resolved = MoviePilotRepository.shared().resolveCanonicalMediaIdentity(item);
+    if (resolved.mediaSource.length === 0 || resolved.rawMediaId.length === 0) { return ''; }
+    return `${resolved.mediaSource}:${resolved.rawMediaId}`;
+  }
+
+  /** 刷新名单（并发合并）；失败时保留旧集合，不误报已保存。 */
+  static async refresh(): Promise<void> {
+    if (Date.now() - WatchLaterBadgeCache.loadedAtMs < 60_000) { return; }
+    if (WatchLaterBadgeCache.pending !== null) { return WatchLaterBadgeCache.pending; }
+    WatchLaterBadgeCache.pending = (async (): Promise<void> => {
+      try {
+        const subs = await MoviePilotRepository.shared().fetchSubscriptions();
+        const next: Set<string> = new Set<string>();
+        for (const sub of subs) {
+          const source = (sub.mediaSource ?? '').trim();
+          const mediaId = (sub.mediaId ?? '').trim();
+          if (source.length > 0 && mediaId.length > 0) { next.add(`${source}:${mediaId}`); }
+        }
+        WatchLaterBadgeCache.keys = next;
+        WatchLaterBadgeCache.loadedAtMs = Date.now();
+      } catch {
+        // 读取失败保持未知，不显示角标。
+      } finally {
+        WatchLaterBadgeCache.pending = null;
+      }
+    })();
+    return WatchLaterBadgeCache.pending;
+  }
+
+  /** 该作品是否已在稍后观看名单中。 */
+  static isSaved(item: MpMediaItem): boolean {
+    const key = WatchLaterBadgeCache.keyForItem(item);
+    return key.length > 0 && WatchLaterBadgeCache.keys.has(key);
+  }
+
+  /** 保存成功后立即标记，避免等下一次名单刷新。 */
+  static markSaved(item: MpMediaItem): void {
+    const key = WatchLaterBadgeCache.keyForItem(item);
+    if (key.length > 0) { WatchLaterBadgeCache.keys.add(key); }
+  }
+}
+
+/**
+ * 通用 2:3 海报：最新入库显示观看角标，其余按稍后观看名单显示「已保存」角标。
+ */
 @Component
 struct PosterCard {
   private petEdge: PetCardEdge = new PetCardEdge();
@@ -271,8 +324,15 @@ struct PosterCard {
   @Prop showWatchState: boolean = false;
   onTap: () => void = () => {};
   private readonly zoomAnchorId: string = HarmonyMediaZoomStore.nextAnchorId('poster');
-  @State private activeQuickEditor: MpSubscribeItem | null = null;
-  @State private showQuickEditorSheet: boolean = false;
+  @State private savedToWatchLater: boolean = false;
+
+  /** 进入画面时按稍后观看名单刷新「已保存」角标。 */
+  aboutToAppear(): void {
+    this.savedToWatchLater = WatchLaterBadgeCache.isSaved(this.item);
+    WatchLaterBadgeCache.refresh().then(() => {
+      this.savedToWatchLater = WatchLaterBadgeCache.isSaved(this.item);
+    }).catch(() => {});
+  }
 
   /** 只在整部剧或季上显示已有未看集数；未支持的数据保持未知。 */
   private unplayedEpisodeCount(): number | undefined {
@@ -289,7 +349,7 @@ struct PosterCard {
     return harmonyText(this.locale, this.getUIContext(), key, ...args);
   }
 
-  /** 海报快捷订阅成功后仅允许编辑已读回的规则。 */
+  /** 海报长按一键保存到稍后观看，不打开 torrent 规则表单。 */
   @Builder
   private posterContextMenuBuilder() {
     Menu() {
@@ -298,27 +358,21 @@ struct PosterCard {
           HarmonyMediaZoomStore.captureById(this.getUIContext(), this.zoomAnchorId, 14);
           this.onTap();
         })
-      if (!this.item.inLibrary && this.item.source !== 'mediaserver' && this.item.source !== 'library') {
-        MenuItem({ content: this.label('快捷添加订阅') })
+      if (!this.savedToWatchLater && this.item.source !== 'mediaserver' && this.item.source !== 'library') {
+        MenuItem({ content: this.label('保存到稍后观看') })
           .onClick(async () => {
-            const repo = MoviePilotRepository.shared();
-            const res = await repo.quickSubscribeMediaWithId(this.item);
-            try { promptAction.showToast({ message: res.message, duration: 2000 }); } catch { /* ignore */ }
-            if (res.ok && res.id > 0 && await repo.shouldShowEditDialogOnSubscribe(this.item.type)) {
-              const loadedSub = await repo.fetchSubscriptionDetail(res.id);
-              if (loadedSub !== null) {
-                this.activeQuickEditor = loadedSub;
-                this.showQuickEditorSheet = true;
-              } else {
-                try { promptAction.showToast({ message: this.label('已订阅，规则读取失败，请到我的订阅中编辑'), duration: 2500 }); } catch { /* 页面已离开 */ }
-              }
+            const res = await MoviePilotRepository.shared().quickSubscribeMediaWithId(this.item);
+            if (res.ok) {
+              WatchLaterBadgeCache.markSaved(this.item);
+              this.savedToWatchLater = true;
             }
+            try { promptAction.showToast({ message: res.message, duration: 2000 }); } catch { /* ignore */ }
           })
       }
     }
   }
 
-  /** 保留海报布局，只替换最新入库右上角的状态来源。 */
+  /** 保留海报布局，右上角角标按稍后观看名单显示「已保存」。 */
   build() {
     Column({ space: 6 }) {
       Stack({ alignContent: Alignment.TopEnd }) {
@@ -378,7 +432,7 @@ struct PosterCard {
             .border({ width: 1.2, color: Color.White, radius: 11 })
             .margin(6)
             .accessibilityText(this.label('还有 %d 集未看', this.unplayedEpisodeCount() ?? 0))
-        } else if (this.showWatchState ? this.showsWatchedBadge() : this.item.inLibrary) {
+        } else if (this.showWatchState && this.showsWatchedBadge()) {
           Stack() {
             SymbolGlyph($r('sys.symbol.checkmark')).fontSize(12).fontColor([Color.White])
           }
@@ -388,7 +442,18 @@ struct PosterCard {
           .backgroundColor('#E034C759')
           .border({ width: 1.2, color: Color.White, radius: 11 })
           .margin(6)
-          .accessibilityText(this.label(this.showWatchState ? '已看完' : '已入库'))
+          .accessibilityText(this.label('已看完'))
+        } else if (!this.showWatchState && this.savedToWatchLater) {
+          Row({ space: 3 }) {
+            SymbolGlyph($r('sys.symbol.bookmark_fill')).fontSize(10).fontColor([Color.White])
+            Text(this.label('已保存')).fontSize(10).fontWeight(FontWeight.Bold).fontColor(Color.White)
+          }
+          .padding({ left: 7, right: 7, top: 3, bottom: 3 })
+          .borderRadius(11)
+          .backgroundColor('#E034C759')
+          .shadow({ radius: 3, color: '#52000000', offsetY: 1 })
+          .margin(6)
+          .accessibilityText(this.label('已保存'))
         } else if (!this.showWatchState && this.item.vote > 0) {
           Text(this.item.vote.toFixed(1))
             .fontSize(10.5)
@@ -430,32 +495,6 @@ struct PosterCard {
       this.onTap();
     })
     .bindContextMenu(this.posterContextMenuBuilder(), ResponseType.LongPress)
-    .bindSheet($$this.showQuickEditorSheet, this.quickEditorSheetBuilder(), {
-      detents: [SheetSize.LARGE],
-      preferType: SheetType.BOTTOM,
-      showClose: false,
-      backgroundColor: HarmonyThemeColors.overlayFallback(this.isDark)
-    })
-  }
-
-  @Builder
-  private quickEditorSheetBuilder() {
-    if (this.activeQuickEditor !== null) {
-      HarmonySubscribeEditorSheet({
-        item: this.activeQuickEditor,
-        isDefaultRule: false,
-        onDismiss: () => {
-          this.showQuickEditorSheet = false;
-          this.activeQuickEditor = null;
-        },
-        onSaved: (_updated: MpSubscribeItem, msg: string) => {
-          try { promptAction.showToast({ message: msg, duration: 2000 }); } catch { /* ignore */ }
-        },
-        onDeleted: (deleted: MpSubscribeItem) => {
-          try { promptAction.showToast({ message: harmonyText(this.locale, this.getUIContext(), '已取消订阅「%@」', `${deleted.name}`), duration: 2000 }); } catch { /* ignore */ }
-        }
-      })
-    }
   }
 }
 
