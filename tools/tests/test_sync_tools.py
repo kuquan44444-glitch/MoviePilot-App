@@ -28,13 +28,9 @@ class SyncToolsTests(unittest.TestCase):
             self.assertTrue(path.is_file(), f"缺少生成文件：{rel}")
             self.assertIn("GeneratedDesignTokens", path.read_text(encoding="utf-8"))
 
-    def test_medals_logos_and_l10n_synced_to_native_apps(self):
-        """核对三端实际参与打包的资源落点。"""
-        android_medals = list((ROOT / "android/app/src/main/assets/community_medals").iterdir())
-        harmony_medals = list((ROOT / "harmony/entry/src/main/resources/rawfile/community_medals").iterdir())
+    def test_logos_and_l10n_synced_to_native_apps(self):
+        """核对三端实际参与打包的资源落点（社区勋章已退出同步）。"""
         harmony_logos = list((ROOT / "harmony/entry/src/main/resources/rawfile/logos").iterdir())
-        self.assertEqual(len(android_medals), 73)
-        self.assertEqual(len(harmony_medals), 73)
         self.assertGreaterEqual(len(harmony_logos), 36)
         for path in (
             "android/design-system/src/main/res/values/moviepilot_strings.xml",
@@ -58,27 +54,6 @@ class SyncToolsTests(unittest.TestCase):
         self.assertEqual(module.format_arguments(text), ["%@", "%d"])
         self.assertEqual(module.to_android_format(text), "%%@ / %1$s / %2$d")
         self.assertEqual(module.to_harmony_format(text), "%%@ / %s / %d")
-
-    def test_plugin_shell_runtime_synced_to_all_three_platforms(self):
-        for rel in [
-            "shared/plugin-shell/manifest.json",
-            "shared/plugin-shell/plugin-shell.html",
-            "ios/MoviePilot/Resources/PluginShell/plugin-shell.html",
-            "android/core-plugin-host/src/main/assets/plugin_shell/plugin-shell.html",
-            "harmony/entry/src/main/resources/rawfile/plugin_shell/plugin-shell.html",
-        ]:
-            self.assertTrue((ROOT / rel).is_file(), f"缺少 plugin-shell 资产：{rel}")
-
-    def test_plugin_shell_preserves_agent_pet_autonomous_movement_settings(self):
-        shell_assets = sorted((ROOT / "shared/plugin-shell/assets").glob("plugin-shell-*.js"))
-        self.assertTrue(shell_assets, "缺少 shared/plugin-shell 主脚本资产")
-        for bundle in shell_assets:
-            content = bundle.read_text(encoding="utf-8")
-            self.assertNotIn(
-                'roam:"free",movement:"fixed"',
-                content,
-                "plugin-shell 不得劫持 AgentPets /settings 将自主活动覆盖为 fixed",
-            )
 
     def test_screenshot_gallery_links_match_files_on_disk(self):
         import re
@@ -110,8 +85,7 @@ class SyncToolsTests(unittest.TestCase):
                 zf.writestr("AndroidManifest.xml", b"manifest\x002.0.5\x00")
                 zf.writestr("classes.dex", b"dex\n039\x00")
                 zf.writestr("lib/arm64-v8a/libmoviepilot_core.so", b"\x7fELF")
-                for idx in range(73):
-                    zf.writestr(f"assets/community_medals/m_{idx}.svg", b"<svg/>")
+                # No community medals: slimmed APK must still verify.
                 for idx in range(36):
                     zf.writestr(f"res/drawable/logo_brand_{idx}.png", b"png")
                 zf.writestr("META-INF/CERT.RSA", b"CERT:" + cert_cn)

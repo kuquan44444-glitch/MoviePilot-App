@@ -46,9 +46,8 @@ def verify_apk(
             if so_size > MAX_RUST_SO_BYTES:
                 raise ValueError(f"{so_name} 体积超出上限（{so_size} > {MAX_RUST_SO_BYTES}）")
 
+        # Community medals are optional in the slimmed app; count is reported only.
         medals = [n for n in names if n.startswith("assets/community_medals/")]
-        if len(medals) < 73:
-            raise ValueError(f"APK 社区勋章资产数量不足：{len(medals)} < 73")
 
         logos = {Path(n).stem for n in names if n.startswith("res/") and "logo_" in Path(n).name}
         if "resources.arsc" in names:

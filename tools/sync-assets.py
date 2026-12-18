@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""将 shared/assets/{brand,logos,community-medals} 同步至 Android 与鸿蒙资源目录。"""
+"""将 shared/assets/{brand,logos} 同步至 Android 与鸿蒙资源目录（社区勋章已退出精简版同步）。"""
 
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ def sync_file(src: Path, dst: Path, check: bool, drifted: list[str], root: Path)
 
 
 def sync_assets(root: Path = ROOT, check: bool = False) -> list[str]:
-    """同步品牌图标、平台 Logo 与 73 个社区勋章资产。"""
+    """同步品牌图标与平台 Logo；community-medals 不再同步至应用。"""
     drifted: list[str] = []
     assets = root / "shared/assets"
 
@@ -53,14 +53,8 @@ def sync_assets(root: Path = ROOT, check: bool = False) -> list[str]:
                 if is_logos:
                     sync_file(src, root / "harmony/entry/src/main/resources/rawfile/logos" / res_name, check, drifted, root)
 
-    # Community medals (73 .webp + .outline.json)
-    medals_dir = assets / "community-medals"
-    if medals_dir.is_dir():
-        for src in sorted(medals_dir.iterdir()):
-            if not src.is_file() or src.name == ".DS_Store":
-                continue
-            sync_file(src, root / "android/app/src/main/assets/community_medals" / src.name, check, drifted, root)
-            sync_file(src, root / "harmony/entry/src/main/resources/rawfile/community_medals" / src.name, check, drifted, root)
+    # Community medals are intentionally not synced in the slimmed app;
+    # shared/assets/community-medals is retained until app copies are removed.
 
     return drifted
 

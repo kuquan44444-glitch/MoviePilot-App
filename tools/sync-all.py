@@ -27,18 +27,14 @@ def sync_all(root: Path = ROOT, check: bool = False) -> list[str]:
     drifted.extend(_load("sync_tokens", "sync-tokens.py").sync_tokens(root, check=check))
     drifted.extend(_load("sync_l10n", "sync-l10n.py").sync_l10n(root, check=check))
     drifted.extend(_load("sync_assets", "sync-assets.py").sync_assets(root, check=check))
-    drifted.extend(
-        _load("sync_plugin_shell", "sync-plugin-shell.py").sync_plugin_shell(root, check=check)
-    )
+    # Slimmed movie/TV/music app: plugin-shell and site/system/user/scraping
+    # forms are no longer synced to the apps. Sources/scripts are retained
+    # until the app lanes delete their bundled copies, then they can go.
     drifted.extend(_load("sync_version", "sync-version.py").sync_version(root, check=check))
     drifted.extend(
         _load("sync_contract_fixtures", "sync-contract-fixtures.py")
         .sync_contract_fixtures(root, check=check)
     )
-    drifted.extend(_load("sync_scraping_form", "sync-scraping-form.py").sync_scraping_form(root, check=check))
-    drifted.extend(_load("sync_system_form", "sync-system-form.py").sync_system_form(root, check=check))
-    drifted.extend(_load("sync_site_form", "sync-site-form.py").sync_site_form(root, check=check))
-    drifted.extend(_load("sync_user_form", "sync-user-form.py").sync_user_form(root, check=check))
     return drifted
 
 

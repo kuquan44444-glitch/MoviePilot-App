@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""校验 HarmonyOS NEXT HAP 安装包完整性（module.json、ArkTS 字节码、Rust NAPI .so、73 枚勋章与 36 枚服务 Logo）。"""
+"""校验 HarmonyOS NEXT HAP 安装包完整性（module.json、ArkTS 字节码、Rust NAPI .so 与服务 Logo；社区勋章可选）。"""
 
 from __future__ import annotations
 
@@ -46,9 +46,8 @@ def verify_hap(hap_path: Path, expected_version: str | None = None) -> dict:
         if expected_version and version_name != expected_version:
             raise ValueError(f"HAP 版本号不匹配：{version_name} != {expected_version}")
 
+        # Community medals are optional in the slimmed app; count is reported only.
         medals = [n for n in names if "community_medals/" in n]
-        if len(medals) < 73:
-            raise ValueError(f"HAP 社区勋章资产不足：{len(medals)} < 73")
 
         logos = [n for n in names if "rawfile/logos/" in n]
         if len(logos) < 30:
