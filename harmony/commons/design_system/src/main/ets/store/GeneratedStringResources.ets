@@ -1091,6 +1091,7 @@ export const moviePilotStringResources: Map<string, string> = new Map<string, st
   ["保存全局通知设置失败", 'mp_0c38cdb5'],
   ["保存刮削策略失败", 'mp_874347f9'],
   ["保存到服务端", 'mp_01c0e4f2'],
+  ["保存到稍后观看", 'mp_aff9b612'],
   ["保存助手形象失败，请稍后重试。", 'mp_ffae0595'],
   ["保存发送时段", 'mp_56e8b1cb'],
   ["保存发送时间失败", 'mp_d6bb1e32'],
