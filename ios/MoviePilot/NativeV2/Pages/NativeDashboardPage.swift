@@ -126,6 +126,10 @@ struct NativeDashboardPage: View {
   let currentLanguage: AppLanguage
   @ObservedObject var scheduleCoordinator: NativeDashboardScheduleRefreshCoordinator
   let onOpenMessages: (() -> Void)?
+  /// 精简版「我的」快捷入口：继续观看、稍后观看、观看历史与设置分组。
+  let onOpenContinueWatching: (() -> Void)?
+  let onOpenWatchLater: (() -> Void)?
+  let onNavigate: ((NativeWorkspaceDestination) -> Void)?
 
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
   @ObservedObject private var appearance = NativeAppearanceStore.shared
@@ -160,13 +164,19 @@ struct NativeDashboardPage: View {
     snapshot: NativeSessionSnapshot,
     currentLanguage: AppLanguage = .current,
     scheduleCoordinator: NativeDashboardScheduleRefreshCoordinator,
-    onOpenMessages: (() -> Void)? = nil
+    onOpenMessages: (() -> Void)? = nil,
+    onOpenContinueWatching: (() -> Void)? = nil,
+    onOpenWatchLater: (() -> Void)? = nil,
+    onNavigate: ((NativeWorkspaceDestination) -> Void)? = nil
   ) {
     self.session = session
     self.snapshot = snapshot
     self.currentLanguage = currentLanguage
     self.scheduleCoordinator = scheduleCoordinator
     self.onOpenMessages = onOpenMessages
+    self.onOpenContinueWatching = onOpenContinueWatching
+    self.onOpenWatchLater = onOpenWatchLater
+    self.onNavigate = onNavigate
     _policyStore = ObservedObject(wrappedValue: NativeGlobalUserPolicyStore.shared(for: session))
     let realtimeModel = NativeDashboardRealtimeModel()
     if let cached: NativeDashboardCacheSnapshot = NativePageDataCache.shared.get(
@@ -212,6 +222,78 @@ struct NativeDashboardPage: View {
       || (communityProfile?.hasEarnedMedals == true)
   }
 
+  /// 「我的媒体库」分组：继续观看、稍后观看、观看历史。
+  private var mineLibrarySection: some View {
+    VStack(alignment: .leading, spacing: 10) {
+      Text(L10n.text("我的媒体库", language: currentLanguage))
+        .font(.headline)
+      CinematicPanel(padding: 6) {
+        VStack(spacing: 0) {
+          mineRow(title: "继续观看", symbol: "play.circle.fill") {
+            onOpenContinueWatching?()
+          }
+          Divider().padding(.leading, 52)
+          mineRow(title: "稍后观看", symbol: "bookmark.fill") {
+            onOpenWatchLater?()
+          }
+          Divider().padding(.leading, 52)
+          mineRow(title: "历史记录", symbol: "clock.arrow.circlepath") {
+            onOpenContinueWatching?()
+          }
+        }
+      }
+    }
+  }
+
+  /// 「设置」分组：外观、播放偏好、媒体服务器与设置中心（语言/通知/小组件/缓存/切换服务器/退出登录）。
+  private var mineSettingsSection: some View {
+    VStack(alignment: .leading, spacing: 10) {
+      Text(L10n.text("设置", language: currentLanguage))
+        .font(.headline)
+      CinematicPanel(padding: 6) {
+        VStack(spacing: 0) {
+          mineRow(title: "外观主题", symbol: "paintpalette.fill") {
+            onNavigate?(.appearance)
+          }
+          Divider().padding(.leading, 52)
+          mineRow(title: "播放偏好", symbol: "play.rectangle.fill") {
+            onNavigate?(.playbackSettings)
+          }
+          Divider().padding(.leading, 52)
+          mineRow(title: "媒体服务器", symbol: "server.rack") {
+            onNavigate?(.mediaServersManage)
+          }
+          Divider().padding(.leading, 52)
+          mineRow(title: "设置", symbol: "gearshape.fill") {
+            onNavigate?(.settingsHub)
+          }
+        }
+      }
+    }
+  }
+
+  /// 「我的」分组单行入口。
+  private func mineRow(title: String, symbol: String, action: @escaping () -> Void) -> some View {
+    Button(action: action) {
+      HStack(spacing: 14) {
+        Image(systemName: symbol)
+          .font(.body.weight(.semibold))
+          .frame(width: 32, height: 32)
+        Text(L10n.text(title, language: currentLanguage))
+          .font(.body)
+          .foregroundStyle(.primary)
+        Spacer()
+        Image(systemName: "chevron.right")
+          .font(.footnote.weight(.semibold))
+          .foregroundStyle(.secondary)
+      }
+      .padding(.horizontal, 10)
+      .padding(.vertical, 10)
+      .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+  }
+
   /// 首次进入且尚未完成初次载入时展示仪表盘骨架，顶部用户卡片保持首帧直出。
   private var isInitialLoading: Bool {
     !hasLoadedOnce && !hasAnyContent
@@ -238,6 +320,9 @@ struct NativeDashboardPage: View {
             earnedMedalCount: earnedMedalCount,
             currentLanguage: currentLanguage
           )
+
+          mineLibrarySection
+          mineSettingsSection
 
           if isInitialLoading {
             NativeDashboardSkeletonView(

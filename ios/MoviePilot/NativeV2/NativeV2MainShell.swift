@@ -526,22 +526,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         }
       )
     )
-    items.append(
-      NativeLegacyFloatingTabItem(
-        id: "more",
-        title: t("更多"),
-        symbol: "square.grid.2x2",
-        activeSymbol: "square.grid.2x2.fill",
-        isAvatar: false,
-        accessibilityID: "native-v2-tab-更多",
-        isSelected: selectedTab == .more,
-        action: {
-          withAnimation(.spring(response: 0.28, dampingFraction: 0.82)) {
-            tabSelection.wrappedValue = .more
-          }
-        }
-      )
-    )
     return NativeLegacyFloatingTabBar(
       items: items,
       userTabAvatar: displayedMineTabAvatar,
@@ -723,14 +707,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
       .accessibilityAddTraits(selectedTab == .mine ? .isSelected : [])
       .accessibilityIdentifier("native-v2-tab-我的")
 
-      duoNavToolbarButton(
-        title: t("更多"),
-        symbol: selectedTab == .more ? "square.grid.2x2.fill" : "square.grid.2x2",
-        isSelected: selectedTab == .more,
-        id: "native-v2-tab-更多"
-      ) {
-        selectDuoRootTab(.more)
-      }
 
       if canDiscover || hasTrailingCustomAction {
         Spacer()
@@ -842,10 +818,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
       }
       .accessibilityIdentifier("native-v2-tab-我的")
 
-      Tab(t("更多"), systemImage: "square.grid.2x2", value: Page.more) {
-        NativeIPadTabRoot { moreTab }
-      }
-      .accessibilityIdentifier("native-v2-tab-更多")
 
       if canDiscover || hasTrailingCustomAction {
         Tab(
@@ -918,10 +890,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
       }
       .accessibilityIdentifier("native-v2-tab-我的")
 
-      Tab(t("更多"), systemImage: "square.grid.2x2", value: Page.more) {
-        moreTab
-      }
-      .accessibilityIdentifier("native-v2-tab-更多")
 
       if canDiscover || hasTrailingCustomAction {
         Tab(
@@ -970,12 +938,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
             Label(t("我的"), systemImage: "person.crop.circle")
               .accessibilityIdentifier("native-v2-tab-我的")
           }
-        }
-      moreTab
-        .tag(Page.more)
-        .tabItem {
-          Label(t("更多"), systemImage: "square.grid.2x2")
-            .accessibilityIdentifier("native-v2-tab-更多")
         }
       if canDiscover || hasTrailingCustomAction {
         searchTab
@@ -1032,7 +994,20 @@ struct NativeV2MainShell<PluginDestination: View>: View {
             snapshot: snapshot,
             currentLanguage: currentLanguage,
             scheduleCoordinator: dashboardScheduleCoordinator,
-            onOpenMessages: { showsMessagesSheet = true }
+            onOpenMessages: { showsMessagesSheet = true },
+            onOpenContinueWatching: {
+              discoverPath = []
+              selectedTab = .discover
+            },
+            onOpenWatchLater: {
+              subscriptionsPath = []
+              selectedTab = .subscriptions
+            },
+            onNavigate: { destination in
+              if minePath.last != destination {
+                minePath.append(destination)
+              }
+            }
           )
         } else {
           memberDashboardView
@@ -1083,6 +1058,11 @@ struct NativeV2MainShell<PluginDestination: View>: View {
             }
             memberShortcutCard(title: L10n.text("消息中心"), symbol: "bell.fill") {
               showsMessagesSheet = true
+            }
+            memberShortcutCard(title: t("设置"), symbol: "gearshape.fill") {
+              if minePath.last != .settingsHub {
+                minePath.append(.settingsHub)
+              }
             }
           }
         }
@@ -1470,17 +1450,14 @@ struct NativeV2MainShell<PluginDestination: View>: View {
           guard policyStore.isResourceSearchEnabled || !Self.isResourceSearchGated(next) else {
             return
           }
-          if selectedTab != .more {
-            selectedTab = .more
-            morePath = [.settingsHub, next]
-          } else if morePath.last != next {
-            morePath.append(next)
+          if minePath.last != next {
+            minePath.append(next)
           }
         },
         onOpenModules: { showsModuleSheet = true },
         onOpenPlugins: {
-          selectedTab = .more
-          morePath = []
+          selectedTab = .mine
+          minePath = []
           showsPlugins = true
         },
         onSelectLanguage: onSelectLanguage,
@@ -1521,8 +1498,8 @@ struct NativeV2MainShell<PluginDestination: View>: View {
   /// 在「更多 → 设置中心」导航栈下打开专项设置子页面。
   private func openSettingsDestination(_ destination: NativeWorkspaceDestination) {
     showsPlugins = false
-    selectedTab = .more
-    morePath = [.settingsHub, destination]
+    selectedTab = .mine
+    minePath = [.settingsHub, destination]
   }
 
   /// 判断目标路由是否需要在宿主根控制器上弹出模态面板。
@@ -1710,8 +1687,8 @@ struct NativeV2MainShell<PluginDestination: View>: View {
 
     case .settings:
       showsPlugins = false
-      selectedTab = .more
-      morePath = [.settingsHub]
+      selectedTab = .mine
+      minePath = [.settingsHub]
 
     case .search(let query, let kind):
       guard canDiscover else {
@@ -1775,11 +1752,11 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         return
       }
       showsPlugins = false
-      selectedTab = .more
+      selectedTab = .mine
       if keyword == nil && !browseHome {
-        morePath = [.resources]
+        minePath = [.resources]
       } else {
-        morePath = [.resourcesQuery(keyword: keyword, browseHome: browseHome)]
+        minePath = [.resourcesQuery(keyword: keyword, browseHome: browseHome)]
       }
 
     case .downloads:
@@ -1792,8 +1769,8 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         return
       }
       showsPlugins = false
-      selectedTab = .more
-      morePath = [.downloads]
+      selectedTab = .mine
+      minePath = [.downloads]
 
     case .files(let storage, let path):
       guard canManageDownloads else {
@@ -1801,11 +1778,11 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         return
       }
       showsPlugins = false
-      selectedTab = .more
+      selectedTab = .mine
       if storage == nil && path == nil {
-        morePath = [.files]
+        minePath = [.files]
       } else {
-        morePath = [.filesTarget(storage: storage, path: path)]
+        minePath = [.filesTarget(storage: storage, path: path)]
       }
 
     case .history(let search):
@@ -1814,11 +1791,11 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         return
       }
       showsPlugins = false
-      selectedTab = .more
+      selectedTab = .mine
       if let search, !search.isEmpty {
-        morePath = [.historyQuery(search)]
+        minePath = [.historyQuery(search)]
       } else {
-        morePath = [.history]
+        minePath = [.history]
       }
 
     case .workflows:
@@ -1827,8 +1804,8 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         return
       }
       showsPlugins = false
-      selectedTab = .more
-      morePath = [.workflows]
+      selectedTab = .mine
+      minePath = [.workflows]
 
     case .sites:
       guard policyStore.isResourceSearchEnabled else {
@@ -1850,13 +1827,13 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         return
       }
       if installedOnly {
-        selectedTab = .more
-        morePath = []
+        selectedTab = .mine
+        minePath = []
         showsPlugins = true
       } else {
         showsPlugins = false
-        selectedTab = .more
-        morePath = [.pluginMarket]
+        selectedTab = .mine
+        minePath = [.pluginMarket]
       }
 
     case .pluginDetail(let pluginID, let surface):
@@ -1880,8 +1857,8 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         return
       }
       showsPlugins = false
-      selectedTab = .more
-      morePath = [.music]
+      selectedTab = .mine
+      minePath = [.music]
 
     case .shortcuts:
       guard snapshot.user.isSuperuser else {
@@ -1889,8 +1866,8 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         return
       }
       showsPlugins = false
-      selectedTab = .more
-      morePath = []
+      selectedTab = .mine
+      minePath = []
 
     case .users:
       guard snapshot.user.isSuperuser else {
@@ -1928,8 +1905,8 @@ struct NativeV2MainShell<PluginDestination: View>: View {
       }
       guard let tool = Self.diagnosticsTool(for: rawTool) else { return }
       showsPlugins = false
-      selectedTab = .more
-      morePath = [.diagnostics(tool)]
+      selectedTab = .mine
+      minePath = [.diagnostics(tool)]
 
     case .channelAuth:
       openSettingsDestination(.channelAuth)
