@@ -994,7 +994,6 @@ struct NativeMediaDetailPage: View {
               compact: isCompactLandscape
             )
             if let server = status.server, !server.isEmpty, status.itemID != nil {
-              libraryInStockCapsule(server: server, isCompactLandscape: isCompactLandscape)
             }
           }
           VStack(spacing: 6) {
@@ -1004,7 +1003,6 @@ struct NativeMediaDetailPage: View {
               compact: isCompactLandscape
             )
             if let server = status.server, !server.isEmpty, status.itemID != nil {
-              libraryInStockCapsule(server: server, isCompactLandscape: isCompactLandscape)
             }
           }
         }
@@ -1043,7 +1041,7 @@ struct NativeMediaDetailPage: View {
     let hasPlay = (status.itemID?.isEmpty == false)
     let useSingleRow =
       (containerWidth >= 680 || isCompactLandscape) && !dynamicTypeSize.isAccessibilitySize
-    if canSubscribe || canSearchResources || hasPlay {
+    if canSubscribe || hasPlay {
       let layout =
         useSingleRow
         ? AnyLayout(HStackLayout(spacing: 10))
@@ -1075,7 +1073,7 @@ struct NativeMediaDetailPage: View {
           .accessibilityIdentifier("native-media-detail-play")
         }
 
-        if canSubscribe || canSearchResources {
+        if canSubscribe {
           HStack(spacing: 10) {
             if canSubscribe {
               if tv {
@@ -1091,13 +1089,13 @@ struct NativeMediaDetailPage: View {
                   if mutatingSeason != nil {
                     L10n.text("提交中…")
                   } else if allSeasonsSubscribed {
-                    L10n.text("已订阅全部季")
+                    L10n.text("已保存")
                   } else if subscribedCount > 0 {
-                    L10n.format("已订阅 %@ 季", "\(subscribedCount)")
+                    L10n.text("已保存")
                   } else if status.subscribed {
-                    L10n.text("已订阅")
+                    L10n.text("已保存")
                   } else {
-                    L10n.format("订阅第 %@ 季", "\(primarySeason)")
+                    L10n.text("保存到稍后观看")
                   }
                 Button {
                   if !anySubscribed {
@@ -1124,50 +1122,8 @@ struct NativeMediaDetailPage: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(mutatingSeason != nil)
-                .contextMenu {
-                  if anySubscribed {
-                    let targetSeason = firstSubscribedSeason ?? primarySeason
-                    Button {
-                      openSubscribeFiles(detail, season: targetSeason)
-                    } label: {
-                      Label(L10n.text("订阅文件详情"), systemImage: "doc.text.magnifyingglass")
-                    }
-                    if let subID = subscribedRecordIDs[targetSeason] ?? subscribedRecordIDs[-1],
-                      subID > 0
-                    {
-                      Button {
-                        activeEditorTarget = NativeMediaSubscribeEditTarget(
-                          subscribeID: subID,
-                          title: L10n.format("%@ S%@", "\(detail.title ?? L10n.text("剧集"))", "\(String(format: "%02d", targetSeason))"),
-                          season: targetSeason
-                        )
-                      } label: {
-                        Label(L10n.text("编辑订阅规则"), systemImage: "slider.horizontal.3")
-                      }
-                    }
-                    Button(role: .destructive) {
-                      pendingCancelSeason = NativeSeasonCancelTarget(
-                        season: firstSubscribedSeason,
-                        message: firstSubscribedSeason.map {
-                          L10n.format(
-                            "确认取消《%@》第 %@ 季的订阅吗？",
-                            detail.title ?? L10n.text("该剧集"), "\($0)")
-                        }
-                          ?? L10n.format(
-                            "确认取消《%@》的订阅吗？", detail.title ?? L10n.text("该剧集"))
-                      )
-                    } label: {
-                      Label(L10n.text("取消订阅"), systemImage: "trash")
-                    }
-                  }
-                }
                 .accessibilityIdentifier("native-media-detail-subscribe")
 
-                if anySubscribed {
-                  subscribeFilesQuickButton {
-                    openSubscribeFiles(detail, season: firstSubscribedSeason ?? primarySeason)
-                  }
-                }
               } else {
                 Button {
                   if status.subscribed {
@@ -1181,7 +1137,7 @@ struct NativeMediaDetailPage: View {
                   detailCapsuleLabel(
                     title: L10n.text(
                       isMutatingMovie
-                        ? "提交中…" : (status.subscribed ? L10n.text("已订阅") : L10n.text("添加订阅"))),
+                        ? "提交中…" : (status.subscribed ? L10n.text("已保存") : L10n.text("保存到稍后观看"))),
                     symbol: status.subscribed ? "checkmark.circle.fill" : "bookmark",
                     prominent: !hasPlay && !status.subscribed,
                     accentFilled: status.subscribed
@@ -1189,56 +1145,11 @@ struct NativeMediaDetailPage: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(isMutatingMovie)
-                .contextMenu {
-                  if status.subscribed {
-                    Button {
-                      openSubscribeFiles(detail, season: nil)
-                    } label: {
-                      Label(L10n.text("订阅文件详情"), systemImage: "doc.text.magnifyingglass")
-                    }
-                    if let subID = subscribedRecordIDs[-1], subID > 0 {
-                      Button {
-                        activeEditorTarget = NativeMediaSubscribeEditTarget(
-                          subscribeID: subID, title: detail.title ?? L10n.text("订阅")
-                        )
-                      } label: {
-                        Label(L10n.text("编辑订阅规则"), systemImage: "slider.horizontal.3")
-                      }
-                    }
-                    Button(role: .destructive) {
-                      pendingCancelSeason = NativeSeasonCancelTarget(
-                        season: nil,
-                        message: L10n.format("确认取消《%@》的订阅吗？", detail.title ?? L10n.text("该作品")))
-                    } label: {
-                      Label(L10n.text("取消订阅"), systemImage: "trash")
-                    }
-                  }
-                }
                 .accessibilityIdentifier("native-media-detail-subscribe")
 
-                if status.subscribed {
-                  subscribeFilesQuickButton {
-                    openSubscribeFiles(detail, season: nil)
-                  }
-                }
               }
             }
 
-            if canSearchResources {
-              NavigationLink {
-                resourceSearchDestination(detail)
-              } label: {
-                detailCapsuleLabel(
-                  title: L10n.text("搜索资源"),
-                  symbol: "magnifyingglass",
-                  prominent: !hasPlay && !canSubscribe,
-                  accentFilled: false
-                )
-              }
-              .buttonStyle(.plain)
-              .accessibilityLabel(L10n.text("搜索站点资源"))
-              .accessibilityIdentifier("native-media-detail-search-resources")
-            }
           }
         }
       }
@@ -1545,7 +1456,7 @@ struct NativeMediaDetailPage: View {
                     Image(systemName: isSubscribed ? "checkmark.circle.fill" : "plus")
                       .font(.caption2.weight(.semibold))
                   }
-                  Text(L10n.text(isSubscribed ? "已订阅" : "订阅本季"))
+                  Text(L10n.text(isSubscribed ? "已保存" : "保存到稍后观看"))
                     .font(.caption.weight(.semibold))
                 }
                 .foregroundStyle(isSubscribed ? .white : .primary)
@@ -2860,7 +2771,7 @@ struct NativeMediaSeasonDetailPage: View {
           .accessibilityIdentifier("native-season-detail-play")
         }
 
-        if canSubscribe || canSearchResources {
+        if canSubscribe {
           HStack(spacing: 10) {
             if canSubscribe {
               Button {

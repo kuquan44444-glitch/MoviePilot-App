@@ -1701,7 +1701,7 @@ struct NativeDiscoverRailGrid<Destination: View>: View {
           title: item.title,
           year: item.year,
           type: item.identity?.type,
-          enabled: rail.id != "latest" && rail.style != .square
+          enabled: true
         )
         .nativeMediaZoomSource(id: zoomSourceID, in: detailZoomNamespace, cornerRadius: 13)
       Text(L10n.text(item.title)).font(.footnote.weight(.medium)).lineLimit(2)

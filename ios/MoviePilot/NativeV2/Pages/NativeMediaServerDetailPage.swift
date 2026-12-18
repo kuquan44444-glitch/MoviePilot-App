@@ -284,7 +284,7 @@ struct NativeMediaServerDetailPage: View {
                 fallbackTitle: fallbackTitle,
                 fallbackItemType: fallbackItemType,
                 canSubscribe: canSubscribe,
-                canSearchResources: canSearchResources
+                canSearchResources: false
               )
               .transition(.opacity)
             }
@@ -333,29 +333,6 @@ struct NativeMediaServerDetailPage: View {
         let ep = try? APIEndpoint(path: ["mediaserver", "notexists"], method: .post, body: body, responseContract: .payload),
         let response = try? await session.requestPayload(ep).value, !Task.isCancelled else { return }
       libraryComplete = MediaSubscriptionCoverage.isComplete(response: response, season: season)
-    }
-    .sheet(item: $subscriptionDraft) { seed in
-      NativeSubscribeEditorSheet(session: session, creating: seed) { createdSeason in
-        isSubscribed = true
-        if let season = createdSeason { subscribedSeasons.insert(season) }
-        NativePageDataCache.shared.remove("subscriptions|list", session: session)
-        Task {
-          if let detail, let external = effectiveExternalIdentity,
-            let snapshot = await fetchSubscriptionSnapshot(detail, external: external)
-          {
-            isSubscribed = true
-            subscribedSeasons.formUnion(snapshot.seasons)
-          }
-        }
-      }
-      .nativeAdaptiveSheetSizing()
-    }
-    .onReceive(NotificationCenter.default.publisher(for: .moviePilotPlaybackDidStop)) { _ in
-      Task { await loadAll() }
-    }
-    .onReceive(NotificationCenter.default.publisher(for: .moviePilotWatchStateDidChange)) { _ in
-      guard updatingPlayedItemID == nil else { return }
-      Task { await loadAll() }
     }
     .sheet(item: $activeFilesTarget) { target in
       NativeSubscribeFilesSheet(session: session, target: target)
@@ -817,7 +794,7 @@ struct NativeMediaServerDetailPage: View {
       }
     }
 
-    if (canSubscribe && subscribeTarget != nil) || canSearchResources
+    if (canSubscribe && subscribeTarget != nil)
       || ((!hasPlayAction || useSingleRow) && hasOverflowActions)
     {
       HStack(spacing: 10) {
@@ -838,11 +815,7 @@ struct NativeMediaServerDetailPage: View {
                 message: message
               )
             } else {
-              subscriptionDraft = NativeSubscribeCreateSeed(
-                name: subscriptionBaseTitle(detail), year: detail.yearText ?? "",
-                mediaType: ext.type, mediaSource: ext.source, mediaID: ext.mediaID,
-                season: ext.type == "电视剧" ? (selectedSeasonNumber ?? detail.seasonNumber ?? 1) : nil,
-                upgrade: libraryComplete == true)
+              Task { await performSaveWatchLater(detail, external: ext) }
             }
           } label: {
             HStack(spacing: 6) {
@@ -880,40 +853,7 @@ struct NativeMediaServerDetailPage: View {
           }
           .buttonStyle(.plain)
           .disabled(isSubscribing)
-          .contextMenu {
-            if subscribedNow {
-              Button {
-                openSubscribeFiles(detail, external: ext)
-              } label: {
-                Label(L10n.text("订阅文件详情"), systemImage: "doc.text.magnifyingglass")
-              }
-            }
-          }
           .accessibilityIdentifier("native-mediaserver-detail-subscribe")
-        }
-
-        if canSearchResources {
-          NavigationLink {
-            resourceSearchDestination(detail)
-          } label: {
-            HStack(spacing: 6) {
-              Image(systemName: "magnifyingglass")
-                .font(.subheadline.weight(.semibold))
-              Text(L10n.text("搜索资源"))
-                .font(.subheadline.weight(.semibold))
-                .lineLimit(1)
-            }
-            .foregroundStyle(.primary)
-            .frame(maxWidth: .infinity)
-            .frame(height: useSingleRow ? 48 : 46)
-            .background {
-              Capsule()
-                .fill(.primary.opacity(colorScheme == .light ? 0.08 : 0.13))
-                .overlay { Capsule().strokeBorder(.primary.opacity(0.20), lineWidth: 0.7) }
-            }
-          }
-          .buttonStyle(.plain)
-          .accessibilityIdentifier("native-mediaserver-detail-search")
         }
 
         if (!hasPlayAction || useSingleRow) && hasOverflowActions {
@@ -939,31 +879,6 @@ struct NativeMediaServerDetailPage: View {
             systemImage: detail.played == true ? "arrow.uturn.backward" : "checkmark.circle")
         }
         .disabled(updatingPlayedItemID != nil)
-      }
-      if let ext = external {
-        NavigationLink {
-          NativeMediaDetailPage(
-            session: session,
-            identity: NativeMediaIdentity(
-              source: ext.source, mediaID: ext.mediaID, type: ext.type)
-          )
-        } label: {
-          Label(L10n.text("查看刮削元数据详情"), systemImage: "info.circle")
-        }
-        if canSubscribe && isCurrentlySubscribed(detail, external: ext) {
-          Button {
-            openSubscribeFiles(detail, external: ext)
-          } label: {
-            Label(L10n.text("订阅文件详情"), systemImage: "doc.text.magnifyingglass")
-          }
-        }
-      }
-      if let url = externalURL {
-        Button {
-          UIApplication.shared.open(url)
-        } label: {
-          Label(L10n.text("在外部媒体服务器打开"), systemImage: "arrow.up.right.square")
-        }
       }
     } label: {
       Image(systemName: "ellipsis")
@@ -2485,15 +2400,8 @@ struct NativeMediaServerDetailPage: View {
   private func subscribeButtonTitle(
     _ detail: MediaServerItemDetailDTO, subscribed: Bool
   ) -> String {
-    if subscribed {
-      if detail.kind == .series, subscribedSeasons.count > 0 {
-        return L10n.format("已订阅 %@ 季", "\(subscribedSeasons.count)")
-      }
-      return L10n.text("已订阅")
-    }
-    if libraryComplete == true { return L10n.text("洗版") }
-    if detail.kind == .season || detail.kind == .episode { return L10n.text("订阅本季") }
-    return L10n.text("订阅")
+    if subscribed { return L10n.text("已保存") }
+    return L10n.text("保存到稍后观看")
   }
 
   private func nextPlayableEpisodeIndex() -> Int? {
@@ -2656,6 +2564,31 @@ struct NativeMediaServerDetailPage: View {
       ),
       fallbackTitle: displayTitle
     )
+  }
+
+  /// Lưu vào Xem sau một chạm, không mở biểu mẫu quy tắc torrent.
+  private func performSaveWatchLater(
+    _ detail: MediaServerItemDetailDTO,
+    external: (source: String, mediaID: String, type: String)
+  ) async {
+    guard canSubscribe else { return }
+    isSubscribing = true
+    defer { isSubscribing = false }
+    do {
+      let season = external.type == "电视剧" ? (selectedSeasonNumber ?? detail.seasonNumber ?? 1) : nil
+      let body = try JSONEncoder().encode(
+        MediaServerWatchLaterPayload(
+          name: subscriptionBaseTitle(detail), type: external.type,
+          year: detail.yearText ?? "", mediaSource: external.source,
+          mediaID: external.mediaID, season: season))
+      let endpoint = try APIEndpoint(path: ["subscribe"], method: .post, body: body, trailingSlash: true)
+      try await session.perform(endpoint, requiring: .init(category: .subscribe))
+      isSubscribed = true
+      if let season { subscribedSeasons.insert(season) }
+      NativePageDataCache.shared.remove("subscriptions|list", session: session)
+    } catch {
+      feedbackMessage = (L10n.text("订阅添加失败，请稍后重试"), true)
+    }
   }
 
   private func performUnsubscribe(_ target: MediaServerCancelSubscribeTarget) async {
@@ -3837,5 +3770,20 @@ struct NativeMediaServerDetailSkeletonView: View {
         }
       }
     }
+  }
+}
+
+/// Dữ liệu lưu Xem sau gửi máy chủ, không kèm thông số torrent.
+private struct MediaServerWatchLaterPayload: Encodable {
+  let name: String
+  let type: String
+  let year: String
+  let mediaSource: String
+  let mediaID: String
+  let season: Int?
+  private enum CodingKeys: String, CodingKey {
+    case name, type, year, season
+    case mediaSource = "media_source"
+    case mediaID = "media_id"
   }
 }
