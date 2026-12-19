@@ -18,10 +18,6 @@ import { SubscribeAirScheduleCache, SubscribeAirSnapshot, SubscribeAirInput } fr
 import { SiteEditor, SiteDraft } from './SiteEditor';
 import { DownloadClient, DownloadTarget, DownloadTaskSettings, DownloadSourcePlan, editableDownload } from './DownloadTaskSettings';
 import { HarmonyPermissionState, parseHarmonyPermissions, harmonyPermissionAllows } from './HarmonyPermissions';
-import { AgentConversationCodec, AgentConversationHistory } from './AgentConversationModel';
-import { AgentHistoryProtocol, AgentHistoryRejected } from './AgentHistoryProtocol';
-import { AgentConversationCallbacks } from './AgentConversationCallbacks';
-import { AgentConversationController } from './AgentConversationController';
 
 import { moviePilotCoreText } from './CoreText';
 /** 创建权限尚未完成校验的状态，兼容脱离 ArkUI 的仓库测试夹具。 */
@@ -219,47 +215,6 @@ export interface MpDashboardStats {
   memoryUsedBytes: number;
   transferCounts: number[];
   scheduleCount: number;
-}
-
-/** 一张插件仪表板卡片的目录项及稳定身份。 */
-export interface MpPluginDashboardMeta {
-  id: string;
-  key: string;
-  name: string;
-}
-
-/** 当前实例返回的可原生渲染仪表板卡片。 */
-export interface MpPluginDashboardData {
-  name: string;
-  title: string;
-  subtitle: string;
-  showBorder: boolean;
-  elements: Object[];
-}
-
-export interface MpCommunityMedal {
-  id: string;
-  title: string;
-  subtitle: string;
-  category: string;
-  tier: number;
-  earned: boolean;
-  earnedDate: string;
-  frontAsset: string;
-  backAsset: string;
-  badgeAsset: string;
-  metricLabel: string;
-  worn?: boolean;
-  criteria?: string;
-  facts?: string[];
-}
-
-export interface MpCommunityState {
-  githubLogin: string;
-  earnedCount: number;
-  totalCount: number;
-  wornMedalId?: string;
-  medals: MpCommunityMedal[];
 }
 
 /** 展开的日历事件；保留订阅归属以复用正确来源的详情入口。 */
@@ -831,47 +786,6 @@ export interface MpWorkflowItem {
   rawJson?: string;
   /** 后端定义版本；旧后端缺少该字段时为 -1，禁止降级成可保存的 0。 */
   definitionRevision?: number;
-}
-
-export interface MpPluginItem {
-  id: string;
-  pluginName: string;
-  /** 后端并行译文字段，仅供展示；pluginName/pluginDesc/pluginLabel 原文保留供匹配与检索。 */
-  pluginNameI18n?: string;
-  pluginDesc: string;
-  pluginDescI18n?: string;
-  pluginLabelI18n?: string;
-  pluginVersion: string;
-  pluginAuthor: string;
-  installed: boolean;
-  state: boolean;
-  hasPage: boolean;
-  iconUrl: string;
-  renderMode: string;
-  repoUrl?: string;
-  sourcePluginId?: string;
-  hasUpdate?: boolean;
-  installCount?: number;
-  addTime?: number;
-  averageRating?: number;
-  ratingCount?: number;
-  pluginLabel?: string;
-  pluginColor?: string;
-}
-
-/** 插件展示名：优先后端并行译文字段，缺失时回退原文。 */
-export function mpPluginDisplayName(item: MpPluginItem): string {
-  return item.pluginNameI18n || item.pluginName || item.id;
-}
-
-/** 插件展示摘要：优先后端并行译文字段，缺失时回退原文。 */
-export function mpPluginDisplayDesc(item: MpPluginItem): string {
-  return item.pluginDescI18n || item.pluginDesc;
-}
-
-/** 插件展示标签原文串：优先后端并行译文字段，缺失时回退原文。 */
-export function mpPluginDisplayLabel(item: MpPluginItem): string {
-  return item.pluginLabelI18n || item.pluginLabel || '';
 }
 
 /** 携带登录代次的用户管理快照，仅供当前实例的编辑器使用。 */
@@ -1718,104 +1632,15 @@ export interface MpManualTransferResult {
   previewItems: MpManualTransferPreviewItem[];
 }
 
-/** 正式命令目录经校验后提供给原生快捷命令列表的展示字段。 */
-export interface MpAgentCommand {
-  command: string;
-  description: string;
-}
-
-/** 正式会话目录的展示投影，服务端会话身份不由数据库主键推断。 */
-export interface MpAgentSessionSummary {
-  sessionId: string;
-  title: string;
-  messageCount: number;
-  updatedAt: string;
-}
-
-export interface MpAgentToolEntry {
-  id: string;
-  name: string;
-  status: string;
-  summary: string;
-  detail: string;
-}
-
-export interface MpAgentAttachment {
-  id: string;
-  ref: string;
-  name: string;
-  kind: string;
-  mimeType: string;
-  url: string;
-  downloadUrl: string;
-  sizeBytes: number;
-  sha256: string;
-}
-
-/** 三端 AI 附件统一上限；客户端超过此值必须在读取完整文件前拒绝。 */
-export const AGENT_ATTACHMENT_MAX_BYTES: number = 32 * 1024 * 1024;
-
 /** 通用布尔执行结果与提示消息。 */
 export interface MpOperationOutcome {
   ok: boolean;
   message: string;
 }
 
-export interface MpAgentChoiceButton {
-  label: string;
-  value: string;
-  callbackData: string;
-}
-
-export interface MpAgentChoiceCard {
-  title: string;
-  prompt: string;
-  buttons: MpAgentChoiceButton[];
-}
-
-export interface MpAgentChatMessage {
-  id: string;
-  role: string;
-  content: string;
-  tools: MpAgentToolEntry[];
-  attachments: MpAgentAttachment[];
-  choices: MpAgentChoiceCard[];
-  timestamp: string;
-}
-
-/** 描述后端提供的插件助手形象与其远程资源信息。 */
-export interface MpAgentPetDeclaration {
-  id: string;
-  pluginId: string;
-  sourcePluginId: string;
-  pluginName: string;
-  key: string;
-  name: string;
-  description: string;
-  mode: string;
-  component: string;
-  apiVersion: number;
-  previewUrl: string;
-  avatarUrl: string;
-  remoteUrl: string;
-  pluginVersion: string;
-  bubbles: string;
-  randomActions: string[];
-}
-
-/** 描述后端 `/api/v1/system/global/user` 返回的 Agent 与 App 资源搜索策略。 */
-export interface MpAgentGlobalPolicy {
-  enabled: boolean;
-  hideEntry: boolean;
-  defaultPetId: string;
+/** 描述后端 `/api/v1/system/global/user` 返回的 App 资源搜索策略。 */
+export interface MpGlobalFeaturePolicy {
   resourceSearchEnable: boolean;
-}
-
-/** 描述当前用户在默认、内置与插件助手间的持久化选择。 */
-export interface MpAgentPetSelection {
-  kind: string; // 'default' | 'builtin' | 'plugin'
-  pluginId: string;
-  key: string;
 }
 
 export interface MpNetworkTestTarget {
@@ -2437,8 +2262,7 @@ export class MoviePilotRepository {
   private multiRatingsCache: Map<string, MpMediaRatingBadge[]> = new Map<string, MpMediaRatingBadge[]>();
   private nativePasskeySessionGeneration: number = 0;
   private loginAttemptGeneration: number = 0;
-  private cachedAgentConversation: AgentConversationController | null = null;
-  private agentForegroundOwners: Set<Object> = new Set<Object>();
+  private foregroundOwners: Set<Object> = new Set<Object>();
   baseUrl: string = '';
   token: string = '';
   userName: string = '';
@@ -2453,43 +2277,18 @@ export class MoviePilotRepository {
     return this.nativePasskeySessionGeneration;
   }
 
-  /** 用既有认证代次标识对话归属，不包含令牌、实例地址或用户资料。 */
-  agentConversationScopeID(): string {
-    return `harmony-agent:${this.nativePasskeySessionGeneration}`;
+  /** 按实际 Ability 实例汇总前台窗口资格，供仪表盘采样门控。 */
+  setApplicationForeground(owner: Object, active: boolean): void {
+    if (active) { this.foregroundOwners.add(owner); }
+    else { this.foregroundOwners.delete(owner); }
+    try { AppStorage.setOrCreate<boolean>(MoviePilotRepository.KEY_DASHBOARD_FOREGROUND, this.foregroundOwners.size > 0); } catch { }
   }
 
-  /** 按实际 Ability 实例汇总前台窗口资格；清理只通知既有控制器，不惰性创建会话。 */
-  setAgentApplicationForeground(owner: Object, active: boolean): void {
-    if (active) { this.agentForegroundOwners.add(owner); }
-    else { this.agentForegroundOwners.delete(owner); }
-    const visible = this.agentForegroundOwners.size > 0;
-    this.cachedAgentConversation?.setApplicationForeground(visible);
-    try { AppStorage.setOrCreate<boolean>(MoviePilotRepository.KEY_DASHBOARD_FOREGROUND, visible); } catch { }
-  }
-
-  /** 同一认证代次复用唯一对话控制器，页面重入不创建第二套可写消息状态。 */
-  getAgentConversationController(): AgentConversationController {
-    const scope = this.agentConversationScopeID();
-    if (this.cachedAgentConversation && this.cachedAgentConversation.scopeID === scope) {
-      return this.cachedAgentConversation;
-    }
-    const previous = this.cachedAgentConversation;
-    this.cachedAgentConversation = null;
-    if (previous) { previous.dispose(); }
-    const controller = new AgentConversationController(this);
-    controller.setApplicationForeground(this.agentForegroundOwners.size > 0);
-    this.cachedAgentConversation = controller;
-    return controller;
-  }
-
-  /** 所有认证代次变更共用释放入口，先撤销旧归属再释放流、回调和订阅。 */
+  /** 所有认证代次变更共用释放入口，切换身份时清空速率与媒体服务器缓存。 */
   private advanceNativeSessionGeneration(): void {
-    const previous = this.cachedAgentConversation;
-    this.cachedAgentConversation = null;
     this.nativePasskeySessionGeneration++;
     this.cachedMediaServers = new Map<string, string>();
     try { AppStorage.setOrCreate<number>(MoviePilotRepository.KEY_DASHBOARD_SESSION, this.nativePasskeySessionGeneration); } catch { }
-    if (previous) { previous.dispose(); }
   }
 
   /** 从不可变 sub 派生存储归属；无法确认账号时不使用共享桶。 */
@@ -2860,17 +2659,6 @@ export class MoviePilotRepository {
    * - 开启 `GLOBAL_IMAGE_CACHE` 时统一走 `/api/v1/system/cache/image?url=...` 复用后端代理与全局文件缓存；
    * - 关闭 `GLOBAL_IMAGE_CACHE` 时，豆瓣/媒体服务器/HTTP 走 `/system/img/0`，Bangumi 代理走 `/system/img/1`，其余公网 HTTPS 直连并在失败时由加载器自动回退 `/system/img/1`。
    */
-  /** 将后端 AI 附件引用补全到真实 `/api/v1` 资源路径，避免把相对引用发到站点根目录。 */
-  private resolveAgentAttachmentUrl(rawPath: string): string {
-    const clean = (rawPath ?? '').trim();
-    if (!clean || !this.baseUrl) { return clean; }
-    if (this.transport.isSameOriginUrl(clean)) { return clean; }
-    if (clean.startsWith('/api/')) { return `${this.baseUrl}${clean}`; }
-    if (clean.startsWith('message/agent/file/')) { return `${this.baseUrl}/api/v1/${clean}`; }
-    if (clean.startsWith('/message/agent/file/')) { return `${this.baseUrl}/api/v1${clean}`; }
-    return this.resolveImageUrl(clean);
-  }
-
   resolveImageUrl(rawPath: string, useCookies: boolean = false): string {
     const clean = (rawPath ?? '').trim();
     if (!clean || clean.toLowerCase() === 'null' || clean.toLowerCase() === 'none') { return ''; }
@@ -2962,24 +2750,6 @@ export class MoviePilotRepository {
       return `${this.baseUrl}/api/v1/system/img/${routeSeg}?imgurl=${encodeURIComponent(resolved)}&cache=false`;
     }
     return '';
-  }
-
-  /** 解析插件图标 URL：兼容绝对地址、`data:image/` 与官方插件仓库相对文件名。 */
-  resolvePluginIconUrl(rawIcon: string): string {
-    const clean = rawIcon.trim();
-    if (!clean || clean.toLowerCase() === 'null' || clean.toLowerCase() === 'none') {
-      return '';
-    }
-    if (clean.startsWith('data:image/') || clean.startsWith('http://') || clean.startsWith('https://') || clean.startsWith('/api/')) {
-      return this.resolveImageUrl(clean);
-    }
-    const stripped = clean.replace(/^\.?\/*/, '');
-    const fileName = stripped.startsWith('plugin_icon/') ? stripped.substring('plugin_icon/'.length) : stripped;
-    if (!fileName || fileName.includes('..')) {
-      return '';
-    }
-    const officialUrl = `https://raw.githubusercontent.com/jxxghp/MoviePilot-Plugins/main/icons/${encodeURIComponent(fileName)}`;
-    return this.resolveImageUrl(officialUrl);
   }
 
   private buildEndpointUrlSafe(segments: string[], query: Record<string, string> = {}, trailingSlash: boolean = false): string {
@@ -3697,7 +3467,7 @@ export class MoviePilotRepository {
       await Promise.all([
         this.get(['media', 'source']).then(() => {}).catch(() => {}),
         this.refreshGlobalImageSettings(),
-        this.fetchGlobalAgentPolicy().then(() => {}).catch(() => {})
+        this.fetchGlobalFeaturePolicy().then(() => {}).catch(() => {})
       ]);
       if (valid() && origin.length > 0) {
         this.imageContextReadyOrigin = origin;
@@ -4951,157 +4721,6 @@ export class MoviePilotRepository {
     stats.scheduleCount = sched.length;
 
     return stats;
-  }
-
-  /** 拉取真实 `/api/v1/github/community` 社区勋章并映射解锁条件、贡献记录与佩戴状态。 */
-  async fetchCommunityMedals(refresh: boolean = false): Promise<MpCommunityState> {
-    const scope = this.accountStorageScope();
-    const resp = await this.get(['github', 'community'], refresh ? { 'refresh': 'true' } : {});
-    const out: MpCommunityState = {
-      githubLogin: this.userName || 'MoviePilot',
-      earnedCount: 0,
-      totalCount: 7,
-      wornMedalId: '',
-      medals: []
-    };
-    if (resp.status !== 200) { return out; }
-    const root = unwrapObject(parseJsonSafe(resp.body));
-    if (!root) { return out; }
-    const userRec = asRec(root['user']);
-    const topLogin = strVal(root, 'login');
-    if (topLogin.length > 0) {
-      out.githubLogin = topLogin;
-    } else if (userRec) {
-      out.githubLogin = strVal(userRec, 'login', out.githubLogin);
-    }
-    const globalWorn = scope.length > 0 ? await NativeHuksStore.shared().loadUsagePreference('mp_worn_medal_v2_' + scope) : '';
-    if (globalWorn.length > 0) {
-      out.wornMedalId = globalWorn;
-    }
-
-    const criteriaDefaults: Record<string, string> = {};
-    criteriaDefaults['code'] = moviePilotCoreText('向 MoviePilot 官方仓库提交并合入核心代码 PR，按累计合并贡献晋升 Tier 1–4。');
-    criteriaDefaults['plugin'] = moviePilotCoreText('开发并维护 MoviePilot 官方或社区高质量插件，按生态影响力晋升 Tier 1–4。');
-    criteriaDefaults['maintainer'] = moviePilotCoreText('长期参与代码评审、版本发布与仓库治理的核心维护成员。');
-    criteriaDefaults['helper'] = moviePilotCoreText('在 GitHub Issues / Discussions 积极协助社区用户排查问题与解答疑问。');
-    criteriaDefaults['security'] = moviePilotCoreText('负责任地报告安全漏洞或加固认证、网络与沙盒边界。');
-    criteriaDefaults['tester'] = moviePilotCoreText('深度参与新版本内测反馈、回归验证与跨平台兼容性测试。');
-    criteriaDefaults['pioneer'] = moviePilotCoreText('早期参与生态共建、文档完善或重要里程碑探索的社区先驱。');
-    criteriaDefaults['creator'] = moviePilotCoreText('MoviePilot 创始与核心架构缔造者荣誉勋章。');
-
-    const rawMedals = asArr(root['medals']);
-    const medals: MpCommunityMedal[] = [];
-    for (let i = 0; i < rawMedals.length; i++) {
-      const m = asRec(rawMedals[i]);
-      if (!m) { continue; }
-      const id = strVal(m, 'key') || strVal(m, 'id') || strVal(m, 'code');
-      if (!id) { continue; }
-      const hasAt = strVal(m, 'at').length > 0 || strVal(m, 'earned_at').length > 0;
-      const basis = strVal(m, 'basis');
-      const earned = m['earned'] !== undefined
-        ? boolVal(m, 'earned', false)
-        : (hasAt || basis === 'reached' || basis === 'recognized');
-      const tier = Math.max(1, Math.min(4, numVal(m, 'tier', 1)));
-      const isTiered = id === 'code' || id === 'plugin';
-      const frontAsset = isTiered ? `${id}-front-t${tier}.webp` : `${id}-front.webp`;
-      const badgeAsset = isTiered ? `${id}-badge-t${tier}.webp` : `${id}-badge.webp`;
-      const backAsset = `${id}-back.webp`;
-      const titleMap: Record<string, string> = {};
-      titleMap['code'] = moviePilotCoreText('核心代码贡献');
-      titleMap['plugin'] = moviePilotCoreText('插件生态构建');
-      titleMap['maintainer'] = moviePilotCoreText('社区维护者');
-      titleMap['helper'] = moviePilotCoreText('热心答疑');
-      titleMap['security'] = moviePilotCoreText('安全守护');
-      titleMap['tester'] = moviePilotCoreText('先锋测试');
-      titleMap['pioneer'] = moviePilotCoreText('社区先驱');
-      titleMap['creator'] = moviePilotCoreText('生态创作者');
-      const title = moviePilotCoreText(strVal(m, 'name') || strVal(m, 'title') || (titleMap[id] ?? id));
-      const sub = moviePilotCoreText(strVal(m, 'description') || strVal(m, 'tier_label') || (isTiered ? `Tier ${tier}` : '荣耀勋章'));
-      const dateStr = strVal(m, 'at') || strVal(m, 'earned_at') || strVal(m, 'date') || '2026-11';
-      const isWorn = earned && globalWorn === id;
-      if (isWorn && (!out.wornMedalId || out.wornMedalId.length === 0)) {
-        out.wornMedalId = id;
-      }
-      const criteria = moviePilotCoreText(strVal(m, 'criteria') || strVal(m, 'rule') || strVal(m, 'condition') || (criteriaDefaults[id] ?? sub));
-      const facts: string[] = [];
-      const rawFactsVal = m['facts'];
-      const rawFactsArr = asArr(rawFactsVal).length > 0 ? asArr(rawFactsVal) : asArr(m['highlights']);
-      for (let f = 0; f < rawFactsArr.length; f++) {
-        const ft = String(rawFactsArr[f] ?? '').trim();
-        if (ft.length > 0 && ft !== '[object Object]') { facts.push(ft); }
-      }
-      const factsRec = asRec(rawFactsVal);
-      if (factsRec) {
-        const repos = asArr(factsRec['repositories']);
-        for (let rIdx = 0; rIdx < repos.length; rIdx++) {
-          const rr = asRec(repos[rIdx]);
-          if (!rr) { continue; }
-          const repoName = strVal(rr, 'repo') || strVal(rr, 'name');
-          const prs = numVal(rr, 'prs', numVal(rr, 'merged_prs', 0));
-          const commits = numVal(rr, 'commits', 0);
-          if (repoName.length > 0) {
-            const parts: string[] = [];
-            if (prs > 0) { parts.push(`${prs} PR`); }
-            if (commits > 0) { parts.push(`${commits} Commit`); }
-            facts.push(parts.length > 0 ? `${repoName} · ${parts.join(' / ')}` : repoName);
-          }
-        }
-        const plugins = asArr(factsRec['plugins']);
-        for (let pIdx = 0; pIdx < plugins.length; pIdx++) {
-          const pr = asRec(plugins[pIdx]);
-          if (!pr) { continue; }
-          const pName = strVal(pr, 'name') || strVal(pr, 'id');
-          const installs = numVal(pr, 'installs', numVal(pr, 'count', 0));
-          if (pName.length > 0) {
-            facts.push(installs > 0 ? moviePilotCoreText('%@ · %@ 次安装', pName, installs) : pName);
-          }
-        }
-      }
-      const prog = strVal(m, 'progress_text') || strVal(m, 'value_text');
-      if (prog.length > 0 && !facts.includes(prog)) { facts.push(moviePilotCoreText('当前进度：%@', prog)); }
-      if (earned && dateStr.length > 0) { facts.push(moviePilotCoreText('解锁时间：%@', dateStr.length >= 10 ? dateStr.substring(0, 10) : dateStr)); }
-      if (isTiered) { facts.push(moviePilotCoreText('当前等级：Tier %@', tier)); }
-
-      medals.push({
-        id: id,
-        title: title,
-        subtitle: sub,
-        category: strVal(m, 'category', 'community'),
-        tier: tier,
-        earned: earned,
-        earnedDate: dateStr.length >= 10 ? dateStr.substring(0, 10) : dateStr,
-        frontAsset: frontAsset,
-        backAsset: backAsset,
-        badgeAsset: badgeAsset,
-        metricLabel: prog || (isTiered ? `T${tier}` : moviePilotCoreText(earned ? '已获得' : '待解锁')),
-        worn: isWorn,
-        criteria: criteria,
-        facts: facts
-      });
-      if (earned) { out.earnedCount++; }
-    }
-    out.totalCount = medals.length > 0 ? medals.length : 7;
-    out.medals = medals;
-    return out;
-  }
-
-  /** 按实例和本地账号隔离偏好，不调用不存在的服务端佩戴接口。 */
-  async wearCommunityMedal(medalId: string): Promise<boolean> {
-    if (this.token.length === 0 || this.userName.length === 0) { return false; }
-    const scope = this.accountStorageScope();
-    if (scope.length === 0) { return false; }
-    const state = await this.fetchCommunityMedals();
-    if (scope !== this.accountStorageScope()) { return false; }
-    if (medalId.length > 0 && !state.medals.some((medal: MpCommunityMedal) => medal.id === medalId && medal.earned)) {
-      return false;
-    }
-    await NativeHuksStore.shared().saveUsagePreference('mp_worn_medal_v2_' + scope, medalId);
-    return true;
-  }
-
-  /** 当前真实后端通过 refresh 查询参数强制同步社区资料。 */
-  async refreshCommunityMedals(): Promise<MpCommunityState> {
-    return this.fetchCommunityMedals(true);
   }
 
   /** 保留订阅进度原始事实，缺省完成数继续由 total-lack 计算。 */
@@ -6557,315 +6176,6 @@ export class MoviePilotRepository {
   async forkWorkflow(share: MpWorkflowShareItem): Promise<boolean> {
     const payload = share.rawJson.length > 2 ? share.rawJson : JSON.stringify({ id: share.id, name: share.name });
     const resp = await this.postJson(['workflow', 'fork'], payload);
-    return resp.status >= 200 && resp.status < 300;
-  }
-
-  async fetchPlugins(state: string = 'installed'): Promise<MpPluginItem[]> {
-    const res = await this.fetchPluginsOrNull(state);
-    return res ?? [];
-  }
-
-  /** 查询插件列表；网络错误或非 200 时返回 `null`，避免调用方把拉取失败当作空市场覆盖更新状态。 */
-  async fetchPluginsOrNull(state: string = 'installed'): Promise<MpPluginItem[] | null> {
-    const q: Record<string, string> = {};
-    q['state'] = state;
-    const remotesPromise: Promise<Set<string>> = state === 'installed'
-      ? this.get(['plugin', 'remotes'], { 'token': 'moviepilot' })
-        .then((remResp) => {
-          const ids = new Set<string>();
-          if (remResp.status === 200) {
-            const remArr = unwrapArray(parseJsonSafe(remResp.body));
-            for (let j = 0; j < remArr.length; j++) {
-              const remRec = asRec(remArr[j]);
-              if (!remRec) { continue; }
-              const rid = strVal(remRec, 'id').toLowerCase();
-              const rsrc = strVal(remRec, 'source_plugin_id').toLowerCase();
-              if (rid.length > 0) { ids.add(rid); }
-              if (rsrc.length > 0) { ids.add(rsrc); }
-            }
-          }
-          return ids;
-        })
-        .catch(() => new Set<string>())
-      : Promise.resolve(new Set<string>());
-    // 已安装与市场页统一拉取安装量统计与评分快照，对齐 Web `PluginCardListView.vue`。
-    const statsPromise: Promise<Map<string, number>> = this.get(['plugin', 'statistic'])
-      .then((stResp) => {
-        const counts = new Map<string, number>();
-        if (stResp.status === 200) {
-          const stObj = unwrapObject(parseJsonSafe(stResp.body));
-          if (stObj) {
-            const keys = Object.keys(stObj);
-            for (let j = 0; j < keys.length; j++) {
-              const k = keys[j];
-              const cnt = numVal(stObj, k, 0);
-              if (cnt > 0) { counts.set(k.toLowerCase(), Math.round(cnt)); }
-            }
-          }
-        }
-        return counts;
-      })
-      .catch(() => new Map<string, number>());
-    const ratingsPromise: Promise<Map<string, [number, number]>> = this.get(['plugin', 'rating'])
-      .then((rtResp) => {
-        const avgMap = new Map<string, [number, number]>();
-        if (rtResp.status === 200) {
-          const rtObj = unwrapObject(parseJsonSafe(rtResp.body));
-          if (rtObj) {
-            const keys = Object.keys(rtObj);
-            for (let j = 0; j < keys.length; j++) {
-              const k = keys[j];
-              const entry = asRec(rtObj[k]);
-              if (entry) {
-                const avg = numVal(entry, 'average_rating', 0);
-                const rCnt = Math.round(numVal(entry, 'rating_count', 0));
-                if (avg > 0 || rCnt > 0) { avgMap.set(k.toLowerCase(), [avg, rCnt]); }
-              }
-            }
-          }
-        }
-        return avgMap;
-      })
-      .catch(() => new Map<string, [number, number]>());
-
-    const resp = await this.get(['plugin'], q, true);
-    const remoteVueIds = await remotesPromise;
-    const statsMap = await statsPromise;
-    const ratingsMap = await ratingsPromise;
-    if (resp.status !== 200) { return null; }
-    const arr = unwrapArray(parseJsonSafe(resp.body));
-    const out: MpPluginItem[] = [];
-    for (let i = 0; i < arr.length; i++) {
-      const r = asRec(arr[i]);
-      if (!r) { continue; }
-      const pid = strVal(r, 'id');
-      if (!pid) { continue; }
-      const lowerId = pid.toLowerCase();
-      const candidateSrc = strVal(r, 'source_plugin_id').trim();
-      const rawSrcId = (candidateSrc.length > 0 && candidateSrc.toLowerCase() !== 'none' && candidateSrc.toLowerCase() !== 'null')
-        ? candidateSrc
-        : '';
-      const srcId = rawSrcId.toLowerCase();
-      const rawMode = strVal(r, 'render_mode', 'vuetify');
-      const resolvedMode = (rawMode.toLowerCase() === 'vue'
-        || remoteVueIds.has(lowerId)
-        || (srcId.length > 0 && remoteVueIds.has(srcId)))
-        ? 'vue'
-        : rawMode;
-      const rawInstalls = Math.round(numVal(r, 'install_count', 0));
-      const statInstalls = Math.max(statsMap.get(lowerId) ?? 0, srcId.length > 0 ? (statsMap.get(srcId) ?? 0) : 0);
-      const rawRating = numVal(r, 'average_rating', 0);
-      const rawRatingCount = Math.round(numVal(r, 'rating_count', 0));
-      const ratingPair = ratingsMap.get(lowerId) ?? (srcId.length > 0 ? ratingsMap.get(srcId) : undefined);
-      const mergedRating = rawRating > 0 ? rawRating : (ratingPair ? ratingPair[0] : 0);
-      const mergedRatingCount = Math.max(rawRatingCount, ratingPair ? ratingPair[1] : 0);
-      out.push({
-        id: pid,
-        pluginName: strVal(r, 'plugin_name') || pid,
-        pluginNameI18n: strVal(r, 'plugin_name_i18n'),
-        pluginDesc: strVal(r, 'plugin_desc'),
-        pluginDescI18n: strVal(r, 'plugin_desc_i18n'),
-        pluginLabelI18n: strVal(r, 'plugin_label_i18n'),
-        pluginVersion: strVal(r, 'plugin_version'),
-        pluginAuthor: strVal(r, 'plugin_author'),
-        installed: boolVal(r, 'installed', state === 'installed'),
-        state: boolVal(r, 'state', false),
-        hasPage: boolVal(r, 'has_page', false),
-        iconUrl: this.resolvePluginIconUrl(strVal(r, 'plugin_icon')),
-        renderMode: resolvedMode,
-        repoUrl: strVal(r, 'repo_url'),
-        sourcePluginId: rawSrcId,
-        hasUpdate: boolVal(r, 'has_update', false),
-        installCount: Math.max(rawInstalls, statInstalls),
-        addTime: Math.round(numVal(r, 'add_time', 0)),
-        averageRating: mergedRating,
-        ratingCount: mergedRatingCount,
-        pluginLabel: strVal(r, 'plugin_label'),
-        pluginColor: strVal(r, 'plugin_color')
-      });
-    }
-    return out;
-  }
-
-  /** 从插件市场安装或更新/重装插件（`GET /api/v1/plugin/install/{pluginId}`）。 */
-  async installPlugin(pluginId: string, repoUrl: string = '', force: boolean = false): Promise<boolean> {
-    const q: Record<string, string> = {};
-    if (repoUrl.length > 0) { q['repo_url'] = repoUrl; }
-    q['force'] = force ? 'true' : 'false';
-    const resp = await this.get(['plugin', 'install', pluginId], q);
-    return resp.status >= 200 && resp.status < 300;
-  }
-
-  /** 卸载已安装插件（`DELETE /api/v1/plugin/{pluginId}`）。 */
-  async uninstallPlugin(pluginId: string): Promise<boolean> {
-    const resp = await this.deleteReq(['plugin', pluginId]);
-    return resp.status >= 200 && resp.status < 300;
-  }
-
-  /** 重置插件配置与状态（`GET /api/v1/plugin/reset/{pluginId}`）。 */
-  async resetPlugin(pluginId: string): Promise<boolean> {
-    const resp = await this.get(['plugin', 'reset', pluginId]);
-    return resp.status >= 200 && resp.status < 300;
-  }
-
-  /** 重新加载插件运行时（`POST /api/v1/plugin/reload/{pluginId}`）。 */
-  async reloadPlugin(pluginId: string): Promise<MpOperationOutcome> {
-    const resp = await this.postJson(['plugin', 'reload', pluginId], '{}');
-    const rec = asRec(parseJsonSafe(resp.body));
-    const ok = rec && rec['success'] !== undefined
-      ? boolVal(rec, 'success', false)
-      : (resp.status >= 200 && resp.status < 300);
-    const msg = strVal(rec, 'message') || (ok ? moviePilotCoreText('插件已重新加载') : moviePilotCoreText('重新加载插件失败，请查看插件日志'));
-    return { ok: ok, message: msg };
-  }
-
-  /** 读取有限插件日志快照；正数 length 会开启持续 SSE，使用 -1 后在本地截取最新行。 */
-  async fetchPluginLogs(pluginId: string, length: number = 200): Promise<string[]> {
-    const cleanId = (pluginId ?? '').trim().toLowerCase();
-    if (!cleanId || cleanId.includes('..') || cleanId.includes('/')) {
-      return [];
-    }
-    const q: Record<string, string> = {};
-    q['length'] = '-1';
-    q['logfile'] = `plugins/${cleanId}.log`;
-    const resp = await this.get(['system', 'logging'], q);
-    if (resp.status < 200 || resp.status >= 300) {
-      return [];
-    }
-    const raw = (resp.body ?? '').trim();
-    if (!raw) {
-      return [];
-    }
-    let textContent = raw;
-    const parsed = parseJsonSafe(raw);
-    if (typeof parsed === 'string') {
-      textContent = parsed;
-    } else {
-      const rec = asRec(parsed);
-      if (rec && typeof rec['data'] === 'string') {
-        textContent = rec['data'] as string;
-      }
-    }
-    return textContent
-      .split(/\r?\n/)
-      .map((ln: string) => ln.trimEnd())
-      .filter((ln: string) => ln.trim().length > 0)
-      .slice(0, Math.max(20, Math.min(500, Math.trunc(length))));
-  }
-
-  /** 从海报卡片快捷订阅影视/音乐条目（`POST /api/v1/subscribe/`），并返回新建订阅 ID。 */
-  async quickSubscribeMediaWithId(item: MpMediaItem): Promise<MpSubscribeMutationResult> {
-    const ident = this.resolveCanonicalMediaIdentity(item);
-    const mtype = normalizeMediaTypeForV3(item.type);
-    const payload: Record<string, Object> = {};
-    payload['name'] = item.title;
-    payload['type'] = mtype;
-    if (item.year.trim().length > 0) {
-      payload['year'] = item.year.trim();
-    }
-    if (ident.mediaSource.length > 0 && ident.rawMediaId.length > 0) {
-      payload['media_source'] = ident.mediaSource;
-      payload['media_id'] = ident.rawMediaId;
-      if (ident.mediaSource === 'themoviedb') {
-        const numId = Number(ident.rawMediaId);
-        if (Number.isFinite(numId) && numId > 0) {
-          payload['tmdbid'] = Math.trunc(numId);
-        }
-      } else if (ident.mediaSource === 'douban' || ident.mediaSource === 'doubanmusic') {
-        payload['doubanid'] = ident.rawMediaId;
-      }
-    }
-    if (mtype === '电视剧') {
-      payload['season'] = 1;
-    }
-    const resp = await this.postJson(['subscribe'], JSON.stringify(payload), true);
-    const rec = asRec(parseJsonSafe(resp.body));
-    const ok = this.settingsWriteSucceeded(resp);
-    const dataRec = rec ? asRec(rec['data']) : null;
-    const subId = ok ? numVal(dataRec, 'id', 0) : 0;
-    if (ok) {
-      this.invalidateSubscriptionsCache();
-    }
-    const msg = strVal(rec, 'message') || (ok ? moviePilotCoreText('已添加订阅「%@」', item.title) : moviePilotCoreText('添加订阅失败（HTTP %@）', resp.status));
-    return { ok: ok, message: msg, id: subId };
-  }
-
-  /** 从海报卡片快捷订阅影视/音乐条目（`POST /api/v1/subscribe/`）。 */
-  async quickSubscribeMedia(item: MpMediaItem): Promise<MpOperationOutcome> {
-    const res = await this.quickSubscribeMediaWithId(item);
-    return { ok: res.ok, message: res.message };
-  }
-
-  /** 在当前管理员会话中读取插件仪表板目录，区分空目录与暂时失败。 */
-  async fetchPluginDashboardMetadata(owner: number): Promise<MpPluginDashboardMeta[] | null> {
-    if (!this.canConfigureSystem(owner)) { return []; }
-    const reply = await this.get(['plugin', 'dashboard', 'meta'], {}, false, undefined, 10000);
-    if (!this.canConfigureSystem(owner) || reply.status === 401 || reply.status === 403) { return []; }
-    const parsed = parseJsonSafe(reply.body);
-    if (reply.status !== 200 || asRec(parsed)?.['success'] === false || !hasArrayPayload(parsed)) { return null; }
-
-    const cards: MpPluginDashboardMeta[] = [];
-    const seen = new Set<string>();
-    for (const value of unwrapArray(parsed)) {
-      const row = asRec(value);
-      const id = typeof row?.['id'] === 'string' ? row['id'] as string : '';
-      const rawKey = row?.['key'];
-      const key = typeof rawKey === 'string' ? rawKey : '';
-      if (!id || !this.validPluginDashboardSegment(id) || !this.validPluginDashboardSegment(key) ||
-        (rawKey !== undefined && rawKey !== null && typeof rawKey !== 'string')) { continue; }
-      const identity = JSON.stringify([id, key]);
-      if (seen.has(identity)) { continue; }
-      seen.add(identity);
-      cards.push({ id: id, key: key, name: strVal(row, 'name_i18n') || strVal(row, 'name') || id });
-    }
-    return cards;
-  }
-
-  /** 读取插件卡片，兼容直接数据和 V3 信封，按目录身份验证收到的内容。 */
-  async fetchPluginDashboardCard(owner: number, meta: MpPluginDashboardMeta): Promise<MpPluginDashboardData | null> {
-    if (!this.canConfigureSystem(owner) || !meta.id || !this.validPluginDashboardSegment(meta.id) ||
-      !this.validPluginDashboardSegment(meta.key)) { return null; }
-    const path = ['plugin', 'dashboard', meta.id];
-    if (meta.key) { path.push(meta.key); }
-    const reply = await this.get(path, {}, false, undefined, 10000);
-    if (!this.canConfigureSystem(owner) || reply.status === 401 || reply.status === 403 || reply.status === 404) { return null; }
-    if (reply.status !== 200) { throw new Error(moviePilotCoreText('插件组件读取失败')); }
-    const parsed = parseJsonSafe(reply.body);
-    if (asRec(parsed)?.['success'] === false) { throw new Error(moviePilotCoreText('插件组件读取失败')); }
-    const data = unwrapObject(parsed);
-    if (!data || strVal(data, 'id', meta.id) !== meta.id || strVal(data, 'key') !== meta.key) { return null; }
-    const mode = strVal(data, 'render_mode').trim().toLowerCase();
-    if (mode && mode !== 'vuetify') { return null; }
-    const elements = asArr(data['elements']);
-    if (elements.length === 0) { return null; }
-    const attrs = asRec(data['attrs']);
-    return {
-      name: strVal(data, 'name_i18n').trim() || strVal(data, 'name').trim() || meta.name,
-      title: strVal(attrs, 'title_i18n').trim() || strVal(attrs, 'title').trim(),
-      subtitle: strVal(attrs, 'subtitle_i18n').trim() || strVal(attrs, 'subtitle').trim(),
-      showBorder: boolVal(attrs, 'border', true),
-      elements: elements
-    };
-  }
-
-  /** 验证插件 ID 和卡片键只占 API URL 的一个路径段。 */
-  private validPluginDashboardSegment(value: string): boolean {
-    return value.length <= 160 && value !== '.' && value !== '..' && !/[\/\\%?#\u0000-\u001f\u007f]/.test(value);
-  }
-
-  /** 读取插件的原生或 Vue 配置文档。 */
-  async fetchPluginFormJson(pluginId: string): Promise<string> {
-    const resp = await this.get(['plugin', 'form', pluginId]);
-    return resp.status === 200 ? resp.body : '{}';
-  }
-
-  async fetchPluginPageJson(pluginId: string): Promise<string> {
-    const resp = await this.get(['plugin', 'page', pluginId]);
-    return resp.status === 200 ? resp.body : '{}';
-  }
-
-  async savePluginFormModel(pluginId: string, fullModelJson: string): Promise<boolean> {
-    const resp = await this.putJson(['plugin', pluginId], fullModelJson);
     return resp.status >= 200 && resp.status < 300;
   }
 
@@ -10301,356 +9611,8 @@ export class MoviePilotRepository {
     return { success: ok, message: msg, previewItems: previewItems };
   }
 
-  /** 严格读取正式命令目录，HTTP、业务或格式失败不能伪装成成功空列表。 */
-  async fetchAgentCommands(): Promise<MpAgentCommand[]> {
-    const resp = await this.get(['message', 'agent', 'commands']);
-    const rows = this.agentDirectoryRows(resp, moviePilotCoreText('命令目录'));
-    const out: MpAgentCommand[] = [];
-    for (let i = 0; i < rows.length; i++) {
-      const row = rows[i];
-      const command = this.agentDirectoryText(row, 'command', true) as string;
-      const description = this.agentDirectoryText(row, 'description') ?? '';
-      this.agentDirectoryText(row, 'category');
-      this.agentDirectoryText(row, 'type');
-      const pluginID = row['pid'];
-      if (pluginID !== undefined && pluginID !== null && typeof pluginID !== 'string' &&
-        (typeof pluginID !== 'number' || !Number.isInteger(pluginID))) {
-        throw new Error(moviePilotCoreText('Agent 命令目录的 pid 格式错误'));
-      }
-      out.push({ command: command.startsWith('/') ? command : `/${command}`, description: description });
-    }
-    return out;
-  }
-
-  /** 严格读取指定页历史目录，保留合法可空元信息，并拒绝旧认证响应。 */
-  async fetchAgentSessions(page: number = 1, count: number = 30): Promise<MpAgentSessionSummary[]> {
-    const generation = this.nativePasskeySessionGeneration;
-    const query: Record<string, string> = {};
-    query['page'] = String(page);
-    query['count'] = String(count);
-    const resp = await this.get(['message', 'agent', 'sessions'], query);
-    if (generation !== this.nativePasskeySessionGeneration) { throw new Error('session_changed'); }
-    const rows = this.agentDirectoryRows(resp, moviePilotCoreText('会话目录'));
-    const out: MpAgentSessionSummary[] = [];
-    const optionalTextFields: string[] = ['client_session_id', 'channel', 'source', 'user_id',
-      'username', 'original_chat_id', 'created_at'];
-    for (let i = 0; i < rows.length; i++) {
-      const row = rows[i];
-      const sessionID = this.agentDirectoryText(row, 'session_id', true) as string;
-      const title = this.agentDirectoryText(row, 'title', false, true);
-      const updatedAt = this.agentDirectoryText(row, 'updated_at', false, true);
-      this.agentDirectoryInteger(row, 'id', true);
-      const messageCount = this.agentDirectoryInteger(row, 'message_count') ?? 0;
-      for (let field = 0; field < optionalTextFields.length; field++) {
-        this.agentDirectoryText(row, optionalTextFields[field], false, true);
-      }
-      out.push({ sessionId: sessionID, title: title || moviePilotCoreText('新对话'), messageCount: messageCount, updatedAt: updatedAt ?? '' });
-    }
-    return out;
-  }
-
-  /** 目录只接受正式成功信封中的数组；坏条目原子拒绝，不影响其他业务的兼容解包器。 */
-  private agentDirectoryRows(response: NativeHttpResponse, label: string): Record<string, Object>[] {
-    const envelope = this.agentResponseEnvelope(response);
-    if (envelope['success'] !== true) {
-      throw new Error((envelope['message'] as string) || moviePilotCoreText('%@读取失败', label));
-    }
-    const data = envelope['data'];
-    if (!Array.isArray(data)) { throw new Error(moviePilotCoreText('Agent %@需要数组', label)); }
-    return (data as Object[]).map((item: Object): Record<string, Object> => AgentConversationCodec.object(item));
-  }
-
-  /** 已知文本字段不做类型转换；合法缺省和可空元信息仍允许，未来元信息不影响展示投影。 */
-  private agentDirectoryText(row: Record<string, Object>, key: string, required: boolean = false,
-    nullable: boolean = false): string | undefined {
-    const value = row[key];
-    if (value === undefined && !required) { return undefined; }
-    if (value === null && nullable) { return undefined; }
-    if (typeof value !== 'string' || (required && value.trim().length === 0)) {
-      throw new Error(moviePilotCoreText('Agent 目录的 %@ 格式错误', key));
-    }
-    return value as string;
-  }
-
-  /** 整数字段不接受数字字符串、小数或非法null，避免静默归零及四舍五入。 */
-  private agentDirectoryInteger(row: Record<string, Object>, key: string, nullable: boolean = false): number | undefined {
-    const value = row[key];
-    if (value === undefined || (value === null && nullable)) { return undefined; }
-    if (typeof value !== 'number' || !Number.isInteger(value)) {
-      throw new Error(moviePilotCoreText('Agent 目录的 %@ 格式错误', key));
-    }
-    return value as number;
-  }
-
-  /** 缺少能力接口的服务继续使用旧协议，其余失败不允许降级发送。 */
-  async supportsAgentHistory(): Promise<boolean> {
-    const response = await this.get(['message', 'agent', 'history-capabilities']);
-    if (response.status === 404) return false;
-    AgentHistoryProtocol.checkVersionTokens(response.body);
-    const envelope = this.agentResponseEnvelope(response);
-    if (envelope['success'] !== true) throw new Error(moviePilotCoreText('无法读取会话能力'));
-    return AgentHistoryProtocol.supports(envelope['data']);
-  }
-
-  /** JSON 请求需要服务端明确确认版本，头名称不区分大小写。 */
-  private verifyAgentHistory(response: NativeHttpResponse): void {
-    const headers: Record<string, string> = response.headers ?? {};
-    const keys = Object.keys(headers).filter((key: string): boolean => key.toLowerCase() === 'x-moviepilot-agent-history');
-    if (keys.length !== 1 || headers[keys[0]] !== '2') throw new Error(moviePilotCoreText('服务未确认会话版本'));
-    AgentHistoryProtocol.checkVersionTokens(response.body);
-  }
-
-  /** 新会话首发前才显式准备，已有会话只查询同名重复参数，不重建缺失行。 */
-  async readAgentHistory(id: string, ids: string[], prepare: boolean = false): Promise<AgentConversationHistory> {
-    AgentHistoryProtocol.checkQuery(ids);
-    if (!id.trim() || (prepare && ids.length > 0)) throw new Error(moviePilotCoreText('会话查询无效'));
-    const headers: Record<string, string> = { 'X-MoviePilot-Agent-History': '2' };
-    const payload: Record<string, string> = { 'session_id': id };
-    const response = prepare ? await this.postJson(['message', 'agent', 'sessions', 'prepare'], JSON.stringify(payload), false, headers) :
-      await this.getMultiQuery(['message', 'agent', 'sessions', id], ids.map((key: string): string[] => ['client_turn_id', key]), false, headers);
-    AgentHistoryRejected.check(response.status);
-    this.verifyAgentHistory(response);
-    const envelope = this.agentResponseEnvelope(response);
-    if (envelope['success'] !== true) throw new Error(moviePilotCoreText('无法读取会话记录'));
-    return AgentConversationCodec.history(envelope['data'], ids);
-  }
-
-  /** 严格读取正式详情信封及完整规范历史，失败不能伪装成合法空消息。 */
-  async fetchAgentSessionDetail(sessionId: string): Promise<AgentConversationHistory> {
-    const resp = await this.get(['message', 'agent', 'sessions', sessionId]);
-    AgentHistoryRejected.check(resp.status);
-    const envelope = this.agentResponseEnvelope(resp);
-    if (envelope['success'] !== true) {
-      throw new Error((envelope['message'] as string) || moviePilotCoreText('读取会话记录失败'));
-    }
-    return AgentConversationCodec.history(envelope['data']);
-  }
-
-  /** 显式删除指定服务端会话，同时校验 HTTP 与正式业务信封结果。 */
-  async deleteAgentSession(sessionId: string): Promise<boolean> {
-    const resp = await this.deleteReq(['message', 'agent', 'sessions', sessionId]);
-    const envelope = this.agentResponseEnvelope(resp);
-    return envelope['success'] as boolean;
-  }
-
-  /** 返回服务端是否实际停止活动任务；合法 stopped=false 表示当前没有活动任务。 */
-  async stopAgentSession(sessionId: string): Promise<boolean> {
-    const resp = await this.postJson(['message', 'agent', 'sessions', sessionId, 'stop'], '{}');
-    const envelope = this.agentResponseEnvelope(resp);
-    if (envelope['success'] !== true) {
-      throw new Error((envelope['message'] as string) || moviePilotCoreText('停止会话任务失败'));
-    }
-    const data = AgentConversationCodec.object(envelope['data']);
-    if (Object.keys(data).some((key: string): boolean => key !== 'stopped') || typeof data['stopped'] !== 'boolean') {
-      throw new Error(moviePilotCoreText('停止会话任务回执格式错误'));
-    }
-    return data['stopped'] as boolean;
-  }
-
-  /** 仅供显式保存展示快照使用，规范控制器不会在开始或结束流时自动整段回写。 */
-  async saveAgentSessionDisplay(sessionId: string, payloadJson: string): Promise<boolean> {
-    const resp = await this.putJson(['message', 'agent', 'sessions', sessionId, 'display'], payloadJson);
-    return resp.status >= 200 && resp.status < 300;
-  }
-
-  /** 上传完整 AI 附件；调用方须先完成文件元数据检查，服务端回执大小必须与本地一致。 */
-  async uploadAgentAttachment(bytes: Uint8Array, fileName: string, mimeType: string, sessionId: string = ''): Promise<MpAgentAttachment | null> {
-    if (bytes.length <= 0 || bytes.length > AGENT_ATTACHMENT_MAX_BYTES) { return null; }
-    const url = RustCoreBridge.buildV3EndpointUrl(this.baseUrl, ['message', 'agent', 'upload']);
-    const formFields: Record<string, string> = {};
-    if (sessionId.trim().length > 0) { formFields['session_id'] = sessionId; }
-    const resp = await this.transport.uploadMultipart(url, this.token, 'file', fileName, mimeType, bytes, formFields);
-    if (resp.status < 200 || resp.status >= 300) { return null; }
-    const r = unwrapObject(parseJsonSafe(resp.body));
-    if (!r) { return null; }
-    const serverSize = Math.round(numVal(r, 'size', 0));
-    if (serverSize !== bytes.length) { return null; }
-    const kind = mimeType.startsWith('image/') ? 'image' : (mimeType.startsWith('audio/') ? 'audio' : 'file');
-    const rawUrl = strVal(r, 'url') || strVal(r, 'path') || strVal(r, 'ref');
-    const rawDownloadUrl = strVal(r, 'download_url') || rawUrl;
-    return {
-      id: strVal(r, 'id') || strVal(r, 'file_id', `up_${Date.now()}`),
-      ref: strVal(r, 'ref') || rawUrl,
-      name: strVal(r, 'name') || strVal(r, 'filename', fileName),
-      kind: kind,
-      mimeType: mimeType,
-      url: this.resolveAgentAttachmentUrl(rawUrl),
-      downloadUrl: this.resolveAgentAttachmentUrl(rawDownloadUrl),
-      sizeBytes: serverSize,
-      sha256: strVal(r, 'sha256')
-    };
-  }
-
-  /** 使用当前会话凭据完整取回 AI 附件；超过合同上限或短读均返回空值。 */
-  async fetchAgentAttachmentBytes(attachment: MpAgentAttachment, declaredSize: number | null = attachment.sizeBytes):
-    Promise<ArrayBuffer | null> {
-    const scope = this.agentConversationScopeID();
-    const raw = (attachment.downloadUrl || attachment.url || attachment.ref).trim();
-    const route = '/api/v1/message/agent/file/';
-    const candidate = raw.startsWith('api/v1/') ? this.baseUrl + '/' + raw : this.resolveAgentAttachmentUrl(raw);
-    const filePrefix = this.baseUrl + route;
-    const fileID = candidate.startsWith(filePrefix) ? candidate.slice(filePrefix.length) : '';
-    if (!/^[a-zA-Z0-9_-]+$/.test(fileID) || !this.transport.isSameOriginUrl(candidate) ||
-      (declaredSize !== null && (declaredSize <= 0 || declaredSize > AGENT_ATTACHMENT_MAX_BYTES))) { return null; }
-    // 资源接口只消费 Cookie。刷新过期的资源 Cookie 时由普通 API 负责处理主会话状态。
-    let data = await this.transport.fetchBytesBounded(candidate, '', AGENT_ATTACHMENT_MAX_BYTES, 60000);
-    if (!data && scope === this.agentConversationScopeID()) {
-      const refreshed = await this.get(['media', 'source']);
-      if (scope !== this.agentConversationScopeID() || refreshed.status !== 200) { return null; }
-      data = await this.transport.fetchBytesBounded(candidate, '', AGENT_ATTACHMENT_MAX_BYTES, 60000);
-    }
-    if (!data || data.byteLength === 0 || data.byteLength > AGENT_ATTACHMENT_MAX_BYTES ||
-      (declaredSize !== null && data.byteLength !== declaredSize)) { return null; }
-    const expected = attachment.sha256.trim().toLowerCase();
-    if (expected.length > 0) {
-      try {
-        const digest = cryptoFramework.createMd('SHA256');
-        await digest.update({ data: new Uint8Array(data) });
-        const result = await digest.digest();
-        const actual = Array.from(result.data).map((b: number) => b.toString(16).padStart(2, '0')).join('');
-        if (actual !== expected) { return null; }
-      } catch { return null; }
-    }
-    return scope === this.agentConversationScopeID() ? data : null;
-  }
-
-  /** 返回完整且严格预检的选择信封，业务失败由规范回调事务展示且不触发续流。 */
-  async triggerAgentCallback(payloadJson: string, versioned: boolean = false): Promise<Object> {
-    const headers: Record<string, string> = {};
-    if (versioned) headers['X-MoviePilot-Agent-History'] = '2';
-    const resp = await this.postJson(['message', 'agent', 'callback'], payloadJson, false, headers);
-    if (versioned) this.verifyAgentHistory(resp);
-    const envelope = this.agentResponseEnvelope(resp);
-    if (!versioned) AgentConversationCallbacks.decodeEnvelope(envelope);
-    return envelope;
-  }
-
-  /** 正式 Agent HTTP 接口只接受明确的业务信封，不把坏 JSON、数组或裸详情宽松解包。 */
-  private agentResponseEnvelope(response: NativeHttpResponse): Record<string, Object> {
-    if (response.status < 200 || response.status >= 300) {
-      throw new Error(moviePilotCoreText('Agent 请求失败（HTTP %@）', response.status));
-    }
-    let raw: Object;
-    try { raw = JSON.parse(response.body) as Object; } catch { throw new Error(moviePilotCoreText('Agent 回执不是有效 JSON')); }
-    const envelope = AgentConversationCodec.object(raw);
-    const keys = Object.keys(envelope);
-    if (keys.some((key: string): boolean => !['success', 'message', 'data'].includes(key)) ||
-      typeof envelope['success'] !== 'boolean' || typeof envelope['message'] !== 'string' || !keys.includes('data')) {
-      throw new Error(moviePilotCoreText('Agent 回执业务信封格式错误'));
-    }
-    if (envelope['success'] === false && envelope['data'] !== null) {
-      throw new Error(moviePilotCoreText('Agent 失败回执不能包含成功数据'));
-    }
-    return envelope;
-  }
-
-  /** 兼容现有页面调用，完整请求句柄由 startAgentChatPayload 提供。 */
-  async streamAgentChatPayload(payloadJson: string, onEvent: (ev: SseEventChunk) => void): Promise<number> {
-    return this.startAgentChatPayload(payloadJson, onEvent).completion;
-  }
-
-  /** 发起可显式取消的 Agent POST 流，业务归约由调用方消费保真事件完成。 */
-  startAgentChatPayload(payloadJson: string, onEvent: (ev: SseEventChunk) => void, versioned: boolean = false): NativeSsePostRequest {
-    const headers: Record<string, string> = { 'X-MoviePilot-Agent-Interaction': '1' };
-    if (versioned) headers['X-MoviePilot-Agent-History'] = '2';
-    const url = RustCoreBridge.buildV3EndpointUrl(this.baseUrl, ['message', 'agent', 'stream']);
-    return this.transport.startSsePost(
-      url,
-      this.token,
-      payloadJson,
-      headers,
-      onEvent
-    );
-  }
-
-  /** 拉取全部已启用插件声明的 Agent 助手形象（`GET /api/v1/plugin/agent_pets`）。 */
-  async fetchAgentPets(): Promise<MpAgentPetDeclaration[]> {
-    const resp = await this.get(['plugin', 'agent_pets']);
-    if (resp.status < 200 || resp.status >= 300) {
-      return [];
-    }
-    const items = unwrapArray(parseJsonSafe(resp.body));
-    const out: MpAgentPetDeclaration[] = [];
-    for (let i = 0; i < items.length; i++) {
-      const rec = items[i] as Record<string, Object>;
-      if (!rec) { continue; }
-      const pid = strVal(rec, 'plugin_id');
-      const key = strVal(rec, 'key');
-      const mode = strVal(rec, 'mode');
-      const apiVer = numVal(rec, 'api_version', 1);
-      if (!pid || !key || (mode !== 'stage' && mode !== 'renderer') || apiVer !== 1) {
-        continue;
-      }
-      const rawComp = strVal(rec, 'component', 'AgentPet').trim();
-      const comp = rawComp.startsWith('./') ? rawComp.substring(2) : (rawComp.length > 0 ? rawComp : 'AgentPet');
-      const rawPreview = strVal(rec, 'preview_url');
-      const rawAvatar = strVal(rec, 'avatar_url');
-      const rawRandom = rec['random_actions'];
-      const randomActions: string[] = [];
-      if (Array.isArray(rawRandom)) {
-        for (let j = 0; j < rawRandom.length; j++) {
-          const s = String(rawRandom[j] ?? '').trim();
-          if (s.length > 0) { randomActions.push(s); }
-        }
-      }
-      out.push({
-        id: `${pid}:${key}`,
-        pluginId: pid,
-        sourcePluginId: strVal(rec, 'source_plugin_id') || pid,
-        pluginName: strVal(rec, 'plugin_name_i18n') || strVal(rec, 'plugin_name') || pid,
-        key: key,
-        name: strVal(rec, 'name_i18n') || strVal(rec, 'name') || key,
-        description: strVal(rec, 'description_i18n') || strVal(rec, 'description'),
-        mode: mode,
-        component: comp,
-        apiVersion: apiVer,
-        previewUrl: rawPreview.length > 0 ? this.resolveImageUrl(rawPreview) : '',
-        avatarUrl: rawAvatar.length > 0 ? this.resolveImageUrl(rawAvatar) : '',
-        remoteUrl: strVal(rec, 'remote_url'),
-        pluginVersion: strVal(rec, 'plugin_version'),
-        bubbles: strVal(rec, 'bubbles', 'host'),
-        randomActions: randomActions
-      });
-    }
-    return out;
-  }
-
-  /** 读取当前用户在 `user/config/AgentPet` 中保存的助手形象选择。 */
-  async fetchAgentPetSelection(): Promise<MpAgentPetSelection> {
-    const resp = await this.get(['user', 'config', 'AgentPet']);
-    if (resp.status < 200 || resp.status >= 300) {
-      return { kind: 'default', pluginId: '', key: '' };
-    }
-    const root = unwrapObject(parseJsonSafe(resp.body));
-    const val = root ? root['value'] : undefined;
-    if (typeof val === 'string' && val === 'builtin') {
-      return { kind: 'builtin', pluginId: '', key: '' };
-    }
-    if (val && typeof val === 'object') {
-      const rec = val as Record<string, Object>;
-      const pid = strVal(rec, 'plugin_id');
-      const key = strVal(rec, 'key');
-      if (pid.length > 0 && key.length > 0) {
-        return { kind: 'plugin', pluginId: pid, key: key };
-      }
-    }
-    return { kind: 'default', pluginId: '', key: '' };
-  }
-
-  /** 保存用户助手形象选择至 `user/config/AgentPet`（与 Web/iOS/Android 互通）。 */
-  async saveAgentPetSelection(sel: MpAgentPetSelection): Promise<boolean> {
-    let body = 'null';
-    if (sel.kind === 'builtin') {
-      body = '"builtin"';
-    } else if (sel.kind === 'plugin' && sel.pluginId.length > 0 && sel.key.length > 0) {
-      body = JSON.stringify({ 'plugin_id': sel.pluginId, 'key': sel.key });
-    }
-    const resp = await this.postJson(['user', 'config', 'AgentPet'], body);
-    return resp.status >= 200 && resp.status < 300;
-  }
-
-  /** 读取智能助手、资源搜索和音乐策略，仅向仍活跃的原会话同步状态。 */
-  async fetchGlobalAgentPolicy(): Promise<MpAgentGlobalPolicy | null> {
+  /** 读取资源搜索和音乐策略，仅向仍活跃的原会话同步状态。 */
+  async fetchGlobalFeaturePolicy(): Promise<MpGlobalFeaturePolicy | null> {
     const requestGeneration = this.nativePasskeySessionGeneration;
     const requestOrigin = this.baseUrl;
     const requestToken = this.token;
@@ -10669,23 +9631,12 @@ export class MoviePilotRepository {
     if (!root) {
       MoviePilotRepository.setAppStorageResourceSearchEnable(true);
       MoviePilotRepository.setMusicEnabled(true);
-      return { enabled: false, hideEntry: false, defaultPetId: '', resourceSearchEnable: true };
+      return { resourceSearchEnable: true };
     }
     const resourceSearchEnable = parseResourceSearchEnable(root);
     MoviePilotRepository.setAppStorageResourceSearchEnable(resourceSearchEnable);
     MoviePilotRepository.setMusicEnabled(parseMusicEnable(root));
-    return {
-      enabled: boolVal(root, 'AI_AGENT_ENABLE', false),
-      hideEntry: boolVal(root, 'AI_AGENT_HIDE_ENTRY', false),
-      defaultPetId: strVal(root, 'AI_AGENT_PET').trim(),
-      resourceSearchEnable: resourceSearchEnable
-    };
-  }
-
-  /** 读取全局默认助手形象配置 `AI_AGENT_PET`。 */
-  async fetchGlobalAgentPetDefault(): Promise<string> {
-    const policy = await this.fetchGlobalAgentPolicy();
-    return policy ? policy.defaultPetId : '';
+    return { resourceSearchEnable: resourceSearchEnable };
   }
 
   /** 可写设置必须保留读取失败；先核验外层业务状态，再解包，不能把未知响应当作空配置。 */

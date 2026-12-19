@@ -234,7 +234,7 @@ export default class EntryAbility extends UIAbility {
   /** 通过实际前台窗口管理当前 Ability 的助手展示。 */
   private syncAgentPresentation(): void {
     const visible = this.agentForeground && this.agentWindowStageAvailable;
-    MoviePilotRepository.shared().setAgentApplicationForeground(this, visible);
+    MoviePilotRepository.shared().setApplicationForeground(this, visible);
   }
 
   /** 在支持令牌更新回调的系统上复用账号绑定，不把旧通知投递给新登录账号。 */

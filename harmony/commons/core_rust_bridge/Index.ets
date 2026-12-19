@@ -9,7 +9,6 @@ export {
 export {
   RustCoreBridge,
   NativeCoreModule,
-  MedalPalette,
   SubscribeProgress,
   CronSummary,
   ParsedStrmStream,
@@ -63,39 +62,6 @@ export {
   ByteRangeFetchResult
 } from './src/main/ets/network/NativeRcpTransport';
 
-// 规范会话与生命周期由实际聊天页面共享消费，消息仅有一份可写状态。
-export {
-  AgentConversationCodec,
-  AgentConversationTool,
-  AgentConversationSegment,
-  AgentConversationAttachment,
-  AgentConversationChoiceButton,
-  AgentConversationChoice,
-  AgentConversationSelection,
-  AgentConversationMessage,
-  AgentConversationHistory,
-  AgentConversationValidatedEvent
-} from './src/main/ets/api/AgentConversationModel';
-export {
-  AgentConversationAdapter,
-  AgentConversationRunContext,
-  AgentConversationHistoryContext,
-  AgentConversationApplyResult,
-  AgentConversationProtectedDelivery
-} from './src/main/ets/api/AgentConversationAdapter';
-export {
-  AgentConversationCallbacks,
-  AgentConversationOriginID,
-  AgentConversationCallbackTransaction,
-  AgentConversationCallbackData,
-  AgentConversationCallbackReceipt,
-  AgentConversationCallbackOutcome
-} from './src/main/ets/api/AgentConversationCallbacks';
-export {
-  AgentConversationController,
-  AgentConversationService
-} from './src/main/ets/api/AgentConversationController';
-
 export {
   NativeHuksStore,
   SavedServerEntry,
@@ -113,7 +79,6 @@ export {
   MpPopularSubscription,
   MpPopularSubscriptionFilters,
   MpPopularSubscriptionPage,
-  AGENT_ATTACHMENT_MAX_BYTES,
   MpLoginResult,
   MpUsageReportingConfig,
   MpMediaItem,
@@ -124,13 +89,9 @@ export {
   MpSeasonInfo,
   MpMediaDetailBundle,
   MpDashboardStats,
-  MpPluginDashboardMeta,
-  MpPluginDashboardData,
   MpDownloaderSample,
   MpSystemUpdateStatus,
   MpSystemUpdateItem,
-  MpCommunityMedal,
-  MpCommunityState,
   MpCalendarEpisodeItem,
   MpWorkflowActionNode,
   MpWorkflowFlowEdge,
@@ -182,10 +143,6 @@ export {
   MpTransferHistoryItem,
   MpTransferHistoryPage,
   MpWorkflowItem,
-  MpPluginItem,
-  mpPluginDisplayName,
-  mpPluginDisplayDesc,
-  mpPluginDisplayLabel,
   MpOperationOutcome,
   MpUserItem,
   MpUserSavePayload,
@@ -249,17 +206,8 @@ export {
   MpManualTransferHistoryHint,
   MpManualTransferPreviewItem,
   MpManualTransferResult,
-  MpAgentCommand,
-  MpAgentSessionSummary,
-  MpAgentToolEntry,
-  MpAgentAttachment,
-  MpAgentChoiceButton,
-  MpAgentChoiceCard,
-  MpAgentChatMessage,
-  MpAgentPetDeclaration,
-  MpAgentGlobalPolicy,
+  MpGlobalFeaturePolicy,
   parseResourceSearchEnable,
-  MpAgentPetSelection,
   MpNetworkTestTarget,
   MpNetworkTestOutcome,
   MpNetworkCheckItem,
