@@ -103,14 +103,6 @@ export interface CustomModulePref {
   id: string;
   title: string;
   enabled: boolean;
-  apiPath?: string;
-  subtitle?: string;
-}
-
-export interface ExtraDiscoverRecommendMeta {
-  name: string;
-  apiPath: string;
-  type: string;
 }
 
 export const DEFAULT_DISCOVER_MODULES: CustomModulePref[] = [
@@ -563,17 +555,16 @@ export class HarmonyAppearanceStore {
     }
   }
 
-  /** 合并已保存的发现模块与插件榜单；关闭音乐时保留被服务端暂时隐藏的音乐偏好。 */
+  /** 合并已保存的发现模块；旧版本遗留的插件榜单模块在解析时已被丢弃。 */
   static mergeDiscoverModules(
     rawJson: string,
-    extraSources: ExtraDiscoverRecommendMeta[],
     resetDefaults: boolean = false,
     musicEnabled: boolean = true
   ): CustomModulePref[] {
-    const base = resetDefaults
+    void musicEnabled;
+    return resetDefaults
       ? DEFAULT_DISCOVER_MODULES.map((m: CustomModulePref): CustomModulePref => ({ id: m.id, title: m.title, enabled: m.enabled }))
       : HarmonyAppearanceStore.parseModules(rawJson, DEFAULT_DISCOVER_MODULES);
-    return base.filter((m: CustomModulePref) => !m.id.startsWith('plugin_recommend:'));
   }
 
   static getStops(presetId: string, isDark: boolean): string[] {

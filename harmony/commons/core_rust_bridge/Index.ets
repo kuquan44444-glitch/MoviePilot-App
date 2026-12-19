@@ -186,7 +186,6 @@ export {
   mpPluginDisplayName,
   mpPluginDisplayDesc,
   mpPluginDisplayLabel,
-  MpRecommendSource,
   MpOperationOutcome,
   MpUserItem,
   MpUserSavePayload,

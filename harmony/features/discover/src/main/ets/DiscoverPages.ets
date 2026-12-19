@@ -16,7 +16,6 @@ import {
   MpMediaServerEpisode,
   MpVideoStreamInfo,
   MpMusicAlbum,
-  MpRecommendSource,
   MpRemoteImage,
   PLAYBACK_SYNC_REVISION_KEY,
   moviePilotCoreText
@@ -448,14 +447,11 @@ export struct HarmonyDiscoverPage {
   @State private doubanShowing: MpMediaItem[] = [];
   @State private doubanTop250: MpMediaItem[] = [];
   @State private musicAlbums: MpMusicAlbum[] = [];
-  @State private extraRecommendSources: MpRecommendSource[] = [];
-  @State private pluginRails: Record<string, MpMediaItem[]> = {};
   @State private modules: CustomModulePref[] = DEFAULT_DISCOVER_MODULES;
   @State private showModulesSheet: boolean = false;
   @State private showMusicAlbumSheet: boolean = false;
   @State private selectedMusicAlbum: MpMusicAlbum | null = null;
   @State private musicSheetTrigger: number = 0;
-  private hasLoadedRecommendSources: boolean = false;
   private scroller: Scroller = new Scroller();
   onOpenMedia: (item: MpMediaItem) => void = () => {};
   onOpenExplore: (src: string) => void = () => {};
@@ -504,9 +500,7 @@ export struct HarmonyDiscoverPage {
     if (this.modulesRaw.length === 0 || JSON.stringify(this.modules) === this.modulesRaw) {
       return;
     }
-    this.modules = this.hasLoadedRecommendSources
-      ? HarmonyAppearanceStore.mergeDiscoverModules(this.modulesRaw, [], false, this.musicEnabled).filter((m: CustomModulePref) => !m.id.startsWith('plugin_recommend:'))
-      : HarmonyAppearanceStore.parseModules(this.modulesRaw, DEFAULT_DISCOVER_MODULES);
+    this.modules = HarmonyAppearanceStore.mergeDiscoverModules(this.modulesRaw, false, this.musicEnabled);
   }
 
   /** 将当前发现页模块显隐与排序写入 AppStorage 并异步落盘，防止重启恢复默认。 */
@@ -537,8 +531,7 @@ export struct HarmonyDiscoverPage {
         repo.fetchRecentlyAdded(),
         repo.fetchRecommend('tmdb_movies'),
         repo.fetchRecommend('tmdb_tvs'),
-        this.musicEnabled ? repo.fetchMusicFeed('douban', 1) : Promise.resolve<MpMusicAlbum[]>([]),
-        Promise.resolve<MpRecommendSource[]>([]) // 精简版：不加载插件推荐榜单
+        this.musicEnabled ? repo.fetchMusicFeed('douban', 1) : Promise.resolve<MpMusicAlbum[]>([])
       ]);
       this.trendingItems = res[0].slice(0, 14);
       this.heroItems = res[0].slice(0, 6);
@@ -548,9 +541,7 @@ export struct HarmonyDiscoverPage {
       this.popularMovies = res[4].slice(0, 14);
       this.popularTvs = res[5].slice(0, 14);
       this.musicAlbums = res[6].slice(0, 14);
-      this.extraRecommendSources = res[7];
-      this.hasLoadedRecommendSources = true;
-      this.modules = HarmonyAppearanceStore.mergeDiscoverModules(this.modulesRaw, [], false, this.musicEnabled).filter((m: CustomModulePref) => !m.id.startsWith('plugin_recommend:'));
+      this.modules = HarmonyAppearanceStore.mergeDiscoverModules(this.modulesRaw, false, this.musicEnabled);
     } catch {
       // keep existing state
     }
@@ -588,42 +579,13 @@ export struct HarmonyDiscoverPage {
     if (showTop250 && this.doubanTop250.length === 0) {
       try { this.doubanTop250 = (await repo.fetchDoubanTop250(1)).slice(0, 14); } catch { /* ignore */ }
     }
-    const enabledPluginMods = this.modules.filter((m: CustomModulePref) =>
-      m.enabled && MoviePilotRepository.allowsMediaType(m.subtitle ?? '') && m.id.startsWith('plugin_recommend:') && Boolean(m.apiPath && m.apiPath.length > 0)
-    );
-    if (enabledPluginMods.length > 0) {
-      const nextMap: Record<string, MpMediaItem[]> = {};
-      const existingKeys = Object.keys(this.pluginRails);
-      for (let k = 0; k < existingKeys.length; k++) {
-        nextMap[existingKeys[k]] = this.pluginRails[existingKeys[k]];
-      }
-      let changed = false;
-      await Promise.all(enabledPluginMods.map(async (mod: CustomModulePref): Promise<void> => {
-        if (!nextMap[mod.id] || nextMap[mod.id].length === 0) {
-          try {
-            const list = (await repo.fetchRecommendByApiPath(mod.apiPath ?? '', 1)).slice(0, 16);
-            if (list.length > 0) {
-              nextMap[mod.id] = list;
-              changed = true;
-            }
-          } catch {
-            // ignore single plugin rail error
-          }
-        }
-      }));
-      if (changed) {
-        this.pluginRails = nextMap;
-      }
-    }
   }
 
   private cloneModulePref(m: CustomModulePref, enabledOverride?: boolean): CustomModulePref {
     return {
       id: m.id,
       title: m.title,
-      enabled: enabledOverride !== undefined ? enabledOverride : m.enabled,
-      apiPath: m.apiPath,
-      subtitle: m.subtitle
+      enabled: enabledOverride !== undefined ? enabledOverride : m.enabled
     };
   }
 
@@ -793,11 +755,11 @@ export struct HarmonyDiscoverPage {
         },
         onAction: () => {
           this.persistModules(
-            HarmonyAppearanceStore.mergeDiscoverModules('', [], true, this.musicEnabled).filter((m: CustomModulePref) => !m.id.startsWith('plugin_recommend:'))
+            HarmonyAppearanceStore.mergeDiscoverModules('', true, this.musicEnabled)
           );
         }
       })
-      Text(this.label('开关显隐并调整发现页内置与插件推荐模块的展示顺序'))
+      Text(this.label('开关显隐并调整发现页模块的展示顺序'))
         .fontSize(12)
         .fontColor(mpSecondaryText(this.isDark))
         .width('100%')
@@ -805,23 +767,16 @@ export struct HarmonyDiscoverPage {
       Scroll() {
         Column({ space: 8 }) {
           ForEach(this.modules, (mod: CustomModulePref, idx: number) => {
-            if (this.musicEnabled || (mod.id !== 'douban_music' && MoviePilotRepository.allowsMediaType(mod.subtitle ?? ''))) {
+            if (this.musicEnabled || mod.id !== 'douban_music') {
               CinematicPanel({ panelPadding: 12, cornerRadius: 16 }) {
                 Row({ space: 8 }) {
                   Column({ space: 2 }) {
-                    Text(mod.id.startsWith('plugin_recommend:') ? mod.title : this.label(mod.title))
+                    Text(this.label(mod.title))
                       .fontSize(15)
                       .fontWeight(FontWeight.Medium)
                       .fontColor(mpPrimaryText(this.isDark))
                       .maxLines(1)
                       .textOverflow({ overflow: TextOverflow.Ellipsis })
-                    if (mod.id.startsWith('plugin_recommend:')) {
-                      Text(mod.subtitle && mod.subtitle.length > 0
-                        ? this.label('插件推荐 · %@', this.label(mod.subtitle)) : this.label('插件推荐榜单'))
-                        .fontSize(11)
-                        .fontColor(mpSecondaryText(this.isDark))
-                        .maxLines(1)
-                    }
                   }
                   .alignItems(HorizontalAlign.Start)
                   .layoutWeight(1)
@@ -852,7 +807,7 @@ export struct HarmonyDiscoverPage {
 
                   Toggle({ type: ToggleType.Switch, isOn: mod.enabled })
                     .selectedColor(this.accentHex)
-                    .accessibilityText(mod.id.startsWith('plugin_recommend:') ? mod.title : this.label(mod.title))
+                    .accessibilityText(this.label(mod.title))
                     .onChange((v: boolean) => this.toggleModule(idx, v))
                 }
                 .width('100%')
@@ -1384,15 +1339,6 @@ export struct HarmonyDiscoverPage {
       this.librariesShelf()
     } else if (modId === 'categories') {
       this.categoriesShelf()
-    } else if (modId.startsWith('plugin_recommend:')) {
-      DiscoverMediaShelf({
-        title: this.modules.find((m: CustomModulePref) => m.id === modId)?.title ?? this.label('推荐榜单'),
-        seeAll: this.label('全部'),
-        items: this.pluginRails[modId] ?? [],
-        exploreKey: moviePilotCoreText('%@|%@', modId, this.modules.find((m: CustomModulePref) => m.id === modId)?.title ?? '推荐榜单'),
-        onOpenMedia: (it: MpMediaItem) => this.onOpenMedia(it),
-        onOpenExplore: (src: string) => this.onOpenExplore(src)
-      })
     }
   }
 
@@ -1537,7 +1483,7 @@ export struct HarmonyDiscoverPage {
 
             // 2. 按用户自定义顺序与显隐渲染全部 10 大发现模块
             ForEach(this.modules, (mod: CustomModulePref) => {
-              if (mod.enabled && (this.musicEnabled || mod.id !== 'douban_music') && MoviePilotRepository.allowsMediaType(mod.subtitle ?? '')) {
+              if (mod.enabled && (this.musicEnabled || mod.id !== 'douban_music')) {
                 this.renderModuleById(mod.id)
               }
             }, (mod: CustomModulePref) => `${mod.id}_${mod.enabled}`)
@@ -2287,27 +2233,6 @@ export struct HarmonyExplorePage {
     return idx >= 0 ? idx : 0;
   }
 
-  private isPluginRecommendMode(): boolean {
-    return this.activeSource.startsWith('plugin_recommend:');
-  }
-
-  private pluginRecommendApiPath(): string {
-    if (!this.isPluginRecommendMode()) { return ''; }
-    const raw = this.activeSource.substring('plugin_recommend:'.length);
-    const barIdx = raw.indexOf('|');
-    return barIdx >= 0 ? raw.substring(0, barIdx) : raw;
-  }
-
-  private pluginRecommendTitle(): string {
-    if (!this.isPluginRecommendMode()) { return harmonyText(this.locale, this.getUIContext(), '分类探索'); }
-    const barIdx = this.activeSource.indexOf('|');
-    if (barIdx >= 0) {
-      const t = this.activeSource.substring(barIdx + 1).trim();
-      if (t.length > 0) { return t; }
-    }
-    return harmonyText(this.locale, this.getUIContext(), '推荐榜单');
-  }
-
   private async fetchCurrent(): Promise<void> {
     this.loading = true;
     this.currentPage = 1;
@@ -2315,9 +2240,7 @@ export struct HarmonyExplorePage {
     const repo = MoviePilotRepository.shared();
     if (!this.musicEnabled && this.activeSource === 'music') { this.activeSource = 'tmdb_movies'; }
     try {
-      if (this.isPluginRecommendMode()) {
-        this.items = await repo.fetchRecommendByApiPath(this.pluginRecommendApiPath(), 1);
-      } else if (this.musicEnabled && this.activeSource === 'music') {
+      if (this.musicEnabled && this.activeSource === 'music') {
         this.albums = await repo.fetchMusicFeed(this.activeMusicFeed, 1);
       } else {
         this.items = await repo.fetchExplore(this.activeSource, this.activeSort, 1, this.buildExploreFilters());
@@ -2337,10 +2260,7 @@ export struct HarmonyExplorePage {
     const nextPage = this.currentPage + 1;
     const repo = MoviePilotRepository.shared();
     try {
-      if (this.isPluginRecommendMode()) {
-        const more = await repo.fetchRecommendByApiPath(this.pluginRecommendApiPath(), nextPage);
-        this.appendDedupMedia(more, nextPage);
-      } else if (this.musicEnabled && this.activeSource === 'music') {
+      if (this.musicEnabled && this.activeSource === 'music') {
         const moreAlbums = await repo.fetchMusicFeed(this.activeMusicFeed, nextPage);
         if (moreAlbums.length === 0) {
           this.hasMore = false;
@@ -2418,12 +2338,11 @@ export struct HarmonyExplorePage {
   build() {
     Column({ space: 8 }) {
       NativeBackHeader({
-        title: this.isPluginRecommendMode() ? this.pluginRecommendTitle() : harmonyText(this.locale, this.getUIContext(), '分类探索'),
+        title: harmonyText(this.locale, this.getUIContext(), '分类探索'),
         onBack: () => this.onBack()
       })
 
-      if (!this.isPluginRecommendMode()) {
-        Scroll() {
+      Scroll() {
           Row({ space: 8 }) {
             ForEach(EXPLORE_SOURCES.filter((s: ExploreSourceDef) => this.musicEnabled || s.key !== 'music'), (s: ExploreSourceDef) => {
               HarmonyEntityLogoPill({
@@ -2447,7 +2366,6 @@ export struct HarmonyExplorePage {
         .scrollable(ScrollDirection.Horizontal)
         .scrollBar(BarState.Off)
         .width('100%')
-      }
 
       if (this.activeSource === 'music') {
         Scroll() {

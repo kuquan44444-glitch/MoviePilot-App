@@ -1755,13 +1755,6 @@ export interface MpAgentAttachment {
 /** 三端 AI 附件统一上限；客户端超过此值必须在读取完整文件前拒绝。 */
 export const AGENT_ATTACHMENT_MAX_BYTES: number = 32 * 1024 * 1024;
 
-/** 插件通过 `ChainEventType.RecommendSource` 动态注册的推荐榜单来源（`GET /api/v1/recommend/source`）。 */
-export interface MpRecommendSource {
-  name: string;
-  apiPath: string;
-  type: string;
-}
-
 /** 通用布尔执行结果与提示消息。 */
 export interface MpOperationOutcome {
   ok: boolean;
@@ -6760,88 +6753,6 @@ export class MoviePilotRepository {
       .slice(0, Math.max(20, Math.min(500, Math.trunc(length))));
   }
 
-  /** 拉取插件动态注册的推荐榜单来源列表（`GET /api/v1/recommend/source`）。 */
-  async fetchRecommendSources(): Promise<MpRecommendSource[]> {
-    const resp = await this.get(['recommend', 'source']);
-    if (resp.status < 200 || resp.status >= 300) {
-      return [];
-    }
-    const arr = unwrapArray(parseJsonSafe(resp.body));
-    const seen = new Set<string>();
-    const out: MpRecommendSource[] = [];
-    for (let i = 0; i < arr.length; i++) {
-      const r = asRec(arr[i]);
-      if (!r) { continue; }
-      const name = strVal(r, 'name').trim();
-      const safePath = this.sanitizeRelativeRecommendApiPath(strVal(r, 'api_path'));
-      if (!name || !safePath || seen.has(safePath)) { continue; }
-      seen.add(safePath);
-      out.push({
-        name: name,
-        apiPath: safePath,
-        type: strVal(r, 'type').trim()
-      });
-    }
-    return out;
-  }
-
-  /** 按受控相对 `api_path` 拉取插件推荐榜单媒体条目（严禁外部 URL 与 `..` 路径穿越）。 */
-  async fetchRecommendByApiPath(apiPath: string, page: number = 1): Promise<MpMediaItem[]> {
-    const safe = this.sanitizeRelativeRecommendApiPath(apiPath);
-    if (!safe) { return []; }
-    const qIdx = safe.indexOf('?');
-    const pathPart = qIdx >= 0 ? safe.substring(0, qIdx) : safe;
-    const queryPart = qIdx >= 0 ? safe.substring(qIdx + 1) : '';
-    const segments: string[] = [];
-    const rawSegs = pathPart.split('/');
-    for (let i = 0; i < rawSegs.length; i++) {
-      if (!rawSegs[i]) { continue; }
-      let dec = rawSegs[i];
-      try { dec = decodeURIComponent(rawSegs[i]); } catch { /* keep raw */ }
-      if (!dec || dec === '.' || dec === '..' || dec.includes('/') || dec.includes('\\')) {
-        return [];
-      }
-      segments.push(dec);
-    }
-    if (segments.length === 0) { return []; }
-    const pairs: string[][] = [];
-    if (queryPart.length > 0) {
-      const rawPairs = queryPart.split('&');
-      for (let i = 0; i < rawPairs.length; i++) {
-        const kv = rawPairs[i];
-        if (!kv) { continue; }
-        const eqIdx = kv.indexOf('=');
-        const kRaw = eqIdx >= 0 ? kv.substring(0, eqIdx) : kv;
-        const vRaw = eqIdx >= 0 ? kv.substring(eqIdx + 1) : '';
-        let k = kRaw;
-        let v = vRaw;
-        try { k = decodeURIComponent(kRaw); } catch { /* keep */ }
-        try { v = decodeURIComponent(vRaw); } catch { /* keep */ }
-        if (k.length > 0 && (page <= 1 || k !== 'page')) {
-          pairs.push([k, v]);
-        }
-      }
-    }
-    if (page > 1) {
-      pairs.push(['page', String(Math.trunc(page))]);
-    }
-    const resp = await this.getMultiQuery(segments, pairs);
-    if (resp.status < 200 || resp.status >= 300) {
-      return [];
-    }
-    const arr = unwrapArray(parseJsonSafe(resp.body));
-    const lowerPath = pathPart.toLowerCase();
-    const fallbackSrc = lowerPath.includes('douban')
-      ? 'douban'
-      : (lowerPath.includes('bangumi') ? 'bangumi' : (lowerPath.includes('imdb') ? 'imdb' : 'themoviedb'));
-    const out: MpMediaItem[] = [];
-    for (let i = 0; i < arr.length; i++) {
-      const it = this.parseMediaItem(arr[i], fallbackSrc);
-      if (it) { out.push(it); }
-    }
-    return out;
-  }
-
   /** 从海报卡片快捷订阅影视/音乐条目（`POST /api/v1/subscribe/`），并返回新建订阅 ID。 */
   async quickSubscribeMediaWithId(item: MpMediaItem): Promise<MpSubscribeMutationResult> {
     const ident = this.resolveCanonicalMediaIdentity(item);
@@ -6883,31 +6794,6 @@ export class MoviePilotRepository {
   async quickSubscribeMedia(item: MpMediaItem): Promise<MpOperationOutcome> {
     const res = await this.quickSubscribeMediaWithId(item);
     return { ok: res.ok, message: res.message };
-  }
-
-  private sanitizeRelativeRecommendApiPath(raw: string): string {
-    const trimmed = (raw ?? '').trim();
-    if (!trimmed || trimmed.length > 4096) { return ''; }
-    if (trimmed.includes('://') || trimmed.startsWith('//') || trimmed.includes('\\') || trimmed.includes('#')) {
-      return '';
-    }
-    const qIdx = trimmed.indexOf('?');
-    let pathPart = (qIdx >= 0 ? trimmed.substring(0, qIdx) : trimmed).replace(/^\/+/, '');
-    if (pathPart.startsWith('api/v1/')) {
-      pathPart = pathPart.substring('api/v1/'.length);
-    }
-    const queryPart = qIdx >= 0 ? trimmed.substring(qIdx + 1) : '';
-    if (!pathPart || pathPart.includes('//')) { return ''; }
-    const segs = pathPart.split('/').filter((s: string) => s.length > 0);
-    if (segs.length === 0) { return ''; }
-    for (let i = 0; i < segs.length; i++) {
-      let dec = segs[i];
-      try { dec = decodeURIComponent(segs[i]); } catch { /* keep */ }
-      if (dec === '.' || dec === '..' || dec.includes('/') || dec.includes('\\')) {
-        return '';
-      }
-    }
-    return queryPart.length > 0 ? `${segs.join('/')}?${queryPart}` : segs.join('/');
   }
 
   /** 在当前管理员会话中读取插件仪表板目录，区分空目录与暂时失败。 */
