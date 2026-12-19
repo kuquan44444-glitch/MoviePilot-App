@@ -949,16 +949,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "mp-core-plugin"
-version = "2.1.4"
-dependencies = [
- "mp-core-model",
- "serde",
- "serde_json",
- "thiserror",
-]
-
-[[package]]
 name = "mp-core-session"
 version = "2.1.4"
 dependencies = [
@@ -1000,7 +990,6 @@ dependencies = [
  "base64",
  "mp-core-api",
  "mp-core-model",
- "mp-core-plugin",
  "mp-core-session",
  "mp-device-smb",
  "napi-derive-ohos",
@@ -1015,7 +1004,6 @@ version = "2.1.4"
 dependencies = [
  "mp-core-api",
  "mp-core-model",
- "mp-core-plugin",
  "mp-core-session",
  "serde",
  "serde_json",

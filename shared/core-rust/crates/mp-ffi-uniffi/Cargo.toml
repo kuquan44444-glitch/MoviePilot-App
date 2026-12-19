@@ -15,7 +15,6 @@ path = "src/bin/uniffi-bindgen.rs"
 [dependencies]
 mp-core-api = { path = "../mp-core-api" }
 mp-core-model = { path = "../mp-core-model" }
-mp-core-plugin = { path = "../mp-core-plugin" }
 mp-core-session = { path = "../mp-core-session" }
 serde.workspace = true
 serde_json.workspace = true

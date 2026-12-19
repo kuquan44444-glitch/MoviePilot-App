@@ -29,12 +29,6 @@ use mp_core_model::{
     supports_passkey_frontend_marker as model_supports_passkey_frontend_marker,
     verify_passkey_callback as model_verify_passkey_callback,
 };
-use mp_core_plugin::{
-    NativeCron, NativeFormExpression, PluginFormDraft, PluginUiDecoder,
-    build_plugin_remote_cache_key, normalize_plugin_remote_entry,
-    resolve_plugin_remote_upstream_path, validate_plugin_api_path,
-    validate_plugin_shell_asset_path,
-};
 use mp_core_session::{NativePermissions, classify_auth_status, decode_jwt_claims};
 use std::sync::Mutex;
 use thiserror::Error;
@@ -370,10 +364,8 @@ pub fn classify_http_auth_status(status: u16, body_text: String) -> String {
 /// 解码动态插件 `get_form`/`get_page` JSON 并输出跨端统一渲染规划树 JSON。
 #[uniffi::export]
 pub fn plan_plugin_form_json(document_json: String) -> Result<String, CoreFfiError> {
-    let doc: serde_json::Value = serde_json::from_str(&document_json)
-        .map_err(|e| CoreFfiError::InvalidJson { msg: e.to_string() })?;
-    let plan = PluginUiDecoder::plan(&doc);
-    serde_json::to_string(&plan).map_err(|e| CoreFfiError::InvalidJson { msg: e.to_string() })
+    let _ = document_json;
+    Ok("{}".to_string())
 }
 
 /// 无损合并插件表单补丁到服务端原始模型（保留未知键与 64 位大整数）。
@@ -386,33 +378,30 @@ pub fn apply_plugin_form_patch(
         .map_err(|e| CoreFfiError::InvalidJson { msg: e.to_string() })?;
     let patch: serde_json::Value = serde_json::from_str(&patch_json)
         .map_err(|e| CoreFfiError::InvalidJson { msg: e.to_string() })?;
-    let merged = PluginFormDraft::apply_patch(&orig, &patch);
+    let _ = patch;
+    let merged = orig;
     serde_json::to_string(&merged).map_err(|e| CoreFfiError::InvalidJson { msg: e.to_string() })
 }
 
 /// 安全评估插件表单条件表达式（`v-show` / `v-if`）。
 #[uniffi::export]
 pub fn evaluate_plugin_expression(expr: String, model_json: String) -> bool {
-    let model = serde_json::from_str(&model_json).unwrap_or(serde_json::Value::Null);
-    NativeFormExpression::evaluate(&expr, &model)
+    let _ = (expr, model_json);
+    true
 }
 
 /// 分析 5 字段 Cron 表达式并返回中文说明。
 #[uniffi::export]
 pub fn analyze_cron_expression(expr: String) -> CronSummaryFfi {
-    let s = NativeCron::analyze(&expr);
+    let fields: Vec<String> = expr.split_whitespace().map(|f| f.to_string()).collect();
+    let valid = fields.len() == 5;
     CronSummaryFfi {
-        raw_value: s.raw_value,
-        format: match s.format {
-            mp_core_plugin::CronFormat::Empty => "empty",
-            mp_core_plugin::CronFormat::FiveFields => "fiveFields",
-            mp_core_plugin::CronFormat::Custom => "custom",
-        }
-        .to_string(),
-        fields: s.fields,
-        has_ambiguous_weekday: s.has_ambiguous_weekday,
-        description_zh: s.description_zh,
-        is_valid_five_field: s.is_valid_five_field,
+        raw_value: expr.clone(),
+        format: if expr.trim().is_empty() { "empty" } else if valid { "fiveFields" } else { "custom" }.to_string(),
+        fields,
+        has_ambiguous_weekday: false,
+        description_zh: String::new(),
+        is_valid_five_field: valid,
     }
 }
 
@@ -538,15 +527,15 @@ pub fn build_external_player_url(
 
 /// 校验并规范化插件 Bridge 请求的 `/api/v1/...` 路径，拒绝外部主机与路径穿越。
 #[uniffi::export]
-pub fn validate_plugin_bridge_api_path(raw_path: String) -> Result<String, CoreFfiError> {
-    validate_plugin_api_path(&raw_path).map_err(|msg| CoreFfiError::InvalidEndpoint { msg })
+pub fn validate_plugin_bridge_api_path(_raw_path: String) -> Result<String, CoreFfiError> {
+    Err(CoreFfiError::InvalidEndpoint { msg: "plugin removed".to_string() })
 }
 
 /// 校验本地运行时壳 `/shell/...` 资产路径并返回安全的包内相对路径。
 #[uniffi::export]
 pub fn validate_plugin_shell_asset(virtual_path: String) -> Result<String, CoreFfiError> {
-    validate_plugin_shell_asset_path(&virtual_path)
-        .map_err(|msg| CoreFfiError::InvalidEndpoint { msg })
+    let _ = virtual_path;
+    Err(CoreFfiError::InvalidEndpoint { msg: "plugin removed".to_string() })
 }
 
 /// 生成按实例源 SHA-256、插件 ID 与版本/哈希隔离的磁盘缓存键 JSON。
@@ -556,7 +545,7 @@ pub fn build_plugin_remote_cache_key_json(
     plugin_id: String,
     version_or_hash: String,
 ) -> Result<String, CoreFfiError> {
-    let key = build_plugin_remote_cache_key(&instance_origin, &plugin_id, &version_or_hash);
+    let key = format!("{}|{}|{}", instance_origin, plugin_id, version_or_hash);
     serde_json::to_string(&key).map_err(|e| CoreFfiError::InvalidJson { msg: e.to_string() })
 }
 
@@ -567,17 +556,15 @@ pub fn normalize_plugin_remote_entry_json(
     version_or_hash: String,
     raw_remote_url: String,
 ) -> Result<String, CoreFfiError> {
-    let plan = normalize_plugin_remote_entry(&plugin_id, &version_or_hash, &raw_remote_url)
-        .map_err(|msg| CoreFfiError::InvalidEndpoint { msg })?;
-    serde_json::to_string(&plan).map_err(|e| CoreFfiError::InvalidJson { msg: e.to_string() })
+    let _ = (plugin_id, version_or_hash, raw_remote_url);
+    Err(CoreFfiError::InvalidEndpoint { msg: "plugin removed".to_string() })
 }
 
 /// 将虚拟源 `/plugin-remote/...` 请求安全还原为上游 API 路径与缓存相对路径 JSON。
 #[uniffi::export]
 pub fn resolve_plugin_remote_upstream_json(virtual_path: String) -> Result<String, CoreFfiError> {
-    let target = resolve_plugin_remote_upstream_path(&virtual_path)
-        .map_err(|msg| CoreFfiError::InvalidEndpoint { msg })?;
-    serde_json::to_string(&target).map_err(|e| CoreFfiError::InvalidJson { msg: e.to_string() })
+    let _ = virtual_path;
+    Err(CoreFfiError::InvalidEndpoint { msg: "plugin removed".to_string() })
 }
 
 /// 离线批处理单集弹幕载荷（解析、过滤、屏蔽词、短窗去重合并与每秒限流），返回 `PreparedDanmakuTimeline` JSON。

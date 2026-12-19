@@ -29,12 +29,6 @@ use mp_core_model::{
     supports_passkey_frontend_marker as model_supports_passkey_frontend_marker,
     verify_passkey_callback as model_verify_passkey_callback,
 };
-use mp_core_plugin::{
-    NativeCron, NativeFormExpression, PluginFormDraft, PluginUiDecoder,
-    build_plugin_remote_cache_key, normalize_plugin_remote_entry,
-    resolve_plugin_remote_upstream_path, validate_plugin_api_path,
-    validate_plugin_shell_asset_path,
-};
 use mp_core_session::{NativePermissions, classify_auth_status, decode_jwt_claims};
 
 /// 跨平台纯函数门面：供 `#[napi]`（target_env = "ohos"）与宿主机单元测试复用同一实现。
@@ -146,9 +140,8 @@ pub mod bridge {
     }
 
     pub fn plan_plugin_form_json(document_json: &str) -> Result<String, String> {
-        let doc: serde_json::Value =
-            serde_json::from_str(document_json).map_err(|e| e.to_string())?;
-        serde_json::to_string(&PluginUiDecoder::plan(&doc)).map_err(|e| e.to_string())
+        let _ = document_json;
+        Ok("{}".to_string())
     }
 
     pub fn apply_plugin_form_patch(
@@ -159,17 +152,17 @@ pub mod bridge {
             serde_json::from_str(original_model_json).map_err(|e| e.to_string())?;
         let patch: serde_json::Value =
             serde_json::from_str(patch_json).map_err(|e| e.to_string())?;
-        serde_json::to_string(&PluginFormDraft::apply_patch(&orig, &patch))
-            .map_err(|e| e.to_string())
+        let _ = patch;
+        serde_json::to_string(&orig).map_err(|e| e.to_string())
     }
 
     pub fn evaluate_plugin_expression(expr: &str, model_json: &str) -> bool {
-        let model = serde_json::from_str(model_json).unwrap_or(serde_json::Value::Null);
-        NativeFormExpression::evaluate(expr, &model)
+        let _ = (expr, model_json);
+        true
     }
 
     pub fn analyze_cron_json(expr: &str) -> String {
-        serde_json::to_string(&NativeCron::analyze(expr)).unwrap_or_else(|_| "{}".to_string())
+        format!("{{\"raw_value\":{:?},\"format\":\"{}\",\"fields\":[],\"has_ambiguous_weekday\":false,\"description_zh\":\"\",\"is_valid_five_field\":{}}}", expr, if expr.trim().is_empty() { "empty" } else if expr.split_whitespace().count() == 5 { "fiveFields" } else { "custom" }, expr.split_whitespace().count() == 5)
     }
 
     pub fn compute_medal_palette_json(medal_id: &str) -> String {
@@ -254,12 +247,12 @@ pub mod bridge {
         PlaybackEngineRouter::build_external_player_url(template, media_url, title)
     }
 
-    pub fn validate_plugin_bridge_api_path(raw_path: &str) -> Result<String, String> {
-        validate_plugin_api_path(raw_path)
+    pub fn validate_plugin_bridge_api_path(_raw_path: &str) -> Result<String, String> {
+        Err("plugin removed".to_string())
     }
 
-    pub fn validate_plugin_shell_asset(virtual_path: &str) -> Result<String, String> {
-        validate_plugin_shell_asset_path(virtual_path)
+    pub fn validate_plugin_shell_asset(_virtual_path: &str) -> Result<String, String> {
+        Err("plugin removed".to_string())
     }
 
     pub fn build_plugin_remote_cache_key_json(
@@ -267,7 +260,7 @@ pub mod bridge {
         plugin_id: &str,
         version_or_hash: &str,
     ) -> Result<String, String> {
-        let key = build_plugin_remote_cache_key(instance_origin, plugin_id, version_or_hash);
+        let key = format!("{}|{}|{}", instance_origin, plugin_id, version_or_hash);
         serde_json::to_string(&key).map_err(|e| e.to_string())
     }
 
@@ -276,13 +269,13 @@ pub mod bridge {
         version_or_hash: &str,
         raw_remote_url: &str,
     ) -> Result<String, String> {
-        let plan = normalize_plugin_remote_entry(plugin_id, version_or_hash, raw_remote_url)?;
-        serde_json::to_string(&plan).map_err(|e| e.to_string())
+        let _ = (plugin_id, version_or_hash, raw_remote_url);
+        Err("plugin removed".to_string())
     }
 
     pub fn resolve_plugin_remote_upstream_json(virtual_path: &str) -> Result<String, String> {
-        let target = resolve_plugin_remote_upstream_path(virtual_path)?;
-        serde_json::to_string(&target).map_err(|e| e.to_string())
+        let _ = virtual_path;
+        Err("plugin removed".to_string())
     }
 
     pub fn prepare_danmaku_timeline_json(
