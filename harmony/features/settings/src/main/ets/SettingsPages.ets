@@ -44,12 +44,6 @@ import {
   MpUserSavePayload,
   MpSiteItem,
   MpMediaSearchSource,
-  MpPluginItem,
-  mpPluginDisplayName,
-  mpPluginDisplayDesc,
-  mpPluginDisplayLabel,
-  MpCommunityState,
-  MpCommunityMedal,
   MpSimpleSettingItem,
   MpServiceConfig, MpMediaServerOptions, mediaServerOptions, validMediaServerOptions,
   downloaderOptions, validDownloaderMapping, MpDownloaderOptions, MpDownloaderMapping,
@@ -529,7 +523,6 @@ export struct HarmonySettingsHubPage {
   @State private channelSettings: MpChannelSettings | null = null;
   @State private channelCount: number = 0;
   @State private authorizations: MpAuthorizationItem[] = [];
-  @State private community: MpCommunityState = { githubLogin: 'MoviePilot', earnedCount: 0, totalCount: 7, medals: [] };
   @State private loadingSummary: boolean = true;
   @State private hasLoadedSummaryOnce: boolean = false;
   @State private loadingAuth: boolean = false;
@@ -969,22 +962,15 @@ export struct HarmonySettingsHubPage {
     const owner = repo.settingsSessionGeneration();
     try {
       if (this.isSuperuser) {
-        // 精简版：仅读取社区勋章、媒体服务器与账号绑定，不再拉取站点/用户/下载器/目录/渠道摘要。
+        // 精简版：仅读取媒体服务器与账号绑定，不再拉取站点/用户/下载器/目录/渠道摘要。
         const res = await Promise.all([
-          repo.fetchCommunityMedals(),
           this.loadMediaServers(),
           repo.fetchMediaServerAccountBindings().catch(() => this.mediaServerBindings)
         ]);
         if (!repo.canConfigureSystem(owner)) { return; }
-        this.community = res[0];
-        this.mediaServerBindings = res[2];
-      } else {
-        const res = await Promise.all([
-          repo.fetchCommunityMedals(),
-          repo.fetchMediaServerAccountBindings().catch(() => this.mediaServerBindings)
-        ]);
-        this.community = res[0];
         this.mediaServerBindings = res[1];
+      } else {
+        this.mediaServerBindings = await repo.fetchMediaServerAccountBindings().catch(() => this.mediaServerBindings);
       }
     } catch {
       // ignore

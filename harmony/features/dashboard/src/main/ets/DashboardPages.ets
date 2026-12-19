@@ -3,9 +3,6 @@ import {
   MoviePilotRepository,
   NativeHuksStore,
   MpDashboardStats,
-  MpPluginDashboardMeta,
-  MpCommunityState,
-  MpCommunityMedal,
   MpMessageItem,
   MpSchedulerItem,
   MpTransferHistoryItem,
@@ -57,16 +54,6 @@ import {
 } from '@moviepilot/design_system';
 
 
-/** 当前管理员会话中实际能展示的插件卡片。 */
-interface DashboardPluginCard {
-  id: string;
-  name: string;
-  title: string;
-  subtitle: string;
-  showBorder: boolean;
-  blocks: Object[];
-}
-
 /** 未取得本次会话的汇总时使用无数据初值。 */
 const EMPTY_DASHBOARD_STATS: MpDashboardStats = {
   movieCount: 0, tvCount: 0, episodeCount: 0, userCount: 0, musicCount: 0,
@@ -74,9 +61,6 @@ const EMPTY_DASHBOARD_STATS: MpDashboardStats = {
   downloadSpeed: 0, uploadSpeed: 0, downloadSize: 0, uploadSize: 0,
   memoryPercent: 0, memoryUsedBytes: 0, transferCounts: [], scheduleCount: 0
 };
-
-/** 会话未读取社区信息时的展示初值。 */
-const EMPTY_DASHBOARD_COMMUNITY: MpCommunityState = { githubLogin: 'MoviePilot', earnedCount: 0, totalCount: 7, medals: [] };
 
 interface WordCategoryDef {
   id: string;
@@ -156,11 +140,10 @@ const WORD_CATEGORIES: WordCategoryDef[] = [
 
 /**
  * 鸿蒙「我的」主仪表盘：
- * - 顶部呈现用户头像、权限角色、社区勋章数与连接服务端信息卡片，右上角仅保留消息中心入口；
+ * - 顶部呈现用户头像、权限角色与连接服务端信息卡片，右上角仅保留消息中心入口；
  * - 账号卡下方为「我的媒体库」（继续观看 / 稍后观看 / 历史记录 / 音乐）与「设置」（外观主题 / 播放偏好 / 媒体服务器 / 设置）分组；
  * - 媒体库统计 4 宫格为「电影 / 剧集 / 剧集单集 / 音乐」+ 分类图标与本月 `+N` 角标；
  * - 消息中心支持交互式回复（`POST /api/v1/message/web`）；
- * - 3D 社区勋章弹窗支持等级徽标、解锁条件、佩戴勋章（`/medals/wear`）与刷新勋章（`/medals/refresh`）。
  */
 @Component
 export struct HarmonyDashboardPage {
@@ -186,7 +169,6 @@ export struct HarmonyDashboardPage {
   @Prop userLevel: number = 1;
   @Prop serverUrl: string = '';
   @State private stats: MpDashboardStats = EMPTY_DASHBOARD_STATS;
-  @State private community: MpCommunityState = EMPTY_DASHBOARD_COMMUNITY;
   @State private messages: MpMessageItem[] = [];
   @State private recentItems: MpMediaItem[] = [];
   @State private recentImports: MpTransferHistoryItem[] = [];
@@ -196,12 +178,8 @@ export struct HarmonyDashboardPage {
   @State private loading: boolean = true;
   @State private hasLoadedOnce: boolean = false;
   @State private refreshing: boolean = false;
-  @State private pluginCards: DashboardPluginCard[] = [];
-  @State private pluginContentRevision: number = 0;
-  @State private pluginRefreshFailed: boolean = false;
   private dashboardMounted: boolean = false;
   private dashboardRequest: number = 0;
-  private pluginRequest: number = 0;
   @State private loadingMessages: boolean = false;
   @State private loadingMoreMessages: boolean = false;
   @State private messagesHaveMore: boolean = false;
@@ -212,10 +190,6 @@ export struct HarmonyDashboardPage {
   private static readonly MESSAGE_PAGE_SIZE: number = 20;
   @State private showMessagesSheet: boolean = false;
   @State private showModulesSheet: boolean = false;
-  @State private showMedalSheet: boolean = false;
-  @State private selectedMedal: MpCommunityMedal | null = null;
-  @State private medalBusy: boolean = false;
-  @State private medalFeedback: string = '';
   @State private replyText: string = '';
   @State private sendingReply: boolean = false;
   @State private msgFeedback: string = '';
@@ -246,7 +220,6 @@ export struct HarmonyDashboardPage {
     this.dashboardMounted = false;
     this.dashboardVisible = false;
     this.dashboardRequest += 1;
-    this.pluginRequest += 1;
     this.messageGeneration += 1;
     this.syncRates();
   }
@@ -287,14 +260,10 @@ export struct HarmonyDashboardPage {
     this.replyText = '';
     this.sendingReply = false;
     this.msgFeedback = '';
-    this.pluginRequest += 1;
-    this.pluginCards = [];
-    this.pluginRefreshFailed = false;
     this.refreshing = false;
     this.hasLoadedOnce = false;
     this.loading = true;
     this.stats = EMPTY_DASHBOARD_STATS;
-    this.community = EMPTY_DASHBOARD_COMMUNITY;
     this.recentImports = [];
     this.schedulers = [];
     this.schedulersExpanded = false;
@@ -309,20 +278,14 @@ export struct HarmonyDashboardPage {
     });
   }
 
-  /** 权限变化即时刷新插件列表，失去管理员权限时撤销在途更新。 */
+  /** 权限变化时同步速率采样门控。 */
   private onDashboardPermissionsChanged(): void {
     this.syncRates();
-    if (!this.isSuperuser) {
-      this.pluginRequest += 1;
-      this.pluginCards = [];
-      this.pluginRefreshFailed = false;
-      this.onModulesRawChanged();
-    }
   }
 
   /** 判断指定仪表盘模块在当前策略下是否可见（隐藏下载器模块时保留持久化配置）。 */
   private isDashboardModuleVisible(modId: string): boolean {
-    // 精简版仪表盘：仅保留媒体库统计与社区勋章。
+    // 精简版仪表盘：仅保留媒体库统计。
     return modId === 'media_stats';
   }
 
@@ -334,7 +297,6 @@ export struct HarmonyDashboardPage {
   /** 收起其他面板并打开系统请求的消息页。 */
   private presentMessagesFromSystemIntent(): void {
     this.showModulesSheet = false;
-    this.showMedalSheet = false;
     this.messageTabIndex = 0;
     this.openMessagesSheet();
   }
@@ -402,12 +364,9 @@ export struct HarmonyDashboardPage {
     return repo.accountStorageScope() || JSON.stringify([repo.baseUrl, repo.userName]);
   }
 
-  /** 将当前能渲染的插件加入「我的」模块，保留本地显隐与排序。 */
+  /** 恢复「我的」模块的本地显隐与排序（精简版无插件模块）。 */
   private onModulesRawChanged(): void {
-    const plugins = this.pluginCards.map((card: DashboardPluginCard): CustomModulePref => ({
-      id: card.id, title: card.name, enabled: true
-    }));
-    this.modules = HarmonyAppearanceStore.dashboardModules(this.dashboardScope(), this.modulesScoped, this.modulesRaw, plugins);
+    this.modules = HarmonyAppearanceStore.dashboardModules(this.dashboardScope(), this.modulesScoped, this.modulesRaw, []);
     this.syncRates();
   }
 
@@ -426,12 +385,9 @@ export struct HarmonyDashboardPage {
     this.flushModulesToDisk();
   }
 
-  /** 恢复内置模块与当前可用插件的默认顺序及显隐。 */
+  /** 恢复内置模块的默认顺序及显隐。 */
   private resetDashboardModules(): void {
-    const plugins = this.pluginCards.map((card: DashboardPluginCard): CustomModulePref => ({
-      id: card.id, title: card.name, enabled: true
-    }));
-    this.persistModules(DEFAULT_DASHBOARD_MODULES.concat(plugins));
+    this.persistModules(DEFAULT_DASHBOARD_MODULES);
   }
 
   /** 按模块 ID 在可见模块间上下移动，同时保留被策略隐藏模块的持久化位置与开关。 */
@@ -469,19 +425,15 @@ export struct HarmonyDashboardPage {
     this.persistModules(copy);
   }
 
-  /** 汇总数据和插件分别提交，下拉刷新可重试插件请求。 */
+  /** 刷新媒体库汇总数据。 */
   private async refreshDashboard(): Promise<void> {
     const operation = ++this.dashboardRequest;
     this.loading = true;
     const repo = MoviePilotRepository.shared();
     try {
-      const res = await Promise.all([
-        repo.fetchDashboardStats(false),
-        repo.fetchCommunityMedals()
-      ]);
+      const stats = await repo.fetchDashboardStats(false);
       if (operation === this.dashboardRequest) {
-        this.stats = res[0];
-        this.community = res[1];
+        this.stats = stats;
       }
     } catch {
       // 保留当前仪表盘汇总数据。
@@ -491,51 +443,6 @@ export struct HarmonyDashboardPage {
         this.loading = false;
         this.refreshing = false;
       }
-    }
-  }
-
-  /** 读取一张原生卡片。临时读取失败时保留当前账号已有的内容。 */
-  private async readPluginCard(repo: MoviePilotRepository, owner: number, meta: MpPluginDashboardMeta): Promise<DashboardPluginCard | null> {
-    const id = 'plugin_dashboard:' + JSON.stringify([meta.id, meta.key]);
-    try {
-      const data = await repo.fetchPluginDashboardCard(owner, meta);
-      if (!data) { return null; }
-      const blocks: Object[] = [];
-      if (blocks.length === 0) { return null; }
-      return { id: id, name: data.name, title: data.title, subtitle: data.subtitle, showBorder: data.showBorder, blocks: blocks };
-    } catch {
-      return this.pluginCards.find((card: DashboardPluginCard): boolean => card.id === id) ?? null;
-    }
-  }
-
-  /** 按当前登录代次读取插件卡片，分批保留目录顺序并过滤空卡片。 */
-  private async refreshPluginCards(): Promise<void> {
-    const request = ++this.pluginRequest;
-    const repo = MoviePilotRepository.shared();
-    const owner = repo.settingsSessionGeneration();
-    if (!repo.token || !this.isSuperuser || !repo.canConfigureSystem(owner)) { return; }
-    this.pluginRefreshFailed = false;
-    try {
-      const metadata = await repo.fetchPluginDashboardMetadata(owner);
-      if (this.pluginRequest !== request || !repo.canConfigureSystem(owner)) { return; }
-      if (!metadata) {
-        this.pluginRefreshFailed = true;
-        return;
-      }
-
-      const cards: DashboardPluginCard[] = [];
-      for (let i = 0; i < metadata.length && cards.length < 16; i += 4) {
-        const batch = await Promise.all(metadata.slice(i, i + 4).map((item: MpPluginDashboardMeta) => this.readPluginCard(repo, owner, item)));
-        if (this.pluginRequest !== request || !repo.canConfigureSystem(owner)) { return; }
-        for (const card of batch) {
-          if (card && cards.length < 16) { cards.push(card); }
-        }
-      }
-      this.pluginContentRevision += 1;
-      this.pluginCards = cards;
-      this.onModulesRawChanged();
-    } catch {
-      if (this.pluginRequest === request && repo.canConfigureSystem(owner)) { this.pluginRefreshFailed = true; }
     }
   }
 
@@ -667,10 +574,6 @@ export struct HarmonyDashboardPage {
     return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
 
-  private isMedalShortLandscape(): boolean {
-    return this.windowWidthVp > this.windowHeightVp && this.windowHeightVp > 0 && this.windowHeightVp < 520;
-  }
-
   private resolvedUserAvatarUrl(): string {
     const trimmed = this.userAvatar.trim();
     if (trimmed.length === 0) {
@@ -747,20 +650,6 @@ export struct HarmonyDashboardPage {
               text: this.userLevel >= 2 ? harmonyText(this.locale, this.getUIContext(), '已认证') : harmonyText(this.locale, this.getUIContext(), '未认证'),
               tintHex: this.userLevel >= 2 ? '#34C759' : '#F29B38'
             })
-            if (false) {
-              Row({ space: 4 }) {
-                SymbolGlyph($r('sys.symbol.star_circle'))
-                  .fontSize(12)
-                  .fontColor(['#E8C678'])
-                Text(harmonyText(this.locale, this.getUIContext(), '%@ 枚勋章', `${this.community.earnedCount}`))
-                  .fontSize(11)
-                  .fontWeight(FontWeight.Medium)
-                  .fontColor('#E8C678')
-              }
-              .padding({ left: 8, right: 8, top: 3, bottom: 3 })
-              .borderRadius(10)
-              .backgroundColor(HarmonyAppearanceStore.withAlpha('#E8C678', this.isDark ? '24' : '16'))
-            }
           }
 
           Row({ space: 5 }) {
@@ -800,7 +689,7 @@ export struct HarmonyDashboardPage {
           ForEach(this.visibleDashboardModules(), (mod: CustomModulePref, idx: number) => {
             CinematicPanel({ panelPadding: 12, cornerRadius: 16 }) {
               Row({ space: 8 }) {
-                Text(mod.id.startsWith('plugin_dashboard:') ? mod.title : harmonyText(this.locale, this.getUIContext(), mod.title))
+                Text(harmonyText(this.locale, this.getUIContext(), mod.title))
                   .fontSize(15)
                   .fontWeight(FontWeight.Medium)
                   .fontColor(mpPrimaryText(this.isDark))
@@ -1338,25 +1227,6 @@ export struct HarmonyDashboardPage {
           }
         }
       }
-    }
-  }
-
-  /** 在仪表盘内展示插件内容，外框沿用现有卡片材质。 */
-  @Builder
-  private pluginCardView(card: DashboardPluginCard) {
-    if (card.showBorder) {
-      CinematicPanel({ panelPadding: 14, cornerRadius: 21 }) {
-        Column({ space: 10 }) {
-          Text(card.title || card.name).fontSize(16).fontWeight(FontWeight.Bold)
-            .fontColor(mpPrimaryText(this.isDark)).width('100%')
-          if (card.subtitle.length > 0) {
-            Text(card.subtitle).fontSize(12).fontColor(mpSecondaryText(this.isDark)).width('100%')
-          }
-          Column() {}
-        }.width('100%')
-      }
-    } else {
-      Column() {}
     }
   }
 
