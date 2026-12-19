@@ -27,7 +27,7 @@ private struct NativeIPadTabRoot: View {
 
 /// 已认证 MoviePilot 的原生主导航：统一 4+1 主架构（发现 / 订阅 / 我的 / 更多 + 右侧独立动态或全局搜索按钮），跨 iPhone、iPad 与 iPhone Duo 自适应呈现。
 @MainActor
-struct NativeV2MainShell<PluginDestination: View>: View {
+struct NativeV2MainShell: View {
   /// 主导航目的地：iPhone 为 4+1 底部架构，iPad 额外扩展侧栏工作台直达入口，iPhone Duo 通过系统竖向侧边操作区切换。
   private enum Page: Hashable {
     case discover
@@ -40,22 +40,18 @@ struct NativeV2MainShell<PluginDestination: View>: View {
 
   let session: NativeSession
   let snapshot: NativeSessionSnapshot
-  @Binding var showsPlugins: Bool
   let currentLanguage: AppLanguage
   let onSelectLanguage: (AppLanguage) -> Void
   let onSwitchServer: () -> Void
   let onLogout: () -> Void
-  let pluginDestination: () -> PluginDestination
 
   @StateObject private var dynamicActionCenter = NativeDynamicActionCenter()
   @ObservedObject private var routeHub = NativeSystemRouteHub.shared
   @ObservedObject private var appearance = NativeAppearanceStore.shared
   @ObservedObject private var policyStore: NativeGlobalUserPolicyStore
-  @ObservedObject private var petStore: NativeAgentPetStore
   @ObservedObject private var dashboardScheduleCoordinator:
     NativeDashboardScheduleRefreshCoordinator
   @ObservedObject private var playbackLauncher = NativeMediaPlaybackLauncher.shared
-  @ObservedObject private var pluginCapsuleManager = PluginCapsuleManager.shared
   @Environment(\.scenePhase) private var scenePhase
   @Environment(\.verticalSizeClass) private var verticalSizeClass
   @Environment(\.nativeVerticalBarEdge) private var verticalBarEdge
@@ -70,7 +66,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
   @State private var pendingSearchQuery: String?
   @State private var pendingSearchKind: String?
   @State private var pendingSubscriptionFilter: NativeSubscriptionsPage.Filter?
-  @State private var pendingAgentPrompt = ""
   @State private var discoverPath: [NativeMediaDestination] = []
   @State private var subscriptionsPath: [NativeWorkspaceDestination] = []
   @State private var minePath: [NativeWorkspaceDestination] = []
@@ -78,16 +73,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
   @State private var searchPath: [NativeSearchMediaRoute] = []
   @Namespace private var discoverZoomNamespace
   @Namespace private var searchZoomNamespace
-  private struct DeepLinkPluginTarget: Identifiable {
-    let id = UUID()
-    let pluginID: String
-    let surface: String?
-  }
-
-  @State private var showsAgentSheet = false
   @State private var showsMessagesSheet = false
-  @State private var restoredCapsuleSheetTarget: MinimizedPluginSession?
-  @State private var deepLinkPluginTarget: DeepLinkPluginTarget?
   @State private var quickSubscribeEditorTarget: NativeQuickSubscribeEditorTarget?
   @State private var userTabAvatar: UIImage?
   @State private var userTabAvatarInactive: UIImage?
@@ -115,23 +101,18 @@ struct NativeV2MainShell<PluginDestination: View>: View {
   /// 保留 root 原有账号动作与插件路由，主导航由系统 TabView 承载各标签独立栈。
   init(
     session: NativeSession, snapshot: NativeSessionSnapshot,
-    showsPlugins: Binding<Bool>,
     currentLanguage: AppLanguage,
     onSelectLanguage: @escaping (AppLanguage) -> Void,
     onSwitchServer: @escaping () -> Void,
-    onLogout: @escaping () -> Void,
-    @ViewBuilder pluginDestination: @escaping () -> PluginDestination
+    onLogout: @escaping () -> Void
   ) {
     self.session = session
     self.snapshot = snapshot
-    _showsPlugins = showsPlugins
     self.currentLanguage = currentLanguage
     self.onSelectLanguage = onSelectLanguage
     self.onSwitchServer = onSwitchServer
     self.onLogout = onLogout
-    self.pluginDestination = pluginDestination
     _policyStore = ObservedObject(wrappedValue: NativeGlobalUserPolicyStore.shared(for: session))
-    _petStore = ObservedObject(wrappedValue: NativeAgentPetStore.shared(for: session))
     _dashboardScheduleCoordinator = ObservedObject(
       wrappedValue: NativeDashboardScheduleRefreshCoordinator.shared(for: session))
     _selectedTab = State(
@@ -159,12 +140,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
             .transition(.move(edge: .bottom).combined(with: .opacity))
             .zIndex(45)
         }
-        if pluginCapsuleManager.currentSession != nil && restoredCapsuleSheetTarget == nil {
-          NativePluginFloatingCapsuleOverlay(manager: pluginCapsuleManager) { sessionToRestore in
-            restoredCapsuleSheetTarget = sessionToRestore
-          }
-          .zIndex(46)
-        }
         if let banner = routeHub.bannerMessage {
           systemBannerOverlay(banner)
         }
@@ -188,14 +163,8 @@ struct NativeV2MainShell<PluginDestination: View>: View {
       consumeSystemRouteIfNeeded()
     }
     .onChange(of: routeHub.pendingTarget) { _ in consumeSystemRouteIfNeeded() }
-    .onChange(of: pluginCapsuleManager.restoreRequestNonce) { _ in
-      if let target = pluginCapsuleManager.currentSession {
-        restoredCapsuleSheetTarget = target
-      }
-    }
     .task(id: snapshot.scope) {
       policyStore.bootstrapIfNeeded()
-      petStore.bootstrapIfNeeded()
     }
     .onChange(of: scenePhase) { phase in
       if phase == .active {
@@ -251,39 +220,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
       }
       discoveryAttempt += 1
     }
-    .onChange(of: petStore.isAgentEnabled) { enabled in
-      if !enabled {
-        showsAgentSheet = false
-      }
-    }
-    .sheet(item: $restoredCapsuleSheetTarget) { restored in
-      NativeVuePluginSheet(
-        session: session,
-        pluginID: restored.pluginID,
-        pluginName: restored.pluginName,
-        surface: restored.surface,
-        pluginHasPage: restored.pluginHasPage
-      )
-    }
-    .sheet(item: $deepLinkPluginTarget) { target in
-      if target.surface?.lowercased() == "config" {
-        NativeVuePluginSheet(
-          session: session,
-          pluginID: target.pluginID,
-          pluginName: target.pluginID,
-          surface: .config,
-          pluginHasPage: true
-        )
-      } else {
-        NavigationStack {
-          NativePluginDataPageView(
-            session: session,
-            pluginID: target.pluginID,
-            pluginName: target.pluginID
-          )
-        }
-      }
-    }
     .task(id: "\(snapshot.scope)|\(snapshot.user.avatar)") {
       let pair = await NativeUserAvatarRenderer.loadTabAvatarPair(
         session: session, avatar: snapshot.user.avatar)
@@ -327,35 +263,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
       .presentationDragIndicator(.visible)
       .nativeAdaptiveSheetSizing()
       .nativeGlassSheet()
-    }
-    .sheet(
-      isPresented: $showsAgentSheet,
-      onDismiss: {
-        showsAgentSheet = false
-        pendingAgentPrompt = ""
-        NativeAgentPetWindowCoordinator.shared.refreshAfterModalDismissal()
-      }
-    ) {
-      NavigationStack {
-        EmptyView()
-          .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
-              Button {
-                showsAgentSheet = false
-              } label: {
-                Image(systemName: "xmark")
-              }
-              .tint(.primary)
-              .accessibilityLabel(L10n.text("关闭"))
-              .accessibilityIdentifier("native-agent-sheet-close")
-            }
-          }
-      }
-      .presentationDetents([.large])
-      .presentationDragIndicator(.visible)
-      .nativeAdaptiveSheetSizing()
-      .nativeGlassSheet()
-      .environmentObject(policyStore)
     }
     .sheet(
       isPresented: $showsModuleSheet,
@@ -405,18 +312,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
       }
     }
     .environmentObject(policyStore)
-  }
-
-  /// 仅在一级根 Tab 停留时展示浮动助手，推入详情、设置、插件或工作流画布后自动隐藏以免遮挡内容与按钮。
-  private var isAtRootNavigationLevel: Bool {
-    switch selectedTab {
-    case .discover: discoverPath.isEmpty
-    case .subscriptions: subscriptionsPath.isEmpty
-    case .mine: minePath.isEmpty
-    case .more: morePath.isEmpty && !showsPlugins
-    case .search: searchPath.isEmpty
-    case .sidebarWorkspace: false
-    }
   }
 
   /// 当前「我的」底栏显示头像：未选中态轻度降饱和融入单色图标群，选中态呈现全彩高亮。
@@ -569,7 +464,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
             minePath = []
           case .more:
             morePath = []
-            showsPlugins = false
           case .search:
             searchPath = []
           case .sidebarWorkspace:
@@ -760,7 +654,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         minePath = []
       case .more:
         morePath = []
-        showsPlugins = false
       case .search:
         searchPath = []
       case .sidebarWorkspace:
@@ -1161,10 +1054,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
             }
           }
       }
-      .navigationDestination(isPresented: $showsPlugins) {
-        pluginDestination()
-          .modifier(NativeLegacyHideSystemTabBarModifier(isHidden: usesLegacyFloatingTabBar))
-      }
     }
     .modifier(
       NativeLegacyBottomClearanceModifier(
@@ -1467,11 +1356,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
           }
         },
         onOpenModules: { showsModuleSheet = true },
-        onOpenPlugins: {
-          selectedTab = .mine
-          minePath = []
-          showsPlugins = true
-        },
         onSelectLanguage: onSelectLanguage,
         onSwitchServer: onSwitchServer,
         onLogout: onLogout
@@ -1509,7 +1393,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
 
   /// 在「更多 → 设置中心」导航栈下打开专项设置子页面。
   private func openSettingsDestination(_ destination: NativeWorkspaceDestination) {
-    showsPlugins = false
     selectedTab = .mine
     minePath = [.settingsHub, destination]
   }
@@ -1517,7 +1400,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
   /// 判断目标路由是否需要在宿主根控制器上弹出模态面板。
   private static func requiresRootSheetPresentation(_ target: AppDeepLink) -> Bool {
     switch target {
-    case .messages, .agent:
+    case .messages:
       true
     default:
       false
@@ -1617,7 +1500,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
       }
     }
     showsMessagesSheet = false
-    showsAgentSheet = false
     showsModuleSheet = false
     switch target {
     case .playMediaServerItem, .playStorageFile, .playExternalURL, .playLocalFile:
@@ -1698,7 +1580,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
       selectedTab = .mine
 
     case .settings:
-      showsPlugins = false
       selectedTab = .mine
       minePath = [.settingsHub]
 
@@ -1763,7 +1644,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         routeHub.postBanner(t("当前账号没有搜索站点资源的权限。"))
         return
       }
-      showsPlugins = false
       selectedTab = .mine
       if keyword == nil && !browseHome {
         minePath = [.resources]
@@ -1780,7 +1660,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         routeHub.postBanner(t("当前账号没有访问下载管理的权限。"))
         return
       }
-      showsPlugins = false
       selectedTab = .mine
       minePath = [.downloads]
 
@@ -1789,7 +1668,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         routeHub.postBanner(t("当前账号没有访问文件管理的权限。"))
         return
       }
-      showsPlugins = false
       selectedTab = .mine
       if storage == nil && path == nil {
         minePath = [.files]
@@ -1802,7 +1680,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         routeHub.postBanner(t("当前账号没有访问整理历史的权限。"))
         return
       }
-      showsPlugins = false
       selectedTab = .mine
       if let search, !search.isEmpty {
         minePath = [.historyQuery(search)]
@@ -1815,7 +1692,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         routeHub.postBanner(t("当前账号没有访问工作流的权限。"))
         return
       }
-      showsPlugins = false
       selectedTab = .mine
       minePath = [.workflows]
 
@@ -1833,42 +1709,15 @@ struct NativeV2MainShell<PluginDestination: View>: View {
     case .messages:
       showsMessagesSheet = true
 
-    case .plugins(let installedOnly):
-      guard snapshot.user.isSuperuser else {
-        routeHub.postBanner(t("仅管理员可访问插件中心。"))
-        return
-      }
-      if installedOnly {
-        selectedTab = .mine
-        minePath = []
-        showsPlugins = true
-      } else {
-        showsPlugins = false
-        selectedTab = .mine
-        minePath = [.pluginMarket]
-      }
-
-    case .pluginDetail(let pluginID, let surface):
-      guard snapshot.user.isSuperuser else {
-        routeHub.postBanner(t("仅管理员可访问插件中心。"))
-        return
-      }
-      deepLinkPluginTarget = DeepLinkPluginTarget(pluginID: pluginID, surface: surface)
-
-    case .agent(let prompt):
-      guard petStore.isAgentEnabled else {
-        routeHub.postBanner(t("服务端未启用智能助手。"))
-        return
-      }
-      pendingAgentPrompt = prompt ?? ""
-      showsAgentSheet = true
+    case .plugins, .pluginDetail, .agent:
+      // 精简版已移除插件中心与智能助手，旧深度链接直接忽略。
+      break
 
     case .music:
       guard canDiscover && policyStore.isMusicEnabled else {
         routeHub.postBanner(t("当前账号没有访问音乐中心的权限。"))
         return
       }
-      showsPlugins = false
       selectedTab = .mine
       minePath = [.music]
 
@@ -1877,7 +1726,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         routeHub.postBanner(t("仅管理员可访问系统诊断工具。"))
         return
       }
-      showsPlugins = false
       selectedTab = .mine
       minePath = []
 
@@ -1916,7 +1764,6 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         return
       }
       guard let tool = Self.diagnosticsTool(for: rawTool) else { return }
-      showsPlugins = false
       selectedTab = .mine
       minePath = [.diagnostics(tool)]
 
@@ -3384,9 +3231,6 @@ struct NativeMediaArtwork: View {
       .frame(width: bounds.size.width, height: bounds.size.height, alignment: alignment)
       .clipped()
     }
-    .petCardEdge(
-      (role == .poster || role == .continueWatching)
-        && NativeAgentPetStore.shared(for: session).canShowFloatingAssistant)
     .task(id: key) { await load(for: key) }
     .accessibilityHidden(true)
   }

@@ -45,13 +45,31 @@ targets:
           - NativeV2/Pages/NativeAgentChatPage.swift
           - NativeV2/CommunityMedals/NativeCommunityMedal3D.swift
           - NativeV2/CommunityMedals/NativeCommunityMedalsView.swift
+          - NativeV2/NativeAgentFloatingMascot.swift
+          - NativeV2/NativeAgentPetManager.swift
+          - NativeV2/NativeAgentPetOverlayHost.swift
+          - NativeV2/NativePluginCatalogView.swift
+          - NativeV2/NativePluginComboboxEditor.swift
+          - NativeV2/NativePluginCronEditor.swift
+          - NativeV2/NativePluginFormView.swift
+          - NativeV2/Pages/NativePluginDataPageView.swift
+          - PluginWeb/NativePluginLocalRuntimeView.swift
+          - PluginWeb/PluginHTMLFileInputTracker.swift
+          - PluginWeb/PluginHTMLFilePanelCoordinator.swift
+          - PluginWeb/PluginHTMLFilePanelDriver.swift
+          - PluginWeb/PluginHostBridgeV2.swift
+          - PluginWeb/PluginNativeCapabilitiesService.swift
+          - PluginWeb/PluginRemoteDiskCache.swift
+          - PluginWeb/PluginRemoteRuntimeModels.swift
+          - PluginWeb/PluginScanCameraDriver.swift
+          - PluginWeb/PluginScanViewController.swift
+          - PluginWeb/PluginShellSchemeHandler.swift
+          - PluginWeb/PluginWebViewPool.swift
       - path: NativeDesignSystem
     dependencies:
       - package: MoviePilotCore
       - package: MoviePilotCore
         product: MoviePilotSession
-      - package: MoviePilotCore
-        product: MoviePilotPluginForms
       - package: AetherEngine
       - target: MoviePilotWidgets
         embed: true
@@ -110,6 +128,13 @@ targets:
     platform: iOS
     sources:
       - path: MoviePilotNativeCapabilityTests
+        excludes:
+          - PluginHTMLFileDriverTests.swift
+          - PluginHTMLFileInputTests.swift
+          - PluginHTMLFilePoolTests.swift
+          - PluginNativeAudioTests.swift
+          - PluginNativeScanTests.swift
+          - PluginScanPresentationTests.swift
     dependencies:
       - target: MoviePilot
     settings:

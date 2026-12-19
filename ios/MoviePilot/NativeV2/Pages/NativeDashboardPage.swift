@@ -113,7 +113,7 @@ final class NativeDashboardScheduleRefreshCoordinator: ObservableObject {
         downloader: cached.downloader, activeDownloads: cached.activeDownloads,
         cpuSamples: cached.cpuSamples, memory: cached.memory, networkSamples: cached.networkSamples,
         transferTrend: cached.transferTrend, schedules: latest, systemInfo: cached.systemInfo,
-        pluginWidgets: cached.pluginWidgets, communityProfile: cached.communityProfile),
+        communityProfile: cached.communityProfile),
       for: "dashboard|overview.v3", session: session)
   }
 }
@@ -149,7 +149,6 @@ struct NativeDashboardPage: View {
   @State private var showsAllSchedules = false
   @State private var transferTrend: [Int] = []
   @State private var systemInfo: NativeDashboardSystemInfo?
-  @State private var pluginWidgets: [NativeDashboardPluginWidget] = []
   @State private var communityProfile: CommunityProfile?
   @State private var presentedMedalKey: PresentedCommunityMedalKey?
   @State private var widgetItems: [NativeDashboardWidgetConfig] =
@@ -201,7 +200,6 @@ struct NativeDashboardPage: View {
       _realtimePresence = State(initialValue: realtimeModel.presence)
       _transferTrend = State(initialValue: cached.transferTrend)
       _systemInfo = State(initialValue: cached.systemInfo)
-      _pluginWidgets = State(initialValue: cached.pluginWidgets)
       _communityProfile = State(initialValue: cached.communityProfile)
       _hasLoadedOnce = State(initialValue: true)
     } else {
@@ -227,7 +225,7 @@ struct NativeDashboardPage: View {
       || realtimePresence.hasCPU || realtimePresence.hasMemory
       || realtimePresence.hasNetwork || !transferTrend.isEmpty
       || scheduleCoordinator.schedules != nil
-      || systemInfo != nil || !pluginWidgets.isEmpty
+      || systemInfo != nil
       || (communityProfile?.hasEarnedMedals == true)
   }
 
@@ -332,7 +330,7 @@ struct NativeDashboardPage: View {
 
           NativeSettingsHubPage(
             session: session, snapshot: snapshot, currentLanguage: currentLanguage,
-            onNavigate: { onNavigate?($0) }, onOpenModules: {}, onOpenPlugins: {},
+            onNavigate: { onNavigate?($0) }, onOpenModules: {},
             onSelectLanguage: { onSelectLanguage?($0) },
             onSwitchServer: { onSwitchServer?() }, onLogout: { onLogout?() },
             embedded: true
@@ -400,7 +398,7 @@ struct NativeDashboardPage: View {
     case "systemInfo":
       return systemInfo != nil
     default:
-      return pluginWidgets.contains(where: { "plugin:\($0.id)" == item.id })
+      return false
     }
   }
 
@@ -502,9 +500,7 @@ struct NativeDashboardPage: View {
     case "systemInfo":
       if let systemInfo { systemInfoSummary(systemInfo) }
     default:
-      if let widget = pluginWidgets.first(where: { "plugin:\($0.id)" == item.id }) {
-        pluginDashboardCard(widget)
-      }
+      EmptyView()
     }
   }
 
@@ -516,7 +512,7 @@ struct NativeDashboardPage: View {
     {
       decoded = list
     }
-    widgetItems = NativeDashboardWidgetConfig.merged(saved: decoded, plugins: pluginWidgets)
+    widgetItems = NativeDashboardWidgetConfig.merged(saved: decoded)
   }
 
   // MARK: - 1. 媒体库统计
@@ -1071,24 +1067,6 @@ struct NativeDashboardPage: View {
     }
     .padding(.horizontal, 15)
     .padding(.vertical, 11)
-  }
-
-  // MARK: - 12. 插件 JSON 动态仪表盘卡片
-
-  /// 只接收已解析的原生卡片，边框与标题由插件控制。
-  private func pluginDashboardCard(_ widget: NativeDashboardPluginWidget) -> some View {
-    VStack(alignment: .leading, spacing: 10) {
-      if widget.showBorder {
-        sectionTitle(widget.displayTitle, detail: widget.subtitle ?? L10n.text("插件组件"))
-        CinematicPanel(padding: 14) {
-          NativePluginJSONRenderer(session: session, nodes: widget.nodes)
-        }
-      } else {
-        NativePluginJSONRenderer(session: session, nodes: widget.nodes)
-      }
-    }
-    .accessibilityElement(children: .contain)
-    .accessibilityIdentifier("native-dashboard-plugin-\(widget.pluginID)")
   }
 
   // MARK: - 辅助组件
@@ -1997,79 +1975,7 @@ struct NativeDashboardSchedule: Decodable, Sendable {
   }
 }
 
-/// 仪表板目录只提供插件身份和分区，渲染模式需读取详情。
-private struct NativeDashboardPluginMeta: Decodable, Sendable {
-  let id: String
-  let name: String?
-  let nameI18n: String?
-  let key: String?
-
-  private enum CodingKeys: String, CodingKey {
-    case id, name, key
-    case nameI18n = "name_i18n"
-  }
-
-  /// 展示名优先后端并行译文字段，缺失时回退原文。
-  var displayName: String? {
-    (nameI18n?.isEmpty == false ? nameI18n : nil) ?? name
-  }
-}
-
-/// 仪表板详情，旧版服务可省略渲染模式。
-private struct NativeDashboardPluginPayload: Decodable, Sendable {
-  /// 插件声明的仪表板展示参数。
-  struct Attrs: Decodable, Sendable {
-    let border: Bool?
-    let title: String?
-    let titleI18n: String?
-    let subtitle: String?
-    let subtitleI18n: String?
-    let refresh: Int?
-
-    private enum CodingKeys: String, CodingKey {
-      case border, title, subtitle, refresh
-      case titleI18n = "title_i18n"
-      case subtitleI18n = "subtitle_i18n"
-    }
-
-    var displayTitle: String? { (titleI18n?.isEmpty == false ? titleI18n : nil) ?? title }
-    var displaySubtitle: String? {
-      (subtitleI18n?.isEmpty == false ? subtitleI18n : nil) ?? subtitle
-    }
-  }
-
-  let name: String?
-  let nameI18n: String?
-  let renderMode: String?
-  let attrs: Attrs?
-  let elements: [JSONValue]?
-
-  private enum CodingKeys: String, CodingKey {
-    case name, attrs, elements
-    case nameI18n = "name_i18n"
-    case renderMode = "render_mode"
-  }
-
-  var displayName: String? { (nameI18n?.isEmpty == false ? nameI18n : nil) ?? name }
-}
-
-/// 仅缓存可在「我的」和组件编排页使用的原生仪表板。
-private struct NativeDashboardPluginWidget: Identifiable, Sendable {
-  let id: String
-  let pluginID: String
-  let title: String
-  let attrTitle: String?
-  let subtitle: String?
-  let showBorder: Bool
-  let nodes: [NativePluginJSONNode]
-
-  var displayTitle: String {
-    if let attrTitle, !attrTitle.isEmpty { return attrTitle }
-    return title
-  }
-}
-
-/// 可编排的仪表盘组件配置（全量覆盖内置监控组件及所有插件注册的 JSON 仪表板组件）。
+/// 可编排的仪表盘组件配置（内置监控组件）。
 private struct NativeDashboardWidgetConfig: Identifiable, Codable, Equatable, Sendable {
   let id: String
   var title: String
@@ -2104,15 +2010,10 @@ private struct NativeDashboardWidgetConfig: Identifiable, Codable, Equatable, Se
 
   /// 仅恢复本次可用的组件，避免旧编排重新引入无法渲染的卡片。
   static func merged(
-    saved: [NativeDashboardWidgetConfig], plugins: [NativeDashboardPluginWidget]
+    saved: [NativeDashboardWidgetConfig]
   ) -> [NativeDashboardWidgetConfig] {
-    var available: [String: NativeDashboardWidgetConfig] = Dictionary(
+    let available: [String: NativeDashboardWidgetConfig] = Dictionary(
       uniqueKeysWithValues: defaults.map { ($0.id, $0) })
-    for plugin in plugins {
-      let key = "plugin:\(plugin.id)"
-      available[key] = NativeDashboardWidgetConfig(
-        id: key, title: plugin.displayTitle, symbol: "puzzlepiece.extension", enabled: true)
-    }
     var seen: Set<String> = []
     var result: [NativeDashboardWidgetConfig] = []
     for item in saved {
@@ -2126,12 +2027,6 @@ private struct NativeDashboardWidgetConfig: Identifiable, Codable, Equatable, Se
         result.insert(base, at: 0)
       } else {
         result.append(base)
-      }
-    }
-    for plugin in plugins {
-      let key = "plugin:\(plugin.id)"
-      if let item = available[key], seen.insert(key).inserted {
-        result.append(item)
       }
     }
     return result
@@ -2257,7 +2152,6 @@ private struct NativeDashboardCacheSnapshot {
   let transferTrend: [Int]
   let schedules: [NativeDashboardSchedule]?
   let systemInfo: NativeDashboardSystemInfo?
-  let pluginWidgets: [NativeDashboardPluginWidget]
   let communityProfile: CommunityProfile?
 }
 

@@ -47,7 +47,6 @@ final class WidgetService {
   }
 
   /// 普通启动不读取共享区域，也不为未启用用户发送任何新增请求。
-  /// 桌面交互指令的跨进程 Darwin 通知由 `PluginNativeCapabilitiesService` 内的 `DarwinWidgetCommandRouter` 单点原子消费。
   private init() {}
 
   /// 按指定 `kind` 请求刷新对应桌面小组件时间线（供同时依赖 `PhotosUI` 的模块调用，规避 iOS 26 SDK 同文件导入 `WidgetKit` 遮蔽 `PHPickerViewController`）。

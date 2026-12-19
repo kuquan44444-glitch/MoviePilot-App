@@ -282,7 +282,6 @@ final class NativeAppModel: ObservableObject {
       NativeSystemRouteHub.shared.clearPending()
     }
     manager.disconnect()
-    NativeAgentPetStore.resetAll()
     NativeGlobalUserPolicyStore.resetAll()
     NativeMediaPlaybackLauncher.shared.dismissSessionBoundPlayer(animated: false)
     NotificationService.shared.attachNative(nil)
@@ -423,9 +422,7 @@ final class NativeAppModel: ObservableObject {
       try manager.logout()
       isSwitchingServer = false
       previousAuthenticatedInstance = nil
-      NativeAgentPetStore.resetAll()
       NativeGlobalUserPolicyStore.resetAll()
-      PluginWebViewPool.shared.resetForSessionChange()
       NativePageDataCache.shared.clearAll()
       NativeMediaArtworkCache.shared.clearMemory()
       usageReportTask?.cancel()
@@ -465,9 +462,7 @@ final class NativeAppModel: ObservableObject {
       previousAuthenticatedInstance = nil
       let target = selected ?? saved.first(where: { $0.id == instance.id })
       if let target { selected = target }
-      NativeAgentPetStore.resetAll()
       NativeGlobalUserPolicyStore.resetAll()
-      PluginWebViewPool.shared.resetForSessionChange()
       NativePageDataCache.shared.clearAll()
       NativeMediaArtworkCache.shared.clearMemory()
       usageReportTask?.cancel()
@@ -635,10 +630,6 @@ final class NativeAppModel: ObservableObject {
       NotificationService.shared.clearStoredState(for: instance.id)
       NotificationService.shared.clearSharedIcons(for: instance.address)
       await LegacyWebsiteStorage.erase(for: instance.id)
-      await PluginRemoteDiskCache.shared.clear(instanceOrigin: instance.address.url.absoluteString)
-      if forgettingActiveSession {
-        PluginWebViewPool.shared.resetForSessionChange()
-      }
       try check(id)
       CloudflareAccessAuthManager.shared.clearSession(for: instance.address)
       cloudflareSessionRevision &+= 1

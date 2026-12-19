@@ -22,7 +22,6 @@ struct NativeSettingsHubPage: View {
   let currentLanguage: AppLanguage
   let onNavigate: (NativeWorkspaceDestination) -> Void
   let onOpenModules: () -> Void
-  let onOpenPlugins: () -> Void
   let onSelectLanguage: (AppLanguage) -> Void
   let onSwitchServer: () -> Void
   let onLogout: () -> Void
@@ -47,7 +46,6 @@ struct NativeSettingsHubPage: View {
     currentLanguage: AppLanguage,
     onNavigate: @escaping (NativeWorkspaceDestination) -> Void,
     onOpenModules: @escaping () -> Void,
-    onOpenPlugins: @escaping () -> Void,
     onSelectLanguage: @escaping (AppLanguage) -> Void,
     onSwitchServer: @escaping () -> Void,
     onLogout: @escaping () -> Void,
@@ -58,7 +56,6 @@ struct NativeSettingsHubPage: View {
     self.currentLanguage = currentLanguage
     self.onNavigate = onNavigate
     self.onOpenModules = onOpenModules
-    self.onOpenPlugins = onOpenPlugins
     self.onSelectLanguage = onSelectLanguage
     self.onSwitchServer = onSwitchServer
     self.onLogout = onLogout
@@ -131,8 +128,6 @@ struct NativeSettingsHubPage: View {
         NativeMediaArtworkCache.shared.clearSession(session)
         NativePageDataCache.shared.clearAll()
         NativeMediaLibraryStatusStore.shared.clearAll()
-        PluginWebViewPool.shared.resetForSessionChange()
-        Task { await PluginRemoteDiskCache.shared.clearAll() }
         cacheBytes = 0
         cacheClearedNotice = true
       }
@@ -151,9 +146,7 @@ struct NativeSettingsHubPage: View {
     }
     .onAppear {
       Task {
-        let artworkBytes = await NativeMediaArtworkCache.shared.diskCacheSizeBytes(for: session)
-        let pluginBytes = await PluginRemoteDiskCache.shared.diskUsageBytes()
-        cacheBytes = artworkBytes + pluginBytes
+        cacheBytes = await NativeMediaArtworkCache.shared.diskCacheSizeBytes(for: session)
       }
     }
   }
@@ -399,9 +392,7 @@ struct NativeSettingsHubPage: View {
 
   /// 仅加载精简设置页仍展示的数据：本地缓存大小与媒体服务器数量。
   private func loadOverview(forceRefresh: Bool = false) async {
-    let artworkBytes = await NativeMediaArtworkCache.shared.diskCacheSizeBytes(for: session)
-    let pluginBytes = await PluginRemoteDiskCache.shared.diskUsageBytes()
-    cacheBytes = artworkBytes + pluginBytes
+    cacheBytes = await NativeMediaArtworkCache.shared.diskCacheSizeBytes(for: session)
     guard snapshot.user.isSuperuser else { return }
     guard let ep = try? APIEndpoint(path: ["system", "setting", "MediaServers"]) else { return }
     let servers = try? await session.request(

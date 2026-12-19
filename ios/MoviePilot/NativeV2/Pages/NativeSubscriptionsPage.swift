@@ -1950,7 +1950,6 @@ private struct NativeSubscribeRowCardContainer<Content: View>: View {
     .background {
       backdropLayers(toneColor: currentTone)
     }
-    .petCardEdge()
     .clipShape(shape)
     .overlay {
       shape.strokeBorder(

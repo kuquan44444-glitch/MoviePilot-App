@@ -91,8 +91,6 @@ private struct NativeSystemEnvSettingsView: View {
   @State private var attempt = 0
   @State private var feedback: NativeSettingsFeedback?
   @EnvironmentObject private var policyStore: NativeGlobalUserPolicyStore
-  @AppStorage("nativeV2.showFloatingAssistant") private var showFloatingAssistant = true
-  @ObservedObject private var petStore: NativeAgentPetStore
 
   /// 仅长文本或逗号分隔列表采用上下两行编辑，其余单行参数统一右对齐放置在行尾。
   private static let multilineFieldKeys: Set<String> = [
@@ -104,11 +102,9 @@ private struct NativeSystemEnvSettingsView: View {
     "PLUGIN_LOCAL_REPO_PATHS",
   ]
 
-  /// 复用当前登录会话的悬浮助手状态，开关修改即时同步到主界面。
   init(session: NativeSession, scope: NativeSystemSettingsScope) {
     self.session = session
     self.scope = scope
-    _petStore = ObservedObject(wrappedValue: NativeAgentPetStore.shared(for: session))
   }
 
   /// 普通用户只管理本机悬浮入口。
@@ -124,9 +120,6 @@ private struct NativeSystemEnvSettingsView: View {
         VStack(alignment: .leading, spacing: 20) {
           if let feedback {
             feedbackBanner(feedback)
-          }
-          if scope == .assistant {
-            floatingAssistantSection
           }
           if canEditServerSettings {
             if isLoading && loaded == nil {
@@ -151,7 +144,6 @@ private struct NativeSystemEnvSettingsView: View {
       .refreshable {
         if scope == .assistant {
           _ = await policyStore.fetchLatestPolicy()
-          petStore.refresh()
         }
         if canEditServerSettings {
           await load()
@@ -182,9 +174,6 @@ private struct NativeSystemEnvSettingsView: View {
       }
     }
     .task(id: attempt) {
-      if scope == .assistant {
-        petStore.refresh()
-      }
       if canEditServerSettings {
         await load()
       } else {
@@ -210,36 +199,6 @@ private struct NativeSystemEnvSettingsView: View {
   /// 隐藏值不会单独触发提交。
   private var hasChanges: Bool {
     visibleFields.contains { draft[$0.key] != loaded?.initial[$0.key] }
-  }
-
-  /// 客户端悬浮智能助手入口开关；仅当后端启用了 Agent 且未隐藏入口时展示，变更即时生效。
-  @ViewBuilder
-  private var floatingAssistantSection: some View {
-    if petStore.canShowFloatingAssistant {
-      VStack(alignment: .leading, spacing: 8) {
-        mutedSectionHeader(L10n.text("悬浮入口"))
-        CinematicPanel {
-          toggleSettingRow(
-            L10n.text("悬浮智能助手"),
-            isOn: Binding(
-              get: { petStore.canShowFloatingAssistant && showFloatingAssistant },
-              set: { next in
-                guard petStore.canShowFloatingAssistant else { return }
-                showFloatingAssistant = next
-              }
-            ),
-            id: "native-settings-hub-floating-assistant"
-          )
-        }
-      }
-    } else if !canEditServerSettings {
-      CinematicPanel {
-        Text(L10n.text("服务端当前未开启悬浮智能助手入口。"))
-          .font(.subheadline)
-          .foregroundStyle(.secondary)
-          .frame(maxWidth: .infinity, alignment: .leading)
-      }
-    }
   }
 
   /// 首次读取使用与表单同宽的骨架。
@@ -541,7 +500,6 @@ private struct NativeSystemEnvSettingsView: View {
       draft = saved.initial
       if scope == .assistant {
         _ = await policyStore.fetchLatestPolicy()
-        petStore.refresh()
       } else {
         let images = NativeGlobalImageSettingsStore.shared
         let current = images.currentSettings(for: session)

@@ -18,7 +18,6 @@ struct NativeV2RootView: View {
   @State private var pendingForget: SavedInstance?
   @State private var showsAPIKey = false
   @State private var showsPassword = false
-  @State private var showsPlugins = false
   @State private var hasCompletedInitialBoot = false
   @FocusState private var focused: Field?
   @Environment(\.scenePhase) private var scenePhase
@@ -53,16 +52,10 @@ struct NativeV2RootView: View {
           NativeV2MainShell(
             session: session,
             snapshot: snapshot,
-            showsPlugins: $showsPlugins,
             currentLanguage: model.language,
             onSelectLanguage: { model.selectLanguage($0) },
             onSwitchServer: { model.beginSwitchServer() },
-            onLogout: { model.logout() },
-            pluginDestination: {
-              if let current = manager.currentSession, current.scope == snapshot.scope {
-                NativePluginCatalogView(session: current)
-              }
-            }
+            onLogout: { model.logout() }
           )
           .nativeProvideVerticalBarEdge()
           .id(snapshot.scope.generation)
@@ -178,12 +171,6 @@ struct NativeV2RootView: View {
     }
     .environment(\.locale, Locale(identifier: model.language.rawValue))
     .nativeAppearanceRoot()
-    .onChange(of: manager.state) { state in
-      if case .authenticated(let snapshot) = state, snapshot.user.isSuperuser {
-        return
-      }
-      showsPlugins = false
-    }
     .onChange(of: routeHub.pendingTarget) { target in
       guard target != nil else { return }
       if authenticated {
