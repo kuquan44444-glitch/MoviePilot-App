@@ -127,23 +127,11 @@
       "en": "4K disc",
       "vi": "Đĩa 4K gốc"
     },
-    "5分钟绑定码": {
-      "zh-Hans": "5分钟绑定码",
-      "zh-Hant": "5 分鐘綁定碼",
-      "en": "5-minute pairing code",
-      "vi": "Mã ghép nối 5 phút"
-    },
     "6 位动态验证码 (OTP)": {
       "zh-Hans": "6 位动态验证码 (OTP)",
       "zh-Hant": "6 位數動態驗證碼 (OTP)",
       "en": "6-digit verification code (OTP)",
       "vi": "Mã xác thực 6 số (OTP)"
-    },
-    "AI 对话与自动化操控": {
-      "zh-Hans": "AI 对话与自动化操控",
-      "zh-Hant": "AI 對話與自動化操控",
-      "en": "Conversational control",
-      "vi": "Điều khiển qua trò chuyện AI và tự động hóa"
     },
     "APNs 提醒": {
       "zh-Hans": "APNs 提醒",
@@ -156,12 +144,6 @@
       "zh-Hant": "AVPlayer 原生",
       "en": "AVPlayer Native",
       "vi": "AVPlayer gốc"
-    },
-    "App 导航连接已中断。请确认实例前端已更新，再重新打开。": {
-      "zh-Hans": "App 导航连接已中断。请确认实例前端已更新，再重新打开。",
-      "zh-Hant": "App 導航連接已中斷。請確認實例前端已更新，再重新打開。",
-      "en": "The app navigation connection was interrupted. Update the server frontend, then reopen.",
-      "vi": "Kết nối điều hướng của ứng dụng đã bị gián đoạn. Hãy cập nhật giao diện web của máy chủ rồi mở lại."
     },
     "BD-J 交互式光盘 · 请直接播放正片": {
       "zh-Hans": "BD-J 交互式光盘 · 请直接播放正片",
@@ -289,18 +271,6 @@
       "en": "MoviePilot server address",
       "vi": "Địa chỉ máy chủ MoviePilot"
     },
-    "MoviePilot 正在准备页面": {
-      "zh-Hans": "MoviePilot 正在准备页面",
-      "zh-Hant": "MoviePilot 正在準備頁面",
-      "en": "MoviePilot is preparing the page",
-      "vi": "MoviePilot đang chuẩn bị trang"
-    },
-    "MoviePilot 状态": {
-      "zh-Hans": "MoviePilot 状态",
-      "zh-Hant": "MoviePilot 狀態",
-      "en": "MoviePilot Status",
-      "vi": "Trạng thái MoviePilot"
-    },
     "NAS 为只读来源": {
       "zh-Hans": "NAS 为只读来源",
       "zh-Hant": "NAS 為唯讀來源",
@@ -336,18 +306,6 @@
       "zh-Hant": "Part 分段",
       "en": "Part suffix",
       "vi": "Đoạn Part"
-    },
-    "Plex 访问令牌 (X-Plex-Token)": {
-      "zh-Hans": "Plex 访问令牌 (X-Plex-Token)",
-      "zh-Hant": "Plex 存取權杖 (X-Plex-Token)",
-      "en": "Plex Access Token (X-Plex-Token)",
-      "vi": "Token truy cập Plex (X-Plex-Token)"
-    },
-    "RSS 刷新": {
-      "zh-Hans": "RSS 刷新",
-      "zh-Hant": "RSS 重新整理",
-      "en": "RSS refresh",
-      "vi": "Làm mới RSS"
     },
     "Rclone 复制": {
       "zh-Hans": "Rclone 复制",
@@ -433,12 +391,6 @@
       "en": "Legacy WebView Mode for Vue Plugins",
       "vi": "Chế độ web tương thích cho plugin Vue"
     },
-    "Vue 插件运行容器": {
-      "zh-Hans": "Vue 插件运行容器",
-      "zh-Hant": "Vue 外掛執行容器",
-      "en": "Vue Plugin Runtime",
-      "vi": "Môi trường chạy plugin Vue"
-    },
     "qBittorrent 分类": {
       "zh-Hans": "qBittorrent 分类",
       "zh-Hant": "qBittorrent 分類",
@@ -450,12 +402,6 @@
       "zh-Hant": "「%@」不是藍光原盤",
       "en": "“%@” is not a Blu-ray disc",
       "vi": "“%@” không phải đĩa Blu-ray gốc"
-    },
-    "上一页预览": {
-      "zh-Hans": "上一页预览",
-      "zh-Hant": "上一頁預覽",
-      "en": "Previous page preview",
-      "vi": "Xem trước trang trước"
     },
     "上传速度": {
       "zh-Hans": "上传速度",
@@ -546,12 +492,6 @@
       "zh-Hant": "下載器路徑",
       "en": "Downloader path",
       "vi": "Đường dẫn trình tải xuống"
-    },
-    "下载未完成": {
-      "zh-Hans": "下载未完成",
-      "zh-Hant": "下載未完成",
-      "en": "Download incomplete",
-      "vi": "Tải xuống chưa hoàn tất"
     },
     "下载状态": {
       "zh-Hans": "下载状态",
@@ -703,12 +643,6 @@
       "en": "qBittorrent only",
       "vi": "Chỉ qBittorrent hỗ trợ"
     },
-    "仅全能增强内核支持视频强制软解，系统原生内核仅支持硬解或音频软解": {
-      "zh-Hans": "仅全能增强内核支持视频强制软解，系统原生内核仅支持硬解或音频软解",
-      "zh-Hant": "僅全能增強核心支援視訊強制軟解，系統原生核心僅支援硬解或音訊軟解",
-      "en": "Only the enhanced engine supports forced software video decoding; the system native engine supports hardware decoding or software audio decoding",
-      "vi": "Chỉ engine phát tăng cường toàn năng mới hỗ trợ giải mã video bằng phần mềm; engine phát gốc của hệ thống chỉ hỗ trợ giải mã video bằng phần cứng hoặc giải mã âm thanh bằng phần mềm"
-    },
     "仅删除历史记录": {
       "zh-Hans": "仅删除历史记录",
       "zh-Hant": "僅刪除歷史記錄",
@@ -762,12 +696,6 @@
       "zh-Hant": "從佇列移除",
       "en": "Remove from queue",
       "vi": "Xóa khỏi hàng đợi"
-    },
-    "代理 · 性能与日志": {
-      "zh-Hans": "代理 · 性能与日志",
-      "zh-Hant": "代理 · 效能與日誌",
-      "en": "Proxy, performance and logs",
-      "vi": "Proxy · hiệu năng và nhật ký"
     },
     "代理配置": {
       "zh-Hans": "代理配置",
@@ -829,24 +757,6 @@
       "en": "Open in External Player",
       "vi": "Mở bằng trình phát ngoài"
     },
-    "使用实例配置": {
-      "zh-Hans": "使用实例配置",
-      "zh-Hant": "使用實例配置",
-      "en": "Use instance settings",
-      "vi": "Dùng cấu hình máy chủ"
-    },
-    "使用带 Push Notifications 能力的签名和已配置的 Server 后开启。": {
-      "zh-Hans": "使用带 Push Notifications 能力的签名和已配置的 Server 后开启。",
-      "zh-Hant": "使用帶 Push Notifications 能力的簽名和已配置的 Server 後開啟。",
-      "en": "Enable after signing with Push Notifications capability and configuring the Server.",
-      "vi": "Bật sau khi ký bằng chứng chỉ có quyền Push Notifications và đã cấu hình Server."
-    },
-    "使用此资料的小组件将停止显示内容。": {
-      "zh-Hans": "使用此资料的小组件将停止显示内容。",
-      "zh-Hant": "使用此資料的小組件將停止顯示內容。",
-      "en": "Widgets using this profile will stop displaying content.",
-      "vi": "Widget dùng hồ sơ này sẽ ngừng hiển thị nội dung."
-    },
     "使用自定义字体": {
       "zh-Hans": "使用自定义字体",
       "zh-Hant": "使用自訂字型",
@@ -858,12 +768,6 @@
       "zh-Hant": "使用通行密鑰登錄",
       "en": "Sign in with a passkey",
       "vi": "Đăng nhập bằng passkey"
-    },
-    "使用默认服务中心": {
-      "zh-Hans": "使用默认服务中心",
-      "zh-Hant": "使用預設服務中心",
-      "en": "Use default notification server",
-      "vi": "Dùng trung tâm máy chủ mặc định"
     },
     "例如：书房 NAS": {
       "zh-Hans": "例如：书房 NAS",
@@ -1008,30 +912,6 @@
       "zh-Hant": "允許自簽名 HTTPS 憑證",
       "en": "Allow self-signed HTTPS certificates",
       "vi": "Cho phép chứng chỉ HTTPS tự ký"
-    },
-    "免费 Apple 个人签名没有 APNs 能力。主屏幕通知使用相同的私有 Server，无需开发者账号。": {
-      "zh-Hans": "免费 Apple 个人签名没有 APNs 能力。主屏幕通知使用相同的私有 Server，无需开发者账号。",
-      "zh-Hant": "免費 Apple 個人簽名沒有 APNs 能力。主屏幕通知使用相同的私有 Server，無需開發者帳號。",
-      "en": "Free Apple personal signing does not support APNs. Home Screen notifications use the same private Server and need no developer account.",
-      "vi": "Ký cá nhân Apple miễn phí không có quyền APNs. Thông báo màn hình chính dùng cùng Server riêng và không cần tài khoản nhà phát triển."
-    },
-    "免费自签也可接收通知": {
-      "zh-Hans": "免费自签也可接收通知",
-      "zh-Hant": "免費自簽也可接收通知",
-      "en": "Notifications with free signing",
-      "vi": "Ký miễn phí vẫn nhận được thông báo"
-    },
-    "入库与重整理": {
-      "zh-Hans": "入库与重整理",
-      "zh-Hant": "入庫與重新整理",
-      "en": "Import and re-transfer",
-      "vi": "Đưa vào thư viện và sắp xếp lại"
-    },
-    "入库记录与手动重整理": {
-      "zh-Hans": "入库记录与手动重整理",
-      "zh-Hant": "入庫記錄與手動重整理",
-      "en": "Import logs & re-transfer",
-      "vi": "Lịch sử đưa vào thư viện và sắp xếp lại thủ công"
     },
     "全局搜索": {
       "zh-Hans": "全局搜索",
@@ -1411,12 +1291,6 @@
       "en": "Remove saved server",
       "vi": "Xóa máy chủ đã lưu"
     },
-    "删除已保存的服务？": {
-      "zh-Hans": "删除已保存的服务？",
-      "zh-Hant": "刪除已保存的服務？",
-      "en": "Delete saved server?",
-      "vi": "Xóa máy chủ đã lưu?"
-    },
     "删除整理记录": {
       "zh-Hans": "删除整理记录",
       "zh-Hant": "刪除整理記錄",
@@ -1470,12 +1344,6 @@
       "zh-Hant": "刪除服務？",
       "en": "Delete server?",
       "vi": "Xóa máy chủ?"
-    },
-    "删除订阅历史": {
-      "zh-Hans": "删除订阅历史",
-      "zh-Hant": "刪除訂閱歷史",
-      "en": "Delete Subscription History",
-      "vi": "Xóa lịch sử đăng ký theo dõi"
     },
     "删除记录…": {
       "zh-Hans": "删除记录…",
@@ -1585,12 +1453,6 @@
       "en": "Refreshing…",
       "vi": "Đang làm mới…"
     },
-    "刷新账号状态": {
-      "zh-Hans": "刷新账号状态",
-      "zh-Hant": "重新整理帳號狀態",
-      "en": "Refresh Account",
-      "vi": "Làm mới trạng thái tài khoản"
-    },
     "前进 10 秒": {
       "zh-Hans": "前进 10 秒",
       "zh-Hant": "前進 10 秒",
@@ -1698,12 +1560,6 @@
       "zh-Hant": "原名",
       "en": "Original title",
       "vi": "Tên gốc"
-    },
-    "原生通知需要系统授权": {
-      "zh-Hans": "原生通知需要系统授权",
-      "zh-Hant": "原生通知需要系統授權",
-      "en": "Native notifications require permission",
-      "vi": "Thông báo gốc cần quyền của hệ thống"
     },
     "原盘路径不可访问，已直接继续播放": {
       "zh-Hans": "原盘路径不可访问，已直接继续播放",
@@ -1891,12 +1747,6 @@
       "en": "By name",
       "vi": "Sắp thứ tự theo tên"
     },
-    "名称识别与规则验证": {
-      "zh-Hans": "名称识别与规则验证",
-      "zh-Hant": "名稱識別與規則驗證",
-      "en": "Test title parsing & rules",
-      "vi": "Nhận diện tên và kiểm tra quy tắc"
-    },
     "名称（A → Z）": {
       "zh-Hans": "名称（A → Z）",
       "zh-Hant": "名稱（A → Z）",
@@ -1914,12 +1764,6 @@
       "zh-Hant": "背景中轉",
       "en": "Proxy",
       "vi": "Chuyển tiếp nền"
-    },
-    "后台任务查看与触发": {
-      "zh-Hans": "后台任务查看与触发",
-      "zh-Hant": "背景任務檢視與觸發",
-      "en": "Inspect & run background jobs",
-      "vi": "Xem và kích hoạt tác vụ nền"
     },
     "后台刷新": {
       "zh-Hans": "后台刷新",
@@ -1945,12 +1789,6 @@
       "en": "Back 10 seconds",
       "vi": "Tua lại 10 giây"
     },
-    "含海报": {
-      "zh-Hans": "含海报",
-      "zh-Hant": "含海報",
-      "en": "Poster available",
-      "vi": "Có poster"
-    },
     "启动与后台定期检查新版提醒，不自动下载": {
       "zh-Hans": "启动与后台定期检查新版提醒，不自动下载",
       "zh-Hant": "啟動時及背景定期檢查新版，只提醒更新。",
@@ -1969,12 +1807,6 @@
       "en": "Active",
       "vi": "Đang bật"
     },
-    "启用后可在系统小组件中选择此服务。": {
-      "zh-Hans": "启用后可在系统小组件中选择此服务。",
-      "zh-Hant": "啟用後可在系統小組件中選擇此服務。",
-      "en": "Enable to select this server in system widgets.",
-      "vi": "Sau khi bật, có thể chọn máy chủ này trong widget hệ thống."
-    },
     "启用小组件": {
       "zh-Hans": "启用小组件",
       "zh-Hant": "啟用小組件",
@@ -1987,23 +1819,11 @@
       "en": "Enable Danmaku Proxy",
       "vi": "Bật dịch vụ proxy bình luận chạy"
     },
-    "启用当前账号": {
-      "zh-Hans": "启用当前账号",
-      "zh-Hant": "啟用當前帳號",
-      "en": "Enable current account",
-      "vi": "Bật tài khoản hiện tại"
-    },
     "喜剧": {
       "zh-Hans": "喜剧",
       "zh-Hant": "喜劇",
       "en": "Comedy",
       "vi": "Hài"
-    },
-    "图标加载中": {
-      "zh-Hans": "图标加载中",
-      "zh-Hant": "圖標加載中",
-      "en": "Loading icon",
-      "vi": "Đang tải biểu tượng"
     },
     "在 App 中启用小组件，再长按选择服务和内容": {
       "zh-Hans": "在 App 中启用小组件，再长按选择服务和内容",
@@ -2017,35 +1837,17 @@
       "en": "Check widgets in the app",
       "vi": "Kiểm tra widget trong ứng dụng"
     },
-    "在 Safari 打开通知网页，添加到主屏幕，再从主屏幕打开并输入绑定码。通知由主屏幕网页接收，点击后可返回 App。": {
-      "zh-Hans": "在 Safari 打开通知网页，添加到主屏幕，再从主屏幕打开并输入绑定码。通知由主屏幕网页接收，点击后可返回 App。",
-      "zh-Hant": "在 Safari 開啟通知網頁，加入主畫面，再從主畫面開啟並輸入綁定碼。通知由主畫面網頁接收，點擊後可返回 App。",
-      "en": "Open the notification page in Safari and add it to the Home Screen. Open it there and enter the pairing code. Tap a notification to return to the app.",
-      "vi": "Mở trang thông báo trong Safari, thêm vào màn hình chính, rồi mở từ màn hình chính và nhập mã ghép nối. Trang trên màn hình chính sẽ nhận thông báo; nhấn vào thông báo để quay lại ứng dụng."
-    },
     "在线搜片指定": {
       "zh-Hans": "在线搜片指定",
       "zh-Hant": "搜尋並指定媒體",
       "en": "Find a media match",
       "vi": "Chỉ định khớp khi tìm phim trực tuyến"
     },
-    "在锁屏查看下载、上传速度及只读状态。": {
-      "zh-Hans": "在锁屏查看下载、上传速度及只读状态。",
-      "zh-Hant": "在鎖定畫面查看下載、上傳速度及唯讀狀態。",
-      "en": "View download and upload speeds and read-only status on the Lock Screen.",
-      "vi": "Xem tốc độ tải xuống, tải lên và trạng thái chỉ đọc trên màn hình khóa."
-    },
     "地址": {
       "zh-Hans": "地址",
       "zh-Hant": "位址",
       "en": "Address",
       "vi": "Địa chỉ"
-    },
-    "地址中不要包含账号或密码。连接后再安全登录。": {
-      "zh-Hans": "地址中不要包含账号或密码。连接后再安全登录。",
-      "zh-Hant": "地址中不要包含帳號或密碼。連接後再安全登錄。",
-      "en": "Do not include a username or password in the address. Sign in securely after connecting.",
-      "vi": "Không đưa tài khoản hoặc mật khẩu vào địa chỉ. Hãy đăng nhập an toàn sau khi kết nối."
     },
     "均衡光感": {
       "zh-Hans": "均衡光感",
@@ -2082,12 +1884,6 @@
       "zh-Hant": "填寫 ID",
       "en": "Enter ID",
       "vi": "Nhập ID"
-    },
-    "填写便于区分服务的名称。": {
-      "zh-Hans": "填写便于区分服务的名称。",
-      "zh-Hant": "填寫便於區分服務的名稱。",
-      "en": "Enter a name to identify this server.",
-      "vi": "Nhập tên dễ phân biệt máy chủ."
     },
     "复制": {
       "zh-Hans": "复制",
@@ -2215,18 +2011,6 @@
       "en": "External Player URL Template",
       "vi": "Mẫu URL trình phát ngoài"
     },
-    "多存储浏览与整理播放": {
-      "zh-Hans": "多存储浏览与整理播放",
-      "zh-Hant": "多儲存瀏覽與整理播放",
-      "en": "Browse storage & transfer",
-      "vi": "Duyệt nhiều bộ lưu trữ, sắp xếp và phát"
-    },
-    "多站搜索与精细筛选": {
-      "zh-Hans": "多站搜索与精细筛选",
-      "zh-Hant": "多站搜尋與精細篩選",
-      "en": "Multi-site torrent search",
-      "vi": "Tìm kiếm nhiều trang nguồn và lọc tinh"
-    },
     "多选": {
       "zh-Hans": "多选",
       "zh-Hant": "多選",
@@ -2274,12 +2058,6 @@
       "zh-Hant": "失敗",
       "en": "Failed",
       "vi": "Thất bại"
-    },
-    "头像已加载": {
-      "zh-Hans": "头像已加载",
-      "zh-Hant": "頭像已加載",
-      "en": "Avatar loaded",
-      "vi": "Đã tải ảnh đại diện"
     },
     "奇幻": {
       "zh-Hans": "奇幻",
@@ -2497,12 +2275,6 @@
       "en": "Done",
       "vi": "Hoàn tất"
     },
-    "完成的订阅会显示在这里": {
-      "zh-Hans": "完成的订阅会显示在这里",
-      "zh-Hant": "完成的訂閱會顯示在這裡",
-      "en": "Completed subscription history will be displayed here",
-      "vi": "Đăng ký theo dõi đã hoàn tất sẽ hiển thị tại đây"
-    },
     "完成自动或手动识别刮削整理后，历史记录将汇总于此。": {
       "zh-Hans": "完成自动或手动识别刮削整理后，历史记录将汇总于此。",
       "zh-Hant": "完成自動或手動辨識、刮削與整理後，歷史記錄會顯示在這裡。",
@@ -2593,12 +2365,6 @@
       "en": "Passwords are stored securely on this device only. Verification codes are never saved.",
       "vi": "Mật khẩu chỉ được lưu an toàn trên thiết bị này; mã xác thực không được lưu."
     },
-    "密码仅用于一次性换取访问令牌，不会保存明文密码。": {
-      "zh-Hans": "密码仅用于一次性换取访问令牌，不会保存明文密码。",
-      "zh-Hant": "密碼僅用於一次性換取存取權杖，不會儲存明文密碼。",
-      "en": "Your password is only used once to obtain a token and is never stored.",
-      "vi": "Mật khẩu chỉ dùng một lần để đổi lấy token truy cập; mật khẩu dạng rõ không được lưu."
-    },
     "密钥名称": {
       "zh-Hans": "密钥名称",
       "zh-Hant": "密鑰名稱",
@@ -2659,12 +2425,6 @@
       "en": "Widget background refresh is unavailable",
       "vi": "Làm mới nền cho widget tạm thời không khả dụng"
     },
-    "小组件资料不可用": {
-      "zh-Hans": "小组件资料不可用",
-      "zh-Hant": "小組件資料不可用",
-      "en": "Widget profile unavailable",
-      "vi": "Hồ sơ widget không khả dụng"
-    },
     "尚无数据": {
       "zh-Hans": "尚无数据",
       "zh-Hant": "尚無資料",
@@ -2706,12 +2466,6 @@
       "zh-Hant": "區域網路 NAS 的自簽憑證無法通過系統驗證時開啟",
       "en": "Enable if your local NAS uses a self-signed certificate",
       "vi": "Bật khi chứng chỉ tự ký của NAS trong mạng nội bộ không qua được kiểm tra của hệ thống"
-    },
-    "局域网 NAS 自签证书的兼容选项": {
-      "zh-Hans": "局域网 NAS 自签证书的兼容选项",
-      "zh-Hant": "區域網路 NAS 自簽憑證的相容性選項",
-      "en": "Compatibility option for a local NAS with a self-signed certificate",
-      "vi": "Tùy chọn tương thích cho chứng chỉ tự ký của NAS trong mạng nội bộ"
     },
     "局域网直连": {
       "zh-Hans": "局域网直连",
@@ -2875,18 +2629,6 @@
       "en": "Canceled",
       "vi": "Đã hủy"
     },
-    "已向系统申请推送令牌，稍后刷新查看绑定状态。": {
-      "zh-Hans": "已向系统申请推送令牌，稍后刷新查看绑定状态。",
-      "zh-Hant": "已向系統申請推送令牌，稍後刷新查看綁定狀態。",
-      "en": "Push registration requested. Refresh shortly to check pairing status.",
-      "vi": "Đã yêu cầu hệ thống cấp token đẩy; hãy làm mới sau ít phút để xem trạng thái ghép nối."
-    },
-    "已启用，只读显示当前账号允许的内容。": {
-      "zh-Hans": "已启用，只读显示当前账号允许的内容。",
-      "zh-Hant": "已啟用，只讀顯示當前帳號允許的內容。",
-      "en": "Enabled. Only content allowed for the current account is displayed.",
-      "vi": "Đã bật, chỉ hiển thị dạng chỉ đọc nội dung tài khoản hiện tại được phép xem."
-    },
     "已填充推荐名称：%@": {
       "zh-Hans": "已填充推荐名称：%@",
       "zh-Hant": "已填入建議名稱：%@",
@@ -2940,12 +2682,6 @@
       "zh-Hant": "已安裝外掛",
       "en": "Installed Plugins",
       "vi": "Plugin đã cài đặt"
-    },
-    "已安装管理与插件商店": {
-      "zh-Hans": "已安装管理与插件商店",
-      "zh-Hant": "已安裝管理與外掛商店",
-      "en": "Installed Plugins & Store",
-      "vi": "Quản lý plugin đã cài và cửa hàng plugin"
     },
     "已完成": {
       "zh-Hans": "已完成",
@@ -3037,12 +2773,6 @@
       "en": "Up to date",
       "vi": "Đã là bản mới nhất"
     },
-    "已显示全部内容": {
-      "zh-Hans": "已显示全部内容",
-      "zh-Hant": "已顯示全部內容",
-      "en": "All content displayed",
-      "vi": "Đã hiển thị toàn bộ nội dung"
-    },
     "已暂停": {
       "zh-Hans": "已暂停",
       "zh-Hant": "已暫停",
@@ -3072,12 +2802,6 @@
       "zh-Hant": "已清除",
       "en": "Cleared",
       "vi": "Đã dọn dẹp"
-    },
-    "已清理 Vue 插件本地缓存": {
-      "zh-Hans": "已清理 Vue 插件本地缓存",
-      "zh-Hant": "已清理 Vue 外掛本地快取",
-      "en": "Cleared local Vue plugin cache",
-      "vi": "Đã dọn bộ nhớ đệm cục bộ của plugin Vue"
     },
     "已清除「%@」的保存密码": {
       "zh-Hans": "已清除「%@」的保存密码",
@@ -3138,12 +2862,6 @@
       "zh-Hant": "已取得同源閘道憑證，MoviePilot 帳號權杖維持有效",
       "en": "Gateway access granted. Your MoviePilot session token is unchanged.",
       "vi": "Đã nhận thông tin xác thực cổng cùng nguồn; không ảnh hưởng token tài khoản MoviePilot"
-    },
-    "已订阅，规则读取失败，请到我的订阅中编辑": {
-      "zh-Hans": "已订阅，规则读取失败，请到我的订阅中编辑",
-      "zh-Hant": "已訂閱，無法讀取規則。請至「我的訂閱」編輯。",
-      "en": "Subscribed. The rules could not be loaded. Edit them in My subscriptions.",
-      "vi": "Đã đăng ký theo dõi nhưng không đọc được quy tắc. Hãy vào Đăng ký theo dõi của tôi để sửa"
     },
     "已认证": {
       "zh-Hans": "已认证",
@@ -3240,12 +2958,6 @@
       "zh-Hant": "應用程式商店有可用更新",
       "en": "An update is available in AppGallery",
       "vi": "Chợ ứng dụng có bản cập nhật"
-    },
-    "底层代理、并发与高级系统参数请在 Web 管理台配置。": {
-      "zh-Hans": "底层代理、并发与高级系统参数请在 Web 管理台配置。",
-      "zh-Hant": "底層代理、並行與進階系統參數請在 Web 管理台設定。",
-      "en": "Configure proxy, concurrency and advanced system settings in Web UI.",
-      "vi": "Hãy cấu hình proxy tầng dưới, mức đồng thời và thông số hệ thống nâng cao trong trang quản trị web."
     },
     "底部弹幕": {
       "zh-Hans": "底部弹幕",
@@ -3367,12 +3079,6 @@
       "en": "Current",
       "vi": "Hiện tại"
     },
-    "当前 App 尚不支持此实例要求的验证方式，请检查账户验证设置。": {
-      "zh-Hans": "当前 App 尚不支持此实例要求的验证方式，请检查账户验证设置。",
-      "zh-Hant": "當前 App 尚不支持此實例要求的驗證方式，請檢查賬戶驗證設置。",
-      "en": "This app does not support the verification method this server requires. Check the account verification settings.",
-      "vi": "Ứng dụng hiện tại chưa hỗ trợ cách xác thực máy chủ này yêu cầu. Hãy kiểm tra cài đặt xác thực tài khoản."
-    },
     "当前下载器类型尚未支持安全编辑；所有字段均为只读。请更新应用或服务器后重试。": {
       "zh-Hans": "当前下载器类型尚未支持安全编辑；所有字段均为只读。请更新应用或服务器后重试。",
       "zh-Hant": "目前的下載器類型僅支援唯讀。請更新 App 或伺服器後再試。",
@@ -3420,24 +3126,6 @@
       "zh-Hant": "當前安裝",
       "en": "This installation",
       "vi": "Bản cài đặt hiện tại"
-    },
-    "当前安装使用主屏幕通知。": {
-      "zh-Hans": "当前安装使用主屏幕通知。",
-      "zh-Hant": "當前安裝使用主屏幕通知。",
-      "en": "This installation uses Home Screen notifications.",
-      "vi": "Bản cài đặt hiện tại dùng thông báo màn hình chính."
-    },
-    "当前安装已解除绑定。": {
-      "zh-Hans": "当前安装已解除绑定。",
-      "zh-Hant": "當前安裝已解除綁定。",
-      "en": "This installation is unpaired.",
-      "vi": "Bản cài đặt hiện tại đã hủy ghép nối."
-    },
-    "当前安装的共享区域不可用，请检查安装或续签后重试。": {
-      "zh-Hans": "当前安装的共享区域不可用，请检查安装或续签后重试。",
-      "zh-Hant": "當前安裝的共享區域不可用，請檢查安裝或續簽後重試。",
-      "en": "Shared storage is unavailable. Check the installation or renew its signature, then retry.",
-      "vi": "Vùng chia sẻ của bản cài đặt hiện tại không khả dụng. Hãy kiểm tra bản cài đặt hoặc ký lại rồi thử lại."
     },
     "当前实例尚未启用原生通行密钥。": {
       "zh-Hans": "当前实例尚未启用原生通行密钥。",
@@ -3529,12 +3217,6 @@
       "en": "This folder is empty",
       "vi": "Thư mục hiện tại đang trống"
     },
-    "当前签名使用主屏幕通知": {
-      "zh-Hans": "当前签名使用主屏幕通知",
-      "zh-Hant": "當前簽名使用主屏幕通知",
-      "en": "This signature uses Home Screen notifications",
-      "vi": "Chữ ký hiện tại dùng thông báo màn hình chính"
-    },
     "当前系统无法完成注册，请检查系统版本、签名和域名关联。": {
       "zh-Hans": "当前系统无法完成注册，请检查系统版本、签名和域名关联。",
       "zh-Hant": "目前系統無法完成註冊，請檢查系統版本、簽名和網域關聯。",
@@ -3577,29 +3259,11 @@
       "en": "Current Account",
       "vi": "Tài khoản hiện tại"
     },
-    "当前账号没有可用的小组件内容。": {
-      "zh-Hans": "当前账号没有可用的小组件内容。",
-      "zh-Hant": "當前帳號沒有可用的小組件內容。",
-      "en": "No widget content is available for this account.",
-      "vi": "Tài khoản hiện tại không có nội dung widget khả dụng."
-    },
     "当前账号没有此操作权限。": {
       "zh-Hans": "当前账号没有此操作权限。",
       "zh-Hant": "目前帳號沒有此操作權限。",
       "en": "This account does not have permission for this action.",
       "vi": "Tài khoản hiện tại không có quyền thực hiện thao tác này."
-    },
-    "当前账号还没有绑定通知设备。": {
-      "zh-Hans": "当前账号还没有绑定通知设备。",
-      "zh-Hant": "當前帳號還沒有綁定通知設備。",
-      "en": "No notification devices are paired with this account.",
-      "vi": "Tài khoản hiện tại chưa liên kết thiết bị thông báo nào."
-    },
-    "当前连接地址不在服务端配置的访问域名（APP_DOMAIN）或允许列表中，请使用已配置的域名连接，或在 PASSKEY_NATIVE_INSTANCE_URLS 中补充当前地址。": {
-      "zh-Hans": "当前连接地址不在服务端配置的访问域名（APP_DOMAIN）或允许列表中，请使用已配置的域名连接，或在 PASSKEY_NATIVE_INSTANCE_URLS 中补充当前地址。",
-      "zh-Hant": "目前連線位址不在伺服器設定的存取網域（APP_DOMAIN）或允許清單中，請使用已設定的網域連線，或在 PASSKEY_NATIVE_INSTANCE_URLS 中補充目前位址。",
-      "en": "The current connection address is not in the server-configured access domain (APP_DOMAIN) or allowlist. Connect using a configured domain, or add the current address to PASSKEY_NATIVE_INSTANCE_URLS.",
-      "vi": "Địa chỉ kết nối hiện tại không nằm trong miền truy cập máy chủ đã cấu hình (APP_DOMAIN) hoặc danh sách cho phép. Hãy kết nối bằng miền đã cấu hình, hoặc bổ sung địa chỉ hiện tại vào PASSKEY_NATIVE_INSTANCE_URLS."
     },
     "当前连接或系统不支持通行密钥，请使用 HTTPS 地址和支持的系统。": {
       "zh-Hans": "当前连接或系统不支持通行密钥，请使用 HTTPS 地址和支持的系统。",
@@ -3612,12 +3276,6 @@
       "zh-Hant": "當前頁面",
       "en": "Current page",
       "vi": "Trang hiện tại"
-    },
-    "当前页面暂不支持，请更新 MoviePilot 后重试。": {
-      "zh-Hans": "当前页面暂不支持，请更新 MoviePilot 后重试。",
-      "zh-Hant": "當前頁面暫不支持，請更新 MoviePilot 後重試。",
-      "en": "This page is not supported yet. Update MoviePilot and retry.",
-      "vi": "Trang hiện tại tạm thời chưa được hỗ trợ. Hãy cập nhật MoviePilot rồi thử lại."
     },
     "当前：%@": {
       "zh-Hans": "当前：%@",
@@ -3775,24 +3433,6 @@
       "en": "Restore defaults",
       "vi": "Khôi phục mặc định"
     },
-    "悬浮助手已关闭": {
-      "zh-Hans": "悬浮助手已关闭",
-      "zh-Hant": "浮動助理已關閉",
-      "en": "Floating assistant off",
-      "vi": "Đã tắt trợ lý nổi"
-    },
-    "悬浮助手已开启": {
-      "zh-Hans": "悬浮助手已开启",
-      "zh-Hant": "浮動助理已開啟",
-      "en": "Floating assistant on",
-      "vi": "Đã bật trợ lý nổi"
-    },
-    "悬浮开关、模型与音频": {
-      "zh-Hans": "悬浮开关、模型与音频",
-      "zh-Hant": "浮動助理、模型與音訊",
-      "en": "Floating assistant, models and audio",
-      "vi": "Công tắc nổi, mô hình và âm thanh"
-    },
     "悬浮智能助手": {
       "zh-Hans": "悬浮智能助手",
       "zh-Hant": "懸浮智慧助手",
@@ -3930,12 +3570,6 @@
       "zh-Hant": "開啟應用程式商店",
       "en": "Open AppGallery",
       "vi": "Mở chợ ứng dụng"
-    },
-    "打开通知网页": {
-      "zh-Hans": "打开通知网页",
-      "zh-Hant": "打開通知網頁",
-      "en": "Open notification page",
-      "vi": "Mở trang thông báo"
     },
     "执行时间以服务器和插件的时区为准。": {
       "zh-Hans": "执行时间以服务器和插件的时区为准。",
@@ -4141,29 +3775,11 @@
       "en": "Plugins",
       "vi": "Plugin"
     },
-    "插件与工作流": {
-      "zh-Hans": "插件与工作流",
-      "zh-Hant": "外掛與工作流",
-      "en": "Plugins & Workflows",
-      "vi": "Plugin và quy trình tự động"
-    },
-    "插件与系统消息自动推送到手机通知栏": {
-      "zh-Hans": "插件与系统消息自动推送到手机通知栏",
-      "zh-Hant": "自動將外掛與系統訊息傳送到手機通知列",
-      "en": "Show plugin and system messages in the notification tray",
-      "vi": "Tin nhắn plugin và hệ thống tự động đẩy tới thanh thông báo điện thoại"
-    },
     "插件中心": {
       "zh-Hans": "插件中心",
       "zh-Hant": "外掛中心",
       "en": "Plugin Center",
       "vi": "Trung tâm plugin"
-    },
-    "插件图标已加载": {
-      "zh-Hans": "插件图标已加载",
-      "zh-Hant": "外掛圖標已加載",
-      "en": "Plugin icon loaded",
-      "vi": "Đã tải biểu tượng plugin"
     },
     "插件市场": {
       "zh-Hans": "插件市场",
@@ -4182,12 +3798,6 @@
       "zh-Hant": "外掛推薦榜單",
       "en": "Plugin recommendations",
       "vi": "Bảng gợi ý plugin"
-    },
-    "插件运行、配置与数据页": {
-      "zh-Hans": "插件运行、配置与数据页",
-      "zh-Hant": "外掛執行、設定與資料頁",
-      "en": "Configure & view plugin data",
-      "vi": "Chạy, cấu hình và trang dữ liệu plugin"
     },
     "插件通知": {
       "zh-Hans": "插件通知",
@@ -4212,12 +3822,6 @@
       "zh-Hant": "搜尋",
       "en": "Search",
       "vi": "Tìm kiếm"
-    },
-    "搜索与元数据来源": {
-      "zh-Hans": "搜索与元数据来源",
-      "zh-Hant": "搜尋與中繼資料來源",
-      "en": "Search & Metadata Sources",
-      "vi": "Nguồn tìm kiếm và metadata"
     },
     "搜索媒体": {
       "zh-Hans": "搜索媒体",
@@ -4386,12 +3990,6 @@
       "zh-Hant": "操作菜單",
       "en": "Actions menu",
       "vi": "Menu thao tác"
-    },
-    "支持 HTTP 和 HTTPS。登录信息按服务分别保存。": {
-      "zh-Hans": "支持 HTTP 和 HTTPS。登录信息按服务分别保存。",
-      "zh-Hant": "支持 HTTP 和 HTTPS。登錄資訊按服務分別保存。",
-      "en": "HTTP and HTTPS are supported. Sign-in information is saved separately for each server.",
-      "vi": "Hỗ trợ HTTP và HTTPS. Thông tin đăng nhập được lưu riêng theo từng máy chủ."
     },
     "支持 HTTPS、局域网地址和部署子路径。": {
       "zh-Hans": "支持 HTTPS、局域网地址和部署子路径。",
@@ -4729,12 +4327,6 @@
       "en": "Couldn’t load storage locations. Try again later.",
       "vi": "Không tải được tùy chọn lưu trữ. Hãy thử lại sau"
     },
-    "无法加载当前媒体流，请检查网络连接或在右上角菜单中切换播放内核重试。": {
-      "zh-Hans": "无法加载当前媒体流，请检查网络连接或在右上角菜单中切换播放内核重试。",
-      "zh-Hant": "無法載入目前媒體串流，請檢查網路連線或在右上角選單中切換播放核心重試。",
-      "en": "Unable to load media stream. Check your network connection or switch the playback engine in the top-right menu.",
-      "vi": "Không tải được luồng media hiện tại. Hãy kiểm tra kết nối mạng hoặc chuyển engine phát trong menu góc trên bên phải rồi thử lại."
-    },
     "无法加载插件，请重试。": {
       "zh-Hans": "无法加载插件，请重试。",
       "zh-Hant": "無法載入外掛，請重試。",
@@ -4758,12 +4350,6 @@
       "zh-Hant": "無法建立安全的 HTTPS 連接，請檢查伺服器的 TLS 配置。",
       "en": "Unable to establish a secure HTTPS connection. Check the server's TLS settings.",
       "vi": "Không thiết lập được kết nối HTTPS an toàn. Hãy kiểm tra cấu hình TLS của máy chủ."
-    },
-    "无法开启系统通知，请检查通知服务与系统设置。": {
-      "zh-Hans": "无法开启系统通知，请检查通知服务与系统设置。",
-      "zh-Hant": "無法開啟系統通知，請檢查通知服務與系統設置。",
-      "en": "Unable to enable system notifications. Check the notification service and system settings.",
-      "vi": "Không bật được thông báo hệ thống. Hãy kiểm tra dịch vụ thông báo và cài đặt hệ thống."
     },
     "无法恢复系统音频会话，请手动继续播放。": {
       "zh-Hans": "无法恢复系统音频会话，请手动继续播放。",
@@ -4957,18 +4543,6 @@
       "en": "Could not connect to the server. Try again or change the address.",
       "vi": "Không kết nối được máy chủ. Hãy thử lại hoặc đổi địa chỉ."
     },
-    "无法连接此实例，请检查地址、网络和服务状态。": {
-      "zh-Hans": "无法连接此实例，请检查地址、网络和服务状态。",
-      "zh-Hant": "無法連接此實例，請檢查地址、網路和服務狀態。",
-      "en": "Unable to connect to this instance. Check the address, network and server status.",
-      "vi": "Không kết nối được máy chủ này. Hãy kiểm tra địa chỉ, mạng và trạng thái máy chủ."
-    },
-    "无法连接通知服务，请检查网络与登录状态。": {
-      "zh-Hans": "无法连接通知服务，请检查网络与登录状态。",
-      "zh-Hant": "無法連接通知服務，請檢查網路與登錄狀態。",
-      "en": "Unable to connect to the notification service. Check your network and sign-in status.",
-      "vi": "Không kết nối được dịch vụ thông báo. Hãy kiểm tra mạng và trạng thái đăng nhập."
-    },
     "无符合筛选条件的项目": {
       "zh-Hans": "无符合筛选条件的项目",
       "zh-Hant": "沒有符合篩選條件的項目",
@@ -5059,23 +4633,11 @@
       "en": "Show Danmaku",
       "vi": "Hiển thị bình luận chạy"
     },
-    "显示操作菜单": {
-      "zh-Hans": "显示操作菜单",
-      "zh-Hant": "顯示操作菜單",
-      "en": "Show actions menu",
-      "vi": "Hiển thị menu thao tác"
-    },
     "普通成员": {
       "zh-Hans": "普通成员",
       "zh-Hant": "一般成員",
       "en": "Member",
       "vi": "Thành viên thường"
-    },
-    "智能、插件与自动化": {
-      "zh-Hans": "智能、插件与自动化",
-      "zh-Hant": "智慧、外掛與自動化",
-      "en": "AI, Plugins & Automation",
-      "vi": "AI, plugin và tự động hóa"
     },
     "智能助手": {
       "zh-Hans": "智能助手",
@@ -5173,12 +4735,6 @@
       "en": "No matching community subscriptions",
       "vi": "Chưa có chia sẻ đăng ký theo dõi khớp"
     },
-    "暂无同名 LRC 歌词": {
-      "zh-Hans": "暂无同名 LRC 歌词",
-      "zh-Hant": "暫無同名 LRC 歌詞",
-      "en": "No matching LRC lyrics",
-      "vi": "Chưa có lời LRC cùng tên"
-    },
     "暂无图表数据": {
       "zh-Hans": "暂无图表数据",
       "zh-Hant": "暫無圖表資料",
@@ -5221,12 +4777,6 @@
       "en": "Picture in Picture is not ready. Wait for the video to start, then try again.",
       "vi": "Tạm thời không bật được hình trong hình. Hãy chờ video bắt đầu phát rồi thử lại."
     },
-    "暂时无法打开 MoviePilot": {
-      "zh-Hans": "暂时无法打开 MoviePilot",
-      "zh-Hant": "暫時無法打開 MoviePilot",
-      "en": "Unable to open MoviePilot",
-      "vi": "Tạm thời không mở được MoviePilot"
-    },
     "暂时无法检查客户端更新": {
       "zh-Hans": "暂时无法检查客户端更新",
       "zh-Hant": "暫時無法檢查用戶端更新",
@@ -5262,12 +4812,6 @@
       "zh-Hant": "暫時無法讀取資料夾內容",
       "en": "Couldn’t read this folder",
       "vi": "Tạm thời không đọc được danh sách thư mục"
-    },
-    "暂时无法读取，请解锁设备、检查连接后重试。": {
-      "zh-Hans": "暂时无法读取，请解锁设备、检查连接后重试。",
-      "zh-Hant": "暫時無法讀取，請解鎖設備、檢查連接後重試。",
-      "en": "Unable to load. Unlock your device, check the connection and retry.",
-      "vi": "Tạm thời không đọc được. Hãy mở khóa thiết bị, kiểm tra kết nối rồi thử lại."
     },
     "暂时无法载入发现内容": {
       "zh-Hans": "暂时无法载入发现内容",
@@ -5371,12 +4915,6 @@
       "en": "Change address",
       "vi": "Đổi địa chỉ"
     },
-    "更改服务地址": {
-      "zh-Hans": "更改服务地址",
-      "zh-Hant": "更改服務地址",
-      "en": "Change server address",
-      "vi": "Đổi địa chỉ máy chủ"
-    },
     "更新专用代理": {
       "zh-Hans": "更新专用代理",
       "zh-Hant": "更新專用代理",
@@ -5443,12 +4981,6 @@
       "en": "Update available",
       "vi": "Có bản cập nhật"
     },
-    "有效期至": {
-      "zh-Hans": "有效期至",
-      "zh-Hant": "有效期至",
-      "en": "Expires",
-      "vi": "Có hiệu lực đến"
-    },
     "服务": {
       "zh-Hans": "服务",
       "zh-Hant": "服務",
@@ -5485,23 +5017,11 @@
       "en": "Server address",
       "vi": "Địa chỉ máy chủ"
     },
-    "服务就绪后会自动继续；连接超时后将返回地址列表。": {
-      "zh-Hans": "服务就绪后会自动继续；连接超时后将返回地址列表。",
-      "zh-Hant": "服務就緒後會自動繼續；連接超時後將返回地址列表。",
-      "en": "This will continue when the server is ready. A timeout returns to the server list.",
-      "vi": "Khi máy chủ sẵn sàng sẽ tự tiếp tục; nếu kết nối hết thời gian chờ sẽ quay về danh sách địa chỉ."
-    },
     "服务已初始化，请登录。": {
       "zh-Hans": "服务已初始化，请登录。",
       "zh-Hant": "服務已初始化，請登入。",
       "en": "This server is already set up. Sign in.",
       "vi": "Máy chủ đã được khởi tạo. Hãy đăng nhập."
-    },
-    "服务暂时不可用，正在自动重试…": {
-      "zh-Hans": "服务暂时不可用，正在自动重试…",
-      "zh-Hant": "服務暫時不可用，正在自動重試…",
-      "en": "Server unavailable. Retrying automatically…",
-      "vi": "Máy chủ tạm thời không khả dụng, đang tự thử lại…"
     },
     "服务状态": {
       "zh-Hans": "服务状态",
@@ -5514,12 +5034,6 @@
       "zh-Hant": "服務狀態已變更，請重試以重新檢查。",
       "en": "The server state has changed. Try again to recheck.",
       "vi": "Trạng thái máy chủ đã thay đổi. Hãy thử lại để kiểm tra lại."
-    },
-    "服务端尚未配置访问域名（APP_DOMAIN），请先在后端「系统设置 → 基础设置」中配置访问域名，或通过 PASSKEY_NATIVE_INSTANCE_URLS 添加允许地址。": {
-      "zh-Hans": "服务端尚未配置访问域名（APP_DOMAIN），请先在后端「系统设置 → 基础设置」中配置访问域名，或通过 PASSKEY_NATIVE_INSTANCE_URLS 添加允许地址。",
-      "zh-Hant": "伺服器尚未設定存取網域（APP_DOMAIN），請先在後端「系統設定 → 基礎設定」中設定存取網域，或透過 PASSKEY_NATIVE_INSTANCE_URLS 加入允許位址。",
-      "en": "Configure APP_DOMAIN in server System Settings -> Basic, or add allowed addresses via PASSKEY_NATIVE_INSTANCE_URLS.",
-      "vi": "Máy chủ chưa cấu hình miền truy cập (APP_DOMAIN). Hãy cấu hình miền truy cập trong “Cài đặt hệ thống → Cài đặt cơ bản” ở máy chủ trước, hoặc thêm địa chỉ được phép qua PASSKEY_NATIVE_INSTANCE_URLS."
     },
     "服务端通知渠道": {
       "zh-Hans": "服务端通知渠道",
@@ -5622,18 +5136,6 @@
       "zh-Hant": "未能完成通行密鑰驗證，請重新嘗試。",
       "en": "Unable to verify the passkey. Try again.",
       "vi": "Không hoàn tất được xác thực passkey. Hãy thử lại."
-    },
-    "未能更新已保存的服务，请重试。": {
-      "zh-Hans": "未能更新已保存的服务，请重试。",
-      "zh-Hant": "未能更新已保存的服務，請重試。",
-      "en": "Unable to update saved servers. Try again.",
-      "vi": "Không cập nhật được máy chủ đã lưu. Hãy thử lại."
-    },
-    "未能清除已保存的账号密码，请重试。": {
-      "zh-Hans": "未能清除已保存的账号密码，请重试。",
-      "zh-Hant": "未能清除已保存的帳號密碼，請重試。",
-      "en": "Unable to remove saved credentials. Try again.",
-      "vi": "Không xóa được tài khoản và mật khẩu đã lưu. Hãy thử lại."
     },
     "未能确认保存结果，请检查任务后重试": {
       "zh-Hans": "未能确认保存结果，请检查任务后重试",
@@ -5815,12 +5317,6 @@
       "en": "See more %@",
       "vi": "Xem thêm %@"
     },
-    "查看服务概览、下载、近期入库与订阅。": {
-      "zh-Hans": "查看服务概览、下载、近期入库与订阅。",
-      "zh-Hant": "查看服務概覽、下載、近期入庫與訂閱。",
-      "en": "View the server overview, downloads, recent imports and subscriptions.",
-      "vi": "Xem tổng quan máy chủ, tải xuống, nội dung mới vào thư viện và đăng ký theo dõi."
-    },
     "查看详情": {
       "zh-Hans": "查看详情",
       "zh-Hant": "查看詳情",
@@ -5862,12 +5358,6 @@
       "zh-Hant": "根目錄",
       "en": "Root folder",
       "vi": "Thư mục gốc"
-    },
-    "桌面、锁屏与今天视图": {
-      "zh-Hans": "桌面、锁屏与今天视图",
-      "zh-Hant": "桌面、鎖屏與今天視圖",
-      "en": "Home Screen, Lock Screen and Today View",
-      "vi": "Màn hình chính, màn hình khóa và chế độ xem Hôm nay"
     },
     "桌面小组件": {
       "zh-Hans": "桌面小组件",
@@ -5917,18 +5407,6 @@
       "en": "Blu-ray detected",
       "vi": "Phát hiện Blu-ray"
     },
-    "榜单探索与曲目播放": {
-      "zh-Hans": "榜单探索与曲目播放",
-      "zh-Hant": "榜單探索與曲目播放",
-      "en": "Charts, albums & playback",
-      "vi": "Khám phá bảng xếp hạng và phát bản nhạc"
-    },
-    "欢迎回来": {
-      "zh-Hans": "欢迎回来",
-      "zh-Hant": "歡迎回來",
-      "en": "Welcome back",
-      "vi": "Chào mừng bạn trở lại"
-    },
     "正在下载": {
       "zh-Hans": "正在下载",
       "zh-Hant": "正在下載",
@@ -5965,12 +5443,6 @@
       "en": "Loading…",
       "vi": "Đang tải…"
     },
-    "正在匹配弹幕…": {
-      "zh-Hans": "正在匹配弹幕…",
-      "zh-Hant": "正在比對彈幕…",
-      "en": "Matching danmaku…",
-      "vi": "Đang khớp bình luận chạy…"
-    },
     "正在匹配目标目录配置…": {
       "zh-Hans": "正在匹配目标目录配置…",
       "zh-Hant": "正在比對目標目錄設定…",
@@ -5994,18 +5466,6 @@
       "zh-Hant": "正在安裝更新…",
       "en": "Installing update…",
       "vi": "Đang cài bản cập nhật…"
-    },
-    "正在恢复页面": {
-      "zh-Hans": "正在恢复页面",
-      "zh-Hant": "正在恢復頁面",
-      "en": "Restoring page",
-      "vi": "Đang khôi phục trang"
-    },
-    "正在打开 MoviePilot": {
-      "zh-Hans": "正在打开 MoviePilot",
-      "zh-Hant": "正在打開 MoviePilot",
-      "en": "Opening MoviePilot",
-      "vi": "Đang mở MoviePilot"
     },
     "正在整理…": {
       "zh-Hans": "正在整理…",
@@ -6037,12 +5497,6 @@
       "en": "Checking for updates…",
       "vi": "Đang kiểm tra cập nhật…"
     },
-    "正在检测服务连接…": {
-      "zh-Hans": "正在检测服务连接…",
-      "zh-Hant": "正在檢測服務連接…",
-      "en": "Checking server connection…",
-      "vi": "Đang kiểm tra kết nối máy chủ…"
-    },
     "正在检索匹配媒体": {
       "zh-Hans": "正在检索匹配媒体",
       "zh-Hant": "正在搜尋符合的媒體",
@@ -6054,12 +5508,6 @@
       "zh-Hant": "正在登錄…",
       "en": "Signing in…",
       "vi": "Đang đăng nhập..."
-    },
-    "正在等待 MoviePilot": {
-      "zh-Hans": "正在等待 MoviePilot",
-      "zh-Hant": "正在等待 MoviePilot",
-      "en": "Waiting for MoviePilot",
-      "vi": "Đang chờ MoviePilot"
     },
     "正在缓冲存储文件：%@…": {
       "zh-Hans": "正在缓冲存储文件：%@…",
@@ -6097,12 +5545,6 @@
       "en": "Loading lyrics…",
       "vi": "Đang đọc lời bài hát…"
     },
-    "正在读取通知绑定…": {
-      "zh-Hans": "正在读取通知绑定…",
-      "zh-Hant": "正在讀取通知綁定…",
-      "en": "Loading notification pairing…",
-      "vi": "Đang đọc ghép nối thông báo…"
-    },
     "正在载入发现内容…": {
       "zh-Hans": "正在载入发现内容…",
       "zh-Hant": "正在載入發現內容…",
@@ -6114,12 +5556,6 @@
       "zh-Hant": "正在進行 Cloudflare Access 驗證…",
       "en": "Authenticating with Cloudflare Access…",
       "vi": "Đang xác thực Cloudflare Access…"
-    },
-    "正在连接你的实例…": {
-      "zh-Hans": "正在连接你的实例…",
-      "zh-Hant": "正在連接你的實例…",
-      "en": "Connecting to your instance…",
-      "vi": "Đang kết nối tới máy chủ của bạn…"
     },
     "正常速度": {
       "zh-Hans": "正常速度",
@@ -6157,23 +5593,11 @@
       "en": "Edit one field here. Enter a full custom value on the previous page.",
       "vi": "Tại đây chỉ sửa một trường; giá trị tùy chỉnh đầy đủ có thể nhập ở trang trước."
     },
-    "此实例尚未初始化，请先在浏览器中创建管理员，再返回 App 重新检查。": {
-      "zh-Hans": "此实例尚未初始化，请先在浏览器中创建管理员，再返回 App 重新检查。",
-      "zh-Hant": "此實例尚未初始化，請先在瀏覽器中創建管理員，再返回 App 重新檢查。",
-      "en": "This server is not set up yet. Create an administrator in a browser, then return to the app and check again.",
-      "vi": "Máy chủ này chưa được khởi tạo. Hãy tạo quản trị viên trong trình duyệt trước, rồi quay lại ứng dụng kiểm tra lại."
-    },
     "此实例要求客户端证书，请使用网页登录。": {
       "zh-Hans": "此实例要求客户端证书，请使用网页登录。",
       "zh-Hant": "此實例要求客戶端證書，請使用網頁登錄。",
       "en": "This instance requires a client certificate. Sign in with a browser.",
       "vi": "Máy chủ này yêu cầu chứng chỉ máy khách. Hãy đăng nhập bằng trang nguồn."
-    },
-    "此插件使用 Web 界面，兼容入口正在迁移。": {
-      "zh-Hans": "此插件使用 Web 界面，兼容入口正在迁移。",
-      "zh-Hant": "此外掛使用 Web 介面，相容入口正在遷移。",
-      "en": "This plugin uses a web interface. Its compatibility view is being migrated.",
-      "vi": "Plugin này dùng giao diện web; giao diện tương thích đang được chuyển đổi."
     },
     "此插件没有配置项": {
       "zh-Hans": "此插件没有配置项",
@@ -6210,12 +5634,6 @@
       "zh-Hant": "每 15 分鐘",
       "en": "Every 15 minutes",
       "vi": "Mỗi 15 phút"
-    },
-    "每个服务使用当前账号的只读资料。有效期为 30 天，届时需在 App 内续期；退出账号会移除资料。更新频率由 iOS 决定。": {
-      "zh-Hans": "每个服务使用当前账号的只读资料。有效期为 30 天，届时需在 App 内续期；退出账号会移除资料。更新频率由 iOS 决定。",
-      "zh-Hant": "每個服務使用當前帳號的只讀資料。有效期為 30 天，屆時需在 App 內續期；退出帳號會移除資料。更新頻率由 iOS 決定。",
-      "en": "Each server uses a read-only profile for the current account. Profiles expire after 30 days and must be renewed in the app. Signing out removes them. iOS controls update frequency.",
-      "vi": "Mỗi máy chủ dùng hồ sơ chỉ đọc của tài khoản hiện tại. Hồ sơ có hiệu lực 30 ngày, đến hạn cần gia hạn trong ứng dụng; đăng xuất tài khoản sẽ xóa hồ sơ. Tần suất cập nhật do iOS quyết định."
     },
     "每天 09:00": {
       "zh-Hans": "每天 09:00",
@@ -6271,12 +5689,6 @@
       "en": "No matches. You can add the entered value.",
       "vi": "Không có mục khớp; có thể thêm trực tiếp giá trị đã nhập."
     },
-    "没有已完成的订阅": {
-      "zh-Hans": "没有已完成的订阅",
-      "zh-Hant": "沒有已完成的訂閱",
-      "en": "No completed subscriptions",
-      "vi": "Không có đăng ký theo dõi đã hoàn tất"
-    },
     "没有需要保存的修改": {
       "zh-Hans": "没有需要保存的修改",
       "zh-Hant": "沒有需要儲存的變更",
@@ -6313,41 +5725,17 @@
       "en": "Test notification sent",
       "vi": "Đã gửi thông báo thử tới thanh thông báo điện thoại"
     },
-    "浏览与安装社区扩展": {
-      "zh-Hans": "浏览与安装社区扩展",
-      "zh-Hant": "瀏覽與安裝社群擴充",
-      "en": "Discover community extensions",
-      "vi": "Duyệt và cài tiện ích mở rộng cộng đồng"
-    },
     "海报": {
       "zh-Hans": "海报",
       "zh-Hant": "海報",
       "en": "Poster",
       "vi": "Poster"
     },
-    "海报加载中": {
-      "zh-Hans": "海报加载中",
-      "zh-Hant": "海報加載中",
-      "en": "Loading poster",
-      "vi": "Đang tải poster"
-    },
-    "海报暂不可用": {
-      "zh-Hans": "海报暂不可用",
-      "zh-Hant": "海報暫不可用",
-      "en": "Poster unavailable",
-      "vi": "Poster tạm thời không khả dụng"
-    },
     "消息中心": {
       "zh-Hans": "消息中心",
       "zh-Hant": "訊息中心",
       "en": "Message center",
       "vi": "Trung tâm tin nhắn"
-    },
-    "消息推送配置": {
-      "zh-Hans": "消息推送配置",
-      "zh-Hant": "訊息推播設定",
-      "en": "Notification Channels",
-      "vi": "Cấu hình đẩy tin nhắn"
     },
     "深海极光": {
       "zh-Hans": "深海极光",
@@ -6403,12 +5791,6 @@
       "en": "Add folder",
       "vi": "Thêm thư mục"
     },
-    "添加服务": {
-      "zh-Hans": "添加服务",
-      "zh-Hant": "添加服務",
-      "en": "Add server",
-      "vi": "Thêm máy chủ"
-    },
     "添加通行密钥": {
       "zh-Hans": "添加通行密钥",
       "zh-Hant": "加入通行密鑰",
@@ -6420,12 +5802,6 @@
       "zh-Hant": "清除",
       "en": "Clear",
       "vi": "Dọn dẹp"
-    },
-    "清理 Vue 插件本地缓存": {
-      "zh-Hans": "清理 Vue 插件本地缓存",
-      "zh-Hant": "清理 Vue 外掛本地快取",
-      "en": "Clear Vue Plugin Cache",
-      "vi": "Dọn bộ nhớ đệm cục bộ của plugin Vue"
     },
     "清理旧目标并重新整理": {
       "zh-Hans": "清理旧目标并重新整理",
@@ -6547,12 +5923,6 @@
       "en": "Tap or touch and hold an item to change its selection",
       "vi": "Nhấn vào mục hoặc nhấn giữ để chuyển chọn/bỏ chọn"
     },
-    "点按切换 · 左滑删除": {
-      "zh-Hans": "点按切换 · 左滑删除",
-      "zh-Hant": "點按切換 · 左滑刪除",
-      "en": "Tap to switch · Swipe left to delete",
-      "vi": "Chạm để chuyển · vuốt trái để xóa"
-    },
     "热度": {
       "zh-Hans": "热度",
       "zh-Hant": "熱度",
@@ -6570,12 +5940,6 @@
       "zh-Hant": "熱門推薦",
       "en": "Popular recommendations",
       "vi": "Gợi ý phổ biến"
-    },
-    "热门榜单与社区分享": {
-      "zh-Hans": "热门榜单与社区分享",
-      "zh-Hant": "熱門榜單與社群分享",
-      "en": "Popular charts & community shares",
-      "vi": "Bảng phổ biến và chia sẻ cộng đồng"
     },
     "热门电影": {
       "zh-Hans": "热门电影",
@@ -6612,18 +5976,6 @@
       "zh-Hant": "琥珀暖陽",
       "en": "Warm Amber",
       "vi": "Hổ phách nắng ấm"
-    },
-    "生成 5 分钟机器人绑定码": {
-      "zh-Hans": "生成 5 分钟机器人绑定码",
-      "zh-Hant": "產生 5 分鐘機器人綁定碼",
-      "en": "Generate a 5-minute bot pairing code",
-      "vi": "Tạo mã ghép nối bot 5 phút"
-    },
-    "生成 5 分钟渠道关联绑定码": {
-      "zh-Hans": "生成 5 分钟渠道关联绑定码",
-      "zh-Hant": "產生 5 分鐘管道關聯綁定碼",
-      "en": "Generate a 5-minute channel bind code",
-      "vi": "Tạo mã ghép nối liên kết kênh 5 phút"
     },
     "生成绑定码": {
       "zh-Hans": "生成绑定码",
@@ -6763,12 +6115,6 @@
       "en": "Sign in",
       "vi": "Đăng nhập"
     },
-    "登录你的服务，继续管理订阅与媒体。": {
-      "zh-Hans": "登录你的服务，继续管理订阅与媒体。",
-      "zh-Hant": "登錄你的服務，繼續管理訂閱與媒體。",
-      "en": "Sign in to your server to manage your subscriptions and media.",
-      "vi": "Đăng nhập máy chủ của bạn để tiếp tục quản lý đăng ký theo dõi và media."
-    },
     "登录密码": {
       "zh-Hans": "登录密码",
       "zh-Hant": "登入密碼",
@@ -6787,12 +6133,6 @@
       "en": "The session or server changed. Close and reopen settings to avoid modifying another instance.",
       "vi": "Đăng nhập hoặc máy chủ đã chuyển. Để tránh sửa máy chủ khác, hãy đóng rồi mở lại cài đặt."
     },
-    "登录状态已变化，请重新打开设置。": {
-      "zh-Hans": "登录状态已变化，请重新打开设置。",
-      "zh-Hant": "登錄狀態已變化，請重新打開設置。",
-      "en": "Your sign-in status changed. Reopen settings.",
-      "vi": "Trạng thái đăng nhập đã thay đổi. Hãy mở lại cài đặt."
-    },
     "登录状态已改变，请重新打开通知设置。": {
       "zh-Hans": "登录状态已改变，请重新打开通知设置。",
       "zh-Hant": "登錄狀態已改變，請重新打開通知設置。",
@@ -6805,35 +6145,17 @@
       "en": "Folder",
       "vi": "Thư mục"
     },
-    "目录、存储与刮削": {
-      "zh-Hans": "目录、存储与刮削",
-      "zh-Hant": "目錄、儲存與刮削",
-      "en": "Directories, storage and scraping",
-      "vi": "Thư mục, lưu trữ và thu thập metadata"
-    },
     "目录为空": {
       "zh-Hans": "目录为空",
       "zh-Hant": "目錄為空",
       "en": "Folder is empty",
       "vi": "Thư mục đang trống"
     },
-    "目录名不能包含路径分隔符": {
-      "zh-Hans": "目录名不能包含路径分隔符",
-      "zh-Hant": "資料夾名稱不能包含路徑分隔符號",
-      "en": "Folder names can’t contain path separators",
-      "vi": "Tên thư mục không được chứa ký tự phân tách đường dẫn"
-    },
     "目录无需调整": {
       "zh-Hans": "目录无需调整",
       "zh-Hant": "無需調整目錄",
       "en": "No folder changes needed.",
       "vi": "Thư mục không cần điều chỉnh"
-    },
-    "目录映射与刮削": {
-      "zh-Hans": "目录映射与刮削",
-      "zh-Hant": "目錄對應與刮削",
-      "en": "Directories & Scraping",
-      "vi": "Ánh xạ thư mục và thu thập metadata"
     },
     "目标存储": {
       "zh-Hans": "目标存储",
@@ -7045,12 +6367,6 @@
       "en": "Remove local profile",
       "vi": "Loại bỏ hồ sơ trên thiết bị này"
     },
-    "移除本机资料？": {
-      "zh-Hans": "移除本机资料？",
-      "zh-Hant": "移除本機資料？",
-      "en": "Remove local profile?",
-      "vi": "Loại bỏ hồ sơ trên thiết bị này?"
-    },
     "稍后下拉刷新或切换其他分区查看。": {
       "zh-Hans": "稍后下拉刷新或切换其他分区查看。",
       "zh-Hant": "稍後下拉重新整理，或查看其他分頁。",
@@ -7081,23 +6397,11 @@
       "en": "Sites",
       "vi": "Quản lý trang nguồn"
     },
-    "站点范围 · 规则组": {
-      "zh-Hans": "站点范围 · 规则组",
-      "zh-Hant": "站點範圍 · 規則群組",
-      "en": "Sites & Rules",
-      "vi": "Phạm vi trang nguồn · nhóm quy tắc"
-    },
     "站点资源": {
       "zh-Hans": "站点资源",
       "zh-Hant": "站點資源",
       "en": "Site Resources",
       "vi": "Tài nguyên trang nguồn"
-    },
-    "站点配置与流量监控": {
-      "zh-Hans": "站点配置与流量监控",
-      "zh-Hant": "站點設定與流量監控",
-      "en": "Site setup & traffic stats",
-      "vi": "Cấu hình trang nguồn và theo dõi lưu lượng"
     },
     "端口": {
       "zh-Hans": "端口",
@@ -7171,12 +6475,6 @@
       "en": "Administrator created. Please sign in.",
       "vi": "Đã tạo quản trị viên. Hãy đăng nhập."
     },
-    "管理当前账号的登录密钥": {
-      "zh-Hans": "管理当前账号的登录密钥",
-      "zh-Hant": "管理目前帳號的登入密鑰",
-      "en": "Manage sign-in keys for this account",
-      "vi": "Quản lý khóa đăng nhập của tài khoản hiện tại"
-    },
     "类别": {
       "zh-Hans": "类别",
       "zh-Hant": "類別",
@@ -7213,12 +6511,6 @@
       "en": "System native engine",
       "vi": "Engine phát gốc hệ thống"
     },
-    "系统未能注册 APNs。请检查签名能力，或使用主屏幕通知。": {
-      "zh-Hans": "系统未能注册 APNs。请检查签名能力，或使用主屏幕通知。",
-      "zh-Hant": "系統未能註冊 APNs。請檢查簽名能力，或使用主屏幕通知。",
-      "en": "APNs registration failed. Check signing capabilities or use Home Screen notifications.",
-      "vi": "Hệ thống không đăng ký được APNs. Hãy kiểm tra quyền ký, hoặc dùng thông báo màn hình chính."
-    },
     "系统检查": {
       "zh-Hans": "系统检查",
       "zh-Hant": "系統檢查",
@@ -7249,12 +6541,6 @@
       "en": "System notifications",
       "vi": "Thông báo hệ thống"
     },
-    "系统通知未开启，可前往设置允许通知。": {
-      "zh-Hans": "系统通知未开启，可前往设置允许通知。",
-      "zh-Hant": "系統通知未開啟，可前往設置允許通知。",
-      "en": "System notifications are disabled. Allow them in Settings.",
-      "vi": "Thông báo hệ thống chưa bật; có thể vào Cài đặt để cho phép thông báo."
-    },
     "系统通知权限未开启，可在系统设置中允许通知": {
       "zh-Hans": "系统通知权限未开启，可在系统设置中允许通知",
       "zh-Hant": "系統通知權限已關閉。可在系統設定開啟。",
@@ -7266,12 +6552,6 @@
       "zh-Hant": "系統阻止了此連接，請檢查服務地址及設備的網路訪問限制。",
       "en": "The system blocked this connection. Check the server address and network restrictions.",
       "vi": "Hệ thống đã chặn kết nối này. Hãy kiểm tra địa chỉ máy chủ và giới hạn truy cập mạng của thiết bị."
-    },
-    "索引与流量": {
-      "zh-Hans": "索引与流量",
-      "zh-Hant": "索引與流量",
-      "en": "Index & Traffic",
-      "vi": "Chỉ mục và lưu lượng"
     },
     "纪录": {
       "zh-Hans": "纪录",
@@ -7291,47 +6571,17 @@
       "en": "True black",
       "vi": "Đen thuần"
     },
-    "组件健康与运行状态": {
-      "zh-Hans": "组件健康与运行状态",
-      "zh-Hant": "元件健康與執行狀態",
-      "en": "Module health & status",
-      "vi": "Trạng thái hoạt động và vận hành thành phần"
-    },
-    "绑定个人媒体服务器账号后，在播放时可向 Emby / Jellyfin / Plex 仪表盘实时同步正在播放状态与精确进度。": {
-      "zh-Hans": "绑定个人媒体服务器账号后，在播放时可向 Emby / Jellyfin / Plex 仪表盘实时同步正在播放状态与精确进度。",
-      "zh-Hant": "綁定個人媒體伺服器賬號後，在播放時可向 Emby / Jellyfin / Plex 儀表板即時同步正在播放狀態與精準進度。",
-      "en": "Bind your media server account to sync live Now Playing status and accurate progress to Emby, Jellyfin, and Plex.",
-      "vi": "Sau khi liên kết tài khoản máy chủ media cá nhân, khi phát có thể đồng bộ theo thời gian thực trạng thái đang phát và tiến độ chính xác lên bảng điều khiển Emby / Jellyfin / Plex."
-    },
     "绑定媒体服务器账号": {
       "zh-Hans": "绑定媒体服务器账号",
       "zh-Hant": "綁定媒體伺服器賬號",
       "en": "Bind Media Server Account",
       "vi": "Liên kết tài khoản máy chủ media"
     },
-    "绑定码已复制。请在主屏幕通知网页中粘贴。": {
-      "zh-Hans": "绑定码已复制。请在主屏幕通知网页中粘贴。",
-      "zh-Hant": "綁定碼已複製。請在主屏幕通知網頁中粘貼。",
-      "en": "Pairing code copied. Paste it in the Home Screen notification page.",
-      "vi": "Đã sao chép mã ghép nối. Hãy dán vào trang thông báo trên màn hình chính."
-    },
-    "绑定码已生成，完成主屏幕网页绑定后可发送测试通知。": {
-      "zh-Hans": "绑定码已生成，完成主屏幕网页绑定后可发送测试通知。",
-      "zh-Hant": "綁定碼已生成，完成主屏幕網頁綁定後可發送測試通知。",
-      "en": "Pairing code generated. Pair the Home Screen page, then send a test notification.",
-      "vi": "Đã tạo mã ghép nối; sau khi hoàn tất ghép nối trang nguồn màn hình chính có thể gửi thông báo thử."
-    },
     "结束": {
       "zh-Hans": "结束",
       "zh-Hant": "結束",
       "en": "End",
       "vi": "Kết thúc"
-    },
-    "结构化查看与级别过滤": {
-      "zh-Hans": "结构化查看与级别过滤",
-      "zh-Hant": "結構化檢視與級別過濾",
-      "en": "Structured log stream",
-      "vi": "Xem có cấu trúc và lọc theo cấp độ"
     },
     "继续": {
       "zh-Hans": "继续",
@@ -7429,12 +6679,6 @@
       "en": "Edit schedule",
       "vi": "Sửa lịch trình"
     },
-    "网络、更新与系统参数": {
-      "zh-Hans": "网络、更新与系统参数",
-      "zh-Hant": "網路、更新與系統參數",
-      "en": "Network, updates and system options",
-      "vi": "Mạng, cập nhật và thông số hệ thống"
-    },
     "网络测试": {
       "zh-Hans": "网络测试",
       "zh-Hant": "網路測試",
@@ -7495,12 +6739,6 @@
       "en": "Scrape metadata automatically",
       "vi": "Tự động thu thập metadata"
     },
-    "自动化流程与节点画布": {
-      "zh-Hans": "自动化流程与节点画布",
-      "zh-Hant": "自動化流程與節點畫布",
-      "en": "Automation workflows and node canvas",
-      "vi": "Quy trình tự động và khung vẽ nút"
-    },
     "自动匹配": {
       "zh-Hans": "自动匹配",
       "zh-Hant": "自動比對",
@@ -7519,23 +6757,11 @@
       "en": "Check for updates automatically",
       "vi": "Tự kiểm tra cập nhật"
     },
-    "自动测速与连通检测": {
-      "zh-Hans": "自动测速与连通检测",
-      "zh-Hant": "自動測速與連通檢測",
-      "en": "Connectivity & speed test",
-      "vi": "Tự đo tốc độ và kiểm tra kết nối"
-    },
     "自动源": {
       "zh-Hans": "自动源",
       "zh-Hant": "自動資料來源",
       "en": "Automatic source",
       "vi": "Nguồn tự động"
-    },
-    "自动爬虫": {
-      "zh-Hans": "自动爬虫",
-      "zh-Hant": "自動爬蟲",
-      "en": "Automatic crawler",
-      "vi": "Trình thu thập tự động"
     },
     "自动识别": {
       "zh-Hans": "自动识别",
@@ -7596,18 +6822,6 @@
       "zh-Hant": "自訂我的模組",
       "en": "Customize dashboard",
       "vi": "Tùy chỉnh mô-đun của tôi"
-    },
-    "自定义探索": {
-      "zh-Hans": "自定义探索",
-      "zh-Hant": "自定義探索",
-      "en": "Customize discovery",
-      "vi": "Khám phá tùy chỉnh"
-    },
-    "自定义推荐": {
-      "zh-Hans": "自定义推荐",
-      "zh-Hant": "自定義推薦",
-      "en": "Customize recommendations",
-      "vi": "Gợi ý tùy chỉnh"
     },
     "自定义请求头令牌": {
       "zh-Hans": "自定义请求头令牌",
@@ -7747,18 +6961,6 @@
       "en": "Unbind & Restore Auto-Match",
       "vi": "Hủy liên kết và khôi phục tự khớp"
     },
-    "解绑账号": {
-      "zh-Hans": "解绑账号",
-      "zh-Hant": "解除綁定",
-      "en": "Unbind Account",
-      "vi": "Hủy liên kết tài khoản"
-    },
-    "解除本机及配对网页绑定": {
-      "zh-Hans": "解除本机及配对网页绑定",
-      "zh-Hant": "解除本機及配對網頁綁定",
-      "en": "Unpair this installation and paired web pages",
-      "vi": "Hủy ghép nối thiết bị này và trang nguồn đã ghép"
-    },
     "订阅": {
       "zh-Hans": "订阅",
       "zh-Hant": "訂閱",
@@ -7789,12 +6991,6 @@
       "en": "Calendar",
       "vi": "Lịch đăng ký theo dõi"
     },
-    "认证接口返回了不支持的数据，请更新实例或检查服务后重试。": {
-      "zh-Hans": "认证接口返回了不支持的数据，请更新实例或检查服务后重试。",
-      "zh-Hant": "認證接口返回了不支持的資料，請更新實例或檢查服務後重試。",
-      "en": "The authentication response is unsupported. Update the instance or check the server, then retry.",
-      "vi": "Giao diện xác thực trả về dữ liệu không được hỗ trợ. Hãy cập nhật máy chủ hoặc kiểm tra máy chủ rồi thử lại."
-    },
     "记住账号密码": {
       "zh-Hans": "记住账号密码",
       "zh-Hant": "記住帳號密碼",
@@ -7824,12 +7020,6 @@
       "zh-Hant": "設定",
       "en": "Settings",
       "vi": "Cài đặt"
-    },
-    "设置概览状态": {
-      "zh-Hans": "设置概览状态",
-      "zh-Hant": "設定概覽狀態",
-      "en": "Settings overview",
-      "vi": "Trạng thái tổng quan cài đặt"
     },
     "评分 ≥ %d": {
       "zh-Hans": "评分 ≥ %d",
@@ -7879,12 +7069,6 @@
       "en": "Recognition source",
       "vi": "Nguồn dữ liệu nhận diện"
     },
-    "识别词、屏蔽词与规则": {
-      "zh-Hans": "识别词、屏蔽词与规则",
-      "zh-Hant": "識別詞、屏蔽詞與規則",
-      "en": "Identifiers, blocks & rules",
-      "vi": "Từ nhận diện, từ bị chặn và quy tắc"
-    },
     "词表管理": {
       "zh-Hans": "词表管理",
       "zh-Hant": "詞表管理",
@@ -7896,12 +7080,6 @@
       "zh-Hant": "語言",
       "en": "Language",
       "vi": "Ngôn ngữ"
-    },
-    "语言切换后会重新加载当前页面，并与网页共享设置。": {
-      "zh-Hans": "语言切换后会重新加载当前页面，并与网页共享设置。",
-      "zh-Hant": "語言切換後會重新加載當前頁面，並與網頁共享設置。",
-      "en": "Changing language reloads the current page and shares the setting with the web interface.",
-      "vi": "Sau khi đổi ngôn ngữ sẽ tải lại trang hiện tại và chia sẻ cài đặt với trang nguồn."
     },
     "请保持页面打开，完成后会自动关闭": {
       "zh-Hans": "请保持页面打开，完成后会自动关闭",
@@ -7951,12 +7129,6 @@
       "en": "Add, enable and save an AppPush channel in MoviePilot Settings → Notifications. If already enabled, update the backend and retry.",
       "vi": "Hãy thêm, bật và lưu kênh AppPush trong MoviePilot “Cài đặt → Thông báo”; nếu đã bật, hãy cập nhật máy chủ rồi thử lại."
     },
-    "请在对应服务登录后，重新启用小组件资料。": {
-      "zh-Hans": "请在对应服务登录后，重新启用小组件资料。",
-      "zh-Hant": "請在對應服務登錄後，重新啟用小組件資料。",
-      "en": "Sign in to the corresponding server, then enable the widget profile again.",
-      "vi": "Hãy đăng nhập máy chủ tương ứng rồi bật lại hồ sơ widget."
-    },
     "请在系统设置中允许 MoviePilot 发送通知": {
       "zh-Hans": "请在系统设置中允许 MoviePilot 发送通知",
       "zh-Hant": "請在系統設定中允許 MoviePilot 發送通知",
@@ -7980,12 +7152,6 @@
       "zh-Hant": "請更新 MoviePilot 服務並啟用 AppPush 頻道",
       "en": "Update MoviePilot and enable its AppPush channel.",
       "vi": "Hãy cập nhật dịch vụ MoviePilot và bật kênh AppPush"
-    },
-    "请更新兼容前端后，在通知中心查看这条消息。": {
-      "zh-Hans": "请更新兼容前端后，在通知中心查看这条消息。",
-      "zh-Hant": "請更新兼容前端後，在通知中心查看這條消息。",
-      "en": "Update to a compatible frontend, then view this message in the notification center.",
-      "vi": "Hãy cập nhật giao diện web tương thích rồi xem tin nhắn này trong trung tâm thông báo."
     },
     "请更新实例的前端资源后，再使用 App 通行密钥登录。": {
       "zh-Hans": "请更新实例的前端资源后，再使用 App 通行密钥登录。",
@@ -8017,23 +7183,11 @@
       "en": "Please check the username, password, and API key.",
       "vi": "Hãy kiểm tra tên đăng nhập, mật khẩu và API Key."
     },
-    "请检查网络后，在原页面重新选择下载。": {
-      "zh-Hans": "请检查网络后，在原页面重新选择下载。",
-      "zh-Hant": "請檢查網路後，在原頁面重新選擇下載。",
-      "en": "Check the network, then select the download again on the original page.",
-      "vi": "Hãy kiểm tra mạng rồi chọn lại nội dung tải ở trang gốc."
-    },
     "请求过于频繁，请稍后再试。": {
       "zh-Hans": "请求过于频繁，请稍后再试。",
       "zh-Hant": "請求過於頻繁，請稍後再試。",
       "en": "Too many requests. Please try again later.",
       "vi": "Yêu cầu quá thường xuyên. Hãy thử lại sau."
-    },
-    "请确认影片仍在媒体库中，并检查 MoviePilot 与网盘连接。": {
-      "zh-Hans": "请确认影片仍在媒体库中，并检查 MoviePilot 与网盘连接。",
-      "zh-Hant": "請確認影片仍在媒體庫中，並檢查 MoviePilot 與網盤連接。",
-      "en": "Check that the item is still in the library and that MoviePilot and cloud storage are connected.",
-      "vi": "Hãy xác nhận phim vẫn còn trong thư viện media và kiểm tra kết nối MoviePilot với ổ đĩa đám mây."
     },
     "请稍候": {
       "zh-Hans": "请稍候",
@@ -8041,23 +7195,11 @@
       "en": "Please wait",
       "vi": "Vui lòng chờ"
     },
-    "请等待页面登录并完成加载。": {
-      "zh-Hans": "请等待页面登录并完成加载。",
-      "zh-Hant": "請等待頁面登錄並完成加載。",
-      "en": "Wait for the page to sign in and finish loading.",
-      "vi": "Hãy chờ trang đăng nhập và tải xong."
-    },
     "请至少选择一个共享，或手动填写共享名": {
       "zh-Hans": "请至少选择一个共享，或手动填写共享名",
       "zh-Hant": "請至少選擇一個共用資料夾，或手動輸入共用名稱",
       "en": "Select a share or enter a share name",
       "vi": "Hãy chọn ít nhất một thư mục chia sẻ, hoặc tự điền tên thư mục chia sẻ"
-    },
-    "请输入 HTTPS 服务地址，并与实例的 AppPush 消息中心保持一致。": {
-      "zh-Hans": "请输入 HTTPS 服务地址，并与实例的 AppPush 消息中心保持一致。",
-      "zh-Hant": "請輸入 HTTPS 服務地址，並與實例的 AppPush 消息中心保持一致。",
-      "en": "Enter an HTTPS address matching the instance's AppPush notification server.",
-      "vi": "Hãy nhập địa chỉ máy chủ HTTPS và giữ nhất quán với trung tâm tin nhắn AppPush của máy chủ."
     },
     "请输入主机、有效端口和共享名称。": {
       "zh-Hans": "请输入主机、有效端口和共享名称。",
@@ -8101,35 +7243,11 @@
       "en": "Enter a finite number.",
       "vi": "Hãy nhập số hữu hạn"
     },
-    "请输入服务根地址，不要包含查询参数或 # 后的页面路径。": {
-      "zh-Hans": "请输入服务根地址，不要包含查询参数或 # 后的页面路径。",
-      "zh-Hant": "請輸入服務根地址，不要包含查詢參數或 # 後的頁面路徑。",
-      "en": "Enter the server root address without query parameters or a page path after #.",
-      "vi": "Hãy nhập địa chỉ gốc máy chủ, không gồm tham số truy vấn hoặc đường dẫn trang sau #."
-    },
-    "请输入用户名和密码。": {
-      "zh-Hans": "请输入用户名和密码。",
-      "zh-Hant": "請輸入用戶名和密碼。",
-      "en": "Enter your username and password.",
-      "vi": "Hãy nhập tên đăng nhập và mật khẩu."
-    },
-    "请输入身份验证器中的 6 位验证码。": {
-      "zh-Hans": "请输入身份验证器中的 6 位验证码。",
-      "zh-Hant": "請輸入身份驗證器中的 6 位驗證碼。",
-      "en": "Enter the 6-digit code from your authenticator.",
-      "vi": "Hãy nhập mã xác thực 6 số trong ứng dụng xác thực."
-    },
     "请输入身份验证器验证码。": {
       "zh-Hans": "请输入身份验证器验证码。",
       "zh-Hant": "請輸入驗證器驗證碼。",
       "en": "Enter your authenticator verification code.",
       "vi": "Hãy nhập mã xác thực của ứng dụng xác thực."
-    },
-    "请输入较短的显示名称，并移除特殊控制字符。": {
-      "zh-Hans": "请输入较短的显示名称，并移除特殊控制字符。",
-      "zh-Hant": "請輸入較短的顯示名稱，並移除特殊控制字符。",
-      "en": "Enter a shorter display name without control characters.",
-      "vi": "Hãy nhập tên hiển thị ngắn hơn và loại bỏ ký tự điều khiển đặc biệt."
     },
     "请输入验证器当前显示的 6 位验证码，即将过期时请等待刷新。": {
       "zh-Hans": "请输入验证器当前显示的 6 位验证码，即将过期时请等待刷新。",
@@ -8142,12 +7260,6 @@
       "zh-Hant": "請選擇範圍內的值，至少選擇一項。",
       "en": "Select at least one value within the range.",
       "vi": "Hãy chọn giá trị trong phạm vi, chọn ít nhất một mục."
-    },
-    "请重新加载页面后再试。": {
-      "zh-Hans": "请重新加载页面后再试。",
-      "zh-Hant": "請重新加載頁面後再試。",
-      "en": "Reload the page and try again.",
-      "vi": "Hãy tải lại trang rồi thử lại."
     },
     "读取 STRM 播放链接失败，请检查网络连接或存储配置": {
       "zh-Hans": "读取 STRM 播放链接失败，请检查网络连接或存储配置",
@@ -8203,24 +7315,6 @@
       "en": "Douban movies",
       "vi": "Phim điện ảnh Douban"
     },
-    "账号与服务": {
-      "zh-Hans": "账号与服务",
-      "zh-Hant": "帳號與服務",
-      "en": "Account & Server",
-      "vi": "Tài khoản và máy chủ"
-    },
-    "账号与绑定": {
-      "zh-Hans": "账号与绑定",
-      "zh-Hant": "賬號與綁定",
-      "en": "Account & Bindings",
-      "vi": "Tài khoản và liên kết"
-    },
-    "账号信息仅发送到当前服务。记住的账号密码仅保存在本机，验证码不会保存。": {
-      "zh-Hans": "账号信息仅发送到当前服务。记住的账号密码仅保存在本机，验证码不会保存。",
-      "zh-Hant": "帳號資訊僅發送到當前服務。記住的帳號密碼僅保存在本機，驗證碼不會保存。",
-      "en": "Credentials are sent only to this server. Saved credentials stay on this device. Verification codes are never saved.",
-      "vi": "Thông tin tài khoản chỉ được gửi tới máy chủ hiện tại. Tài khoản và mật khẩu đã ghi nhớ chỉ lưu trên thiết bị này; mã xác thực không được lưu."
-    },
     "账号未启用，请联系管理员。": {
       "zh-Hans": "账号未启用，请联系管理员。",
       "zh-Hant": "帳號未啟用，請聯絡管理員。",
@@ -8232,12 +7326,6 @@
       "zh-Hant": "資源",
       "en": "Torrents",
       "vi": "Torrent"
-    },
-    "资源与媒体流转": {
-      "zh-Hans": "资源与媒体流转",
-      "zh-Hant": "資源與媒體流轉",
-      "en": "Resources & media flow",
-      "vi": "Tài nguyên và luồng media"
     },
     "起始目录": {
       "zh-Hans": "起始目录",
@@ -8377,12 +7465,6 @@
       "en": "Recent imports",
       "vi": "Mới vào thư viện gần đây"
     },
-    "近期剧集播出排期": {
-      "zh-Hans": "近期剧集播出排期",
-      "zh-Hant": "近期劇集播出排期",
-      "en": "Upcoming episode schedule",
-      "vi": "Lịch phát sóng tập phim sắp tới"
-    },
     "返回": {
       "zh-Hans": "返回",
       "zh-Hant": "返回",
@@ -8395,12 +7477,6 @@
       "en": "Back",
       "vi": "Quay lại cấp trên"
     },
-    "返回上一级菜单": {
-      "zh-Hans": "返回上一级菜单",
-      "zh-Hant": "返回上一級菜單",
-      "en": "Back to parent menu",
-      "vi": "Quay lại menu cấp trên"
-    },
     "返回上一页": {
       "zh-Hans": "返回上一页",
       "zh-Hant": "返回上一頁",
@@ -8412,18 +7488,6 @@
       "zh-Hant": "返回上層目錄",
       "en": "Parent folder",
       "vi": "Quay lại thư mục cấp trên"
-    },
-    "返回中的当前页面": {
-      "zh-Hans": "返回中的当前页面",
-      "zh-Hant": "返回中的當前頁面",
-      "en": "Current page while going back",
-      "vi": "Trang hiện tại đang quay lại"
-    },
-    "返回全屏": {
-      "zh-Hans": "返回全屏",
-      "zh-Hant": "返回全螢幕",
-      "en": "Return to full screen",
-      "vi": "Quay lại toàn màn hình"
     },
     "还有 %d 集未看": {
       "zh-Hans": "还有 %d 集未看",
@@ -8509,12 +7573,6 @@
       "en": "Connection failed",
       "vi": "Kết nối thất bại"
     },
-    "连接已保存的服务": {
-      "zh-Hans": "连接已保存的服务",
-      "zh-Hant": "連接已儲存的服務",
-      "en": "Connect to a saved server",
-      "vi": "Kết nối máy chủ đã lưu"
-    },
     "连接成功，但该账号没有返回共享列表，请手动填写共享名": {
       "zh-Hans": "连接成功，但该账号没有返回共享列表，请手动填写共享名",
       "zh-Hant": "連線成功，此帳號未傳回共用清單。請手動輸入共用名稱。",
@@ -8539,29 +7597,11 @@
       "en": "Connection timed out. Check the network and server status, then retry.",
       "vi": "Kết nối hết thời gian chờ. Hãy kiểm tra mạng và trạng thái máy chủ rồi thử lại."
     },
-    "连接超时，请选择当前网络可用的服务地址，或稍后重试。": {
-      "zh-Hans": "连接超时，请选择当前网络可用的服务地址，或稍后重试。",
-      "zh-Hant": "連接超時，請選擇當前網路可用的服務地址，或稍後重試。",
-      "en": "Connection timed out. Choose a reachable server address or try again later.",
-      "vi": "Kết nối hết thời gian chờ. Hãy chọn địa chỉ máy chủ mạng hiện tại dùng được, hoặc thử lại sau."
-    },
     "连接超时，请重试或更改地址。": {
       "zh-Hans": "连接超时，请重试或更改地址。",
       "zh-Hant": "連線逾時，請重試或變更位址。",
       "en": "The connection timed out. Retry or change the address.",
       "vi": "Kết nối hết thời gian chờ. Hãy thử lại hoặc đổi địa chỉ."
-    },
-    "追剧与社区": {
-      "zh-Hans": "追剧与社区",
-      "zh-Hant": "追劇與社群",
-      "en": "Tracking & Community",
-      "vi": "Theo dõi phim và cộng đồng"
-    },
-    "追剧排期": {
-      "zh-Hans": "追剧排期",
-      "zh-Hant": "追劇排期",
-      "en": "Airing Schedule",
-      "vi": "Lịch phát sóng phim đang theo dõi"
     },
     "追剧日历": {
       "zh-Hans": "追剧日历",
@@ -8761,47 +7801,17 @@
       "en": "Notifications and Personalization",
       "vi": "Thông báo và cá nhân hóa"
     },
-    "通知与智能": {
-      "zh-Hans": "通知与智能",
-      "zh-Hant": "通知與智慧",
-      "en": "Notifications & AI",
-      "vi": "Thông báo và AI"
-    },
     "通知中心": {
       "zh-Hans": "通知中心",
       "zh-Hant": "通知中心",
       "en": "Notification center",
       "vi": "Trung tâm thông báo"
     },
-    "通知令牌尚未绑定，请检查后台渠道并重新开启。": {
-      "zh-Hans": "通知令牌尚未绑定，请检查后台渠道并重新开启。",
-      "zh-Hant": "通知令牌尚未綁定，請檢查後台渠道並重新開啟。",
-      "en": "The notification token is not paired yet. Check the server channel and enable again.",
-      "vi": "Token thông báo chưa được ghép nối. Hãy kiểm tra kênh phía máy chủ rồi bật lại."
-    },
     "通知服务中心": {
       "zh-Hans": "通知服务中心",
       "zh-Hant": "通知服務中心",
       "en": "Notification service",
       "vi": "Máy chủ thông báo"
-    },
-    "通知服务中心与实例 AppPush 配置不一致，请先统一服务地址后重新生成绑定码。": {
-      "zh-Hans": "通知服务中心与实例 AppPush 配置不一致，请先统一服务地址后重新生成绑定码。",
-      "zh-Hant": "通知服務中心與實例 AppPush 配置不一致，請先統一服務地址後重新生成綁定碼。",
-      "en": "The notification service differs from the instance's AppPush settings. Match the addresses, then generate a new pairing code.",
-      "vi": "Máy chủ thông báo không nhất quán với cấu hình AppPush của máy chủ. Hãy thống nhất địa chỉ dịch vụ trước rồi tạo lại mã ghép nối."
-    },
-    "通知服务中心已更新，请重新生成绑定码。": {
-      "zh-Hans": "通知服务中心已更新，请重新生成绑定码。",
-      "zh-Hant": "通知服務中心已更新，請重新生成綁定碼。",
-      "en": "Notification service updated. Generate a new pairing code.",
-      "vi": "Máy chủ thông báo đã cập nhật. Hãy tạo lại mã ghép nối."
-    },
-    "通知服务响应无效。": {
-      "zh-Hans": "通知服务响应无效。",
-      "zh-Hant": "通知服務響應無效。",
-      "en": "Invalid notification service response.",
-      "vi": "Phản hồi dịch vụ thông báo không hợp lệ."
     },
     "通知服务未返回账号身份，请更新 MoviePilot 后端后重试。": {
       "zh-Hans": "通知服务未返回账号身份，请更新 MoviePilot 后端后重试。",
@@ -8863,23 +7873,11 @@
       "en": "Do not transfer files already in the library again",
       "vi": "Tránh sắp xếp lại file đã vào thư viện thành công"
     },
-    "部分配置暂不支持原生编辑，保存已停用。": {
-      "zh-Hans": "部分配置暂不支持原生编辑，保存已停用。",
-      "zh-Hant": "部分設定暫不支援原生編輯，儲存已停用。",
-      "en": "Some settings aren’t supported yet. Saving is disabled.",
-      "vi": "Một số cấu hình tạm thời không hỗ trợ sửa gốc; lưu đã bị tắt."
-    },
     "配置已保存": {
       "zh-Hans": "配置已保存",
       "zh-Hant": "設定已儲存",
       "en": "Settings saved",
       "vi": "Đã lưu cấu hình"
-    },
-    "释放联邦分片缓存": {
-      "zh-Hans": "释放联邦分片缓存",
-      "zh-Hant": "釋放聯邦模組快取",
-      "en": "Clear cached plugin modules",
-      "vi": "Giải phóng bộ nhớ đệm phân mảnh liên kết plugin"
     },
     "重命名": {
       "zh-Hans": "重命名",
@@ -9001,12 +7999,6 @@
       "en": "Retry classification preview",
       "vi": "Thử lại xem trước phân loại"
     },
-    "重试加载插件卡片": {
-      "zh-Hans": "重试加载插件卡片",
-      "zh-Hant": "重試載入外掛卡片",
-      "en": "Retry loading plugin cards",
-      "vi": "Thử lại tải thẻ plugin"
-    },
     "重试执行分类": {
       "zh-Hans": "重试执行分类",
       "zh-Hant": "重試執行分類",
@@ -9061,18 +8053,6 @@
       "en": "Uses a persistent notification to sync while locked or in the background. Sync runs every 30 seconds when the system allows it.",
       "vi": "Khi khóa màn hình hoặc chuyển xuống nền, dùng thông báo thường trực để liên tục đồng bộ tin nhắn, cố duy trì thăm dò nền 30 giây, vẫn chịu giới hạn hệ thống"
     },
-    "长按主屏幕空白处，选择“编辑”→“添加小组件”，搜索 MoviePilot。锁屏可在自定中添加；向右滑到今天视图，也可添加。编辑小组件可选择服务和内容。": {
-      "zh-Hans": "长按主屏幕空白处，选择“编辑”→“添加小组件”，搜索 MoviePilot。锁屏可在自定中添加；向右滑到今天视图，也可添加。编辑小组件可选择服务和内容。",
-      "zh-Hant": "長按主屏幕空白處，選擇“編輯”→“添加小組件”，搜索 MoviePilot。鎖屏可在自定中添加；向右滑到今天視圖，也可添加。編輯小組件可選擇服務和內容。",
-      "en": "Touch and hold the Home Screen, choose Edit → Add Widget and search for MoviePilot. You can also add widgets from Lock Screen customization or Today View. Edit a widget to select its server and content.",
-      "vi": "Nhấn giữ chỗ trống trên màn hình chính, chọn “Sửa” → “Thêm widget”, tìm MoviePilot. Màn hình khóa có thể thêm trong tùy chỉnh; vuốt phải tới chế độ xem Hôm nay cũng có thể thêm. Sửa widget để chọn máy chủ và nội dung."
-    },
-    "长按可查看操作": {
-      "zh-Hans": "长按可查看操作",
-      "zh-Hant": "長按可查看操作",
-      "en": "Touch and hold for actions",
-      "vi": "Nhấn giữ để xem thao tác"
-    },
     "间隔": {
       "zh-Hans": "间隔",
       "zh-Hant": "間隔",
@@ -9084,12 +8064,6 @@
       "zh-Hant": "佇列中",
       "en": "Queued",
       "vi": "Trong hàng đợi"
-    },
-    "队列监控与限速控制": {
-      "zh-Hans": "队列监控与限速控制",
-      "zh-Hant": "佇列監控與限速控制",
-      "en": "Queue & speed controls",
-      "vi": "Theo dõi hàng đợi và điều khiển giới hạn tốc độ"
     },
     "阿里云盘": {
       "zh-Hans": "阿里云盘",
@@ -9223,12 +8197,6 @@
       "en": "Music Scrobble",
       "vi": "Ghi nhận nghe nhạc"
     },
-    "音乐资源": {
-      "zh-Hans": "音乐资源",
-      "zh-Hant": "音樂資源",
-      "en": "Music torrents",
-      "vi": "Torrent nhạc"
-    },
     "音轨": {
       "zh-Hans": "音轨",
       "zh-Hant": "音軌",
@@ -9247,47 +8215,11 @@
       "en": "Audio",
       "vi": "Âm thanh"
     },
-    "页面仍在加载，正在等待连接和页面资源就绪。": {
-      "zh-Hans": "页面仍在加载，正在等待连接和页面资源就绪。",
-      "zh-Hant": "頁面仍在加載，正在等待連接和頁面資源就緒。",
-      "en": "Waiting for the connection and page resources to finish loading.",
-      "vi": "Trang vẫn đang tải, đang chờ kết nối và tài nguyên trang sẵn sàng."
-    },
-    "页面准备完成后会自动进入，也可以立即重试或切换服务地址。": {
-      "zh-Hans": "页面准备完成后会自动进入，也可以立即重试或切换服务地址。",
-      "zh-Hant": "頁面準備完成後會自動進入，也可以立即重試或切換服務地址。",
-      "en": "The page will open when ready. You can also retry now or change the server address.",
-      "vi": "Sau khi trang chuẩn bị xong sẽ tự vào; cũng có thể thử lại ngay hoặc chuyển địa chỉ máy chủ."
-    },
-    "页面尚未恢复绘制，请重新打开。未确认的操作不会自动重试。": {
-      "zh-Hans": "页面尚未恢复绘制，请重新打开。未确认的操作不会自动重试。",
-      "zh-Hant": "頁面尚未恢復繪制，請重新打開。未確認的操作不會自動重試。",
-      "en": "The page has not finished restoring. Reopen it. Unconfirmed actions will not be retried automatically.",
-      "vi": "Trang chưa khôi phục hiển thị xong. Hãy mở lại. Thao tác chưa xác nhận sẽ không tự thử lại."
-    },
-    "页面暂时无法恢复，请检查连接后重新打开。未确认的操作不会自动重试。": {
-      "zh-Hans": "页面暂时无法恢复，请检查连接后重新打开。未确认的操作不会自动重试。",
-      "zh-Hant": "頁面暫時無法恢復，請檢查連接後重新打開。未確認的操作不會自動重試。",
-      "en": "Unable to restore the page. Check the connection and reopen. Unconfirmed actions will not be retried automatically.",
-      "vi": "Trang tạm thời không khôi phục được. Hãy kiểm tra kết nối rồi mở lại. Thao tác chưa xác nhận sẽ không tự thử lại."
-    },
     "页面状态": {
       "zh-Hans": "页面状态",
       "zh-Hant": "頁面狀態",
       "en": "Page status",
       "vi": "Trạng thái trang"
-    },
-    "页面资源或 App 导航未能就绪。请检查网络，并确认实例前端已更新后重试。": {
-      "zh-Hans": "页面资源或 App 导航未能就绪。请检查网络，并确认实例前端已更新后重试。",
-      "zh-Hant": "頁面資源或 App 導航未能就緒。請檢查網路，並確認實例前端已更新後重試。",
-      "en": "Page resources or app navigation are not ready. Check the network, update the server frontend, then retry.",
-      "vi": "Tài nguyên trang hoặc điều hướng ứng dụng chưa sẵn sàng. Hãy kiểm tra mạng và xác nhận giao diện web máy chủ đã cập nhật rồi thử lại."
-    },
-    "页面资源未能完成加载，请检查连接后重试。": {
-      "zh-Hans": "页面资源未能完成加载，请检查连接后重试。",
-      "zh-Hant": "頁面資源未能完成加載，請檢查連接後重試。",
-      "en": "Page resources failed to load. Check the connection and retry.",
-      "vi": "Tài nguyên trang không tải xong. Hãy kiểm tra kết nối rồi thử lại."
     },
     "顶部弹幕": {
       "zh-Hans": "顶部弹幕",
@@ -9355,12 +8287,6 @@
       "en": "First-time Setup",
       "vi": "Cài đặt lần đầu"
     },
-    "验证并绑定": {
-      "zh-Hans": "验证并绑定",
-      "zh-Hant": "驗證並綁定",
-      "en": "Verify & Bind",
-      "vi": "Xác thực và liên kết"
-    },
     "高级设置": {
       "zh-Hans": "高级设置",
       "zh-Hant": "進階設定",
@@ -9384,24 +8310,6 @@
       "zh-Hant": "鴻蒙通知綁定記錄已損毀",
       "en": "The HarmonyOS notification binding record is damaged.",
       "vi": "Bản ghi ghép nối thông báo HarmonyOS bị hỏng"
-    },
-    "默认使用 https://movie-pilot.org。更换服务中心时，实例的 AppPush 渠道也须使用相同地址。": {
-      "zh-Hans": "默认使用 https://movie-pilot.org。更换服务中心时，实例的 AppPush 渠道也须使用相同地址。",
-      "zh-Hant": "預設使用 https://movie-pilot.org。更換服務中心時，實例的 AppPush 渠道也須使用相同地址。",
-      "en": "The default is https://movie-pilot.org. When changing servers, use the same address in the instance's AppPush channel.",
-      "vi": "Mặc định dùng https://movie-pilot.org. Khi đổi trung tâm máy chủ, kênh AppPush của máy chủ cũng phải dùng cùng địa chỉ."
-    },
-    "默认使用本地预热运行时，原生背景融合、秒开且无需前端端口；若个别插件不兼容可开启此项回退完整网页前端。": {
-      "zh-Hans": "默认使用本地预热运行时，原生背景融合、秒开且无需前端端口；若个别插件不兼容可开启此项回退完整网页前端。",
-      "zh-Hant": "預設使用本地預熱執行期，原生背景融合、秒開且無需前端連接埠；若個別外掛不相容可開啟此項回退完整網頁前端。",
-      "en": "Uses the pre-warmed local runtime by default for native visual fusion, instant opening, and API-only servers. Enable this to fall back to the legacy full web frontend.",
-      "vi": "Mặc định dùng môi trường chạy cục bộ đã làm ấm trước, hòa trộn nền gốc, mở ngay và không cần cổng giao diện web; nếu một số plugin không tương thích có thể bật mục này để quay về giao diện web đầy đủ."
-    },
-    "默认图标": {
-      "zh-Hans": "默认图标",
-      "zh-Hant": "預設圖標",
-      "en": "Default icon",
-      "vi": "Biểu tượng mặc định"
     },
     "默认头像": {
       "zh-Hans": "默认头像",
@@ -9877,12 +8785,6 @@
       "en": "Edit subscription rules",
       "vi": "Sửa quy tắc đăng ký theo dõi"
     },
-    "搜索站点资源": {
-      "zh-Hans": "搜索站点资源",
-      "zh-Hant": "搜尋站點資檔",
-      "en": "Search site resources",
-      "vi": "Tìm tài nguyên trên các trang nguồn"
-    },
     "文件": {
       "zh-Hans": "文件",
       "zh-Hant": "檔案",
@@ -9948,12 +8850,6 @@
       "zh-Hant": "最視",
       "en": "Watched",
       "vi": "Đã xem"
-    },
-    "查看刮削元数据详情": {
-      "zh-Hans": "查看刮削元数据详情",
-      "zh-Hant": "檢視佇列取繼資料詳情",
-      "en": "View scraped metadata details",
-      "vi": "Xem chi tiết metadata đã lấy"
     },
     "在外部媒体服务器打开": {
       "zh-Hans": "在外部媒体服务器打开",
@@ -10117,18 +9013,6 @@
       "en": "Play in external player",
       "vi": "Phát bằng trình phát bên ngoài"
     },
-    "查看影视元数据页": {
-      "zh-Hans": "查看影视元数据页",
-      "zh-Hant": "檢視o視取繼資料頁",
-      "en": "View the title metadata page",
-      "vi": "Xem trang metadata phim"
-    },
-    "在浏览器打开播放页": {
-      "zh-Hans": "在浏览器打开播放页",
-      "zh-Hant": "選瀏覽「開啟無法頁",
-      "en": "Open playback page in browser",
-      "vi": "Mở trang phát trong trình duyệt"
-    },
     "刷新详情": {
       "zh-Hans": "刷新详情",
       "zh-Hant": "再查錄除詳情",
@@ -10218,12 +9102,6 @@
       "zh-Hant": "暫無參演作品記錄",
       "en": "No filmography records yet",
       "vi": "Chưa có ghi nhận tác phẩm đã tham gia"
-    },
-    "洗版会重新寻找更高优先级资源；全集洗版只接受完整季合集。": {
-      "zh-Hans": "洗版会重新寻找更高优先级资源；全集洗版只接受完整季合集。",
-      "zh-Hant": "洗或會再查尋找無進優先順式資檔；所集洗或唯線受載錄季整集料",
-      "en": "Quality upgrading searches again for higher-priority torrents; a full-season quality upgrade only accepts complete season packs.",
-      "vi": "Nâng cấp chất lượng sẽ tìm lại torrent ưu tiên cao hơn; nâng cấp chất lượng trọn mùa chỉ nhận gói trọn mùa hoàn chỉnh."
     },
     "专辑曲目": {
       "zh-Hans": "专辑曲目",
@@ -11125,12 +10003,6 @@
       "en": "Search now",
       "vi": "Tìm ngay"
     },
-    "暂时无法载入订阅历史": {
-      "zh-Hans": "暂时无法载入订阅历史",
-      "zh-Hant": "暫時無法載入訂閱歷史",
-      "en": "Couldn't load subscription history right now",
-      "vi": "Hiện chưa tải được lịch sử đăng ký theo dõi"
-    },
     "跟随系统设置": {
       "zh-Hans": "跟随系统设置",
       "zh-Hant": "跟隨系統設定",
@@ -11256,18 +10128,6 @@
       "zh-Hant": "還沒有正在追蹤的訂閱",
       "en": "No subscriptions being tracked yet",
       "vi": "Chưa có đăng ký theo dõi nào đang theo dõi"
-    },
-    "去订阅广场发现热门榜单与社区规则，或直接搜索想看的电影与剧集。": {
-      "zh-Hans": "去订阅广场发现热门榜单与社区规则，或直接搜索想看的电影与剧集。",
-      "zh-Hant": "去訂閱廣場發現熱門榜單與社群規則，或直接搜尋想看的電影與劇集。",
-      "en": "Visit the subscription hub for trending lists and community rules, or search directly for movies and shows you want.",
-      "vi": "Vào cộng đồng đăng ký theo dõi để xem bảng xếp hạng và quy tắc cộng đồng, hoặc tìm trực tiếp phim muốn xem."
-    },
-    "逛逛订阅广场": {
-      "zh-Hans": "逛逛订阅广场",
-      "zh-Hant": "逛逛訂閱廣場",
-      "en": "Browse subscription hub",
-      "vi": "Xem cộng đồng đăng ký theo dõi"
     },
     "暂无匹配的订阅": {
       "zh-Hans": "暂无匹配的订阅",
@@ -11485,18 +10345,6 @@
       "en": "No subscriptions in this category yet",
       "vi": "Danh mục hiện tại chưa có đăng ký theo dõi"
     },
-    "可点击底栏「搜索」添加影视剧，或点击左上角「订阅广场」发现热门分享。": {
-      "zh-Hans": "可点击底栏「搜索」添加影视剧，或点击左上角「订阅广场」发现热门分享。",
-      "zh-Hant": "可點擊底欄「搜尋」添加影視劇，或點擊左上角「訂閱廣場」發現熱門分享。",
-      "en": "Tap Search in the bottom bar to add titles, or Subscription Hub at top left to discover popular shares.",
-      "vi": "Nhấn Tìm kiếm ở thanh dưới để thêm phim, hoặc Cộng đồng đăng ký theo dõi ở góc trái để xem chia sẻ nổi bật."
-    },
-    "查看关联下载与媒体库文件": {
-      "zh-Hans": "查看关联下载与媒体库文件",
-      "zh-Hant": "查看關聯下載與媒體庫檔案",
-      "en": "View related downloads and library files",
-      "vi": "Xem bản tải và file thư viện media liên quan"
-    },
     "删除后将停止自动追更该媒体，已下载到媒体库的文件不会受影响。": {
       "zh-Hans": "删除后将停止自动追更该媒体，已下载到媒体库的文件不会受影响。",
       "zh-Hant": "刪除後將停止自動追更該媒體，已下載到媒體庫的檔案不會受影響。",
@@ -11550,12 +10398,6 @@
       "zh-Hant": "重新整理檔案狀態",
       "en": "Refresh file status",
       "vi": "Làm mới trạng thái file"
-    },
-    "刷新订阅历史": {
-      "zh-Hans": "刷新订阅历史",
-      "zh-Hant": "重新整理訂閱歷史",
-      "en": "Refresh subscription history",
-      "vi": "Làm mới lịch sử đăng ký theo dõi"
     },
     "正在加载更多…": {
       "zh-Hans": "正在加载更多…",
@@ -12235,18 +11077,6 @@
       "en": "Retry download",
       "vi": "Thử tải lại"
     },
-    "确认重置插件数据？": {
-      "zh-Hans": "确认重置插件数据？",
-      "zh-Hant": "確認重置外掛資料？",
-      "en": "Reset plugin data?",
-      "vi": "Đặt lại dữ liệu plugin?"
-    },
-    "确认卸载插件？": {
-      "zh-Hans": "确认卸载插件？",
-      "zh-Hant": "確認解除安裝外掛？",
-      "en": "Uninstall this plugin?",
-      "vi": "Gỡ cài đặt plugin này?"
-    },
     "实时预览": {
       "zh-Hans": "实时预览",
       "zh-Hant": "即時預覽",
@@ -12325,18 +11155,6 @@
       "en": "Search plugin name, author or tag",
       "vi": "Tìm tên plugin, tác giả hoặc nhãn"
     },
-    "查看项目主页": {
-      "zh-Hans": "查看项目主页",
-      "zh-Hant": "查看專案首頁",
-      "en": "View project homepage",
-      "vi": "Xem trang chủ dự án"
-    },
-    "插件更多操作": {
-      "zh-Hans": "插件更多操作",
-      "zh-Hant": "外掛更多操作",
-      "en": "More plugin actions",
-      "vi": "Thêm thao tác plugin"
-    },
     "插件菜单": {
       "zh-Hans": "插件菜单",
       "zh-Hant": "外掛選單",
@@ -12361,12 +11179,6 @@
       "en": "Version history",
       "vi": "Lịch sử phiên bản"
     },
-    "更新插件版本": {
-      "zh-Hans": "更新插件版本",
-      "zh-Hant": "更新外掛版本",
-      "en": "Update plugin version",
-      "vi": "Cập nhật phiên bản plugin"
-    },
     "查看插件日志": {
       "zh-Hans": "查看插件日志",
       "zh-Hant": "查看外掛日誌",
@@ -12379,59 +11191,11 @@
       "en": "Reload plugin",
       "vi": "Tải lại plugin"
     },
-    "刷新插件数据": {
-      "zh-Hans": "刷新插件数据",
-      "zh-Hant": "重新整理外掛資料",
-      "en": "Refresh plugin data",
-      "vi": "Làm mới dữ liệu plugin"
-    },
-    "重置插件数据": {
-      "zh-Hans": "重置插件数据",
-      "zh-Hant": "重置外掛資料",
-      "en": "Reset plugin data",
-      "vi": "Đặt lại dữ liệu plugin"
-    },
-    "卸载此插件": {
-      "zh-Hans": "卸载此插件",
-      "zh-Hant": "解除安裝此外掛",
-      "en": "Uninstall this plugin",
-      "vi": "Gỡ plugin này"
-    },
-    "该插件暂未返回数据页内容": {
-      "zh-Hans": "该插件暂未返回数据页内容",
-      "zh-Hant": "該外掛暫未傳回資料頁內容",
-      "en": "This plugin has not returned data-page content yet",
-      "vi": "Plugin này chưa trả nội dung trang dữ liệu"
-    },
-    "暂未获取到插件配置表单": {
-      "zh-Hans": "暂未获取到插件配置表单",
-      "zh-Hant": "暫未取得外掛設定表單",
-      "en": "Plugin configuration form not available yet",
-      "vi": "Chưa lấy được biểu mẫu cấu hình plugin"
-    },
-    "为防止空数据覆盖服务端真实配置，系统不会生成虚拟表单。您可点击刷新重试或切换网页视图查看。": {
-      "zh-Hans": "为防止空数据覆盖服务端真实配置，系统不会生成虚拟表单。您可点击刷新重试或切换网页视图查看。",
-      "zh-Hant": "為防止空資料覆寫伺服器端真實設定，系統不會產生虛擬表單。您可點擊重新整理重試或切換網頁檢視查看。",
-      "en": "To prevent empty data from overwriting the real server configuration, no dummy form is generated. Refresh to retry or switch to the web view.",
-      "vi": "Để tránh dữ liệu trống ghi đè cấu hình thật trên máy chủ, hệ thống không tạo biểu mẫu giả. Hãy làm mới để thử lại hoặc chuyển sang chế độ xem web."
-    },
-    "放弃未保存的配置？": {
-      "zh-Hans": "放弃未保存的配置？",
-      "zh-Hant": "放棄未儲存的設定？",
-      "en": "Discard unsaved configuration?",
-      "vi": "Bỏ cấu hình chưa lưu?"
-    },
     "继续编辑": {
       "zh-Hans": "继续编辑",
       "zh-Hant": "繼續編輯",
       "en": "Continue editing",
       "vi": "Tiếp tục chỉnh sửa"
-    },
-    "当前插件暂无输出日志记录。": {
-      "zh-Hans": "当前插件暂无输出日志记录。",
-      "zh-Hant": "目前外掛暫無輸出日誌記錄。",
-      "en": "This plugin has no output log records yet.",
-      "vi": "Plugin hiện tại chưa có nhật ký đầu ra."
     },
     "模拟播放画面": {
       "zh-Hans": "模拟播放画面",
@@ -12481,59 +11245,11 @@
       "en": "After binding your Emby, Jellyfin or Plex account, playback progress appears live on the media server Now Playing dashboard. Your password is only used once to obtain an encrypted token and is never stored locally.",
       "vi": "Sau khi liên kết tài khoản Emby, Jellyfin hoặc Plex, tiến độ phát sẽ hiển thị trực tiếp trên bảng điều khiển “Đang phát” của máy chủ media. Mật khẩu chỉ dùng một lần để lấy token mã hóa và không bao giờ lưu trên máy."
     },
-    "更新至最新版本": {
-      "zh-Hans": "更新至最新版本",
-      "zh-Hant": "更新至最新版本",
-      "en": "Update to the latest version",
-      "vi": "Cập nhật lên phiên bản mới nhất"
-    },
-    "打开数据页": {
-      "zh-Hans": "打开数据页",
-      "zh-Hant": "打開資料頁",
-      "en": "Open data page",
-      "vi": "Mở trang dữ liệu"
-    },
     "参数配置": {
       "zh-Hans": "参数配置",
       "zh-Hant": "參數設定",
       "en": "Parameter settings",
       "vi": "Cấu hình tham số"
-    },
-    "正在读取插件日志…": {
-      "zh-Hans": "正在读取插件日志…",
-      "zh-Hant": "正在讀取外掛日誌…",
-      "en": "Reading plugin logs…",
-      "vi": "Đang đọc nhật ký plugin…"
-    },
-    "当前插件暂无输出日志记录": {
-      "zh-Hans": "当前插件暂无输出日志记录",
-      "zh-Hant": "目前外掛暫無輸出日誌記錄",
-      "en": "This plugin has no output log records yet",
-      "vi": "Plugin hiện tại chưa có nhật ký đầu ra"
-    },
-    "打开插件配置": {
-      "zh-Hans": "打开插件配置",
-      "zh-Hant": "打開外掛設定",
-      "en": "Open plugin settings",
-      "vi": "Mở cấu hình plugin"
-    },
-    "选项来自完整插件市场快照，刷新后会自动同步。": {
-      "zh-Hans": "选项来自完整插件市场快照，刷新后会自动同步。",
-      "zh-Hant": "選項來自完整外掛市場快照，重新整理後會自動同步。",
-      "en": "Options come from the full plugin-market snapshot and sync automatically after refresh.",
-      "vi": "Lựa chọn lấy từ ảnh chụp toàn bộ chợ plugin và tự đồng bộ sau khi làm mới."
-    },
-    "请调整作者、标签或仓库；搜索关键词会继续叠加筛选。": {
-      "zh-Hans": "请调整作者、标签或仓库；搜索关键词会继续叠加筛选。",
-      "zh-Hant": "請調整作者、標籤或倉庫；搜尋關鍵字會繼續疊加篩選。",
-      "en": "Adjust the author, tag or repository filters; the search keyword keeps applying on top.",
-      "vi": "Điều chỉnh bộ lọc tác giả, nhãn hoặc kho; từ khóa tìm kiếm vẫn áp dụng chồng lên."
-    },
-    "清空全部筛选": {
-      "zh-Hans": "清空全部筛选",
-      "zh-Hant": "清空全部篩選",
-      "en": "Clear all filters",
-      "vi": "Xóa mọi bộ lọc"
     },
     "启用媒体搜索数据源，排在前面的数据源优先返回结果：": {
       "zh-Hans": "启用媒体搜索数据源，排在前面的数据源优先返回结果：",
@@ -12828,18 +11544,6 @@
       "zh-Hant": "清空快取",
       "en": "Clear cache",
       "vi": "Xóa bộ nhớ đệm"
-    },
-    "晋升里程碑": {
-      "zh-Hans": "晋升里程碑",
-      "zh-Hant": "晉升里程碑",
-      "en": "Promotion milestones",
-      "vi": "Cột mốc thăng hạng"
-    },
-    "解锁条件与贡献记录": {
-      "zh-Hans": "解锁条件与贡献记录",
-      "zh-Hant": "解鎖條件與貢獻記錄",
-      "en": "Unlock conditions and contribution records",
-      "vi": "Điều kiện mở khóa và bản ghi đóng góp"
     },
     "显示悬浮智能助手": {
       "zh-Hans": "显示悬浮智能助手",
@@ -13777,23 +12481,11 @@
       "en": "Only administrators can access media source settings.",
       "vi": "Chỉ quản trị viên mới truy cập được cài đặt nguồn media."
     },
-    "仅管理员可访问插件中心。": {
-      "zh-Hans": "仅管理员可访问插件中心。",
-      "zh-Hant": "僅管理員可訪問外掛中心。",
-      "en": "Only administrators can access Plugin Center.",
-      "vi": "Chỉ quản trị viên mới truy cập được Trung tâm plugin."
-    },
     "仅管理员可访问用户管理。": {
       "zh-Hans": "仅管理员可访问用户管理。",
       "zh-Hant": "僅管理員可訪問使用者管理。",
       "en": "Only administrators can access user management.",
       "vi": "Chỉ quản trị viên mới truy cập được quản lý người dùng."
-    },
-    "仅管理员可访问系统模块设置。": {
-      "zh-Hans": "仅管理员可访问系统模块设置。",
-      "zh-Hant": "僅管理員可訪問系統模組設定。",
-      "en": "Only administrators can access system module settings.",
-      "vi": "Chỉ quản trị viên mới truy cập được cài đặt module hệ thống."
     },
     "仅管理员可访问系统设置。": {
       "zh-Hans": "仅管理员可访问系统设置。",
@@ -14028,12 +12720,6 @@
       "zh-Hant": "儲存失敗，請核對目錄和分類後重試",
       "en": "Save failed. Check the folder and category, then try again.",
       "vi": "Lưu thất bại, hãy kiểm tra thư mục và danh mục rồi thử lại"
-    },
-    "保存失败，请检查服务端状态": {
-      "zh-Hans": "保存失败，请检查服务端状态",
-      "zh-Hant": "儲存失敗，請檢查服務端狀態",
-      "en": "Save failed. Check server status.",
-      "vi": "Lưu thất bại, hãy kiểm tra trạng thái máy chủ"
     },
     "保存失败，请检查配置": {
       "zh-Hans": "保存失败，请检查配置",
@@ -14437,12 +13123,6 @@
       "en": "Delete site",
       "vi": "Xóa trang nguồn"
     },
-    "删除订阅历史失败，请稍后重试": {
-      "zh-Hans": "删除订阅历史失败，请稍后重试",
-      "zh-Hant": "刪除訂閱歷史失敗，請稍後重試",
-      "en": "Failed to delete subscription history. Try again later.",
-      "vi": "Xóa lịch sử đăng ký theo dõi thất bại, hãy thử lại sau"
-    },
     "删除该规则": {
       "zh-Hans": "删除该规则",
       "zh-Hant": "刪除該規則",
@@ -14664,12 +13344,6 @@
       "zh-Hant": "歷史記錄",
       "en": "History",
       "vi": "Lịch sử"
-    },
-    "原生视图": {
-      "zh-Hans": "原生视图",
-      "zh-Hant": "原生檢視",
-      "en": "Native view",
-      "vi": "Chế độ xem gốc"
     },
     "发行地区优先级": {
       "zh-Hans": "发行地区优先级",
@@ -15067,12 +13741,6 @@
       "en": "Multi-name search",
       "vi": "Tìm kiếm nhiều tên"
     },
-    "多站检索": {
-      "zh-Hans": "多站检索",
-      "zh-Hant": "多站檢索",
-      "en": "Multi-site search",
-      "vi": "Tìm kiếm nhiều trang nguồn"
-    },
     "大内存模式": {
       "zh-Hans": "大内存模式",
       "zh-Hant": "大記憶體模式",
@@ -15187,12 +13855,6 @@
       "en": "Install",
       "vi": "Cài đặt"
     },
-    "安装中…": {
-      "zh-Hans": "安装中…",
-      "zh-Hant": "安裝中…",
-      "en": "Installing…",
-      "vi": "Đang cài đặt…"
-    },
     "安装后可参与社区评分": {
       "zh-Hans": "安装后可参与社区评分",
       "zh-Hant": "安裝後可參與社群評分",
@@ -15294,18 +13956,6 @@
       "zh-Hant": "將重啟服務並安裝站點資源更新，重啟期間會短暫斷連。",
       "en": "The server will restart and install site data updates; the connection will briefly drop during restart.",
       "vi": "Máy chủ sẽ khởi động lại và cài đặt cập nhật dữ liệu trang nguồn; kết nối sẽ gián đoạn ngắn khi khởi động lại."
-    },
-    "小组件只读授权": {
-      "zh-Hans": "小组件只读授权",
-      "zh-Hant": "小元件只讀授權",
-      "en": "Widget read-only authorization",
-      "vi": "Ủy quyền chỉ đọc cho widget"
-    },
-    "小组件名称": {
-      "zh-Hans": "小组件名称",
-      "zh-Hant": "小元件名稱",
-      "en": "Widget name",
-      "vi": "Tên widget"
     },
     "尚未入库媒体库": {
       "zh-Hans": "尚未入库媒体库",
@@ -15595,12 +14245,6 @@
       "en": "No multi-source configuration detected; the default marketplace source will be used.",
       "vi": "Chưa phát hiện cấu hình nhiều nguồn, sẽ cài đặt bằng nguồn chợ mặc định."
     },
-    "当前筛选条件下没有匹配的插件": {
-      "zh-Hans": "当前筛选条件下没有匹配的插件",
-      "zh-Hant": "當前篩選條件下沒有匹配的外掛",
-      "en": "No plugins match the current filters",
-      "vi": "Không có plugin phù hợp với bộ lọc hiện tại"
-    },
     "当前绑定源": {
       "zh-Hans": "当前绑定源",
       "zh-Hant": "當前繫結源",
@@ -15619,12 +14263,6 @@
       "en": "No camera available for scanning on this device",
       "vi": "Thiết bị hiện tại không có máy ảnh quét mã khả dụng"
     },
-    "当前账号没有搜索站点资源的权限。": {
-      "zh-Hans": "当前账号没有搜索站点资源的权限。",
-      "zh-Hant": "當前帳號沒有搜尋站點資源的許可權。",
-      "en": "This account cannot search site torrents.",
-      "vi": "Tài khoản hiện tại không có quyền tìm kiếm torrent trên trang nguồn."
-    },
     "当前账号没有播放媒体库条目的权限。": {
       "zh-Hans": "当前账号没有播放媒体库条目的权限。",
       "zh-Hant": "當前帳號沒有播放媒體庫條目的許可權。",
@@ -15637,23 +14275,11 @@
       "en": "This account cannot play storage files.",
       "vi": "Tài khoản hiện tại không có quyền phát file trong lưu trữ."
     },
-    "当前账号没有访问下载管理的权限。": {
-      "zh-Hans": "当前账号没有访问下载管理的权限。",
-      "zh-Hant": "當前帳號沒有訪問下載管理的許可權。",
-      "en": "This account cannot access download management.",
-      "vi": "Tài khoản hiện tại không có quyền truy cập quản lý tải xuống."
-    },
     "当前账号没有访问发现页的权限。": {
       "zh-Hans": "当前账号没有访问发现页的权限。",
       "zh-Hant": "當前帳號沒有訪問發現頁的許可權。",
       "en": "This account cannot access Discover.",
       "vi": "Tài khoản hiện tại không có quyền truy cập trang Khám phá."
-    },
-    "当前账号没有访问工作流的权限。": {
-      "zh-Hans": "当前账号没有访问工作流的权限。",
-      "zh-Hant": "當前帳號沒有訪問工作流程的許可權。",
-      "en": "This account cannot access workflows.",
-      "vi": "Tài khoản hiện tại không có quyền truy cập quy trình tự động."
     },
     "当前账号没有访问影视详情的权限。": {
       "zh-Hans": "当前账号没有访问影视详情的权限。",
@@ -15673,35 +14299,11 @@
       "en": "This account cannot access Search.",
       "vi": "Tài khoản hiện tại không có quyền truy cập trang tìm kiếm."
     },
-    "当前账号没有访问整理历史的权限。": {
-      "zh-Hans": "当前账号没有访问整理历史的权限。",
-      "zh-Hant": "當前帳號沒有訪問整理歷史的許可權。",
-      "en": "This account cannot access transfer history.",
-      "vi": "Tài khoản hiện tại không có quyền truy cập lịch sử sắp xếp."
-    },
-    "当前账号没有访问文件管理的权限。": {
-      "zh-Hans": "当前账号没有访问文件管理的权限。",
-      "zh-Hant": "當前帳號沒有訪問檔案管理的許可權。",
-      "en": "This account cannot access file management.",
-      "vi": "Tài khoản hiện tại không có quyền truy cập quản lý file."
-    },
-    "当前账号没有访问站点管理的权限。": {
-      "zh-Hans": "当前账号没有访问站点管理的权限。",
-      "zh-Hant": "當前帳號沒有訪問站點管理的許可權。",
-      "en": "This account cannot access site management.",
-      "vi": "Tài khoản hiện tại không có quyền truy cập quản lý trang nguồn."
-    },
     "当前账号没有访问订阅中心的权限。": {
       "zh-Hans": "当前账号没有访问订阅中心的权限。",
       "zh-Hant": "當前帳號沒有訪問訂閱中心的許可權。",
       "en": "This account cannot access the subscription center.",
       "vi": "Tài khoản hiện tại không có quyền truy cập trung tâm đăng ký theo dõi."
-    },
-    "当前账号没有访问订阅分享的权限。": {
-      "zh-Hans": "当前账号没有访问订阅分享的权限。",
-      "zh-Hant": "當前帳號沒有訪問訂閱分享的許可權。",
-      "en": "This account cannot access subscription sharing.",
-      "vi": "Tài khoản hiện tại không có quyền truy cập chia sẻ đăng ký theo dõi."
     },
     "当前账号没有访问订阅日历的权限。": {
       "zh-Hans": "当前账号没有访问订阅日历的权限。",
@@ -16015,12 +14617,6 @@
       "en": "Plugin details",
       "vi": "Chi tiết plugin"
     },
-    "插件配置已保存至 MoviePilot": {
-      "zh-Hans": "插件配置已保存至 MoviePilot",
-      "zh-Hant": "外掛配置已儲存至 MoviePilot",
-      "en": "Plugin settings saved to MoviePilot",
-      "vi": "Đã lưu cấu hình plugin vào MoviePilot"
-    },
     "搜索与集数范围": {
       "zh-Hans": "搜索与集数范围",
       "zh-Hant": "搜尋與集數範圍",
@@ -16044,12 +14640,6 @@
       "zh-Hant": "搜尋已安裝外掛、作者或標籤",
       "en": "Search installed plugins, authors, or tags",
       "vi": "Tìm plugin đã cài, tác giả hoặc thẻ"
-    },
-    "搜索插件名称、作者或标签…": {
-      "zh-Hans": "搜索插件名称、作者或标签…",
-      "zh-Hant": "搜尋外掛名稱、作者或標籤…",
-      "en": "Search plugin name, author, or tag…",
-      "vi": "Tìm tên plugin, tác giả hoặc thẻ…"
     },
     "搜索用户名、昵称或邮箱": {
       "zh-Hans": "搜索用户名、昵称或邮箱",
@@ -16459,12 +15049,6 @@
       "en": "No matching marketplace plugins",
       "vi": "Không có plugin chợ phù hợp"
     },
-    "暂无匹配的插件条目": {
-      "zh-Hans": "暂无匹配的插件条目",
-      "zh-Hant": "暫無匹配的外掛條目",
-      "en": "No matching plugin items",
-      "vi": "Không có mục plugin phù hợp"
-    },
     "暂无版本更新历史记录": {
       "zh-Hans": "暂无版本更新历史记录",
       "zh-Hant": "暫無版本更新歷史記錄",
@@ -16554,12 +15138,6 @@
       "zh-Hant": "更新",
       "en": "Update",
       "vi": "Cập nhật"
-    },
-    "更新中…": {
-      "zh-Hans": "更新中…",
-      "zh-Hant": "更新中…",
-      "en": "Updating…",
-      "vi": "Đang cập nhật…"
     },
     "更新失败": {
       "zh-Hans": "更新失败",
@@ -16686,12 +15264,6 @@
       "zh-Hant": "服務端已加密儲存 Token",
       "en": "Token saved encrypted on server",
       "vi": "Máy chủ đã lưu mã hóa Token"
-    },
-    "服务端未启用智能助手。": {
-      "zh-Hans": "服务端未启用智能助手。",
-      "zh-Hant": "服務端未啟用智慧助手。",
-      "en": "The server has not enabled the AI assistant.",
-      "vi": "Máy chủ chưa bật trợ lý AI."
     },
     "未保存": {
       "zh-Hans": "未保存",
@@ -16825,12 +15397,6 @@
       "en": "View",
       "vi": "Xem"
     },
-    "查看关联文件": {
-      "zh-Hans": "查看关联文件",
-      "zh-Hant": "檢視關聯檔案",
-      "en": "View related files",
-      "vi": "Xem file liên quan"
-    },
     "查看数据": {
       "zh-Hans": "查看数据",
       "zh-Hant": "檢視資料",
@@ -16938,12 +15504,6 @@
       "zh-Hant": "正在安裝",
       "en": "Installing",
       "vi": "Đang cài đặt"
-    },
-    "正在更新…": {
-      "zh-Hans": "正在更新…",
-      "zh-Hant": "正在更新…",
-      "en": "Updating…",
-      "vi": "Đang cập nhật…"
     },
     "正在查询可用插件源…": {
       "zh-Hans": "正在查询可用插件源…",
@@ -17136,12 +15696,6 @@
       "zh-Hant": "清空關鍵詞",
       "en": "Clear keyword",
       "vi": "Xóa từ khóa"
-    },
-    "清空本维度": {
-      "zh-Hans": "清空本维度",
-      "zh-Hant": "清空本維度",
-      "en": "Clear this dimension",
-      "vi": "Xóa chiều này"
     },
     "清空缓存失败": {
       "zh-Hans": "清空缓存失败",
@@ -18006,12 +16560,6 @@
       "zh-Hant": "訂閱歷史保留天數（0停用）",
       "en": "Subscription history retention days (0 = off)",
       "vi": "Số ngày giữ lịch sử đăng ký theo dõi (0 = tắt)"
-    },
-    "订阅文件播放": {
-      "zh-Hans": "订阅文件播放",
-      "zh-Hant": "訂閱檔案播放",
-      "en": "Subscription file playback",
-      "vi": "Phát file đăng ký theo dõi"
     },
     "订阅更新": {
       "zh-Hans": "订阅更新",
@@ -20137,12 +18685,6 @@
       "en": "Optional description or Chinese translated name",
       "vi": "Mô tả tùy chọn hoặc tên dịch tiếng Trung"
     },
-    "支持正则表达式，特殊字符需要 \\ 转义，一行为一组（如：屏蔽词、被替换词 => 替换词、前定位词 <> 后定位词 >> 集偏移量）。": {
-      "zh-Hans": "支持正则表达式，特殊字符需要 \\ 转义，一行为一组（如：屏蔽词、被替换词 => 替换词、前定位词 <> 后定位词 >> 集偏移量）。",
-      "zh-Hant": "支援正規表示式，特殊字元需要 \\ 轉義，一行為一組（如：遮蔽詞、被替換詞 => 替換詞、前定位詞 <> 後定位詞 >> 集偏移量）。",
-      "en": "Supports regular expressions; escape special characters with \\, one group per line (for example: blocked word, replaced word => replacement, preceding locator <> following locator >> episode offset).",
-      "vi": "Hỗ trợ biểu thức chính quy; ký tự đặc biệt cần escape bằng \\, mỗi dòng một nhóm (ví dụ: từ bị chặn, từ bị thay thế => từ thay thế, từ định vị trước <> từ định vị sau >> độ lệch tập)."
-    },
     "临时自定义识别词": {
       "zh-Hans": "临时自定义识别词",
       "zh-Hant": "臨時自定義識別詞",
@@ -20352,18 +18894,6 @@
       "zh-Hant": "暫時無法載入訊息中心",
       "en": "Could not load the message center for now",
       "vi": "Tạm thời không tải được trung tâm tin nhắn"
-    },
-    "已安装 · 市场": {
-      "zh-Hans": "已安装 · 市场",
-      "zh-Hant": "已安裝 · 市場",
-      "en": "Installed · Market",
-      "vi": "Đã cài đặt · Chợ plugin"
-    },
-    "节点自动化": {
-      "zh-Hans": "节点自动化",
-      "zh-Hant": "節點自動化",
-      "en": "Node automation",
-      "vi": "Tự động hóa nút"
     },
     "识别规则": {
       "zh-Hans": "识别规则",
@@ -20947,12 +19477,6 @@
       "en": "Failed to save subscription rules. Try again later.",
       "vi": "Lưu quy tắc đăng ký theo dõi thất bại. Hãy thử lại sau."
     },
-    "触发订阅搜索失败，请稍后重试。": {
-      "zh-Hans": "触发订阅搜索失败，请稍后重试。",
-      "zh-Hant": "觸發訂閱搜尋失敗，請稍後重試。",
-      "en": "Failed to trigger the subscription search. Try again later.",
-      "vi": "Kích hoạt tìm kiếm đăng ký theo dõi thất bại. Hãy thử lại sau."
-    },
     "更新订阅状态失败，请稍后重试。": {
       "zh-Hans": "更新订阅状态失败，请稍后重试。",
       "zh-Hant": "更新訂閱狀態失敗，請稍後重試。",
@@ -20964,18 +19488,6 @@
       "zh-Hant": "已取消訂閱。",
       "en": "Subscription cancelled.",
       "vi": "Đã hủy đăng ký theo dõi."
-    },
-    "重新订阅失败，请稍后重试。": {
-      "zh-Hans": "重新订阅失败，请稍后重试。",
-      "zh-Hant": "重新訂閱失敗，請稍後重試。",
-      "en": "Failed to subscribe again. Try again later.",
-      "vi": "Đăng ký theo dõi lại thất bại. Hãy thử lại sau."
-    },
-    "删除订阅历史失败，请稍后重试。": {
-      "zh-Hans": "删除订阅历史失败，请稍后重试。",
-      "zh-Hant": "刪除訂閱歷史失敗，請稍後重試。",
-      "en": "Failed to delete subscription history. Try again later.",
-      "vi": "Xóa lịch sử đăng ký theo dõi thất bại. Hãy thử lại sau."
     },
     "APNs 系统推送": {
       "zh-Hans": "APNs 系统推送",
@@ -21013,47 +19525,11 @@
       "en": "System push notifications",
       "vi": "Thông báo đẩy hệ thống"
     },
-    "当前构建未启用小组件扩展": {
-      "zh-Hans": "当前构建未启用小组件扩展",
-      "zh-Hant": "當前構建未啟用小組件擴充套件",
-      "en": "The current build does not enable the widget extension",
-      "vi": "Bản dựng hiện tại chưa bật tiện ích mở rộng widget"
-    },
-    "需在 iOS 17+ 且开启 App Group 共享容器的构建中使用桌面小组件。": {
-      "zh-Hans": "需在 iOS 17+ 且开启 App Group 共享容器的构建中使用桌面小组件。",
-      "zh-Hant": "需在 iOS 17+ 且開啟 App Group 共享容器的構建中使用桌面小組件。",
-      "en": "Home screen widgets require an iOS 17+ build with the App Group shared container enabled.",
-      "vi": "Cần dùng widget màn hình chính trong bản dựng iOS 17+ có bật vùng chứa chia sẻ App Group."
-    },
-    "小组件使用独立 30 天只读凭据，不接触主登录令牌，退出登录时自动撤销。": {
-      "zh-Hans": "小组件使用独立 30 天只读凭据，不接触主登录令牌，退出登录时自动撤销。",
-      "zh-Hant": "小組件使用獨立 30 天只讀憑據，不接觸主登入令牌，退出登入時自動撤銷。",
-      "en": "Widgets use a separate 30-day read-only credential, never touch the main sign-in token, and are revoked automatically on sign-out.",
-      "vi": "Widget dùng thông tin xác thực chỉ đọc riêng 30 ngày, không chạm vào token đăng nhập chính và tự động bị thu hồi khi đăng xuất."
-    },
     "本机小组件显示名称": {
       "zh-Hans": "本机小组件显示名称",
       "zh-Hant": "本機小組件顯示名稱",
       "en": "Widget display name on this device",
       "vi": "Tên hiển thị widget trên máy này"
-    },
-    "立即刷新快照": {
-      "zh-Hans": "立即刷新快照",
-      "zh-Hant": "立即重新整理快照",
-      "en": "Refresh snapshot now",
-      "vi": "Làm mới ảnh chụp ngay"
-    },
-    "停用并撤销本机小组件": {
-      "zh-Hans": "停用并撤销本机小组件",
-      "zh-Hant": "停用並撤銷本機小組件",
-      "en": "Disable and revoke widgets on this device",
-      "vi": "Vô hiệu hóa và thu hồi widget trên máy này"
-    },
-    "暂时无法读取小组件配置": {
-      "zh-Hans": "暂时无法读取小组件配置",
-      "zh-Hant": "暫時無法讀取小組件配置",
-      "en": "Could not read widget configuration for now",
-      "vi": "Tạm thời không đọc được cấu hình widget"
     },
     "移除通知渠道连接": {
       "zh-Hans": "移除通知渠道连接",
@@ -21702,18 +20178,6 @@
       "zh-Hant": "動作標識",
       "en": "Action identifier",
       "vi": "Mã định danh hành động"
-    },
-    "查看正在播放的插件音频、专辑封面与歌词，并快捷控制播放。": {
-      "zh-Hans": "查看正在播放的插件音频、专辑封面与歌词，并快捷控制播放。",
-      "zh-Hant": "查看正在播放的外掛音訊、專輯封面與歌詞，並快捷控制播放。",
-      "en": "View the playing plugin audio, album cover, and lyrics, with quick playback controls.",
-      "vi": "Xem âm thanh plugin đang phát, ảnh bìa album và lời bài hát, kèm điều khiển phát nhanh."
-    },
-    "将已启用插件的实时指标、列表或自定义交互卡片固定到桌面。": {
-      "zh-Hans": "将已启用插件的实时指标、列表或自定义交互卡片固定到桌面。",
-      "zh-Hant": "將已啟用外掛的即時指標、清單或自訂互動卡片固定到桌面。",
-      "en": "Pin live metrics, lists, or custom interactive cards from enabled plugins to your Home Screen.",
-      "vi": "Ghim chỉ số thời gian thực, danh sách hoặc thẻ tương tác tùy chỉnh của plugin đã bật lên màn hình chính."
     },
     "附件": {
       "zh-Hans": "附件",
@@ -23347,12 +21811,6 @@
       "en": "Now playing · Interactive preview",
       "vi": "Đang phát · Xem trước tương tác"
     },
-    "网页视图查看": {
-      "zh-Hans": "网页视图查看",
-      "zh-Hant": "網頁檢視檢視",
-      "en": "View in web view",
-      "vi": "Xem dạng chế độ xem web"
-    },
     "本地存储直接访问宿主文件系统，无需额外凭据配置。您可按需修改其展示名称。": {
       "zh-Hans": "本地存储直接访问宿主文件系统，无需额外凭据配置。您可按需修改其展示名称。",
       "zh-Hant": "本地儲存直接訪問宿主檔案系統，無需額外憑據配置。您可按需修改其展示名稱。",
@@ -23676,12 +22134,6 @@
       "zh-Hant": "請聯絡例項管理員調整帳號許可權。",
       "en": "Contact the instance administrator to adjust account permissions.",
       "vi": "Hãy liên hệ quản trị viên instance để điều chỉnh quyền tài khoản."
-    },
-    "智能助手已停用": {
-      "zh-Hans": "智能助手已停用",
-      "zh-Hant": "智慧助手已停用",
-      "en": "AI assistant disabled",
-      "vi": "Trợ lý AI đã vô hiệu hóa"
     },
     "移动网络播放提醒": {
       "zh-Hans": "移动网络播放提醒",
@@ -24211,12 +22663,6 @@
       "en": "No background scheduled service records yet",
       "vi": "Chưa có bản ghi dịch vụ định thời nền"
     },
-    "站点资源，多站检索": {
-      "zh-Hans": "站点资源，多站检索",
-      "zh-Hant": "站點資源，多站檢索",
-      "en": "Site resources, multi-site search",
-      "vi": "Tài nguyên trang nguồn, tìm kiếm nhiều trang"
-    },
     "搜索媒体、媒体库、人物或合集…": {
       "zh-Hans": "搜索媒体、媒体库、人物或合集…",
       "zh-Hant": "搜尋媒體、媒體庫、人物或合集…",
@@ -24307,47 +22753,17 @@
       "en": "Full-season quality upgrade",
       "vi": "Nâng cấp chất lượng trọn mùa"
     },
-    "过滤规则（可选）": {
-      "zh-Hans": "过滤规则（可选）",
-      "zh-Hant": "過濾規則（可選）",
-      "en": "Filter rules (optional)",
-      "vi": "Quy tắc lọc (tùy chọn)"
-    },
-    "留空跟随默认规则": {
-      "zh-Hans": "留空跟随默认规则",
-      "zh-Hant": "留空跟隨預設規則",
-      "en": "Leave blank to follow default rules",
-      "vi": "Để trống theo quy tắc mặc định"
-    },
     "质量": {
       "zh-Hans": "质量",
       "zh-Hant": "質量",
       "en": "Quality",
       "vi": "Chất lượng"
     },
-    "如 WEB-DL、Remux 或正则": {
-      "zh-Hans": "如 WEB-DL、Remux 或正则",
-      "zh-Hant": "如 WEB-DL、Remux 或正則",
-      "en": "Example WEB-DL, Remux or regex",
-      "vi": "Ví dụ WEB-DL, Remux hoặc biểu thức chính quy"
-    },
-    "如 4K、1080p 或正则": {
-      "zh-Hans": "如 4K、1080p 或正则",
-      "zh-Hant": "如 4K、1080p 或正則",
-      "en": "Example 4K, 1080p or regex",
-      "vi": "Ví dụ 4K, 1080p hoặc biểu thức chính quy"
-    },
     "特效": {
       "zh-Hans": "特效",
       "zh-Hant": "特效",
       "en": "Effects",
       "vi": "Hiệu ứng đặc biệt"
-    },
-    "如 HDR、杜比视界或正则": {
-      "zh-Hans": "如 HDR、杜比视界或正则",
-      "zh-Hant": "如 HDR、杜比視界或正則",
-      "en": "Example HDR, Dolby Vision or regex",
-      "vi": "Ví dụ HDR, Dolby Vision hoặc biểu thức chính quy"
     },
     "外部机器人 / 渠道会话绑定": {
       "zh-Hans": "外部机器人 / 渠道会话绑定",
@@ -24787,12 +23203,6 @@
       "en": "Original scope ",
       "vi": "Phạm vi gốc "
     },
-    "确认允许通过以下地址使用通行密钥登录当前实例：\n": {
-      "zh-Hans": "确认允许通过以下地址使用通行密钥登录当前实例：\n",
-      "zh-Hant": "確認允許透過以下地址使用通行密鑰登入當前例項：\n",
-      "en": "Confirm allowing passkey sign-in to the current instance via the following address:\n",
-      "vi": "Xác nhận cho phép dùng passkey qua địa chỉ sau để đăng nhập máy chủ hiện tại:\n"
-    },
     "如：HarmonyOS 设备": {
       "zh-Hans": "如：HarmonyOS 设备",
       "zh-Hant": "如：HarmonyOS 裝置",
@@ -25171,12 +23581,6 @@
       "en": "Unsubscribe from “%@%@”?",
       "vi": "Xác nhận hủy đăng ký theo dõi “%@%@”?"
     },
-    "确认允许通过以下地址使用通行密钥登录当前实例：\n%@": {
-      "zh-Hans": "确认允许通过以下地址使用通行密钥登录当前实例：\n%@",
-      "zh-Hant": "確認允許透過以下地址使用通行密鑰登入當前例項：\n%@",
-      "en": "Allow passkey sign-in to this instance from the following address:\n%@",
-      "vi": "Xác nhận cho phép dùng passkey để đăng nhập máy chủ hiện tại qua địa chỉ sau:\n%@"
-    },
     "确认删除普通用户「%@」吗？删除后该账号将立即失效。": {
       "zh-Hans": "确认删除普通用户「%@」吗？删除后该账号将立即失效。",
       "zh-Hant": "確認刪除普通使用者「%@」嗎？刪除後該帳號將立即失效。",
@@ -25452,12 +23856,6 @@
       "zh-Hant": "「%@」當前處於已授權狀態。刪除後該成員將立即失去頻道互動許可權，歷史業務記錄保留。確認刪除嗎？",
       "en": "“%@” is currently authorized. Deleting immediately revokes this member's channel access; history is retained. Delete?",
       "vi": "“%@” hiện đang được cấp quyền. Sau khi xóa, thành viên này sẽ mất quyền tương tác kênh ngay lập tức, lịch sử nghiệp vụ được giữ lại. Xác nhận xóa?"
-    },
-    "【主程序】\n%@\n\n【站点资源】\n%@": {
-      "zh-Hans": "【主程序】\n%@\n\n【站点资源】\n%@",
-      "zh-Hant": "【主程式】\n%@\n\n【站點資源】\n%@",
-      "en": "[Main app]\n%@\n\n[Site resources]\n%@",
-      "vi": "【Chương trình chính】\n%@\n\n【Dữ liệu trang nguồn】\n%@"
     },
     "上次看到 %@，是否继续播放？": {
       "zh-Hans": "上次看到 %@，是否继续播放？",
@@ -27180,12 +25578,6 @@
       "zh-Hant": "部分成員已被其他操作修改，已重新整理列表",
       "en": "Some members were changed elsewhere; the list was refreshed",
       "vi": "Một số thành viên đã bị thao tác khác sửa, đã làm mới danh sách"
-    },
-    "配置正在保存，请稍候。": {
-      "zh-Hans": "配置正在保存，请稍候。",
-      "zh-Hant": "配置正在儲存，請稍候。",
-      "en": "Saving configuration, please wait.",
-      "vi": "Cấu hình đang lưu, vui lòng đợi."
     },
     "重新订阅 %@": {
       "zh-Hans": "重新订阅 %@",
@@ -28915,18 +27307,6 @@
       "en": "Plugin card",
       "vi": "Thẻ plugin"
     },
-    "插件卡片响应格式无效": {
-      "zh-Hans": "插件卡片响应格式无效",
-      "zh-Hant": "外掛卡片響應格式無效",
-      "en": "Invalid plugin card response format",
-      "vi": "Định dạng phản hồi thẻ plugin không hợp lệ"
-    },
-    "插件卡片目录响应格式无效": {
-      "zh-Hans": "插件卡片目录响应格式无效",
-      "zh-Hant": "外掛卡片資料夾響應格式無效",
-      "en": "Invalid plugin card catalog response format",
-      "vi": "Định dạng phản hồi danh mục thẻ plugin không hợp lệ"
-    },
     "插件宿主已释放": {
       "zh-Hans": "插件宿主已释放",
       "zh-Hant": "外掛宿主已釋放",
@@ -29358,12 +27738,6 @@
       "zh-Hant": "日本",
       "en": "Japan",
       "vi": "Nhật Bản"
-    },
-    "旧版插件仪表盘响应格式无效": {
-      "zh-Hans": "旧版插件仪表盘响应格式无效",
-      "zh-Hant": "舊版外掛儀表板響應格式無效",
-      "en": "Invalid legacy plugin dashboard response format",
-      "vi": "Định dạng phản hồi bảng điều khiển plugin cũ không hợp lệ"
     },
     "智能助手历史版本确认无效，请重新打开会话记录。": {
       "zh-Hans": "智能助手历史版本确认无效，请重新打开会话记录。",
@@ -30295,18 +28669,6 @@
       "en": "Authentication submission state requires restart to recover",
       "vi": "Trạng thái gửi xác thực cần khởi động lại để khôi phục"
     },
-    "设备共享安全存储不可用": {
-      "zh-Hans": "设备共享安全存储不可用",
-      "zh-Hant": "裝置共享安全儲存不可用",
-      "en": "Device shared secure storage unavailable",
-      "vi": "Lưu trữ an toàn chia sẻ thiết bị không khả dụng"
-    },
-    "设备共享记录无效": {
-      "zh-Hans": "设备共享记录无效",
-      "zh-Hant": "裝置共享記錄無效",
-      "en": "Invalid device shared record",
-      "vi": "Bản ghi chia sẻ thiết bị không hợp lệ"
-    },
     "访问码格式无效": {
       "zh-Hans": "访问码格式无效",
       "zh-Hant": "訪問碼格式無效",
@@ -31213,18 +29575,6 @@
       "en": "Failed to exchange the Cloudflare Access token (HTTP %@)",
       "vi": "Đổi token Cloudflare Access thất bại (HTTP %@)"
     },
-    "插件卡片目录读取失败（HTTP %@）": {
-      "zh-Hans": "插件卡片目录读取失败（HTTP %@）",
-      "zh-Hant": "外掛卡片資料夾讀取失敗（HTTP %@）",
-      "en": "Failed to read the plugin card catalog (HTTP %@)",
-      "vi": "Đọc danh mục thẻ plugin thất bại (HTTP %@)"
-    },
-    "插件卡片读取失败（HTTP %@）": {
-      "zh-Hans": "插件卡片读取失败（HTTP %@）",
-      "zh-Hant": "外掛卡片讀取失敗（HTTP %@）",
-      "en": "Failed to read the plugin card (HTTP %@)",
-      "vi": "Đọc thẻ plugin thất bại (HTTP %@)"
-    },
     "搜索站点范围（%@）": {
       "zh-Hans": "搜索站点范围（%@）",
       "zh-Hant": "搜尋站點範圍（%@）",
@@ -31248,12 +29598,6 @@
       "zh-Hant": "無法啟動播放「%@」：%@",
       "en": "Could not start playback of “%@”: %@",
       "vi": "Không thể bắt đầu phát “%@”: %@"
-    },
-    "旧版插件仪表盘读取失败（HTTP %@）": {
-      "zh-Hans": "旧版插件仪表盘读取失败（HTTP %@）",
-      "zh-Hant": "舊版外掛儀表板讀取失敗（HTTP %@）",
-      "en": "Failed to read the legacy plugin dashboard (HTTP %@)",
-      "vi": "Đọc bảng điều khiển plugin phiên bản cũ thất bại (HTTP %@)"
     },
     "暂无匹配的音乐专辑，可切换上方榜单或%@。": {
       "zh-Hans": "暂无匹配的音乐专辑，可切换上方榜单或%@。",
@@ -31782,18 +30126,6 @@
       "zh-Hant": "已獲得",
       "en": "Earned",
       "vi": "Đã nhận"
-    },
-    "更新佩戴状态失败，请确认已关联 GitHub 账号": {
-      "zh-Hans": "更新佩戴状态失败，请确认已关联 GitHub 账号",
-      "zh-Hant": "更新佩戴狀態失敗，請確認已關聯 GitHub 帳號",
-      "en": "Failed to update wearing status; please confirm a GitHub account is linked",
-      "vi": "Cập nhật trạng thái đeo thất bại, vui lòng xác nhận đã liên kết tài khoản GitHub"
-    },
-    "已同步最新社区勋章数据": {
-      "zh-Hans": "已同步最新社区勋章数据",
-      "zh-Hant": "已同步最新社群勳章資料",
-      "en": "Synced the latest community medal data",
-      "vi": "Đã đồng bộ dữ liệu huy chương cộng đồng mới nhất"
     },
     "已取消佩戴勋章": {
       "zh-Hans": "已取消佩戴勋章",
@@ -32401,12 +30733,6 @@
       "en": "Preparing playback…",
       "vi": "Đang chuẩn bị phát…"
     },
-    "已订阅全部季": {
-      "zh-Hans": "已订阅全部季",
-      "zh-Hant": "已訂閱全部季",
-      "en": "All seasons subscribed",
-      "vi": "Đã đăng ký theo dõi tất cả các mùa"
-    },
     "本季已订阅": {
       "zh-Hans": "本季已订阅",
       "zh-Hant": "本季已訂閱",
@@ -32478,36 +30804,6 @@
       "zh-Hant": "已上映",
       "en": "Released",
       "vi": "Đã ra mắt"
-    },
-    "连载中": {
-      "zh-Hans": "连载中",
-      "zh-Hant": "連載中",
-      "en": "Returning series",
-      "vi": "Đang phát sóng"
-    },
-    "已完结": {
-      "zh-Hans": "已完结",
-      "zh-Hant": "已完結",
-      "en": "Ended",
-      "vi": "Đã kết thúc"
-    },
-    "制作中": {
-      "zh-Hans": "制作中",
-      "zh-Hant": "製作中",
-      "en": "In production",
-      "vi": "Đang sản xuất"
-    },
-    "计划中": {
-      "zh-Hans": "计划中",
-      "zh-Hant": "計劃中",
-      "en": "Planned",
-      "vi": "Đang lên kế hoạch"
-    },
-    "未上映": {
-      "zh-Hans": "未上映",
-      "zh-Hant": "未上映",
-      "en": "Not yet released",
-      "vi": "Chưa ra mắt"
     },
     "Released": {
       "zh-Hans": "Released",
@@ -32737,48 +31033,6 @@
       "en": "United States",
       "vi": "Hoa Kỳ"
     },
-    "中国": {
-      "zh-Hans": "中国",
-      "zh-Hant": "中國",
-      "en": "China",
-      "vi": "Trung Quốc"
-    },
-    "中国大陆": {
-      "zh-Hans": "中国大陆",
-      "zh-Hant": "中國大陸",
-      "en": "Mainland China",
-      "vi": "Trung Quốc đại lục"
-    },
-    "中国香港": {
-      "zh-Hans": "中国香港",
-      "zh-Hant": "中國香港",
-      "en": "Hong Kong, China",
-      "vi": "Hồng Kông, Trung Quốc"
-    },
-    "中国台湾": {
-      "zh-Hans": "中国台湾",
-      "zh-Hant": "中國台灣",
-      "en": "Taiwan, China",
-      "vi": "Đài Loan, Trung Quốc"
-    },
-    "英国": {
-      "zh-Hans": "英国",
-      "zh-Hant": "英國",
-      "en": "United Kingdom",
-      "vi": "Vương quốc Anh"
-    },
-    "法国": {
-      "zh-Hans": "法国",
-      "zh-Hant": "法國",
-      "en": "France",
-      "vi": "Pháp"
-    },
-    "德国": {
-      "zh-Hans": "德国",
-      "zh-Hant": "德國",
-      "en": "Germany",
-      "vi": "Đức"
-    },
     "意大利": {
       "zh-Hans": "意大利",
       "zh-Hant": "義大利",
@@ -32791,41 +31045,11 @@
       "en": "Spain",
       "vi": "Tây Ban Nha"
     },
-    "加拿大": {
-      "zh-Hans": "加拿大",
-      "zh-Hant": "加拿大",
-      "en": "Canada",
-      "vi": "Canada"
-    },
-    "澳大利亚": {
-      "zh-Hans": "澳大利亚",
-      "zh-Hant": "澳大利亞",
-      "en": "Australia",
-      "vi": "Úc"
-    },
-    "印度": {
-      "zh-Hans": "印度",
-      "zh-Hant": "印度",
-      "en": "India",
-      "vi": "Ấn Độ"
-    },
-    "泰国": {
-      "zh-Hans": "泰国",
-      "zh-Hant": "泰國",
-      "en": "Thailand",
-      "vi": "Thái Lan"
-    },
     "越南": {
       "zh-Hans": "越南",
       "zh-Hant": "越南",
       "en": "Vietnam",
       "vi": "Việt Nam"
-    },
-    "俄罗斯": {
-      "zh-Hans": "俄罗斯",
-      "zh-Hant": "俄羅斯",
-      "en": "Russia",
-      "vi": "Nga"
     },
     "United States of America": {
       "zh-Hans": "United States of America",
@@ -33499,12 +31723,6 @@
       "zh-Hans": "停止朗读",
       "zh-Hant": "停止朗讀"
     },
-    "停用小组件时遇到本机存储错误，请稍后重试。": {
-      "en": "A local storage error occurred while disabling the widget. Please try again later.",
-      "vi": "Đã xảy ra lỗi lưu trữ cục bộ khi tắt widget. Vui lòng thử lại sau.",
-      "zh-Hans": "停用小组件时遇到本机存储错误，请稍后重试。",
-      "zh-Hant": "停用小組件時遇到本機儲存錯誤，請稍後重試。"
-    },
     "停用工作流": {
       "en": "Disable workflow",
       "vi": "Tắt quy trình",
@@ -33570,12 +31788,6 @@
       "vi": "%@ mục · %@",
       "zh-Hans": "共 %@ 项 · %@",
       "zh-Hant": "共 %@ 項 · %@"
-    },
-    "共享名称不能为 . / .. 或包含 / \\ : 等非法字符": {
-      "en": "Share names cannot be . / .. or contain illegal characters such as / \\ :",
-      "vi": "Tên chia sẻ không được là . / .. hoặc chứa ký tự không hợp lệ như / \\ :",
-      "zh-Hans": "共享名称不能为 . / .. 或包含 / \\ : 等非法字符",
-      "zh-Hant": "共用名稱不能為 . / .. 或包含 / \\ : 等非法字元"
     },
     "共享名称存在重复（不区分大小写）": {
       "en": "Duplicate share names (case-insensitive)",
@@ -33726,12 +31938,6 @@
       "vi": "Hãng sản xuất / phát hành",
       "zh-Hans": "制作/发行",
       "zh-Hant": "製作/發行"
-    },
-    "刷新小组件快照失败。": {
-      "en": "Failed to refresh the widget snapshot.",
-      "vi": "Làm mới ảnh chụp widget thất bại.",
-      "zh-Hans": "刷新小组件快照失败。",
-      "zh-Hant": "重新整理小組件快照失敗。"
     },
     "刷新微信登录二维码失败。": {
       "en": "Failed to refresh the WeChat sign-in QR code.",
@@ -33919,18 +32125,6 @@
       "zh-Hans": "启用工作流",
       "zh-Hant": "啟用工作流程"
     },
-    "启用桌面小组件": {
-      "en": "Enable home-screen widgets",
-      "vi": "Bật widget màn hình chính",
-      "zh-Hans": "启用桌面小组件",
-      "zh-Hant": "啟用桌面小組件"
-    },
-    "启用桌面小组件失败，请检查账号权限或存储访问状态。": {
-      "en": "Failed to enable home-screen widgets. Check account permissions or storage access.",
-      "vi": "Bật widget màn hình chính thất bại. Kiểm tra quyền tài khoản hoặc quyền truy cập lưu trữ.",
-      "zh-Hans": "启用桌面小组件失败，请检查账号权限或存储访问状态。",
-      "zh-Hant": "啟用桌面小組件失敗，請檢查帳號許可權或儲存存取狀態。"
-    },
     "周期内访问次数": {
       "en": "Accesses per cycle",
       "vi": "Số lần truy cập trong chu kỳ",
@@ -34045,12 +32239,6 @@
       "zh-Hans": "如 Blu-?Ray|REMUX",
       "zh-Hant": "如 Blu-?Ray|REMUX"
     },
-    "如 DV|HDR10\\+": {
-      "en": "e.g. DV|HDR10\\+",
-      "vi": "Ví dụ DV|HDR10\\+",
-      "zh-Hans": "如 DV|HDR10\\+",
-      "zh-Hant": "如 DV|HDR10\\+"
-    },
     "媒体库中未找到相关内容": {
       "en": "No matching content in the library",
       "vi": "Không tìm thấy nội dung liên quan trong thư viện",
@@ -34110,18 +32298,6 @@
       "vi": "Nút con trong layout widget phải là đối tượng dictionary",
       "zh-Hans": "小组件 layout 子节点必须为字典对象",
       "zh-Hant": "小組件 layout 子節點必須為字典物件"
-    },
-    "小组件名称已更新。": {
-      "en": "Widget name updated.",
-      "vi": "Đã cập nhật tên widget.",
-      "zh-Hans": "小组件名称已更新。",
-      "zh-Hant": "小組件名稱已更新。"
-    },
-    "小组件快照已刷新。": {
-      "en": "Widget snapshot refreshed.",
-      "vi": "Đã làm mới ảnh chụp widget.",
-      "zh-Hans": "小组件快照已刷新。",
-      "zh-Hant": "小組件快照已重新整理。"
     },
     "屏幕 HDR": {
       "en": "Display HDR",
@@ -34200,12 +32376,6 @@
       "vi": "Đã tắt quy trình.",
       "zh-Hans": "已停用工作流。",
       "zh-Hant": "已停用工作流程。"
-    },
-    "已停用并清理当前实例的小组件资料。": {
-      "en": "Disabled and cleared widget data for the current instance.",
-      "vi": "Đã tắt và xóa dữ liệu widget của máy chủ hiện tại.",
-      "zh-Hans": "已停用并清理当前实例的小组件资料。",
-      "zh-Hant": "已停用並清理目前實例的小組件資料。"
     },
     "已关闭当前实例的 APNs 系统推送通知。": {
       "en": "APNs push notifications disabled for the current instance.",
@@ -34681,12 +32851,6 @@
       "zh-Hans": "思考中",
       "zh-Hant": "思考中"
     },
-    "性能与订阅": {
-      "en": "Performance & subscriptions",
-      "vi": "Hiệu năng & đăng ký theo dõi",
-      "zh-Hans": "性能与订阅",
-      "zh-Hant": "效能與訂閱"
-    },
     "总内存": {
       "en": "Total memory",
       "vi": "Tổng bộ nhớ",
@@ -34974,30 +33138,6 @@
       "vi": "Được hỗ trợ",
       "zh-Hans": "支持",
       "zh-Hant": "支援"
-    },
-    "支持正则表达式，特殊字符需要 \\ 转义，一行为一组": {
-      "en": "Regular expressions supported; escape special characters with \\, one group per line",
-      "vi": "Hỗ trợ biểu thức chính quy; thoát ký tự đặc biệt bằng \\, mỗi dòng một nhóm",
-      "zh-Hans": "支持正则表达式，特殊字符需要 \\ 转义，一行为一组",
-      "zh-Hant": "支援正規表示式，特殊字元需要 \\ 跳脫，一行為一組"
-    },
-    "支持正则表达式，特殊字符需要 \\ 转义，一行代表一个制作组/字幕组": {
-      "en": "Regular expressions supported; escape special characters with \\, one release/subtitle group per line",
-      "vi": "Hỗ trợ biểu thức chính quy; thoát ký tự đặc biệt bằng \\, mỗi dòng một nhóm phát hành/phụ đề",
-      "zh-Hans": "支持正则表达式，特殊字符需要 \\ 转义，一行代表一个制作组/字幕组",
-      "zh-Hant": "支援正規表示式，特殊字元需要 \\ 跳脫，一行代表一個製作組/字幕組"
-    },
-    "支持正则表达式，特殊字符需要 \\ 转义，一行代表一个屏蔽词": {
-      "en": "Regular expressions supported; escape special characters with \\, one block word per line",
-      "vi": "Hỗ trợ biểu thức chính quy; thoát ký tự đặc biệt bằng \\, mỗi dòng một từ chặn",
-      "zh-Hans": "支持正则表达式，特殊字符需要 \\ 转义，一行代表一个屏蔽词",
-      "zh-Hant": "支援正規表示式，特殊字元需要 \\ 跳脫，一行代表一個屏蔽詞"
-    },
-    "支持正则表达式，特殊字符需要 \\ 转义，多个匹配对象请换行分隔": {
-      "en": "Regular expressions supported; escape special characters with \\, separate multiple matches by line",
-      "vi": "Hỗ trợ biểu thức chính quy; thoát ký tự đặc biệt bằng \\, nhiều mục khớp cách nhau bằng dòng mới",
-      "zh-Hans": "支持正则表达式，特殊字符需要 \\ 转义，多个匹配对象请换行分隔",
-      "zh-Hant": "支援正規表示式，特殊字元需要 \\ 跳脫，多個比對對象請換行分隔"
     },
     "数量": {
       "en": "Count",
@@ -35335,23 +33475,11 @@
       "zh-Hans": "暂时无法载入网络测试目标。",
       "zh-Hant": "暫時無法載入網路測試目標。"
     },
-    "暂未获取到更新的小组件快照。": {
-      "en": "No newer widget snapshot received yet.",
-      "vi": "Chưa nhận được ảnh chụp widget mới hơn.",
-      "zh-Hans": "暂未获取到更新的小组件快照。",
-      "zh-Hant": "暫未取得更新的小組件快照。"
-    },
     "更多设置": {
       "en": "More settings",
       "vi": "Cài đặt thêm",
       "zh-Hans": "更多设置",
       "zh-Hant": "更多設定"
-    },
-    "更新与日志": {
-      "en": "Updates & logs",
-      "vi": "Cập nhật & nhật ký",
-      "zh-Hans": "更新与日志",
-      "zh-Hant": "更新與日誌"
     },
     "更新授权失败，请稍后重试。": {
       "en": "Failed to update authorization. Please try again later.",
@@ -35622,12 +33750,6 @@
       "vi": "Xác minh và xoay vòng thông tin xác thực",
       "zh-Hans": "核验并轮换凭据",
       "zh-Hant": "核驗並輪換憑證"
-    },
-    "桌面小组件已启用并完成首次快照同步。": {
-      "en": "Home-screen widgets enabled and first snapshot synced.",
-      "vi": "Đã bật widget màn hình chính và đồng bộ ảnh chụp đầu tiên.",
-      "zh-Hans": "桌面小组件已启用并完成首次快照同步。",
-      "zh-Hant": "桌面小組件已啟用並完成首次快照同步。"
     },
     "检查中": {
       "en": "Checking",
@@ -36006,12 +34128,6 @@
       "vi": "Gỡ kết nối thất bại. Vui lòng thử lại sau.",
       "zh-Hans": "移除连接失败，请稍后重试。",
       "zh-Hant": "移除連接失敗，請稍後重試。"
-    },
-    "穿过静谧星海，听见光年的回响\n在夜色尽头点亮下一段航程\n每一帧旋律都与光影同行": {
-      "en": "Through the silent sea of stars, hear echoes of light-years\nAt the end of the night, light the next leg of the journey\nEvery frame of melody travels with light and shadow",
-      "vi": "Xuyên qua biển sao tĩnh lặng, nghe tiếng vọng của năm ánh sáng\nỞ cuối màn đêm, thắp sáng chặng hành trình tiếp theo\nMỗi khung hình giai điệu đều đồng hành cùng ánh sáng và bóng tối",
-      "zh-Hans": "穿过静谧星海，听见光年的回响\n在夜色尽头点亮下一段航程\n每一帧旋律都与光影同行",
-      "zh-Hant": "穿過靜謐星海，聽見光年的迴響\n在夜色盡頭點亮下一段航程\n每一幀旋律都與光影同行"
     },
     "站点 #%@": {
       "en": "Site #%@",
@@ -36493,12 +34609,6 @@
       "zh-Hans": "请至少填写一个共享名称",
       "zh-Hant": "請至少填寫一個共用名稱"
     },
-    "请输入 1 至 80 个有效字符作为名称。": {
-      "en": "Enter 1 to 80 valid characters as the name.",
-      "vi": "Nhập 1 đến 80 ký tự hợp lệ làm tên.",
-      "zh-Hans": "请输入 1 至 80 个有效字符作为名称。",
-      "zh-Hant": "請輸入 1 至 80 個有效字元作為名稱。"
-    },
     "请选择": {
       "en": "Please select",
       "vi": "Vui lòng chọn",
@@ -36528,12 +34638,6 @@
       "vi": "Đọc danh sách máy chủ media thất bại.",
       "zh-Hans": "读取媒体服务器列表失败。",
       "zh-Hant": "讀取媒體伺服器清單失敗。"
-    },
-    "读取小组件授权状态失败，请确认后端已支持小组件接口。": {
-      "en": "Failed to read widget authorization status. Make sure the backend supports the widget API.",
-      "vi": "Đọc trạng thái ủy quyền widget thất bại. Hãy chắc chắn máy chủ hỗ trợ API widget.",
-      "zh-Hans": "读取小组件授权状态失败，请确认后端已支持小组件接口。",
-      "zh-Hant": "讀取小組件授權狀態失敗，請確認後端已支援小組件介面。"
     },
     "读取渠道授权列表失败。": {
       "en": "Failed to read the channel authorization list.",
@@ -36618,12 +34722,6 @@
       "vi": "Xoay vòng thực thể chuyển tiếp AppPush thất bại. Vui lòng thử lại sau.",
       "zh-Hans": "轮换 AppPush 中继实例失败，请稍后重试。",
       "zh-Hant": "輪換 AppPush 中繼實例失敗，請稍後重試。"
-    },
-    "轮换并续期只读凭据": {
-      "en": "Rotate and renew read-only credentials",
-      "vi": "Xoay vòng và gia hạn thông tin xác thực chỉ đọc",
-      "zh-Hans": "轮换并续期只读凭据",
-      "zh-Hant": "輪換並續期唯讀憑證"
     },
     "较热": {
       "en": "Hot",
@@ -36948,18 +35046,6 @@
       "vi": "(Đã bảo vệ / không hiển thị lại)",
       "zh-Hans": "（已受保护 / 未回显）",
       "zh-Hant": "（已受保護 / 未回顯）"
-    },
-    "\n关联记录：%@ 个渠道成员，%@ 条历史任务（历史记录将保留，但此连接将停止收发）。": {
-      "en": "\nLinked records: %@ channel members, %@ past tasks (history is kept, but this connection will stop sending and receiving).",
-      "vi": "\nBản ghi liên quan: %@ thành viên kênh, %@ tác vụ lịch sử (lịch sử được giữ lại, nhưng kết nối này sẽ ngừng gửi và nhận).",
-      "zh-Hans": "\n关联记录：%@ 个渠道成员，%@ 条历史任务（历史记录将保留，但此连接将停止收发）。",
-      "zh-Hant": "\n關聯記錄：%@ 個頻道成員，%@ 條歷史任務（歷史記錄將保留，但此連接將停止收發）。"
-    },
-    "\n内容过长，请在网页版查看剩余文字": {
-      "en": "\nContent is too long. View the rest in the web version.",
-      "vi": "\nNội dung quá dài, hãy xem phần còn lại trên bản web.",
-      "zh-Hans": "\n内容过长，请在网页版查看剩余文字",
-      "zh-Hant": "\n內容過長，請在網頁版查看剩餘文字"
     },
     " · 共 %@ 首": {
       "en": " · %@ tracks in total",
@@ -37603,12 +35689,6 @@
       "zh-Hans": "STRM 直链仅支持 http 或 https 协议",
       "zh-Hant": "STRM 直連僅支援 http 或 https 協定"
     },
-    "Sample\nTrailer\n花絮\n特典|SP\\d+": {
-      "en": "Sample\nTrailer\nBehind the scenes\nSpecial|SP\\d+",
-      "vi": "Sample\nTrailer\nHậu trường\nĐặc biệt|SP\\d+",
-      "zh-Hans": "Sample\nTrailer\n花絮\n特典|SP\\d+",
-      "zh-Hant": "Sample\nTrailer\n花絮\n特典|SP\\d+"
-    },
     "SharedPreferences 类型无法恢复：%@": {
       "en": "Cannot restore SharedPreferences type: %@",
       "vi": "Không thể khôi phục loại SharedPreferences: %@",
@@ -37758,12 +35838,6 @@
       "vi": "Chương sau · %@",
       "zh-Hans": "下一章节 · %@",
       "zh-Hant": "下一章節 · %@"
-    },
-    "下拉可重新同步插件仓库。": {
-      "en": "Pull down to resync the plugin repository.",
-      "vi": "Kéo xuống để đồng bộ lại kho plugin.",
-      "zh-Hans": "下拉可重新同步插件仓库。",
-      "zh-Hant": "下拉可重新同步外掛倉庫。"
     },
     "下载与整理进度": {
       "en": "Download and organization progress",
@@ -37938,12 +36012,6 @@
       "vi": "Tiêu đề chính",
       "zh-Hans": "主标题",
       "zh-Hant": "主標題"
-    },
-    "主窗口已关闭": {
-      "en": "Main window closed",
-      "vi": "Cửa sổ chính đã đóng",
-      "zh-Hans": "主窗口已关闭",
-      "zh-Hant": "主視窗已關閉"
     },
     "事件与协商版本不符": {
       "en": "Event does not match the negotiated version",
@@ -38215,18 +36283,6 @@
       "zh-Hans": "作者主页",
       "zh-Hant": "作者主頁"
     },
-    "你可以查看当前订阅关联的下载任务与媒体库文件详情，或取消该订阅。": {
-      "en": "You can view download tasks and library files linked to this subscription, or cancel the subscription.",
-      "vi": "Bạn có thể xem tác vụ tải xuống và chi tiết tệp thư viện liên quan đến đăng ký này, hoặc hủy đăng ký.",
-      "zh-Hans": "你可以查看当前订阅关联的下载任务与媒体库文件详情，或取消该订阅。",
-      "zh-Hant": "你可以查看目前訂閱關聯的下載任務與媒體庫檔案詳情，或取消該訂閱。"
-    },
-    "使用命名捕获组 (?P<ep>\\d+) 提取集数，一行一条规则，按顺序匹配": {
-      "en": "Use the named capture group (?P<ep>\\d+) to extract episode numbers, one rule per line, matched in order",
-      "vi": "Dùng nhóm bắt có tên (?P<ep>\\d+) để trích xuất số tập, mỗi dòng một quy tắc, khớp theo thứ tự",
-      "zh-Hans": "使用命名捕获组 (?P<ep>\\d+) 提取集数，一行一条规则，按顺序匹配",
-      "zh-Hant": "使用命名捕獲組 (?P<ep>\\d+) 提取集數，一行一條規則，按順序匹配"
-    },
     "使用系统字体；可导入自定义字体": {
       "en": "Using the system font; custom fonts can be imported",
       "vi": "Đang dùng phông hệ thống; có thể nhập phông tùy chỉnh",
@@ -38382,12 +36438,6 @@
       "vi": "Lưu cấu hình plugin",
       "zh-Hans": "保存插件配置",
       "zh-Hant": "保存外掛配置"
-    },
-    "保存插件顺序失败，请重试。": {
-      "en": "Failed to save plugin order. Please retry.",
-      "vi": "Lưu thứ tự plugin thất bại, vui lòng thử lại.",
-      "zh-Hans": "保存插件顺序失败，请重试。",
-      "zh-Hant": "保存外掛順序失敗，請重試。"
     },
     "保存文件": {
       "en": "Save file",
@@ -38857,12 +36907,6 @@
       "zh-Hans": "切换播放内核 · %@",
       "zh-Hant": "切換播放內核 · %@"
     },
-    "切换至「插件市场」即可一键安装官方与社区插件。": {
-      "en": "Switch to Plugin Market to install official and community plugins in one tap.",
-      "vi": "Chuyển sang Chợ plugin để cài plugin chính thức và cộng đồng bằng một chạm.",
-      "zh-Hans": "切换至「插件市场」即可一键安装官方与社区插件。",
-      "zh-Hant": "切換至「外掛市場」即可一鍵安裝官方與社區外掛。"
-    },
     "切换至专辑封面视图": {
       "en": "Switch to album cover view",
       "vi": "Chuyển sang chế độ bìa album",
@@ -39223,12 +37267,6 @@
       "zh-Hans": "卸载失败",
       "zh-Hant": "卸載失敗"
     },
-    "卸载插件失败，请检查后端状态": {
-      "en": "Failed to uninstall plugin. Check the backend status.",
-      "vi": "Gỡ plugin thất bại, hãy kiểm tra trạng thái máy chủ",
-      "zh-Hans": "卸载插件失败，请检查后端状态",
-      "zh-Hant": "卸載外掛失敗，請檢查後端狀態"
-    },
     "历史准入回执无效": {
       "en": "Invalid history admission receipt",
       "vi": "Biên nhận chấp nhận lịch sử không hợp lệ",
@@ -39397,35 +37435,11 @@
       "zh-Hans": "取消默认调用目标",
       "zh-Hant": "取消預設調用目標"
     },
-    "变更请求已结束，但刷新失败，当前默认目标及日志状态尚未确认，已隐藏旧置位。\n": {
-      "en": "Change request ended, but refresh failed. The current default target and log state are unconfirmed; the old marker is hidden.\n",
-      "vi": "Yêu cầu thay đổi đã kết thúc nhưng làm mới thất bại, mục tiêu mặc định và trạng thái nhật ký hiện tại chưa được xác nhận, đã ẩn dấu cũ.\n",
-      "zh-Hans": "变更请求已结束，但刷新失败，当前默认目标及日志状态尚未确认，已隐藏旧置位。\n",
-      "zh-Hant": "變更請求已結束，但重新整理失敗，目前預設目標及日誌狀態尚未確認，已隱藏舊置位。\n"
-    },
-    "可尝试其他插件名称、作者或标签关键词。": {
-      "en": "Try another plugin name, author, or tag keyword.",
-      "vi": "Có thể thử tên plugin, tác giả hoặc từ khóa thẻ khác.",
-      "zh-Hans": "可尝试其他插件名称、作者或标签关键词。",
-      "zh-Hant": "可嘗試其他外掛名稱、作者或標簽關鍵詞。"
-    },
     "可恢复实例读取失败": {
       "en": "Failed to load recoverable instances",
       "vi": "Đọc phiên có thể khôi phục thất bại",
       "zh-Hans": "可恢复实例读取失败",
       "zh-Hant": "可恢復實例讀取失敗"
-    },
-    "可查看当前订阅关联的下载任务与媒体库文件详情，或取消该订阅。": {
-      "en": "View download tasks and library files linked to this subscription, or cancel it.",
-      "vi": "Có thể xem tác vụ tải xuống và chi tiết tệp thư viện liên quan đến đăng ký này, hoặc hủy đăng ký.",
-      "zh-Hans": "可查看当前订阅关联的下载任务与媒体库文件详情，或取消该订阅。",
-      "zh-Hant": "可查看目前訂閱關聯的下載任務與媒體庫檔案詳情，或取消該訂閱。"
-    },
-    "可调整作者、标签或仓库条件后重试。": {
-      "en": "Adjust the author, tag, or repository filters and retry.",
-      "vi": "Có thể điều chỉnh điều kiện tác giả, thẻ hoặc kho rồi thử lại.",
-      "zh-Hans": "可调整作者、标签或仓库条件后重试。",
-      "zh-Hant": "可調整作者、標簽或倉庫條件後重試。"
     },
     "可选，设置 32~256 字符专用回调令牌": {
       "en": "Optional. Set a dedicated callback token of 32–256 characters.",
@@ -39660,18 +37674,6 @@
       "vi": "Tải phụ đề ngoài thất bại, hãy chạm menu phụ đề để thử lại",
       "zh-Hans": "外挂字幕加载失败，请点击字幕菜单重试",
       "zh-Hant": "外掛字幕加載失敗，請點擊字幕選單重試"
-    },
-    "外部媒体已接管当前页面": {
-      "en": "External media has taken over this page",
-      "vi": "Phương tiện bên ngoài đã tiếp quản trang này",
-      "zh-Hans": "外部媒体已接管当前页面",
-      "zh-Hant": "外部媒體已接管目前頁面"
-    },
-    "外部导航已接管当前页面": {
-      "en": "External navigation has taken over this page",
-      "vi": "Điều hướng bên ngoài đã tiếp quản trang này",
-      "zh-Hans": "外部导航已接管当前页面",
-      "zh-Hant": "外部導航已接管目前頁面"
     },
     "外部播放器 URL Scheme 格式非法": {
       "en": "Invalid external player URL scheme format",
@@ -39955,23 +37957,11 @@
       "zh-Hans": "实例概览",
       "zh-Hant": "實例概覽"
     },
-    "实例清单读取失败，旧置位已隐藏。\n": {
-      "en": "Failed to load instance list. Old marker hidden.\n",
-      "vi": "Đọc danh sách phiên thất bại, dấu cũ đã ẩn.\n",
-      "zh-Hans": "实例清单读取失败，旧置位已隐藏。\n",
-      "zh-Hant": "實例清單讀取失敗，舊置位已隱藏。\n"
-    },
     "实例状态已被其他操作修改，请刷新后重试。": {
       "en": "Instance state was changed by another operation. Refresh and retry.",
       "vi": "Trạng thái phiên đã bị thao tác khác thay đổi, hãy làm mới và thử lại.",
       "zh-Hans": "实例状态已被其他操作修改，请刷新后重试。",
       "zh-Hant": "實例狀態已被其他操作修改，請重新整理後重試。"
-    },
-    "实例连接已变更": {
-      "en": "Instance connection changed",
-      "vi": "Kết nối phiên đã thay đổi",
-      "zh-Hans": "实例连接已变更",
-      "zh-Hant": "實例連接已變更"
     },
     "实际解码 · %@ × %@": {
       "en": "Actual decoding · %@ × %@",
@@ -40056,12 +38046,6 @@
       "vi": "Màn hình đã khóa, hãy chạm biểu tượng khóa ở góc dưới bên trái để mở",
       "zh-Hans": "屏幕已锁定，请点击左下角锁图标解锁",
       "zh-Hant": "螢幕已鎖定，請點擊左下角鎖圖示解鎖"
-    },
-    "屏蔽词\n被替换词 => 替换词\n前定位词 <> 后定位词 >> 集偏移量（EP）\n被替换词 => 替换词 && 前定位词 <> 后定位词 >> 集偏移量（EP）": {
-      "en": "Blocked word\nReplaced word => Replacement\nLeading locator <> Trailing locator >> Episode offset (EP)\nReplaced word => Replacement && Leading locator <> Trailing locator >> Episode offset (EP)",
-      "vi": "Từ bị chặn\nTừ bị thay => Từ thay thế\nTừ định vị trước <> Từ định vị sau >> Độ lệch tập (EP)\nTừ bị thay => Từ thay thế && Từ định vị trước <> Từ định vị sau >> Độ lệch tập (EP)",
-      "zh-Hans": "屏蔽词\n被替换词 => 替换词\n前定位词 <> 后定位词 >> 集偏移量（EP）\n被替换词 => 替换词 && 前定位词 <> 后定位词 >> 集偏移量（EP）",
-      "zh-Hant": "屏蔽詞\n被替換詞 => 替換詞\n前定位詞 <> 後定位詞 >> 集偏移量（EP）\n被替換詞 => 替換詞 && 前定位詞 <> 後定位詞 >> 集偏移量（EP）"
     },
     "展开 ▾": {
       "en": "Expand ▾",
@@ -40567,12 +38551,6 @@
       "zh-Hans": "已同步操作记录。",
       "zh-Hant": "已同步操作記錄。"
     },
-    "已同步最新社区勋章解锁状态": {
-      "en": "Latest community medal unlock state synced",
-      "vi": "Đã đồng bộ trạng thái mở khóa huy chương cộng đồng mới nhất",
-      "zh-Hans": "已同步最新社区勋章解锁状态",
-      "zh-Hant": "已同步最新社區勳章解鎖狀態"
-    },
     "已启用 %@ 个搜索与刮削来源": {
       "en": "%@ search and scraping sources enabled",
       "vi": "Đã bật %@ nguồn tìm kiếm và cào dữ liệu",
@@ -41034,12 +39012,6 @@
       "vi": "Đã kết nối %@",
       "zh-Hans": "已连接%@",
       "zh-Hant": "已連接%@"
-    },
-    "已连接插件仪表盘 · 点击直达详情": {
-      "en": "Plugin dashboard connected · Tap for details",
-      "vi": "Đã kết nối bảng điều khiển plugin · Chạm để xem chi tiết",
-      "zh-Hans": "已连接插件仪表盘 · 点击直达详情",
-      "zh-Hant": "已連接外掛儀表盤 · 點擊直達詳情"
     },
     "已退出微信客服登录": {
       "en": "Signed out of WeChat customer service",
@@ -41736,12 +39708,6 @@
       "vi": "Mở MoviePilot tự động đồng bộ thẻ plugin đã bật",
       "zh-Hans": "打开 MoviePilot 自动同步已启用插件卡片",
       "zh-Hant": "開啟 MoviePilot 自動同步已啟用外掛卡片"
-    },
-    "打开插件数据页 / 配置": {
-      "en": "Open plugin data page / configuration",
-      "vi": "Mở trang dữ liệu / cấu hình plugin",
-      "zh-Hans": "打开插件数据页 / 配置",
-      "zh-Hant": "開啟外掛資料頁 / 配置"
     },
     "打开选择器失败": {
       "en": "Failed to open picker",
@@ -42679,12 +40645,6 @@
       "zh-Hans": "无法继续播放",
       "zh-Hant": "無法繼續播放"
     },
-    "无法获取媒体标识或默认订阅规则，请重试": {
-      "en": "Cannot get the media identifier or default subscription rules. Please retry.",
-      "vi": "Không thể lấy mã phương tiện hoặc quy tắc đăng ký mặc định, vui lòng thử lại",
-      "zh-Hans": "无法获取媒体标识或默认订阅规则，请重试",
-      "zh-Hant": "無法獲取媒體標識或預設訂閱規則，請重試"
-    },
     "无法获取录音上下文": {
       "en": "Cannot get recording context",
       "vi": "Không thể lấy ngữ cảnh ghi âm",
@@ -42961,29 +40921,11 @@
       "zh-Hans": "暂无剧情简介",
       "zh-Hant": "暫無劇情簡介"
     },
-    "暂无剧情简介，可添加自动追剧订阅或检索 4K 高清片源。": {
-      "en": "No synopsis yet. Add an auto-tracking subscription or search for 4K sources.",
-      "vi": "Chưa có tóm tắt cốt truyện, có thể thêm đăng ký theo dõi tự động hoặc tìm nguồn 4K chất lượng cao.",
-      "zh-Hans": "暂无剧情简介，可添加自动追剧订阅或检索 4K 高清片源。",
-      "zh-Hant": "暫無劇情簡介，可新增自動追劇訂閱或檢索 4K 高清片源。"
-    },
     "暂无剧情简介，可点击上方按钮保存到稍后观看。": {
       "zh-Hans": "暂无剧情简介，可点击上方按钮保存到稍后观看。",
       "zh-Hant": "暫無劇情簡介，可點擊上方按鈕儲存到稍後觀看。",
       "en": "No synopsis yet. Tap the button above to save it to Watch Later.",
       "vi": "Chưa có tóm tắt cốt truyện, có thể chạm nút phía trên để lưu xem sau."
-    },
-    "暂无剧情简介，可点击上方按钮加入自动追剧订阅。": {
-      "en": "No synopsis yet. Tap the button above to add an auto-tracking subscription.",
-      "vi": "Chưa có tóm tắt cốt truyện, có thể chạm nút phía trên để thêm đăng ký theo dõi tự động.",
-      "zh-Hans": "暂无剧情简介，可点击上方按钮加入自动追剧订阅。",
-      "zh-Hant": "暫無劇情簡介，可點擊上方按鈕加入自動追劇訂閱。"
-    },
-    "暂无剧情简介，可点击上方按钮快速检索站点高清片源或加入自动追剧订阅。": {
-      "en": "No synopsis yet. Tap above to search site HD sources or add an auto-tracking subscription.",
-      "vi": "Chưa có tóm tắt cốt truyện, có thể chạm nút phía trên để tìm nhanh nguồn chất lượng cao trên trang nguồn hoặc thêm đăng ký theo dõi tự động.",
-      "zh-Hans": "暂无剧情简介，可点击上方按钮快速检索站点高清片源或加入自动追剧订阅。",
-      "zh-Hant": "暫無劇情簡介，可點擊上方按鈕快速檢索站點高清片源或加入自動追劇訂閱。"
     },
     "暂无匹配的站点资源": {
       "en": "No matching site resources",
@@ -42996,12 +40938,6 @@
       "vi": "Chưa có mô-đun hệ thống có thể kiểm tra",
       "zh-Hans": "暂无可检测的系统模块",
       "zh-Hant": "暫無可檢測的系統模塊"
-    },
-    "暂无可用市场插件": {
-      "en": "No marketplace plugins available",
-      "vi": "Chưa có plugin chợ khả dụng",
-      "zh-Hans": "暂无可用市场插件",
-      "zh-Hant": "暫無可用市場外掛"
     },
     "暂无可用来源": {
       "en": "No sources available",
@@ -43069,12 +41005,6 @@
       "zh-Hans": "暂未入库媒体文件",
       "zh-Hant": "暫未入庫媒體檔案"
     },
-    "暂未安装插件": {
-      "en": "No plugins installed yet",
-      "vi": "Chưa cài plugin",
-      "zh-Hans": "暂未安装插件",
-      "zh-Hant": "暫未安裝外掛"
-    },
     "暂未获取到媒体服务器直连播放地址": {
       "en": "Media server direct playback URL not obtained yet",
       "vi": "Chưa lấy được địa chỉ phát trực tiếp máy chủ media",
@@ -43128,12 +41058,6 @@
       "vi": "Proxy cập nhật chỉ hỗ trợ HTTP hoặc SOCKS5",
       "zh-Hans": "更新代理仅支持 HTTP 或 SOCKS5",
       "zh-Hant": "更新代理僅支持 HTTP 或 SOCKS5"
-    },
-    "更新佩戴状态失败，请确认已绑定 GitHub 社区账号": {
-      "en": "Failed to update equipped state. Make sure a GitHub community account is bound.",
-      "vi": "Cập nhật trạng thái đeo thất bại, hãy xác nhận đã liên kết tài khoản cộng đồng GitHub",
-      "zh-Hans": "更新佩戴状态失败，请确认已绑定 GitHub 社区账号",
-      "zh-Hant": "更新佩戴狀態失敗，請確認已綁定 GitHub 社區帳號"
     },
     "更新准备中…": {
       "en": "Preparing update…",
@@ -43374,12 +41298,6 @@
       "vi": "Chưa khớp tệp âm thanh “%@” trên máy chủ media",
       "zh-Hans": "未在媒体服务器中匹配到「%@」的音频文件",
       "zh-Hant": "未在媒體伺服器中匹配到「%@」的音訊檔案"
-    },
-    "未找到匹配的插件": {
-      "en": "No matching plugin found",
-      "vi": "Không tìm thấy plugin khớp",
-      "zh-Hans": "未找到匹配的插件",
-      "zh-Hant": "未找到匹配的外掛"
     },
     "未找到匹配的订阅记录": {
       "en": "No matching subscription record found",
@@ -43656,12 +41574,6 @@
       "vi": "Kiểm tra trạng thái đăng nhập chăm sóc khách hàng WeChat thất bại",
       "zh-Hans": "查询微信客服登录状态失败",
       "zh-Hant": "查詢微信客服登錄狀態失敗"
-    },
-    "标准视图查看": {
-      "en": "Standard view",
-      "vi": "Xem chế độ tiêu chuẩn",
-      "zh-Hans": "标准视图查看",
-      "zh-Hant": "標准視圖查看"
     },
     "标签：%@": {
       "en": "Tag: %@",
@@ -43974,12 +41886,6 @@
       "vi": "Đang đồng bộ nguồn tìm kiếm và cào dữ liệu…",
       "zh-Hans": "正在同步搜索与刮削来源…",
       "zh-Hant": "正在同步搜尋與刮削來源…"
-    },
-    "正在安装插件…": {
-      "en": "Installing plugin…",
-      "vi": "Đang cài plugin…",
-      "zh-Hans": "正在安装插件…",
-      "zh-Hant": "正在安裝外掛…"
     },
     "正在恢复 MoviePilot 会话": {
       "en": "Restoring MoviePilot session",
@@ -44743,12 +42649,6 @@
       "zh-Hans": "空闲",
       "zh-Hant": "空閒"
     },
-    "立即安装插件": {
-      "en": "Install plugin now",
-      "vi": "Cài plugin ngay",
-      "zh-Hans": "立即安装插件",
-      "zh-Hant": "立即安裝外掛"
-    },
     "立即播放 · %@": {
       "en": "Play now · %@",
       "vi": "Phát ngay · %@",
@@ -44827,12 +42727,6 @@
       "zh-Hans": "端点路径包含非法段：%@",
       "zh-Hant": "端點路徑包含非法段：%@"
     },
-    "第(?P<ep>\\d{1,3})话\n\\[(?P<ep>\\d{2,3})\\]\nVol\\.(?P<season>\\d+)\\s*#(?P<ep>\\d+)": {
-      "en": "Episode (?P<ep>\\d{1,3})\n\\[(?P<ep>\\d{2,3})\\]\nVol\\.(?P<season>\\d+)\\s*#(?P<ep>\\d+)",
-      "vi": "Tập (?P<ep>\\d{1,3})\n\\[(?P<ep>\\d{2,3})\\]\nVol\\.(?P<season>\\d+)\\s*#(?P<ep>\\d+)",
-      "zh-Hans": "第(?P<ep>\\d{1,3})话\n\\[(?P<ep>\\d{2,3})\\]\nVol\\.(?P<season>\\d+)\\s*#(?P<ep>\\d+)",
-      "zh-Hant": "第(?P<ep>\\d{1,3})話\n\\[(?P<ep>\\d{2,3})\\]\nVol\\.(?P<season>\\d+)\\s*#(?P<ep>\\d+)"
-    },
     "等待 115 授权完成…": {
       "en": "Waiting for 115 authorization…",
       "vi": "Đang chờ ủy quyền 115 hoàn tất…",
@@ -44874,12 +42768,6 @@
       "vi": "Giản thể",
       "zh-Hans": "简体",
       "zh-Hant": "簡體"
-    },
-    "简繁内封\n杜比视界\n60fps\n高码版": {
-      "en": "Simplified/Traditional embedded\nDolby Vision\n60fps\nHigh bitrate",
-      "vi": "Nhúng giản/phồn\nDolby Vision\n60fps\nBản tốc độ cao",
-      "zh-Hans": "简繁内封\n杜比视界\n60fps\n高码版",
-      "zh-Hant": "簡繁內封\n杜比視界\n60fps\n高碼版"
     },
     "类型标识不超过 48 个字符": {
       "en": "Type identifier must not exceed 48 characters",
@@ -44952,12 +42840,6 @@
       "vi": "Cài đặt hệ thống",
       "zh-Hans": "系统设置",
       "zh-Hant": "系統設定"
-    },
-    "系统诊断入口无效": {
-      "en": "Invalid system diagnostics entry",
-      "vi": "Lối vào chẩn đoán hệ thống không hợp lệ",
-      "zh-Hans": "系统诊断入口无效",
-      "zh-Hant": "系統診斷入口無效"
     },
     "系统选择器处理失败": {
       "en": "System picker processing failed",
@@ -45283,12 +43165,6 @@
       "zh-Hans": "自定义调度（%@ 段）",
       "zh-Hant": "自定義調度（%@ 段）"
     },
-    "自定义顺序（长按拖动）": {
-      "en": "Custom order (long-press to drag)",
-      "vi": "Thứ tự tùy chỉnh (nhấn giữ kéo)",
-      "zh-Hans": "自定义顺序（长按拖动）",
-      "zh-Hant": "自定義順序（長按拖動）"
-    },
     "色彩": {
       "en": "Color",
       "vi": "Màu sắc",
@@ -45522,12 +43398,6 @@
       "vi": "Người dùng đăng ký: %@",
       "zh-Hans": "订阅用户：%@",
       "zh-Hant": "訂閱使用者：%@"
-    },
-    "认证会话已结束": {
-      "en": "Authentication session ended",
-      "vi": "Phiên xác thực đã kết thúc",
-      "zh-Hans": "认证会话已结束",
-      "zh-Hant": "認證會話已結束"
     },
     "认证尝试已撤销": {
       "en": "Authentication attempt revoked",
@@ -46764,18 +44634,6 @@
       "vi": "Xác minh danh tính để tiếp tục thao tác plugin",
       "zh-Hans": "验证身份以继续插件操作",
       "zh-Hant": "驗證身份以繼續外掛操作"
-    },
-    "高级操作 · 展开": {
-      "en": "Advanced actions · Expand",
-      "vi": "Thao tác nâng cao · Mở rộng",
-      "zh-Hans": "高级操作 · 展开",
-      "zh-Hant": "高級操作 · 展開"
-    },
-    "高级操作 · 收起": {
-      "en": "Advanced actions · Collapse",
-      "vi": "Thao tác nâng cao · Thu gọn",
-      "zh-Hans": "高级操作 · 收起",
-      "zh-Hant": "高級操作 · 收起"
     },
     "鸿蒙暂不支持二进制分享": {
       "en": "HarmonyOS does not support binary sharing yet",
