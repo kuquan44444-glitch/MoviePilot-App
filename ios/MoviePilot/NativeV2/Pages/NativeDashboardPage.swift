@@ -359,15 +359,6 @@ struct NativeDashboardPage: View {
       syncWidgetsFromStorage()
     }
     .onDisappear { isPageVisible = false }
-    .fullScreenCover(item: $presentedMedalKey) { selected in
-      if let binding = Binding($communityProfile) {
-        NativeCommunityMedalShowcaseView(
-          profile: binding,
-          initialKey: selected.key,
-          session: session
-        )
-      }
-    }
     .toolbar {
       ToolbarItem(placement: .topBarTrailing) {
         if let onOpenMessages {
@@ -481,11 +472,7 @@ struct NativeDashboardPage: View {
   private func dashboardWidgetView(for item: NativeDashboardWidgetConfig) -> some View {
     switch item.id {
     case "communityMedals":
-      if let profile = communityProfile, profile.hasEarnedMedals {
-        NativeCommunityMedalsWidget(profile: profile) { record in
-          presentedMedalKey = PresentedCommunityMedalKey(key: record.key)
-        }
-      }
+      EmptyView()
     case "statistics":
       if let statistics { librarySummary(statistics) }
     case "storage":

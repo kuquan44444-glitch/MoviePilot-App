@@ -43,6 +43,8 @@ targets:
           - NativeV2/Pages/NativeFileManagerPage.swift
           - NativeV2/Pages/NativePluginMarketPage.swift
           - NativeV2/Pages/NativeAgentChatPage.swift
+          - NativeV2/CommunityMedals/NativeCommunityMedal3D.swift
+          - NativeV2/CommunityMedals/NativeCommunityMedalsView.swift
       - path: NativeDesignSystem
     dependencies:
       - package: MoviePilotCore

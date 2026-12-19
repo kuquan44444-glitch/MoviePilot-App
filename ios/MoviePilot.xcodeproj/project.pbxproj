@@ -59,7 +59,6 @@
 		6BBC3CA3CC22A551F5EC1E7A /* dav1d.BSD-2-Clause.txt in Resources */ = {isa = PBXBuildFile; fileRef = FDE64D5835CA9A08113E06EB /* dav1d.BSD-2-Clause.txt */; };
 		6BEF4859F2AE0A164D9941B7 /* LegacyWebsiteStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA3031D7DC4E14A074F6218 /* LegacyWebsiteStorage.swift */; };
 		6CDCB467D0F4D78498B4B275 /* NativeMediaServerLibraryPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B862EABE429A361CC27AD33 /* NativeMediaServerLibraryPage.swift */; };
-		713D9E91E655AFBD94513CE8 /* NativeCommunityMedal3D.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E6175439779975CFCB2785F /* NativeCommunityMedal3D.swift */; };
 		74BB072F347838874E453BDA /* MoviePilotCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5EA1036A3B6223749CA83C56 /* MoviePilotCore */; };
 		776BA1FFFA59DFFC770FBB97 /* AetherSubtitleOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653BEAB4EDFE9E01287C342B /* AetherSubtitleOverlayView.swift */; };
 		78C7E0B9AD5455804ECA6155 /* NativeGitHubAuthorizationSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 909DD99DA7B21207093320B1 /* NativeGitHubAuthorizationSheet.swift */; };
@@ -121,7 +120,6 @@
 		E9C33B33D0CBC4956204F315 /* PlaybackEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBE1EA601497A25CA8C37673 /* PlaybackEngine.swift */; };
 		ED7AB3AFEFD8AAECD1B05FBF /* MoviePilotPluginForms in Frameworks */ = {isa = PBXBuildFile; productRef = 5E248C82425CCA43BA25F73B /* MoviePilotPluginForms */; };
 		F3EE898D29D4CB3F91887D24 /* libzvbi-ure.MIT.txt in Resources */ = {isa = PBXBuildFile; fileRef = 45A2DB5A8C160CA1AC31B040 /* libzvbi-ure.MIT.txt */; };
-		F944EE34CDE90324D357B2C9 /* NativeCommunityMedalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C90415B5DDCA525A940F84A9 /* NativeCommunityMedalsView.swift */; };
 		FA3F4B6F20008329F812EEEB /* PluginShellSchemeHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43A6F2A1F8489C21FBF44F14 /* PluginShellSchemeHandler.swift */; };
 		FA7D96C95BCA99B1CDDEABA8 /* NativePluginCatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C70F0E54BFC5895C7EBDD0AD /* NativePluginCatalogView.swift */; };
 		FBCCCA54858635AC0FAFCBBE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 15977B3A7EE8DCEF7B5257CF /* Assets.xcassets */; };
@@ -921,8 +919,6 @@
 				CC192A717C3604F0C8BF9919 /* NativeBluRayDisc.swift in Sources */,
 				FC9C91C4309FD599B60E191E /* NativeCalendarPage.swift in Sources */,
 				25C18208297B62DF3E0522C1 /* NativeChannelSettingsViews.swift in Sources */,
-				713D9E91E655AFBD94513CE8 /* NativeCommunityMedal3D.swift in Sources */,
-				F944EE34CDE90324D357B2C9 /* NativeCommunityMedalsView.swift in Sources */,
 				2ECCFA5FCDCC8BEB234D0B0D /* NativeDashboardPage.swift in Sources */,
 				FE97B4770F1151CDA4E7405C /* NativeDeviceLayout.swift in Sources */,
 				0FE557F4111AB0095942BEFF /* NativeDiscoverModulesSheet.swift in Sources */,
