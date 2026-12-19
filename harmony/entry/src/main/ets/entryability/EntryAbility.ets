@@ -447,7 +447,7 @@ export default class EntryAbility extends UIAbility {
     EntryAbility.lastAppliedColorMode = null;
   }
 
-  /** 解析系统入口参数，将卡片播控、插件动作与媒体路由交给主页面消费。 */
+  /** 解析系统入口参数，将卡片播控与媒体路由交给主页面消费。 */
   private handleIncomingWant(want: Want): void {
     const notification = HarmonyBusinessNotifications.intentFromWant(want);
     if (notification) {
@@ -457,23 +457,9 @@ export default class EntryAbility extends UIAbility {
     const params = want.parameters;
     if (params) {
       const audioCmd = params['audioCmd'] !== undefined ? String(params['audioCmd']).trim() : '';
-      const widgetAction = params['widgetAction'] !== undefined ? String(params['widgetAction']).trim() : '';
       const pluginId = params['pluginId'] !== undefined ? String(params['pluginId']).trim() : '';
-      const widgetKey = params['widgetKey'] !== undefined ? String(params['widgetKey']).trim() : '';
-      if (audioCmd.length > 0 || widgetAction.length > 0) {
-        const eventPayload: Record<string, Object> = {
-          'kind': audioCmd.length > 0 ? 'audio' : 'widget',
-          'type': audioCmd.length > 0 ? 'nowPlaying' : 'pluginAction',
-          'command': audioCmd.length > 0 ? audioCmd : widgetAction,
-          'actionId': widgetAction.length > 0 ? widgetAction : audioCmd,
-          'pluginId': pluginId,
-          'widgetKey': widgetKey,
-          'timestamp': Date.now()
-        };
-        AppStorage.setOrCreate('mp_pending_widget_plugin_event', JSON.stringify(eventPayload));
-        if (audioCmd.length > 0) {
-          HarmonyWidgetSyncService.shared().applyNowPlayingCommand(this.context, audioCmd, pluginId).catch(() => {});
-        }
+      if (audioCmd.length > 0) {
+        HarmonyWidgetSyncService.shared().applyNowPlayingCommand(this.context, audioCmd, pluginId).catch(() => {});
       }
     }
 
@@ -483,13 +469,6 @@ export default class EntryAbility extends UIAbility {
         rawTarget = String(params['uri']);
       } else if (params['route'] !== undefined) {
         rawTarget = String(params['route']);
-      } else if (params['pluginId'] !== undefined && String(params['pluginId']).trim().length > 0
-        && params['audioCmd'] === undefined) {
-        const pid = encodeURIComponent(String(params['pluginId']).trim());
-        const surf = params['surface'] !== undefined && String(params['surface']).trim() === 'config'
-          ? 'config'
-          : 'data';
-        rawTarget = `moviepilot://plugin/${pid}?surface=${surf}`;
       }
     }
     if (!rawTarget) { return; }
