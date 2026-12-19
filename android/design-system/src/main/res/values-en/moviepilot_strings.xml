@@ -1543,6 +1543,7 @@
     <string name="mp_33999247" formatted="false">Invalid path mapping row</string>
     <string name="mp_33a51c57" formatted="false">This removes the record from this instance. You can remove the key separately in your password manager.</string>
     <string name="mp_33b6a458" formatted="false">Server unavailable. Retrying automatically…</string>
+    <string name="mp_33c67217" formatted="false">Could not load watch history. Try again.</string>
     <string name="mp_33d0ab8e" formatted="false">Status field error %1$s</string>
     <string name="mp_33ea1c1f" formatted="false">Admins only</string>
     <string name="mp_33f87257" formatted="false">Confirm batch operation</string>
@@ -3540,6 +3541,7 @@
     <string name="mp_7ca10d8a" formatted="false">Total upload</string>
     <string name="mp_7cabe771" formatted="false">Priority</string>
     <string name="mp_7cabf2e2" formatted="false">Request headers</string>
+    <string name="mp_7cbae0af" formatted="false">No watch history yet</string>
     <string name="mp_7cc6bcdf" formatted="false">Deleted the transfer record and library file.</string>
     <string name="mp_7cc76a87" formatted="false">Play %1$s</string>
     <string name="mp_7cc8d6a5" formatted="false">Family</string>
@@ -5907,6 +5909,7 @@
     <string name="mp_ce9fd54c" formatted="false">Processing…</string>
     <string name="mp_ceb46720" formatted="false">Failed to load site directory. Please retry.</string>
     <string name="mp_ceb9efc8" formatted="false">Next: %1$s</string>
+    <string name="mp_cebd7bfb" formatted="false">Delete this watch-history item?</string>
     <string name="mp_cecaa619" formatted="false">Contribution · %1$s</string>
     <string name="mp_ced437a4" formatted="false"> · Season %1$s</string>
     <string name="mp_cede3c34" formatted="false">No channel authorization records in this category</string>
@@ -7782,6 +7785,7 @@
     <string name="mp_moviepilot_9a152648" formatted="false">Streaming is unavailable. Update MoviePilot or check the storage configuration.</string>
     <string name="mp_moviepilot_9a6d09e0" formatted="false">Switch MoviePilot instance</string>
     <string name="mp_moviepilot_a0cfe3e6" formatted="false">MoviePilot Status</string>
+    <string name="mp_moviepilot_a2123ba4" formatted="false">Long-press the Home Screen and add the MoviePilot widget. No server configuration is needed.</string>
     <string name="mp_moviepilot_a31d4ee2" formatted="false">MoviePilot client new version alerts</string>
     <string name="mp_moviepilot_a77d197d" formatted="false">Waiting for MoviePilot</string>
     <string name="mp_moviepilot_app_84b9c41d" formatted="false">Sign in to a server in the MoviePilot app first</string>
@@ -8128,11 +8132,13 @@
     <string name="mp_western_78b150d5" formatted="false">Western</string>
     <string name="mp_widget_08b226b6" formatted="false">Dispatch a custom widget button action to the target plugin.</string>
     <string name="mp_widget_163aec91" formatted="false">Content</string>
+    <string name="mp_widget_19e0e3f3" formatted="false">History</string>
     <string name="mp_widget_273926ce" formatted="false">Show media names</string>
     <string name="mp_widget_30a71d31" formatted="false">View download and upload speeds and read-only status on the Lock Screen.</string>
     <string name="mp_widget_322ca384" formatted="false">Control Plugin Audio Playback</string>
     <string name="mp_widget_3d20ab8c" formatted="false">View the server overview, downloads, recent imports and subscriptions.</string>
     <string name="mp_widget_4b81846f" formatted="false">Server</string>
+    <string name="mp_widget_523e40a0" formatted="false">Discover</string>
     <string name="mp_widget_5319af76" formatted="false">Subscriptions</string>
     <string name="mp_widget_55ab70bb" formatted="false">Plugin card</string>
     <string name="mp_widget_5fc9c548" formatted="false">No active audio playback</string>
@@ -8152,10 +8158,12 @@
     <string name="mp_widget_99854c7c" formatted="false">Now playing</string>
     <string name="mp_widget_app_5adc650b" formatted="false">Choose a server and plugin widget enabled in the app.</string>
     <string name="mp_widget_app_667ee75e" formatted="false">Choose a server enabled in the app and its read-only content.</string>
+    <string name="mp_widget_bd54d569" formatted="false">Watch Later</string>
     <string name="mp_widget_c007cc5a" formatted="false">Show custom data cards, dashboards, or shortcuts from enabled plugins.</string>
     <string name="mp_widget_ce52b3cf" formatted="false">Recent imports</string>
     <string name="mp_widget_d63b3ab2" formatted="false">Plugin ID</string>
     <string name="mp_widget_efd9aa2e" formatted="false">Download status</string>
+    <string name="mp_widget_f0409080" formatted="false">Search</string>
     <string name="mp_widget_moviepilot_00c24418" formatted="false">MoviePilot widgets</string>
     <string name="mp_widget_moviepilot_51eb4e44" formatted="false">MoviePilot Now Playing</string>
     <string name="mp_widget_moviepilot_a0cfe3e6" formatted="false">MoviePilot Status</string>

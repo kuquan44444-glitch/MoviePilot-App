@@ -8,6 +8,8 @@
 "内容" = "Nội dung";
 "剧集订阅" = "Đăng ký theo dõi phim bộ";
 "动作标识" = "Mã định danh hành động";
+"历史记录" = "Lịch sử";
+"发现" = "Khám phá";
 "向正在运行的音频插件发送播放、切歌或喜欢指令。" = "Gửi lệnh phát, chuyển bài hoặc thích tới plugin âm thanh đang chạy.";
 "向目标插件派发桌面小组件自定义按钮动作。" = "Gửi hành động nút tùy chỉnh của widget tới plugin đích.";
 "在桌面展示插件音频封面、同步歌词与播放控制。" = "Hiển thị ảnh bìa, lời bài hát đồng bộ và điều khiển phát của plugin âm thanh trên màn hình chính.";
@@ -20,6 +22,7 @@
 "插件卡片" = "Thẻ plugin";
 "插件小组件" = "Widget plugin";
 "插件标识" = "Mã định danh plugin";
+"搜索" = "Tìm kiếm";
 "显示媒体名称" = "Hiển thị tên media";
 "暂无正在播放的音频" = "Chưa có âm thanh đang phát";
 "服务" = "Máy chủ";
@@ -27,6 +30,7 @@
 "查看正在播放的插件音频、专辑封面与歌词，并快捷控制播放。" = "Xem âm thanh plugin đang phát, ảnh bìa album và lời bài hát, kèm điều khiển phát nhanh.";
 "正在播放" = "Đang phát";
 "电影订阅" = "Đăng ký theo dõi phim điện ảnh";
+"稍后观看" = "Xem sau";
 "系统概览" = "Tổng quan hệ thống";
 "触发插件小组件动作" = "Kích hoạt hành động widget plugin";
 "订阅" = "Đăng ký theo dõi";

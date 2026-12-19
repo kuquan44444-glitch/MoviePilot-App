@@ -283,281 +283,38 @@ struct NativeNotificationSettingsSheet: View {
 @MainActor
 struct NativeWidgetSettingsSheet: View {
   let session: NativeSession
-
   @Environment(\.dismiss) private var dismiss
-  @State private var isLoading = true
-  @State private var isBusy = false
-  @State private var state: WidgetSettingsState?
-  @State private var profileName = ""
-  @State private var feedback: String?
-
-  /// 深色透色玻璃小组件设置界面。
   var body: some View {
     NavigationStack {
       ZStack {
         CinematicBackground()
         ScrollView {
-          VStack(alignment: .leading, spacing: 14) {
-            if let feedback {
-              CinematicPanel(padding: 12) {
-                Text(L10n.text(feedback))
-                  .font(.subheadline)
-                  .foregroundStyle(.primary.opacity(0.90))
-                  .frame(maxWidth: .infinity, alignment: .leading)
-              }
-              .accessibilityIdentifier("native-widget-settings-feedback")
+          CinematicPanel(padding: 16) {
+            VStack(alignment: .leading, spacing: 12) {
+              Label(L10n.text("桌面小组件"), systemImage: "square.grid.2x2.fill").font(.headline)
+              Text(L10n.text("长按主屏幕，添加 MoviePilot 小组件即可使用，无需读取服务器配置。"))
+                .font(.subheadline).foregroundStyle(.secondary)
+              Label(L10n.text("发现"), systemImage: "film")
+              Label(L10n.text("搜索"), systemImage: "magnifyingglass")
+              Label(L10n.text("稍后观看"), systemImage: "bookmark")
+              Label(L10n.text("历史记录"), systemImage: "clock.arrow.circlepath")
             }
-
-            if !WidgetFeature.isEnabled {
-              CinematicPanel(padding: 16) {
-                VStack(alignment: .leading, spacing: 8) {
-                  Label(L10n.text("当前构建未启用小组件扩展"), systemImage: "square.grid.2x2")
-                    .font(.headline)
-                    .foregroundStyle(.primary)
-                  Text(L10n.text("需在 iOS 17+ 且开启 App Group 共享容器的构建中使用桌面小组件。"))
-                    .font(.caption)
-                    .foregroundStyle(.primary.opacity(0.70))
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-              }
-            } else if isLoading && state == nil {
-              VStack(spacing: 14) {
-                CinematicPanel(padding: 16) {
-                  VStack(alignment: .leading, spacing: 10) {
-                    HStack {
-                      Label(L10n.text("小组件只读授权"), systemImage: "square.grid.2x2.fill")
-                        .font(.headline)
-                        .foregroundStyle(.primary)
-                      Spacer()
-                      NativeSkeletonBlock(width: 48, height: 20, cornerRadius: 10)
-                    }
-                    NativeSkeletonBlock(height: 12, cornerRadius: 4)
-                    Divider().overlay(.primary.opacity(0.10))
-                    HStack(spacing: 12) {
-                      Text(L10n.text("小组件名称"))
-                        .font(.subheadline)
-                        .foregroundStyle(.primary)
-                      Spacer()
-                      NativeSkeletonBlock(width: 124, height: 15, cornerRadius: 5)
-                    }
-                    .padding(.vertical, 2)
-                  }
-                }
-                NativeSkeletonBlock(height: 46, cornerRadius: 23)
-              }
-              .nativeSkeletonShimmer()
-              .transition(.opacity)
-            } else if let state {
-              CinematicPanel(padding: 16) {
-                VStack(alignment: .leading, spacing: 10) {
-                  HStack {
-                    Label(L10n.text("小组件只读授权"), systemImage: "square.grid.2x2.fill")
-                      .font(.headline)
-                      .foregroundStyle(.primary)
-                    Spacer()
-                    Text(state.profile != nil ? L10n.text("已启用") : L10n.text("未启用"))
-                      .font(.caption.weight(.semibold))
-                      .foregroundStyle(
-                        state.profile != nil
-                          ? NativeTheme.success : NativeTheme.badgeMutedText
-                      )
-                      .padding(.horizontal, 8)
-                      .padding(.vertical, 3)
-                      .background { Capsule().fill(.primary.opacity(0.10)) }
-                  }
-                  Text(L10n.text("小组件使用独立 30 天只读凭据，不接触主登录令牌，退出登录时自动撤销。"))
-                    .font(.caption)
-                    .foregroundStyle(.primary.opacity(0.68))
-
-                  Divider().overlay(.primary.opacity(0.10))
-                  HStack(spacing: 12) {
-                    Text(L10n.text("小组件名称"))
-                      .font(.subheadline)
-                      .foregroundStyle(.primary)
-                      .layoutPriority(1)
-                    TextField(L10n.text("本机小组件显示名称"), text: $profileName)
-                      .textFieldStyle(.plain)
-                      .font(.subheadline)
-                      .foregroundStyle(.primary)
-                      .multilineTextAlignment(.trailing)
-                      .accessibilityIdentifier("native-widget-profile-name")
-                  }
-                  .padding(.vertical, 2)
-
-                  if let generatedAt = state.generatedAt {
-                    Text(
-                      L10n.format("最近快照：%@", "\(generatedAt.formatted(date: .abbreviated, time: .shortened))")
-                    )
-                    .font(.caption2)
-                    .foregroundStyle(.primary.opacity(0.58))
-                  }
-                }
-              }
-
-              VStack(spacing: 10) {
-                Button {
-                  Task { await enableOrRenew() }
-                } label: {
-                  Text(state.profile == nil ? L10n.text("启用桌面小组件") : L10n.text("轮换并续期只读凭据"))
-                    .font(.subheadline.weight(.bold))
-                    .foregroundStyle(Color(red: 0.12, green: 0.10, blue: 0.16))
-                    .frame(maxWidth: .infinity, minHeight: 46)
-                    .background(.white, in: Capsule())
-                }
-                .buttonStyle(.plain)
-                .disabled(isBusy)
-                .accessibilityIdentifier("native-widget-enable")
-
-                if let profile = state.profile {
-                  HStack(spacing: 10) {
-                    Button {
-                      Task { await rename(profile) }
-                    } label: {
-                      Text(L10n.text("保存名称"))
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.primary)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .background(NativeTheme.chipFill, in: Capsule())
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(isBusy)
-
-                    Button {
-                      Task { await refreshSnapshot(profile) }
-                    } label: {
-                      Text(L10n.text("立即刷新快照"))
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.primary)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .background(NativeTheme.chipFill, in: Capsule())
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(isBusy)
-                  }
-
-                  Button(role: .destructive) {
-                    Task { await disableWidgets() }
-                  } label: {
-                    Text(L10n.text("停用并撤销本机小组件"))
-                      .font(.subheadline.weight(.semibold))
-                      .foregroundStyle(Color(red: 1.0, green: 0.58, blue: 0.60))
-                      .frame(maxWidth: .infinity, minHeight: 44)
-                      .background(NativeTheme.chipFill, in: Capsule())
-                  }
-                  .buttonStyle(.plain)
-                  .disabled(isBusy)
-                  .accessibilityIdentifier("native-widget-disable")
-                }
-              }
-            } else {
-              CinematicPanel(padding: 16) {
-                VStack(spacing: 10) {
-                  Text(L10n.text("暂时无法读取小组件配置")).font(.headline)
-                  Button(L10n.text("重试")) { Task { await load() } }
-                }
-                .frame(maxWidth: .infinity, minHeight: 120)
-              }
-            }
+            .frame(maxWidth: .infinity, alignment: .leading)
           }
-          .frame(maxWidth: 680)
-          .padding(.horizontal, CinematicStyle.margin)
-          .padding(.vertical, 14)
-          .frame(maxWidth: .infinity)
+          .padding(.horizontal, CinematicStyle.margin).padding(.vertical, 14)
         }
-        .accessibilityIdentifier("native-widget-settings-scroll")
       }
       .navigationTitle(L10n.text("桌面小组件"))
       .navigationBarTitleDisplayMode(.inline)
       .nativeTopNavigationBar()
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
-          Button {
-            dismiss()
-          } label: {
-            Image(systemName: "xmark")
-          }
-          .tint(.primary)
-          .accessibilityLabel(L10n.text("关闭"))
-          .accessibilityIdentifier("native-widget-settings-close")
+          Button { dismiss() } label: { Image(systemName: "xmark") }
+            .tint(.primary).accessibilityLabel(L10n.text("关闭"))
         }
       }
-      .task { await load() }
     }
-    .nativeGlassSheet()
-    .nativeAdaptiveSheetSizing()
-  }
-
-  /// 读取当前实例的小组件上下文与已安装资料。
-  private func load() async {
-    guard WidgetFeature.isEnabled else {
-      isLoading = false
-      return
-    }
-    isLoading = true
-    defer { isLoading = false }
-    do {
-      let loaded = try await WidgetService.shared.settings(native: session)
-      state = loaded
-      if profileName.isEmpty {
-        profileName = loaded.profile?.name ?? session.instance.address.url.host ?? "MoviePilot"
-      }
-    } catch {
-      feedback = L10n.text("读取小组件授权状态失败，请确认后端已支持小组件接口。")
-    }
-  }
-
-  /// 启用或续期只读小组件授权。
-  private func enableOrRenew() async {
-    isBusy = true
-    defer { isBusy = false }
-    let name = profileName.trimmingCharacters(in: .whitespacesAndNewlines)
-    let fallback = session.instance.address.url.host ?? "MoviePilot"
-    do {
-      try await WidgetService.shared.enable(native: session, name: name.isEmpty ? fallback : name)
-      feedback = L10n.text("桌面小组件已启用并完成首次快照同步。")
-      await load()
-    } catch {
-      feedback = L10n.text("启用桌面小组件失败，请检查账号权限或存储访问状态。")
-    }
-  }
-
-  /// 仅修改本机小组件显示名称。
-  private func rename(_ profile: WidgetProfile) async {
-    isBusy = true
-    defer { isBusy = false }
-    do {
-      try await WidgetService.shared.rename(native: session, profile: profile, name: profileName)
-      feedback = L10n.text("小组件名称已更新。")
-      await load()
-    } catch {
-      feedback = L10n.text("请输入 1 至 80 个有效字符作为名称。")
-    }
-  }
-
-  /// 手动刷新小组件只读快照。
-  private func refreshSnapshot(_ profile: WidgetProfile) async {
-    isBusy = true
-    defer { isBusy = false }
-    do {
-      let outcome = try await WidgetService.shared.refresh(native: session, profile: profile)
-      feedback = outcome == .updated ? L10n.text("小组件快照已刷新。") : L10n.text("暂未获取到更新的小组件快照。")
-      await load()
-    } catch {
-      feedback = L10n.text("刷新小组件快照失败。")
-    }
-  }
-
-  /// 停用并尝试撤销本机小组件只读凭据。
-  private func disableWidgets() async {
-    isBusy = true
-    defer { isBusy = false }
-    do {
-      try await WidgetService.shared.disable(native: session)
-      feedback = L10n.text("已停用并清理当前实例的小组件资料。")
-      await load()
-    } catch {
-      feedback = L10n.text("停用小组件时遇到本机存储错误，请稍后重试。")
-    }
+    .nativeGlassSheet().nativeAdaptiveSheetSizing()
   }
 }
 

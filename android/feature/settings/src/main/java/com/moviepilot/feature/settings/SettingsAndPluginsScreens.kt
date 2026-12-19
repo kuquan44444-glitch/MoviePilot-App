@@ -209,6 +209,7 @@ fun SettingsHubScreen(
     onSendTestNotification: (() -> Boolean)? = null,
     onAutomaticAppUpdateChecksChanged: (Boolean) -> Unit = {},
     permissions: PermissionsFfi? = null,
+    embedded: Boolean = false,
 ) {
     val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
@@ -268,34 +269,9 @@ fun SettingsHubScreen(
 
     val showInlineShimmer = isLoading && !isRefreshing
 
-    ExpressiveTintedScaffold(
-        title = strings.text("设置"),
-        subtitle = host.ifBlank { strings.text("MoviePilot 实例配置") },
-        onBack = onBack,
-    ) {
-        PullToRefreshBox(
-            isRefreshing = isRefreshing,
-            onRefresh = {
-                isRefreshing = true
-                scope.launch { loadAll() }
-            },
-            modifier = Modifier.fillMaxSize(),
-        ) {
-            ProvideSkeletonShimmer {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-            LazyColumn(
-                state = listState,
-                modifier = Modifier.widthIn(max = 860.dp).fillMaxSize(),
-                contentPadding = PaddingValues(
-                    start = margin,
-                    end = margin,
-                    top = 16.dp,
-                    bottom = bottomOverlayInset + 28.dp,
-                ),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
+    val settingsSections: @Composable () -> Unit = {
+        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 // 1. 基础分组列表（非管理员展示本机播放偏好，管理员额外包含媒体服务器管理及个人账号绑定）
-                item {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(strings.text("基础配置"), color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(start = 6.dp))
                         CinematicPanel(padding = 0.dp, showsShadow = false) {
@@ -308,10 +284,8 @@ fun SettingsHubScreen(
                             }
                         }
                     }
-                }
 
                 // 4. 通知与个性化
-                item {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(strings.text("通知与个性化"), color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(start = 6.dp))
                         CinematicPanel(padding = 0.dp, showsShadow = false) {
@@ -432,10 +406,8 @@ fun SettingsHubScreen(
                             }
                         }
                     }
-                }
 
                 // 5. 客户端版本与更新（独立卡片分组，彻底消除嵌套面板与错位标题）
-                item {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(strings.text("客户端版本"), color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(start = 6.dp))
                         AppUpdateSettingsPanel(
@@ -443,10 +415,8 @@ fun SettingsHubScreen(
                             onAutomaticChecksChanged = onAutomaticAppUpdateChecksChanged,
                         )
                     }
-                }
 
                 // 6. 服务与账号
-                item {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(strings.text("服务与账号"), color = colors.textSecondary, fontSize = 13.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(start = 6.dp))
                         CinematicPanel(padding = 0.dp, showsShadow = false) {
@@ -477,9 +447,30 @@ fun SettingsHubScreen(
                             }
                         }
                     }
+        }
+    }
+    if (embedded) {
+        settingsSections()
+    } else {
+        ExpressiveTintedScaffold(
+            title = strings.text("设置"),
+            subtitle = host.ifBlank { strings.text("MoviePilot 实例配置") },
+            onBack = onBack,
+        ) {
+            PullToRefreshBox(
+                isRefreshing = isRefreshing,
+                onRefresh = { isRefreshing = true; scope.launch { loadAll() } },
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                ProvideSkeletonShimmer {
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                        LazyColumn(
+                            state = listState,
+                            modifier = Modifier.widthIn(max = 860.dp).fillMaxSize(),
+                            contentPadding = PaddingValues(start = margin, end = margin, top = 16.dp, bottom = bottomOverlayInset + 28.dp),
+                        ) { item { settingsSections() } }
+                    }
                 }
-            }
-            }
             }
         }
     }

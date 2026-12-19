@@ -1675,6 +1675,29 @@ fun MoviePilotRootShell(
                                                                 onOpenPlaybackSettings = { pushRoute(AppRoute.PlaybackSettings) },
                                                                 onOpenMediaServers = { pushRoute(AppRoute.MediaServersSettings) },
                                                                 onOpenSettingsHub = { pushRoute(AppRoute.SettingsHub) },
+                                                                settingsContent = {
+                                                                    SettingsHubScreen(
+                                                                        repository = repository,
+                                                                        serverUrl = s.serverUrl,
+                                                                        userName = s.identity.name,
+                                                                        onOpenMediaServers = { pushRoute(AppRoute.MediaServersSettings) },
+                                                                        onOpenPlayback = { pushRoute(AppRoute.PlaybackSettings) },
+                                                                        onOpenAppearance = { pushRoute(AppRoute.Appearance) },
+                                                                        onSendTestNotification = { AndroidNotificationSyncManager.sendTestNotification(context, s.serverUrl) },
+                                                                        onAutomaticAppUpdateChecksChanged = { enabled -> AndroidAppUpdateSyncManager.syncBackgroundWork(context, enabled) },
+                                                                        permissions = s.permissions,
+                                                                        embedded = true,
+                                                                        onSwitchServer = { isSwitchingServer = true },
+                                                                        onLogout = {
+                                                                            if (repository.logout()) {
+                                                                                stopSessionBoundPlayback()
+                                                                                clearAllNavigationAndWebSession()
+                                                                                LocalSmbRuntime.shutdown()
+                                                                                true
+                                                                            } else false
+                                                                        },
+                                                                    )
+                                                                },
                                                             )
                                                         }
                                                     }

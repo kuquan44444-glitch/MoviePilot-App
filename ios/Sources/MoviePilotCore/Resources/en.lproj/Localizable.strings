@@ -1653,6 +1653,7 @@
 "删除该规则" = "Delete this rule";
 "删除请求失败" = "Delete request failed";
 "删除请求失败，请检查网络连接" = "Delete request failed. Check your network connection.";
+"删除这条观看历史？" = "Delete this watch-history item?";
 "删除连接" = "Delete connection";
 "删除连接「%@」后将立即停止该渠道的推送与机器人交互，历史记录会保留。" = "Deleting connection “%@” immediately stops pushes and bot interaction for this channel. History is kept.";
 "删除连接失败" = "Failed to delete connection";
@@ -4758,6 +4759,7 @@
 "暂无自定义识别词" = "No custom recognition words";
 "暂无自定义过滤规则组" = "No custom filter rule groups";
 "暂无表格数据" = "No table data";
+"暂无观看历史" = "No watch history yet";
 "暂无记录" = "No records yet";
 "暂无该站点的流量统计记录，可点击上方「刷新数据」实时抓取。" = "No traffic statistics for this site yet. Tap “Refresh data” above to fetch them live.";
 "暂无通知消息" = "No notifications";
@@ -7239,6 +7241,7 @@
 "读取站点设置失败" = "Failed to load site settings";
 "读取站点详情失败" = "Failed to read site details";
 "读取系统环境配置失败" = "Failed to load system environment configuration";
+"读取观看历史失败，请重试。" = "Could not load watch history. Try again.";
 "读取订阅与搜索设置失败，当前修改已保留，请重试。" = "Failed to load subscription and search settings. Your changes are kept; try again.";
 "读取订阅分享失败" = "Failed to read subscription shares";
 "读取订阅环境配置失败" = "Failed to load subscription environment configuration";
@@ -7873,6 +7876,7 @@
 "键清单已截断，当前仅显示 %@ 项；以上统计为服务端返回的总计。" = "Key list truncated; showing %@ items. Totals above are from the server.";
 "长宽比" = "Aspect ratio";
 "长按主屏幕空白处，选择“编辑”→“添加小组件”，搜索 MoviePilot。锁屏可在自定中添加；向右滑到今天视图，也可添加。编辑小组件可选择服务和内容。" = "Touch and hold the Home Screen, choose Edit → Add Widget and search for MoviePilot. You can also add widgets from Lock Screen customization or Today View. Edit a widget to select its server and content.";
+"长按主屏幕，添加 MoviePilot 小组件即可使用，无需读取服务器配置。" = "Long-press the Home Screen and add the MoviePilot widget. No server configuration is needed.";
 "长按可查看操作" = "Touch and hold for actions";
 "长按编辑小组件，选择要固定的已启用插件卡片" = "Long-press to edit the widget and choose an enabled plugin card to pin";
 "长期参与代码评审、版本发布与仓库治理的核心维护成员。" = "Core maintenance members who take part long-term in code review, releases, and repository governance.";

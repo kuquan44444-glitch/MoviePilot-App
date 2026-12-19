@@ -130,6 +130,9 @@ struct NativeDashboardPage: View {
   let onOpenContinueWatching: (() -> Void)?
   let onOpenWatchLater: (() -> Void)?
   let onNavigate: ((NativeWorkspaceDestination) -> Void)?
+  var onSelectLanguage: ((AppLanguage) -> Void)? = nil
+  var onSwitchServer: (() -> Void)? = nil
+  var onLogout: (() -> Void)? = nil
 
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
   @ObservedObject private var appearance = NativeAppearanceStore.shared
@@ -321,29 +324,15 @@ struct NativeDashboardPage: View {
             currentLanguage: currentLanguage
           )
 
-          mineLibrarySection
-          mineSettingsSection
+          NativeSettingsHubPage(
+            session: session, snapshot: snapshot, currentLanguage: currentLanguage,
+            onNavigate: { onNavigate?($0) }, onOpenModules: {}, onOpenPlugins: {},
+            onSelectLanguage: { onSelectLanguage?($0) },
+            onSwitchServer: { onSwitchServer?() }, onLogout: { onLogout?() },
+            embedded: true
+          )
+          .environmentObject(policyStore)
 
-          if isInitialLoading {
-            NativeDashboardSkeletonView(
-              containerWidth: resolvedWidth,
-              horizontalMargin: margin,
-              showsUserCard: false,
-              isEmbeddedInScroll: true
-            )
-            .transition(.opacity)
-            .accessibilityIdentifier("native-dashboard-loading")
-          } else {
-            if loading && !hasAnyContent { loadingIndicator }
-            if !failedSections.isEmpty { errorPanel }
-            if useTwoColumns {
-              dashboardAdaptiveBentoContent
-            } else {
-              ForEach(widgetItems.filter { $0.enabled && isWidgetAllowed($0) }) { item in
-                dashboardWidgetView(for: item)
-              }
-            }
-          }
         }
         .frame(maxWidth: useTwoColumns ? 1200 : 820, alignment: .leading)
         .padding(.horizontal, margin)
@@ -353,10 +342,6 @@ struct NativeDashboardPage: View {
       }
       .scrollIndicators(.hidden)
       .modifier(NativeSoftTopScrollEdge())
-      .refreshable {
-        _ = await policyStore.fetchLatestPolicy()
-        await load(forceRefresh: true)
-      }
       .accessibilityIdentifier("native-dashboard-scroll")
     }
     .nativeTrackContainerWidth($containerWidth)
@@ -368,7 +353,6 @@ struct NativeDashboardPage: View {
       syncWidgetsFromStorage()
     }
     .onDisappear { isPageVisible = false }
-    .task(id: reloadID) { await load(forceRefresh: false) }
     .fullScreenCover(item: $presentedMedalKey) { selected in
       if let binding = Binding($communityProfile) {
         NativeCommunityMedalShowcaseView(
