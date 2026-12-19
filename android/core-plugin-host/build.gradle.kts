@@ -18,6 +18,11 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     sourceSets.getByName("androidTest").assets.srcDir("src/test/resources/plugin-dashboard")
+    sourceSets {
+        getByName("main") {
+            assets.exclude("plugin_shell/**")
+        }
+    }
     buildFeatures { compose = true }
 }
 

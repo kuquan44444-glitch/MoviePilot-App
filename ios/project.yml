@@ -27,11 +27,7 @@ targets:
     platform: iOS
     sources:
       - path: MoviePilot
-        excludes: [Resources/Info.plist, Resources/PluginShell]
-      # 本地联邦插件运行时壳（plugin-shell）需保留 `assets/` 子目录结构，以文件夹引用整体打入主包。
-      - path: MoviePilot/Resources/PluginShell
-        type: folder
-        buildPhase: resources
+        excludes: [Resources/Info.plist]
       - path: NativeDesignSystem
     preBuildScripts:
       - name: Build Device SMB

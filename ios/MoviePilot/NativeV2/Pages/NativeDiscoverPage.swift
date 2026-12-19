@@ -269,14 +269,14 @@ private struct NativeDiscoverScrollObservation: ViewModifier {
         let raw = -(geometry.contentOffset.y + geometry.contentInsets.top)
         // 主视觉完全退场后（超过 720pt）底色与柔焦均已定格，截断深滚动偏移避免无意义重算与布局振荡。
         let clamped = max(min(raw, 240), -720)
-        return (clamped / 6).rounded() * 6
+        return (clamped / 12).rounded() * 12
       } action: { _, value in
-        if abs(offset - value) >= 6 { offset = value }
+        if abs(offset - value) >= 12 { offset = value }
       }
     } else {
       content.onPreferenceChange(NativeDiscoverScrollOffsetKey.self) { raw in
-        let clamped = (max(min(raw, 240), -720) / 6).rounded() * 6
-        if abs(offset - clamped) >= 6 { offset = clamped }
+        let clamped = (max(min(raw, 240), -720) / 12).rounded() * 12
+        if abs(offset - clamped) >= 12 { offset = clamped }
       }
     }
   }
@@ -719,7 +719,7 @@ struct NativeDiscoverPage: View {
     let parallax = reduceMotion ? 0 : -min(scrollUp, height) * 0.07
     let heroScale = MediaDetailHeroMotion.scrollUpScale(
       scrollOffset: scrollOffset, heroHeight: height, reduceMotion: reduceMotion)
-    let blurRadius: CGFloat = (reduceMotion || reduceTransparency) ? 0 : (eased * 3).rounded() * 2
+    let blurRadius: CGFloat = (reduceMotion || reduceTransparency) ? 0 : (eased * 2).rounded() * 3
     let visibility = max(0, 1 - Double(eased) * 0.94)
     let isLight = colorScheme == .light
     let fadeBase =

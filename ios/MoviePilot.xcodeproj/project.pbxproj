@@ -74,7 +74,6 @@
 		78C7E0B9AD5455804ECA6155 /* NativeGitHubAuthorizationSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 909DD99DA7B21207093320B1 /* NativeGitHubAuthorizationSheet.swift */; };
 		7AABB93D21AB8486474D8357 /* NativeAgentPetOverlayHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C16ED956F46719320197A4C /* NativeAgentPetOverlayHost.swift */; };
 		7FBA821442EE541ACD03F08E /* PlaybackInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ED3EBFE25BA1DB75E7ED476 /* PlaybackInfoView.swift */; };
-		81225805767A9EA522F839C9 /* PluginShell in Resources */ = {isa = PBXBuildFile; fileRef = E0B1D45452F242A84DDE3942 /* PluginShell */; };
 		81605C89FB80C7DDEB3B42C2 /* CinematicForms.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDEA5C38B21EC1C887096B9D /* CinematicForms.swift */; };
 		823F9719D320A50E3E7ACBFF /* NativeMediaPlaybackLauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87FA9E46584D4776F3809815 /* NativeMediaPlaybackLauncher.swift */; };
 		829193295537184F82B85CD6 /* DanmakuOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CA465A96819E82D53BC7932 /* DanmakuOverlayView.swift */; };
@@ -318,7 +317,6 @@
 		DD83F9ADCEC4810F8AB5FA50 /* NativeTransferHistoryPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeTransferHistoryPage.swift; sourceTree = "<group>"; };
 		DDA1934688E4D109E194DB96 /* WidgetService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetService.swift; sourceTree = "<group>"; };
 		DDC39012EDE608FCCD82D37B /* NativeDeviceLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeDeviceLayout.swift; sourceTree = "<group>"; };
-		E0B1D45452F242A84DDE3942 /* PluginShell */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PluginShell; path = MoviePilot/Resources/PluginShell; sourceTree = SOURCE_ROOT; };
 		E2CBAA3DC386BDCFF67D1137 /* NativeMediaDetailPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeMediaDetailPage.swift; sourceTree = "<group>"; };
 		E93AFCC3E95380CC87531EFD /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		EBE1EA601497A25CA8C37673 /* PlaybackEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackEngine.swift; sourceTree = "<group>"; };
@@ -578,7 +576,6 @@
 				2A663A5F20E9060A67A02499 /* APNs.entitlements */,
 				15977B3A7EE8DCEF7B5257CF /* Assets.xcassets */,
 				571C52ACC53E9ADFF2774ACA /* LaunchScreen.storyboard */,
-				E0B1D45452F242A84DDE3942 /* PluginShell */,
 				074E2F176D7B19065BD0557F /* ThirdPartyNotices.txt */,
 				5F9B30B754752545394EF900 /* Widgets.entitlements */,
 				04E88BB7343F2CD8583FABF2 /* InfoPlist.strings */,
@@ -845,7 +842,6 @@
 				15DF985A642C27B0E864715B /* LGPL-2.1.txt in Resources */,
 				E4468F866BDEF9BB3036AF33 /* LaunchScreen.storyboard in Resources */,
 				173B72ECDAD3B780A5460C68 /* LibDovi.txt in Resources */,
-				81225805767A9EA522F839C9 /* PluginShell in Resources */,
 				60C934B3A627113848AA3617 /* ThirdPartyNotices.txt in Resources */,
 				6BBC3CA3CC22A551F5EC1E7A /* dav1d.BSD-2-Clause.txt in Resources */,
 				F3EE898D29D4CB3F91887D24 /* libzvbi-ure.MIT.txt in Resources */,
