@@ -78,7 +78,6 @@ struct NativeV2MainShell: View {
   @State private var userTabAvatar: UIImage?
   @State private var userTabAvatarInactive: UIImage?
   @State private var discoverModules = NativeDiscoverModuleItem.defaults
-  @State private var extraRecommendSources: [RecommendSource] = []
   @State private var showsModuleSheet = false
   @State private var pendingModuleRefetch = false
   @State private var latestServerName: String?
@@ -1317,6 +1316,8 @@ struct NativeV2MainShell: View {
       )
     case .subscribeCommunity:
       EmptyView()
+    case .subscribeHistory:
+      NativeSubscribeHistoryPage(session: session, initialType: .movie, onReSubscribed: nil)
     case .downloads:
       EmptyView()
     case .calendar:
@@ -1619,13 +1620,9 @@ struct NativeV2MainShell: View {
       subscriptionsPath = []
       selectedTab = .subscriptions
 
-    case .subscribeCommunity:
-      guard canSubscribe else {
-        routeHub.postBanner(t("当前账号没有访问订阅分享的权限。"))
-        return
-      }
-      selectedTab = .subscriptions
-      subscriptionsPath = [.subscribeCommunity]
+    case .subscribeCommunity, .resources, .downloads, .files, .workflows, .sites, .systemModule, .diagnostics:
+      // 精简版已移除这些旧功能，旧深度链接直接忽略，不再打开空白页。
+      break
 
     case .calendar:
       guard canSubscribe else {
@@ -1635,76 +1632,13 @@ struct NativeV2MainShell: View {
       selectedTab = .subscriptions
       subscriptionsPath = [.calendar]
 
-    case .resources(let keyword, let browseHome):
-      guard policyStore.isResourceSearchEnabled else {
-        routeHub.postBanner(t("当前服务器已关闭 APP 资源搜索功能。"))
+    case .history:
+      guard canSubscribe else {
+        routeHub.postBanner(t("当前账号没有访问订阅中心的权限。"))
         return
       }
-      guard canSearchResources else {
-        routeHub.postBanner(t("当前账号没有搜索站点资源的权限。"))
-        return
-      }
-      selectedTab = .mine
-      if keyword == nil && !browseHome {
-        minePath = [.resources]
-      } else {
-        minePath = [.resourcesQuery(keyword: keyword, browseHome: browseHome)]
-      }
-
-    case .downloads:
-      guard policyStore.isResourceSearchEnabled else {
-        routeHub.postBanner(t("当前服务器已关闭 APP 资源搜索功能。"))
-        return
-      }
-      guard canManageDownloads else {
-        routeHub.postBanner(t("当前账号没有访问下载管理的权限。"))
-        return
-      }
-      selectedTab = .mine
-      minePath = [.downloads]
-
-    case .files(let storage, let path):
-      guard canManageDownloads else {
-        routeHub.postBanner(t("当前账号没有访问文件管理的权限。"))
-        return
-      }
-      selectedTab = .mine
-      if storage == nil && path == nil {
-        minePath = [.files]
-      } else {
-        minePath = [.filesTarget(storage: storage, path: path)]
-      }
-
-    case .history(let search):
-      guard canManageDownloads else {
-        routeHub.postBanner(t("当前账号没有访问整理历史的权限。"))
-        return
-      }
-      selectedTab = .mine
-      if let search, !search.isEmpty {
-        minePath = [.historyQuery(search)]
-      } else {
-        minePath = [.history]
-      }
-
-    case .workflows:
-      guard canManageDownloads else {
-        routeHub.postBanner(t("当前账号没有访问工作流的权限。"))
-        return
-      }
-      selectedTab = .mine
-      minePath = [.workflows]
-
-    case .sites:
-      guard policyStore.isResourceSearchEnabled else {
-        routeHub.postBanner(t("当前服务器已关闭 APP 资源搜索功能。"))
-        return
-      }
-      guard snapshot.user.allows(siteManagement) else {
-        routeHub.postBanner(t("当前账号没有访问站点管理的权限。"))
-        return
-      }
-      openSettingsDestination(.sites)
+      selectedTab = .subscriptions
+      subscriptionsPath = [.subscribeHistory]
 
     case .messages:
       showsMessagesSheet = true
@@ -1745,27 +1679,6 @@ struct NativeV2MainShell: View {
         return
       }
       openSettingsDestination(.settings)
-
-    case .systemModule(let rawDomain):
-      guard snapshot.user.isSuperuser else {
-        routeHub.postBanner(t("仅管理员可访问系统模块设置。"))
-        return
-      }
-      guard let domain = Self.systemModuleDomain(for: rawDomain) else { return }
-      if domain == "site_scope", !policyStore.isResourceSearchEnabled {
-        routeHub.postBanner(t("当前服务器已关闭 APP 资源搜索功能。"))
-        return
-      }
-      openSettingsDestination(.systemModule(domain))
-
-    case .diagnostics(let rawTool):
-      guard snapshot.user.isSuperuser else {
-        routeHub.postBanner(t("仅管理员可访问系统诊断工具。"))
-        return
-      }
-      guard let tool = Self.diagnosticsTool(for: rawTool) else { return }
-      selectedTab = .mine
-      minePath = [.diagnostics(tool)]
 
     case .channelAuth:
       openSettingsDestination(.channelAuth)
@@ -2056,33 +1969,18 @@ struct NativeV2MainShell: View {
     }
 
     async let modulesTask = try? requestDiscoverModules()
-    async let extraSourcesTask = requestRecommendSources()
     async let moviesTask = try? requestDiscoverMedia("tmdb_movies", page: 1)
     async let tvTask = try? requestDiscoverMedia("tmdb_tvs", page: 1)
     async let trendingTask = try? requestRecommendMedia("tmdb_trending", page: 1)
     async let clientsTask = try? requestMediaServerClients()
-    let (loadedModules, loadedExtraSources, movies, television, trending, clients) = await (
-      modulesTask, extraSourcesTask, moviesTask, tvTask, trendingTask, clientsTask
+    let (loadedModules, movies, television, trending, clients) = await (
+      modulesTask, moviesTask, tvTask, trendingTask, clientsTask
     )
     guard !Task.isCancelled, discoveryGeneration == generation else { return }
 
-    extraRecommendSources = loadedExtraSources
-    let resolvedModules = NativeDiscoverModuleItem.merged(
-      saved: loadedModules ?? discoverModules,
-      extraSources: loadedExtraSources, musicEnabled: policyStore.isMusicEnabled
-    )
+    let resolvedModules = NativeDiscoverModuleItem.normalized(loadedModules ?? discoverModules)
     discoverModules = resolvedModules
     let enabledSet = Set(resolvedModules.filter(\.enabled).map(\.id))
-
-    let enabledPluginSources: [(NativeDiscoverModuleID, RecommendSource)] =
-      loadedExtraSources.filter {
-        policyStore.isMusicEnabled || !["音乐", "music"].contains($0.type.lowercased())
-      }
-      .compactMap { src in
-        let modID = NativeDiscoverModuleID.pluginRecommend(src.apiPath)
-        return enabledSet.contains(modID) ? (modID, src) : nil
-      }
-    async let pluginRailsTask = fetchEnabledPluginRecommendRails(enabledPluginSources)
 
     async let doubanMusicTask: [NativeDiscoverMusicItem]? =
       policyStore.isMusicEnabled && enabledSet.contains(.doubanMusic)
@@ -2139,8 +2037,8 @@ struct NativeV2MainShell: View {
       latestServerName = nil
     }
 
-    let (doubanMusic, doubanShowing, doubanTop, loadedPluginRails) = await (
-      doubanMusicTask, doubanShowingTask, doubanTopTask, pluginRailsTask
+    let (doubanMusic, doubanShowing, doubanTop) = await (
+      doubanMusicTask, doubanShowingTask, doubanTopTask
     )
     guard !Task.isCancelled, discoveryGeneration == generation else { return }
 
@@ -2203,11 +2101,6 @@ struct NativeV2MainShell: View {
       rails.append(
         NativeDiscoverRail(
           id: "latest", title: L10n.text("最新入库"), items: latestItems, hasMore: latestItems.count >= 20))
-    }
-    for entry in loadedPluginRails where !entry.rail.items.isEmpty {
-      rails.append(entry.rail)
-      for (k, v) in entry.identities { identities[k] = v }
-      for (k, v) in entry.musicSeeds { nextMusicSeeds[k] = v }
     }
     musicSeeds = nextMusicSeeds
     mediaServerItems = nextMediaServerItems
@@ -2403,133 +2296,6 @@ struct NativeV2MainShell: View {
     return wrapper.value
   }
 
-  /// 兼容裸数组 `[T]` 与 `{"success": true, "message": String?, "data": [T]}` 的弹性解码器。
-  private struct FlexibleRecommendEnvelope<Element: Decodable>: Decodable {
-    let items: [Element]
-
-    private enum CodingKeys: String, CodingKey {
-      case success, data
-    }
-
-    init(from decoder: Decoder) throws {
-      if let direct = try? [Element](from: decoder) {
-        self.items = direct
-        return
-      }
-      let container = try decoder.container(keyedBy: CodingKeys.self)
-      if let ok = try container.decodeIfPresent(Bool.self, forKey: .success), !ok {
-        self.items = []
-        return
-      }
-      self.items = (try? container.decode([Element].self, forKey: .data)) ?? []
-    }
-  }
-
-  private struct LoadedPluginRecommendRail {
-    let rail: NativeDiscoverRail
-    let identities: [String: NativeMediaIdentity]
-    let musicSeeds: [String: NativeMusicCardItem]
-  }
-
-  /// 读取插件通过 `ChainEventType.RecommendSource` 动态注册的发现页推荐榜单（`GET /api/v1/recommend/source`）。
-  private func requestRecommendSources() async -> [RecommendSource] {
-    guard let endpoint = try? RecommendSourceEndpoint.list(),
-      let raw = try? await session.requestPayload(
-        endpoint, requiring: .init(category: .discovery)
-      ).value,
-      let decoded = try? JSONDecoder().decode(
-        FlexibleRecommendEnvelope<RecommendSource>.self, from: raw)
-    else { return [] }
-    var seen: Set<String> = []
-    return decoded.items.filter { src in
-      let cleanName = src.name.trimmingCharacters(in: .whitespacesAndNewlines)
-      guard !cleanName.isEmpty,
-        (try? RecommendSourceEndpoint.media(apiPath: src.apiPath)) != nil
-      else { return false }
-      return seen.insert(src.apiPath).inserted
-    }
-  }
-
-  /// 并发拉取所有已启用的插件动态推荐榜单首页内容，单条失败互不影响。
-  private func fetchEnabledPluginRecommendRails(
-    _ sources: [(NativeDiscoverModuleID, RecommendSource)]
-  ) async -> [LoadedPluginRecommendRail] {
-    guard !sources.isEmpty else { return [] }
-    return await withTaskGroup(of: (Int, LoadedPluginRecommendRail?).self) { group in
-      for (index, pair) in sources.enumerated() {
-        let (modID, source) = pair
-        group.addTask {
-          guard let pageResult = try? await self.requestPluginRecommendPage(source, page: 1),
-            !pageResult.items.isEmpty
-          else {
-            return (index, nil)
-          }
-          let rail = NativeDiscoverRail(
-            id: modID.rawValue,
-            title: source.name,
-            items: pageResult.items,
-            hasMore: pageResult.hasMore,
-            style: pageResult.style
-          )
-          return (
-            index,
-            LoadedPluginRecommendRail(
-              rail: rail,
-              identities: pageResult.identities,
-              musicSeeds: pageResult.musicSeeds
-            )
-          )
-        }
-      }
-      var ordered: [(Int, LoadedPluginRecommendRail)] = []
-      for await (idx, loaded) in group {
-        if let loaded { ordered.append((idx, loaded)) }
-      }
-      return ordered.sorted { $0.0 < $1.0 }.map(\.1)
-    }
-  }
-
-  /// 按插件声明的受控相对 `api_path` 请求单页推荐数据，自动兼容影视海报与音乐专辑两种载荷。
-  private func requestPluginRecommendPage(_ source: RecommendSource, page: Int) async throws -> (
-    items: [NativeDiscoverMedia],
-    hasMore: Bool,
-    style: NativeDiscoverRail.Style,
-    identities: [String: NativeMediaIdentity],
-    musicSeeds: [String: NativeMusicCardItem]
-  ) {
-    let endpoint = try RecommendSourceEndpoint.media(
-      apiPath: source.apiPath, page: page > 1 ? page : nil)
-    let raw = try await session.requestPayload(
-      endpoint, requiring: .init(category: .discovery)
-    ).value
-    let lowerType = source.type.lowercased()
-    let prefersMusic = lowerType.contains("music") || source.type.contains("音乐")
-    if prefersMusic,
-      let musicEnv = try? JSONDecoder().decode(
-        FlexibleRecommendEnvelope<NativeDiscoverMusicItem>.self, from: raw),
-      !musicEnv.items.isEmpty
-    {
-      var identities: [String: NativeMediaIdentity] = [:]
-      var seeds: [String: NativeMusicCardItem] = [:]
-      let projected = projectMusicPage(musicEnv.items, identities: &identities, seeds: &seeds)
-      return (projected, !musicEnv.items.isEmpty, .square, identities, seeds)
-    }
-    let decoded = try JSONDecoder().decode(
-      FlexibleRecommendEnvelope<NativeDiscoverAPIItem>.self, from: raw)
-    let fallbackType: String =
-      if lowerType.contains("tv") || source.type.contains("剧")
-        || lowerType.contains("anime") || source.type.contains("番")
-      {
-        "电视剧"
-      } else {
-        "电影"
-      }
-    var identities: [String: NativeMediaIdentity] = [:]
-    let projected = projectPage(
-      decoded.items, fallbackType: fallbackType, identities: &identities)
-    return (projected, !decoded.items.isEmpty, .poster, identities, [:])
-  }
-
   /// 单次持久化发现模块显隐与排序，并在需要时重新拉取新启用的豆瓣榜单。
   private func saveDiscoverModules(_ updated: [NativeDiscoverModuleItem]) async -> Bool {
     do {
@@ -2539,7 +2305,7 @@ struct NativeV2MainShell: View {
       try await session.perform(endpoint)
       let needsRefetch = updated.contains { item in
         item.enabled
-          && (item.id == .doubanShowing || item.id == .doubanTop250 || item.id.isPluginRecommend)
+          && (item.id == .doubanShowing || item.id == .doubanTop250)
           && !discovery.rails.contains(where: { $0.id == item.id.rawValue })
       }
       discoverModules = updated
@@ -2791,15 +2557,6 @@ struct NativeV2MainShell: View {
       for (k, v) in seeds { musicSeeds[k] = v }
       return (projected, !rows.isEmpty)
     }
-    if let apiPath = NativeDiscoverModuleID(rawValue: railID).pluginAPIPath {
-      let source =
-        extraRecommendSources.first(where: { $0.apiPath == apiPath })
-        ?? RecommendSource(name: apiPath, apiPath: apiPath, type: "")
-      let loaded = try await requestPluginRecommendPage(source, page: page)
-      for (k, v) in loaded.identities { mediaIdentities[k] = v }
-      for (k, v) in loaded.musicSeeds { musicSeeds[k] = v }
-      return (loaded.items, loaded.hasMore)
-    }
     let rows: [NativeDiscoverAPIItem]
     let fallbackType: String
     switch railID {
@@ -2991,6 +2748,7 @@ enum NativeWorkspaceDestination: Hashable {
   case subscriptions
   case subscriptionsFiltered(NativeSubscriptionsPage.Filter)
   case subscribeCommunity
+  case subscribeHistory
   case downloads
   case calendar
   case resources

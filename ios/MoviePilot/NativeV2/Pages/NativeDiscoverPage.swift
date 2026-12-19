@@ -1119,7 +1119,7 @@ struct NativeDiscoverPage: View {
   /// 海报或横图轨道边缘出画，窄屏保留三列加右侧探头或 16:9 宽幅趋势卡层次。
   private func posterRail(_ rail: NativeDiscoverRail) -> some View {
     VStack(alignment: .leading, spacing: 12) {
-      sectionHeader(L10n.text(rail.title), translate: !rail.id.hasPrefix(NativeDiscoverModuleID.pluginPrefix),
+      sectionHeader(L10n.text(rail.title), translate: true,
         action: onOpenRail.map { openRail in { openRail(rail.id) } })
       ScrollView(.horizontal) {
         LazyHStack(alignment: .top, spacing: rail.style == .backdrop ? 13 : 11) {

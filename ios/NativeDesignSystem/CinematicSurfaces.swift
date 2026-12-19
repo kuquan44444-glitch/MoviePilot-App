@@ -702,6 +702,7 @@ struct CinematicAmbientGradient: View {
   @ObservedObject private var appearance = NativeAppearanceStore.shared
   @ObservedObject private var lifecycle = CinematicAmbientLifecycle.shared
   @State private var localFrozenPhase: TimeInterval?
+  @State private var isOnScreen = false
 
   /// 仅在前台活跃、启用动态背景、未开启减弱动态、非纯黑模式与非低电量模式下缓慢流动。
   private var isPaused: Bool {
@@ -711,7 +712,7 @@ struct CinematicAmbientGradient: View {
       isForegroundActive: lifecycle.isForegroundActive,
       isDarkPureBlack: colorScheme == .dark && appearance.pureBlackDark,
       isLowPowerModeEnabled: lifecycle.isLowPowerModeEnabled
-    )
+    ) || !isOnScreen
   }
 
   var body: some View {
@@ -734,11 +735,13 @@ struct CinematicAmbientGradient: View {
       }
     }
     .onAppear {
+      isOnScreen = true
       lifecycle.refresh()
       if isPaused && lifecycle.isClockRunning {
         localFrozenPhase = lifecycle.phase(at: Date())
       }
     }
+    .onDisappear { isOnScreen = false }
     .onChange(of: isPaused) { paused in
       if paused {
         localFrozenPhase = lifecycle.phase(at: Date())

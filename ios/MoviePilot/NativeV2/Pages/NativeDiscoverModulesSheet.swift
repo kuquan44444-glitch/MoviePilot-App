@@ -5,8 +5,6 @@ import SwiftUI
 
 /// 发现页可编排模块的受控标识：兼容内置 10 大发现区块与插件通过 `RecommendSource` 动态注册的推荐榜单模块。
 struct NativeDiscoverModuleID: RawRepresentable, Hashable, Codable, Identifiable, Sendable {
-  static let pluginPrefix = "plugin_recommend:"
-
   let rawValue: String
 
   init(rawValue: String) {
@@ -38,23 +36,8 @@ struct NativeDiscoverModuleID: RawRepresentable, Hashable, Codable, Identifiable
     .categories,
   ]
 
-  /// 构造插件动态推荐榜单模块标识（`plugin_recommend:<api_path>`）。
-  static func pluginRecommend(_ apiPath: String) -> NativeDiscoverModuleID {
-    NativeDiscoverModuleID(rawValue: "\(pluginPrefix)\(apiPath)")
-  }
-
   /// 稳定模块键。
   var id: String { rawValue }
-
-  /// 是否为插件动态注册的推荐榜单模块。
-  var isPluginRecommend: Bool { rawValue.hasPrefix(Self.pluginPrefix) }
-
-  /// 提取插件推荐榜单的相对 `api_path`。
-  var pluginAPIPath: String? {
-    guard isPluginRecommend else { return nil }
-    let sub = String(rawValue.dropFirst(Self.pluginPrefix.count))
-    return sub.isEmpty ? nil : sub
-  }
 
   /// 模块默认中文标题（插件动态模块优先使用 `NativeDiscoverModuleItem.displayTitle`）。
   var title: String {
@@ -70,7 +53,7 @@ struct NativeDiscoverModuleID: RawRepresentable, Hashable, Codable, Identifiable
     case Self.mediaLibrary.rawValue: "媒体库"
     case Self.categories.rawValue: "分类浏览"
     default:
-      pluginAPIPath ?? rawValue
+      rawValue
     }
   }
 
@@ -156,7 +139,7 @@ struct NativeDiscoverModuleItem: Identifiable, Codable, Equatable, Sendable {
     guard let raw, !raw.isEmpty else { return defaults }
     var seen: Set<NativeDiscoverModuleID> = []
     var result: [NativeDiscoverModuleItem] = []
-    for item in raw where seen.insert(item.id).inserted {
+    for item in raw where !item.id.rawValue.hasPrefix("plugin_recommend:") && seen.insert(item.id).inserted {
       result.append(item)
     }
     for fallback in defaults where seen.insert(fallback.id).inserted {
@@ -171,61 +154,6 @@ struct NativeDiscoverModuleItem: Identifiable, Codable, Equatable, Sendable {
     return result
   }
 
-  /// 将持久化模块配置与 `GET /api/v1/recommend/source` 返回的插件推荐榜单动态合并：
-  /// - 保留用户已保存的显隐开关与排序位置；
-  /// - 新发现的插件推荐榜单默认开启并插入到「媒体库 / 分类浏览」之前；
-  /// - 已卸载或停用插件撤销的推荐源自动从当前可见列表中剔除。
-  static func merged(
-    saved: [NativeDiscoverModuleItem]?,
-    extraSources: [RecommendSource],
-    musicEnabled: Bool = true
-  ) -> [NativeDiscoverModuleItem] {
-    let base = normalized(saved)
-    let extraByID: [NativeDiscoverModuleID: RecommendSource] = Dictionary(
-      uniqueKeysWithValues: extraSources.map {
-        (NativeDiscoverModuleID.pluginRecommend($0.apiPath), $0)
-      }
-    )
-
-    var seen: Set<NativeDiscoverModuleID> = []
-    var result: [NativeDiscoverModuleItem] = []
-
-    for var item in base {
-      if item.id.isPluginRecommend {
-        guard let matched = extraByID[item.id] else {
-          if !musicEnabled && ["音乐", "music"].contains(item.customCategory?.lowercased() ?? "") {
-            result.append(item)
-            seen.insert(item.id)
-          }
-          continue
-        }
-        item.customTitle = matched.name
-        item.customCategory = matched.type
-      }
-      if seen.insert(item.id).inserted {
-        result.append(item)
-      }
-    }
-
-    for source in extraSources {
-      let modID = NativeDiscoverModuleID.pluginRecommend(source.apiPath)
-      guard seen.insert(modID).inserted else { continue }
-      let newItem = NativeDiscoverModuleItem(
-        id: modID,
-        enabled: true,
-        customTitle: source.name,
-        customCategory: source.type
-      )
-      if let anchorIdx = result.firstIndex(where: { $0.id == .mediaLibrary || $0.id == .categories }
-      ) {
-        result.insert(newItem, at: anchorIdx)
-      } else {
-        result.append(newItem)
-      }
-    }
-
-    return result
-  }
 }
 
 /// 参照视觉参考 10 的原生“管理模块”编排弹层：支持原生开关控制显隐、右侧手柄拖拽排序与单次服务端持久化。
@@ -296,19 +224,6 @@ struct NativeDiscoverModulesSheet: View {
                   Text(item.displayTitle(language: currentLanguage))
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(.primary)
-                  if item.id.isPluginRecommend {
-                    Text(
-                      item.customCategory.flatMap { category in
-                        category.isEmpty
-                          ? nil
-                          : String(
-                            format: t("插件推荐 · %@"),
-                            L10n.text(category, language: currentLanguage))
-                      } ?? t("插件推荐榜单")
-                    )
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                  }
                 }
                 Spacer(minLength: 8)
                 Toggle(item.displayTitle(language: currentLanguage), isOn: $item.enabled)
