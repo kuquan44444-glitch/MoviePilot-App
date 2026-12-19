@@ -142,6 +142,7 @@ struct Index {
   @State private selectedPerson: MpCastMember | null = null;
   @State private activePlayer: HarmonyPlaybackRequest | null = null;
   @State private miniMusic: HarmonyPlaybackRequest | null = null;
+  private videoPlayerBackHandler: (() => boolean) | null = null;
   private tabsController: TabsController = new TabsController();
   private lastUsageLookupMs: number = 0;
   private audioSyncListener: AudioStateListener = () => {
@@ -1028,6 +1029,8 @@ struct Index {
     if (this.activePlayer) {
       if (this.activePlayer.isAudio) {
         this.dismissAudioPlayerRespectingPreference();
+      } else if (this.videoPlayerBackHandler && this.videoPlayerBackHandler()) {
+        // 视频播放器已处理返回（优先画中画），保持当前播放会话。
       } else {
         this.activePlayer = null;
       }
@@ -1532,6 +1535,9 @@ struct Index {
           onClose: () => { this.activePlayer = null; },
           onMinimizeToMiniBar: () => {
             this.dismissAudioPlayerRespectingPreference();
+          },
+          onVideoBackHandlerReady: (handler: (() => boolean) | null) => {
+            this.videoPlayerBackHandler = handler;
           }
         })
       }

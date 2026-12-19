@@ -280,6 +280,7 @@ export struct NativeMediaPlayerView {
 
   onClose: () => void = () => {};
   onMinimizeToMiniBar: () => void = () => {};
+  onVideoBackHandlerReady: (handler: (() => boolean) | null) => void = () => {};
 
   private onAutoPipChanged(): void {
     if (!this.request.isAudio) {
@@ -561,6 +562,21 @@ export struct NativeMediaPlayerView {
     this.resetControlsAutoHideTimer();
   }
 
+  /** 视频侧滑/系统返回与顶部返回键一致：优先进入画中画；返回 false 时由宿主关闭。 */
+  private handleVideoBack(): boolean {
+    if (this.request.isAudio) { return false; }
+    if (this.isLocked) { return true; }
+    if (this.showPlayerSheet) {
+      this.showPlayerSheet = false;
+      return true;
+    }
+    if (this.pipSupported && this.activeEngineKind === 'native') {
+      this.handleStartManualPip();
+      return true;
+    }
+    return false;
+  }
+
   /** 手动进入系统画中画；不可用时给出提示并保持当前播放会话。 */
   private handleStartManualPip(): void {
     this.pipController.startManualPip().then((started: boolean) => {
@@ -601,6 +617,7 @@ export struct NativeMediaPlayerView {
       this.scaleMode = PlaybackPreferencesStore.getScaleMode();
       this.speedIndex = PlaybackPreferencesStore.speedToIndex(PlaybackPreferencesStore.getDefaultVideoSpeed());
       this.pipSupported = HarmonyPipController.isSupported();
+      this.onVideoBackHandlerReady(() => this.handleVideoBack());
       this.activeVideoReq = this.request;
       if (this.request.queue && this.request.queue.length > 0) {
         this.videoQueue = this.request.queue;
@@ -632,6 +649,7 @@ export struct NativeMediaPlayerView {
   /** 页面退出后取消展示和采样，画中画仍可持有播放器。 */
   aboutToDisappear(): void {
     this.viewDisappeared = true;
+    if (!this.request.isAudio) { this.onVideoBackHandlerReady(null); }
     this.subtitleFontLoadGeneration++;
     this.clearPlaybackInfo();
     this.clearControlsAutoHideTimer();

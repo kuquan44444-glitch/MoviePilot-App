@@ -2340,6 +2340,7 @@ fun NativeMediaPlayerOverlay(
     val canMinimizeAudio = request.isAudio && playbackPrefs.keepMusicMiniBar && onMinimizeToMiniBar != null
     PlayerBackAndCommonTimersEffect(
         controller = controller,
+        activity = activity,
         canMinimizeAudio = canMinimizeAudio,
         onMinimizeToMiniBar = onMinimizeToMiniBar,
         onCloseAudio = onClose,
@@ -2388,6 +2389,7 @@ fun NativeMediaPlayerOverlay(
 @Composable
 private fun PlayerBackAndCommonTimersEffect(
     controller: PlayerRuntimeController,
+    activity: Activity?,
     canMinimizeAudio: Boolean,
     onMinimizeToMiniBar: (() -> Unit)?,
     onCloseAudio: () -> Unit,
@@ -2423,7 +2425,17 @@ private fun PlayerBackAndCommonTimersEffect(
         } else if (request.isAudio) {
             onCloseAudio()
         } else {
-            controller.closeVideoCleanly()
+            // 视频侧滑/系统返回与顶部返回键一致：优先进入画中画，不可用时才关闭。
+            val pipSupported = activity != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+                activity.packageManager.hasSystemFeature(
+                    android.content.pm.PackageManager.FEATURE_PICTURE_IN_PICTURE,
+                )
+            val enteredPip = pipSupported && !request.blurayMenuMode && runCatching {
+                activity?.enterPictureInPictureMode(
+                    PictureInPictureParams.Builder().setAspectRatio(ui.videoAspectRatio).build(),
+                ) ?: false
+            }.getOrDefault(false)
+            if (!enteredPip) controller.closeVideoCleanly()
         }
     }
 

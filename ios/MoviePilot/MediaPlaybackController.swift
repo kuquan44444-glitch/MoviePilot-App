@@ -2147,6 +2147,13 @@ final class MediaPlaybackViewController: UIViewController, UIGestureRecognizerDe
     singleTap.cancelsTouchesInView = false
     singleTap.require(toFail: doubleTap)
     view.addGestureRecognizer(singleTap)
+
+    // 视频左边缘右滑与顶部返回键一致：先收起到画中画，不直接关闭播放器。
+    let edgeBack = UIScreenEdgePanGestureRecognizer(
+      target: self, action: #selector(handleVideoEdgeBack(_:)))
+    edgeBack.edges = .left
+    edgeBack.delegate = self
+    view.addGestureRecognizer(edgeBack)
   }
 
   /// 底部选集按钮的原生 iOS 实时弹出菜单。
@@ -5962,6 +5969,17 @@ final class MediaPlaybackViewController: UIViewController, UIGestureRecognizerDe
       target = current.superview
     }
     return true
+  }
+
+  /// 视频左边缘右滑达到返回阈值后，复用顶部返回键的画中画路径。
+  @objc private func handleVideoEdgeBack(_ gesture: UIScreenEdgePanGestureRecognizer) {
+    guard gesture.state == .ended, !isAudioPlayback, !isLocked, !closed,
+      !pictureInPicture.keepsPlaybackAlive
+    else { return }
+    let translationX = gesture.translation(in: view).x
+    let velocityX = gesture.velocity(in: view).x
+    guard translationX >= 64 || (translationX >= 32 && velocityX >= 650) else { return }
+    backFromVideoPlayback()
   }
 
   /// 顶部返回先收起到画中画；画中画不可用时才关闭播放器，避免无路退出。
