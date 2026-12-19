@@ -11,8 +11,6 @@ interface ActiveFormBindingRecord {
   dimension: string;
   content: string;
   showMediaNames: boolean;
-  pluginIndex: number;
-  pluginKey: string;
 }
 
 const SECURE_PREF_NAME: string = 'mp_harmony_secure_store';
@@ -22,7 +20,6 @@ const KEY_ACTIVE_WIDGET_GENERATION: string = 'mp_active_widget_generation_v1';
 const KEY_WIDGET_READ_BLOCK: string = 'mp_widget_read_block_v1';
 const KEY_MAIN_SNAPSHOT: string = 'mp_widget_snapshot_v1';
 const KEY_NOW_PLAYING: string = 'mp_now_playing_widget_v1';
-const KEY_PLUGIN_SNAPSHOTS: string = 'mp_plugin_widgets_snapshots_v1';
 const MAIN_FORM = 'MoviePilotWidget';
 const MAIN_CONTENT_ORDER: string[] = ['overview', 'downloads', 'imports', 'subscriptions'];
 
@@ -141,8 +138,8 @@ function deepLinkForMainContent(content: string): string {
 
 /**
  * 鸿蒙原生桌面服务卡片 FormExtensionAbility：
- * 统一管理 `MoviePilotWidget`（主体 4 类卡片）、`MoviePilotNowPlayingWidget`（正在播放）
- * 与 `MoviePilotPluginWidget`（插件预设与声明式自定义布局）的绑定登记、快照投影及卡片内事件交互。
+ * 统一管理 `MoviePilotWidget`（主体 4 类卡片）与 `MoviePilotNowPlayingWidget`（正在播放）
+ * 的绑定登记、快照投影及卡片内事件交互。
  */
 export default class MoviePilotFormAbility extends FormExtensionAbility {
   private refreshSequence: number = 0;
@@ -200,9 +197,7 @@ export default class MoviePilotFormAbility extends FormExtensionAbility {
           formName: strField(rec, 'formName', 'MoviePilotWidget'),
           dimension: strField(rec, 'dimension', '2*4'),
           content: strField(rec, 'content', 'overview'),
-          showMediaNames: boolField(rec, 'showMediaNames', true),
-          pluginIndex: Math.max(0, Math.trunc(numField(rec, 'pluginIndex', 0))),
-          pluginKey: strField(rec, 'pluginKey', '')
+          showMediaNames: boolField(rec, 'showMediaNames', true)
         };
       }
     } catch {
@@ -368,87 +363,6 @@ export default class MoviePilotFormAbility extends FormExtensionAbility {
     return out;
   }
 
-  /** 插件卡片校验外层快照和单项期限，无归属缓存不参与投影。 */
-  private buildPluginCardPayload(
-    pref: preferences.Preferences | null,
-    binding: ActiveFormBindingRecord
-  ): Record<string, Object> {
-    const out: Record<string, Object> = {};
-    out['formId'] = binding.formId;
-    out['dimension'] = binding.dimension;
-    out['hasWidget'] = false;
-    out['totalWidgets'] = 0;
-    out['pluginId'] = '';
-    out['pluginName'] = moviePilotCoreText('MoviePilot 插件');
-    out['widgetKey'] = '';
-    out['title'] = moviePilotCoreText('MoviePilot 插件');
-    out['subtitle'] = moviePilotCoreText('打开 MoviePilot 自动同步已启用插件卡片');
-    out['kind'] = 'metrics';
-    out['accentHex'] = '#317AF7';
-    out['updatedAt'] = '';
-    out['metricsJson'] = '[]';
-    out['itemsJson'] = '[]';
-    out['layoutJson'] = '';
-    const read = readWidgetSnapshot(this.context, pref, KEY_PLUGIN_SNAPSHOTS);
-    out['snapshotState'] = read.state;
-    out['statusText'] = widgetStatusText(read.state);
-
-    if (!pref) { return out; }
-    try {
-      const envelope = read.snapshot;
-      if (envelope) {
-        const parsed = envelope['entries'];
-        const list = (Array.isArray(parsed) ? (parsed as Object[]) : []).filter((raw: Object): boolean => {
-          const item = asRecord(raw);
-          return item !== null && strField(item, 'scope', '') === strField(envelope, 'scope', '') &&
-            numField(item, 'generation', -1) === numField(envelope, 'generation', -2) && numField(item, 'expiresAt', 0) > Date.now();
-        });
-        if (read.state === 'stale') { out['statusText'] = widgetStatusText('stale'); }
-        out['totalWidgets'] = list.length;
-        if (list.length > 0) {
-          let targetIdx = binding.pluginIndex % list.length;
-          if (binding.pluginKey.length > 0) {
-            for (let i = 0; i < list.length; i++) {
-              const candidate = asRecord(list[i]);
-              if (candidate && strField(candidate, 'compositeKey', '') === binding.pluginKey) {
-                targetIdx = i;
-                break;
-              }
-            }
-          }
-          const chosen = asRecord(list[targetIdx]);
-          if (chosen) {
-            out['hasWidget'] = true;
-            out['pluginId'] = strField(chosen, 'pluginId', '');
-            out['pluginName'] = strField(chosen, 'pluginName', '插件');
-            out['widgetKey'] = strField(chosen, 'widgetKey', '');
-            out['title'] = strField(chosen, 'title', strField(chosen, 'pluginName', '插件'));
-            out['subtitle'] = strField(chosen, 'subtitle', '');
-            out['kind'] = strField(chosen, 'kind', 'metrics');
-            out['accentHex'] = strField(chosen, 'accentHex', '#317AF7');
-            out['updatedAt'] = strField(chosen, 'updatedAt', '');
-            out['metricsJson'] = strField(chosen, 'metricsJson', '[]');
-            out['itemsJson'] = strField(chosen, 'itemsJson', '[]');
-
-            const sizeKey = binding.dimension === '2*2' ? 'small' : (binding.dimension === '4*4' ? 'large' : 'medium');
-            let resolvedLayout = strField(chosen, 'layoutJson', '');
-            const layoutsRaw = strField(chosen, 'layoutsJson', '');
-            if (layoutsRaw.length > 2) {
-              const layoutsRec = asRecord(JSON.parse(layoutsRaw) as Object);
-              if (layoutsRec && layoutsRec[sizeKey] !== undefined && layoutsRec[sizeKey] !== null) {
-                resolvedLayout = JSON.stringify(layoutsRec[sizeKey]);
-              }
-            }
-            out['layoutJson'] = resolvedLayout;
-          }
-        }
-      }
-    } catch {
-      // keep default guidance state
-    }
-    return out;
-  }
-
   /** 按登记的卡片类型分派到各自的作用域校验与投影。 */
   private createBindingPayload(
     pref: preferences.Preferences | null,
@@ -456,9 +370,6 @@ export default class MoviePilotFormAbility extends FormExtensionAbility {
   ): Record<string, Object> {
     if (binding.formName === 'MoviePilotNowPlayingWidget') {
       return this.buildNowPlayingPayload(pref, binding);
-    }
-    if (binding.formName === 'MoviePilotPluginWidget') {
-      return this.buildPluginCardPayload(pref, binding);
     }
     return this.buildMainCardPayload(pref, binding);
   }
@@ -479,9 +390,7 @@ export default class MoviePilotFormAbility extends FormExtensionAbility {
       formName: formName,
       dimension: dimension,
       content: existing ? existing.content : 'overview',
-      showMediaNames: existing ? existing.showMediaNames : true,
-      pluginIndex: existing ? existing.pluginIndex : 0,
-      pluginKey: existing ? existing.pluginKey : ''
+      showMediaNames: existing ? existing.showMediaNames : true
     };
     if (formId.length > 0) {
       map[formId] = record;
@@ -500,9 +409,7 @@ export default class MoviePilotFormAbility extends FormExtensionAbility {
       formName: MAIN_FORM,
       dimension: '2*4',
       content: 'overview',
-      showMediaNames: true,
-      pluginIndex: 0,
-      pluginKey: ''
+      showMediaNames: true
     };
     if (map[formId] && record.formName === MAIN_FORM && NativeWidgetBackground.hasGrant(this.context)) {
       const revision = ++this.refreshSequence;
@@ -568,7 +475,7 @@ export default class MoviePilotFormAbility extends FormExtensionAbility {
     }
   }
 
-  /** 处理桌面卡片内直接点击事件（主体四视图循环切换、隐私脱敏开关、插件卡片轮换与乐观播控）。 */
+  /** 处理桌面卡片内直接点击事件（主体四视图循环切换、隐私脱敏开关与乐观播控）。 */
   onFormEvent(formId: string, message: string): void {
     const pref = this.openStore();
     this.registerFormTextResolver(pref);
@@ -607,16 +514,6 @@ export default class MoviePilotFormAbility extends FormExtensionAbility {
         this.onUpdateForm(formId);
         return;
       }
-      const payload = this.createBindingPayload(pref, current);
-      formProvider.updateForm(formId, formBindingData.createFormBindingData(payload)).catch(() => {});
-      return;
-    }
-
-    if (current && actionType === 'cyclePlugin') {
-      current.pluginIndex = current.pluginIndex + 1;
-      current.pluginKey = '';
-      map[formId] = current;
-      this.saveBindingsMap(pref, map);
       const payload = this.createBindingPayload(pref, current);
       formProvider.updateForm(formId, formBindingData.createFormBindingData(payload)).catch(() => {});
       return;

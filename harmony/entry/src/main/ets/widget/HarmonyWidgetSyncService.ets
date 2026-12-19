@@ -22,8 +22,6 @@ interface ActiveFormBinding {
   dimension: string;
   content: string;
   showMediaNames: boolean;
-  pluginIndex: number;
-  pluginKey: string;
 }
 
 /** 卡片读取层返回的作用域快照与用户可见状态。 */
@@ -89,39 +87,6 @@ function parseJson(raw: string): Object | null {
   }
 }
 
-/** 解包经过形状校验的直接、data、list 或 items 数组，不能把有效列表误投影为空。 */
-function unwrapArray(parsed: Object | null): Object[] {
-  if (!parsed) { return []; }
-  if (Array.isArray(parsed)) { return parsed as Object[]; }
-  const rec = asRec(parsed);
-  if (!rec) { return []; }
-  if (Array.isArray(rec['data'])) { return rec['data'] as Object[]; }
-  if (Array.isArray(rec['list'])) { return rec['list'] as Object[]; }
-  if (Array.isArray(rec['items'])) { return rec['items'] as Object[]; }
-  const data = asRec(rec['data']);
-  if (data && Array.isArray(data['list'])) { return data['list'] as Object[]; }
-  if (data && Array.isArray(data['items'])) { return data['items'] as Object[]; }
-  return [];
-}
-
-/** 验证列表响应确实包含数组，保留空列表与请求或格式失败之间的区别。 */
-function hasArrayPayload(parsed: Object | null): boolean {
-  if (Array.isArray(parsed)) { return true; }
-  const rec = asRec(parsed);
-  if (!rec) { return false; }
-  if (Array.isArray(rec['data']) || Array.isArray(rec['list']) || Array.isArray(rec['items'])) { return true; }
-  const data = asRec(rec['data']);
-  return data !== null && (Array.isArray(data['list']) || Array.isArray(data['items']));
-}
-
-/** 解包接口对象信封，保留直接对象响应的兼容路径。 */
-function unwrapObject(parsed: Object | null): Record<string, Object> | null {
-  const rec = asRec(parsed);
-  if (!rec) { return null; }
-  const inner = asRec(rec['data']);
-  return inner ?? rec;
-}
-
 /** 生成当前本地时间，仅用于卡片展示，不作为期限判断依据。 */
 function currentHhMm(): string {
   const now = new Date();
@@ -140,20 +105,9 @@ function makeMainMetric(id: string, title: string, value: string, tone: string =
   return m;
 }
 
-/** 构造插件卡片统一统计字段及强调色。 */
-function makePluginMetric(id: string, label: string, value: string, tone: string = 'default'): Record<string, Object> {
-  const m: Record<string, Object> = {};
-  m['id'] = id;
-  m['label'] = label;
-  m['value'] = value;
-  m['tone'] = tone;
-  return m;
-}
-
 /**
  * 鸿蒙主应用侧桌面服务卡片全量同步服务：
- * - 在主应用启动、回到前台或收到播控指令时，静默拉取主体 4 类快照（`overview`/`downloads`/`imports`/`subscriptions`）
- *   与已启用插件小组件快照（融合运行态缓存与 `/api/v1/plugin/widgets/...` + 旧版仪表盘回退）；
+ * - 在主应用启动、回到前台或收到播控指令时，静默拉取主体 4 类快照（`overview`/`downloads`/`imports`/`subscriptions`）；
  * - 写入 `mp_harmony_secure_store` 并通过 `formProvider.updateForm` 即时刷新全部已放置桌面卡片。
  */
 export class HarmonyWidgetSyncService {
@@ -224,12 +178,7 @@ export class HarmonyWidgetSyncService {
       if (!this.isCurrentWidgetSession(repo, sessionGenerationForSync, sessionToken, sessionServer, sessionUser)) {
         return;
       }
-      const snapshotResults = await Promise.all([
-        this.syncMainSnapshot(repo, scope, sessionGenerationForSync, sessionToken, sessionServer, sessionUser),
-        this.syncPluginSnapshots(repo, pref, scope, sessionGenerationForSync, sessionToken, sessionServer, sessionUser)
-      ]);
-      const mainSnapshot = snapshotResults[0];
-      const pluginSnapshot = snapshotResults[1];
+      const mainSnapshot = await this.syncMainSnapshot(repo, scope, sessionGenerationForSync, sessionToken, sessionServer, sessionUser);
       await this.cleanupFlush;
       if (!this.isCurrentWidgetSession(repo, sessionGenerationForSync, sessionToken, sessionServer, sessionUser)) {
         return;
@@ -238,7 +187,9 @@ export class HarmonyWidgetSyncService {
       pref.putSync(KEY_ACTIVE_WIDGET_SCOPE, scope);
       pref.putSync(KEY_ACTIVE_WIDGET_GENERATION, sessionGenerationForSync);
       pref.putSync(KEY_MAIN_SNAPSHOT, JSON.stringify(mainSnapshot));
-      pref.putSync(KEY_PLUGIN_SNAPSHOTS, JSON.stringify(pluginSnapshot));
+      // 清掉旧版本遗留的插件小组件快照，插件卡片已下线。
+      try { pref.deleteSync(KEY_PLUGIN_SNAPSHOTS); } catch { /* ignore */ }
+      try { pref.deleteSync(KEY_PLUGIN_RUNTIME_MAP); } catch { /* ignore */ }
       pref.deleteSync(KEY_WIDGET_READ_BLOCK);
       await pref.flush();
       if (!this.isCurrentWidgetSession(repo, sessionGenerationForSync, sessionToken, sessionServer, sessionUser)) { return; }
@@ -289,12 +240,6 @@ export class HarmonyWidgetSyncService {
           pref.putSync(key, JSON.stringify(obj));
         }
       }
-      const pluginRaw = String(pref.getSync(KEY_PLUGIN_SNAPSHOTS, '') ?? '');
-      const pluginObj = asRec(parseJson(pluginRaw));
-      if (pluginObj && strVal(pluginObj, 'scope', '') === expectedScope) {
-        pluginObj['state'] = 'stale';
-        pref.putSync(KEY_PLUGIN_SNAPSHOTS, JSON.stringify(pluginObj));
-      }
       await pref.flush();
     } catch {
       // 保留旧数据，卡片读取层仍会按作用域和期限拒绝无效内容。
@@ -343,7 +288,6 @@ export class HarmonyWidgetSyncService {
       if (!mapObj) { return; }
       const mainRaw = String(pref.getSync(KEY_MAIN_SNAPSHOT, '') ?? '');
       const npRaw = String(pref.getSync(KEY_NOW_PLAYING, '') ?? '');
-      const pluginRaw = String(pref.getSync(KEY_PLUGIN_SNAPSHOTS, '') ?? '');
       const activeScope = String(pref.getSync(KEY_ACTIVE_WIDGET_SCOPE, '') ?? '');
       const activeGeneration = Number(pref.getSync(KEY_ACTIVE_WIDGET_GENERATION, -1));
       const readStatus = this.widgetReadStatus(context, pref, activeScope, activeGeneration);
@@ -358,18 +302,16 @@ export class HarmonyWidgetSyncService {
           formName: strVal(rec, 'formName', 'MoviePilotWidget'),
           dimension: strVal(rec, 'dimension', '2*4'),
           content: strVal(rec, 'content', 'overview'),
-          showMediaNames: boolVal(rec, 'showMediaNames', true),
-          pluginIndex: Math.max(0, Math.trunc(numVal(rec, 'pluginIndex', 0))),
-          pluginKey: strVal(rec, 'pluginKey', '')
+          showMediaNames: boolVal(rec, 'showMediaNames', true)
         };
-        let payload = this.buildPayloadForBinding(binding, mainRaw, npRaw, pluginRaw,
+        let payload = this.buildPayloadForBinding(binding, mainRaw, npRaw,
           activeScope, activeGeneration, readStatus);
         // 推送前复核撤销与期限，跳过已有更新版本的过期投影。
         if (readStatus !== 'logged_out') {
           const latestStatus = this.widgetReadStatus(context, pref, activeScope, activeGeneration);
           if (readStatus === 'expired' && latestStatus === 'allowed') { continue; }
           if (latestStatus !== readStatus) {
-            payload = this.buildPayloadForBinding(binding, '', '', '', '', -1, latestStatus);
+            payload = this.buildPayloadForBinding(binding, '', '', '', -1, latestStatus);
           }
         }
         formProvider.updateForm(fid, formBindingData.createFormBindingData(payload)).catch(() => {});
@@ -570,71 +512,11 @@ export class HarmonyWidgetSyncService {
     return fullSnap;
   }
 
-  /** 插件小组件已下线：不再请求后端插件目录，只写空信封清掉旧快照。 */
-  private async syncPluginSnapshots(
-    repo: MoviePilotRepository,
-    pref: preferences.Preferences,
-    scope: string,
-    generation: number,
-    token: string,
-    server: string,
-    user: string
-  ): Promise<Record<string, Object>> {
-    const syncEnvelope = nativeWidgetSessionEnvelope(scope, generation, Date.now(), token);
-    const envelope: Record<string, Object> = {};
-    envelope['scope'] = scope;
-    envelope['state'] = 'ready';
-    envelope['generation'] = syncEnvelope.generation;
-    envelope['generatedAt'] = syncEnvelope.generatedAt;
-    envelope['expiresAt'] = syncEnvelope.expiresAt;
-    envelope['entries'] = [];
-    return envelope;
-  }
-
-  /** 统一插件卡片展示字段并保留生产者原有时间和期限，避免刷新时替旧缓存续命。 */
-  private normalizePluginSnapshotEntry(
-    compositeKey: string,
-    raw: Record<string, Object>,
-    fallbackTime: string,
-    scope: string,
-    generation: number,
-    fallbackExpiry: number
-  ): Record<string, Object> | null {
-    const pid = strVal(raw, 'pluginId', strVal(raw, 'plugin_id', ''));
-    if (pid.length === 0) { return null; }
-    const pname = strVal(raw, 'pluginName', strVal(raw, 'plugin_name', pid));
-    const wkey = strVal(raw, 'widgetKey', strVal(raw, 'key', ''));
-    const entry: Record<string, Object> = {};
-    entry['compositeKey'] = compositeKey;
-    entry['pluginId'] = pid;
-    entry['pluginName'] = pname;
-    entry['widgetKey'] = wkey;
-    entry['title'] = strVal(raw, 'title', pname);
-    entry['subtitle'] = strVal(raw, 'subtitle', strVal(raw, 'message', ''));
-    entry['kind'] = strVal(raw, 'kind', 'metrics');
-    entry['accentHex'] = strVal(raw, 'accentHex', strVal(raw, 'accent_hex', '#317AF7'));
-    const rawUpdatedAt = raw['updatedAt'];
-    entry['updatedAt'] = typeof rawUpdatedAt === 'number'
-      ? new Date(Number(rawUpdatedAt) * (Number(rawUpdatedAt) < 1000000000000 ? 1000 : 1)).toLocaleTimeString(AppStorage.get<string>('mp_locale') ?? 'zh-CN', { hour: '2-digit', minute: '2-digit' })
-      : strVal(raw, 'updatedAt', fallbackTime);
-    entry['scope'] = strVal(raw, 'scope', scope);
-    entry['generation'] = numVal(raw, 'generation', generation);
-    entry['state'] = strVal(raw, 'state', 'ready');
-    entry['generatedAt'] = numVal(raw, 'generatedAt', Date.now());
-    entry['expiresAt'] = numVal(raw, 'expiresAt', fallbackExpiry);
-    entry['metricsJson'] = Array.isArray(raw['metrics']) ? JSON.stringify(raw['metrics']) : '[]';
-    entry['itemsJson'] = Array.isArray(raw['items']) ? JSON.stringify(raw['items']) : '[]';
-    entry['layoutJson'] = raw['layout'] && typeof raw['layout'] === 'object' ? JSON.stringify(raw['layout']) : '';
-    entry['layoutsJson'] = raw['layouts'] && typeof raw['layouts'] === 'object' ? JSON.stringify(raw['layouts']) : '';
-    return entry;
-  }
-
-  /** 按绑定布局投影经过作用域、认证代次和期限校验的三类卡片数据。 */
+  /** 按绑定布局投影经过作用域、认证代次和期限校验的主体与正在播放卡片数据。 */
   private buildPayloadForBinding(
     binding: ActiveFormBinding,
     mainRaw: string,
     npRaw: string,
-    pluginRaw: string,
     activeScope: string,
     activeGeneration: number,
     readStatus: NativeWidgetReadStatus
@@ -679,62 +561,6 @@ export class HarmonyWidgetSyncService {
         out['canPrevious'] = boolVal(snap, 'canPrevious', boolVal(snap, 'can_prev', true));
         out['durationMs'] = Math.max(0, Math.trunc(numVal(snap, 'durationMs', numVal(snap, 'duration_ms', 0))));
         out['positionMs'] = Math.max(0, Math.trunc(numVal(snap, 'positionMs', numVal(snap, 'position_ms', 0))));
-      }
-      return out;
-    }
-
-    if (binding.formName === 'MoviePilotPluginWidget') {
-      const out: Record<string, Object> = {
-        'formId': binding.formId,
-        'dimension': binding.dimension,
-        'hasWidget': false,
-        'totalWidgets': 0,
-        'pluginId': '',
-        'pluginName': moviePilotCoreText('MoviePilot 插件'),
-        'widgetKey': '',
-        'title': moviePilotCoreText('MoviePilot 插件'),
-        'subtitle': moviePilotCoreText('打开 MoviePilot 自动同步已启用插件卡片'),
-        'kind': 'metrics',
-        'accentHex': '#317AF7',
-        'updatedAt': '',
-        'metricsJson': '[]',
-        'itemsJson': '[]',
-        'layoutJson': ''
-      };
-      const read = this.readWidgetSnapshot(pluginRaw, activeScope, activeGeneration, readStatus);
-      out['snapshotState'] = read.state;
-      out['statusText'] = this.widgetStatusText(read.state);
-      const snapshotEntries = read.snapshot && Array.isArray(read.snapshot['entries'])
-        ? read.snapshot['entries'] as Object[] : [];
-      const list = snapshotEntries.filter((raw: Object): boolean => {
-        const item = asRec(raw);
-        return item !== null && strVal(item, 'scope', '') === activeScope &&
-          numVal(item, 'generation', -1) === activeGeneration &&
-          numVal(item, 'expiresAt', 0) > Date.now();
-      });
-      out['totalWidgets'] = list.length;
-      if (list.length > 0) {
-        const chosen = asRec(list[binding.pluginIndex % list.length]);
-        if (chosen) {
-          out['hasWidget'] = true;
-          out['pluginId'] = strVal(chosen, 'pluginId', '');
-          out['pluginName'] = strVal(chosen, 'pluginName', '插件');
-          out['widgetKey'] = strVal(chosen, 'widgetKey', '');
-          out['title'] = strVal(chosen, 'title', '插件');
-          out['subtitle'] = strVal(chosen, 'subtitle', '');
-          out['kind'] = strVal(chosen, 'kind', 'metrics');
-          out['accentHex'] = strVal(chosen, 'accentHex', '#317AF7');
-          out['updatedAt'] = strVal(chosen, 'updatedAt', '');
-          out['metricsJson'] = strVal(chosen, 'metricsJson', '[]');
-          out['itemsJson'] = strVal(chosen, 'itemsJson', '[]');
-          const sizeKey = binding.dimension === '2*2' ? 'small' : (binding.dimension === '4*4' ? 'large' : 'medium');
-          let layoutJson = strVal(chosen, 'layoutJson', '');
-          const layoutsRec = asRec(parseJson(strVal(chosen, 'layoutsJson', '')));
-          if (layoutsRec && layoutsRec[sizeKey] !== undefined && layoutsRec[sizeKey] !== null) {
-            layoutJson = JSON.stringify(layoutsRec[sizeKey]);
-          }
-          out['layoutJson'] = layoutJson;
-        }
       }
       return out;
     }
