@@ -796,7 +796,7 @@ struct Index {
 
   /** 仅远程播放按偏好弹出移动网络确认，本机媒体流直接起播。 */
   private playMedia(req: HarmonyPlaybackRequest): void {
-    const isRemoteHttp = !req.localStreamToken && (req.fdPath ?? '').trim().length === 0 && /^https?:\/\//i.test(req.url.trim());
+    const isRemoteHttp = (req.fdPath ?? '').trim().length === 0 && /^https?:\/\//i.test(req.url.trim());
     if (isRemoteHttp && PlaybackPreferencesStore.getCellularWarn() && this.isOnCellularNetwork()) {
       try {
         this.getUIContext().showAlertDialog({

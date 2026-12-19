@@ -29,6 +29,10 @@ targets:
       - path: MoviePilot
         excludes:
           - Resources/Info.plist
+          # Plugin shell assets stay on disk but out of the IPA; without
+          # this exclude an XcodeGen regeneration would bundle the whole
+          # 1.4 MiB folder again (pbxproj alone does not carry it).
+          - Resources/PluginShell
           - NativeV2/Pages/NativeWorkflowsPage.swift
           - NativeV2/Pages/NativeWorkflowCanvasPage.swift
           - NativeV2/Pages/NativeDownloadsPage.swift
@@ -36,6 +40,8 @@ targets:
           - NativeV2/Pages/NativeSystemModulesPage.swift
           - NativeV2/Pages/NativeResourceSearchPage.swift
           - NativeV2/Pages/NativeBluRaySheet.swift
+          - Playback/LocalBluRayDirectory.swift
+          - Playback/NativeBluRayDisc.swift
           - NativeV2/Pages/NativeSubscribeCommunityPage.swift
           - NativeV2/Pages/NativeTransferHistoryPage.swift
           - NativeV2/Pages/NativeSitesPage.swift
@@ -129,6 +135,7 @@ targets:
     sources:
       - path: MoviePilotNativeCapabilityTests
         excludes:
+          - NativeBluRayPlaybackTests.swift
           - PluginHTMLFileDriverTests.swift
           - PluginHTMLFileInputTests.swift
           - PluginHTMLFilePoolTests.swift

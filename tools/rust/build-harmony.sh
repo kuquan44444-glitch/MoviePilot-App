@@ -44,8 +44,6 @@ export PATH="$OHOS_NDK_HOME/build-tools/cmake/bin:$PATH"
 cd "$WORKSPACE_DIR"
 for target in $OHOS_TARGETS; do
     rustup target add "$target" >/dev/null 2>&1 || true
-    MOVIEPILOT_BLURAY_LIB_DIR="$(bash "$ROOT/tools/rust/build-bluray-ohos.sh" "$target")"
-    export MOVIEPILOT_BLURAY_LIB_DIR
     case "$target" in
       aarch64-unknown-linux-ohos)
         CLANG="$LLVM_BIN/aarch64-unknown-linux-ohos-clang"

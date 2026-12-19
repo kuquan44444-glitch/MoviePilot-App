@@ -105,7 +105,6 @@ export class NativeHuksStore {
   private static readonly KEY_ACTIVE_SESSION: string = 'mp_active_session_v2';
   private static readonly KEY_SAVED_SERVERS: string = 'mp_saved_servers_v2';
   private static readonly KEY_APPEARANCE_JSON: string = 'mp_appearance_snapshot_v2';
-  private static readonly KEY_DEVICE_SMB: string = 'mp_device_smb_v1';
   private static readonly AAD_BYTES: Uint8Array = utf8Encode('MoviePilotHarmonyV3');
 
   private static instance: NativeHuksStore | null = null;
@@ -119,7 +118,6 @@ export class NativeHuksStore {
   private authSaveChain: Promise<void> = Promise.resolve();
   private authStorageFailed: boolean = false;
   private appearanceSaveChain: Promise<void> = Promise.resolve();
-  private deviceSmbSaveChain: Promise<void> = Promise.resolve();
 
   /** 获取全局共享安全存储单例。 */
   static shared(): NativeHuksStore {
@@ -649,40 +647,6 @@ export class NativeHuksStore {
   async openWidgetGrant(value: string): Promise<string> {
     if (!value.startsWith('huks1:')) { return ''; }
     return this.decryptSecret(value);
-  }
-
-  /** 在同一队列内读取 HUKS 记录及提交修改，避免半模态切换时覆盖其他来源。 */
-  updateDeviceSmbSources(update?: (current: string) => string): Promise<string> {
-    const result = this.deviceSmbSaveChain.then(async (): Promise<string> => {
-      const pref = this.pref;
-      if (!pref) { throw new Error(moviePilotCoreText('设备共享安全存储不可用')); }
-      const key = NativeHuksStore.KEY_DEVICE_SMB;
-      const saved = await pref.get(key, '');
-      if (typeof saved !== 'string' || (saved.length > 0 && !saved.startsWith('huks1:'))) {
-        throw new Error(moviePilotCoreText('设备共享记录无效'));
-      }
-      const current = saved ? await this.decryptSecret(saved) : '[]';
-      if (!current) { throw new Error(moviePilotCoreText('无法读取设备共享')); }
-      if (!update) { return current; }
-      const next = update(current);
-      if (next === current) { return current; }
-      await this.ensureHuksKey();
-      const sealed = await this.encryptSecret(next, false);
-      if (!sealed) { throw new Error(moviePilotCoreText('设备共享安全存储不可用')); }
-      try {
-        await pref.put(key, sealed);
-        await pref.flush();
-      } catch {
-        try {
-          await pref.put(key, saved);
-          await pref.flush();
-        } catch { /* 下一次读取仍需通过 HUKS 解密。 */ }
-        throw new Error(moviePilotCoreText('无法保存设备共享'));
-      }
-      return next;
-    });
-    this.deviceSmbSaveChain = result.then((): void => {}, (): void => {});
-    return result;
   }
 
   /** 保存历史连接服务列表。 */

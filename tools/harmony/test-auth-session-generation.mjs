@@ -128,38 +128,26 @@ function aesGcmKeystore() {
   return { huks, cryptoFramework, calls }
 }
 
-test('HUKS 首次初始化合并并发写入，重启后可读取同一密钥保存的 SMB 和卡片授权', async () => {
+test('HUKS 首次初始化合并并发写入，重启后可读取同一密钥保存的卡片授权', async () => {
   const security = aesGcmKeystore()
   const { store, disk, context } = await storageHarness({ ...security, deferInitialization: true })
   const [, grant] = await Promise.all([
     store.init(context),
     store.sealWidgetGrant('synthetic-widget-grant'),
   ])
-  const saved = '[{"id":"fixture","password":"合成凭据"}]'
-  assert.equal(await store.updateDeviceSmbSources(() => saved), saved)
-  const envelope = disk.get('mp_device_smb_v1')
-  assert.match(envelope, /^huks1:[\da-f]{24}:[\da-f]+$/)
-  assert.equal(envelope.includes(Buffer.from('合成凭据').toString('hex')), false)
-
   const { store: restarted } = await storageHarness({ ...security, disk })
-  assert.equal(await restarted.updateDeviceSmbSources(), saved)
   assert.equal(await restarted.openWidgetGrant(grant), 'synthetic-widget-grant')
   assert.equal(security.calls.generated, 1)
 })
 
-test('密钥查询异常时保留已存储的 SMB 及卡片密文，拒绝用明文替代', async () => {
+test('密钥查询异常时保留已存储的卡片密文，拒绝用明文替代', async () => {
   const security = aesGcmKeystore()
   const { store, disk } = await storageHarness(security)
-  const saved = '[{"id":"original"}]'
-  await store.updateDeviceSmbSources(() => saved)
   const grant = await store.sealWidgetGrant('original-grant')
-  const before = disk.get('mp_device_smb_v1')
   security.huks.hasKeyItem = async () => { throw Object.assign(new Error('temporary error'), { code: 12000005 }) }
 
-  await assert.rejects(store.updateDeviceSmbSources(() => '[]'), /安全存储不可用/)
-  assert.equal(disk.get('mp_device_smb_v1'), before)
+  await assert.rejects(store.sealWidgetGrant('replacement-grant'), /安全存储不可用/)
   assert.equal(await store.openWidgetGrant(grant), 'original-grant')
-  assert.equal(await store.updateDeviceSmbSources(), saved)
   assert.equal(security.calls.generated, 1)
 })
 

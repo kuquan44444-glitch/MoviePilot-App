@@ -26,7 +26,6 @@ import {
   HARMONY_SPEED_VALUES,
   DEFAULT_AUDIO_SPEED_INDEX,
   buildPlaybackResumeKey,
-  closeLocalPlaybackStream,
   hasNonEmptyHeaders
 } from './MediaPlayerModels';
 import {
@@ -450,9 +449,7 @@ export class HarmonyAudioSession {
       this.dispatchAudioSync('stop', true);
     }
     await this.releasePlayerOnly();
-    if (previous?.localStreamToken !== req.localStreamToken) { closeLocalPlaybackStream(previous); }
     if (gen !== this.loadGeneration) {
-      if (this.activeReq?.localStreamToken !== req.localStreamToken) { closeLocalPlaybackStream(req); }
       return;
     }
     this.releaseArtworkPixelMap();
@@ -466,7 +463,6 @@ export class HarmonyAudioSession {
 
     const enrichedReq: HarmonyPlaybackRequest = {
       url: req.url,
-      localStreamToken: req.localStreamToken,
       fdPath: req.fdPath,
       cleanupTempOnClose: req.cleanupTempOnClose,
       headers: req.headers,
@@ -1512,7 +1508,6 @@ export class HarmonyAudioSession {
   stopAndRelease(): void {
     this.loadGeneration++;
     this.dispatchAudioSync('stop', true);
-    const stopped = this.activeReq;
     this.playing = false;
     this.buffering = false;
     this.activeSourceKey = '';
@@ -1525,7 +1520,7 @@ export class HarmonyAudioSession {
     this.lyricCues = [];
     this.plainLyricsLines = [];
     this.currentLyricIdx = -1;
-    this.releasePlayerOnly().finally(() => { closeLocalPlaybackStream(stopped); });
+    this.releasePlayerOnly().catch(() => {});
     this.releaseArtworkPixelMap();
     this.stopBackgroundPlaybackIfNeeded();
     const sess = this.session;

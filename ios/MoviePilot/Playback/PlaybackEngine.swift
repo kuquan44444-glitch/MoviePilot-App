@@ -18,12 +18,10 @@ struct EngineTrack: Equatable, Sendable, Identifiable {
   let isSelected: Bool
 }
 
-/// 已校验的播放地址、来源认证与可选的本地蓝光标题。
+/// 已校验的播放地址与来源认证。
 struct EngineMediaSource: Sendable {
   let url: URL
   var headers: [String: String] = [:]
-  var bluRayPlaylistID: UInt32?
-  var bluRayDurationMs: Int?
 }
 
 /// App 两种构建共用的播放偏好。

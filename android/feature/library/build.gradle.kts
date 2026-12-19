@@ -16,6 +16,18 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
+    sourceSets {
+        getByName("main") {
+            // 文件管理/手动整理/传输历史界面与本机 SMB 管理弹窗无任何导航入口
+            // （AppShell 仅使用 LocalSmbRuntime/LocalBlurayResolver 走发现页原盘菜单），
+            // 源码保留但不进入 APK；运行时 SMB/原盘播放仍由 LocalSmbRuntime 提供。
+            java.exclude(
+                "**/LibraryScreens.kt",
+                "**/LocalSmbUi.kt",
+                "**/LocalStorageHttpServer.kt",
+            )
+        }
+    }
 }
 
 dependencies {

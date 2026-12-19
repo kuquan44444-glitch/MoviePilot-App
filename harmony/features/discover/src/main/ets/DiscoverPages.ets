@@ -1584,8 +1584,12 @@ export struct HarmonyDiscoverPage {
         const off = this.scroller.currentOffset();
         const rawY = off ? off.yOffset : 0;
         const clamped = Math.min(480, Math.max(0, rawY));
+        // scrollOffsetY is @State on the whole page, so every update
+        // re-renders Discover; it only drives the hero scale and the
+        // top veil, so quantize to 12vp steps (same as iOS Home)
+        // instead of re-rendering every 2vp of scroll.
         if (
-          Math.abs(clamped - this.scrollOffsetY) >= 2
+          Math.abs(clamped - this.scrollOffsetY) >= 12
           || (clamped === 0 && this.scrollOffsetY !== 0)
           || (clamped === 480 && this.scrollOffsetY !== 480)
         ) {

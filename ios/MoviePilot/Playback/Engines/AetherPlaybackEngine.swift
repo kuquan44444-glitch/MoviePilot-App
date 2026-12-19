@@ -17,7 +17,6 @@ final class AetherPlaybackEngine {
   private var proxy: LoopbackAuthProxy?
   private var pendingSubtitle: URL?
   private var externalSubtitleIDs: [URL: Int] = [:]
-  private var discDurationMs: Int?
   private var aspectFill = false
   private var hasFailed = false
   private var currentRate: Float = 1
@@ -49,16 +48,9 @@ final class AetherPlaybackEngine {
     #endif
   }
   var currentTimeMs: Int { Self.milliseconds(player.currentTime) }
-  var durationMs: Int { discDurationMs ?? Self.milliseconds(player.duration) }
+  var durationMs: Int { Self.milliseconds(player.duration) }
   var maxRate: Float { player.maxSupportedRate }
   var hasRenderedFrame: Bool { player.hasFirstFrameReadyForDisplay }
-
-  /// 目录原盘的其他标题在实际载入时才取得章节。
-  var discChapters: [PlaybackChapter] {
-    player.discChapters.map {
-      PlaybackChapter(startMs: Self.milliseconds($0.startSeconds), title: $0.name, imageUrl: nil)
-    }
-  }
 
   var rate: Float {
     get { currentRate }
@@ -112,7 +104,6 @@ final class AetherPlaybackEngine {
   ) {
     wantsPlayback = autoPlay
     pendingSubtitle = subtitle
-    discDurationMs = source.bluRayDurationMs
     currentRate = rate
     setAspectFill(aspectFill)
     loadTask = Task { [weak self] in
@@ -138,24 +129,8 @@ final class AetherPlaybackEngine {
           ]
         }
         let start = startPositionMs > 0 ? Double(startPositionMs) / 1_000 : nil
-        let title = source.bluRayPlaylistID.map(Int.init)
-        #if !AETHER_ENGINE_LEGACY
-          if title != nil, url.isFileURL,
-            (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true
-          {
-            let directory = try await Task.detached { try LocalBluRayDirectory(url) }.value
-            try Task.checkCancellation()
-            try await self.player.load(
-              source: .custom(directory), startPosition: start, options: options, discTitleID: title
-            )
-          } else {
-            try await self.player.load(
-              url: url, startPosition: start, options: options, discTitleID: title)
-          }
-        #else
-          try await self.player.load(
-            url: url, startPosition: start, options: options, discTitleID: title)
-        #endif
+        try await self.player.load(
+          url: url, startPosition: start, options: options, discTitleID: nil)
         try Task.checkCancellation()
         if let initialSubtitle,
           let track = self.player.subtitleTracks.first(where: \.isExternal)

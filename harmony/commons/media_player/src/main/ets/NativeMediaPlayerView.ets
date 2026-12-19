@@ -44,7 +44,6 @@ import {
   formatMediaDurationMs,
   formatSignedDeltaSec,
   buildPlaybackResumeKey,
-  closeLocalPlaybackStream,
   isChineseLanguageTrack,
   mapExternalSubtitlesToOptions
 } from './MediaPlayerModels';
@@ -662,7 +661,6 @@ export struct NativeMediaPlayerView {
       this.stopEncoding();
       this.pipController.destroy().catch(() => {});
       this.releaseVideoPlayerResources();
-      closeLocalPlaybackStream(this.request);
     }
   }
 
@@ -994,18 +992,6 @@ export struct NativeMediaPlayerView {
     this.initVideoPlayer(this.activeVideoReq, carryMs, normalized, this.isPlaying, true).catch(() => {});
   }
 
-  /** 光盘硬解时钟已推进但未输出首帧时，沿用当前光盘流并在同一位置切至软解。 */
-  private retryBluRayUsingSoftwareDecode(req: HarmonyPlaybackRequest, startMs: number, positionMs: number): boolean {
-    const duration = req.bluRayDurationMs;
-    if (duration === undefined || positionMs - startMs < 1600 || positionMs >= duration - 500 ||
-      this.enhancedPlayer.hasRenderedVideo()) {
-      return false;
-    }
-    this.suppressStopForEngineSwitch = true;
-    this.initVideoPlayer(req, positionMs, 'enhanced', true, true, true).catch(() => {});
-    return true;
-  }
-
   /** 标记失败直连并按清单顺序选择后续路线。 */
   private tryFallbackVideoRoute(req: HarmonyPlaybackRequest): boolean {
     const curKind = (req.activeRouteKind ?? '').trim();
@@ -1077,7 +1063,6 @@ export struct NativeMediaPlayerView {
     if (engineOverride === 'native' || engineOverride === 'enhanced') {
       return engineOverride;
     }
-    if (req.bluRayDurationMs !== undefined) { return 'enhanced'; }
     const hasAssOrPgs = (req.subtitles ?? []).some((s: HarmonySubtitleOption) => {
       const probe = `${s.format ?? ''} ${s.url ?? ''}`.toLowerCase();
       return probe.includes('ass') || probe.includes('ssa') || probe.includes('pgs') || probe.includes('sup');
@@ -1145,7 +1130,7 @@ export struct NativeMediaPlayerView {
     const carriedStartMs = startPosOverrideMs !== undefined ? Math.max(0, startPosOverrideMs) : 0;
     this.positionMs = carriedStartMs;
     if (!isHotSwitch) {
-      this.durationMs = req.bluRayDurationMs ?? 0;
+      this.durationMs = 0;
       this.progress = 0;
       this.activeSubtitleText = '';
       this.externalSubCues = [];
@@ -1191,7 +1176,7 @@ export struct NativeMediaPlayerView {
           this.videoReadyForControls = true;
           this.isBuffering = false;
           this.isPlaying = autoPlay;
-          if (durMs > 0 && req.bluRayDurationMs === undefined) {
+          if (durMs > 0) {
             this.durationMs = durMs;
           }
           if (!isHotSwitch && effectiveStartMs > 30000) {
@@ -1217,13 +1202,9 @@ export struct NativeMediaPlayerView {
         },
         onProgress: (posMs: number, durMs: number, playing: boolean) => {
           if (gen !== this.videoLoadGeneration) { return; }
-          if (playing && !cfg.forceSoftwareDecode && !this.isDraggingSlider &&
-            this.panMode !== 'scrub' && this.retryBluRayUsingSoftwareDecode(req, effectiveStartMs, posMs)) {
-            return;
-          }
           this.isPlaying = playing;
           if (playing) { this.schedulePlaybackSplash(); }
-          if (durMs > 0 && req.bluRayDurationMs === undefined) {
+          if (durMs > 0) {
             this.durationMs = durMs;
           }
           if (!this.isDraggingSlider && this.panMode !== 'scrub') {
@@ -1332,7 +1313,7 @@ export struct NativeMediaPlayerView {
 
       player.on('durationUpdate', (dur: number) => {
         if (gen !== this.videoLoadGeneration) { return; }
-        this.durationMs = req.bluRayDurationMs ?? Math.max(0, dur);
+        this.durationMs = Math.max(0, dur);
       });
 
       player.on('bufferingUpdate', (infoType: media.BufferingInfoType, _val: number) => {
@@ -1595,7 +1576,6 @@ export struct NativeMediaPlayerView {
             this.stopEncoding();
             this.pipController.destroy().catch(() => {});
             this.releaseVideoPlayerResources();
-            closeLocalPlaybackStream(this.request);
           }
         }
       }

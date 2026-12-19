@@ -20,6 +20,36 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
+    // Slimmed movie/TV/music app: the plugin market/management UI was
+    // removed, so its sheets and helpers (only referenced by each other)
+    // stay on disk for reference but out of the compiled package. Their
+    // unit tests are excluded with them; restore both lists together if
+    // the plugin UI ever returns.
+    sourceSets {
+        getByName("main") {
+            java.exclude(
+                "**/PluginAdvancedSheets.kt",
+                "**/PluginAuthorAvatar.kt",
+                "**/PluginCenterReadState.kt",
+                "**/PluginDetailRefreshState.kt",
+                "**/PluginManagement.kt",
+                "**/PluginManagementSheets.kt",
+                "**/PluginMarketFacets.kt",
+                "**/InstalledPluginOrder.kt",
+            )
+        }
+        getByName("test") {
+            java.exclude(
+                "**/PluginAdvancedSheetsTest.kt",
+                "**/PluginAuthorAvatarTest.kt",
+                "**/PluginCenterReadStateTest.kt",
+                "**/PluginDetailRefreshStateTest.kt",
+                "**/PluginManagementTest.kt",
+                "**/PluginMarketFacetsTest.kt",
+                "**/InstalledPluginOrderTest.kt",
+            )
+        }
+    }
 }
 
 dependencies {

@@ -991,7 +991,6 @@ dependencies = [
  "mp-core-api",
  "mp-core-model",
  "mp-core-session",
- "mp-device-smb",
  "napi-derive-ohos",
  "napi-ohos",
  "serde",

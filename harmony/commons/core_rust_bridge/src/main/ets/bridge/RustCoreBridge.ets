@@ -8,10 +8,6 @@ import { moviePilotCoreText } from '../api/CoreText';
  */
 export interface NativeCoreModule {
   coreVersion(): string;
-  /** 在原生后台执行设备共享操作。 */
-  deviceSmbJson?(inputJson: string): Promise<string>;
-  /** 扫描或播放系统选择器打开的蓝光资源。 */
-  localBluRayJson?(fd: number, isDirectory: boolean, playlist?: number): Promise<string>;
   normalizeServerAddress(raw: string): string;
   serverAddressContains?(baseUrl: string, candidateUrl: string): boolean;
   buildV3EndpointUrl?(baseUrl: string, segments: string[], queryJson: string, trailingSlash: boolean): string;
@@ -317,22 +313,6 @@ export interface ParsedStrmStream {
 /** 鸿蒙 Rust 共享业务内核统一入口（优先直接调用原生 .so NAPI）。 */
 export class RustCoreBridge {
   private static nativeLib: NativeCoreModule | null = nativeCore as NativeCoreModule;
-
-  /** 设备端 SMB 不使用服务端传输；本地库缺失时回报设备能力不可用。 */
-  static async deviceSmbJson(inputJson: string): Promise<string> {
-    const lib = RustCoreBridge.nativeLib;
-    if (!lib || !lib.deviceSmbJson) { return '{"status":"failed","code":"unavailable"}'; }
-    try { return await lib.deviceSmbJson(inputJson); }
-    catch { return '{"status":"failed","code":"unavailable"}'; }
-  }
-
-  /** 解析光盘结构，或为已选择的播放列表打开独立的本机媒体流。 */
-  static async localBluRayJson(fd: number, isDirectory: boolean, playlist?: number): Promise<string> {
-    const lib = RustCoreBridge.nativeLib;
-    if (!lib || !lib.localBluRayJson) { return '{"status":"failed","code":"unavailable"}'; }
-    try { return await lib.localBluRayJson(fd, isDirectory, playlist); }
-    catch { return '{"status":"failed","code":"unavailable"}'; }
-  }
 
   static bindNativeModule(mod: NativeCoreModule): void {
     RustCoreBridge.nativeLib = mod;

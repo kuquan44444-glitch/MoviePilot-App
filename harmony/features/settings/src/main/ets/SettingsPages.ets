@@ -14,15 +14,7 @@ import {
 } from './StorageManagementHelper';
 import { orderedChannelConnections } from './ChannelSettingsHelper';
 import {
-  PluginMarketFacetOption,
-  PluginMarketFacetSelection,
-  PluginMarketFacetSnapshot,
-  filterPluginMarketItems,
-  parseHarmonyPluginLabels as parseHarmonyPluginFacetLabels,
-  pluginMarketFacetSelectionCount,
-  pluginMarketFacetSnapshot,
-  pluginMarketRepositoryKey,
-  prunePluginMarketFacetSelection
+  parseHarmonyPluginLabels as parseHarmonyPluginFacetLabels
 } from './PluginMarketFacets';
 import { common, Want } from '@kit.AbilityKit';
 import {
@@ -31,7 +23,6 @@ import {
 import { preferences } from '@kit.ArkData';
 import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { util } from '@kit.ArkTS';
-import { mergeInstalledPluginOrder, replaceInstalledPluginSlots } from './InstalledPluginOrder';
 import { pasteboard } from '@kit.BasicServicesKit';
 import { image } from '@kit.ImageKit';
 import {

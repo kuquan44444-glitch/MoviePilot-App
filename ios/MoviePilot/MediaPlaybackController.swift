@@ -134,8 +134,6 @@ struct MediaPlaybackManifest: Decodable, Sendable {
   var fallbackRoutes: [PlaybackRouteCandidate]
   /// 可选原始文件名提示（如 `track.flac`），用于在无后缀 `/mediaserver/stream?itemid=file.xxx` URL 下精准选核。
   var fileNameHint: String?
-  /// 只由本机蓝光选择入口赋值，服务端响应不能请求光盘设备。
-  var bluRayPlaylistID: UInt32?
 
   private enum CodingKeys: String, CodingKey {
     case itemId
@@ -197,8 +195,7 @@ struct MediaPlaybackManifest: Decodable, Sendable {
     playbackRoutes: [PlaybackRouteCandidate] = [],
     resolvedTarget: PreparedPlaybackTarget? = nil,
     fallbackRoutes: [PlaybackRouteCandidate] = [],
-    fileNameHint: String? = nil,
-    bluRayPlaylistID: UInt32? = nil
+    fileNameHint: String? = nil
   ) {
     self.itemId = itemId
     self.server = server
@@ -230,7 +227,6 @@ struct MediaPlaybackManifest: Decodable, Sendable {
     self.resolvedTarget = resolvedTarget
     self.fallbackRoutes = fallbackRoutes
     self.fileNameHint = fileNameHint
-    self.bluRayPlaylistID = bluRayPlaylistID
   }
 
   /// 解码兼容旧服务端的播放清单。
@@ -1142,9 +1138,7 @@ final class MediaPlaybackClient {
     manifest: MediaPlaybackManifest? = nil
   ) throws -> EngineMediaSource {
     if url.isFileURL {
-      return EngineMediaSource(
-        url: url, bluRayPlaylistID: manifest?.bluRayPlaylistID,
-        bluRayDurationMs: manifest?.bluRayPlaylistID == nil ? nil : manifest?.durationMs)
+      return EngineMediaSource(url: url)
     }
     guard ["http", "https"].contains(url.scheme?.lowercased() ?? "") else {
       throw MediaPlaybackError.unavailable
@@ -3182,8 +3176,7 @@ final class MediaPlaybackViewController: UIViewController, UIGestureRecognizerDe
   /// 当前视频有效章节（按起始时间升序）。
   private func validVideoChapters() -> [PlaybackChapter] {
     let duration = max(engine?.durationMs ?? 0, lastObservedDurationMs)
-    let chapters = manifest.chapters.isEmpty && manifest.bluRayPlaylistID != nil
-      ? engine?.discChapters ?? [] : manifest.chapters
+    let chapters = manifest.chapters
     return chapters.filter { $0.startMs >= 0 && (duration <= 0 || $0.startMs < duration) }
   }
 
@@ -4230,10 +4223,7 @@ final class MediaPlaybackViewController: UIViewController, UIGestureRecognizerDe
     refreshPlaybackState()
     if !isAudioPlayback { showControls() }
     if presentedViewController == nil {
-      let message =
-        manifest.bluRayPlaylistID == nil
-        ? L10n.text("无法加载当前媒体流，请检查网络连接后重试。")
-        : L10n.text("无法播放此蓝光列表，请重试或选择其他列表。")
+      let message = L10n.text("无法加载当前媒体流，请检查网络连接后重试。")
       showError(L10n.text(message))
     }
   }
@@ -4525,9 +4515,7 @@ final class MediaPlaybackViewController: UIViewController, UIGestureRecognizerDe
     guard url.isFileURL || ["http", "https"].contains(url.scheme?.lowercased() ?? "") else {
       throw MediaPlaybackError.unavailable
     }
-    return EngineMediaSource(
-      url: url, headers: customHeaders, bluRayPlaylistID: manifest?.bluRayPlaylistID,
-      bluRayDurationMs: manifest?.bluRayPlaylistID == nil ? nil : manifest?.durationMs)
+    return EngineMediaSource(url: url, headers: customHeaders)
   }
 
   /// 通过授权歌词地址下载 LRC 并将时间轴绑定到当前播放器。
@@ -6159,17 +6147,6 @@ final class MediaPlaybackViewController: UIViewController, UIGestureRecognizerDe
     if loadingExternalSubtitleID == subtitle.subtitleId {
       return
     }
-    if subtitle.url.isFileURL && manifest.bluRayPlaylistID != nil && client == nil {
-      cancelPendingExternalSubtitleLoad()
-      guard NativeBluRayDisc.isReadableSubtitle(subtitle.url) else {
-        failedExternalSubtitleIDs.insert(subtitle.subtitleId)
-        videoMoreButton.menu = makePlaybackMenu()
-        presentSeekHud(L10n.text("加载失败，点击重试"), holdMilliseconds: 2_000)
-        return
-      }
-      attachDownloadedSubtitleFile(subtitle.url, for: subtitle)
-      return
-    }
     guard let client else { return }
     if let cachedURL = downloadedSubtitleCache[subtitle.subtitleId],
       FileManager.default.fileExists(atPath: cachedURL.path)
@@ -6319,8 +6296,7 @@ final class MediaPlaybackViewController: UIViewController, UIGestureRecognizerDe
     var filesToClean = subtitleFiles
     if manifest.contentUrl.isFileURL,
       deleteContentFileOnClose
-        || (manifest.bluRayPlaylistID == nil
-          && manifest.contentUrl.lastPathComponent.hasPrefix("moviepilot-play-"))
+        || manifest.contentUrl.lastPathComponent.hasPrefix("moviepilot-play-")
     {
       filesToClean.append(manifest.contentUrl)
     }

@@ -21,6 +21,21 @@ android {
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
     testOptions { unitTests.isIncludeAndroidResources = true }
+    // Slimmed movie/TV/music app: no plugin widget receiver is declared
+    // in the app manifest any more, so the plugin Glance widget and its
+    // update worker stay on disk for reference but out of the compiled
+    // package. Their unit test is excluded with them.
+    sourceSets {
+        getByName("main") {
+            java.exclude(
+                "**/MoviePilotPluginGlanceWidget.kt",
+                "**/PluginWidgetUpdateWorker.kt",
+            )
+        }
+        getByName("test") {
+            java.exclude("**/PluginWidgetUpdateTest.kt")
+        }
+    }
 }
 
 dependencies {

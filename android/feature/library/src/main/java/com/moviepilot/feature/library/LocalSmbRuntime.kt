@@ -1281,3 +1281,36 @@ object LocalBlurayResolver {
         }
     }
 }
+
+/** 识别 ISO 文件，并兼容旧存储只返回文件名的目录清单。 */
+internal fun StorageFileDto.isBlurayIso(): Boolean =
+    type != "dir" && (extension?.takeIf { it.isNotBlank() } ?: name.substringAfterLast('.', ""))
+        .equals("iso", ignoreCase = true)
+
+/** 普通输入匹配名称子串，通配符匹配整名，只回退到最近一个星号。 */
+internal fun matchesDirectoryName(name: String, query: String): Boolean {
+    if (query.isEmpty()) return true
+    if ('*' !in query && '?' !in query) return name.contains(query, ignoreCase = true)
+    var i = 0
+    var j = 0
+    var star = -1
+    var restart = 0
+    while (i < name.length) {
+        when {
+            query.getOrNull(j) == '*' -> {
+                star = j++
+                restart = i
+            }
+            j < query.length && (query[j] == '?' || query[j].equals(name[i], ignoreCase = true)) -> {
+                i++
+                j++
+            }
+            star >= 0 -> {
+                i = ++restart
+                j = star + 1
+            }
+            else -> return false
+        }
+    }
+    return (j until query.length).all { query[it] == '*' }
+}

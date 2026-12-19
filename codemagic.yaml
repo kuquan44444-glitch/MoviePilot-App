@@ -24,13 +24,9 @@ workflows:
         MOVIEPILOT_IOS_VARIANT: standard
         MOVIEPILOT_IOS_NATIVE_PASSKEYS: "1"
         CLONED_SOURCE_PACKAGES_DIR: $CM_BUILD_DIR/.cache/SourcePackages
-        MP_DEVICE_SMB_TARGET_DIR: $CM_BUILD_DIR/.cache/device-smb-rust
     cache:
       cache_paths:
         - $CM_BUILD_DIR/.cache/SourcePackages
-        - $CM_BUILD_DIR/.cache/device-smb-rust
-        - $HOME/.cargo/registry
-        - $HOME/.rustup
     scripts:
       - name: Show toolchain
         script: |
@@ -40,19 +36,9 @@ workflows:
           python3 --version
           test -d ios/MoviePilot.xcodeproj
           xcodebuild -list -project ios/MoviePilot.xcodeproj | grep -A2 "Schemes:"
-      - name: Install Rust toolchain (device SMB core)
-        script: |
-          set -e
-          export PATH="$HOME/.cargo/bin:$PATH"
-          if ! command -v cargo >/dev/null; then
-            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
-          fi
-          rustup target add aarch64-apple-ios
-          cargo --version
       - name: Build and verify unsigned iOS IPA
         script: |
           set -e
-          export PATH="$HOME/.cargo/bin:$PATH"
           VERSION="$(tr -d '[:space:]' < VERSION)"
           echo "Building MoviePilot $VERSION (standard, unsigned)"
           bash tools/ios/build-ipa.sh "$VERSION" artifacts

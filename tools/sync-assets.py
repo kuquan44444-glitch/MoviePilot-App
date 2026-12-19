@@ -38,7 +38,13 @@ def sync_assets(root: Path = ROOT, check: bool = False) -> list[str]:
     drifted: list[str] = []
     assets = root / "shared/assets"
 
-    # Brand PNGs & Logos PNGs
+    # Brand PNGs & Logos PNGs. Only copies that a packaged build actually
+    # references are synced; everything else stays in shared/assets:
+    # - Android loads brandmark + logo_* drawables by name; the launcher
+    #   icon comes from res/mipmap-*, so appicon*.png is not copied there.
+    # - HarmonyOS references $media:appicon and $media:brandmark only;
+    #   entity logos are loaded from rawfile/logos, so base/media does not
+    #   get a second copy of every logo (nor appicon_dark/appicon_tinted).
     for src_dir in [assets / "brand", assets / "logos"]:
         if not src_dir.is_dir():
             continue
@@ -48,8 +54,10 @@ def sync_assets(root: Path = ROOT, check: bool = False) -> list[str]:
                 continue
             if src.suffix.lower() in (".png", ".webp", ".jpg"):
                 res_name = android_res_name(src.name)
-                sync_file(src, root / "android/app/src/main/res/drawable" / res_name, check, drifted, root)
-                sync_file(src, root / "harmony/entry/src/main/resources/base/media" / res_name, check, drifted, root)
+                if is_logos or res_name == "brandmark.png":
+                    sync_file(src, root / "android/app/src/main/res/drawable" / res_name, check, drifted, root)
+                if res_name in ("appicon.png", "brandmark.png"):
+                    sync_file(src, root / "harmony/entry/src/main/resources/base/media" / res_name, check, drifted, root)
                 if is_logos:
                     sync_file(src, root / "harmony/entry/src/main/resources/rawfile/logos" / res_name, check, drifted, root)
 
