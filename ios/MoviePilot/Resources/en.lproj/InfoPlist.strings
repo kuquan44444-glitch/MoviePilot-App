@@ -4,3 +4,6 @@
 "NSPhotoLibraryUsageDescription" = "Choose photos or videos to upload in MoviePilot web pages and plugins.";
 "NSPhotoLibraryAddUsageDescription" = "Save assistant or plugin images you select to your photo library.";
 "NSFaceIDUsageDescription" = "Verify your identity to authorize sensitive actions or plugin security features.";
+
+"搜索" = "Search";
+"通知中心" = "Notifications";

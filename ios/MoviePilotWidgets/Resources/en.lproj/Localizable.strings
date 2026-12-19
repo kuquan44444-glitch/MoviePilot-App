@@ -8,6 +8,8 @@
 "内容" = "Content";
 "剧集订阅" = "TV subscriptions";
 "动作标识" = "Action identifier";
+"历史记录" = "History";
+"发现" = "Discover";
 "向正在运行的音频插件发送播放、切歌或喜欢指令。" = "Send play, skip, or like commands to the running audio plugin.";
 "向目标插件派发桌面小组件自定义按钮动作。" = "Dispatch a custom widget button action to the target plugin.";
 "在桌面展示插件音频封面、同步歌词与播放控制。" = "Show audio plugin artwork, synced lyrics and playback controls on the Home Screen.";
@@ -20,6 +22,7 @@
 "插件卡片" = "Plugin card";
 "插件小组件" = "Plugin widget";
 "插件标识" = "Plugin ID";
+"搜索" = "Search";
 "显示媒体名称" = "Show media names";
 "暂无正在播放的音频" = "No active audio playback";
 "服务" = "Server";
@@ -27,6 +30,7 @@
 "查看正在播放的插件音频、专辑封面与歌词，并快捷控制播放。" = "View the playing plugin audio, album cover, and lyrics, with quick playback controls.";
 "正在播放" = "Now playing";
 "电影订阅" = "Movie subscriptions";
+"稍后观看" = "Watch Later";
 "系统概览" = "System overview";
 "触发插件小组件动作" = "Trigger Plugin Widget Action";
 "订阅" = "Subscriptions";

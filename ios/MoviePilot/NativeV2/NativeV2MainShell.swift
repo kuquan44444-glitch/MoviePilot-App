@@ -1007,10 +1007,23 @@ struct NativeV2MainShell<PluginDestination: View>: View {
               if minePath.last != destination {
                 minePath.append(destination)
               }
-            }
+            },
+            onSelectLanguage: onSelectLanguage,
+            onSwitchServer: onSwitchServer,
+            onLogout: onLogout
           )
         } else {
-          memberDashboardView
+          NativeDashboardPage(
+            session: session, snapshot: snapshot, currentLanguage: currentLanguage,
+            scheduleCoordinator: dashboardScheduleCoordinator,
+            onOpenMessages: { showsMessagesSheet = true },
+            onNavigate: { destination in
+              if minePath.last != destination { minePath.append(destination) }
+            },
+            onSelectLanguage: onSelectLanguage,
+            onSwitchServer: onSwitchServer,
+            onLogout: onLogout
+          )
         }
       }
       .modifier(NativeLegacyHideSystemTabBarModifier(isHidden: usesLegacyFloatingTabBar))
@@ -4317,8 +4330,9 @@ final class NativeMediaLibraryStatusStore {
   }
 
   private struct StatusResult: Decodable, Sendable {
-    let itemID: String?
-    private enum CodingKeys: String, CodingKey { case itemID = "item_id" }
+    // Cầu nối NewPhim khai mọi phim trong kho đều phát được (item_id luôn có),
+    // nên tích xanh phải đọc trạng thái đã lưu xem sau, không đọc item_id.
+    let subscribed: Bool?
   }
 
   private struct CacheEntry {
@@ -4422,7 +4436,7 @@ final class NativeMediaLibraryStatusStore {
           {
             let expires = Date().addingTimeInterval(180)
             for (idx, key) in sliceKeys.enumerated() {
-              let exists = !(results[idx].itemID ?? "").isEmpty
+              let exists = results[idx].subscribed == true
               resolved[key] = exists
               cache[key] = CacheEntry(exists: exists, expiresAt: expires)
             }

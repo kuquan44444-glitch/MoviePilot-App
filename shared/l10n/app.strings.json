@@ -48771,9 +48771,33 @@
     },
     "保存到稍后观看": {
       "zh-Hans": "保存到稍后观看",
-      "zh-Hant": "儲存到稍後觀看",
+      "zh-Hant": "保存到稍後觀看",
       "en": "Save to Watch Later",
       "vi": "Lưu xem sau"
+    },
+    "长按主屏幕，添加 MoviePilot 小组件即可使用，无需读取服务器配置。": {
+      "zh-Hans": "长按主屏幕，添加 MoviePilot 小组件即可使用，无需读取服务器配置。",
+      "zh-Hant": "長按主屏幕，新增 MoviePilot 小組件即可使用，無需讀取伺服器設定。",
+      "en": "Long-press the Home Screen and add the MoviePilot widget. No server configuration is needed.",
+      "vi": "Nhấn giữ Màn hình chính rồi thêm widget MoviePilot. Không cần đọc cấu hình máy chủ."
+    },
+    "暂无观看历史": {
+      "zh-Hans": "暂无观看历史",
+      "zh-Hant": "暫無觀看歷史",
+      "en": "No watch history yet",
+      "vi": "Chưa có lịch sử xem"
+    },
+    "读取观看历史失败，请重试。": {
+      "zh-Hans": "读取观看历史失败，请重试。",
+      "zh-Hant": "讀取觀看歷史失敗，請重試。",
+      "en": "Could not load watch history. Try again.",
+      "vi": "Không tải được lịch sử xem. Vui lòng thử lại."
+    },
+    "删除这条观看历史？": {
+      "zh-Hans": "删除这条观看历史？",
+      "zh-Hant": "刪除這筆觀看歷史？",
+      "en": "Delete this watch-history item?",
+      "vi": "Xóa mục lịch sử xem này?"
     }
   }
 }

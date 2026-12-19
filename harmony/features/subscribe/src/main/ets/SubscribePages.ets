@@ -351,9 +351,9 @@ export struct HarmonySubscriptionsPage {
       this.historyItems = this.historyItems.filter((it: MpSubscribeItem) => it.id !== target.id);
       this.historyGeneration += 1;
       this.historyPage = Math.floor(this.historyItems.length / 30) + 1;
-      this.feedbackMsg = harmonyText(this.locale, this.getUIContext(), '已删除「%@」的订阅历史记录', target.name);
+      this.feedbackMsg = harmonyText(this.locale, this.getUIContext(), '已删除「%@」。', target.name);
     } else {
-      this.feedbackMsg = harmonyText(this.locale, this.getUIContext(), '删除订阅历史失败，请稍后重试');
+      this.feedbackMsg = harmonyText(this.locale, this.getUIContext(), '读取观看历史失败，请重试。');
     }
   }
 
@@ -1853,7 +1853,7 @@ export struct HarmonySubscriptionsPage {
       } else if (this.historyLoadFailed && this.historyItems.length === 0) {
         Column({ space: 10 }) {
           SymbolGlyph($r('sys.symbol.clock')).fontSize(38).fontColor([mpSecondaryText(this.isDark)])
-          Text(harmonyText(this.locale, this.getUIContext(), '暂时无法载入订阅历史')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
+          Text(harmonyText(this.locale, this.getUIContext(), '读取观看历史失败，请重试。')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
           Text(harmonyText(this.locale, this.getUIContext(), '请检查网络连接或点击重试')).fontSize(12.5).fontColor(mpSecondaryText(this.isDark))
           NativeAdaptivePill({
             title: harmonyText(this.locale, this.getUIContext(), '重试'),
@@ -1867,8 +1867,8 @@ export struct HarmonySubscriptionsPage {
       } else if (this.historyItems.length === 0) {
         Column({ space: 8 }) {
           SymbolGlyph($r('sys.symbol.clock')).fontSize(38).fontColor([mpSecondaryText(this.isDark)])
-          Text(harmonyText(this.locale, this.getUIContext(), '没有已完成的订阅')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
-          Text(harmonyText(this.locale, this.getUIContext(), '完成的订阅会显示在这里')).fontSize(12.5).fontColor(mpSecondaryText(this.isDark))
+          Text(harmonyText(this.locale, this.getUIContext(), '暂无观看历史')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
+          Text(harmonyText(this.locale, this.getUIContext(), '暂无观看历史')).fontSize(12.5).fontColor(mpSecondaryText(this.isDark))
         }
         .width('100%')
         .layoutWeight(1)
@@ -1945,7 +1945,7 @@ export struct HarmonySubscriptionsPage {
                           SymbolGlyph($r('sys.symbol.arrow_clockwise'))
                             .fontSize(12)
                             .fontColor([this.accentHex])
-                          Text(this.reSubscribingId === sub.id ? harmonyText(this.locale, this.getUIContext(), '重新订阅中…') : harmonyText(this.locale, this.getUIContext(), '重新订阅'))
+                          Text(this.reSubscribingId === sub.id ? harmonyText(this.locale, this.getUIContext(), '重新订阅中…') : harmonyText(this.locale, this.getUIContext(), '保存到稍后观看'))
                             .fontSize(12)
                             .fontWeight(FontWeight.Medium)
                             .fontColor(mpPrimaryText(this.isDark))
@@ -1969,7 +1969,7 @@ export struct HarmonySubscriptionsPage {
                         .width(34)
                         .height(34)
                         .backgroundColor(HarmonyAppearanceStore.withAlpha('#FF453A', this.isDark ? '26' : '16'))
-                        .accessibilityText(harmonyText(this.locale, this.getUIContext(), '删除订阅历史 %@', `${sub.name}`))
+                        .accessibilityText(harmonyText(this.locale, this.getUIContext(), '删除', `${sub.name}`))
                         .onClick(() => {
                           this.confirmDeleteHistorySub = sub;
                           this.showHistoryDeleteConfirm = true;
@@ -2012,7 +2012,7 @@ export struct HarmonySubscriptionsPage {
   historyDeleteConfirmSheetBuilder() {
     Column({ space: 16 }) {
       HarmonySheetHeader({
-        title: harmonyText(this.locale, this.getUIContext(), '删除订阅历史'),
+        title: harmonyText(this.locale, this.getUIContext(), '删除'),
         cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
         onCancel: () => {
           this.showHistoryDeleteConfirm = false;
@@ -2020,7 +2020,7 @@ export struct HarmonySubscriptionsPage {
         }
       })
 
-      Text(harmonyText(this.locale, this.getUIContext(), '确认删除「%@」的订阅历史记录吗？', `${this.confirmDeleteHistorySub ? this.confirmDeleteHistorySub.name : ''}`))
+      Text(harmonyText(this.locale, this.getUIContext(), '删除这条观看历史？', `${this.confirmDeleteHistorySub ? this.confirmDeleteHistorySub.name : ''}`))
         .fontSize(14)
         .fontColor(mpSecondaryText(this.isDark))
         .width('100%')
@@ -2064,12 +2064,12 @@ export struct HarmonySubscriptionsPage {
             : (this.initialMode === 'square'
               ? harmonyText(this.locale, this.getUIContext(), '订阅广场')
               : (this.initialMode === 'history'
-                ? harmonyText(this.locale, this.getUIContext(), '订阅历史')
+                ? harmonyText(this.locale, this.getUIContext(), '历史记录')
                 : (this.loading && this.items.length === 0 ? this.initialTitle : `${this.initialTitle} (${this.items.length})`))),
           trailingSymbol: (this.initialMode === 'calendar' || this.initialMode === 'history') ? 'sys.symbol.arrow_clockwise' : '',
           trailingAccessibility: this.initialMode === 'calendar'
             ? harmonyText(this.locale, this.getUIContext(), '刷新日历')
-            : (this.initialMode === 'history' ? harmonyText(this.locale, this.getUIContext(), '刷新订阅历史') : ''),
+            : (this.initialMode === 'history' ? harmonyText(this.locale, this.getUIContext(), '历史记录') : ''),
           onBack: () => this.onBack(),
           onTrailingClick: () => {
             if (this.initialMode === 'calendar') {
@@ -2084,7 +2084,7 @@ export struct HarmonySubscriptionsPage {
           title: harmonyText(this.locale, this.getUIContext(), '稍后观看'),
           centerTitle: true,
           primarySymbol: 'sys.symbol.clock',
-          primaryAccessibility: harmonyText(this.locale, this.getUIContext(), '订阅历史'),
+          primaryAccessibility: harmonyText(this.locale, this.getUIContext(), '历史记录'),
           onPrimaryClick: () => {
             const ht = (this.filter === '电视剧' || this.filter === '音乐') ? this.filter : '电影';
             this.onOpenHistory(ht);

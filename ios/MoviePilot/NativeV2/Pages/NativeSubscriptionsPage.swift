@@ -115,7 +115,7 @@ struct NativeSubscriptionsPage: View {
           Image(systemName: "clock.arrow.circlepath")
         }
         .tint(.primary)
-        .accessibilityLabel(L10n.text("订阅历史"))
+        .accessibilityLabel(L10n.text("历史记录"))
         .accessibilityIdentifier("native-subscriptions-history")
       }
     }
@@ -2228,7 +2228,7 @@ struct NativeSubscribeHistoryPage: View {
       .accessibilityIdentifier("native-subscribe-history-scroll")
     }
     .nativeTrackContainerWidth($containerWidth)
-    .navigationTitle(L10n.text("订阅历史"))
+    .navigationTitle(L10n.text("历史记录"))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
     .onChange(of: policyStore.isMusicEnabled) { enabled in
@@ -2254,7 +2254,7 @@ struct NativeSubscribeHistoryPage: View {
       }
     }
     .alert(
-      L10n.text("删除订阅历史"),
+      L10n.text("历史记录"),
       isPresented: Binding(
         get: { pendingDelete != nil },
         set: { if !$0 { pendingDelete = nil } }
@@ -2266,7 +2266,7 @@ struct NativeSubscribeHistoryPage: View {
       }
       Button(L10n.text("取消"), role: .cancel) {}
     } message: { item in
-      Text(L10n.format("确认删除「%@」的订阅历史记录吗？", "\(item.displayTitle)"))
+      Text(L10n.text("删除这条观看历史？"))
     }
   }
 
@@ -2367,7 +2367,7 @@ struct NativeSubscribeHistoryPage: View {
                   Image(systemName: "arrow.clockwise")
                     .font(.caption2.weight(.semibold))
                 }
-                Text(L10n.text("重新订阅"))
+                Text(L10n.text("保存到稍后观看"))
                   .font(.caption.weight(.semibold))
                   .lineLimit(1)
               }
@@ -2387,7 +2387,7 @@ struct NativeSubscribeHistoryPage: View {
             .buttonStyle(.plain)
             .frame(minHeight: 44)
             .disabled(isBusy)
-            .accessibilityLabel(L10n.format("%@ %@", "\(L10n.text("重新订阅"))", "\(item.displayTitle)"))
+            .accessibilityLabel(L10n.format("%@ %@", "\(L10n.text("保存到稍后观看"))", "\(item.displayTitle)"))
             .accessibilityIdentifier("native-subscribe-history-resubscribe-\(item.id)")
 
             Spacer(minLength: 4)
@@ -2413,14 +2413,14 @@ struct NativeSubscribeHistoryPage: View {
       Button {
         Task { await reSubscribe(item) }
       } label: {
-        Label(L10n.text("重新订阅"), systemImage: "arrow.clockwise")
+        Label(L10n.text("保存到稍后观看"), systemImage: "arrow.clockwise")
       }
       .disabled(isBusy)
 
       Button(role: .destructive) {
         pendingDelete = item
       } label: {
-        Label(L10n.text("删除订阅历史"), systemImage: "trash")
+        Label(L10n.text("删除"), systemImage: "trash")
       }
       .disabled(isBusy)
     }
@@ -2492,10 +2492,10 @@ struct NativeSubscribeHistoryPage: View {
         Image(systemName: "clock.arrow.circlepath")
           .font(.system(size: 32, weight: .medium))
           .foregroundStyle(.secondary)
-        Text(L10n.text("没有已完成的订阅"))
+        Text(L10n.text("历史记录"))
           .font(.headline)
           .foregroundStyle(.primary)
-        Text(L10n.text("完成的订阅会显示在这里"))
+        Text(L10n.text("暂无观看历史"))
           .font(.subheadline)
           .foregroundStyle(.secondary)
           .multilineTextAlignment(.center)
@@ -2508,7 +2508,7 @@ struct NativeSubscribeHistoryPage: View {
   private var failureCard: some View {
     CinematicPanel {
       VStack(alignment: .leading, spacing: 10) {
-        Label(L10n.text("暂时无法载入订阅历史"), systemImage: "exclamationmark.triangle")
+        Label(L10n.text("读取观看历史失败，请重试。"), systemImage: "exclamationmark.triangle")
           .font(.headline)
         Button(L10n.text("重试")) { reloadToken += 1 }
           .frame(minHeight: 44)
@@ -2624,12 +2624,12 @@ struct NativeSubscribeHistoryPage: View {
       NativePageDataCache.shared.remove("subscriptions|list", session: session)
       onReSubscribed?()
       feedback = NativeSubscribeFeedback(
-        isError: false, message: L10n.format("已重新订阅「%@」。", "\(item.displayTitle)"))
+        isError: false, message: L10n.text("已保存"))
     } catch is CancellationError {
       return
     } catch {
       feedback = NativeSubscribeFeedback(
-        isError: true, message: L10n.text("重新订阅失败，请稍后重试。"))
+        isError: true, message: L10n.text("保存失败，请重试。"))
     }
   }
 
@@ -2646,12 +2646,12 @@ struct NativeSubscribeHistoryPage: View {
       loadGeneration += 1
       currentPage = (items.count / pageSize) + 1
       feedback = NativeSubscribeFeedback(
-        isError: false, message: L10n.format("已删除「%@」的订阅历史记录。", "\(item.displayTitle)"))
+        isError: false, message: L10n.format("已删除「%@」。", "\(item.displayTitle)"))
     } catch is CancellationError {
       return
     } catch {
       feedback = NativeSubscribeFeedback(
-        isError: true, message: L10n.text("删除订阅历史失败，请稍后重试。"))
+        isError: true, message: L10n.text("读取观看历史失败，请重试。"))
     }
   }
 }

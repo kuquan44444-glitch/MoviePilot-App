@@ -26,9 +26,11 @@ struct WidgetAccountQuery: EntityQuery {
 
   /// 不联网或读取主登录，只访问扩展实际签名允许的最小共享索引。
   func suggestedEntities() async throws -> [WidgetAccountEntity] {
-    try await WidgetRepository.shared.profiles().map {
-      WidgetAccountEntity(id: $0.id.uuidString, name: $0.name)
-    }
+    // ESign builds may lack the App Group entitlement, making the shared
+    // profile index unreadable; an empty list keeps the config editor
+    // usable instead of failing with "cannot read configuration".
+    let profiles = (try? await WidgetRepository.shared.profiles()) ?? []
+    return profiles.map { WidgetAccountEntity(id: $0.id.uuidString, name: $0.name) }
   }
 }
 
@@ -61,8 +63,8 @@ struct WidgetContentOptions: DynamicOptionsProvider {
   /// 仅使用已授权缓存的白名单，实际每次读取仍由后台重新校验权限。
   func results() async throws -> [WidgetSelectionContent] {
     guard let value = configuration?.account, let id = UUID(uuidString: value.id),
-      let snapshot = try await WidgetRepository.shared.cachedSnapshot(profileId: id)
-    else { return [] }
+      let snapshot = try? await WidgetRepository.shared.cachedSnapshot(profileId: id)
+    else { return [.subscriptions, .overview] }
     return [WidgetSelectionContent.overview, .downloads, .subscriptions, .imports].filter {
       snapshot.availableContents.contains($0.content)
     }

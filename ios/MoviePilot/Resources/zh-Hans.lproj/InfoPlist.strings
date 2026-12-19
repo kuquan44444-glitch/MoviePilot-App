@@ -4,3 +4,6 @@
 "NSPhotoLibraryUsageDescription" = "在 MoviePilot 网页与插件中选择要上传的照片或视频。";
 "NSPhotoLibraryAddUsageDescription" = "将你选择保存的智能助手或插件图片存入照片图库。";
 "NSFaceIDUsageDescription" = "用于验证你的身份以授权敏感操作或插件安全能力。";
+
+"搜索" = "搜索";
+"通知中心" = "通知中心";
