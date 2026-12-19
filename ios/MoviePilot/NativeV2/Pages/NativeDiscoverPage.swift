@@ -436,7 +436,7 @@ struct NativeDiscoverPage: View {
   @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
   @Environment(\.colorScheme) private var colorScheme
   @ObservedObject private var appearance = NativeAppearanceStore.shared
-  @StateObject private var scrollModel = NativeDiscoverScrollModel()
+  @State private var scrollModel = NativeDiscoverScrollModel()
   @State private var selectedFeatureIndex = 0
   @State private var containerWidth: CGFloat = 0
   @State private var heroPager = NativeDiscoverHeroPager()
