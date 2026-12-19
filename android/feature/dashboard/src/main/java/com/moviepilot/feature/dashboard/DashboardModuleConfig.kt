@@ -1,8 +1,6 @@
 package com.moviepilot.feature.dashboard
 
-import com.moviepilot.rustbridge.moviePilotCoreText
 import android.content.Context
-import com.moviepilot.rustbridge.PluginDashboardMetaDto
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -17,19 +15,16 @@ import java.util.Locale
 
 internal const val DASHBOARD_MODULES_PREFS_NAME = "mp_dashboard_modules_v4"
 internal const val LEGACY_DASHBOARD_MODULES_SPEC_KEY = "modules_spec"
-internal const val LEGACY_PLUGIN_WIDGETS_MODULE_ID = "plugin_widgets"
 internal const val DOWNLOADER_DASHBOARD_MODULE_ID = "downloader"
-internal const val PLUGIN_MODULE_ID_PREFIX = "plugin:"
 
 private val dashboardModulesJson = Json { ignoreUnknownKeys = true; isLenient = true }
 
-/** 「我的」仪表盘可编排模块项（涵盖内置模块与单个插件仪表盘，支持统一开关显隐与顺序编排）。 */
+/** 「我的」仪表盘可编排内置模块项（支持统一开关显隐与顺序编排）。 */
 internal data class DashboardModuleToggle(
     val id: String,
     val title: String,
     val enabled: Boolean,
     val subtitle: String? = null,
-    val pluginMeta: PluginDashboardMetaDto? = null,
 )
 
 /** 持久化的仪表盘模块项，仅记录稳定模块 ID 与开关状态。 */
@@ -38,9 +33,8 @@ internal data class PersistedDashboardModule(
     val enabled: Boolean,
 )
 
-/** 返回「我的」仪表盘默认内置模块列表（`社区勋章` 置顶紧随用户身份卡之后，对齐 iOS 布局）。 */
+/** 返回「我的」仪表盘默认内置模块列表。 */
 internal fun defaultBuiltinDashboardModules(): List<DashboardModuleToggle> = listOf(
-    DashboardModuleToggle("community", "社区勋章", false),
     DashboardModuleToggle("media_stats", "媒体库统计", true),
     DashboardModuleToggle("storage", "存储空间", true),
     DashboardModuleToggle("downloader", "下载器", true),
@@ -50,19 +44,8 @@ internal fun defaultBuiltinDashboardModules(): List<DashboardModuleToggle> = lis
     DashboardModuleToggle("bg_services", "后台服务", true),
 )
 
-/** 返回「我的」仪表盘默认模块编排顺序（`社区勋章` 置顶紧随用户身份卡之后，对齐 iOS 布局）。 */
+/** 返回「我的」仪表盘默认模块编排顺序。 */
 fun defaultDashboardModuleIds(): List<String> = defaultBuiltinDashboardModules().map { it.id }
-
-/** 用长度前缀 + URL 安全 Base64 构造插件仪表盘稳定模块 ID，避免插件改名或字段含分隔符时碰撞。 */
-internal fun pluginDashboardModuleId(meta: PluginDashboardMetaDto): String {
-    val identity = encodeLengthPrefixedParts(meta.id, meta.key)
-    val encoded = Base64.getUrlEncoder().withoutPadding()
-        .encodeToString(identity.toByteArray(Charsets.UTF_8))
-    return "$PLUGIN_MODULE_ID_PREFIX$encoded"
-}
-
-/** 判断模块 ID 是否代表单个插件仪表盘。 */
-internal fun isPluginDashboardModuleId(id: String): Boolean = id.startsWith(PLUGIN_MODULE_ID_PREFIX)
 
 /**
  * 为「实例地址 + 账号身份」生成 SharedPreferences 隔离键：
@@ -78,15 +61,8 @@ internal fun dashboardModulesScopeKey(serverUrl: String, userId: Int, username: 
         .encodeToString(identity.toByteArray(Charsets.UTF_8))
 }
 
-/** 返回重置为默认状态后的完整模块列表（默认内置模块 + 当前全部插件仪表盘，均开启且不限制 4 项）。 */
-internal fun defaultDashboardModules(
-    pluginMetas: List<PluginDashboardMetaDto> = emptyList(),
-): List<DashboardModuleToggle> {
-    val uniquePlugins = pluginMetas.distinctBy(::pluginDashboardModuleId)
-    return defaultBuiltinDashboardModules() + uniquePlugins.map { meta ->
-        toPluginDashboardModuleToggle(meta, enabled = true)
-    }
-}
+/** 返回重置为默认状态后的完整内置模块列表。 */
+internal fun defaultDashboardModules(): List<DashboardModuleToggle> = defaultBuiltinDashboardModules()
 
 /** 判断仪表盘模块在当前 `APP_RESOURCE_SEARCH_ENABLE` 策略下是否应对用户展示与可编辑。 */
 internal fun isDashboardModuleVisible(
@@ -136,10 +112,9 @@ internal fun moveVisibleDashboardModule(
 internal fun resetDashboardModulesPreservingGated(
     previousModules: List<DashboardModuleToggle>,
     previousSaved: List<PersistedDashboardModule>,
-    pluginMetas: List<PluginDashboardMetaDto>,
     resourceSearchEnabled: Boolean,
 ): List<DashboardModuleToggle> {
-    val defaults = defaultDashboardModules(pluginMetas)
+    val defaults = defaultDashboardModules()
     if (resourceSearchEnabled) return defaults
     val preservedDownloaderEnabled = previousModules.firstOrNull { it.id == DOWNLOADER_DASHBOARD_MODULE_ID }?.enabled
         ?: previousSaved.firstOrNull { it.id == DOWNLOADER_DASHBOARD_MODULE_ID }?.enabled
@@ -150,54 +125,21 @@ internal fun resetDashboardModulesPreservingGated(
 }
 
 /**
- * 将已保存的模块排序/开关与最新后端插件仪表盘元数据合并：
- * - 内置模块与单个插件仪表盘共享同一排序与开关列表，解除原有 4 项硬上限；
- * - 兼容旧版单一 `plugin_widgets` 总开关：首次展开时将插件项插入原位置并继承其显隐状态；
- * - 后端暂不可见的插件不会显示在当前列表中，但可在保存时通过 [reconcilePersistedDashboardModules] 保留偏好。
+ * 将已保存的模块排序/开关与内置模块合并；旧版本遗留的插件/勋章条目直接丢弃。
  */
 internal fun mergeDashboardModules(
     saved: List<PersistedDashboardModule>,
-    pluginMetas: List<PluginDashboardMetaDto>,
 ): List<DashboardModuleToggle> {
     val builtins = defaultBuiltinDashboardModules()
     val builtinById = builtins.associateBy { it.id }
-    val uniquePlugins = pluginMetas.distinctBy(::pluginDashboardModuleId)
-    val pluginById = uniquePlugins.associateBy(::pluginDashboardModuleId)
-    val explicitSavedPluginIds = saved.asSequence()
-        .map { it.id }
-        .filter(::isPluginDashboardModuleId)
-        .toSet()
-    val legacyPluginEntry = saved.firstOrNull { it.id == LEGACY_PLUGIN_WIDGETS_MODULE_ID }
-    val defaultPluginEnabled = legacyPluginEntry?.enabled ?: true
-
     val seen = LinkedHashSet<String>()
     val result = mutableListOf<DashboardModuleToggle>()
-
     saved.forEach { entry ->
-        when {
-            entry.id == LEGACY_PLUGIN_WIDGETS_MODULE_ID -> {
-                uniquePlugins.forEach { meta ->
-                    val pluginModuleId = pluginDashboardModuleId(meta)
-                    if (pluginModuleId !in explicitSavedPluginIds && seen.add(pluginModuleId)) {
-                        result += toPluginDashboardModuleToggle(meta, enabled = entry.enabled)
-                    }
-                }
-            }
-
-            builtinById.containsKey(entry.id) -> {
-                if (seen.add(entry.id)) {
-                    result += builtinById.getValue(entry.id).copy(enabled = entry.enabled)
-                }
-            }
-
-            pluginById.containsKey(entry.id) -> {
-                if (seen.add(entry.id)) {
-                    result += toPluginDashboardModuleToggle(pluginById.getValue(entry.id), enabled = entry.enabled)
-                }
-            }
+        val builtin = builtinById[entry.id]
+        if (builtin != null && seen.add(entry.id)) {
+            result += builtin.copy(enabled = entry.enabled)
         }
     }
-
     builtins.forEach { module ->
         if (seen.add(module.id)) {
             if (module.id == "cpu") {
@@ -208,21 +150,12 @@ internal fun mergeDashboardModules(
             }
         }
     }
-
-    uniquePlugins.forEach { meta ->
-        val pluginModuleId = pluginDashboardModuleId(meta)
-        if (seen.add(pluginModuleId)) {
-            result += toPluginDashboardModuleToggle(meta, enabled = defaultPluginEnabled)
-        }
-    }
-
     return result
 }
 
 /**
  * 根据用户编辑后的可见模块列表生成持久化条目：
- * 保留先前已保存但当前暂时不可见的插件仪表盘条目；若当前尚无任何插件元数据，也保留旧 `plugin_widgets` 迁移占位，
- * 避免接口暂时为空时抹除用户原有偏好。
+ * 保留受策略隐藏的 `downloader` 原有偏好，避免策略恢复后丢失开关状态。
  */
 internal fun reconcilePersistedDashboardModules(
     previousSaved: List<PersistedDashboardModule>,
@@ -230,44 +163,13 @@ internal fun reconcilePersistedDashboardModules(
 ): List<PersistedDashboardModule> {
     val result = updatedVisible.map { PersistedDashboardModule(id = it.id, enabled = it.enabled) }.toMutableList()
     val visibleIds = result.mapTo(LinkedHashSet()) { it.id }
-    val hasVisiblePlugin = updatedVisible.any { it.pluginMeta != null || isPluginDashboardModuleId(it.id) }
-
     previousSaved.forEach { entry ->
-        val preserveHiddenPlugin = isPluginDashboardModuleId(entry.id) && entry.id !in visibleIds
-        val preserveHiddenGatedBuiltin = entry.id == DOWNLOADER_DASHBOARD_MODULE_ID && entry.id !in visibleIds
-        val preserveLegacyPlaceholder = !hasVisiblePlugin && entry.id == LEGACY_PLUGIN_WIDGETS_MODULE_ID && entry.id !in visibleIds
-        if (preserveHiddenPlugin || preserveHiddenGatedBuiltin || preserveLegacyPlaceholder) {
+        if (entry.id == DOWNLOADER_DASHBOARD_MODULE_ID && entry.id !in visibleIds) {
             result += entry
             visibleIds += entry.id
         }
     }
     return result
-}
-
-/** 按用户当前编排顺序返回全部已启用的插件仪表盘元数据（不再截断为 4 项）。 */
-internal fun enabledPluginDashboardMetas(modules: List<DashboardModuleToggle>): List<PluginDashboardMetaDto> =
-    modules.mapNotNull { module ->
-        if (module.enabled) module.pluginMeta else null
-    }
-
-/** 返回已启用但尚未写入缓存映射的插件仪表盘，用于按需补拉。 */
-internal fun missingEnabledPluginDashboardMetas(
-    modules: List<DashboardModuleToggle>,
-    cachedWidgets: Map<String, String>,
-): List<PluginDashboardMetaDto> = enabledPluginDashboardMetas(modules)
-    .filter { meta ->
-        val modernKey = pluginDashboardModuleId(meta)
-        val legacyKey = "${meta.id}:${meta.key}"
-        modernKey !in cachedWidgets && legacyKey !in cachedWidgets
-    }
-
-/** 从缓存映射读取某个插件仪表盘的页面 JSON（兼容新稳定键与旧 `id:key` 内存键）。 */
-internal fun lookupCachedPluginWidget(
-    cachedWidgets: Map<String, String>?,
-    meta: PluginDashboardMetaDto,
-): String? {
-    if (cachedWidgets.isNullOrEmpty()) return null
-    return cachedWidgets[pluginDashboardModuleId(meta)] ?: cachedWidgets["${meta.id}:${meta.key}"]
 }
 
 /** 将持久化模块列表编码为 JSON 数组字符串。 */
@@ -331,22 +233,6 @@ internal fun savePersistedDashboardModules(
         .edit()
         .putString(scopeKey, encodePersistedDashboardModules(list))
         .apply()
-}
-
-private fun toPluginDashboardModuleToggle(
-    meta: PluginDashboardMetaDto,
-    enabled: Boolean,
-): DashboardModuleToggle {
-    val title = meta.name.ifBlank { meta.id }
-    val detail = listOf(meta.id, meta.key).filter(String::isNotBlank).joinToString(" · ")
-    val subtitle = if (detail.isNotBlank() && detail != title) moviePilotCoreText("插件仪表盘 · %@", detail) else moviePilotCoreText("插件仪表盘")
-    return DashboardModuleToggle(
-        id = pluginDashboardModuleId(meta),
-        title = title,
-        enabled = enabled,
-        subtitle = subtitle,
-        pluginMeta = meta,
-    )
 }
 
 private fun encodeLengthPrefixedParts(vararg parts: String): String =

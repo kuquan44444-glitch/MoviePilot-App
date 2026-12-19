@@ -644,14 +644,6 @@ data class SubscribeSearchSettingsSaveResult(
     val success: Boolean get() = failedKeys.isEmpty()
 }
 
-/** 插件仪表盘元信息。 */
-@Serializable
-data class PluginDashboardMetaDto(
-    val id: String = "",
-    val key: String = "",
-    val name: String = "",
-)
-
 /** 工作流与节点定义。 */
 @Serializable
 data class WorkflowActionDto(
@@ -2147,11 +2139,8 @@ data class ExploreSessionSnapshot(
 /** 仪表盘内存会话快照。 */
 data class DashboardSessionSnapshot(
     val stats: DashboardStatsDto = DashboardStatsDto(),
-    val communityProfileJson: String? = null,
     val latestMedia: List<MediaCardItem> = emptyList(),
     val schedules: List<ScheduledServiceDto> = emptyList(),
-    val pluginMetas: List<PluginDashboardMetaDto> = emptyList(),
-    val pluginWidgets: Map<String, String> = emptyMap(),
     val includesDownloaderStats: Boolean = true,
 )
 

@@ -65,7 +65,6 @@ import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Tv
-import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -85,7 +84,6 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -94,7 +92,6 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -143,7 +140,6 @@ import com.moviepilot.rustbridge.MediaCardItem
 import com.moviepilot.rustbridge.MoviePilotRepository
 import com.moviepilot.rustbridge.NetTestResultDto
 import com.moviepilot.rustbridge.NetTestTargetDto
-import com.moviepilot.rustbridge.PluginDashboardMetaDto
 import com.moviepilot.rustbridge.RecognizeResultDto
 import com.moviepilot.rustbridge.ScheduledServiceDto
 import com.moviepilot.rustbridge.SessionState
@@ -151,17 +147,10 @@ import com.moviepilot.rustbridge.SystemMessageDto
 import com.moviepilot.rustbridge.SystemModuleStatusDto
 import com.moviepilot.rustbridge.UserIdentity
 import com.moviepilot.rustcore.PermissionsFfi
-import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonNull
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.booleanOrNull
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.WeakHashMap
@@ -204,48 +193,10 @@ private fun cacheDashboardForScope(
     }
 }
 
-/** null 表示失败/不完整，空列表才表示已确认成功且没有卡片；不丢弃坏条目后冒充全量。 */
-private fun parseCompletePluginDashboardMetadata(raw: String): List<PluginDashboardMetaDto>? {
-    val root = runCatching { Json.parseToJsonElement(raw) }.getOrNull() ?: return null
-    val obj = root as? JsonObject
-    if (obj != null && "success" in obj && (obj["success"] as? JsonPrimitive)?.booleanOrNull != true) return null
-    val entries = when (root) {
-        is JsonArray -> root
-        is JsonObject -> when (val data = root["data"]) {
-            is JsonArray -> data
-            is JsonObject -> data["list"] as? JsonArray ?: data["items"] as? JsonArray
-            else -> root["list"] as? JsonArray ?: root["items"] as? JsonArray
-        }
-        else -> null
-    } ?: return null
-    return entries.map { entry ->
-        val meta = entry as? JsonObject ?: return null
-        val id = (meta["id"] as? JsonPrimitive)?.takeIf { it.isString }?.content
-            ?.takeIf { it.isNotBlank() } ?: return null
-        fun optionalString(key: String): String? = when (val value = meta[key]) {
-            null, JsonNull -> ""
-            is JsonPrimitive -> value.takeIf { it.isString }?.content
-            else -> null
-        }
-        PluginDashboardMetaDto(
-            id = id,
-            key = optionalString("key") ?: return null,
-            name = optionalString("name") ?: return null,
-        )
-    }.distinctBy(::pluginDashboardModuleId)
-}
-
-/** HTTP 成功也可能返回业务错误或登录页；失败文档不得替换监控器的最后成功正文。 */
-private fun successfulPluginDashboardBody(body: String): Boolean {
-    val root = runCatching { Json.parseToJsonElement(body) }.getOrNull() ?: return false
-    if (root is JsonObject && "success" in root && (root["success"] as? JsonPrimitive)?.booleanOrNull != true) return false
-    return true
-}
-
 /**
  * 「我的」个人中心与仪表盘：顶部展示用户头像与身份铭牌卡（`DashboardUserProfileCard`），
  * 顶栏右上角仅保留「消息中心」，支持自定义模块显隐与顺序编排、媒体库统计、存储环形图、
- * 下载器双速卡、社区勋章陈列墙、7 天整理趋势、系统负载、后台服务与插件仪表盘小组件。
+ * 下载器双速卡、7 天整理趋势、系统负载与后台服务。
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -274,7 +225,6 @@ fun DashboardScreen(
     val wideStatsRow = effectiveWidth >= 640
     val cardCols = AdaptiveDeviceLayout.cardGridColumns()
     val bottomOverlayInset = LocalBottomOverlayInset.current
-    val medalJson = remember { Json { ignoreUnknownKeys = true; isLenient = true; coerceInputValues = true } }
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
     val session by repository.session.collectAsState()
@@ -292,19 +242,8 @@ fun DashboardScreen(
     var savedModules by remember(repository, resourceSession, dashboardScopeKey) {
         mutableStateOf(loadPersistedDashboardModules(context, dashboardScopeKey))
     }
-    // 精简版：不加载插件仪表盘模块。
-    var pluginMetas by remember(repository, resourceSession, dashboardScopeKey) {
-        mutableStateOf(emptyList<PluginDashboardMetaDto>())
-    }
     var stats by remember(repository, resourceSession, dashboardScopeKey) { mutableStateOf(initialCache?.stats ?: DashboardStatsDto()) }
     var bgServices by remember(repository, resourceSession, dashboardScopeKey) { mutableStateOf(initialCache?.schedules ?: emptyList()) }
-    val initialPluginCards = remember(repository, resourceSession, dashboardScopeKey) {
-        initialCache?.pluginMetas.orEmpty().mapNotNull { meta ->
-            lookupCachedPluginWidget(initialCache?.pluginWidgets, meta)
-                ?.takeIf(::successfulPluginDashboardBody)
-                ?.let { pluginDashboardModuleId(meta) to PluginDashboardCardState(body = it, stale = true) }
-        }.toMap()
-    }
     var showModulesSheet by remember(repository, resourceSession, dashboardScopeKey) { mutableStateOf(false) }
     var isInitialLoading by remember(repository, resourceSession, dashboardScopeKey) { mutableStateOf(settingsContent == null && initialCache == null) }
     var isRefreshing by remember(repository, resourceSession, dashboardScopeKey) { mutableStateOf(false) }
@@ -317,8 +256,8 @@ fun DashboardScreen(
     }
     val modules = remember(repository, resourceSession, dashboardScopeKey) {
         mutableStateListOf<DashboardModuleToggle>().apply {
-            // 精简版仪表盘：仅保留媒体库统计与社区勋章，移除存储/下载器/CPU/内存/趋势/后台服务/插件模块。
-            addAll(mergeDashboardModules(savedModules, pluginMetas).filter { it.id == "media_stats" })
+            // 精简版仪表盘：仅保留媒体库统计，移除存储/下载器/CPU/内存/趋势/后台服务/插件/勋章模块。
+            addAll(mergeDashboardModules(savedModules).filter { it.id == "media_stats" })
         }
     }
 
@@ -403,104 +342,10 @@ fun DashboardScreen(
         ) == dashboardScopeKey
     }
 
-    val pluginTargetSession = resourceSession?.takeIf { isCurrentSessionScope(it) }
-    val currentPluginMetas by rememberUpdatedState(pluginMetas.associateBy(::pluginDashboardModuleId))
     // 失败仅影响当前刷新周期的单个分区，不能将临时失败持久化为用户关闭。
     val unavailable = remember(repository, resourceSession, dashboardScopeKey, dashboardRefreshRevision) {
         mutableStateOf(emptySet<String>())
     }
-    val enabledPluginCardIds = modules.filter {
-        it.enabled && it.pluginMeta != null && it.id !in unavailable.value
-    }.map { it.id }.toSet()
-    val currentPluginRequest by rememberUpdatedState(pluginTargetSession to dashboardRefreshRevision)
-    val currentDashboardVisible by rememberUpdatedState(isVisible)
-    val currentDashboardLifecycle by rememberUpdatedState(lifecycleOwner)
-    var successfulPluginMetadata by remember(repository, resourceSession, dashboardScopeKey) {
-        mutableStateOf<Pair<Int, Set<String>>?>(null)
-    }
-    val pluginMonitor = remember(repository, scope) {
-        PluginDashboardMonitor<DashboardResourceSessionSnapshot>(
-            scope = scope,
-            fetch = { expected, cardId ->
-                currentPluginMetas[cardId]?.let { meta ->
-                    repository.fetchPluginDashboardWidgetJson(meta.id, meta.key, expectedResourceSession = expected)
-                        ?.takeIf(::successfulPluginDashboardBody)
-                }
-            },
-            isSessionCurrent = repository::isDashboardResourceSessionCurrent,
-            nowMs = System::currentTimeMillis,
-        )
-    }
-    val pluginState by pluginMonitor.state.collectAsState()
-    DisposableEffect(pluginMonitor) {
-        onDispose { pluginMonitor.close() }
-    }
-    // 先在非活跃目标水合同代、同账号的缓存，再开始网络；不复用缓存的 loading/error。
-    DisposableEffect(pluginMonitor, resourceSession, dashboardScopeKey) {
-        pluginMonitor.update(null, visible = false, foreground = false, enabledCardIds = emptySet())
-        val expected = resourceSession
-        if (expected != null && isCurrentSessionScope()) {
-            pluginMonitor.update(expected, visible = false, foreground = false, enabledCardIds = enabledPluginCardIds,
-                refreshRevision = dashboardRefreshRevision)
-            pluginMonitor.restore(expected, initialPluginCards)
-        }
-        onDispose {
-            pluginMonitor.update(null, visible = false, foreground = false, enabledCardIds = emptySet())
-        }
-    }
-    val updatePluginTarget by rememberUpdatedState<(Boolean) -> Unit> { foreground ->
-        pluginMonitor.update(
-            session = pluginTargetSession,
-            visible = isVisible,
-            foreground = foreground,
-            enabledCardIds = enabledPluginCardIds,
-            refreshRevision = dashboardRefreshRevision,
-        )
-    }
-    // 生命周期观察者只随拥有者变化，不因单卡开关而暂停并重启其他卡的周期。
-    DisposableEffect(pluginMonitor, lifecycleOwner) {
-        val observer = LifecycleEventObserver { _, _ ->
-            updatePluginTarget(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
-        }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose {
-            lifecycleOwner.lifecycle.removeObserver(observer)
-            updatePluginTarget(false)
-        }
-    }
-    SideEffect {
-        updatePluginTarget(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
-        val expected = resourceSession
-        successfulPluginMetadata?.let { (revision, cardIds) ->
-            if (expected != null && isCurrentSessionScope()) pluginMonitor.replaceMetadata(expected, cardIds, revision)
-        }
-    }
-    val pluginsActive = isVisible && resourceForeground && resourceSession != null && isCurrentSessionScope()
-
-    fun successfulPluginBodies(
-        expected: DashboardResourceSessionSnapshot,
-        cached: DashboardSessionSnapshot?,
-        snapshot: PluginDashboardMonitorState<DashboardResourceSessionSnapshot> = pluginMonitor.state.value,
-    ): Map<String, String> = pluginMetas.mapNotNull { meta ->
-        val id = pluginDashboardModuleId(meta)
-        val body = snapshot.takeIf { it.session == expected }?.cards?.get(id)?.body
-            ?: lookupCachedPluginWidget(cached?.pluginWidgets, meta)
-        body?.let { id to it }
-    }.toMap()
-
-    LaunchedEffect(pluginMonitor, resourceSession, dashboardScopeKey) {
-        pluginMonitor.state.collect { snapshot ->
-            val expected = snapshot.session ?: return@collect
-            if (expected != resourceSession || !isCurrentSessionScope()) return@collect
-            val cached = scopedDashboardCache(repository, expected, dashboardScopeKey) ?: return@collect
-            val bodies = successfulPluginBodies(expected, cached, snapshot)
-            if (cached.pluginWidgets != bodies || cached.pluginMetas != pluginMetas) {
-                cacheDashboardForScope(repository, expected, dashboardScopeKey,
-                    cached.copy(pluginMetas = pluginMetas, pluginWidgets = bodies))
-            }
-        }
-    }
-
     fun persistVisibleModules(resetToDefaults: Boolean = false) {
         val updatedPersisted = if (resetToDefaults) {
             modules.map { PersistedDashboardModule(id = it.id, enabled = it.enabled) }
@@ -512,36 +357,14 @@ fun DashboardScreen(
     }
 
     fun acceptsDashboardRequest(expected: DashboardResourceSessionSnapshot, revision: Int): Boolean =
-        currentPluginRequest == (expected to revision) && revision == dashboardRefreshRevision && isCurrentSessionScope(expected)
-
-    /** 便捷 fetchPluginDashboardMetas 把失败折叠成空列表；使用同一仓库认证路径保留成功判别。 */
-    suspend fun fetchCompletePluginMetadata(expected: DashboardResourceSessionSnapshot): List<PluginDashboardMetaDto>? {
-        if (!isCurrentSessionScope(expected)) return null
-        val response = repository.authedRequest(
-            segments = listOf("plugin", "dashboard", "meta"),
-            expectedResourceSession = expected,
-            readTimeoutSeconds = 15,
-            callTimeoutSeconds = 15,
-            cancellable = true,
-        ).getOrNull()
-        currentCoroutineContext().ensureActive()
-        if (response == null || response.status !in 200..299 || !isCurrentSessionScope(expected)) return null
-        return parseCompletePluginDashboardMetadata(response.body)
-    }
+        revision == dashboardRefreshRevision && isCurrentSessionScope(expected)
 
     suspend fun loadDashboard(expected: DashboardResourceSessionSnapshot, requestRevision: Int) {
         val allowDownloader = false
         try {
             coroutineScope {
-                val statsDef = async { repository.fetchDashboardStats(includeDownloader = allowDownloader) }
-                val medalDef = async { null as String? }
-                val svcDef = async { emptyList<com.moviepilot.rustbridge.ScheduledServiceDto>() }
-                val metaDef = async { null as List<PluginDashboardMetaDto>? }
-
-                val loadedStats = statsDef.await()
-                val rawMedal = medalDef.await()
-                val loadedServices = svcDef.await()
-                val metas = metaDef.await()
+                val loadedStats = repository.fetchDashboardStats(includeDownloader = allowDownloader)
+                val loadedServices = emptyList<com.moviepilot.rustbridge.ScheduledServiceDto>()
                 currentCoroutineContext().ensureActive()
                 if (!acceptsDashboardRequest(expected, requestRevision)) return@coroutineScope
 
@@ -550,25 +373,11 @@ fun DashboardScreen(
                 lastLoadedRevision = requestRevision
                 loadedDownloaderStats = allowDownloader
 
-                // 只有经过 HTTP、信封和完整条目校验的 meta 才能删除旧卡；失败保留原编排和正文。
-                if (metas != null) {
-                    pluginMetas = metas
-                    successfulPluginMetadata = requestRevision to metas.map(::pluginDashboardModuleId).toSet()
-                    val mergedModules = mergeDashboardModules(savedModules, metas)
-                        .filter { it.id == "media_stats" }
-                    modules.clear()
-                    modules.addAll(mergedModules)
-                }
-
                 currentCoroutineContext().ensureActive()
                 if (!acceptsDashboardRequest(expected, requestRevision)) return@coroutineScope
-                val previous = scopedDashboardCache(repository, expected, dashboardScopeKey)
                 cacheDashboardForScope(repository, expected, dashboardScopeKey, DashboardSessionSnapshot(
                     stats = loadedStats,
-                    communityProfileJson = rawMedal ?: previous?.communityProfileJson,
                     schedules = loadedServices,
-                    pluginMetas = pluginMetas,
-                    pluginWidgets = successfulPluginBodies(expected, previous),
                     includesDownloaderStats = allowDownloader,
                 ))
             }
@@ -874,8 +683,6 @@ fun DashboardScreen(
                             serverUrl = auth.serverUrl,
                             resolvedAvatarUrl = repository.resolveImageUrl(auth.identity.avatar),
                             isAdmin = isAdmin,
-                            earnedCount = 0,
-                            onOpenMedals = {},
                         )
                     }
                 }
@@ -1071,41 +878,6 @@ fun DashboardScreen(
                             }
                         }
 
-                        "community" -> Unit
-
-                        else -> mod.pluginMeta?.let { meta ->
-                            val card = pluginState.takeIf {
-                                it.session == resourceSession && isCurrentSessionScope()
-                            }?.cards?.get(mod.id) ?: PluginDashboardCardState()
-                            item(key = "plugin-widget-${mod.id}") {
-                                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                                    NativeSectionHeader(title = meta.name.ifBlank { meta.id }, subtitle = strings.text("插件仪表盘"))
-                                    // 刷新/失败不卸载最后成功的正文，首刷失败的卡也保留状态和重试入口。
-                                    card.body?.let { widgetJson ->
-                                    }
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    ) {
-                                        Text(
-                                            pluginDashboardStatusLabel(card, pluginsActive),
-                                            modifier = Modifier.weight(1f),
-                                            color = if (card.error) colors.warning else colors.textMuted,
-                                            fontSize = 11.sp,
-                                        )
-                                        TextButton(
-                                            onClick = { pluginMonitor.retry(mod.id) },
-                                            enabled = pluginsActive && !card.loading,
-                                        ) {
-                                            Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(14.dp))
-                                            Spacer(Modifier.width(4.dp))
-                                            Text(if (card.error || card.body == null) moviePilotText("重试") else moviePilotText("刷新"), fontSize = 12.sp)
-                                        }
-                                    }
-                                }
-                            }
-                        }
                     }
                     idx += 1
                 }
@@ -1151,7 +923,7 @@ fun DashboardScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(moviePilotText("编辑我的模块"), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                        Text(moviePilotText("开关显隐并调整内置及插件仪表盘展示顺序"), color = colors.textSecondary, fontSize = 12.5.sp)
+                        Text(moviePilotText("开关显隐并调整内置模块展示顺序"), color = colors.textSecondary, fontSize = 12.5.sp)
                     }
                     NativeAdaptivePill(
                         title = moviePilotText("恢复默认"),
@@ -1160,7 +932,6 @@ fun DashboardScreen(
                             val reset = resetDashboardModulesPreservingGated(
                                 previousModules = modules.toList(),
                                 previousSaved = savedModules,
-                                pluginMetas = pluginMetas,
                                 resourceSearchEnabled = resourceSearchEnabled,
                             )
                             modules.clear()
@@ -1322,8 +1093,6 @@ private fun DashboardUserProfileCard(
     serverUrl: String,
     resolvedAvatarUrl: String?,
     isAdmin: Boolean,
-    earnedCount: Int,
-    onOpenMedals: () -> Unit,
 ) {
     val strings = rememberMoviePilotStrings()
     val colors = LocalMoviePilotColors.current
@@ -1416,34 +1185,6 @@ private fun DashboardUserProfileCard(
                         )
                     }
 
-                    if (earnedCount > 0) {
-                        val champagne = Color(0xFFE8C678)
-                        val champagneInk = if (colors.isDark) Color(0xFFF5DE9A) else Color(0xFF8C6214)
-                        Row(
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .background(champagne.copy(alpha = if (colors.isDark) 0.16f else 0.14f))
-                                .border(0.65.dp, champagne.copy(alpha = 0.38f), CircleShape)
-                                .clickable(onClick = onOpenMedals)
-                                .padding(horizontal = 9.dp, vertical = 3.5.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.WorkspacePremium,
-                                contentDescription = null,
-                                tint = champagneInk,
-                                modifier = Modifier.size(12.dp),
-                            )
-                            Text(
-                                text = strings.text("%@ 枚勋章", "${earnedCount}"),
-                                color = champagneInk,
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                maxLines = 1,
-                            )
-                        }
-                    }
                 }
 
                 Row(

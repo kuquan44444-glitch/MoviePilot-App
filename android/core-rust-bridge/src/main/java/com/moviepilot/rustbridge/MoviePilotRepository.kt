@@ -42,18 +42,6 @@ import java.io.IOException
 import java.security.MessageDigest
 import kotlin.math.roundToInt
 
-/** 已启用插件可绑定的桌面小组件目录描述项（兼容 `/api/v1/plugin/widgets/meta` 与仪表盘兜底）。 */
-data class PluginWidgetMetaDto(
-    val pluginId: String,
-    val pluginName: String,
-    val widgetKey: String = "",
-    val name: String,
-    val description: String = "",
-    val kind: String = "metrics",
-    val source: String = "widget",
-    val hasPage: Boolean = false,
-)
-
 /** 设置中心摘要快照缓存（二次进入设置页零等待秒开）。 */
 data class SettingsSummarySnapshot(
     val stats: DashboardStatsDto,
@@ -4877,86 +4865,6 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
                 nextRun = obj.str("next_run_i18n") ?: obj.str("next_run") ?: "",
             )
         }
-    }
-
-    /** 读取插件仪表板组件的元数据。 */
-    suspend fun fetchPluginDashboardMetas(): List<PluginDashboardMetaDto> {
-        val resp = authedRequest(listOf("plugin", "dashboard", "meta")).getOrNull()
-        return extractArray(resp?.body).mapNotNull { el ->
-            val obj = el.asObj() ?: return@mapNotNull null
-            PluginDashboardMetaDto(
-                id = obj.str("id") ?: return@mapNotNull null,
-                key = obj.str("key") ?: "",
-                name = obj.str("name_i18n") ?: obj.str("name") ?: "",
-            )
-        }
-    }
-
-    /** 为指定插件组件读取仪表板展示数据。 */
-    suspend fun fetchPluginDashboardWidgetJson(
-        id: String,
-        key: String,
-        expectedResourceSession: DashboardResourceSessionSnapshot? = null,
-    ): String? {
-        val segs = if (key.isNotBlank()) listOf("plugin", "dashboard", id, key) else listOf("plugin", "dashboard", id)
-        val resp = authedRequest(
-            segs,
-            expectedResourceSession = expectedResourceSession,
-            readTimeoutSeconds = 15,
-            callTimeoutSeconds = 15,
-            cancellable = true,
-        ).getOrNull() ?: return null
-        return if (resp.status in 200..299) resp.body else null
-    }
-
-    /** 拉取后端已启用插件的桌面小组件目录（`GET /api/v1/plugin/widgets/meta`，旧版后端 404 时自动回退仪表盘元信息）。 */
-    suspend fun fetchPluginWidgetMetas(): List<PluginWidgetMetaDto> {
-        val resp = authedRequest(listOf("plugin", "widgets", "meta")).getOrNull()
-        if (resp != null && resp.status in 200..299) {
-            val parsed = extractArray(resp.body).mapNotNull { el ->
-                val obj = el.asObj() ?: return@mapNotNull null
-                val pid = obj.str("plugin_id") ?: obj.str("pluginId") ?: obj.str("id") ?: return@mapNotNull null
-                val pname = obj.str("plugin_name_i18n") ?: obj.str("plugin_name")
-                    ?: obj.str("pluginName") ?: pid
-                val wkey = obj.str("key") ?: obj.str("widgetKey") ?: ""
-                val wname = obj.str("name_i18n") ?: obj.str("name") ?: pname
-                PluginWidgetMetaDto(
-                    pluginId = pid,
-                    pluginName = pname,
-                    widgetKey = wkey,
-                    name = wname,
-                    description = obj.str("description_i18n") ?: obj.str("description") ?: "",
-                    kind = obj.str("kind") ?: "metrics",
-                    source = obj.str("source") ?: "widget",
-                    hasPage = obj.bool("has_page") ?: obj.bool("hasPage") ?: false,
-                )
-            }
-            if (parsed.isNotEmpty()) return parsed
-        }
-        return fetchPluginDashboardMetas().map { dash ->
-            PluginWidgetMetaDto(
-                pluginId = dash.id,
-                pluginName = dash.id,
-                widgetKey = dash.key,
-                name = dash.name.ifBlank { dash.id },
-                kind = "metrics",
-                source = "dashboard",
-                hasPage = true,
-            )
-        }
-    }
-
-    /** 拉取单个插件的专属桌面小组件快照 JSON（`GET /api/v1/plugin/widgets/{pluginId}?key=...`；不支持或为空时返回 `null` 供上层回退）。 */
-    suspend fun fetchPluginWidgetSnapshotJson(pluginId: String, widgetKey: String = ""): String? {
-        if (pluginId.isBlank()) return null
-        val q = if (widgetKey.isNotBlank()) listOf("key" to widgetKey) else emptyList()
-        val resp = authedRequest(listOf("plugin", "widgets", pluginId), query = q).getOrNull() ?: return null
-        if (resp.status !in 200..299) return null
-        val trimmed = resp.body.trim()
-        if (trimmed.isEmpty() || trimmed == "null" || trimmed == "{}") return null
-        val obj = extractObject(trimmed)
-        if (obj != null && obj.isEmpty()) return null
-        return trimmed
     }
 
     /** 读取有限系统日志快照；后端 `length=-1` 按新到旧返回，正数会开启持续 SSE。 */

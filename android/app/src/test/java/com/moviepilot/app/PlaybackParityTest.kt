@@ -212,13 +212,13 @@ class PlaybackParityTest {
     }
 
     @Test
-    fun pipAspectRatioClampingAndDashboardCommunityFirstOrder() {
+    fun pipAspectRatioClampingAndDashboardMediaStatsFirstOrder() {
         assertEquals(16 to 9, PlaybackPipBridge.clampAspectRatioPair(0, 0))
         assertEquals(1920 to 1080, PlaybackPipBridge.clampAspectRatioPair(1920, 1080))
         assertEquals(239 to 100, PlaybackPipBridge.clampAspectRatioPair(3840, 1000))
         assertEquals(100 to 239, PlaybackPipBridge.clampAspectRatioPair(400, 1600))
 
-        assertEquals("community", defaultDashboardModuleIds().first())
+        assertEquals("media_stats", defaultDashboardModuleIds().first())
         val moduleIds = defaultDashboardModuleIds()
         assertEquals(1, moduleIds.count { it == "cpu" })
         assertEquals(1, moduleIds.count { it == "memory" })

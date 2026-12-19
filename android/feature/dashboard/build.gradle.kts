@@ -15,6 +15,22 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
+    // Slimmed movie/TV/music app: plugin dashboard monitor/presentation stay
+    // on disk for reference but out of the compiled package, with their tests.
+    sourceSets {
+        getByName("main") {
+            java.exclude(
+                "**/PluginDashboardMonitor.kt",
+                "**/PluginDashboardPresentation.kt",
+            )
+        }
+        getByName("test") {
+            java.exclude(
+                "**/PluginDashboardMonitorTest.kt",
+                "**/PluginDashboardPresentationTest.kt",
+            )
+        }
+    }
 }
 
 dependencies {
