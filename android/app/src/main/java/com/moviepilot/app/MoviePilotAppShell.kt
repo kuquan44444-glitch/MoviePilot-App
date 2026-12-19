@@ -134,8 +134,6 @@ import com.moviepilot.feature.settings.SubtitleFontsScreen
 import com.moviepilot.feature.settings.SettingsHubScreen
 import com.moviepilot.feature.subscribe.SubscribeHistoryScreen
 import com.moviepilot.feature.subscribe.SubscriptionsScreen
-import com.moviepilot.medal3d.CommunityProfile
-import com.moviepilot.medal3d.NativeCommunityMedalShowcaseOverlay
 import com.moviepilot.media.FloatingMiniMusicBar
 import com.moviepilot.media.LocalPlaybackHistoryStore
 import com.moviepilot.media.EmbeddedAudioMetadataFetcher
@@ -374,7 +372,6 @@ fun MoviePilotRootShell(
     var pendingCellularRequest by remember { mutableStateOf<MediaPlaybackRequest?>(null) }
     var pendingExternalRequest by remember { mutableStateOf<MediaPlaybackRequest?>(null) }
     var cellularConfirmedInSession by rememberSaveable { mutableStateOf(false) }
-    var activeMedalShowcase by remember { mutableStateOf<Pair<CommunityProfile, String>?>(null) }
 
     var isInPipMode by remember(activity) {
         mutableStateOf(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) activity?.isInPictureInPictureMode == true else false)
@@ -1097,7 +1094,6 @@ fun MoviePilotRootShell(
 
     // Android 系统 Back 返回键 / 边缘侧滑统一接管
     val canHandleBack = activePlayerRequest != null ||
-        activeMedalShowcase != null ||
         isSwitchingServer ||
         (session is SessionState.Authenticated && (activeStack.isNotEmpty() || selectedTab != MainTab.Discover))
 
@@ -1114,7 +1110,6 @@ fun MoviePilotRootShell(
                     activePlayerRequest = null
                 }
             }
-            activeMedalShowcase != null -> activeMedalShowcase = null
             isSwitchingServer -> {
                 languages.cancelPending()
                 isSwitchingServer = false
@@ -1257,7 +1252,6 @@ fun MoviePilotRootShell(
             val kind = obj?.get("kind")?.jsonPrimitive?.content
 
             if (kind == "playDirect") {
-                activeMedalShowcase = null
                 val url = obj["direct_url"]?.jsonPrimitive?.content.orEmpty()
                 if (url.isNotBlank()) {
                     startPlayback(
@@ -1287,7 +1281,6 @@ fun MoviePilotRootShell(
                 languages.cancelPending()
                 isSwitchingServer = false
             }
-            activeMedalShowcase = null
             if (obj != null) {
                 when (kind) {
                     "playMediaServerItem" -> {
@@ -1434,8 +1427,8 @@ fun MoviePilotRootShell(
 
     val authSession = session as? SessionState.Authenticated
     val isTopLevelTab = currentRoute == AppRoute.TabRoot
-    val showWideRail = isWideCanvas && authSession != null && !isSwitchingServer && activeMedalShowcase == null && activePlayerRequest == null && !isInPipMode
-    val showBottomNav = authSession != null && !isSwitchingServer && isTopLevelTab && !isWideCanvas && activeMedalShowcase == null && activePlayerRequest == null && !isInPipMode
+    val showWideRail = isWideCanvas && authSession != null && !isSwitchingServer && activePlayerRequest == null && !isInPipMode
+    val showBottomNav = authSession != null && !isSwitchingServer && isTopLevelTab && !isWideCanvas && activePlayerRequest == null && !isInPipMode
     LaunchedEffect(musicFeatureEnabled) {
         if (!musicFeatureEnabled) {
             tabStacks.keys.toList().forEach { tab ->
@@ -1455,7 +1448,7 @@ fun MoviePilotRootShell(
             }
         }
     }
-    val showMiniMusicBar = (musicFeatureEnabled || bgAudioRequest?.isSessionBound == false) && bgAudioRequest != null && !isSwitchingServer && activeMedalShowcase == null && activePlayerRequest == null && !isInPipMode
+    val showMiniMusicBar = (musicFeatureEnabled || bgAudioRequest?.isSessionBound == false) && bgAudioRequest != null && !isSwitchingServer && activePlayerRequest == null && !isInPipMode
 
     val navBarBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val bottomOverlayInset = when {
@@ -1603,7 +1596,7 @@ fun MoviePilotRootShell(
                                                         .fillMaxSize()
                                                         .remotePageFocus(
                                                             active = isActiveRoot && activePlayerRequest == null &&
-                                                                activeMedalShowcase == null && !isInPipMode,
+                                                                !isInPipMode,
                                                         )
                                                         .layout { measurable, constraints ->
                                                             val placeable = measurable.measure(constraints)
@@ -1657,10 +1650,9 @@ fun MoviePilotRootShell(
                                                             MainTab.Dashboard -> DashboardScreen(
                                                                 repository = repository,
                                                                 onOpenMessages = { pushRoute(AppRoute.Messages) },
-                                                                onOpenMedalShowcase = { profile, key -> activeMedalShowcase = profile to key },
                                                                 permissions = s.permissions,
                                                                 isVisible = isActiveRoot && activePlayerRequest == null &&
-                                                                    activeMedalShowcase == null && !isInPipMode,
+                                                                    !isInPipMode,
                                                                 onBackToDiscover = { selectedTabId = MainTab.Discover.id },
                                                                 onOpenContinueWatching = {
                                                                     clearTabStack(MainTab.Discover)
@@ -1747,7 +1739,7 @@ fun MoviePilotRootShell(
                                                         Box(
                                                             modifier = Modifier.fillMaxSize().remotePageFocus(
                                                                 active = route == currentRoute && stateKey == currentStateKey &&
-                                                                    activePlayerRequest == null && activeMedalShowcase == null && !isInPipMode,
+                                                                    activePlayerRequest == null && !isInPipMode,
                                                             ),
                                                         ) {
                                                                     when (route) {
@@ -1804,7 +1796,7 @@ fun MoviePilotRootShell(
                                                                         item = route.item,
                                                                         repository = repository,
                                                                         remoteFocusActive = route == currentRoute && stateKey == currentStateKey &&
-                                                                            activePlayerRequest == null && activeMedalShowcase == null && !isInPipMode,
+                                                                            activePlayerRequest == null && !isInPipMode,
                                                                         onBack = requestRouteBack,
                                                                         onPlayMedia = ::startPlayback,
                                                                         onOpenPerson = { p -> pushRoute(AppRoute.PersonDetail(p)) },
@@ -1832,7 +1824,7 @@ fun MoviePilotRootShell(
                                                                         fallbackPoster = route.fallbackPoster,
                                                                         repository = repository,
                                                                         remoteFocusActive = route == currentRoute && stateKey == currentStateKey &&
-                                                                            activePlayerRequest == null && activeMedalShowcase == null && !isInPipMode,
+                                                                            activePlayerRequest == null && !isInPipMode,
                                                                         onBack = requestRouteBack,
                                                                         onPlayMedia = ::startPlayback,
                                                                         onOpenMedia = ::openMediaSmart,
@@ -2120,20 +2112,6 @@ fun MoviePilotRootShell(
                         )
                     }
                 }
-            }
-
-            // 6. 全屏 OpenGL ES 3D 社区勋章互动舞台
-            activeMedalShowcase?.let { (profile, initialKey) ->
-                NativeCommunityMedalShowcaseOverlay(
-                    profile = profile,
-                    initialKey = initialKey,
-                    onDismiss = { activeMedalShowcase = null },
-                    onRefreshProfile = {
-                        repository.fetchCommunityProfileJson(refresh = true)?.let { raw ->
-                            runCatching { medalJson.decodeFromString<CommunityProfile>(raw) }.getOrNull()
-                        }
-                    },
-                )
             }
 
             // 7. 全屏原生音视频播放器覆盖层（音频复用根壳共享 ExoPlayer；视频独立释放并在退出后恢复后台音频会话）

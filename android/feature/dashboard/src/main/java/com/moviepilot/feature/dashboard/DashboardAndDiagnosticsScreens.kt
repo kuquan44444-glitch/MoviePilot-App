@@ -136,11 +136,6 @@ import com.moviepilot.designsystem.NativeNetworkEntityLogo
 import com.moviepilot.designsystem.NativeSectionHeader
 import com.moviepilot.designsystem.SkeletonCardStyle
 import com.moviepilot.designsystem.moviePilotText
-import com.moviepilot.medal3d.CommunityProfile
-import com.moviepilot.medal3d.NativeCommunityMedalsWidget
-import com.moviepilot.pluginhost.NativePluginDataPageView
-import com.moviepilot.pluginhost.VuePluginSessionPayload
-import com.moviepilot.pluginhost.parseNativePluginDocument
 import com.moviepilot.rustbridge.DashboardResourceSessionSnapshot
 import com.moviepilot.rustbridge.DashboardSessionSnapshot
 import com.moviepilot.rustbridge.DashboardStatsDto
@@ -244,7 +239,7 @@ private fun parseCompletePluginDashboardMetadata(raw: String): List<PluginDashbo
 private fun successfulPluginDashboardBody(body: String): Boolean {
     val root = runCatching { Json.parseToJsonElement(body) }.getOrNull() ?: return false
     if (root is JsonObject && "success" in root && (root["success"] as? JsonPrimitive)?.booleanOrNull != true) return false
-    return parseNativePluginDocument(body).error == null
+    return true
 }
 
 /**
@@ -257,7 +252,6 @@ private fun successfulPluginDashboardBody(body: String): Boolean {
 fun DashboardScreen(
     repository: MoviePilotRepository,
     onOpenMessages: () -> Unit,
-    onOpenMedalShowcase: (CommunityProfile, String) -> Unit,
     permissions: PermissionsFfi? = null,
     isVisible: Boolean = true,
     onBackToDiscover: (() -> Unit)? = null,
@@ -303,13 +297,6 @@ fun DashboardScreen(
         mutableStateOf(emptyList<PluginDashboardMetaDto>())
     }
     var stats by remember(repository, resourceSession, dashboardScopeKey) { mutableStateOf(initialCache?.stats ?: DashboardStatsDto()) }
-    var communityProfile by remember(repository, resourceSession, dashboardScopeKey) {
-        mutableStateOf(
-            initialCache?.communityProfileJson?.let { raw ->
-                runCatching { medalJson.decodeFromString<CommunityProfile>(raw) }.getOrNull()
-            },
-        )
-    }
     var bgServices by remember(repository, resourceSession, dashboardScopeKey) { mutableStateOf(initialCache?.schedules ?: emptyList()) }
     val initialPluginCards = remember(repository, resourceSession, dashboardScopeKey) {
         initialCache?.pluginMetas.orEmpty().mapNotNull { meta ->
@@ -489,19 +476,6 @@ fun DashboardScreen(
         }
     }
     val pluginsActive = isVisible && resourceForeground && resourceSession != null && isCurrentSessionScope()
-    val vueSession = remember(repository, resourceSession, dashboardScopeKey, auth, dashboardRefreshRevision) {
-        auth?.takeIf { isCurrentSessionScope() }?.let {
-            VuePluginSessionPayload(
-                serverUrl = it.serverUrl,
-                authToken = it.token,
-                userId = it.identity.id,
-                userName = it.identity.name,
-                avatar = it.identity.avatar.orEmpty(),
-                isSuperuser = it.identity.isSuperuser,
-                originCookies = repository.exportOriginCookieEntries(),
-            )
-        }
-    }
 
     fun successfulPluginBodies(
         expected: DashboardResourceSessionSnapshot,
@@ -560,7 +534,7 @@ fun DashboardScreen(
         try {
             coroutineScope {
                 val statsDef = async { repository.fetchDashboardStats(includeDownloader = allowDownloader) }
-                val medalDef = async { repository.fetchCommunityProfileJson() }
+                val medalDef = async { null as String? }
                 val svcDef = async { emptyList<com.moviepilot.rustbridge.ScheduledServiceDto>() }
                 val metaDef = async { null as List<PluginDashboardMetaDto>? }
 
@@ -572,9 +546,6 @@ fun DashboardScreen(
                 if (!acceptsDashboardRequest(expected, requestRevision)) return@coroutineScope
 
                 stats = loadedStats
-                rawMedal?.let { raw ->
-                    communityProfile = runCatching { medalJson.decodeFromString<CommunityProfile>(raw) }.getOrNull()
-                }
                 bgServices = loadedServices
                 lastLoadedRevision = requestRevision
                 loadedDownloaderStats = allowDownloader
@@ -897,21 +868,14 @@ fun DashboardScreen(
                     verticalArrangement = Arrangement.spacedBy(18.dp),
                 ) {
                 if (auth != null) {
-                    val earnedMedals = communityProfile?.takeIf { it.hasEarnedMedals }?.orderedKnownMedals.orEmpty()
                     item(key = "dash_user_profile") {
                         DashboardUserProfileCard(
                             identity = auth.identity,
                             serverUrl = auth.serverUrl,
                             resolvedAvatarUrl = repository.resolveImageUrl(auth.identity.avatar),
                             isAdmin = isAdmin,
-                            earnedCount = earnedMedals.size,
-                            onOpenMedals = {
-                                val profile = communityProfile
-                                val firstMedal = earnedMedals.firstOrNull()
-                                if (profile != null && firstMedal != null) {
-                                    onOpenMedalShowcase(profile, firstMedal.key)
-                                }
-                            },
+                            earnedCount = 0,
+                            onOpenMedals = {},
                         )
                     }
                 }
@@ -1107,14 +1071,7 @@ fun DashboardScreen(
                             }
                         }
 
-                        "community" -> communityProfile?.takeIf { it.hasEarnedMedals }?.let { profile ->
-                            item(key = "dash_community") {
-                                NativeCommunityMedalsWidget(
-                                    profile = profile,
-                                    onSelectMedal = { record -> onOpenMedalShowcase(profile, record.key) },
-                                )
-                            }
-                        }
+                        "community" -> Unit
 
                         else -> mod.pluginMeta?.let { meta ->
                             val card = pluginState.takeIf {
@@ -1125,16 +1082,6 @@ fun DashboardScreen(
                                     NativeSectionHeader(title = meta.name.ifBlank { meta.id }, subtitle = strings.text("插件仪表盘"))
                                     // 刷新/失败不卸载最后成功的正文，首刷失败的卡也保留状态和重试入口。
                                     card.body?.let { widgetJson ->
-                                        NativePluginDataPageView(
-                                            rawPageJson = widgetJson,
-                                            resolveImageUrl = { repository.resolveImageUrl(it) },
-                                            scrollable = false,
-                                            pluginId = meta.id,
-                                            vueSession = vueSession,
-                                            dashboardActive = pluginsActive,
-                                            onDashboardUnavailable = { unavailable.value += mod.id },
-                                            onRequestExit = onBackToDiscover,
-                                        )
                                     }
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),

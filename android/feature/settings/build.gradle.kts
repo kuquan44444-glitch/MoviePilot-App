@@ -25,7 +25,6 @@ android {
 dependencies {
     implementation(project(":design-system"))
     implementation(project(":core-rust-bridge"))
-    implementation(project(":core-plugin-host"))
     implementation(project(":core-media"))
     implementation(project(":feature:subscribe"))
     implementation(libs.androidx.lifecycle.viewmodel.compose)

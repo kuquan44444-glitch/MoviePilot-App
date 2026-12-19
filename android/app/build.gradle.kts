@@ -94,8 +94,6 @@ dependencies {
     implementation(project(":core-rust-bridge"))
     implementation(project(":design-system"))
     implementation(project(":core-media"))
-    implementation(project(":core-medal3d"))
-    implementation(project(":core-plugin-host"))
     implementation(project(":widget"))
     implementation(project(":feature:auth"))
     implementation(project(":feature:discover"))

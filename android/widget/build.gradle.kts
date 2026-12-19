@@ -21,7 +21,6 @@ android {
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
     testOptions { unitTests.isIncludeAndroidResources = true }
-    sourceSets.getByName("test").resources.srcDir("../core-plugin-host/src/test/resources")
 }
 
 dependencies {
@@ -32,7 +31,6 @@ dependencies {
     implementation(libs.androidx.work.runtime.ktx)
     testImplementation(libs.junit)
     // 仅测试真实插件桥与桌面共享存储，不让正式 widget 依赖插件宿主。
-    testImplementation(project(":core-plugin-host"))
     testImplementation(libs.androidx.camera.view)
     testImplementation("org.robolectric:robolectric:4.14.1")
     testImplementation("androidx.work:work-testing:${libs.versions.workRuntime.get()}")

@@ -26,8 +26,6 @@ include(
     ":core-rust-bridge",
     ":design-system",
     ":core-media",
-    ":core-medal3d",
-    ":core-plugin-host",
     ":widget",
     ":feature:auth",
     ":feature:discover",

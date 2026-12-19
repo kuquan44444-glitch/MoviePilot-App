@@ -96,7 +96,6 @@ import com.moviepilot.designsystem.NativeFormMultilineRow
 import com.moviepilot.designsystem.NativeFormToggleRow
 import com.moviepilot.designsystem.NativeGlassSheet
 import com.moviepilot.feature.subscribe.SubscribeEditorSheet
-import com.moviepilot.pluginhost.runtime.AndroidAgentPetManager
 import com.moviepilot.designsystem.NativeNetworkEntityLogo
 import com.moviepilot.designsystem.NativeSkeletonBlock
 import com.moviepilot.designsystem.PlaybackPreferencesStore
@@ -595,9 +594,6 @@ private fun SystemEnvSettingsScaffold(
                                         policy = it
                                         draft = it.initial
                                         notice = if (assistantOnly) moviePilotCoreText("智能助手设置已保存") else moviePilotCoreText("系统设置已保存")
-                                        if (assistantOnly) {
-                                            AndroidAgentPetManager.refresh(repository)
-                                        }
                                     },
                                     onFailure = { notice = moviePilotCoreText("未能保存全部设置，请检查输入和服务端变化后重试") },
                                 )
@@ -624,9 +620,7 @@ private fun SystemEnvSettingsScaffold(
                                 label = moviePilotText("悬浮智能助手"),
                                 checked = appearance.showAgentMascot,
                                 onCheckedChange = { enabled ->
-                                    if (AndroidAgentPetManager.canShowFloatingAssistant) {
-                                        appearance.updateShowAgentMascot(enabled)
-                                    }
+                                    appearance.updateShowAgentMascot(enabled)
                                 },
                             )
                         }
