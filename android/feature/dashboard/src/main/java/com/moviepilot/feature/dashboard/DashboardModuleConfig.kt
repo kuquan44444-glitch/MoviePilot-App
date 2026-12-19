@@ -40,7 +40,7 @@ internal data class PersistedDashboardModule(
 
 /** 返回「我的」仪表盘默认内置模块列表（`社区勋章` 置顶紧随用户身份卡之后，对齐 iOS 布局）。 */
 internal fun defaultBuiltinDashboardModules(): List<DashboardModuleToggle> = listOf(
-    DashboardModuleToggle("community", "社区勋章", true),
+    DashboardModuleToggle("community", "社区勋章", false),
     DashboardModuleToggle("media_stats", "媒体库统计", true),
     DashboardModuleToggle("storage", "存储空间", true),
     DashboardModuleToggle("downloader", "下载器", true),

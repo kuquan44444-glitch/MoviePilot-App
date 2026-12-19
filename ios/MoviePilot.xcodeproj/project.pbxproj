@@ -82,7 +82,6 @@
 		8464FBB90159A6B122B561E9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16DC09F74832A0B86B73E0DB /* AppDelegate.swift */; };
 		84AE13A4269BC8E170F55FBA /* CloudflareAccessAuthManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97610FF39071EFA48CFFA829 /* CloudflareAccessAuthManager.swift */; };
 		84F5B4F5B036CE1992EE9C26 /* NativeResourceSearchPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E0B3A43D3BA4AA717CEB29B /* NativeResourceSearchPage.swift */; };
-		88CB04BEB4BEB2FD5E1189F7 /* CommunityMedals in Resources */ = {isa = PBXBuildFile; fileRef = B49D224903D83A20EF07FF85 /* CommunityMedals */; };
 		8DF4FDF3C653CBAE5E342F13 /* NativeV2EntryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8610FEB4EE38230CD0D07A1 /* NativeV2EntryTests.swift */; };
 		8DF5E1BB381E11AE01C5C435 /* NativeV2RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57AF1DC6B88739AE85862902 /* NativeV2RootView.swift */; };
 		98EB4831D3C52B37D00D990D /* NativePluginComboboxEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FA5AFA5548F3E007A5709E9 /* NativePluginComboboxEditor.swift */; };
@@ -292,7 +291,6 @@
 		B27822CB5BB7D354B979B834 /* NativePluginFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativePluginFormView.swift; sourceTree = "<group>"; };
 		B3191247C287F641E8A353FB /* DanmakuRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DanmakuRepository.swift; sourceTree = "<group>"; };
 		B3FF0D1740E03C0842FF3D7E /* PluginRemoteRuntimeModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginRemoteRuntimeModels.swift; sourceTree = "<group>"; };
-		B49D224903D83A20EF07FF85 /* CommunityMedals */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CommunityMedals; path = MoviePilot/Resources/CommunityMedals; sourceTree = SOURCE_ROOT; };
 		B6459B12BBE68089FA81AC88 /* NativeMessagesPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeMessagesPage.swift; sourceTree = "<group>"; };
 		B8610FEB4EE38230CD0D07A1 /* NativeV2EntryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeV2EntryTests.swift; sourceTree = "<group>"; };
 		BA55C5DBA34709C2C112810C /* NativeChannelSettingsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeChannelSettingsViews.swift; sourceTree = "<group>"; };
@@ -579,7 +577,6 @@
 			children = (
 				2A663A5F20E9060A67A02499 /* APNs.entitlements */,
 				15977B3A7EE8DCEF7B5257CF /* Assets.xcassets */,
-				B49D224903D83A20EF07FF85 /* CommunityMedals */,
 				571C52ACC53E9ADFF2774ACA /* LaunchScreen.storyboard */,
 				E0B1D45452F242A84DDE3942 /* PluginShell */,
 				074E2F176D7B19065BD0557F /* ThirdPartyNotices.txt */,
@@ -844,7 +841,6 @@
 				3B22A4EB41CF32589C9A3EEA /* AetherEngine.txt in Resources */,
 				AEB7D68B80561D3B2774DCAF /* Anime4K.txt in Resources */,
 				FBCCCA54858635AC0FAFCBBE /* Assets.xcassets in Resources */,
-				88CB04BEB4BEB2FD5E1189F7 /* CommunityMedals in Resources */,
 				DD0E2E99E6765F70226EBAF8 /* InfoPlist.strings in Resources */,
 				15DF985A642C27B0E864715B /* LGPL-2.1.txt in Resources */,
 				E4468F866BDEF9BB3036AF33 /* LaunchScreen.storyboard in Resources */,

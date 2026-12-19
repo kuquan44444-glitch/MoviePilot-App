@@ -2085,7 +2085,7 @@ private struct NativeDashboardWidgetConfig: Identifiable, Codable, Equatable, Se
 
   static var defaults: [NativeDashboardWidgetConfig] { [
     NativeDashboardWidgetConfig(
-      id: "communityMedals", title: L10n.text("社区勋章"), symbol: "medal.fill", enabled: true),
+      id: "communityMedals", title: L10n.text("社区勋章"), symbol: "medal.fill", enabled: false),
     NativeDashboardWidgetConfig(
       id: "statistics", title: L10n.text("媒体库统计"), symbol: "film.stack", enabled: true),
     NativeDashboardWidgetConfig(

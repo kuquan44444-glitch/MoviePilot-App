@@ -79,6 +79,11 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+    sourceSets {
+        getByName("main") {
+            assets.exclude("community_medals/**")
+        }
+    }
     buildFeatures {
         compose = true
         buildConfig = true

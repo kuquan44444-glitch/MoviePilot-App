@@ -334,7 +334,7 @@ export struct HarmonyDashboardPage {
   /** 判断指定仪表盘模块在当前策略下是否可见（隐藏下载器模块时保留持久化配置）。 */
   private isDashboardModuleVisible(modId: string): boolean {
     // 精简版仪表盘：仅保留媒体库统计与社区勋章。
-    return modId === 'media_stats' || modId === 'medals';
+    return modId === 'media_stats';
   }
 
   /** 返回当前策略下可见的仪表盘模块列表，完整保持原有排序。 */

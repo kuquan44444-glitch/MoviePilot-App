@@ -331,7 +331,7 @@ fun DashboardScreen(
     val modules = remember(repository, resourceSession, dashboardScopeKey) {
         mutableStateListOf<DashboardModuleToggle>().apply {
             // 精简版仪表盘：仅保留媒体库统计与社区勋章，移除存储/下载器/CPU/内存/趋势/后台服务/插件模块。
-            addAll(mergeDashboardModules(savedModules, pluginMetas).filter { it.id == "media_stats" || it.id == "community" })
+            addAll(mergeDashboardModules(savedModules, pluginMetas).filter { it.id == "media_stats" })
         }
     }
 
@@ -584,7 +584,7 @@ fun DashboardScreen(
                     pluginMetas = metas
                     successfulPluginMetadata = requestRevision to metas.map(::pluginDashboardModuleId).toSet()
                     val mergedModules = mergeDashboardModules(savedModules, metas)
-                        .filter { it.id == "media_stats" || it.id == "community" }
+                        .filter { it.id == "media_stats" }
                     modules.clear()
                     modules.addAll(mergedModules)
                 }
