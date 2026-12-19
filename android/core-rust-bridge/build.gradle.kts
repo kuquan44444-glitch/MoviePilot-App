@@ -21,6 +21,29 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+    // Slimmed movie/TV/music app: agent conversation bridge stays on disk
+    // for reference but out of the compiled package, with its tests.
+    sourceSets {
+        getByName("main") {
+            java.exclude(
+                "**/AgentConversationAdapter.kt",
+                "**/AgentConversationCallbacks.kt",
+                "**/AgentConversationController.kt",
+                "**/AgentConversationModel.kt",
+                "**/AgentConversationSession.kt",
+            )
+        }
+        getByName("test") {
+            java.exclude(
+                "**/AgentConversationAdapterTest.kt",
+                "**/AgentConversationCallbacksTest.kt",
+                "**/AgentConversationCodecTest.kt",
+                "**/AgentConversationControllerTest.kt",
+                "**/AgentConversationSequenceTest.kt",
+                "**/AgentHistoryRecoveryTest.kt",
+            )
+        }
+    }
 }
 
 dependencies {

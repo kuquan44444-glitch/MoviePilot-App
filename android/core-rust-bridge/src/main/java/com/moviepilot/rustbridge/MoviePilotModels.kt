@@ -790,128 +790,15 @@ data class ScheduledServiceDto(
     val nextRun: String = "",
 )
 
-/** AI 智能助手结构化工具调用条目（支持分组折叠与运行/完成/出错状态）。 */
-@Serializable
-data class AgentToolEntryDto(
-    val id: String = "",
-    val toolName: String = "",
-    val message: String = "",
-    val structured: Boolean = true,
-    val status: String = "running", // "running" | "done" | "error"
-)
-
-/** AI 智能助手附件（图片 / 文件 / 语音，含上传引用与下载地址）。 */
-@Serializable
-data class AgentAttachmentDto(
-    val kind: String = "file", // "image" | "audio" | "file"
-    val ref: String = "",
-    val url: String = "",
-    val downloadUrl: String = "",
-    val name: String = "",
-    val mimeType: String = "",
-    val size: Long = 0L,
-    @SerialName("sha256") val sha256: String = "",
-    val localPath: String = "",
-)
-
-/** AI 智能助手交互选择按钮与卡片。 */
-@Serializable
-data class AgentChoiceButtonDto(
-    val label: String = "",
-    val callbackData: String = "",
-)
-
-@Serializable
-data class AgentChoiceCardDto(
-    val id: String = "",
-    val title: String = "",
-    val buttons: List<AgentChoiceButtonDto> = emptyList(),
-    val selectedLabel: String? = null,
-)
-
-/** AI 智能助手历史会话摘要。 */
-@Serializable
-data class AgentSessionSummaryDto(
-    val sessionId: String = "",
-    val title: String = moviePilotCoreText("新对话"),
-    val updatedAt: String = "",
-    val messageCount: Int = 0,
-    val isProcessing: Boolean = false,
-)
-
-/** AI 智能助手斜杠命令项。 */
-@Serializable
-data class AgentCommandDto(
-    val command: String = "",
-    val description: String = "",
-)
-
-/** AI 智能助手对话消息（全量对齐 iOS：工具分组 + 附件 + 交互卡片 + 保护模式）。 */
-@Serializable
-data class AgentChatMessageDto(
-    val id: String,
-    val role: String, // "user" | "assistant"
-    val content: String,
-    val thinkingText: String? = null,
-    val thinkingSeconds: Int = 0,
-    val toolCalls: List<String> = emptyList(),
-    val tools: List<AgentToolEntryDto> = emptyList(),
-    val attachments: List<AgentAttachmentDto> = emptyList(),
-    val choices: List<AgentChoiceCardDto> = emptyList(),
-    val quickOptions: List<String> = emptyList(),
-    val isProtected: Boolean = false,
-    val isStreaming: Boolean = false,
-)
-
-/** 后端 `GET /api/v1/plugin/agent_pets` 返回的单个助手形象声明（v1）。 */
-@Serializable
-/** 描述服务端公布的插件助手形象及其远程入口。 */
-data class AgentPetDeclarationDto(
-    val pluginId: String,
-    val sourcePluginId: String = pluginId,
-    val pluginName: String = pluginId,
-    val key: String,
-    val name: String,
-    val description: String = "",
-    val mode: String = "renderer", // "stage" | "renderer"
-    val component: String = "AgentPet",
-    val apiVersion: Int = 1,
-    val previewUrl: String? = null,
-    val avatarUrl: String? = null,
-    val remoteUrl: String? = null,
-    val pluginVersion: String? = null,
-    val bubbles: String? = null,
-    val randomActions: List<String>? = null,
-) {
-    val id: String get() = "$pluginId:$key"
-    val isStageMode: Boolean get() = mode == "stage"
-    val normalizedComponent: String get() = component.trim().removePrefix("./").ifBlank { "AgentPet" }
-}
-
 /**
  * 后端 `/api/v1/system/global/user` 返回的用户可见全局策略：
- * - `enabled` / `hideEntry` / `defaultPetId`：AI 智能助手开关、入口可见性与默认形象；
- * - `resourceSearchEnabled`：`APP_RESOURCE_SEARCH_ENABLE` 开关，缺失或旧版后端兼容默认 `true`。
+ * - `resourceSearchEnabled`：`APP_RESOURCE_SEARCH_ENABLE` 开关，缺失或旧版后端兼容默认 `true`；
+ * - `musicEnabled`：音乐全局开关，旧后端缺省时保持开启。
  */
-data class AgentGlobalPolicyDto(
-    val enabled: Boolean = false,
-    val hideEntry: Boolean = false,
-    val defaultPetId: String = "",
+data class GlobalFeaturePolicyDto(
     val resourceSearchEnabled: Boolean = true,
-    /** 音乐全局开关，旧后端缺省时保持开启。 */
     val musicEnabled: Boolean = true,
-) {
-    /** 仅当后端启用了 Agent 且未隐藏全局悬浮入口时，才允许展示悬浮智能助手与形象开关。 */
-    val canShowFloatingAssistant: Boolean get() = enabled && !hideEntry
-}
-
-/** 用户保存在 `user/config/AgentPet` 中的形象选择。 */
-sealed interface AgentPetSelection {
-    data object FollowDefault : AgentPetSelection
-    data object Builtin : AgentPetSelection
-        /** 标识由插件 ID 与形象键唯一确定的插件助手。 */
-    data class Plugin(val pluginId: String, val key: String) : AgentPetSelection
-}
+)
 
 /** 手动整理预览中的文件、路径和单条结果。 */
 @Serializable
