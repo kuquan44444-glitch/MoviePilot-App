@@ -590,11 +590,11 @@ export struct NativeMediaPlayerView {
       this.entryWindowOrientation = this.effectiveLandscape()
         ? window.Orientation.LANDSCAPE
         : window.Orientation.PORTRAIT;
-      // 手机端视频起播默认进入感应横屏（即使开启方向锁定也能直接横屏），退出自动恢复进入前方向。
+      // 手机端视频起播默认竖屏；需要横屏可点转向按钮切换，退出自动恢复进入前方向。
       const shortSide = Math.min(this.effectiveAreaWidth(), this.effectiveAreaHeight());
-      if (shortSide < 600 && !this.effectiveLandscape()) {
+      if (shortSide < 600 && this.effectiveLandscape()) {
         this.orientationOverridden = true;
-        this.manualWindowOrientation = window.Orientation.AUTO_ROTATION_LANDSCAPE;
+        this.manualWindowOrientation = window.Orientation.PORTRAIT;
         this.applyWindowOrientation(this.manualWindowOrientation);
       }
       this.applyWindowKeepScreenOn(true);
@@ -4469,7 +4469,9 @@ export struct NativeMediaPlayerView {
           Column() {
             // 横屏在右上角外露画面比例、小窗、投屏与更多；竖屏将辅助图标统一折进更多菜单。
             Row({ space: 8 }) {
-              this.videoControlIcon($r('sys.symbol.chevron_backward'), harmonyText(this.locale, this.getUIContext(), '返回'), false, () => this.onClose())
+              this.videoControlIcon($r('sys.symbol.chevron_backward'), harmonyText(this.locale, this.getUIContext(), '返回'), false, () => {
+                if (this.pipSupported && this.activeEngineKind === 'native') { this.handleStartManualPip(); } else { this.onClose(); }
+              })
               Text(this.displayTitle).fontSize(16).fontWeight(FontWeight.Medium).fontColor(Color.White)
                 .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).layoutWeight(1)
               if (this.videoReadyForControls) {

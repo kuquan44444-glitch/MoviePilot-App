@@ -1765,7 +1765,7 @@ final class MediaPlaybackViewController: UIViewController, UIGestureRecognizerDe
     }
   }
 
-  /// 恢复全屏后重新启用视频控制栏自动隐藏；手机端进入视频默认切至横屏（无视系统方向锁），需要竖屏可点转向切回。
+  /// 恢复全屏后重新启用视频控制栏自动隐藏；手机端进入视频默认竖屏，需要横屏可点转向切换。
   override func viewDidAppear(_ animated: Bool) {
     super.viewDidAppear(animated)
     if playbackWindowScene == nil, let scene = view.window?.windowScene {
@@ -1773,7 +1773,7 @@ final class MediaPlaybackViewController: UIViewController, UIGestureRecognizerDe
       entryInterfaceOrientation = scene.interfaceOrientation
     }
     playbackDidAppear = true
-    applyInitialVideoLandscapeIfNeeded()
+    applyInitialVideoPortraitIfNeeded()
     if !isAudioPlayback {
       updateIdleTimerDisabled(engine?.isPlaying == true)
     }
@@ -1789,17 +1789,16 @@ final class MediaPlaybackViewController: UIViewController, UIGestureRecognizerDe
     UIApplication.shared.isIdleTimerDisabled = target
   }
 
-  /// 手机端视频开播默认横屏（即使系统开启方向锁定也可直接进入横屏，退出时自动恢复进入前方向）。
-  private func applyInitialVideoLandscapeIfNeeded() {
+  /// 手机端视频开播默认竖屏；需要横屏可点转向按钮切换。
+  private func applyInitialVideoPortraitIfNeeded() {
     guard !isAudioPlayback, !didApplyInitialVideoOrientation, !isLocked else { return }
     didApplyInitialVideoOrientation = true
     guard UIDevice.current.userInterfaceIdiom != .pad,
       let scene = view.window?.windowScene
     else { return }
     let current = scene.interfaceOrientation
-    guard current != .landscapeLeft && current != .landscapeRight else { return }
-    let target: UIInterfaceOrientationMask =
-      UIDevice.current.orientation == .landscapeRight ? .landscapeLeft : .landscapeRight
+    guard current == .landscapeLeft || current == .landscapeRight else { return }
+    let target: UIInterfaceOrientationMask = .portrait
     didRequestManualOrientation = true
     manualOrientation = target
     setNeedsUpdateOfSupportedInterfaceOrientations()
@@ -1997,7 +1996,7 @@ final class MediaPlaybackViewController: UIViewController, UIGestureRecognizerDe
         closeButton, symbol: "chevron.left", accessibility: L10n.text("关闭播放器"))
       closeButton.accessibilityIdentifier = "video-playback-close"
       closeButton.addAction(
-        UIAction { [weak self] _ in self?.dismissPlayback() }, for: .touchUpInside)
+        UIAction { [weak self] _ in self?.backFromVideoPlayback() }, for: .touchUpInside)
     }
 
     topBar.axis = .horizontal
@@ -5963,6 +5962,15 @@ final class MediaPlaybackViewController: UIViewController, UIGestureRecognizerDe
       target = current.superview
     }
     return true
+  }
+
+  /// 顶部返回先收起到画中画；画中画不可用时才关闭播放器，避免无路退出。
+  private func backFromVideoPlayback() {
+    if pictureInPictureAvailable {
+      minimizePlayback()
+    } else {
+      dismissPlayback()
+    }
   }
 
   /// 请求 iOS 原生画中画接管窗口，保留同一解码器、字幕和播放进度。

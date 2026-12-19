@@ -2130,9 +2130,8 @@ fun NativeMediaPlayerOverlay(
     val isPhoneDevice = LocalConfiguration.current.smallestScreenWidthDp < 600
     LaunchedEffect(activity, request.isAudio, isPhoneDevice) {
         if (activity != null && !request.isAudio && isPhoneDevice) {
-            // 手机端进入视频默认切至感应横屏（即使系统开启方向锁也能直接横屏并随持握左右翻转），
-            // 需要竖屏时可手动点击转向切回；退出播放器时自动恢复进入前方向。
-            activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+            // 手机端进入视频默认竖屏；需要横屏时可手动点击转向切换，退出时恢复进入前方向。
+            activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
         }
     }
     val ui = remember {
@@ -5878,7 +5877,9 @@ private fun VideoTopBarOverlay(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        VideoIconButton(Icons.AutoMirrored.Rounded.ArrowBack, moviePilotCoreText("返回"), { controller.closeVideoCleanly() })
+        VideoIconButton(Icons.AutoMirrored.Rounded.ArrowBack, moviePilotCoreText("返回"), {
+            if (pipSupported && !request.blurayMenuMode && !menuOverlayVisible) triggerPip() else controller.closeVideoCleanly()
+        })
         Text(headerTitle, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Medium,
             maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
         if (!isLoading) {
