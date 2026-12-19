@@ -380,20 +380,6 @@ final class NativeMediaPlaybackLauncher: ObservableObject {
     launchExternalPlayback(request)
   }
 
-  /// 播放设备端 SMB 的临时 Range 流，结束时释放该文件的本地端口及远端句柄。
-  func playDeviceSmb(
-    url: URL, fileName: String, kind: PlayableMediaKind, itemID: String,
-    onClose: @escaping @MainActor () -> Void
-  ) -> String? {
-    let manifest = MediaPlaybackManifest(
-      itemId: itemID, server: nil, title: fileName, contentUrl: url, mediaType: kind.rawValue,
-      artist: nil, album: nil, subtitles: [], lyricsUrl: nil)
-    return present(
-      manifest: manifest, client: nil, instanceID: MediaPlaybackViewController.externalPlaybackNamespace,
-      itemID: itemID, title: fileName, artworkURL: nil, queue: [], queueIndex: 0,
-      onFinish: onClose)
-  }
-
   /// 窗口完成挂载并可见后消费冷启动期间排队的本地文件或外部直链播放请求。
   func presentPendingExternalPlaybackIfNeeded() {
     guard let pending = pendingExternalPlayback, Self.topViewController() != nil else { return }

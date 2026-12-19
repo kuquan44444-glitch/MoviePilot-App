@@ -674,7 +674,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = F8789B3CD6539F406D10081C /* Build configuration list for PBXNativeTarget "MoviePilot" */;
 			buildPhases = (
-				D980DB92D7B4C094E23C6527 /* Build Device SMB */,
 				A024A51B23104B868F5A00EA /* Sources */,
 				065BDDECA607E3275AADE990 /* Resources */,
 				7F5BE2EA1DC8A22CBDB7824C /* Frameworks */,
@@ -861,29 +860,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		D980DB92D7B4C094E23C6527 /* Build Device SMB */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "Build Device SMB";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(BUILT_PRODUCTS_DIR)/libmp_device_smb.a",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "bash \"$SRCROOT/../tools/ios/build-device-smb.sh\"";
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		50F552640E4558423E67956B /* Sources */ = {
@@ -1204,13 +1180,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"$(BUILT_PRODUCTS_DIR)/libmp_device_smb.a",
-				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.moviepilot.app;
 				SDKROOT = iphoneos;
-				SWIFT_OBJC_BRIDGING_HEADER = MoviePilot/NativeV2/DeviceSmb.h;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -1228,13 +1199,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"$(BUILT_PRODUCTS_DIR)/libmp_device_smb.a",
-				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.moviepilot.app;
 				SDKROOT = iphoneos;
-				SWIFT_OBJC_BRIDGING_HEADER = MoviePilot/NativeV2/DeviceSmb.h;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
