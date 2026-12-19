@@ -159,7 +159,6 @@ import com.moviepilot.rustbridge.MediaSearchSourceDto
 import com.moviepilot.rustbridge.MediaServerLibraryDto
 import com.moviepilot.rustbridge.MoviePilotRepository
 import com.moviepilot.rustbridge.MusicAlbumDto
-import com.moviepilot.rustbridge.RecommendSourceDto
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
@@ -193,19 +192,12 @@ private fun continueBlurayKey(item: ContinueWatchingItem): String = "${item.serv
 private fun isMovieContinue(item: ContinueWatchingItem): Boolean =
     item.type == "电影" || item.type.equals("Movie", ignoreCase = true)
 
-/** 发现页可编排模块项（覆盖内置 10 大发现模块 + 插件通过 `RecommendSource` 动态注册的推荐榜单）。 */
+/** 发现页可编排模块项（内置发现模块）。 */
 data class DiscoverModuleToggle(
     val id: String,
     val title: String,
     val enabled: Boolean,
-    val subtitle: String = "",
-    val apiPath: String? = null,
-) {
-    val isPluginRecommend: Boolean
-        get() = id.startsWith(PLUGIN_RECOMMEND_PREFIX) && !apiPath.isNullOrBlank()
-}
-
-private const val PLUGIN_RECOMMEND_PREFIX = "plugin_recommend:"
+)
 
 /** 发现页需重拉「最新入库 / 我的媒体库」的内容失效域。 */
 private val MEDIA_LIBRARY_INVALIDATIONS = setOf(InvalidatedContentKind.Library)
@@ -243,30 +235,35 @@ private fun readRawDiscoverModulePrefs(context: Context): List<Pair<String, Bool
     }
 }
 
-/** 合并动态榜单与旧版开关偏好，音乐关闭时保留暂时不下发的插件偏好。 */
+/** 合并内置模块与本地开关/顺序偏好；旧插件模块偏好直接丢弃。 */
 private fun mergeDiscoverModules(
     context: Context,
-    extraSources: List<RecommendSourceDto>,
     forceResetDefaults: Boolean = false,
     musicEnabled: Boolean = true,
 ): List<DiscoverModuleToggle> {
     val defaults = defaultDiscoverModules()
     val defaultById = defaults.associateBy { it.id }
-    // 精简版：不合并插件推荐榜单模块。
+    val persisted = if (forceResetDefaults) emptyList() else readRawDiscoverModulePrefs(context)
+    val seen = LinkedHashSet<String>()
+    val result = mutableListOf<DiscoverModuleToggle>()
+    for ((id, enabled) in persisted) {
+        val def = defaultById[id]
+        if (def != null && seen.add(id)) {
+            result += def.copy(enabled = enabled)
+        }
+    }
     defaults.forEach { def ->
         if (seen.add(def.id)) result += def
     }
-
     return result
 }
 
 private fun loadPersistedDiscoverModules(
     context: Context,
-    extraSources: List<RecommendSourceDto> = emptyList(),
-): List<DiscoverModuleToggle> = mergeDiscoverModules(context, extraSources)
+): List<DiscoverModuleToggle> = mergeDiscoverModules(context)
 
 private fun savePersistedDiscoverModules(context: Context, list: List<DiscoverModuleToggle>) {
-    // 使用换行 + `|` 分隔，兼容插件 `api_path` 中可能出现的 `:` 或 `,` 字符
+    // 使用换行 + `|` 分隔模块 ID 与开关。
     val encoded = list.joinToString("\n") { "${it.id}|${if (it.enabled) "1" else "0"}" }
     context.getSharedPreferences("mp_discover_modules_v3", Context.MODE_PRIVATE)
         .edit()
@@ -422,12 +419,6 @@ fun DiscoverScreen(
     var continueItems by remember { mutableStateOf(initialSnapshot?.continueWatching.orEmpty()) }
     var latestItems by remember { mutableStateOf(initialSnapshot?.latestItems.orEmpty()) }
     var mediaLibraries by remember { mutableStateOf(initialSnapshot?.libraries.orEmpty()) }
-    var extraRecommendSources by remember { mutableStateOf(initialSnapshot?.extraSources.orEmpty()) }
-    val pluginRailItems = remember {
-        mutableStateMapOf<String, List<MediaCardItem>>().apply {
-            initialSnapshot?.extraRails?.let { putAll(it) }
-        }
-    }
     var selectedAlbum by remember { mutableStateOf<MusicAlbumDto?>(null) }
     val heroLogos = remember {
         mutableStateMapOf<String, String>().apply {
@@ -451,7 +442,7 @@ fun DiscoverScreen(
 
     val modules = remember {
         mutableStateListOf<DiscoverModuleToggle>().apply {
-            addAll(loadPersistedDiscoverModules(context, initialSnapshot?.extraSources.orEmpty()))
+            addAll(loadPersistedDiscoverModules(context))
         }
     }
 
@@ -468,8 +459,6 @@ fun DiscoverScreen(
             libraries = mediaLibraries,
             heroLogos = heroLogos.toMap(),
             heroRatings = heroRatings.toMap(),
-            extraSources = extraRecommendSources,
-            extraRails = pluginRailItems.toMap(),
             mediaSyncedAtMs = mediaSyncedAtMs,
         )
     }
@@ -500,7 +489,6 @@ fun DiscoverScreen(
 
     suspend fun loadAll() {
         coroutineScope {
-            val extraSourcesDef = async { emptyList<RecommendSourceDto>() }
             val trendingDef = async { repository.fetchDiscoverTrending(1) }
             val moviesDef = async { repository.fetchExplore("tmdb_movies", 1) }
             val tvsDef = async { repository.fetchExplore("tmdb_tvs", 1) }
@@ -508,9 +496,7 @@ fun DiscoverScreen(
             val latestDef = async { repository.fetchMediaServerLatest() }
             val libsDef = async { repository.fetchMediaServerLibraries() }
 
-            val loadedExtraSources = extraSourcesDef.await()
-            extraRecommendSources = loadedExtraSources
-            val mergedMods = mergeDiscoverModules(context, loadedExtraSources, musicEnabled = repository.musicEnabled.value)
+            val mergedMods = mergeDiscoverModules(context, musicEnabled = repository.musicEnabled.value)
             modules.clear()
             modules.addAll(mergedMods)
 
@@ -518,9 +504,6 @@ fun DiscoverScreen(
             val musicDef = if (repository.musicEnabled.value && "douban_music" in enabledIds) async { repository.fetchMusicFeed("douban", 1) } else null
             val showingDef = if ("douban_showing" in enabledIds) async { repository.fetchDoubanShowing(1) } else null
             val top250Def = if ("douban_top250" in enabledIds) async { repository.fetchDoubanTop250(1) } else null
-            val pluginRailDefs = modules.filter { it.enabled && it.isPluginRecommend && repository.allowsMediaType(it.subtitle) }.map { mod ->
-                mod.id to async { repository.fetchRecommendByApiPath(mod.apiPath.orEmpty(), page = 1) }
-            }
 
             val fetchedTrending = trendingDef.await()
             trending = fetchedTrending
@@ -532,12 +515,6 @@ fun DiscoverScreen(
             musicDef?.await()?.let { musicAlbums = it }
             showingDef?.await()?.let { doubanShowing = it }
             top250Def?.await()?.let { doubanTop250 = it }
-            pluginRailDefs.forEach { (modId, def) ->
-                val list = def.await()
-                if (list.isNotEmpty()) {
-                    pluginRailItems[modId] = list
-                }
-            }
             isInitialLoading = false
             isRefreshing = false
             mediaSyncedAtMs = System.currentTimeMillis()
@@ -577,7 +554,7 @@ fun DiscoverScreen(
     }
 
     /**
-     * 静默补拉媒体服务器内容（「最新入库」+「我的媒体库」），不重拉豆瓣、热门与插件推荐栏，
+     * 静默补拉媒体服务器内容（「最新入库」+「我的媒体库」），不重拉豆瓣与热门栏，
      * 也不改动滚动位置。空响应保留旧数据：接口层无法区分「库内确实为空」与「网络/服务器失败」，
      * 直接覆盖会让整栏消失（比旧内容更糟）。
      */
@@ -650,19 +627,6 @@ fun DiscoverScreen(
     LaunchedEffect(musicEnabled) {
         if (musicEnabled && musicAlbums.isEmpty()) musicAlbums = repository.fetchMusicFeed("douban", 1)
     }
-    val enabledPluginSpec = modules.filter { it.enabled && it.isPluginRecommend && repository.allowsMediaType(it.subtitle) }.joinToString("|") { it.id }
-    LaunchedEffect(enabledPluginSpec) {
-        modules.filter { it.enabled && it.isPluginRecommend && repository.allowsMediaType(it.subtitle) }.forEach { mod ->
-            if (pluginRailItems[mod.id].isNullOrEmpty() && !mod.apiPath.isNullOrBlank()) {
-                val loaded = repository.fetchRecommendByApiPath(mod.apiPath, page = 1)
-                if (loaded.isNotEmpty()) {
-                    pluginRailItems[mod.id] = loaded
-                    syncDiscoverCache()
-                }
-            }
-        }
-    }
-
     LaunchedEffect(musicFeatureEnabled) {
         if (!musicFeatureEnabled) {
             musicAlbums = emptyList()
@@ -1618,39 +1582,7 @@ fun DiscoverScreen(
                                 }
                             }
 
-                            else -> if (mod.isPluginRecommend) {
-                                val railList = pluginRailItems[mod.id].orEmpty()
-                                if (railList.isNotEmpty()) {
-                                    item(key = "mod_${mod.id}") {
-                                        val exploreSpec = "$PLUGIN_RECOMMEND_PREFIX${mod.apiPath}|${mod.title}"
-                                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                            NativeSectionHeader(
-                                                title = mod.title,
-                                                subtitle = mod.subtitle.takeIf { it.isNotBlank() },
-                                                onClickMore = { onOpenExplore(exploreSpec) },
-                                                modifier = Modifier.padding(horizontal = margin),
-                                            )
-                                            LazyRow(
-                                                contentPadding = PaddingValues(horizontal = margin),
-                                                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                            ) {
-                                                items(railList, key = { "${mod.id}_${it.resolvedId}_${it.title}" }, contentType = { "poster" }) { item ->
-                                                    NativePosterCard(
-                                                        title = item.title,
-                                                        year = item.year,
-                                                        posterUrl = item.posterPath,
-                                                        voteAverage = item.voteAverage,
-                                                        inLibrary = item.inLibrary,
-                                                        onClick = { onOpenMedia(item) },
-                                                        contextMenuContent = { dismiss -> PosterQuickMenu(item, dismiss) },
-                                                        modifier = Modifier.width(posterWidth),
-                                                    )
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
+                            else -> Unit
                         }
                     }
 
@@ -1713,7 +1645,7 @@ fun DiscoverScreen(
                         title = moviePilotText("恢复默认"),
                         selected = false,
                         onClick = {
-                            val reset = mergeDiscoverModules(context, extraRecommendSources, forceResetDefaults = true, musicEnabled = musicFeatureEnabled)
+                            val reset = mergeDiscoverModules(context, forceResetDefaults = true, musicEnabled = musicFeatureEnabled)
                             modules.clear()
                             modules.addAll(reset)
                             savePersistedDiscoverModules(context, modules)
@@ -1724,7 +1656,7 @@ fun DiscoverScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
                 ) {
-                    items(modules.indices.filter { musicFeatureEnabled || (modules[it].id != "douban_music" && repository.allowsMediaType(modules[it].subtitle)) }, key = { modules[it].id }) { idx ->
+                    items(modules.indices.filter { musicFeatureEnabled || modules[it].id != "douban_music" }, key = { modules[it].id }) { idx ->
                         val mod = modules[idx]
                         CinematicPanel(padding = 12.dp, showsShadow = false) {
                             Row(
@@ -1734,23 +1666,13 @@ fun DiscoverScreen(
                             ) {
                                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Text(
-                                        if (mod.isPluginRecommend) mod.title else moviePilotText(mod.title),
+                                        moviePilotText(mod.title),
                                         color = colors.textPrimary,
                                         fontSize = 15.sp,
                                         fontWeight = FontWeight.Medium,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
                                     )
-                                    if (mod.isPluginRecommend) {
-                                        Text(
-                                            text = if (mod.subtitle.isNotBlank()) {
-                                                moviePilotText("插件推荐 · %@", moviePilotText(mod.subtitle))
-                                            } else moviePilotText("插件推荐榜单"),
-                                            color = colors.textMuted,
-                                            fontSize = 11.5.sp,
-                                            maxLines = 1,
-                                        )
-                                    }
                                 }
                                 IconButton(
                                     onClick = {
@@ -2201,25 +2123,8 @@ fun ExploreScreen(
     var activeDoubanTag by rememberSaveable { mutableStateOf("全部") }
     var activeMusicFeed by rememberSaveable { mutableStateOf("douban") }
 
-    val isPluginRecommendSource = activeSource.startsWith(PLUGIN_RECOMMEND_PREFIX)
-    val pluginRecommendApiPath = remember(activeSource) {
-        if (isPluginRecommendSource) {
-            activeSource.removePrefix(PLUGIN_RECOMMEND_PREFIX).substringBefore('|')
-        } else {
-            ""
-        }
-    }
-    val pluginRecommendTitle = remember(activeSource) {
-        if (isPluginRecommendSource && '|' in activeSource) {
-            activeSource.substringAfter('|').ifBlank { moviePilotCoreText("推荐榜单") }
-        } else {
-            moviePilotCoreText("推荐榜单")
-        }
-    }
-
     val cacheKey = remember(activeSource, activeSort, activeGenre, activeLang, activeDoubanTag, activeMusicFeed) {
         when {
-            isPluginRecommendSource -> activeSource
             activeSource == "music" -> "music|$activeMusicFeed"
             else -> "$activeSource|$activeSort|$activeGenre|$activeLang|$activeDoubanTag"
         }
@@ -2240,16 +2145,7 @@ fun ExploreScreen(
         if (showMainLoader) isLoading = true
         page = 1
         canLoadMore = true
-        if (isPluginRecommendSource) {
-            val fetched = repository.fetchRecommendByApiPath(pluginRecommendApiPath, page = 1)
-            items = fetched
-            canLoadMore = fetched.isNotEmpty()
-            repository.cachedExplore[cacheKey] = ExploreSessionSnapshot(
-                items = fetched,
-                page = 1,
-                hasMore = canLoadMore,
-            )
-        } else if (activeSource == "music") {
+        if (activeSource == "music") {
             val fetchedMusic = repository.fetchMusicFeed(activeMusicFeed, 1)
             musicAlbums = fetchedMusic
             repository.cachedExplore[cacheKey] = ExploreSessionSnapshot(
@@ -2312,15 +2208,14 @@ fun ExploreScreen(
 
     val activeSourceIdx = sources.indexOfFirst { it.id == activeSource }.coerceAtLeast(0)
     ExpressiveTintedScaffold(
-        title = if (isPluginRecommendSource) pluginRecommendTitle else moviePilotCoreText("分类探索"),
+        title = moviePilotCoreText("分类探索"),
         onBack = onBack,
         actions = if (isTelevision) {
             {
                 TelevisionRefreshButton(refreshing = isRefreshing || isLoading, onClick = refreshExplore)
             }
         } else null,
-        headerExtra = if (isPluginRecommendSource) null else {
-            {
+        headerExtra = {
                 ExpressivePillTabRow(
                     tabs = sources.map { if (it.id == "music") "音乐" else "${it.brand} ${it.sub}" },
                     selectedIndex = activeSourceIdx,
@@ -2338,7 +2233,6 @@ fun ExploreScreen(
                         }
                     },
                 )
-            }
         },
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
@@ -2510,18 +2404,14 @@ fun ExploreScreen(
                                 LaunchedEffect(page) {
                                     isLoading = true
                                     val nextPage = page + 1
-                                    val more = if (isPluginRecommendSource) {
-                                        repository.fetchRecommendByApiPath(pluginRecommendApiPath, page = nextPage)
-                                    } else {
-                                        repository.fetchExplore(
-                                            source = activeSource,
-                                            page = nextPage,
-                                            genre = activeGenre,
-                                            sort = activeSort,
-                                            language = activeLang,
-                                            doubanTag = activeDoubanTag,
-                                        )
-                                    }
+                                    val more = repository.fetchExplore(
+                                        source = activeSource,
+                                        page = nextPage,
+                                        genre = activeGenre,
+                                        sort = activeSort,
+                                        language = activeLang,
+                                        doubanTag = activeDoubanTag,
+                                    )
                                     val seen = items.map { it.resolvedId }.toHashSet()
                                     val uniqueMore = more.filter { seen.add(it.resolvedId) }
                                     if (uniqueMore.isNotEmpty()) {

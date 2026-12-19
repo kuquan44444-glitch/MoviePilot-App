@@ -7642,34 +7642,6 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
             .take(length.coerceIn(20, 500)).toList()
     }
 
-    /** 拉取插件通过 `ChainEventType.RecommendSource` 动态注册的额外推荐榜单（`GET /api/v1/recommend/source`）。 */
-    suspend fun fetchRecommendSources(): List<RecommendSourceDto> {
-        val resp = authedRequest(listOf("recommend", "source")).getOrNull() ?: return emptyList()
-        if (resp.status !in 200..299) return emptyList()
-        val seen = HashSet<String>()
-        return extractArray(resp.body).mapNotNull { el ->
-            val obj = el.asObj() ?: return@mapNotNull null
-            val name = obj.str("name")?.trim()?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
-            val rawApiPath = obj.str("api_path")?.trim()?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
-            val safePath = sanitizeRelativeRecommendApiPath(rawApiPath) ?: return@mapNotNull null
-            if (!seen.add(safePath)) return@mapNotNull null
-            RecommendSourceDto(
-                name = name,
-                apiPath = safePath,
-                type = obj.str("type")?.trim().orEmpty(),
-            )
-        }
-    }
-
-    /**
-     * 按受控相对 `api_path` 拉取插件推荐榜单媒体列表：
-     * 严禁访问外部域名、协议相对路径或 `..` 穿越段；仅允许同源 `/api/v1/` 子路径。
-     */
-    suspend fun fetchRecommendByApiPath(apiPath: String, page: Int = 1): List<MediaCardItem> {
-        val parsed = parseSafeRelativeApiPath(apiPath, page = page) ?: return emptyList()
-        return fetchMediaList(parsed.first, parsed.second)
-    }
-
     /** 从海报卡片长按菜单一键快捷添加订阅（`POST /api/v1/subscribe/`），返回 `(是否成功, 提示文案, 订阅ID)`。 */
     suspend fun quickSubscribeMediaCardFull(item: MediaCardItem): Triple<Boolean, String, Int?> {
         val identity = normalizeCanonicalMediaIdentity(
@@ -7697,61 +7669,6 @@ class MoviePilotRepository internal constructor(context: Context, val secretStor
     suspend fun quickSubscribeMediaCard(item: MediaCardItem): Pair<Boolean, String> {
         val (ok, msg, _) = quickSubscribeMediaCardFull(item)
         return ok to msg
-    }
-
-    /** 限制推荐接口使用可解析的相对路径。 */
-    private fun sanitizeRelativeRecommendApiPath(raw: String): String? {
-        val trimmed = raw.trim()
-        if (trimmed.isEmpty() || trimmed.length > 4096) return null
-        if (trimmed.contains("://") || trimmed.startsWith("//") || trimmed.contains('\\') || trimmed.contains('#')) return null
-        if (trimmed.any { it.isISOControl() }) return null
-        val pathPart = trimmed.substringBefore('?').trimStart('/').let {
-            if (it.startsWith("api/v1/")) it.removePrefix("api/v1/") else it
-        }
-        val queryPart = if ('?' in trimmed) trimmed.substringAfter('?') else ""
-        if (pathPart.isEmpty() || pathPart.contains("//")) return null
-        val segments = pathPart.split('/').filter { it.isNotEmpty() }
-        if (segments.isEmpty() || segments.any { seg ->
-                val dec = runCatching { java.net.URLDecoder.decode(seg, "UTF-8") }.getOrDefault(seg)
-                dec == "." || dec == ".." || dec.contains('/') || dec.contains('\\')
-            }
-        ) {
-            return null
-        }
-        return if (queryPart.isNotEmpty()) "${segments.joinToString("/")}?$queryPart" else segments.joinToString("/")
-    }
-
-    /** 将合法的相对接口地址拆分为请求参数。 */
-    private fun parseSafeRelativeApiPath(
-        apiPath: String,
-        page: Int = 1,
-    ): Pair<List<String>, List<Pair<String, String>>>? {
-        val clean = sanitizeRelativeRecommendApiPath(apiPath) ?: return null
-        val pathPart = clean.substringBefore('?')
-        val queryPart = if ('?' in clean) clean.substringAfter('?') else ""
-        val segments = pathPart.split('/').filter { it.isNotEmpty() }.map { seg ->
-            runCatching { java.net.URLDecoder.decode(seg, "UTF-8") }.getOrDefault(seg)
-        }
-        if (segments.isEmpty() || segments.any { it == "." || it == ".." || it.contains('/') || it.contains('\\') }) {
-            return null
-        }
-        val query = mutableListOf<Pair<String, String>>()
-        if (queryPart.isNotBlank()) {
-            queryPart.split('&').forEach { pair ->
-                if (pair.isBlank()) return@forEach
-                val kRaw = pair.substringBefore('=')
-                val vRaw = if ('=' in pair) pair.substringAfter('=') else ""
-                val k = runCatching { java.net.URLDecoder.decode(kRaw, "UTF-8") }.getOrDefault(kRaw)
-                val v = runCatching { java.net.URLDecoder.decode(vRaw, "UTF-8") }.getOrDefault(vRaw)
-                if (k.isNotBlank() && (page <= 1 || k != "page")) {
-                    query += k to v
-                }
-            }
-        }
-        if (page > 1) {
-            query += "page" to page.toString()
-        }
-        return segments to query
     }
 
     /** 表单加载与认证代次绑定，切服后的迟到结果不可进入新表单。 */
