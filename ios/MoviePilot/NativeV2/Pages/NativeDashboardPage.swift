@@ -170,7 +170,10 @@ struct NativeDashboardPage: View {
     onOpenMessages: (() -> Void)? = nil,
     onOpenContinueWatching: (() -> Void)? = nil,
     onOpenWatchLater: (() -> Void)? = nil,
-    onNavigate: ((NativeWorkspaceDestination) -> Void)? = nil
+    onNavigate: ((NativeWorkspaceDestination) -> Void)? = nil,
+    onSelectLanguage: ((AppLanguage) -> Void)? = nil,
+    onSwitchServer: (() -> Void)? = nil,
+    onLogout: (() -> Void)? = nil
   ) {
     self.session = session
     self.snapshot = snapshot
@@ -180,6 +183,9 @@ struct NativeDashboardPage: View {
     self.onOpenContinueWatching = onOpenContinueWatching
     self.onOpenWatchLater = onOpenWatchLater
     self.onNavigate = onNavigate
+    self.onSelectLanguage = onSelectLanguage
+    self.onSwitchServer = onSwitchServer
+    self.onLogout = onLogout
     _policyStore = ObservedObject(wrappedValue: NativeGlobalUserPolicyStore.shared(for: session))
     let realtimeModel = NativeDashboardRealtimeModel()
     if let cached: NativeDashboardCacheSnapshot = NativePageDataCache.shared.get(

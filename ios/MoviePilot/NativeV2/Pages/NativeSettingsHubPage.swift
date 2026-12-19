@@ -50,7 +50,8 @@ struct NativeSettingsHubPage: View {
     onOpenPlugins: @escaping () -> Void,
     onSelectLanguage: @escaping (AppLanguage) -> Void,
     onSwitchServer: @escaping () -> Void,
-    onLogout: @escaping () -> Void
+    onLogout: @escaping () -> Void,
+    embedded: Bool = false
   ) {
     self.session = session
     self.snapshot = snapshot
@@ -61,6 +62,7 @@ struct NativeSettingsHubPage: View {
     self.onSelectLanguage = onSelectLanguage
     self.onSwitchServer = onSwitchServer
     self.onLogout = onLogout
+    self.embedded = embedded
   }
 
   /// 使用当前实例的界面语言展示固定文案、状态和计数。
