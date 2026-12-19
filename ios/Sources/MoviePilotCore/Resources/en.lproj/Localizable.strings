@@ -1,6 +1,4 @@
 /* 自动生成自 shared/l10n，请勿手工修改。 */
-"\n关联记录：%@ 个渠道成员，%@ 条历史任务（历史记录将保留，但此连接将停止收发）。" = "\nLinked records: %@ channel members, %@ past tasks (history is kept, but this connection will stop sending and receiving).";
-"\n内容过长，请在网页版查看剩余文字" = "\nContent is too long. View the rest in the web version.";
 "  %@  " = "  %@  ";
 " · 共 %@ 首" = " · %@ tracks in total";
 " · 刷新失败，显示缓存" = " · Refresh failed, showing cache";
@@ -204,13 +202,11 @@
 "5 秒" = "5 seconds";
 "50 次" = "50 times";
 "5分钟" = "5 minutes";
-"5分钟绑定码" = "5-minute pairing code";
 "6 位动态验证码 (OTP)" = "6-digit verification code (OTP)";
 "6 声道" = "6 channels";
 "6 秒" = "6 seconds";
 "680 KB/s · 剩余 26 分钟" = "680 KB/s · 26 min left";
 "6小时" = "6 hours";
-"AI 对话与自动化操控" = "Conversational control";
 "AMLL地址" = "AMLL URL";
 "AMOLED 纯黑模式" = "AMOLED pure black mode";
 "API 地址" = "API URL";
@@ -254,7 +250,6 @@
 "Agent 请求失败（HTTP %@）" = "Agent request failed (HTTP %@)";
 "Animation" = "Animation";
 "App 原生密钥" = "App native key";
-"App 导航连接已中断。请确认实例前端已更新，再重新打开。" = "The app navigation connection was interrupted. Update the server frontend, then reopen.";
 "App 推送" = "App push";
 "App-Level Token（可选）" = "App-Level Token (optional)";
 "AppPush 中继实例" = "AppPush relay instance";
@@ -377,11 +372,9 @@
 "MoviePilot 智能助手" = "MoviePilot AI assistant";
 "MoviePilot 服务器" = "MoviePilot server";
 "MoviePilot 服务地址" = "MoviePilot server address";
-"MoviePilot 正在准备页面" = "MoviePilot is preparing the page";
 "MoviePilot 正在播放" = "MoviePilot Now Playing";
 "MoviePilot 消息保活" = "MoviePilot message keep-alive";
 "MoviePilot 消息保活运行中" = "MoviePilot message keep-alive is running";
-"MoviePilot 状态" = "MoviePilot Status";
 "MoviePilot 用户" = "MoviePilot user";
 "MoviePilot 通知" = "MoviePilot notification";
 "Music" = "Music";
@@ -403,7 +396,6 @@
 "Part 分段" = "Part suffix";
 "Pilot" = "Pilot";
 "Planned" = "Planned";
-"Plex 访问令牌 (X-Plex-Token)" = "Plex Access Token (X-Plex-Token)";
 "Post Production" = "Post Production";
 "QQ 开放平台 AppID" = "QQ Open Platform AppID";
 "QQ 开放平台密钥" = "QQ Open Platform secret";
@@ -415,7 +407,6 @@
 "RClone 配置" = "RClone configuration";
 "RClone 配置 · %@" = "RClone settings · %@";
 "RClone 配置文件" = "RClone configuration file";
-"RSS 刷新" = "RSS refresh";
 "RSS 地址" = "RSS URL";
 "RSS 订阅" = "RSS subscription";
 "Rclone 复制" = "Rclone copy";
@@ -465,7 +456,6 @@
 "STRM 直链" = "STRM Direct";
 "STRM 直链仅支持 http 或 https 协议" = "STRM direct links only support http or https";
 "STRM 直链播放" = "STRM direct-link playback";
-"Sample\nTrailer\n花絮\n特典|SP\\d+" = "Sample\nTrailer\nBehind the scenes\nSpecial|SP\\d+";
 "Sci-Fi & Fantasy" = "Sci-Fi & Fantasy";
 "Science Fiction" = "Science Fiction";
 "SharedPreferences 类型无法恢复：%@" = "Cannot restore SharedPreferences type: %@";
@@ -500,7 +490,6 @@
 "Vietnam" = "Vietnam";
 "VoceChat 服务地址" = "VoceChat server address";
 "Vue 插件兼容网页模式" = "Legacy WebView Mode for Vue Plugins";
-"Vue 插件运行容器" = "Vue Plugin Runtime";
 "War" = "War";
 "War & Politics" = "War & Politics";
 "WebPush 无需额外连接参数，创建后即可在「通知管理」中配置事件投递规则。" = "WebPush needs no extra connection parameters; after creating it, configure event delivery rules in Notification Management.";
@@ -541,7 +530,6 @@
 "「%@」当前为已授权状态。删除后该成员将失去机器人操作权限，历史任务记录保留。" = "“%@” is currently authorized. Deleting removes bot access for this member; past task records are kept.";
 "「%@」当前处于已授权状态。删除后该成员将立即失去渠道交互权限，历史业务记录保留。确认删除吗？" = "“%@” is currently authorized. Deleting immediately revokes this member's channel access; history is retained. Delete?";
 "「%@」当前处于已授权状态，删除后将立即撤销访问权限且不可恢复，确定继续吗？" = "“%@” is currently authorized. Deleting immediately revokes access and cannot be undone. Continue?";
-"【主程序】\n%@\n\n【站点资源】\n%@" = "[Main app]\n%@\n\n[Site resources]\n%@";
 "一" = "Mo";
 "三" = "We";
 "上" = "Up";
@@ -552,7 +540,6 @@
 "上一章节" = "Previous chapter";
 "上一章节 · %@" = "Previous chapter · %@";
 "上一集" = "Previous episode";
-"上一页预览" = "Previous page preview";
 "上一首" = "Previous track";
 "上传中..." = "Uploading...";
 "上传失败，请稍后重试。" = "Upload failed. Please retry later.";
@@ -587,7 +574,6 @@
 "下一页" = "Next page";
 "下一首" = "Next track";
 "下拉刷新" = "pull down to refresh";
-"下拉可重新同步插件仓库。" = "Pull down to resync the plugin repository.";
 "下次：%@" = "Next: %@";
 "下移" = "Move Down";
 "下移字体" = "Move font down";
@@ -631,7 +617,6 @@
 "下载文件 (%@)" = "Downloaded files (%@)";
 "下载文件不是有效 APK，已删除下载文件" = "Downloaded file is not a valid APK and was deleted";
 "下载更新" = "Download update";
-"下载未完成" = "Download incomplete";
 "下载标签" = "Download tag";
 "下载源存储" = "Download source storage";
 "下载状态" = "Download status";
@@ -703,10 +688,6 @@
 "严格校验 (strict)" = "Strict matching";
 "严格校验 TLS 证书" = "Strictly verify TLS certificates";
 "个" = "configured";
-"中国" = "China";
-"中国台湾" = "Taiwan, China";
-"中国大陆" = "Mainland China";
-"中国香港" = "Hong Kong, China";
 "中字" = "Chinese subtitles";
 "中文" = "Chinese";
 "中文优先" = "Prefer Chinese";
@@ -723,7 +704,6 @@
 "临时自定义识别词（仅本次测试生效）" = "Temporary custom recognition words (this test only)";
 "丹霞琥珀" = "Amber Glow";
 "为该插件打分" = "Rate this plugin";
-"为防止空数据覆盖服务端真实配置，系统不会生成虚拟表单。您可点击刷新重试或切换网页视图查看。" = "To prevent empty data from overwriting the real server configuration, no dummy form is generated. Refresh to retry or switch to the web view.";
 "主创" = "Core Creator";
 "主力站点 A" = "Main site A";
 "主导航" = "Main navigation";
@@ -737,7 +717,6 @@
 "主程序" = "Core program";
 "主程序共建者" = "Core program contributor";
 "主程序后端" = "Main program server";
-"主窗口已关闭" = "Main window closed";
 "主题与外观" = "Theme & Appearance";
 "事件与协商版本不符" = "Event does not match the negotiated version";
 "事件标识" = "Event ID";
@@ -775,7 +754,6 @@
 "仅作用于文件整理入库流程，不影响站点资源搜索与下载器接管。" = "Applies only to file organization and library import; it does not affect site resource search or downloader takeover.";
 "仅保留最新" = "Keep latest only";
 "仅保留最新版本" = "Keep only the latest version";
-"仅全能增强内核支持视频强制软解，系统原生内核仅支持硬解或音频软解" = "Only the enhanced engine supports forced software video decoding; the system native engine supports hardware decoding or software audio decoding";
 "仅全能增强内核（MPV）支持视频软解；当前已固定系统原生内核，建议切为自动选择或全能增强内核。" = "Only the enhanced engine (MPV) supports software video decoding; the system engine is currently fixed, so switch to Auto or the enhanced engine.";
 "仅列出插件公开注册的安全元数据，不显示调用参数、凭据或原始响应，也不会执行命令或动作。" = "Only lists safe metadata publicly registered by plugins; does not show call parameters, credentials or raw responses, and does not execute commands or actions.";
 "仅列出有贡献的仓库。同一仓库的 PR 与提交，只按其中较多的一项计算。" = "Only repositories with contributions are listed. For the same repository, only the larger of PRs and commits is counted.";
@@ -803,9 +781,7 @@
 "仅管理员可访问下载器管理。" = "Only administrators can access downloader management.";
 "仅管理员可访问媒体服务器管理。" = "Only administrators can access media server management.";
 "仅管理员可访问媒体源设置。" = "Only administrators can access media source settings.";
-"仅管理员可访问插件中心。" = "Only administrators can access Plugin Center.";
 "仅管理员可访问用户管理。" = "Only administrators can access user management.";
-"仅管理员可访问系统模块设置。" = "Only administrators can access system module settings.";
 "仅管理员可访问系统设置。" = "Only administrators can access system settings.";
 "仅管理员可访问系统诊断工具。" = "Only administrators can access system diagnostics.";
 "仅管理员可访问订阅与搜索设置。" = "Only administrators can access subscription and search settings.";
@@ -836,7 +812,6 @@
 "从队列移除" = "Remove from queue";
 "仓库" = "Repository";
 "代理 / 仿真" = "Proxy / Emulation";
-"代理 · 性能与日志" = "Proxy, performance and logs";
 "代理地址" = "Proxy address";
 "代理地址不能包含路径、查询参数或片段" = "Proxy address must not contain a path, query, or fragment";
 "代理地址必须包含有效主机和端口（1–65535）" = "Proxy address must include a valid host and port (1–65535)";
@@ -933,7 +908,6 @@
 "作者" = "Author";
 "作者主页" = "Author homepage";
 "作者：%@" = "Author: %@";
-"你可以查看当前订阅关联的下载任务与媒体库文件详情，或取消该订阅。" = "You can view download tasks and library files linked to this subscription, or cancel the subscription.";
 "你可能也喜欢" = "You may also like";
 "你的媒体世界，随时连接。" = "Your media world, always connected.";
 "佩戴勋章" = "Equip medal";
@@ -942,11 +916,7 @@
 "使用代理访问" = "Use proxy";
 "使用全部音乐站点" = "Use all music sites";
 "使用原始语种图片" = "Use original-language images";
-"使用命名捕获组 (?P<ep>\\d+) 提取集数，一行一条规则，按顺序匹配" = "Use the named capture group (?P<ep>\\d+) to extract episode numbers, one rule per line, matched in order";
 "使用外部播放器打开" = "Open in External Player";
-"使用实例配置" = "Use instance settings";
-"使用带 Push Notifications 能力的签名和已配置的 Server 后开启。" = "Enable after signing with Push Notifications capability and configuring the Server.";
-"使用此资料的小组件将停止显示内容。" = "Widgets using this profile will stop displaying content.";
 "使用管理员配置的默认助手形象" = "Use the default assistant avatar configured by the administrator";
 "使用系统字体；可导入自定义字体" = "Using the system font; custom fonts can be imported";
 "使用系统无线显示或选择音频输出设备。" = "Use system wireless display or choose an audio output device.";
@@ -957,7 +927,6 @@
 "使用说明" = "User guide";
 "使用说明与 README" = "Usage guide and README";
 "使用通行密钥登录" = "Sign in with a passkey";
-"使用默认服务中心" = "Use default notification server";
 "例如：Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.DV.Atmos" = "Example: Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.DV.Atmos";
 "例如：Emby" = "Example: Emby";
 "例如：custom1" = "Example: custom1";
@@ -985,7 +954,6 @@
 "便于核对的昵称" = "Nickname for easy identification";
 "促销" = "Promotion";
 "促销优惠" = "Promotions";
-"俄罗斯" = "Russia";
 "保存" = "Save";
 "保存 RClone 配置失败。" = "Failed to save the RClone configuration.";
 "保存 RClone 配置失败，请稍后重试。" = "Failed to save the RClone configuration. Try again later.";
@@ -1033,7 +1001,6 @@
 "保存失败，请核对目录和分类后重试" = "Save failed. Check the folder and category, then try again.";
 "保存失败，请检查名称或刷新后重试" = "Save failed. Check the name or refresh and try again.";
 "保存失败，请检查后端状态" = "Save failed. Check the backend status.";
-"保存失败，请检查服务端状态" = "Save failed. Check server status.";
 "保存失败，请检查登录状态和用户资料" = "Save failed, please check login status and user profile";
 "保存失败，请检查配置" = "Save failed. Check settings.";
 "保存失败，请检查配置或刷新后重试" = "Save failed. Check the configuration or refresh and retry.";
@@ -1059,7 +1026,6 @@
 "保存排序失败" = "Failed to save ordering";
 "保存排序失败（HTTP %@）" = "Failed to save the sort order (HTTP %@)";
 "保存插件配置" = "Save plugin configuration";
-"保存插件顺序失败，请重试。" = "Failed to save plugin order. Please retry.";
 "保存文件" = "Save file";
 "保存新增存储失败，请检查名称与类型后重试。" = "Failed to save the new storage. Check the name and type, then try again.";
 "保存未确认，草稿已保留，请核对后重试。" = "Save was not confirmed; the draft was kept. Please review and try again.";
@@ -1153,9 +1119,7 @@
 "停用不是删除：业务参数与展示信息原样保留，重新启用即可恢复。默认调用目标置位与日志等级覆盖会清除，重新启用也不会自动恢复。" = "Disabling is not deleting: business parameters and display information are kept as-is and restored on re-enable. The default call target and log level override are cleared and are not restored automatically.";
 "停用分身" = "Disable clone";
 "停用后它会离开在册清单；本次面板内保留一行便于撤销。" = "After disabling, it leaves the registered list; one row is kept in this panel for undo.";
-"停用小组件时遇到本机存储错误，请稍后重试。" = "A local storage error occurred while disabling the widget. Please try again later.";
 "停用工作流" = "Disable workflow";
-"停用并撤销本机小组件" = "Disable and revoke widgets on this device";
 "停留时长" = "Display duration";
 "健康检查" = "Health check";
 "像素格式" = "Pixel format";
@@ -1174,15 +1138,11 @@
 "光盘图" = "Disc art";
 "免审 / 准入规则（%@ 条）" = "Auto-approve / admission rules (%@)";
 "免费" = "Free";
-"免费 Apple 个人签名没有 APNs 能力。主屏幕通知使用相同的私有 Server，无需开发者账号。" = "Free Apple personal signing does not support APNs. Home Screen notifications use the same private Server and need no developer account.";
-"免费自签也可接收通知" = "Notifications with free signing";
 "入口路径无效" = "Invalid entry path";
-"入库与重整理" = "Import and re-transfer";
 "入库处理选项" = "Library import options";
 "入库完成后发送通知" = "Send a notification after library import";
 "入库影视" = "Library film and TV";
 "入库状态同步" = "Library status sync";
-"入库记录与手动重整理" = "Import logs & re-transfer";
 "入站令牌" = "Inbound token";
 "全体" = "Everyone";
 "全体成员" = "All members";
@@ -1266,7 +1226,6 @@
 "共享名称" = "Share Name";
 "共享名称「%@」包含非法路径字符" = "Share name “%@” contains invalid path characters";
 "共享名称「%@」重复，请去重后保存" = "Share name “%@” is duplicated; remove duplicates before saving";
-"共享名称不能为 . / .. 或包含 / \\ : 等非法字符" = "Share names cannot be . / .. or contain illegal characters such as / \\ :";
 "共享名称存在重复（不区分大小写）" = "Duplicate share names (case-insensitive)";
 "共享名称或目录不存在。" = "Share or folder not found.";
 "共享名（多个用逗号分隔）" = "Share names (comma-separated)";
@@ -1438,7 +1397,6 @@
 "切换画质需要 HarmonyOS API 18 或更高版本" = "Switching quality requires HarmonyOS API 18 or later";
 "切换界面语言" = "Change interface language";
 "切换自动下载模式" = "Switch automatic download mode";
-"切换至「插件市场」即可一键安装官方与社区插件。" = "Switch to Plugin Market to install official and community plugins in one tap.";
 "切换至专辑封面视图" = "Switch to album cover view";
 "切换至同步歌词视图" = "Switch to synced lyrics view";
 "切换至蓝牙耳机、华为音箱或播控中心音频设备" = "Switch to Bluetooth headphones, a Huawei speaker or a playback-center audio device";
@@ -1506,7 +1464,6 @@
 "删除工作流失败" = "Failed to delete workflow";
 "删除工作流失败。" = "Failed to delete the workflow.";
 "删除已保存服务" = "Remove saved server";
-"删除已保存的服务？" = "Delete saved server?";
 "删除已授权渠道成员" = "Delete authorized channel member";
 "删除授权记录" = "Delete authorization record";
 "删除授权记录失败，请稍后重试。" = "Failed to delete the authorization record. Please try again later.";
@@ -1545,9 +1502,6 @@
 "删除节点" = "Delete node";
 "删除规则" = "Delete rule";
 "删除订阅「%@」？" = "Delete subscription “%@”?";
-"删除订阅历史" = "Delete Subscription History";
-"删除订阅历史失败，请稍后重试" = "Failed to delete subscription history. Try again later.";
-"删除订阅历史失败，请稍后重试。" = "Failed to delete subscription history. Try again later.";
 "删除记录" = "Delete record";
 "删除记录…" = "Delete record…";
 "删除记录、源文件和媒体库文件" = "Delete record, source and library files";
@@ -1586,7 +1540,6 @@
 "刮削路径无效" = "Invalid scraping path";
 "刮削配置格式无效" = "Invalid scraping configuration format";
 "制作/发行" = "Studio / Distributor";
-"制作中" = "In production";
 "制作组" = "Release group";
 "制作组/字幕组" = "Release / subtitle group";
 "刷新" = "Refresh";
@@ -1607,13 +1560,11 @@
 "刷新失败，显示上次有效数据" = "Refresh failed, showing last valid data";
 "刷新失败，重试" = "Refresh failed, retry";
 "刷新媒体服务器绑定状态" = "Refresh media server binding status";
-"刷新小组件快照失败。" = "Failed to refresh the widget snapshot.";
 "刷新工作流" = "Refresh workflows";
 "刷新微信登录二维码失败。" = "Failed to refresh the WeChat sign-in QR code.";
 "刷新微信登录二维码失败，请稍后重试。" = "Failed to refresh the WeChat sign-in QR code. Please try again later.";
 "刷新授权列表" = "Refresh authorization list";
 "刷新插件列表" = "Refresh plugin list";
-"刷新插件数据" = "Refresh plugin data";
 "刷新数据" = "Refresh data";
 "刷新文件状态" = "Refresh file status";
 "刷新文件详情" = "Refresh file details";
@@ -1623,10 +1574,8 @@
 "刷新本季信息" = "Refresh season info";
 "刷新登录二维码" = "Refresh sign-in QR code";
 "刷新站点数据失败" = "Failed to refresh site data";
-"刷新订阅历史" = "Refresh subscription history";
 "刷新设置失败" = "Failed to refresh settings";
 "刷新详情" = "Refresh details";
-"刷新账号状态" = "Refresh Account";
 "刷新链接" = "Refresh link";
 "前定位词 <> 后定位词 >> 集偏移量（EP）" = "Before-anchor <> After-anchor >> Episode offset (EP)";
 "前往 115 授权登录" = "Go to 115 authorization sign-in";
@@ -1661,7 +1610,6 @@
 "副标题 / 描述" = "Subtitle / Description";
 "加入时间" = "Joined";
 "加密密码" = "Encryption password";
-"加拿大" = "Canada";
 "加签密钥" = "Signing key";
 "加签密钥 / AppSecret" = "Signing key / AppSecret";
 "加载上一页" = "Load previous page";
@@ -1745,7 +1693,6 @@
 "卡片隐私状态未能持久化，请重试退出或清除应用数据" = "Card privacy state could not be persisted, try again signing out or clear app data";
 "卡片隐私状态清理失败" = "Failed to clear card privacy state";
 "卡片隐私状态清理未全部确认。请重试退出；持续失败时请移除桌面卡片并清除应用数据。" = "Clearing the card privacy state was not fully confirmed. Try signing out again; if it keeps failing, remove the home screen card and clear app data.";
-"印度" = "India";
 "危险" = "Danger";
 "即将播放「%@」，在线音视频流可能消耗较多移动数据流量，是否继续？" = "About to play “%@”. Streaming may use significant mobile data. Continue?";
 "即将播放下一集" = "Next episode starting soon";
@@ -1755,9 +1702,7 @@
 "卸载失败" = "Uninstall failed";
 "卸载失败，请先卸载关联分身。" = "Uninstall failed. Uninstall related clones first.";
 "卸载插件" = "Uninstall plugin";
-"卸载插件失败，请检查后端状态" = "Failed to uninstall plugin. Check the backend status.";
 "卸载插件失败，请稍后重试。" = "Failed to uninstall plugin. Try again later.";
-"卸载此插件" = "Uninstall this plugin";
 "历史" = "History";
 "历史会话" = "Past conversations";
 "历史准入回执无效" = "Invalid history admission receipt";
@@ -1787,8 +1732,6 @@
 "原生矢量绘制，支持贴边探头、呼吸眨眼与 16 种动作，零额外内存" = "Native vector rendering with edge peeking, breathing and blinking, and 16 actions, with zero extra memory";
 "原生矢量绘制，支持贴边探头、呼吸眨眼与 16 种动作，零额外内存占用" = "Native vector rendering with edge peeking, breathing and blinking, and 16 actions, with zero extra memory use";
 "原生绘制，支持贴边探头、呼吸眨眼与 16 种动作，零额外内存" = "Native rendering with edge peeking, breathing blinks and 16 actions, zero extra memory";
-"原生视图" = "Native view";
-"原生通知需要系统授权" = "Native notifications require permission";
 "原生音频播放异常" = "Native audio playback error";
 "原画" = "Original quality";
 "原盘路径不可访问，将直接播放正片。" = "The disc path isn't accessible. The main feature will play directly.";
@@ -1799,7 +1742,6 @@
 "原设备会话已失效" = "Original device session expired";
 "原选择已变化，请重新读取会话记录。" = "Original selection changed. Reload the conversation history.";
 "去授权" = "Allow";
-"去订阅广场发现热门榜单与社区规则，或直接搜索想看的电影与剧集。" = "Visit the subscription hub for trending lists and community rules, or search directly for movies and shows you want.";
 "去重" = "Remove duplicates";
 "参数与展示信息仍保留；默认目标和日志覆盖已清除。" = "Parameters and display information are kept; the default target and log override have been cleared.";
 "参数值" = "Parameter value";
@@ -1857,7 +1799,6 @@
 "取消默认调用目标" = "Clear default invocation target";
 "受保护结果" = "Protected result";
 "受信图片域名（逗号分隔）" = "Trusted image domains (comma-separated)";
-"变更请求已结束，但刷新失败，当前默认目标及日志状态尚未确认，已隐藏旧置位。\n" = "Change request ended, but refresh failed. The current default target and log state are unconfirmed; the old marker is hidden.\n";
 "变更请求已结束，但刷新失败，当前默认目标及日志状态尚未确认，已隐藏旧置位。\\n" = "Change request finished but refresh failed; current default target and log status are unconfirmed, and the old placement has been hidden.\\n";
 "只在点击“保存”后提交" = "Changes apply when you tap Save.";
 "只有支持话题的会话目标才可填写话题 ID" = "Only conversation targets that support topics can have a topic ID";
@@ -1869,14 +1810,11 @@
 "可切换到「插件直达」页签，将任意已安装插件添加为点击即达的桌面快捷小部件。" = "Switch to the “Plugin Shortcuts” tab to add any installed plugin as a tap-to-open home screen widget.";
 "可在此修改本地存储的显示名称，目录映射与整理均直接使用服务端本地路径。" = "You can change the local storage display name here; directory mapping and transfer both use the server local path directly.";
 "可填 0–100，0 为特别篇" = "Enter 0–100; 0 means specials";
-"可尝试其他插件名称、作者或标签关键词。" = "Try another plugin name, author, or tag keyword.";
 "可恢复分身列表响应格式异常" = "Abnormal restorable clone list response format";
 "可恢复实例" = "Restorable instances";
 "可恢复实例读取失败" = "Failed to load recoverable instances";
 "可恢复的已停用分身" = "Recoverable disabled clones";
 "可更新" = "Updatable";
-"可查看当前订阅关联的下载任务与媒体库文件详情，或取消该订阅。" = "View download tasks and library files linked to this subscription, or cancel it.";
-"可点击底栏「搜索」添加影视剧，或点击左上角「订阅广场」发现热门分享。" = "Tap Search in the bottom bar to add titles, or Subscription Hub at top left to discover popular shares.";
 "可点击路径栏右侧的排序下拉切换筛选条件。" = "Use the sort menu next to the path to change filters.";
 "可用" = "Free";
 "可用 %@" = "%@ available";
@@ -1884,7 +1822,6 @@
 "可留空；特殊值由下载器解释" = "Optional. Special values are handled by the downloader.";
 "可直接从 %@%% 继续播放正片，也可以进入完整蓝光菜单。" = "Resume the feature from %@%%, or open the full Blu-ray menu.";
 "可直接输入自定义值" = "You can enter a custom value directly";
-"可调整作者、标签或仓库条件后重试。" = "Adjust the author, tag, or repository filters and retry.";
 "可输入关键词搜索，或选择具体站点后点击「浏览」查看最新种子。" = "Enter keywords to search, or select a specific site and tap “Browse” to see the latest torrents.";
 "可选" = "Optional";
 "可选图标名或链接" = "Icon name or link (optional)";
@@ -1943,13 +1880,11 @@
 "名称已存在" = "Name already exists";
 "名称排序" = "By name";
 "名称识别" = "Name recognition";
-"名称识别与规则验证" = "Test title parsing & rules";
 "名称识别请求失败，请检查标题与服务连接状态" = "Name recognition request failed. Check the title and service connection.";
 "名称（A → Z）" = "Name (A to Z)";
 "名称（Z → A）" = "Name (Z to A)";
 "后台中转" = "Proxy";
 "后台任务仍在运行。" = "The background task is still running.";
-"后台任务查看与触发" = "Inspect & run background jobs";
 "后台任务状态待确认。" = "Background task state pending confirmation.";
 "后台任务状态确认失败，将自动重试。" = "Failed to confirm background task state; will retry automatically.";
 "后台任务状态确认失败，正在重试。" = "Failed to confirm the background task status; retrying.";
@@ -1975,7 +1910,6 @@
 "向 MoviePilot 官方仓库提交并合入核心代码 PR，按累计合并贡献晋升 Tier 1–4。" = "Submit and merge core code PRs into official MoviePilot repositories; advance through Tiers 1–4 by total merged contributions.";
 "向 MoviePilot 官方仓库提交并被采纳的贡献累计满 1、10、50、200 次，依次获得初光、共建、卓越、核心。" = "Accepted contributions to official MoviePilot repositories reaching 1, 10, 50, and 200 in total earn First Light, Co-builder, Excellence, and Core in turn.";
 "否" = "No";
-"含海报" = "Poster available";
 "启动下载失败（HTTP %@）" = "Failed to start the download (HTTP %@)";
 "启动与后台定期检查新版提醒，不自动下载" = "Check for updates on launch and in the background. Downloads are manual.";
 "启动存储媒体播放失败" = "Couldn’t start playback from storage";
@@ -1990,7 +1924,6 @@
 "启用下载器" = "Enable downloader";
 "启用主动通知" = "Enable proactive notifications";
 "启用事件通知投递" = "Enable event notification delivery";
-"启用后可在系统小组件中选择此服务。" = "Enable to select this server in system widgets.";
 "启用多共享目录模式" = "Enable multi-share directory mode";
 "启用失败（HTTP %@）" = "Enable failed (HTTP %@)";
 "启用失败，请确认管理员权限并更新服务端后重试。" = "Enable failed. Confirm administrator permission and update the server, then try again.";
@@ -2001,14 +1934,11 @@
 "启用弹幕代理服务" = "Enable Danmaku Proxy";
 "启用弹幕服务" = "Enable danmaku service";
 "启用当前地址" = "Enable current address";
-"启用当前账号" = "Enable current account";
 "启用文件系统代理" = "Enable filesystem proxy";
 "启用智能助手" = "Enable AI assistant";
 "启用服务器" = "Enable server";
 "启用本地服务" = "Enable local service";
 "启用机器人交互" = "Enable bot interaction";
-"启用桌面小组件" = "Enable home-screen widgets";
-"启用桌面小组件失败，请检查账号权限或存储访问状态。" = "Failed to enable home-screen widgets. Check account permissions or storage access.";
 "启用此下载器" = "Enable this downloader";
 "启用此共享连接" = "Enable this shared connection";
 "启用此服务器" = "Enable this server";
@@ -2060,7 +1990,6 @@
 "固定文本直接匹配，集数必须使用命名分组 (?<ep>...) 标记；其余不固定但需保留位置的内容可用 (?<a>...)、(?<b>...) 承接。" = "Fixed text matches literally; the episode number must be marked with the named group (?<ep>...); other variable parts that need their position kept can use (?<a>...) and (?<b>...).";
 "图形标" = "Graphic badge";
 "图标" = "Icon";
-"图标加载中" = "Loading icon";
 "图片" = "Image";
 "图片代理私网范围（逗号分隔）" = "Image proxy private network ranges (comma-separated)";
 "图片别名" = "Image alias";
@@ -2077,7 +2006,6 @@
 "在 App 中启用小组件，再长按选择服务和内容" = "Enable widgets in the app, then touch and hold to select a server and content";
 "在 App 中检查小组件" = "Check widgets in the app";
 "在 GitHub Issues / Discussions 积极协助社区用户排查问题与解答疑问。" = "Actively help community users troubleshoot and answer questions in GitHub Issues / Discussions.";
-"在 Safari 打开通知网页，添加到主屏幕，再从主屏幕打开并输入绑定码。通知由主屏幕网页接收，点击后可返回 App。" = "Open the notification page in Safari and add it to the Home Screen. Open it there and enter the pairing code. Tap a notification to return to the app.";
 "在 Telegram、企业微信等机器人私聊中发送完整绑定指令，将渠道身份与当前 MoviePilot 账号安全关联（请勿发至群聊，5 分钟内有效）。" = "Send the full binding command in a private chat with the bot (Telegram, WeCom, etc.) to securely link your channel identity to this MoviePilot account. Do not send it to a group chat; valid for 5 minutes.";
 "在主界面展示可自由拖拽的智能助手悬浮入口" = "Show a freely draggable AI assistant floating entry on the main screen";
 "在发现与探索卡片上实时展示媒体库已入库标记" = "Show in-library badges live on Discover cards";
@@ -2089,13 +2017,10 @@
 "在播放器更多菜单显示入口" = "Show entry in player More menu";
 "在机器人私聊中发送「绑定账号 授权码」即可关联当前 MoviePilot 账号" = "Send “绑定账号 授权码” in a private chat with the bot to link the current MoviePilot account";
 "在桌面实时展示当前实例的电影/剧集入库总量与下载速率，点击进入主界面。" = "Show this instance's total imported movies/series and download speed live on the home screen; tap to open the app.";
-"在浏览器打开播放页" = "Open playback page in browser";
 "在线媒体" = "Online media";
 "在线搜片指定" = "Find a media match";
-"在锁屏查看下载、上传速度及只读状态。" = "View download and upload speeds and read-only status on the Lock Screen.";
 "地区" = "Region";
 "地址" = "Address";
-"地址中不要包含账号或密码。连接后再安全登录。" = "Do not include a username or password in the address. Sign in securely after connecting.";
 "地球脉动" = "Planet Earth";
 "均衡光感" = "Balanced lighting";
 "域" = "Domain";
@@ -2112,7 +2037,6 @@
 "基础配置" = "Basic settings";
 "基色" = "Base color";
 "填 ID" = "Enter ID";
-"填写便于区分服务的名称。" = "Enter a name to identify this server.";
 "增强人声对白清晰度，夜间观影更均衡" = "Enhances voice and dialogue clarity for more balanced night viewing";
 "壁纸" = "Wallpaper";
 "壁纸图片地址" = "Wallpaper image URL";
@@ -2182,8 +2106,6 @@
 "外观与本机" = "Appearance & Device";
 "外观主题" = "Appearance theme";
 "外部" = "External";
-"外部媒体已接管当前页面" = "External media has taken over this page";
-"外部导航已接管当前页面" = "External navigation has taken over this page";
 "外部播放器" = "External player";
 "外部播放器 URL Scheme 格式非法" = "Invalid external player URL scheme format";
 "外部播放器 URL 模板" = "External Player URL Template";
@@ -2203,9 +2125,6 @@
 "多共享目录名称（每行一个）" = "Multi-share directory names (one per line)";
 "多共享目录模式" = "Multi-share directory mode";
 "多名称搜索" = "Multi-name search";
-"多存储浏览与整理播放" = "Browse storage & transfer";
-"多站搜索与精细筛选" = "Multi-site torrent search";
-"多站检索" = "Multi-site search";
 "多选" = "Select items";
 "多选值必须是数组" = "Multi-select value must be an array";
 "夜间模式 / 人声增强" = "Night Mode / Vocal Boost";
@@ -2222,22 +2141,17 @@
 "失败" = "Failed";
 "失败后忽略时长" = "Ignore duration after failure";
 "失败重试上限" = "Failure retry limit";
-"头像已加载" = "Avatar loaded";
 "奇幻" = "Fantasy";
 "好" = "OK";
 "如 1" = "e.g. 1";
 "如 1 或 1-12" = "e.g. 1 or 1–12";
 "如 1-12" = "e.g. 1–12";
 "如 2160p|1080p" = "e.g. 2160p|1080p";
-"如 4K、1080p 或正则" = "Example 4K, 1080p or regex";
 "如 Blu-?Ray|REMUX" = "e.g. Blu-?Ray|REMUX";
-"如 DV|HDR10\\+" = "e.g. DV|HDR10\\+";
 "如 Dune.Part.Two.2024.2160p" = "Example Dune.Part.Two.2024.2160p";
 "如 EP+12" = "e.g. EP+12";
 "如 EP-12" = "e.g. EP-12";
-"如 HDR、杜比视界或正则" = "Example HDR, Dolby Vision or regex";
 "如 The.Matrix.1999.2160p" = "Example The.Matrix.1999.2160p";
-"如 WEB-DL、Remux 或正则" = "Example WEB-DL, Remux or regex";
 "如 max_count" = "Example max_count";
 "如 part1" = "e.g. part1";
 "如 part1（可选）" = "e.g. part1 (optional)";
@@ -2379,7 +2293,6 @@
 "安全存储已升级，请重新登录；如需记住账号密码，请确认该实例的记忆选项。" = "Secure storage upgraded. Sign in again; to remember the account and password, confirm the memory option for this instance.";
 "安全守护" = "Security guardian";
 "安装" = "Install";
-"安装中…" = "Installing…";
 "安装包 SHA256 校验失败，已删除下载文件" = "Installer SHA256 verification failed. Download deleted.";
 "安装包已校验，等待前台交接系统安装器…" = "Installer verified. Waiting for foreground handoff to the system installer…";
 "安装包校验未通过，已停止安装并清理文件；请确认安装包来源和当前客户端签名一致" = "Installer verification failed. Installation stopped and files cleaned; make sure the installer source matches this client's signature.";
@@ -2397,7 +2310,6 @@
 "安装量最高" = "Most installed";
 "完成" = "Done";
 "完成上传" = "Finish upload";
-"完成的订阅会显示在这里" = "Completed subscription history will be displayed here";
 "完成自动或手动识别刮削整理后，历史记录将汇总于此。" = "Records of automatic and manual recognition, metadata scraping and transfer appear here.";
 "完成进度" = "Completion";
 "完整工作流详情读取失败，请重试" = "Failed to load complete workflow details. Please retry.";
@@ -2421,12 +2333,10 @@
 "实例与刷新" = "Instance & Refresh";
 "实例媒体库与下载速览" = "Instance library and download overview";
 "实例概览" = "Instance overview";
-"实例清单读取失败，旧置位已隐藏。\n" = "Failed to load instance list. Old marker hidden.\n";
 "实例清单读取失败，旧置位已隐藏。\\n" = "Failed to read instance list; the old placement has been hidden.\\n";
 "实例状态已被其他操作修改，请刷新后重试。" = "Instance state was changed by another operation. Refresh and retry.";
 "实例管理" = "Instance management";
 "实例认证选项无效，请检查实例入口配置。" = "Invalid authentication options. Check the configured instance address.";
-"实例连接已变更" = "Instance connection changed";
 "实时上传" = "Live upload";
 "实时下载" = "Live download";
 "实时下载 %@" = "Downloading in real time %@";
@@ -2457,7 +2367,6 @@
 "密码为 6–50 位，至少包含字母、数字、符号中的两类。API Key 仅提交到此服务。" = "Use 6–50 characters with at least two of letters, numbers, or symbols. The API key is sent only to this server.";
 "密码仅在本机加密安全保存，验证码不会保存。" = "Passwords are encrypted on this device. Verification codes are never saved.";
 "密码仅在本机安全保存，验证码不会保存。" = "Passwords are stored securely on this device only. Verification codes are never saved.";
-"密码仅用于一次性换取访问令牌，不会保存明文密码。" = "Your password is only used once to obtain a token and is never stored.";
 "密钥" = "Secret";
 "密钥名称" = "Passkey name";
 "对象" = "Object";
@@ -2470,7 +2379,6 @@
 "将二维码或条形码放入框内扫描" = "Place the QR code or barcode inside the frame to scan";
 "将删除「%@」的地址、凭据和本机缓存；NAS 上的文件不会被删除。" = "This removes the address, credentials, and local cache for “%@”. Files on the NAS are kept.";
 "将在同一事务中对已选中的 %@ 条渠道记录执行「%@」操作。" = "Apply to the selected %@ channel records the “%@” action in one transaction.";
-"将已启用插件的实时指标、列表或自定义交互卡片固定到桌面。" = "Pin live metrics, lists, or custom interactive cards from enabled plugins to your Home Screen.";
 "将恢复：%@" = "Will restore: %@";
 "将条码放入取景框" = "Place the barcode in the frame";
 "将清空本机已缓存的海报图片与页面快照，不会影响服务器数据。" = "Clears cached posters and page snapshots on this device without affecting server data.";
@@ -2489,19 +2397,13 @@
 "小组件 title 不能为空" = "Widget title must not be empty";
 "小组件会话已切换" = "Widget session switched";
 "小组件会话已失效" = "Widget session expired";
-"小组件使用独立 30 天只读凭据，不接触主登录令牌，退出登录时自动撤销。" = "Widgets use a separate 30-day read-only credential, never touch the main sign-in token, and are revoked automatically on sign-out.";
-"小组件只读授权" = "Widget read-only authorization";
-"小组件名称" = "Widget name";
-"小组件名称已更新。" = "Widget name updated.";
 "小组件后台刷新暂不可用" = "Widget background refresh is unavailable";
 "小组件安全存储不可用" = "Widget secure storage unavailable";
 "小组件布局校验失败" = "Widget layout validation failed";
 "小组件序列化数据超过 32 KiB 上限" = "Serialized widget data exceeds the 32 KiB limit";
-"小组件快照已刷新。" = "Widget snapshot refreshed.";
 "小组件数据不是有效 JSON" = "Widget data is not valid JSON";
 "小组件数据请求失败（HTTP %@）" = "Widget data request failed (HTTP %@)";
 "小组件文件写入不完整" = "Widget file write incomplete";
-"小组件资料不可用" = "Widget profile unavailable";
 "小组件键" = "Widget key";
 "尚无数据" = "No data yet";
 "尚未入库媒体库" = "Not in library yet";
@@ -2516,14 +2418,12 @@
 "尝试写时复制" = "Try copy-on-write";
 "尝试切换上方分类、状态过滤或清空搜索关键词。" = "Try switching the category or status filter above, or clear the search keyword.";
 "局域网 NAS 自签证书无法通过系统校验时开启" = "Enable if your local NAS uses a self-signed certificate";
-"局域网 NAS 自签证书的兼容选项" = "Compatibility option for a local NAS with a self-signed certificate";
 "局域网直连" = "LAN Direct";
 "屏幕 HDR" = "Display HDR";
 "屏幕已解锁" = "Screen unlocked";
 "屏幕已锁定" = "Screen locked";
 "屏幕已锁定，请点击左下角锁图标解锁" = "Screen locked. Tap the lock icon at bottom left to unlock.";
 "屏蔽词" = "Blocked words";
-"屏蔽词\n被替换词 => 替换词\n前定位词 <> 后定位词 >> 集偏移量（EP）\n被替换词 => 替换词 && 前定位词 <> 后定位词 >> 集偏移量（EP）" = "Blocked word\nReplaced word => Replacement\nLeading locator <> Trailing locator >> Episode offset (EP)\nReplaced word => Replacement && Leading locator <> Trailing locator >> Episode offset (EP)";
 "展开" = "Show more";
 "展开 ▾" = "Expand ▾";
 "展开全部" = "Show all";
@@ -2640,7 +2540,6 @@
 "已停止后台任务。" = "Background task stopped.";
 "已停用" = "Disabled";
 "已停用工作流。" = "Workflow disabled.";
-"已停用并清理当前实例的小组件资料。" = "Disabled and cleared widget data for the current instance.";
 "已允许" = "Allowed";
 "已入库" = "In library";
 "已入库 %@ / 共 %@ 集" = "%@ of %@ episodes in library";
@@ -2724,16 +2623,12 @@
 "已取消订阅「%@」。" = "Unsubscribed from \"%@\".";
 "已取消通行密钥验证" = "Passkey verification cancelled";
 "已同步操作记录。" = "Operation records synced.";
-"已同步最新社区勋章数据" = "Synced the latest community medal data";
-"已同步最新社区勋章解锁状态" = "Latest community medal unlock state synced";
-"已向系统申请推送令牌，稍后刷新查看绑定状态。" = "Push registration requested. Refresh shortly to check pairing status.";
 "已启用" = "Enabled";
 "已启用 %@ 个搜索与刮削来源" = "%@ search and scraping sources enabled";
 "已启用 · %@ · 缓存 %@ 集" = "Enabled · %@ · Cached %@ episodes";
 "已启用 · v%@" = "Enabled · v%@";
 "已启用工作流。" = "Workflow enabled.";
 "已启用（尚未填写上游地址）" = "Enabled (upstream URL not set)";
-"已启用，只读显示当前账号允许的内容。" = "Enabled. Only content allowed for the current account is displayed.";
 "已命中识别词（%@）" = "Matched recognition words (%@)";
 "已喜欢" = "Liked";
 "已回到本曲开头" = "Back to the start of this track";
@@ -2760,17 +2655,14 @@
 "已复用订阅《%@》" = "Reused subscription “%@”";
 "已复用订阅「%@」" = "Added subscription “%@”";
 "已安装" = "Installed";
-"已安装 · 市场" = "Installed · Market";
 "已安装插件" = "Installed Plugins";
 "已安装插件信息读取失败：展示名与默认调用目标尚未确认，已隐藏默认置位并禁用默认目标操作；日志清单仍可查看。" = "Failed to load installed plugin information: display names and the default invocation target are unconfirmed. The default marker is hidden and default-target actions are disabled; the log list remains available.";
-"已安装管理与插件商店" = "Installed Plugins & Store";
 "已完成" = "Completed";
 "已完成 %@ 个核心模块检测" = "%@ core module checks complete";
 "已完成 %@/%@ 集 · 待更 %@ 集" = "Completed %@/%@ episodes · %@ pending";
 "已完成%@" = "Completed %@";
 "已完成对 %@ 条授权记录的批量操作。" = "Bulk operation completed on %@ authorization records.";
 "已完成整理入库（共 %@ 个媒体库文件，可切换至「媒体库文件」查看）" = "Organization complete (%@ library files in total; switch to Library files to view)";
-"已完结" = "Ended";
 "已导入 %@ 个字体，下次播放生效" = "Imported %@ fonts; effective on next playback";
 "已导入字体" = "Imported Fonts";
 "已导入字体（未启用）" = "Font imported (not enabled)";
@@ -2826,7 +2718,6 @@
 "已是最后一章" = "Already at the last chapter";
 "已是最新" = "Up to date";
 "已是第一章" = "Already at the first chapter";
-"已显示全部内容" = "All content displayed";
 "已暂停" = "Paused";
 "已暂停 %@" = "Paused: %@";
 "已暂停 · %@" = "Paused · %@";
@@ -2881,7 +2772,6 @@
 "已清理" = "Cleared";
 "已清理 %@ 个缓存文件（释放 %@）" = "Cleared %@ cache files (freed %@)";
 "已清理 %@ 集缓存文件" = "Cleaned %@ episode cache files";
-"已清理 Vue 插件本地缓存" = "Cleared local Vue plugin cache";
 "已清除 Cloudflare Access 授权" = "Cloudflare Access authorization cleared";
 "已清除「%@」的保存密码" = "Cleared the saved password for “%@”";
 "已清除当前服务的 Cloudflare Access 授权" = "Cloudflare Access authorization for this service cleared";
@@ -2932,8 +2822,6 @@
 "已订阅「%@」" = "Subscribed to “%@”";
 "已订阅「%@」第 %@ 季" = "Subscribed to “%@” Season %@";
 "已订阅专辑" = "Subscribed albums";
-"已订阅全部季" = "All seasons subscribed";
-"已订阅，规则读取失败，请到我的订阅中编辑" = "Subscribed. The rules could not be loaded. Edit them in My subscriptions.";
 "已认证" = "Verified";
 "已记住的外部播放器" = "Remembered external player";
 "已记住的播放器无法打开，请重新选择" = "The remembered player could not open; please choose again";
@@ -2949,7 +2837,6 @@
 "已连接%@" = "Connected %@";
 "已连接实例" = "Connected instance";
 "已连接微信客服账号" = "WeChat customer-service account connected";
-"已连接插件仪表盘 · 点击直达详情" = "Plugin dashboard connected · Tap for details";
 "已退出微信客服登录" = "Signed out of WeChat customer service";
 "已退出微信客服登录。" = "Signed out of WeChat customer service.";
 "已退出微信登录" = "Signed out of WeChat";
@@ -3032,7 +2919,6 @@
 "应用并搜索" = "Apply and search";
 "应用并浏览" = "Apply and browse";
 "应用规则" = "Apply rule";
-"底层代理、并发与高级系统参数请在 Web 管理台配置。" = "Configure proxy, concurrency and advanced system settings in Web UI.";
 "底部" = "Bottom";
 "底部导航栏形态" = "Bottom navigation bar style";
 "底部弹幕" = "Bottom danmaku";
@@ -3110,7 +2996,6 @@
 "归类路径无效" = "Invalid classification path";
 "归零" = "Reset to zero";
 "当前" = "Current";
-"当前 App 尚不支持此实例要求的验证方式，请检查账户验证设置。" = "This app does not support the verification method this server requires. Check the account verification settings.";
 "当前「%@」分类下暂无模块" = "No modules in the current “%@” category";
 "当前下载器类型尚未支持安全编辑；所有字段均为只读。请更新应用或服务器后重试。" = "Settings for this downloader are read-only. Update the app or server and try again.";
 "当前专辑未关联歌手标识" = "Current album has no linked artist identifier";
@@ -3152,11 +3037,8 @@
 "当前存储暂不支持在线流式播放，请检查存储配置或升级后端" = "Current storage does not support online streaming yet, please check storage configuration or upgrade the backend";
 "当前季集" = "Current episode";
 "当前安装" = "This installation";
-"当前安装使用主屏幕通知。" = "This installation uses Home Screen notifications.";
 "当前安装包签名未启用 APNs 推送能力，请使用支持推送能力的证书签名后开启。" = "This build is not signed with APNs push capability. Sign with a push-enabled certificate, then enable it.";
 "当前安装包签名未启用 APNs 推送能力，请使用支持推送能力的证书重新签名后开启。" = "The current package signature does not enable APNs push capability. Re-sign with a push-capable certificate, then enable it.";
-"当前安装已解除绑定。" = "This installation is unpaired.";
-"当前安装的共享区域不可用，请检查安装或续签后重试。" = "Shared storage is unavailable. Check the installation or renew its signature, then retry.";
 "当前实例尚未启用原生通行密钥。" = "Native passkeys are not enabled for this instance.";
 "当前宿主存在系统弹窗" = "The current host has a system dialog showing";
 "当前宿主存在系统弹窗或无法呈现扫码器" = "The current host has a system dialog or cannot present the scanner";
@@ -3170,8 +3052,6 @@
 "当前已是最新版本（v%@）" = "You're up to date (v%@)";
 "当前打开的实例" = "Currently open instance";
 "当前接入或自动下载模式将清空 %@ 条已配置规则，确定继续保存吗？" = "The current admission or auto-download mode will clear %@ configured rules. Save anyway?";
-"当前插件暂无输出日志记录" = "This plugin has no output log records yet";
-"当前插件暂无输出日志记录。" = "This plugin has no output log records yet.";
 "当前播放" = "Now playing";
 "当前整理队列为空" = "The transfer queue is empty";
 "当前整理队列空闲，新下载完成将自动入队识别刮削。" = "The transfer queue is empty. New downloads are queued automatically for recognition and metadata scraping.";
@@ -3204,7 +3084,6 @@
 "当前未检测到多源配置，将使用默认市场源安装。" = "No multi-source configuration detected; the default marketplace source will be used.";
 "当前未配置或未启用此模块" = "This module is not configured or enabled yet";
 "当前条目暂无法获取直连媒体流地址" = "Cannot get a direct media stream URL for this item right now";
-"当前构建未启用小组件扩展" = "The current build does not enable the widget extension";
 "当前标题未通过所选优先级规则组" = "The current title did not pass the selected priority rule group";
 "当前格式不兼容，已自动切换全能内核" = "Format unsupported by native engine; switched to enhanced engine";
 "当前格式不兼容，已自动切换至 %@" = "Incompatible format, automatically switched to %@";
@@ -3255,10 +3134,8 @@
 "当前筛选条件下暂无片目" = "No titles match the current filters";
 "当前筛选条件下没有匹配内容" = "No matching content under the current filters";
 "当前筛选条件下没有匹配的授权记录。" = "No authorization records match the current filters.";
-"当前筛选条件下没有匹配的插件" = "No plugins match the current filters";
 "当前筛选条件下没有资源" = "No torrents under the current filters";
 "当前筛选状态下暂无模块" = "No modules under the current filter";
-"当前签名使用主屏幕通知" = "This signature uses Home Screen notifications";
 "当前系统不支持原生通行密钥，请升级系统并检查密码管理器支持情况。" = "This system does not support native passkeys. Upgrade the system and check password manager support.";
 "当前系统无法完成注册，请检查系统版本、签名和域名关联。" = "Registration is unavailable. Check the OS version, app signing and domain association.";
 "当前系统没有提醒代理能力，请使用立即通知" = "This system has no reminder proxy capability. Use an immediate notification.";
@@ -3297,34 +3174,23 @@
 "当前账号暂无快照 · 打开 App 刷新" = "No snapshot for this account · Open the app to refresh";
 "当前账号暂无插件快照 · 打开 App 刷新" = "No plugin snapshot for this account · Open the app to refresh";
 "当前账号暂无播放快照 · 打开 App 刷新" = "No playback snapshot for this account · Open the app to refresh";
-"当前账号没有可用的小组件内容。" = "No widget content is available for this account.";
-"当前账号没有搜索站点资源的权限。" = "This account cannot search site torrents.";
 "当前账号没有播放媒体库条目的权限。" = "This account cannot play library items.";
 "当前账号没有播放存储文件的权限。" = "This account cannot play storage files.";
 "当前账号没有此操作权限。" = "This account does not have permission for this action.";
 "当前账号没有此操作权限，请使用管理员账号。" = "Current account has no permission for this operation. Use an administrator account.";
-"当前账号没有访问下载管理的权限。" = "This account cannot access download management.";
 "当前账号没有访问发现页的权限。" = "This account cannot access Discover.";
-"当前账号没有访问工作流的权限。" = "This account cannot access workflows.";
 "当前账号没有访问影视详情的权限。" = "This account cannot access media details.";
 "当前账号没有访问探索页的权限。" = "This account cannot access Explore.";
 "当前账号没有访问搜索页的权限。" = "This account cannot access Search.";
-"当前账号没有访问整理历史的权限。" = "This account cannot access transfer history.";
-"当前账号没有访问文件管理的权限。" = "This account cannot access file management.";
-"当前账号没有访问站点管理的权限。" = "This account cannot access site management.";
 "当前账号没有访问订阅中心的权限。" = "This account cannot access the subscription center.";
-"当前账号没有访问订阅分享的权限。" = "This account cannot access subscription sharing.";
 "当前账号没有访问订阅日历的权限。" = "This account cannot access the subscription calendar.";
 "当前账号没有访问音乐中心的权限。" = "This account cannot access the music center.";
-"当前账号还没有绑定通知设备。" = "No notification devices are paired with this account.";
 "当前进度：%@" = "Current progress: %@";
 "当前连接关联了 %@ 条授权成员记录和 %@ 条历史任务。删除后将立即停止收发，历史记录保留。" = "This connection has %@ authorized member records and %@ past tasks. Deleting immediately stops sending and receiving; history is kept.";
 "当前连接凭据身份待核验，收发已暂停。请在下方输入最新凭据完成核验轮换。" = "The current connection credential identity awaits verification; sending and receiving are paused. Enter the latest credential below to complete verification rotation.";
-"当前连接地址不在服务端配置的访问域名（APP_DOMAIN）或允许列表中，请使用已配置的域名连接，或在 PASSKEY_NATIVE_INSTANCE_URLS 中补充当前地址。" = "The current connection address is not in the server-configured access domain (APP_DOMAIN) or allowlist. Connect using a configured domain, or add the current address to PASSKEY_NATIVE_INSTANCE_URLS.";
 "当前连接或系统不支持通行密钥，请使用 HTTPS 地址和支持的系统。" = "Passkeys are unavailable on this connection or system. Use HTTPS and a supported system.";
 "当前页面" = "Current page";
 "当前页面无法打开选择器" = "Current page cannot open the picker";
-"当前页面暂不支持，请更新 MoviePilot 后重试。" = "This page is not supported yet. Update MoviePilot and retry.";
 "当前：%@" = "Current: %@";
 "当前：%@ · 背景 %@%% · " = "Current: %@ · Background %@%% · ";
 "当前：全部站点（覆盖系统默认搜索范围）" = "Current: All sites (overrides the system default search scope)";
@@ -3375,7 +3241,6 @@
 "微信扫码登录状态" = "WeChat QR sign-in status";
 "微信扫码登录管理" = "WeChat QR sign-in management";
 "微信登录二维码" = "WeChat sign-in QR code";
-"德国" = "Germany";
 "徽章样式" = "Badge style";
 "必填" = "Required";
 "必应" = "Bing";
@@ -3399,7 +3264,6 @@
 "忽略时长 (ignore_duration)" = "Ignore duration";
 "思考中" = "Thinking";
 "思考强度" = "Reasoning effort";
-"性能与订阅" = "Performance & subscriptions";
 "性能模式" = "Performance mode";
 "总入库" = "Total imports";
 "总内存" = "Total memory";
@@ -3425,9 +3289,6 @@
 "恢复默认" = "Restore defaults";
 "恢复默认外观" = "Restore default appearance";
 "悬浮入口" = "Floating entry";
-"悬浮助手已关闭" = "Floating assistant off";
-"悬浮助手已开启" = "Floating assistant on";
-"悬浮开关、模型与音频" = "Floating assistant, models and audio";
 "悬浮形象" = "Floating avatar";
 "悬浮智能助手" = "Floating AI Assistant";
 "悬疑" = "Mystery";
@@ -3491,14 +3352,10 @@
 "打开应用市场" = "Open AppGallery";
 "打开影视详情" = "Open title details";
 "打开授权链接" = "Open authorization link";
-"打开插件数据页 / 配置" = "Open plugin data page / configuration";
 "打开插件设置" = "Open plugin settings";
-"打开插件配置" = "Open plugin settings";
-"打开数据页" = "Open data page";
 "打开智能助手" = "Open AI assistant";
 "打开站点网格面板…" = "Opening site grid panel…";
 "打开选择器失败" = "Failed to open picker";
-"打开通知网页" = "Open notification page";
 "打开链接" = "Open link";
 "打开项目主页" = "Open project homepage";
 "执行" = "Run";
@@ -3709,8 +3566,6 @@
 "提高优先级" = "Raise priority";
 "插件" = "Plugins";
 "插件 ID：%@" = "Plugin ID: %@";
-"插件与工作流" = "Plugins & Workflows";
-"插件与系统消息自动推送到手机通知栏" = "Show plugin and system messages in the notification tray";
 "插件与系统通知" = "Plugin and system notifications";
 "插件中心" = "Plugin Center";
 "插件仪表盘" = "Plugin dashboard";
@@ -3725,12 +3580,7 @@
 "插件动作已执行。" = "Plugin action executed.";
 "插件动作执行失败。" = "Plugin action failed.";
 "插件卡片" = "Plugin card";
-"插件卡片响应格式无效" = "Invalid plugin card response format";
-"插件卡片目录响应格式无效" = "Invalid plugin card catalog response format";
-"插件卡片目录读取失败（HTTP %@）" = "Failed to read the plugin card catalog (HTTP %@)";
-"插件卡片读取失败（HTTP %@）" = "Failed to read the plugin card (HTTP %@)";
 "插件发送的本地提醒" = "Local reminders sent by plugins";
-"插件图标已加载" = "Plugin icon loaded";
 "插件安装失败" = "Plugin installation failed";
 "插件安装成功" = "Plugin installed";
 "插件宿主已释放" = "Plugin host released";
@@ -3750,7 +3600,6 @@
 "插件数据已过期 · 打开 App 重新连接" = "Plugin data expired · Open the app to reconnect";
 "插件数据无法解析，请重试或检查插件版本" = "Plugin data cannot be parsed. Retry or check the plugin version.";
 "插件日志" = "Plugin logs";
-"插件更多操作" = "More plugin actions";
 "插件更新成功" = "Plugin updated";
 "插件本地通知" = "Plugin local notifications";
 "插件标识" = "Plugin ID";
@@ -3772,7 +3621,6 @@
 "插件详情" = "Plugin details";
 "插件详情读取失败" = "Failed to load plugin details";
 "插件请求失败（HTTP %@）" = "Plugin request failed (HTTP %@)";
-"插件运行、配置与数据页" = "Configure & view plugin data";
 "插件运行异常" = "Plugin runtime error";
 "插件返回的数据格式无效" = "Invalid data format returned by plugin";
 "插件通知" = "Plugin notifications";
@@ -3781,7 +3629,6 @@
 "插件通知标识存储格式错误" = "Invalid plugin notification identifier storage format";
 "插件通知标识空间已满" = "Plugin notification identifier space full";
 "插件配置已保存。" = "Plugin configuration saved.";
-"插件配置已保存至 MoviePilot" = "Plugin settings saved to MoviePilot";
 "插件面板" = "Plugin panel";
 "插件面板会话已结束" = "Plugin panel session ended";
 "插件音频播放控制" = "Plugin audio playback controls";
@@ -3795,7 +3642,6 @@
 "搜索「%@」" = "Search “%@”";
 "搜索「%@」…" = "Search “%@”…";
 "搜索与下载" = "Search and downloads";
-"搜索与元数据来源" = "Search & Metadata Sources";
 "搜索与订阅站点范围已保存。" = "Search and subscription site scope saved.";
 "搜索与集数范围" = "Search and episode range";
 "搜索优先级" = "Search priority";
@@ -3820,7 +3666,6 @@
 "搜索影视、媒体库、人物或音乐" = "Search movies & TV, library, people or music";
 "搜索或输入自定义值" = "Search or enter a custom value";
 "搜索插件名称、作者或标签" = "Search plugin name, author or tag";
-"搜索插件名称、作者或标签…" = "Search plugin name, author, or tag…";
 "搜索昵称、发送者 ID、关联账号或渠道…" = "Search nickname, sender ID, linked account or channel…";
 "搜索最近热门的高分科幻电影" = "Search recent popular high-rated sci-fi movies";
 "搜索本季" = "Search this season";
@@ -3836,7 +3681,6 @@
 "搜索站点名称或域名" = "Search site name or domain";
 "搜索站点范围" = "Search site scope";
 "搜索站点范围（%@）" = "Search site scope (%@)";
-"搜索站点资源" = "Search site resources";
 "搜索结果" = "Search results";
 "搜索自动择优下载" = "Search automatically picks the best to download";
 "搜索规则组" = "Search rule groups";
@@ -3920,7 +3764,6 @@
 "支持" = "Supported";
 "支持 /正则/" = "Supports /regex/";
 "支持 @global 替换规则" = "Supports @global replacement rules";
-"支持 HTTP 和 HTTPS。登录信息按服务分别保存。" = "HTTP and HTTPS are supported. Sign-in information is saved separately for each server.";
 "支持 HTTPS、局域网地址和部署子路径。" = "Supports HTTPS, local networks, and deployment subpaths.";
 "支持使用 & 连接多个子模式（同时匹配时按顺序拼接），未匹配时 {customization} 自动留空。" = "Use & to join sub-patterns (joined in order when all match); {customization} is empty when unmatched.";
 "支持多条或 @global" = "Multiple entries or @global supported";
@@ -3929,11 +3772,6 @@
 "支持插件专属卡片、声明式自定义布局、运行态实时组件与快捷入口" = "Supports plugin-specific cards, declarative custom layouts, live runtime components and quick entries";
 "支持正则表达式，可通过分组捕获季数与集数编号" = "Regular expressions supported; capture season and episode numbers with groups";
 "支持正则表达式，命中路径或文件名任意片段即跳过整理" = "Regular expressions supported; any path or filename fragment match skips organization";
-"支持正则表达式，特殊字符需要 \\ 转义，一行为一组" = "Regular expressions supported; escape special characters with \\, one group per line";
-"支持正则表达式，特殊字符需要 \\ 转义，一行为一组（如：屏蔽词、被替换词 => 替换词、前定位词 <> 后定位词 >> 集偏移量）。" = "Supports regular expressions; escape special characters with \\, one group per line (for example: blocked word, replaced word => replacement, preceding locator <> following locator >> episode offset).";
-"支持正则表达式，特殊字符需要 \\ 转义，一行代表一个制作组/字幕组" = "Regular expressions supported; escape special characters with \\, one release/subtitle group per line";
-"支持正则表达式，特殊字符需要 \\ 转义，一行代表一个屏蔽词" = "Regular expressions supported; escape special characters with \\, one block word per line";
-"支持正则表达式，特殊字符需要 \\ 转义，多个匹配对象请换行分隔" = "Regular expressions supported; escape special characters with \\, separate multiple matches by line";
 "支持正则，如 中字|HDR" = "Regex supported, e.g. 中字|HDR";
 "支持正则，如 国语|CAM" = "Regex supported, e.g. 国语|CAM";
 "支持的配置格式（注意空格）：" = "Supported configuration formats (mind the spaces):";
@@ -3956,7 +3794,6 @@
 "放弃修改" = "Discard changes";
 "放弃当前修改？" = "Discard current changes?";
 "放弃未保存的修改？" = "Discard unsaved changes?";
-"放弃未保存的配置？" = "Discard unsaved configuration?";
 "放弃未确认内容，仅看服务器记录" = "Discard unconfirmed content, view server records only";
 "放送日期" = "Air date";
 "数值变化高亮" = "Highlight value changes";
@@ -4166,7 +4003,6 @@
 "无法加载当前媒体流，请在右上角菜单切换内核重试" = "Cannot load the current media stream. Switch engines in the top-right menu and retry.";
 "无法加载当前媒体流，请检查网络或在右上角菜单切换内核重试" = "Cannot load the current media stream. Check the network or switch engines in the top-right menu.";
 "无法加载当前媒体流，请检查网络连接后重试。" = "Cannot load the current media stream. Check your network connection and try again.";
-"无法加载当前媒体流，请检查网络连接或在右上角菜单中切换播放内核重试。" = "Unable to load media stream. Check your network connection or switch the playback engine in the top-right menu.";
 "无法加载插件，请重试。" = "Couldn’t load plugins. Try again.";
 "无法发布相册记录" = "Cannot publish photo library record";
 "无法启动原生录音" = "Cannot start native recording";
@@ -4188,7 +4024,6 @@
 "无法建立安全的 HTTPS 连接，请检查服务器的 TLS 配置。" = "Unable to establish a secure HTTPS connection. Check the server's TLS settings.";
 "无法建立桌面会话目录" = "Cannot create desktop conversation directory";
 "无法开启系统通知，请检查后端 AppPush 渠道与系统设置。" = "Could not enable system notifications. Check the server AppPush channel and system settings.";
-"无法开启系统通知，请检查通知服务与系统设置。" = "Unable to enable system notifications. Check the notification service and system settings.";
 "无法忘记服务，本机登录状态未能安全保存，请重试" = "Could not forget server; local sign-in could not be saved safely, try again";
 "无法恢复播放位置，请重试" = "Cannot restore playback position. Please retry.";
 "无法恢复系统音频会话，请手动继续播放。" = "Unable to resume audio. Resume playback manually.";
@@ -4230,7 +4065,6 @@
 "无法继续播放" = "Cannot continue playback";
 "无法编码拍摄照片" = "Could not encode the captured photo";
 "无法获取准确的文件大小" = "Cannot get exact file size";
-"无法获取媒体标识或默认订阅规则，请重试" = "Cannot get the media identifier or default subscription rules. Please retry.";
 "无法获取应用缓存目录" = "Couldn’t access the app cache folder";
 "无法获取录音上下文" = "Cannot get recording context";
 "无法获取待保存的媒体内容" = "Cannot get media content to save";
@@ -4309,8 +4143,6 @@
 "无法连接服务器" = "Cannot connect to server";
 "无法连接服务，请检查地址、端口和服务状态后重试。" = "Unable to connect. Check the address, port and server status, then retry.";
 "无法连接服务，请重试或更改地址。" = "Could not connect to the server. Try again or change the address.";
-"无法连接此实例，请检查地址、网络和服务状态。" = "Unable to connect to this instance. Check the address, network and server status.";
-"无法连接通知服务，请检查网络与登录状态。" = "Unable to connect to the notification service. Check your network and sign-in status.";
 "无法选择拍摄方式" = "Cannot select capture method";
 "无法配置扫码相机" = "Cannot configure scanning camera";
 "无法配置扫码相机输入" = "Could not configure the scanning camera input";
@@ -4336,8 +4168,6 @@
 "日期" = "Day";
 "日本" = "Japan";
 "日语" = "Japanese";
-"旧版插件仪表盘响应格式无效" = "Invalid legacy plugin dashboard response format";
-"旧版插件仪表盘读取失败（HTTP %@）" = "Failed to read the legacy plugin dashboard (HTTP %@)";
 "旧转码清理未确认" = "Old transcode cleanup not confirmed";
 "旧转码清理未确认 · %@" = "Old transcode cleanup unconfirmed · %@";
 "早期参与生态共建、文档完善或重要里程碑探索的社区先驱。" = "Community pioneers who joined early in ecosystem building, documentation, or major milestone exploration.";
@@ -4377,25 +4207,21 @@
 "显示密码" = "Show password";
 "显示弹幕" = "Show Danmaku";
 "显示悬浮智能助手" = "Show floating AI assistant";
-"显示操作菜单" = "Show actions menu";
 "显示昵称" = "Display nickname";
 "显示模式" = "Display mode";
 "显示菜单遥控" = "Show menu remote";
 "显示详细过程" = "Show detailed process";
-"晋升里程碑" = "Promotion milestones";
 "普通" = "Regular";
 "普通成员" = "Member";
 "普通成员 (%@)" = "Members (%@)";
 "普通订阅" = "Regular subscription";
 "智能" = "Smart";
-"智能、插件与自动化" = "AI, Plugins & Automation";
 "智能体" = "Agent";
 "智能助手" = "AI Assistant";
 "智能助手历史版本确认无效" = "Invalid smart assistant history version confirmation";
 "智能助手历史版本确认无效，请重新打开会话记录。" = "AI assistant history version confirmation invalid, please reopen session history.";
 "智能助手响应格式无效，已停止接收本次回复。" = "AI assistant response format invalid, stopped receiving this reply.";
 "智能助手响应超时，请稍后重试。" = "The AI Assistant response timed out. Please try again later.";
-"智能助手已停用" = "AI assistant disabled";
 "智能助手已接收你的实时补充指令。" = "The AI assistant received your real-time additional instruction.";
 "智能助手执行出错。" = "The AI Assistant encountered an error.";
 "智能助手指令格式无效" = "Invalid smart assistant command format";
@@ -4445,15 +4271,11 @@
 "暂无准入规则，点击「新增规则」按用户、群组或私聊授予权限。" = "No access rules yet. Tap “Add rule” to grant permissions by user, group or private chat.";
 "暂无分轨曲目明细，可直接点击上方播放或订阅" = "No per-track details yet. Tap Play or Subscribe above.";
 "暂无剧情简介" = "No synopsis yet";
-"暂无剧情简介，可添加自动追剧订阅或检索 4K 高清片源。" = "No synopsis yet. Add an auto-tracking subscription or search for 4K sources.";
 "暂无剧情简介，可点击上方按钮保存到稍后观看。" = "No synopsis yet. Tap the button above to save it to Watch Later.";
-"暂无剧情简介，可点击上方按钮加入自动追剧订阅。" = "No synopsis yet. Tap the button above to add an auto-tracking subscription.";
-"暂无剧情简介，可点击上方按钮快速检索站点高清片源或加入自动追剧订阅。" = "No synopsis yet. Tap above to search site HD sources or add an auto-tracking subscription.";
 "暂无匹配的动作节点" = "No matching action nodes";
 "暂无匹配的实时日志输出" = "No matching live log output";
 "暂无匹配的已安装插件" = "No matching installed plugins";
 "暂无匹配的市场插件" = "No matching marketplace plugins";
-"暂无匹配的插件条目" = "No matching plugin items";
 "暂无匹配的整理记录" = "No matching transfer records";
 "暂无匹配的日志记录" = "No matching log entries";
 "暂无匹配的用户" = "No matching users";
@@ -4470,13 +4292,11 @@
 "暂无可展示的小组件数据" = "No widget data to display yet";
 "暂无可显示的信息" = "No information to display";
 "暂无可检测的系统模块" = "No system modules available to check";
-"暂无可用市场插件" = "No marketplace plugins available";
 "暂无可用来源" = "No sources available";
 "暂无可用的插件助手形象" = "No plugin assistant avatar is available";
 "暂无可用网络测试目标" = "No network test targets available";
 "暂无可选动作节点" = "No action nodes available";
 "暂无可选项" = "No options available";
-"暂无同名 LRC 歌词" = "No matching LRC lyrics";
 "暂无同步歌词" = "No synced lyrics yet";
 "暂无后台定时服务记录" = "No background scheduled service records yet";
 "暂无图表数据" = "No chart data";
@@ -4540,7 +4360,6 @@
 "暂时无法加载订阅关联文件" = "Couldn't load subscription-related files right now";
 "暂时无法开启画中画，请等待视频开始播放后重试。" = "Picture in Picture is not ready. Wait for the video to start, then try again.";
 "暂时无法恢复，请核对会话记录。" = "Cannot recover right now. Check the conversation history.";
-"暂时无法打开 MoviePilot" = "Unable to open MoviePilot";
 "暂时无法搜索媒体，请检查连接后重试。" = "Media search is unavailable right now. Check the connection and try again.";
 "暂时无法检查客户端更新" = "Could not check for app updates";
 "暂时无法检索站点资源" = "Could not retrieve site resources for now";
@@ -4550,7 +4369,6 @@
 "暂时无法读取" = "Unable to load";
 "暂时无法读取下载任务" = "Couldn’t load downloads";
 "暂时无法读取小组件资料，请在 App 中检查" = "Unable to load the widget profile. Check it in the app";
-"暂时无法读取小组件配置" = "Could not read widget configuration for now";
 "暂时无法读取当前账号的小组件数据，请打开应用刷新" = "Cannot read current account widget data for now, please open the app to refresh";
 "暂时无法读取插件小组件" = "Couldn't read the plugin widget right now";
 "暂时无法读取整理队列" = "Could not load the transfer queue";
@@ -4558,7 +4376,6 @@
 "暂时无法读取系统设置" = "Couldn't read system settings right now";
 "暂时无法读取订阅文件详情" = "Couldn't read subscription file details right now";
 "暂时无法读取订阅规则" = "Couldn't read subscription rules right now";
-"暂时无法读取，请解锁设备、检查连接后重试。" = "Unable to load. Unlock your device, check the connection and retry.";
 "暂时无法载入人物资料" = "Couldn't load person details right now";
 "暂时无法载入作品详情" = "Couldn't load title details right now";
 "暂时无法载入发现内容" = "Could not load Discover";
@@ -4581,20 +4398,16 @@
 "暂时无法载入网络测试目标。" = "Cannot load network test targets right now.";
 "暂时无法载入订阅分享" = "Unable to load shared subscriptions";
 "暂时无法载入订阅列表" = "Couldn't load subscriptions right now";
-"暂时无法载入订阅历史" = "Couldn't load subscription history right now";
 "暂时无法载入订阅广场" = "Unable to load community subscriptions";
 "暂时无法载入追剧日历" = "Cannot load subscription calendar right now";
 "暂时无法载入音乐榜单" = "Couldn't load the music chart right now";
 "暂时无法连接" = "Unable to connect";
 "暂时没有后台服务" = "No background services for now";
 "暂未入库媒体文件" = "No media files in library yet";
-"暂未安装插件" = "No plugins installed yet";
 "暂未接入媒体服务器" = "No media server connected yet";
 "暂未添加存储实例，点击「新增存储」可挂载本地、阿里云盘、115网盘、RClone、OpenList、AList 或 SMB 共享。" = "No storage instance yet. Tap \"Add storage\" to mount local storage, Aliyun Drive, 115 Drive, RClone, OpenList, AList, or an SMB share.";
 "暂未自动匹配到弹幕分集" = "No danmaku episode matched automatically yet";
 "暂未获取到媒体服务器直连播放地址" = "Media server direct playback URL not obtained yet";
-"暂未获取到插件配置表单" = "Plugin configuration form not available yet";
-"暂未获取到更新的小组件快照。" = "No newer widget snapshot received yet.";
 "暂未读取到插件数据摘要" = "No plugin data summary yet";
 "暂未读取到插件运行能力" = "No plugin runtime capability yet";
 "暂未配置下载器" = "No downloader configured yet";
@@ -4626,17 +4439,12 @@
 "更换匹配" = "Change Match";
 "更换弹幕匹配" = "Change danmaku match";
 "更改地址" = "Change address";
-"更改服务地址" = "Change server address";
 "更新" = "Update";
-"更新与日志" = "Updates & logs";
 "更新专用代理" = "Update proxy";
-"更新中…" = "Updating…";
 "更新于 %@" = "Updated %@";
 "更新代理不支持用户名或密码，请移除认证信息" = "Update proxy does not support username or password. Remove credentials.";
 "更新代理仅支持 HTTP 或 SOCKS5" = "Update proxy only supports HTTP or SOCKS5";
 "更新任务状态失败，请稍后重试。" = "Couldn’t update the task. Try again later.";
-"更新佩戴状态失败，请确认已关联 GitHub 账号" = "Failed to update wearing status; please confirm a GitHub account is linked";
-"更新佩戴状态失败，请确认已绑定 GitHub 社区账号" = "Failed to update equipped state. Make sure a GitHub community account is bound.";
 "更新内容" = "What's new";
 "更新准备中…" = "Preparing update…";
 "更新包已就绪 · 待安装" = "Update ready to install";
@@ -4654,7 +4462,6 @@
 "更新插件" = "Update plugin";
 "更新插件失败。" = "Failed to update plugin.";
 "更新插件失败，请检查仓库连通性后重试。" = "Failed to update plugin. Check repository connectivity and try again.";
-"更新插件版本" = "Update plugin version";
 "更新操作已超时，请检查更新代理或网络后重试" = "Update operation timed out. Check the update proxy or network and retry.";
 "更新操作超时，请检查网络或更新代理后重试" = "Update operation timed out. Check the network or update proxy and retry.";
 "更新渠道授权失败" = "Failed to update channel authorization";
@@ -4662,7 +4469,6 @@
 "更新状态为空" = "Update state is empty";
 "更新缓存不属于当前操作" = "Update cache does not belong to the current operation";
 "更新网络连接失败，请检查网络或更新代理后重试" = "Update network connection failed. Check the network or update proxy and retry.";
-"更新至最新版本" = "Update to the latest version";
 "更新订阅状态失败，请稍后重试。" = "Failed to update the subscription status. Try again later.";
 "更新记录" = "Changelog";
 "更新连接返回数据为空" = "Updating connection returned no data";
@@ -4690,7 +4496,6 @@
 "有可用更新" = "Update available";
 "有损" = "Lossy";
 "有效期剩余 %02d:%02d" = "Validity remaining %02d:%02d";
-"有效期至" = "Expires";
 "有更新" = "Update available";
 "服务" = "Server";
 "服务与账号" = "Server & Account";
@@ -4730,21 +4535,17 @@
 "服务地址格式无效：%@" = "Invalid server address format: %@";
 "服务地址缺少合法主机名" = "Server address is missing a valid host name";
 "服务基础地址" = "Server base address";
-"服务就绪后会自动继续；连接超时后将返回地址列表。" = "This will continue when the server is ready. A timeout returns to the server list.";
 "服务已初始化，请登录。" = "This server is already set up. Sign in.";
 "服务快照损坏" = "Server snapshot is corrupted";
-"服务暂时不可用，正在自动重试…" = "Server unavailable. Retrying automatically…";
 "服务未确认会话版本" = "The server did not confirm the session version";
 "服务状态" = "Server status";
 "服务状态已改变，请重试以重新检查。" = "The server state has changed. Try again to recheck.";
 "服务端内存" = "Server memory";
 "服务端尚未确认本轮输入，请重新读取会话记录。" = "Server has not confirmed this input. Reload the conversation history.";
-"服务端尚未配置访问域名（APP_DOMAIN），请先在后端「系统设置 → 基础设置」中配置访问域名，或通过 PASSKEY_NATIVE_INSTANCE_URLS 添加允许地址。" = "Configure APP_DOMAIN in server System Settings -> Basic, or add allowed addresses via PASSKEY_NATIVE_INSTANCE_URLS.";
 "服务端已加密保存 AppSecret" = "AppSecret saved encrypted on server";
 "服务端已加密保存 Token" = "Token saved encrypted on server";
 "服务端弹幕缓存" = "Server danmaku cache";
 "服务端当前未开启悬浮智能助手入口。" = "The floating AI assistant entry is not enabled on the server.";
-"服务端未启用智能助手。" = "The server has not enabled the AI assistant.";
 "服务端未启用智能助手接口，请检查 MoviePilot 版本与配置。" = "The server has not enabled the AI Assistant API. Check the MoviePilot version and configuration.";
 "服务端未返回有效二维码地址。" = "The server did not return a valid QR code URL.";
 "服务端未返回有效访问令牌" = "Server did not return a valid access token";
@@ -4755,7 +4556,6 @@
 "朗读" = "Read aloud";
 "朗读回复" = "Read reply aloud";
 "朗读失败，请检查系统语音服务。" = "Reading aloud failed. Check the system voice service.";
-"未上映" = "Not yet released";
 "未保存" = "Unsaved";
 "未保存的通知设置将丢失。" = "Unsaved notification settings will be lost.";
 "未允许安装应用，授权后可再次点击下载并安装" = "App installation is not allowed. After granting permission, tap Download and install again.";
@@ -4787,7 +4587,6 @@
 "未找到与「%@」匹配的内容" = "No content matching “%@”";
 "未找到与「%@」相关的内容" = "No content related to “%@”";
 "未找到匹配的媒体结果，请简化关键词重试。" = "No matching media. Try a shorter query.";
-"未找到匹配的插件" = "No matching plugin found";
 "未找到匹配的站点" = "No matching site found";
 "未找到匹配的站点资源" = "No matching site torrents found";
 "未找到匹配的订阅记录" = "No matching subscription record found";
@@ -4834,8 +4633,6 @@
 "未能发现 Cloudflare Access OAuth 元数据，请确认服务已开启 Cloudflare Access OAuth 认证。" = "Could not discover Cloudflare Access OAuth metadata. Make sure Cloudflare Access OAuth is enabled on the server.";
 "未能完成通行密钥验证，请重新尝试。" = "Unable to verify the passkey. Try again.";
 "未能换取 Cloudflare Access 访问令牌，请重试。" = "Could not exchange the Cloudflare Access access token. Try again.";
-"未能更新已保存的服务，请重试。" = "Unable to update saved servers. Try again.";
-"未能清除已保存的账号密码，请重试。" = "Unable to remove saved credentials. Try again.";
 "未能确认会话版本，消息未发送。" = "Could not confirm session version, message not sent.";
 "未能确认保存结果，请检查任务后重试" = "Couldn’t verify the save. Check the task and try again.";
 "未能确认刮削策略，请重试。" = "Cannot confirm the scraping policy. Please retry.";
@@ -4966,14 +4763,10 @@
 "查看今日整理记录与媒体库状态" = "View today's transfer records and library status";
 "查看全部%@" = "See all %@";
 "查看全部分类探索" = "See all categories";
-"查看关联下载与媒体库文件" = "View related downloads and library files";
-"查看关联文件" = "View related files";
-"查看刮削元数据详情" = "View scraped metadata details";
 "查看历史流量趋势" = "View historical traffic trend";
 "查看各集已下载种子文件、媒体库入库路径与一键播放" = "View each episode's downloaded torrents, library paths and one-tap playback";
 "查看媒体详情" = "View media details";
 "查看官方发布" = "View official releases";
-"查看影视元数据页" = "View the title metadata page";
 "查看影视详情" = "View details";
 "查看插件日志" = "View plugin logs";
 "查看数据" = "View data";
@@ -4982,14 +4775,11 @@
 "查看更早会话" = "View earlier conversations";
 "查看更早消息" = "View earlier messages";
 "查看最新记录" = "View latest records";
-"查看服务概览、下载、近期入库与订阅。" = "View the server overview, downloads, recent imports and subscriptions.";
-"查看正在播放的插件音频、专辑封面与歌词，并快捷控制播放。" = "View the playing plugin audio, album cover, and lyrics, with quick playback controls.";
 "查看站点数据" = "View site data";
 "查看筛选结果" = "View filter results";
 "查看艺人详情" = "View artist details";
 "查看订阅文件详情" = "View subscription file details";
 "查看详情" = "View details";
-"查看项目主页" = "View project homepage";
 "查询弹幕状态失败" = "Failed to query danmaku status";
 "查询微信客服登录状态失败" = "Failed to check WeChat customer service sign-in state";
 "标准" = "Standard";
@@ -4999,7 +4789,6 @@
 "标准分层质感（API %@ 自动回退）" = "Standard layered material (API %@ automatic fallback)";
 "标准动态范围" = "Standard dynamic range";
 "标准缓冲" = "Standard";
-"标准视图查看" = "Standard view";
 "标准请求" = "Standard request";
 "标签" = "Tags";
 "标签与 Tracker" = "Tags and trackers";
@@ -5019,12 +4808,10 @@
 "核验并轮换密钥" = "Verify and rotate secret";
 "核验轮换中…" = "Verifying and rotating…";
 "根目录" = "Root folder";
-"桌面、锁屏与今天视图" = "Home Screen, Lock Screen and Today View";
 "桌面会话读闸尚未完成提交" = "Home screen session read gate has not finished committing";
 "桌面会话读闸损坏" = "Desktop conversation read gate is corrupted";
 "桌面会话读闸记录无效" = "Invalid desktop conversation read gate record";
 "桌面小组件" = "Home Screen Widgets";
-"桌面小组件已启用并完成首次快照同步。" = "Home-screen widgets enabled and first snapshot synced.";
 "桌面私有数据未能安全撤销，请重试" = "Desktop private data could not be revoked safely. Please retry.";
 "档位进度" = "Tier progress";
 "检查 115 授权状态失败" = "Failed to check 115 authorization state";
@@ -5062,7 +4849,6 @@
 "检索站点资源失败，请稍后重试。" = "Failed to retrieve site resources. Try again later.";
 "检索资源、创建订阅、管理站点、识别文件与排查下载任务" = "Search resources, create subscriptions, manage sites, identify files, and troubleshoot downloads";
 "榜单与专辑" = "Charts & albums";
-"榜单探索与曲目播放" = "Charts, albums & playback";
 "模块检测响应解析失败" = "Failed to parse module test response";
 "模块检测请求失败" = "Module check request failed";
 "模块检测请求失败 (HTTP %@)" = "Module check request failed (HTTP %@)";
@@ -5078,7 +4864,6 @@
 "横屏" = "Landscape";
 "横幅图" = "Banner";
 "横版缩略图" = "Landscape thumbnail";
-"欢迎回来" = "Welcome back";
 "欧美" = "Western";
 "歌手详情加载失败" = "Failed to load artist details";
 "歌词" = "Lyrics";
@@ -5142,7 +4927,6 @@
 "正在加载词表规则内容" = "Loading vocabulary rules";
 "正在加载音乐专辑" = "Loading music album";
 "正在匹配媒体库音轨…" = "Matching library audio track…";
-"正在匹配弹幕…" = "Matching danmaku…";
 "正在匹配目标目录配置…" = "Matching destination directory…";
 "正在匹配音轨…" = "Matching audio track…";
 "正在取消并清理临时文件…" = "Cancelling and cleaning temporary files…";
@@ -5154,13 +4938,10 @@
 "正在处理…" = "Processing…";
 "正在安装" = "Installing";
 "正在安装…" = "Installing…";
-"正在安装插件…" = "Installing plugin…";
 "正在安装更新…" = "Installing update…";
 "正在思考..." = "Thinking...";
 "正在思考…" = "Thinking…";
 "正在恢复 MoviePilot 会话" = "Restoring MoviePilot session";
-"正在恢复页面" = "Restoring page";
-"正在打开 MoviePilot" = "Opening MoviePilot";
 "正在执行在线识别与解析" = "Running online recognition and parsing";
 "正在提交下载…" = "Submitting download…";
 "正在提交选择..." = "Submitting selection...";
@@ -5172,7 +4953,6 @@
 "正在智能识别…" = "Identifying files…";
 "正在智能识别命名…" = "Suggesting a name…";
 "正在更新 · 显示上次内容" = "Updating · Showing previous content";
-"正在更新…" = "Updating…";
 "正在更新仪表盘…" = "Updating dashboard…";
 "正在查找蓝光主文件…" = "Finding the main Blu-ray file…";
 "正在查询可用插件源…" = "Looking up available plugin sources…";
@@ -5182,7 +4962,6 @@
 "正在检查更新…" = "Checking for updates…";
 "正在检查连接引用…" = "Checking connection references…";
 "正在检测…" = "Checking…";
-"正在检测服务连接…" = "Checking server connection…";
 "正在检索匹配媒体" = "Searching for matches";
 "正在检索匹配站点资源…" = "Searching for matching site torrents…";
 "正在注册 APNs…" = "Registering APNs…";
@@ -5194,7 +4973,6 @@
 "正在生成阿里云盘授权二维码…" = "Generating Aliyun Drive authorization QR code…";
 "正在登录..." = "Signing in…";
 "正在确认后台任务状态。" = "Confirming background task status.";
-"正在等待 MoviePilot" = "Waiting for MoviePilot";
 "正在统计媒体库条目数" = "Counting library items";
 "正在缓冲存储文件：%@…" = "Buffering “%@”…";
 "正在获取" = "Fetching";
@@ -5219,7 +4997,6 @@
 "正在读取平台配置…" = "Reading platform configuration…";
 "正在读取当前任务设置…" = "Loading task settings…";
 "正在读取快捷命令…" = "Reading quick commands…";
-"正在读取插件日志…" = "Reading plugin logs…";
 "正在读取整理方式" = "Loading transfer method";
 "正在读取智能助手配置…" = "Loading AI assistant settings…";
 "正在读取服务端更新状态…" = "Reading server update status…";
@@ -5229,7 +5006,6 @@
 "正在读取蓝光标题…" = "Reading Blu-ray titles…";
 "正在读取词表条数" = "Loading vocabulary count";
 "正在读取该连接关联的授权成员与任务数…" = "Reading authorized members and task count linked to this connection…";
-"正在读取通知绑定…" = "Loading notification pairing…";
 "正在读取默认订阅规则…" = "Loading default subscription rules…";
 "正在载入上次搜索结果…" = "Loading last search results…";
 "正在载入发现内容…" = "Loading Discover…";
@@ -5238,7 +5014,6 @@
 "正在进行 Cloudflare Access 认证..." = "Authenticating with Cloudflare Access...";
 "正在进行 Cloudflare Access 认证…" = "Authenticating with Cloudflare Access…";
 "正在连接…" = "Connecting…";
-"正在连接你的实例…" = "Connecting to your instance…";
 "正在逐项检测模块 (%@%%)…" = "Checking modules one by one (%@%%)…";
 "正在重试…" = "Retrying…";
 "正常" = "Normal";
@@ -5254,10 +5029,8 @@
 "此光盘没有可播放的列表。" = "This disc has no playable playlists.";
 "此分身是默认调用目标；停用仍保留分身登记，重新设置默认目标前，未指定实例的调用会失败。" = "This clone is the default call target; disabling keeps the clone registration, and calls without a specified instance will fail until a new default target is set.";
 "此处只编辑一个字段；完整自定义值可在上一页输入。" = "Edit one field here. Enter a full custom value on the previous page.";
-"此实例尚未初始化，请先在浏览器中创建管理员，再返回 App 重新检查。" = "This server is not set up yet. Create an administrator in a browser, then return to the app and check again.";
 "此实例要求客户端证书，请使用网页登录。" = "This instance requires a client certificate. Sign in with a browser.";
 "此快捷操作需在 Web 端使用" = "This shortcut must be used on the web";
-"此插件使用 Web 界面，兼容入口正在迁移。" = "This plugin uses a web interface. Its compatibility view is being migrated.";
 "此插件没有详情页面" = "This plugin has no details page";
 "此插件没有配置项" = "This plugin has no settings";
 "此操作无法撤销。" = "This cannot be undone.";
@@ -5279,7 +5052,6 @@
 "每 5 秒刷新" = "Refreshes every 5 seconds";
 "每 6 小时" = "Every 6 hours";
 "每15分" = "Every 15 minutes";
-"每个服务使用当前账号的只读资料。有效期为 30 天，届时需在 App 内续期；退出账号会移除资料。更新频率由 iOS 决定。" = "Each server uses a read-only profile for the current account. Profiles expire after 30 days and must be renewed in the app. Signing out removes them. iOS controls update frequency.";
 "每周" = "Weekly";
 "每天" = "Daily";
 "每天 %@:%@ 执行" = "Runs daily at %@:%@";
@@ -5318,22 +5090,18 @@
 "没有可播放的标题" = "No playable titles";
 "没有可用来源" = "No sources available";
 "没有在册分身时，未指定实例的调用直接使用本体。" = "With no registered clones, calls without an instance use the main plugin directly.";
-"没有已完成的订阅" = "No completed subscriptions";
 "没有找到相关结果" = "No related results found";
 "没有符合所选筛选条件的插件" = "No plugins match the selected filters";
 "没有需要保存的修改" = "No changes to save";
 "沿用全局范围" = "Use global scope";
 "沿用全局通知范围" = "Use global notification scope";
 "沿用该实例留存的业务配置；取消勾选将使用源插件重新建立配置。" = "Reuse that instance's saved business configuration; unchecking recreates the configuration from the source plugin.";
-"法国" = "France";
 "注册命令" = "Register commands";
 "注册新密钥" = "Register a new key";
-"泰国" = "Thailand";
 "洗版" = "Quality upgrade";
 "洗版 %@ / %@ 集" = "Quality upgrade %@ / %@ episodes";
 "洗版 %@ 部" = "Quality upgrade: %@";
 "洗版优先级规则" = "Quality-upgrade priority rules";
-"洗版会重新寻找更高优先级资源；全集洗版只接受完整季合集。" = "Quality upgrading searches again for higher-priority torrents; a full-season quality upgrade only accepts complete season packs.";
 "洗版完成 %@ / %@ 集" = "Quality upgrade complete %@ / %@ episodes";
 "洗版规则组" = "Quality upgrade rule groups";
 "洗版订阅" = "Quality-upgrade subscription";
@@ -5368,7 +5136,6 @@
 "测速" = "Speed test";
 "测速中…" = "Testing speed…";
 "浏览" = "Browse";
-"浏览与安装社区扩展" = "Discover community extensions";
 "浏览器" = "Browser";
 "浏览器仿真" = "Browser emulation";
 "浏览器仿真渲染" = "Browser emulation rendering";
@@ -5379,12 +5146,9 @@
 "浮动智能助手" = "Floating AI assistant";
 "海报" = "Poster";
 "海报保存失败，请稍后重试" = "Failed to save poster, please try again later";
-"海报加载中" = "Loading poster";
-"海报暂不可用" = "Poster unavailable";
 "海报横幅" = "Poster banner";
 "消息中心" = "Message center";
 "消息保留天数（0停用）" = "Message retention days (0 = off)";
-"消息推送配置" = "Notification Channels";
 "消息映射无效" = "Invalid message mapping";
 "消息渠道连接" = "Message channel connections";
 "消息类型" = "Message type";
@@ -5421,7 +5185,6 @@
 "添加文件夹" = "Add folder";
 "添加无法识别的制作组/字幕组。" = "Add release/subtitle groups that cannot be recognized.";
 "添加时段" = "Add time slot";
-"添加服务" = "Add server";
 "添加渠道授权失败" = "Failed to add channel authorization";
 "添加渠道授权失败，请检查发送者 ID。" = "Failed to add channel authorization. Check the sender ID.";
 "添加系统无法自动识别的制作组或字幕组名称，方便过滤与重命名。" = "Add release or subtitle group names the system cannot detect, for filtering and renaming.";
@@ -5445,13 +5208,11 @@
 "添加音乐订阅失败，请稍后重试。" = "Failed to add the music subscription. Try again later.";
 "清单不可用" = "Playlist unavailable";
 "清理" = "Clear";
-"清理 Vue 插件本地缓存" = "Clear Vue Plugin Cache";
 "清理旧目标并重新整理" = "Remove previous destination and re-transfer";
 "清理本地缓存" = "Clear Local Cache";
 "清空" = "Clear";
 "清空不适用规则并保存？" = "Clear inapplicable rules and save?";
 "清空全部" = "Clear all";
-"清空全部筛选" = "Clear all filters";
 "清空关键词" = "Clear keyword";
 "清空并保存" = "Clear and save";
 "清空弹幕缓存" = "Clear Danmaku Cache";
@@ -5459,7 +5220,6 @@
 "清空弹幕缓存失败" = "Failed to clear danmaku cache";
 "清空搜索" = "Clear search";
 "清空服务端弹幕缓存失败" = "Failed to clear the server danmaku cache";
-"清空本维度" = "Clear this dimension";
 "清空筛选条件" = "Clear filters";
 "清空缓存" = "Clear cache";
 "清空缓存失败" = "Failed to clear cache";
@@ -5521,7 +5281,6 @@
 "演" = "Cast";
 "演职员" = "Cast & crew";
 "演职员详情" = "Cast and crew details";
-"澳大利亚" = "Australia";
 "点击下方按钮打开 115 官方授权页面完成登录，返回后将自动检测授权状态。" = "Tap below to open the official 115 authorization page and sign in. Authorization is checked automatically when you return.";
 "点击下方按钮跳转浏览器完成 115 账号授权，返回 App 后将自动同步授权结果。" = "Tap the button below to open the browser and authorize your 115 account; returning to the app syncs the result automatically.";
 "点击刷新按钮" = "tap the refresh button";
@@ -5553,7 +5312,6 @@
 "点击重试" = "Tap to retry";
 "点击项目切换选中" = "Tap an item to select or deselect it";
 "点击项目或长按可切换选中" = "Tap or touch and hold an item to change its selection";
-"点按切换 · 左滑删除" = "Tap to switch · Swipe left to delete";
 "点播影片时优先使用外部播放器；鉴权由本机转发，外部观看进度不回传" = "Prefer external player for on-demand playback; authentication is relayed locally and external progress is not reported back";
 "点数过多，已停止绘图；请展开查看完整数据明细。" = "Too many points; drawing stopped. Expand to see full data details.";
 "点选已有记录可快速填入对应后缀与名称。" = "Select an existing record to quickly fill in its suffix and name.";
@@ -5567,7 +5325,6 @@
 "热门剧集" = "Popular series";
 "热门推荐" = "Popular recommendations";
 "热门搜索" = "Popular searches";
-"热门榜单与社区分享" = "Popular charts & community shares";
 "热门电影" = "Popular movies";
 "热门订阅响应格式错误" = "Invalid trending subscriptions response format";
 "热门订阅读取失败（HTTP %@）" = "Failed to load trending subscriptions (HTTP %@)";
@@ -5603,8 +5360,6 @@
 "生态共建者" = "Ecosystem contributor";
 "生态创作者" = "Ecosystem creator";
 "生成 5 分钟一次性关联码后，在本人渠道私聊中发送「绑定账号 关联码」即可完成身份关联。" = "After generating a 5-minute one-time linking code, send “绑定账号 关联码” in your channel private chat to complete identity linking.";
-"生成 5 分钟机器人绑定码" = "Generate a 5-minute bot pairing code";
-"生成 5 分钟渠道关联绑定码" = "Generate a 5-minute channel bind code";
 "生成 5 分钟绑定码" = "Generate a 5-minute binding code";
 "生成关联码失败" = "Failed to generate link code";
 "生成关联码失败（HTTP %@）" = "Generate link code failed (HTTP %@)";
@@ -5711,7 +5466,6 @@
 "留空自动识别" = "Leave blank for automatic recognition";
 "留空自动，如 1" = "Auto if blank, e.g. 1";
 "留空跟随系统下载目录" = "Leave empty to follow the system download folder";
-"留空跟随默认规则" = "Leave blank to follow default rules";
 "留空遵循目录配置" = "Blank follows folder settings";
 "留空默认全部用户" = "Leave blank for all users by default";
 "番剧" = "Anime";
@@ -5719,7 +5473,6 @@
 "番剧动画" = "Anime";
 "登录" = "Sign in";
 "登录会话已过期，请重新登录。" = "The sign-in session has expired. Please sign in again.";
-"登录你的服务，继续管理订阅与媒体。" = "Sign in to your server to manage your subscriptions and media.";
 "登录信息清理失败" = "Failed to clear sign-in information";
 "登录信息清理失败，已停止自动恢复；请重试清理，持续失败请清除应用数据" = "Login information cleanup failed and auto-restore stopped; try again cleanup, or clear app data if it keeps failing";
 "登录后即可将任意已安装插件的数据卡片、自定义组件或快捷入口固定到桌面。" = "After signing in, pin data cards, custom components or shortcuts from any installed plugin to the home screen.";
@@ -5735,7 +5488,6 @@
 "登录或服务器已切换。为防止修改其他实例，请关闭并重新打开设置。" = "The session or server changed. Close and reopen settings to avoid modifying another instance.";
 "登录或服务器已切换，请重新打开下载任务设置" = "Sign-in or server switched. Reopen download task settings.";
 "登录方式" = "Sign-in method";
-"登录状态已变化，请重新打开设置。" = "Your sign-in status changed. Reopen settings.";
 "登录状态已失效，请重新登录 App 后再打开插件。" = "Your sign-in has expired. Sign in to the app again, then open the plugin.";
 "登录状态已失效，请重新登录后打开此面板。" = "Sign-in state expired. Sign in again before opening this panel.";
 "登录状态已改变，请重新打开通知设置。" = "Your sign-in status changed. Reopen notification settings.";
@@ -5751,7 +5503,6 @@
 "监控模式" = "Monitoring mode";
 "目录" = "Folder";
 "目录 %@" = "Folder %@";
-"目录、存储与刮削" = "Directories, storage and scraping";
 "目录与存储" = "Folders & storage";
 "目录为空" = "Folder is empty";
 "目录分类尚未执行，已保留预览，请重试" = "Folder categorization not run yet. Preview kept; please retry.";
@@ -5759,13 +5510,11 @@
 "目录分类缺少当前保存路径" = "Folder category missing current save path";
 "目录分类缺少执行状态" = "Folder category missing execution status";
 "目录分类缺少目标保存路径" = "Folder category missing target save path";
-"目录名不能包含路径分隔符" = "Folder names can’t contain path separators";
 "目录名或文件名中包含屏蔽词时不进行整理。" = "Files are not transferred when the folder or file name contains a blocked word.";
 "目录名或文件名中包含屏蔽词时跳过整理，避免样片、花絮或广告文件入库。" = "Skip transfer when the folder or file name contains a block word, keeping samples, extras and ads out of the library.";
 "目录名称" = "Folder name";
 "目录名称为空或重复" = "Folder name empty or duplicated";
 "目录无需调整" = "No folder changes needed.";
-"目录映射与刮削" = "Directories & Scraping";
 "目录映射与多网盘挂载" = "Folder mapping and multi-cloud-drive mounts";
 "目录标识与适用范围" = "Directory identifier and scope";
 "目录监控" = "Folder monitoring";
@@ -5847,8 +5596,6 @@
 "确认保存" = "Confirm save";
 "确认停用" = "Confirm disable";
 "确认停用“%@”？" = "Disable “%@”?";
-"确认允许通过以下地址使用通行密钥登录当前实例：\n" = "Confirm allowing passkey sign-in to the current instance via the following address:\n";
-"确认允许通过以下地址使用通行密钥登录当前实例：\n%@" = "Allow passkey sign-in to this instance from the following address:\n%@";
 "确认切换" = "Confirm switch";
 "确认删除" = "Delete";
 "确认删除「%@」吗？此操作无法撤销。" = "Delete “%@”? This cannot be undone.";
@@ -5870,7 +5617,6 @@
 "确认删除选中的 %d 个项目吗？此操作无法撤销。" = "Delete selected items (%d)? This cannot be undone.";
 "确认删除通行密钥" = "Confirm passkey deletion";
 "确认卸载" = "Confirm uninstall";
-"确认卸载插件？" = "Uninstall this plugin?";
 "确认取消《%@》%@ 的订阅吗？" = "Unsubscribe from 《%@》%@?";
 "确认取消《%@》%@的订阅吗？" = "Unsubscribe from 《%@》%@?";
 "确认取消《%@》的订阅吗？" = "Cancel the subscription to “%@”?";
@@ -5911,7 +5657,6 @@
 "确认解绑" = "Confirm unbinding";
 "确认重命名 (%d)" = "Rename (%d)";
 "确认重置" = "Confirm reset";
-"确认重置插件数据？" = "Reset plugin data?";
 "磁盘缓存统计" = "Disk cache usage";
 "示例影片.mkv" = "Sample.Movie.mkv";
 "社区先驱" = "Community pioneer";
@@ -5948,7 +5693,6 @@
 "移除时段" = "Remove time slot";
 "移除映射" = "Remove mapping";
 "移除本机资料" = "Remove local profile";
-"移除本机资料？" = "Remove local profile?";
 "移除渠道连接失败。" = "Failed to remove the channel connection.";
 "移除渠道连接失败，请稍后重试。" = "Failed to remove the channel connection. Please try again later.";
 "移除该共享连接" = "Remove this shared connection";
@@ -5963,10 +5707,7 @@
 "稍后观看" = "Watch Later";
 "空值" = "Empty value";
 "空闲" = "Idle";
-"穿过静谧星海，听见光年的回响\n在夜色尽头点亮下一段航程\n每一帧旋律都与光影同行" = "Through the silent sea of stars, hear echoes of light-years\nAt the end of the night, light the next leg of the journey\nEvery frame of melody travels with light and shadow";
-"立即刷新快照" = "Refresh snapshot now";
 "立即同步 CookieCloud" = "Sync CookieCloud now";
-"立即安装插件" = "Install plugin now";
 "立即搜索" = "Search now";
 "立即播放" = "Play now";
 "立即播放 · %@" = "Play now · %@";
@@ -6007,7 +5748,6 @@
 "站点统计格式异常" = "Abnormal site statistics format";
 "站点统计记录异常" = "Abnormal site statistics record";
 "站点范围" = "Site scope";
-"站点范围 · 规则组" = "Sites & Rules";
 "站点范围、优先级规则组与刷新策略" = "Site scope, priority rule groups, and refresh policy";
 "站点设置" = "Site settings";
 "站点设置已保存" = "Site settings saved";
@@ -6017,10 +5757,8 @@
 "站点详情不完整" = "Incomplete site details";
 "站点账号" = "Site account";
 "站点资源" = "Site Resources";
-"站点资源，多站检索" = "Site resources, multi-site search";
 "站点输入无效" = "Invalid site input";
 "站点选项" = "Site options";
-"站点配置与流量监控" = "Site setup & traffic stats";
 "站点配置已变化，请重新打开" = "Site configuration changed, please reopen";
 "站点配置已变化，请重新打开。" = "The site configuration changed. Please reopen.";
 "站点配置缺失" = "Site configuration missing";
@@ -6039,7 +5777,6 @@
 "第 0 季（特别篇）" = "Season 0 (Specials)";
 "第 1 季" = "Season 1";
 "第%@集，" = "Episode %@, ";
-"第(?P<ep>\\d{1,3})话\n\\[(?P<ep>\\d{2,3})\\]\nVol\\.(?P<season>\\d+)\\s*#(?P<ep>\\d+)" = "Episode (?P<ep>\\d{1,3})\n\\[(?P<ep>\\d{2,3})\\]\nVol\\.(?P<season>\\d+)\\s*#(?P<ep>\\d+)";
 "第三方源" = "Third-party source";
 "等待" = "Waiting";
 "等待 115 授权完成…" = "Waiting for 115 authorization…";
@@ -6065,7 +5802,6 @@
 "简介" = "Synopsis";
 "简体" = "Simplified";
 "简体中文" = "简体中文";
-"简繁内封\n杜比视界\n60fps\n高码版" = "Simplified/Traditional embedded\nDolby Vision\n60fps\nHigh bitrate";
 "简繁转换" = "Chinese Script Conversion";
 "管理" = "Manage";
 "管理 SMB" = "Manage SMB";
@@ -6076,7 +5812,6 @@
 "管理员已创建，请登录。" = "Administrator created. Please sign in.";
 "管理员通知" = "Admin notifications";
 "管理员配置自定义弹弹play 兼容 API、鉴权与服务端弹幕缓存" = "Admins configure a custom dandanplay-compatible API, authentication and server-side danmaku cache";
-"管理当前账号的登录密钥" = "Manage sign-in keys for this account";
 "类似作品" = "Similar titles";
 "类别" = "Category";
 "类型" = "Type";
@@ -6106,7 +5841,6 @@
 "系统无线投屏（Miracast）" = "System wireless display (Miracast)";
 "系统更新接口不可用" = "System update API unavailable";
 "系统未能注册 APNs 推送，请检查签名推送能力或网络后重试。" = "The system could not register for APNs push. Check signing push capability or network, then retry.";
-"系统未能注册 APNs。请检查签名能力，或使用主屏幕通知。" = "APNs registration failed. Check signing capabilities or use Home Screen notifications.";
 "系统未返回选择资源" = "System did not return the selected resource";
 "系统检查" = "Health Check";
 "系统概览" = "System overview";
@@ -6122,7 +5856,6 @@
 "系统硬解省电秒开，支持原生画中画与 SurfaceView/TextureView" = "System hardware decoding, power-saving instant start, native picture-in-picture and SurfaceView/TextureView";
 "系统设置" = "System settings";
 "系统设置已保存" = "System settings saved";
-"系统诊断入口无效" = "Invalid system diagnostics entry";
 "系统返回无效读取长度" = "System returned invalid read length";
 "系统选择器处理失败" = "System picker processing failed";
 "系统选择器已结束，无法确认是否由用户取消" = "System picker ended; cannot confirm whether the user cancelled";
@@ -6131,7 +5864,6 @@
 "系统通知授权" = "System notification permission";
 "系统通知提交失败" = "Failed to submit system notification";
 "系统通知未开启，可前往系统设置允许通知。" = "System notifications are off. Allow notifications in system settings.";
-"系统通知未开启，可前往设置允许通知。" = "System notifications are disabled. Allow them in Settings.";
 "系统通知权限已关闭" = "System notification permission is off";
 "系统通知权限未开启，可在系统设置中允许通知" = "Notifications are off. You can enable them in system settings.";
 "系统通行密钥验证失败，请检查 App 域名关联和系统密码管理器后重试。" = "System passkey verification failed, please check app domain association and the system password manager, then retry.";
@@ -6139,7 +5871,6 @@
 "系统阻止了此连接，请检查服务地址及设备的网络访问限制。" = "The system blocked this connection. Check the server address and network restrictions.";
 "系统限制了相机访问" = "System restricted camera access";
 "系统默认" = "System default";
-"索引与流量" = "Index & Traffic";
 "索引资源" = "Index resources";
 "紧凑" = "Compact";
 "紧凑 60%" = "Compact 60%";
@@ -6158,14 +5889,12 @@
 "纪录" = "Documentary";
 "纪录片" = "Documentary";
 "纯黑" = "True black";
-"组件健康与运行状态" = "Module health & status";
 "经系统代理访问上游" = "Access upstream via system proxy";
 "绑定" = "Bind";
 "绑定 %@" = "Link %@";
 "绑定 Emby、Jellyfin 或 Plex 个人账号后，播放进度将实时同步到媒体服务器「正在播放」仪表盘；密码仅用于一次性换取令牌，绝不保存在设备或服务端。" = "After binding a personal Emby, Jellyfin, or Plex account, playback progress syncs live to the media server's Now Playing dashboard; the password is used once to obtain a token and is never stored on device or server.";
 "绑定 Emby、Jellyfin 或 Plex 个人账号后，播放进度将实时显示在媒体服务器「正在播放」仪表盘中；密码仅用于一次性换取令牌，绝不保存在本地。" = "After binding your Emby, Jellyfin or Plex account, playback progress appears live on the media server Now Playing dashboard. Your password is only used once to obtain a token and is never stored locally.";
 "绑定 Emby、Jellyfin 或 Plex 个人账号后，播放进度将实时显示在媒体服务器「正在播放」仪表盘中；密码仅用于一次性换取加密令牌，绝不保存在本地。" = "After binding your Emby, Jellyfin or Plex account, playback progress appears live on the media server Now Playing dashboard. Your password is only used once to obtain an encrypted token and is never stored locally.";
-"绑定个人媒体服务器账号后，在播放时可向 Emby / Jellyfin / Plex 仪表盘实时同步正在播放状态与精确进度。" = "Bind your media server account to sync live Now Playing status and accurate progress to Emby, Jellyfin, and Plex.";
 "绑定个人消息渠道" = "Bind personal message channel";
 "绑定响应格式异常" = "Invalid binding response format";
 "绑定响应缺少服务器标识" = "Binding response is missing the server identifier";
@@ -6175,8 +5904,6 @@
 "绑定并从所选在线源安装" = "Bind and install from selected online source";
 "绑定成功" = "Bound successfully";
 "绑定插件源失败。" = "Failed to bind plugin source.";
-"绑定码已复制。请在主屏幕通知网页中粘贴。" = "Pairing code copied. Paste it in the Home Screen notification page.";
-"绑定码已生成，完成主屏幕网页绑定后可发送测试通知。" = "Pairing code generated. Pair the Home Screen page, then send a test notification.";
 "绑定码已过期，请重新生成" = "The binding code has expired. Generate a new one";
 "绑定至 %@" = "Bind to %@";
 "绑定账号 %@" = "Link account %@";
@@ -6184,7 +5911,6 @@
 "结束时间" = "End time";
 "结束时间 (HH:MM)" = "End time (HH:MM)";
 "结束过渡色" = "End gradient color";
-"结构化查看与级别过滤" = "Structured log stream";
 "结果站点" = "Result sites";
 "绝对路径" = "Absolute path";
 "统计日期" = "Statistics date";
@@ -6274,7 +6000,6 @@
 "缺少配置" = "Missing configuration";
 "缺少音频来源" = "Missing audio source";
 "缺测" = "No data";
-"网络、更新与系统参数" = "Network, updates and system options";
 "网络与代理" = "Network and proxy";
 "网络发送" = "Network upload";
 "网络异常" = "Network error";
@@ -6297,7 +6022,6 @@
 "网页密钥继续保留。添加原生密钥后，即可在 App 内直接登录当前实例。" = "Existing web passkeys stay available. Add an app passkey to sign in directly to this instance.";
 "网页样式查看" = "View as web page";
 "网页视图" = "Web view";
-"网页视图查看" = "View in web view";
 "美国" = "United States";
 "群或好友 ID" = "Group or friend ID";
 "群晖" = "Synology";
@@ -6334,7 +6058,6 @@
 "自动分类管理" = "Automatic category management";
 "自动刮削" = "Auto scrape metadata";
 "自动刮削元数据" = "Scrape metadata automatically";
-"自动化流程与节点画布" = "Automation workflows and node canvas";
 "自动匹配" = "Auto match";
 "自动匹配 · 共 %@ 条弹幕" = "Auto match · %@ danmaku";
 "自动匹配候选" = "Automatic match candidates";
@@ -6348,10 +6071,8 @@
 "自动检测并启用简体/繁体中文内嵌与外挂字幕轨道" = "Auto-detect and enable embedded and external Simplified/Traditional Chinese subtitle tracks";
 "自动洗版" = "Automatic quality upgrade";
 "自动洗版（升级更高音质）" = "Auto quality upgrade (higher audio quality)";
-"自动测速与连通检测" = "Connectivity & speed test";
 "自动清理数据" = "Auto-clean data";
 "自动源" = "Automatic source";
-"自动爬虫" = "Automatic crawler";
 "自动获取" = "Fetch automatically";
 "自动认定" = "Automatically recognized";
 "自动识别" = "Auto-detect";
@@ -6390,9 +6111,7 @@
 "自定义弹弹play 兼容 API 地址" = "Custom DandanPlay-Compatible API URL";
 "自定义强调前景色" = "Custom accent foreground color";
 "自定义我的模块" = "Customize dashboard";
-"自定义探索" = "Customize discovery";
 "自定义接口" = "Custom API";
-"自定义推荐" = "Customize recommendations";
 "自定义搜索间隔" = "Custom search interval";
 "自定义文字前景色" = "Custom text foreground color";
 "自定义方言" = "Custom dialect";
@@ -6413,7 +6132,6 @@
 "自定义质量正则" = "Custom quality regex";
 "自定义路径" = "Custom path";
 "自定义集数格式" = "Custom episode format";
-"自定义顺序（长按拖动）" = "Custom order (long-press to drag)";
 "自建应用" = "Custom app";
 "自建应用 (App)" = "Custom app";
 "自建推送中继时填写" = "Fill in when self-hosting the push relay";
@@ -6441,13 +6159,11 @@
 "节点名称" = "Node name";
 "节点描述" = "Node description";
 "节点类型" = "Node type";
-"节点自动化" = "Node automation";
 "节点说明" = "Node description";
 "若服务位于 Cloudflare Access 网关后可先完成 OAuth 授权" = "If the service is behind a Cloudflare Access gateway, complete OAuth authorization first";
 "若服务部署在 Cloudflare Access 后可先完成 OAuth 授权" = "Complete OAuth first if this server uses Cloudflare Access.";
 "若服务部署在 Cloudflare Access 网关后，可先完成 OAuth 授权；不影响 MoviePilot 账号令牌。" = "If the server is behind a Cloudflare Access gateway, complete OAuth authorization first; it does not affect your MoviePilot account token.";
 "若该后缀留有已停用的历史配置，创建分身时自动恢复原配置。" = "If this suffix has a disabled previous configuration, creating the clone restores it automatically.";
-"英国" = "United Kingdom";
 "英文名" = "English name";
 "英语" = "English";
 "范围" = "Range";
@@ -6545,14 +6261,11 @@
 "解绑并恢复自动匹配" = "Unbind and restore automatic matching";
 "解绑恢复自动" = "Unbind and restore automatic matching";
 "解绑恢复自动匹配" = "Unbind & Restore Auto-Match";
-"解绑账号" = "Unbind Account";
 "解锁屏幕" = "Unlock screen";
 "解锁屏幕控制" = "Unlock screen controls";
 "解锁时间：%@" = "Unlocked: %@";
-"解锁条件与贡献记录" = "Unlock conditions and contribution records";
 "解除 %@ 绑定？" = "Unlink %@?";
 "解除弹幕绑定失败" = "Failed to unbind danmaku";
-"解除本机及配对网页绑定" = "Unpair this installation and paired web pages";
 "解除账号绑定？" = "Unbind account?";
 "触发" = "Trigger";
 "触发事件名" = "Trigger event name";
@@ -6561,11 +6274,9 @@
 "触发定时服务失败，请稍后重试。" = "Failed to trigger the scheduled service. Please try again later.";
 "触发方式" = "Trigger type";
 "触发订阅搜索失败，请稍后重试" = "Failed to trigger subscription search. Try again later.";
-"触发订阅搜索失败，请稍后重试。" = "Failed to trigger the subscription search. Try again later.";
 "触发运行失败，请稍后重试。" = "Failed to trigger the run. Try again later.";
 "警告" = "Warning";
 "警告：平台凭据身份待核验，该连接已暂停实际收发。请使用下方「凭据核验与轮换」重新提交有效凭据。" = "Warning: the platform credential identity awaits verification and this connection has paused actual sending/receiving. Use “Credential verification and rotation” below to resubmit a valid credential.";
-"计划中" = "Planned";
 "计划任务统计" = "Scheduled task statistics";
 "订阅" = "Subscriptions";
 "订阅 #%@" = "Subscription #%@";
@@ -6594,7 +6305,6 @@
 "订阅操作失败（HTTP %@）" = "Subscription operation failed (HTTP %@)";
 "订阅操作异常" = "Subscription operation error";
 "订阅文件" = "Subscription files";
-"订阅文件播放" = "Subscription file playback";
 "订阅文件详情" = "Subscription file details";
 "订阅日历" = "Calendar";
 "订阅时弹出更多规则编辑框" = "Show more rule options when subscribing";
@@ -6621,7 +6331,6 @@
 "认定 %@" = "Recognized %@";
 "认证" = "Authentication";
 "认证事务标记写入不完整" = "Authentication transaction marker write incomplete";
-"认证会话已结束" = "Authentication session ended";
 "认证凭据" = "Credentials";
 "认证凭据与 RSS" = "Credentials & RSS";
 "认证凭据（可选）" = "Authentication credentials (optional)";
@@ -6631,7 +6340,6 @@
 "认证存储标记无效，请清除应用数据" = "Invalid authentication storage marker, please clear app data";
 "认证尝试已撤销" = "Authentication attempt revoked";
 "认证恢复日志键无效" = "Invalid authentication recovery log key";
-"认证接口返回了不支持的数据，请更新实例或检查服务后重试。" = "The authentication response is unsupported. Update the instance or check the server, then retry.";
 "认证提交状态需重启后恢复" = "Authentication submission state requires restart to recover";
 "认证方式" = "Authentication method";
 "认证状态已变化，请重新打开会话。" = "Authentication state changed. Reopen the conversation.";
@@ -6647,8 +6355,6 @@
 "设备" = "Device";
 "设备 HDR" = "Device HDR";
 "设备 SMB" = "Device SMB";
-"设备共享安全存储不可用" = "Device shared secure storage unavailable";
-"设备共享记录无效" = "Invalid device shared record";
 "设备授权码" = "Device code";
 "设备授权码已过期" = "The device code expired";
 "设备状态" = "Device status";
@@ -6660,7 +6366,6 @@
 "设置快照不属于当前任务" = "Settings snapshot does not belong to the current task";
 "设置所属会话已切换" = "Settings conversation switched";
 "设置格式错误，请重试" = "Invalid settings format. Please retry.";
-"设置概览状态" = "Settings overview";
 "设置缺少 value，请重试" = "Settings are missing value. Please retry.";
 "访客模式" = "Guest mode";
 "访客模式不携带账号或令牌，将仅访问 %@ 公开目录。" = "Guest mode carries no account or token and only accesses the %@ public directory.";
@@ -6704,7 +6409,6 @@
 "识别模型" = "Recognition model";
 "识别规则" = "Recognition rules";
 "识别词" = "Recognition words";
-"识别词、屏蔽词与规则" = "Identifiers, blocks & rules";
 "识别语言" = "Recognition language";
 "识别选项" = "Recognition options";
 "词表" = "Vocabulary";
@@ -6725,7 +6429,6 @@
 "该成员当前已授权，删除后将立即撤销渠道交互权限，确认永久删除吗？" = "This member is currently authorized; deleting will immediately revoke channel interaction permissions. Permanently delete?";
 "该成员授权状态已变化，已刷新最新列表。" = "This member's authorization changed; the latest list has been refreshed.";
 "该成员授权状态已在别处更新，请关闭刷新后重试。" = "This member's authorization was updated elsewhere. Close, refresh and try again.";
-"该插件暂未返回数据页内容" = "This plugin has not returned data-page content yet";
 "该文件夹" = "This folder";
 "该条目已入库媒体库，可切换至「媒体库文件」查看或播放" = "This item is in the library; switch to Library Files to view or play";
 "该片源暂无法外部播放，已回落 App 内播放" = "This source cannot play externally right now; fell back to in-app playback";
@@ -6738,7 +6441,6 @@
 "详情链接前缀" = "Details link prefix";
 "详情页" = "Detail page";
 "语言" = "Language";
-"语言切换后会重新加载当前页面，并与网页共享设置。" = "Changing language reloads the current page and shares the setting with the web interface.";
 "语音上传失败，请稍后重试" = "Voice upload failed. Please retry later.";
 "语音上传失败，请稍后重试。" = "Voice upload failed. Please retry later.";
 "语音合成提供方" = "Speech synthesis provider";
@@ -6777,7 +6479,6 @@
 "请在 App 中刷新小组件资料" = "Refresh the widget profile in the app";
 "请在 App 中重新启用" = "Enable again in the app";
 "请在 MoviePilot「设定 → 通知」中添加、启用并保存 AppPush 渠道；若已启用，请更新后端后重试。" = "Add, enable and save an AppPush channel in MoviePilot Settings → Notifications. If already enabled, update the backend and retry.";
-"请在对应服务登录后，重新启用小组件资料。" = "Sign in to the corresponding server, then enable the widget profile again.";
 "请在本人渠道私聊中发送：绑定账号 " = "Please send in your own channel private chat: 绑定账号 ";
 "请在系统设置中允许 MoviePilot 发送通知" = "Allow notifications for MoviePilot in system settings.";
 "请在系统设置中允许安装应用；返回后继续。" = "Allow app installation in system settings; return to continue.";
@@ -6803,7 +6504,6 @@
 "请提供 url、storage+path 或 itemId 媒体参数" = "Provide media parameters as url, storage+path or itemId";
 "请更新 MoviePilot 并刷新小组件" = "Update MoviePilot and refresh the widget";
 "请更新 MoviePilot 服务并启用 AppPush 渠道" = "Update MoviePilot and enable its AppPush channel.";
-"请更新兼容前端后，在通知中心查看这条消息。" = "Update to a compatible frontend, then view this message in the notification center.";
 "请更新实例的前端资源后，再使用 App 通行密钥登录。" = "Update the server frontend before signing in with a passkey in the app.";
 "请检查主机、端口、共享名和目录。" = "Check the host, port, share name and folder.";
 "请检查当前账号是否具备管理员权限，或点击下方重新拉取。" = "Please check whether the current account has admin permissions, or tap below to fetch again.";
@@ -6814,7 +6514,6 @@
 "请检查此项的值" = "Check this value";
 "请检查用户名、密码和 API Key。" = "Please check the username, password, and API key.";
 "请检查站点设置" = "Check the site settings";
-"请检查网络后，在原页面重新选择下载。" = "Check the network, then select the download again on the original page.";
 "请检查网络连接或点击重试" = "Check your network connection or tap Retry";
 "请检查网络连接或稍后重试。" = "Please check your network connection or try again later.";
 "请求与下载选项" = "Request & download options";
@@ -6837,11 +6536,9 @@
 "请点击下方按钮打开 115 授权页面完成登录" = "Tap below to open the 115 authorization page and sign in";
 "请确认" = "Please confirm";
 "请确认媒体服务器在线并检查连接设置。" = "Make sure the media server is online and check the connection settings.";
-"请确认影片仍在媒体库中，并检查 MoviePilot 与网盘连接。" = "Check that the item is still in the library and that MoviePilot and cloud storage are connected.";
 "请确认是否继续此操作？" = "Confirm whether to continue this operation?";
 "请稍候" = "Please wait";
 "请稍后重试。" = "Please try again later.";
-"请等待页面登录并完成加载。" = "Wait for the page to sign in and finish loading.";
 "请管理员在此确认当前地址，启用本实例的原生通行密钥。" = "Ask an administrator to confirm this address here to enable native passkeys for this instance.";
 "请粘贴您的 Plex 访问令牌（X-Plex-Token）" = "Paste your Plex access token (X-Plex-Token)";
 "请联系实例管理员调整账号权限。" = "Contact the instance administrator to adjust account permissions.";
@@ -6854,13 +6551,10 @@
 "请至少选择一个共享，或手动填写共享名" = "Select a share or enter a share name";
 "请至少选择一项成员能力范围" = "Select at least one member capability scope";
 "请至少选择一项授权能力范围" = "Select at least one authorization capability scope";
-"请调整作者、标签或仓库；搜索关键词会继续叠加筛选。" = "Adjust the author, tag or repository filters; the search keyword keeps applying on top.";
 "请输入" = "Enter";
-"请输入 1 至 80 个有效字符作为名称。" = "Enter 1 to 80 valid characters as the name.";
 "请输入 1–8760 的整数小时" = "Enter a whole number of hours from 1 to 8760";
 "请输入 6 位动态验证码 (OTP)" = "Enter the 6-digit one-time code (OTP)";
 "请输入 6 位数字动态验证码" = "Enter the 6-digit one-time code";
-"请输入 HTTPS 服务地址，并与实例的 AppPush 消息中心保持一致。" = "Enter an HTTPS address matching the instance's AppPush notification server.";
 "请输入主机、有效端口和共享名称。" = "Enter a host, a valid port and a share name.";
 "请输入包含 http:// 或 https:// 的完整服务地址。" = "Enter the full server address, including http:// or https://.";
 "请输入当前账号密码" = "Enter current account password";
@@ -6871,12 +6565,8 @@
 "请输入有效的 HTTP 或 SOCKS5 主机及端口，不含账号、密码、路径或参数" = "Enter a valid HTTP or SOCKS5 host and port, without a username, password, path, or query parameters.";
 "请输入有效的本地时间，如 2026-12-31 23:59；夏令时跳变中不存在或重复的时间请换一个时间。" = "Enter a valid local time, e.g. 2026-12-31 23:59. Choose another time if it does not exist or repeats during a daylight-saving change.";
 "请输入有限数字" = "Enter a finite number.";
-"请输入服务根地址，不要包含查询参数或 # 后的页面路径。" = "Enter the server root address without query parameters or a page path after #.";
 "请输入用户名和密码" = "Enter username and password";
-"请输入用户名和密码。" = "Enter your username and password.";
-"请输入身份验证器中的 6 位验证码。" = "Enter the 6-digit code from your authenticator.";
 "请输入身份验证器验证码。" = "Enter your authenticator verification code.";
-"请输入较短的显示名称，并移除特殊控制字符。" = "Enter a shorter display name without control characters.";
 "请输入验证器当前显示的 6 位验证码，即将过期时请等待刷新。" = "Enter the six-digit code from your authenticator. If it is about to expire, wait for the next code.";
 "请选择" = "Please select";
 "请选择单个站点后即可浏览站点资源" = "Select a single site to browse its resources";
@@ -6884,7 +6574,6 @@
 "请选择范围内的值，至少选择一项。" = "Select at least one value within the range.";
 "请选择账号" = "Select an account";
 "请选择通知实例并填写平台发送者 ID" = "Select a notification instance and enter the platform sender ID";
-"请重新加载页面后再试。" = "Reload the page and try again.";
 "请重新读取用户资料" = "Please reload the user profile";
 "请重新连接服务后使用智能助手。" = "Reconnect to the server to use the AI assistant.";
 "读取 %@ 配置失败" = "Failed to load %@ configuration";
@@ -6912,7 +6601,6 @@
 "读取媒体服务器失败，请重试" = "Failed to load media servers. Try again.";
 "读取存储列表失败" = "Failed to load storage list";
 "读取完整工作流" = "Read full workflow";
-"读取小组件授权状态失败，请确认后端已支持小组件接口。" = "Failed to read widget authorization status. Make sure the backend supports the widget API.";
 "读取并发送站点消息" = "Read and send site messages";
 "读取弹幕服务配置失败" = "Failed to load danmaku service settings";
 "读取所选文件失败" = "Failed to read selected file";
@@ -6971,9 +6659,6 @@
 "负责任地报告安全漏洞或加固认证、网络与沙盒边界。" = "Responsibly report security vulnerabilities or harden authentication, network, and sandbox boundaries.";
 "账号 ID：%@" = "Account ID: %@";
 "账号 Identity" = "Account Identity";
-"账号与服务" = "Account & Server";
-"账号与绑定" = "Account & Bindings";
-"账号信息仅发送到当前服务。记住的账号密码仅保存在本机，验证码不会保存。" = "Credentials are sent only to this server. Saved credentials stay on this device. Verification codes are never saved.";
 "账号凭据" = "Account credentials";
 "账号密码" = "Username and password";
 "账号密码仅提交给 MoviePilot 后台向 %@ 一次性换取加密个人令牌，不会在设备或服务端保留明文密码。" = "Username and password are submitted only to the MoviePilot backend to exchange once for an encrypted personal token with %@. The plaintext password is not kept on the device or server.";
@@ -6990,7 +6675,6 @@
 "质量版本" = "Quality version";
 "资源" = "Torrents";
 "资源下载" = "Torrent downloads";
-"资源与媒体流转" = "Resources & media flow";
 "资源共建者" = "Resource contributor";
 "资源搜索" = "Torrent search";
 "资源搜索响应格式错误" = "Invalid resource search response format";
@@ -7059,7 +6743,6 @@
 "轮换实例凭据响应格式无效" = "Invalid instance credential replacement response format";
 "轮换实例凭据失败" = "Failed to rotate instance credentials";
 "轮换实例凭据失败（HTTP %@）" = "Failed to rotate instance credentials (HTTP %@)";
-"轮换并续期只读凭据" = "Rotate and renew read-only credentials";
 "轮换连接凭据失败" = "Failed to rotate connection credentials";
 "轮换间隔" = "Rotation interval";
 "轮次归属无效" = "Invalid turn ownership";
@@ -7138,7 +6821,6 @@
 "过滤规则" = "Filter rules";
 "过滤规则测试" = "Filter rule test";
 "过滤规则测试请求失败，请检查规则组与服务连接状态" = "Filter rule test request failed. Check the rule group and service connection.";
-"过滤规则（可选）" = "Filter rules (optional)";
 "过热" = "Overheating";
 "运行" = "Run";
 "运行中" = "Running";
@@ -7149,19 +6831,15 @@
 "近 %@ 天共 %@ 项" = "Last %@ days, %@ items total";
 "近期入库" = "Recent imports";
 "近期共 %@ 集待播/更新" = "%@ episodes upcoming/updating soon";
-"近期剧集播出排期" = "Upcoming episode schedule";
 "近期新发" = "Recent releases";
 "近期暂无整理入库记录" = "No recent transfer-to-library records";
 "近期热门" = "Recently popular";
 "返回" = "Back";
 "返回上一级" = "Back";
-"返回上一级菜单" = "Back to parent menu";
 "返回上一页" = "Go back";
 "返回上级目录" = "Parent folder";
 "返回专辑封面" = "Back to album cover";
-"返回中的当前页面" = "Current page while going back";
 "返回作品列表" = "Back to titles";
-"返回全屏" = "Return to full screen";
 "返回剧集" = "Back to episodes";
 "返回字幕列表" = "Back to subtitle list";
 "返回封面视图" = "Back to cover view";
@@ -7201,7 +6879,6 @@
 "连接失败" = "Connection failed";
 "连接失败或超时" = "Connection failed or timed out";
 "连接失败（HTTP %@）" = "Connection failed (HTTP %@)";
-"连接已保存的服务" = "Connect to a saved server";
 "连接已发生变化，请重新打开。" = "The connection changed. Please reopen.";
 "连接已变化，请返回后重试" = "Connection has changed; go back and try again";
 "连接已变化，请重新打开" = "Connection changed; reopen it";
@@ -7223,7 +6900,6 @@
 "连接表单为空" = "Connection form is empty";
 "连接超时或不可达" = "Connection timed out or unreachable";
 "连接超时，请检查网络及服务状态后重试。" = "Connection timed out. Check the network and server status, then retry.";
-"连接超时，请选择当前网络可用的服务地址，或稍后重试。" = "Connection timed out. Choose a reachable server address or try again later.";
 "连接超时，请重试或更改地址。" = "The connection timed out. Retry or change the address.";
 "连接身份已变化" = "Connection identity has changed";
 "连接身份已变化，请核对后重试" = "Connection identity has changed; check and try again";
@@ -7233,12 +6909,9 @@
 "连接配置已被修改，请刷新后重试" = "Connection configuration was modified, please refresh and retry";
 "连线" = "Connector";
 "连线管理" = "Connection management";
-"连载中" = "Returning series";
 "连通正常" = "Connected";
 "连通正常 · %@" = "Connected · %@";
 "连通正常 · %@ ms" = "Connected normally · %@ ms";
-"追剧与社区" = "Tracking & Community";
-"追剧排期" = "Airing Schedule";
 "追剧日历" = "Airing Calendar";
 "追剧日历 · %@年%@月" = "Release calendar · %@-%@";
 "追剧日历 · %@月" = "Release calendar · Month %@";
@@ -7337,7 +7010,6 @@
 "选集" = "Episodes";
 "选集播放" = "Select episode to play";
 "选项" = "Option";
-"选项来自完整插件市场快照，刷新后会自动同步。" = "Options come from the full plugin-market snapshot and sync automatically after refresh.";
 "透明标志" = "Clear logo";
 "透明艺术图" = "Clear art";
 "逐项执行结果" = "Result by operation";
@@ -7348,9 +7020,7 @@
 "通知" = "Notifications";
 "通知 ID 必须是非空文本" = "Notification ID must be non-empty text";
 "通知与个性化" = "Notifications and Personalization";
-"通知与智能" = "Notifications & AI";
 "通知中心" = "Notification center";
-"通知令牌尚未绑定，请检查后台渠道并重新开启。" = "The notification token is not paired yet. Check the server channel and enable again.";
 "通知关闭" = "Notifications off";
 "通知内容必须是字符串" = "Notification content must be a string";
 "通知包含不支持的参数" = "The notification contains unsupported parameters";
@@ -7363,9 +7033,6 @@
 "通知开 · %@ 条规则" = "Notifications on · %@ rules";
 "通知开 · %@ 类" = "Notifications on · %@ types";
 "通知服务中心" = "Notification service";
-"通知服务中心与实例 AppPush 配置不一致，请先统一服务地址后重新生成绑定码。" = "The notification service differs from the instance's AppPush settings. Match the addresses, then generate a new pairing code.";
-"通知服务中心已更新，请重新生成绑定码。" = "Notification service updated. Generate a new pairing code.";
-"通知服务响应无效。" = "Invalid notification service response.";
 "通知服务未返回账号身份，请更新 MoviePilot 后端后重试。" = "The notification service returned no account identity. Update the MoviePilot backend and retry.";
 "通知权限" = "Notification Permission";
 "通知标识不能为空" = "Notification ID must not be empty";
@@ -7399,7 +7066,6 @@
 "通过 Apple APNs 接收推送通知。开启时会自动申请系统权限，并将本机 APNs 设备令牌注册到后端 AppPush 渠道。" = "Receive push notifications through Apple APNs. When enabled, the app requests system permission automatically and registers this device's APNs token with the server AppPush channel.";
 "通过 Cloudflare Access 认证" = "Authenticate with Cloudflare Access";
 "通过鸿蒙无线投屏（Cast+）或播控中心流转，可将音视频输出至智慧屏、电视或无线音箱。" = "Use HarmonyOS wireless casting (Cast+) or the playback control center to send audio and video to a smart display, TV or wireless speaker.";
-"逛逛订阅广场" = "Browse subscription hub";
 "速度与做种" = "Speed and seeding";
 "遇到异常片源花屏或黑屏时可切换强制软件解码，自动模式下将优先交由 MPV 软解。" = "If an unusual source shows artifacts or a black screen, force software decoding; in Auto mode MPV software decoding is preferred.";
 "避免重复整理已经成功入库的文件" = "Do not transfer files already in the library again";
@@ -7415,7 +7081,6 @@
 "部分设置尚未成功读取，仅可保存已读取并修改的字段" = "Some settings could not be loaded; only loaded, edited fields can be saved";
 "部分设置未保存；成功项已保留，仅重试未成功的修改" = "Some settings were not saved. Successful items were kept; retry only failed changes.";
 "部分配置含自定义组件，可使用兼容弹窗完整编辑保存。" = "Some settings contain custom components; use the compatible popup to edit and save them fully.";
-"部分配置暂不支持原生编辑，保存已停用。" = "Some settings aren’t supported yet. Saving is disabled.";
 "部分配置未生效" = "Some configuration not yet in effect";
 "部在追" = "titles following";
 "配套前端" = "Companion frontend";
@@ -7437,13 +7102,11 @@
 "配置文件路径" = "Config file path";
 "配置格式暂时无效，请检查数字或多选内容；草稿仍保留。" = "The configuration format is temporarily invalid. Check numbers or multi-select content; the draft is kept.";
 "配置正在保存" = "Saving configuration";
-"配置正在保存，请稍候。" = "Saving configuration, please wait.";
 "配置示例：" = "Configuration example:";
 "配置类型不正确" = "Incorrect configuration type";
 "配置编码或保存失败，草稿已保留，请检查输入后重试。" = "Configuration encoding or save failed. Draft kept; check the input and retry.";
 "配置路径" = "Configuration path";
 "采样率" = "Sample rate";
-"释放联邦分片缓存" = "Clear cached plugin modules";
 "重启并安装" = "Restart and install";
 "重启期间服务会短暂中断，完成后自动恢复新版本。" = "The server briefly stops during restart, then comes back on the new version.";
 "重命名" = "Rename";
@@ -7478,7 +7141,6 @@
 "重新订阅中…" = "Re-subscribing…";
 "重新订阅失败（HTTP %@）" = "Resubscribe failed (HTTP %@)";
 "重新订阅失败，请稍后重试" = "Resubscribe failed. Please retry later.";
-"重新订阅失败，请稍后重试。" = "Failed to subscribe again. Try again later.";
 "重新识别" = "Retry identification";
 "重新读取" = "Reload";
 "重新读取会丢弃当前未保存的节点和连线修改。" = "Reloading discards the current unsaved node and connection changes.";
@@ -7509,7 +7171,6 @@
 "重置插件" = "Reset plugin";
 "重置插件失败" = "Failed to reset plugin";
 "重置插件失败，请稍后重试。" = "Failed to reset plugin. Try again later.";
-"重置插件数据" = "Reset plugin data";
 "重置状态" = "Reset state";
 "重置画布视角" = "Reset canvas view";
 "重置站点" = "Reset sites";
@@ -7523,7 +7184,6 @@
 "重试" = "Retry";
 "重试下载" = "Retry download";
 "重试分类预览" = "Retry classification preview";
-"重试加载插件卡片" = "Retry loading plugin cards";
 "重试加载来源" = "Retry loading sources";
 "重试执行分类" = "Retry applying classification";
 "重试搜索" = "Retry search";
@@ -7559,16 +7219,13 @@
 "锁屏或退后台时以常驻通知持续同步消息，尽力维持后台 30 秒轮询，仍受系统限制" = "Uses a persistent notification to sync while locked or in the background. Sync runs every 30 seconds when the system allows it.";
 "键清单已截断，当前仅显示 %@ 项；以上统计为服务端返回的总计。" = "Key list truncated; showing %@ items. Totals above are from the server.";
 "长宽比" = "Aspect ratio";
-"长按主屏幕空白处，选择“编辑”→“添加小组件”，搜索 MoviePilot。锁屏可在自定中添加；向右滑到今天视图，也可添加。编辑小组件可选择服务和内容。" = "Touch and hold the Home Screen, choose Edit → Add Widget and search for MoviePilot. You can also add widgets from Lock Screen customization or Today View. Edit a widget to select its server and content.";
 "长按主屏幕，添加 MoviePilot 小组件即可使用，无需读取服务器配置。" = "Long-press the Home Screen and add the MoviePilot widget. No server configuration is needed.";
-"长按可查看操作" = "Touch and hold for actions";
 "长按编辑小组件，选择要固定的已启用插件卡片" = "Long-press to edit the widget and choose an enabled plugin card to pin";
 "长期参与代码评审、版本发布与仓库治理的核心维护成员。" = "Core maintenance members who take part long-term in code review, releases, and repository governance.";
 "间隔" = "Interval";
 "间隔（小时）" = "Interval (hours)";
 "队列中" = "Queued";
 "队列中后续曲目暂未在媒体服务器中找到音频流" = "Upcoming tracks in the queue have no audio stream on the media server yet";
-"队列监控与限速控制" = "Queue & speed controls";
 "阿里" = "Aliyun";
 "阿里云盘" = "Aliyun Drive";
 "阿里云盘「%@」授权成功。" = "Aliyun Drive \"%@\" authorized successfully.";
@@ -7617,7 +7274,6 @@
 "集数偏移" = "Episode offset";
 "集数范围" = "Episode range";
 "集数进度" = "Episode progress";
-"需在 iOS 17+ 且开启 App Group 共享容器的构建中使用桌面小组件。" = "Home screen widgets require an iOS 17+ build with the App Group shared container enabled.";
 "需在服务端启用 AppPush 渠道。" = "Enable the AppPush channel on your server.";
 "需授予系统通知权限以在手机通知栏接收消息" = "Allow system notifications to receive messages in the notification tray.";
 "需要对象" = "Object required";
@@ -7661,7 +7317,6 @@
 "音乐订阅" = "Music subscriptions";
 "音乐订阅站点" = "Music subscription sites";
 "音乐记录" = "Music Scrobble";
-"音乐资源" = "Music torrents";
 "音乐返回保留迷你播控条" = "Keep mini player bar when returning from music";
 "音乐连播" = "Continuous music playback";
 "音乐音质与洗版" = "Music quality and upgrades";
@@ -7692,14 +7347,8 @@
 "音频编码" = "Audio codec";
 "音频输入" = "Audio input";
 "音频输出" = "Audio output";
-"页面仍在加载，正在等待连接和页面资源就绪。" = "Waiting for the connection and page resources to finish loading.";
 "页面会话已失效，请重新打开插件" = "Page session expired. Reopen the plugin.";
-"页面准备完成后会自动进入，也可以立即重试或切换服务地址。" = "The page will open when ready. You can also retry now or change the server address.";
-"页面尚未恢复绘制，请重新打开。未确认的操作不会自动重试。" = "The page has not finished restoring. Reopen it. Unconfirmed actions will not be retried automatically.";
-"页面暂时无法恢复，请检查连接后重新打开。未确认的操作不会自动重试。" = "Unable to restore the page. Check the connection and reopen. Unconfirmed actions will not be retried automatically.";
 "页面状态" = "Page status";
-"页面资源或 App 导航未能就绪。请检查网络，并确认实例前端已更新后重试。" = "Page resources or app navigation are not ready. Check the network, update the server frontend, then retry.";
-"页面资源未能完成加载，请检查连接后重试。" = "Page resources failed to load. Check the connection and retry.";
 "顶部" = "Top";
 "顶部光感微光" = "Top light glow";
 "顶部弹幕" = "Top danmaku";
@@ -7740,14 +7389,11 @@
 "验证 SSL 证书" = "Verify SSL certificate";
 "验证中" = "Verifying";
 "验证你的身份以继续插件操作" = "Verify your identity to continue the plugin action";
-"验证并绑定" = "Verify & Bind";
 "验证设备身份以继续插件操作" = "Verify device identity to continue the plugin operation";
 "验证身份以继续插件操作" = "Verify identity to continue the plugin operation";
 "高亮时长" = "Highlight duration";
 "高分" = "High rated";
 "高清影院 B" = "HD Cinema B";
-"高级操作 · 展开" = "Advanced actions · Expand";
-"高级操作 · 收起" = "Advanced actions · Collapse";
 "高级系统设置" = "Advanced system settings";
 "高级编辑" = "Advanced editing";
 "高级设置" = "Advanced settings";
@@ -7770,10 +7416,7 @@
 "默认下载器" = "Default downloader";
 "默认不限制（秒）" = "Default unlimited (seconds)";
 "默认优先级" = "Default priority";
-"默认使用 https://movie-pilot.org。更换服务中心时，实例的 AppPush 渠道也须使用相同地址。" = "The default is https://movie-pilot.org. When changing servers, use the same address in the instance's AppPush channel.";
-"默认使用本地预热运行时，原生背景融合、秒开且无需前端端口；若个别插件不兼容可开启此项回退完整网页前端。" = "Uses the pre-warmed local runtime by default for native visual fusion, instant opening, and API-only servers. Enable this to fall back to the legacy full web frontend.";
 "默认使用片名" = "Use title by default";
-"默认图标" = "Default icon";
 "默认头像" = "Default avatar";
 "默认字体" = "Default Font";
 "默认字幕" = "Default subtitles";

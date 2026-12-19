@@ -1,6 +1,4 @@
 /* 自动生成自 shared/l10n，请勿手工修改。 */
-"\n关联记录：%@ 个渠道成员，%@ 条历史任务（历史记录将保留，但此连接将停止收发）。" = "\nBản ghi liên quan: %@ thành viên kênh, %@ tác vụ lịch sử (lịch sử được giữ lại, nhưng kết nối này sẽ ngừng gửi và nhận).";
-"\n内容过长，请在网页版查看剩余文字" = "\nNội dung quá dài, hãy xem phần còn lại trên bản web.";
 "  %@  " = "  %@  ";
 " · 共 %@ 首" = " · Tổng %@ bài";
 " · 刷新失败，显示缓存" = " · Làm mới thất bại, đang hiển thị bộ nhớ đệm";
@@ -204,13 +202,11 @@
 "5 秒" = "5 giây";
 "50 次" = "50 lần";
 "5分钟" = "5 phút";
-"5分钟绑定码" = "Mã ghép nối 5 phút";
 "6 位动态验证码 (OTP)" = "Mã xác thực 6 số (OTP)";
 "6 声道" = "6 kênh";
 "6 秒" = "6 giây";
 "680 KB/s · 剩余 26 分钟" = "680 KB/s · còn 26 phút";
 "6小时" = "6 giờ";
-"AI 对话与自动化操控" = "Điều khiển qua trò chuyện AI và tự động hóa";
 "AMLL地址" = "Địa chỉ AMLL";
 "AMOLED 纯黑模式" = "Chế độ đen tuyền AMOLED";
 "API 地址" = "Địa chỉ API";
@@ -254,7 +250,6 @@
 "Agent 请求失败（HTTP %@）" = "Yêu cầu Agent thất bại (HTTP %@)";
 "Animation" = "Hoạt hình";
 "App 原生密钥" = "Khóa gốc của ứng dụng";
-"App 导航连接已中断。请确认实例前端已更新，再重新打开。" = "Kết nối điều hướng của ứng dụng đã bị gián đoạn. Hãy cập nhật giao diện web của máy chủ rồi mở lại.";
 "App 推送" = "Thông báo đẩy của ứng dụng";
 "App-Level Token（可选）" = "App-Level Token (tùy chọn)";
 "AppPush 中继实例" = "Máy chủ chuyển tiếp AppPush";
@@ -377,11 +372,9 @@
 "MoviePilot 智能助手" = "Trợ lý AI MoviePilot";
 "MoviePilot 服务器" = "Máy chủ MoviePilot";
 "MoviePilot 服务地址" = "Địa chỉ máy chủ MoviePilot";
-"MoviePilot 正在准备页面" = "MoviePilot đang chuẩn bị trang";
 "MoviePilot 正在播放" = "MoviePilot đang phát";
 "MoviePilot 消息保活" = "Giữ kết nối tin nhắn MoviePilot";
 "MoviePilot 消息保活运行中" = "Giữ kết nối tin nhắn MoviePilot đang chạy";
-"MoviePilot 状态" = "Trạng thái MoviePilot";
 "MoviePilot 用户" = "Người dùng MoviePilot";
 "MoviePilot 通知" = "Thông báo MoviePilot";
 "Music" = "Âm nhạc";
@@ -403,7 +396,6 @@
 "Part 分段" = "Đoạn Part";
 "Pilot" = "Tập thí điểm";
 "Planned" = "Đang lên kế hoạch";
-"Plex 访问令牌 (X-Plex-Token)" = "Token truy cập Plex (X-Plex-Token)";
 "Post Production" = "Đang hậu kỳ";
 "QQ 开放平台 AppID" = "AppID nền tảng mở QQ";
 "QQ 开放平台密钥" = "Khóa bí mật nền tảng mở QQ";
@@ -415,7 +407,6 @@
 "RClone 配置" = "Cấu hình RClone";
 "RClone 配置 · %@" = "Cấu hình RClone · %@";
 "RClone 配置文件" = "File cấu hình RClone";
-"RSS 刷新" = "Làm mới RSS";
 "RSS 地址" = "Địa chỉ RSS";
 "RSS 订阅" = "Đăng ký theo dõi RSS";
 "Rclone 复制" = "Sao chép bằng Rclone";
@@ -465,7 +456,6 @@
 "STRM 直链" = "Liên kết trực tiếp STRM";
 "STRM 直链仅支持 http 或 https 协议" = "Liên kết trực tiếp STRM chỉ hỗ trợ giao thức http hoặc https";
 "STRM 直链播放" = "Phát liên kết trực tiếp STRM";
-"Sample\nTrailer\n花絮\n特典|SP\\d+" = "Sample\nTrailer\nHậu trường\nĐặc biệt|SP\\d+";
 "Sci-Fi & Fantasy" = "Khoa học viễn tưởng & kỳ ảo";
 "Science Fiction" = "Khoa học viễn tưởng";
 "SharedPreferences 类型无法恢复：%@" = "Không thể khôi phục loại SharedPreferences: %@";
@@ -500,7 +490,6 @@
 "Vietnam" = "Việt Nam";
 "VoceChat 服务地址" = "Địa chỉ máy chủ VoceChat";
 "Vue 插件兼容网页模式" = "Chế độ web tương thích cho plugin Vue";
-"Vue 插件运行容器" = "Môi trường chạy plugin Vue";
 "War" = "Chiến tranh";
 "War & Politics" = "Chiến tranh & chính trị";
 "WebPush 无需额外连接参数，创建后即可在「通知管理」中配置事件投递规则。" = "WebPush không cần tham số kết nối bổ sung, sau khi tạo có thể cấu hình quy tắc gửi sự kiện trong “Quản lý thông báo”.";
@@ -541,7 +530,6 @@
 "「%@」当前为已授权状态。删除后该成员将失去机器人操作权限，历史任务记录保留。" = "“%@” hiện đã được ủy quyền. Xóa sẽ khiến thành viên này mất quyền dùng bot, bản ghi tác vụ lịch sử được giữ lại.";
 "「%@」当前处于已授权状态。删除后该成员将立即失去渠道交互权限，历史业务记录保留。确认删除吗？" = "“%@” hiện đang được cấp quyền. Sau khi xóa, thành viên này sẽ mất quyền tương tác kênh ngay lập tức, lịch sử nghiệp vụ được giữ lại. Xác nhận xóa?";
 "「%@」当前处于已授权状态，删除后将立即撤销访问权限且不可恢复，确定继续吗？" = "“%@” hiện đã được ủy quyền, xóa sẽ thu hồi quyền truy cập ngay và không thể khôi phục, tiếp tục chứ?";
-"【主程序】\n%@\n\n【站点资源】\n%@" = "【Chương trình chính】\n%@\n\n【Dữ liệu trang nguồn】\n%@";
 "一" = "T2";
 "三" = "T4";
 "上" = "Lên";
@@ -552,7 +540,6 @@
 "上一章节" = "Chương trước";
 "上一章节 · %@" = "Chương trước · %@";
 "上一集" = "Tập trước";
-"上一页预览" = "Xem trước trang trước";
 "上一首" = "Bài trước";
 "上传中..." = "Đang tải lên...";
 "上传失败，请稍后重试。" = "Tải lên thất bại, vui lòng thử lại sau.";
@@ -587,7 +574,6 @@
 "下一页" = "Trang sau";
 "下一首" = "Bài tiếp theo";
 "下拉刷新" = "kéo xuống để làm mới";
-"下拉可重新同步插件仓库。" = "Kéo xuống để đồng bộ lại kho plugin.";
 "下次：%@" = "Lần tiếp theo: %@";
 "下移" = "Di chuyển xuống";
 "下移字体" = "Đưa phông xuống";
@@ -631,7 +617,6 @@
 "下载文件 (%@)" = "Tệp đã tải xuống (%@)";
 "下载文件不是有效 APK，已删除下载文件" = "Tệp tải xuống không phải APK hợp lệ, đã xóa";
 "下载更新" = "Tải bản cập nhật";
-"下载未完成" = "Tải xuống chưa hoàn tất";
 "下载标签" = "Nhãn tải xuống";
 "下载源存储" = "Lưu trữ nguồn tải";
 "下载状态" = "Trạng thái tải xuống";
@@ -703,10 +688,6 @@
 "严格校验 (strict)" = "Kiểm tra nghiêm ngặt (strict)";
 "严格校验 TLS 证书" = "Kiểm tra nghiêm ngặt chứng chỉ TLS";
 "个" = "mục đã cấu hình";
-"中国" = "Trung Quốc";
-"中国台湾" = "Đài Loan, Trung Quốc";
-"中国大陆" = "Trung Quốc đại lục";
-"中国香港" = "Hồng Kông, Trung Quốc";
 "中字" = "Phụ đề tiếng Trung";
 "中文" = "Tiếng Trung";
 "中文优先" = "Ưu tiên tiếng Trung";
@@ -723,7 +704,6 @@
 "临时自定义识别词（仅本次测试生效）" = "Từ nhận diện tùy chỉnh tạm thời (chỉ có hiệu lực lần kiểm tra này)";
 "丹霞琥珀" = "Hổ phách Đan Hà";
 "为该插件打分" = "Đánh giá plugin này";
-"为防止空数据覆盖服务端真实配置，系统不会生成虚拟表单。您可点击刷新重试或切换网页视图查看。" = "Để tránh dữ liệu trống ghi đè cấu hình thật trên máy chủ, hệ thống không tạo biểu mẫu giả. Hãy làm mới để thử lại hoặc chuyển sang chế độ xem web.";
 "主创" = "Đội ngũ sáng tạo chính";
 "主力站点 A" = "Trang chính A";
 "主导航" = "Điều hướng chính";
@@ -737,7 +717,6 @@
 "主程序" = "Chương trình chính";
 "主程序共建者" = "Người đồng kiến tạo chương trình chính";
 "主程序后端" = "Máy chủ chương trình chính";
-"主窗口已关闭" = "Cửa sổ chính đã đóng";
 "主题与外观" = "Chủ đề và giao diện";
 "事件与协商版本不符" = "Sự kiện không khớp phiên bản đã thương lượng";
 "事件标识" = "Mã định danh sự kiện";
@@ -775,7 +754,6 @@
 "仅作用于文件整理入库流程，不影响站点资源搜索与下载器接管。" = "Chỉ áp dụng cho quy trình sắp xếp tệp vào thư viện, không ảnh hưởng tìm kiếm tài nguyên trang nguồn và trình tải xuống tiếp quản.";
 "仅保留最新" = "Chỉ giữ bản mới nhất";
 "仅保留最新版本" = "Chỉ giữ phiên bản mới nhất";
-"仅全能增强内核支持视频强制软解，系统原生内核仅支持硬解或音频软解" = "Chỉ engine phát tăng cường toàn năng mới hỗ trợ giải mã video bằng phần mềm; engine phát gốc của hệ thống chỉ hỗ trợ giải mã video bằng phần cứng hoặc giải mã âm thanh bằng phần mềm";
 "仅全能增强内核（MPV）支持视频软解；当前已固定系统原生内核，建议切为自动选择或全能增强内核。" = "Chỉ engine phát tăng cường toàn năng (MPV) hỗ trợ giải mã video bằng phần mềm; hiện đang cố định engine phát gốc hệ thống, nên chuyển sang tự động chọn hoặc engine phát tăng cường toàn năng.";
 "仅列出插件公开注册的安全元数据，不显示调用参数、凭据或原始响应，也不会执行命令或动作。" = "Chỉ liệt kê metadata an toàn plugin công khai đăng ký, không hiển thị tham số gọi, thông tin xác thực hoặc phản hồi gốc, cũng không thực thi lệnh hay hành động.";
 "仅列出有贡献的仓库。同一仓库的 PR 与提交，只按其中较多的一项计算。" = "Chỉ liệt kê kho lưu trữ có đóng góp. Với cùng một kho, PR và commit chỉ tính mục có số lượng nhiều hơn.";
@@ -803,9 +781,7 @@
 "仅管理员可访问下载器管理。" = "Chỉ quản trị viên mới truy cập được quản lý trình tải xuống.";
 "仅管理员可访问媒体服务器管理。" = "Chỉ quản trị viên mới truy cập được quản lý máy chủ media.";
 "仅管理员可访问媒体源设置。" = "Chỉ quản trị viên mới truy cập được cài đặt nguồn media.";
-"仅管理员可访问插件中心。" = "Chỉ quản trị viên mới truy cập được Trung tâm plugin.";
 "仅管理员可访问用户管理。" = "Chỉ quản trị viên mới truy cập được quản lý người dùng.";
-"仅管理员可访问系统模块设置。" = "Chỉ quản trị viên mới truy cập được cài đặt module hệ thống.";
 "仅管理员可访问系统设置。" = "Chỉ quản trị viên mới truy cập được cài đặt hệ thống.";
 "仅管理员可访问系统诊断工具。" = "Chỉ quản trị viên mới truy cập được công cụ chẩn đoán hệ thống.";
 "仅管理员可访问订阅与搜索设置。" = "Chỉ quản trị viên mới truy cập được cài đặt đăng ký theo dõi và tìm kiếm.";
@@ -836,7 +812,6 @@
 "从队列移除" = "Xóa khỏi hàng đợi";
 "仓库" = "Kho lưu trữ";
 "代理 / 仿真" = "Proxy / Mô phỏng";
-"代理 · 性能与日志" = "Proxy · hiệu năng và nhật ký";
 "代理地址" = "Địa chỉ proxy";
 "代理地址不能包含路径、查询参数或片段" = "Địa chỉ proxy không được chứa đường dẫn, tham số truy vấn hoặc đoạn fragment";
 "代理地址必须包含有效主机和端口（1–65535）" = "Địa chỉ proxy phải gồm máy chủ và cổng hợp lệ (1–65535)";
@@ -933,7 +908,6 @@
 "作者" = "Tác giả";
 "作者主页" = "Trang chủ tác giả";
 "作者：%@" = "Tác giả: %@";
-"你可以查看当前订阅关联的下载任务与媒体库文件详情，或取消该订阅。" = "Bạn có thể xem tác vụ tải xuống và chi tiết tệp thư viện liên quan đến đăng ký này, hoặc hủy đăng ký.";
 "你可能也喜欢" = "Có thể bạn cũng thích";
 "你的媒体世界，随时连接。" = "Thế giới media của bạn, luôn sẵn sàng kết nối.";
 "佩戴勋章" = "Đeo huy chương";
@@ -942,11 +916,7 @@
 "使用代理访问" = "Truy cập qua proxy";
 "使用全部音乐站点" = "Dùng tất cả trang nguồn nhạc";
 "使用原始语种图片" = "Dùng ảnh theo ngôn ngữ gốc";
-"使用命名捕获组 (?P<ep>\\d+) 提取集数，一行一条规则，按顺序匹配" = "Dùng nhóm bắt có tên (?P<ep>\\d+) để trích xuất số tập, mỗi dòng một quy tắc, khớp theo thứ tự";
 "使用外部播放器打开" = "Mở bằng trình phát ngoài";
-"使用实例配置" = "Dùng cấu hình máy chủ";
-"使用带 Push Notifications 能力的签名和已配置的 Server 后开启。" = "Bật sau khi ký bằng chứng chỉ có quyền Push Notifications và đã cấu hình Server.";
-"使用此资料的小组件将停止显示内容。" = "Widget dùng hồ sơ này sẽ ngừng hiển thị nội dung.";
 "使用管理员配置的默认助手形象" = "Dùng avatar trợ lý mặc định do quản trị viên cấu hình";
 "使用系统字体；可导入自定义字体" = "Đang dùng phông hệ thống; có thể nhập phông tùy chỉnh";
 "使用系统无线显示或选择音频输出设备。" = "Dùng hiển thị không dây hệ thống hoặc chọn thiết bị xuất âm thanh.";
@@ -957,7 +927,6 @@
 "使用说明" = "Hướng dẫn sử dụng";
 "使用说明与 README" = "Hướng dẫn sử dụng và README";
 "使用通行密钥登录" = "Đăng nhập bằng passkey";
-"使用默认服务中心" = "Dùng trung tâm máy chủ mặc định";
 "例如：Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.DV.Atmos" = "Ví dụ: Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX.DV.Atmos";
 "例如：Emby" = "Ví dụ: Emby";
 "例如：custom1" = "Ví dụ: custom1";
@@ -985,7 +954,6 @@
 "便于核对的昵称" = "Biệt danh dễ đối chiếu";
 "促销" = "Khuyến mãi";
 "促销优惠" = "Khuyến mãi";
-"俄罗斯" = "Nga";
 "保存" = "Lưu";
 "保存 RClone 配置失败。" = "Lưu cấu hình RClone thất bại.";
 "保存 RClone 配置失败，请稍后重试。" = "Lưu cấu hình RClone thất bại. Hãy thử lại sau.";
@@ -1033,7 +1001,6 @@
 "保存失败，请核对目录和分类后重试" = "Lưu thất bại, hãy kiểm tra thư mục và danh mục rồi thử lại";
 "保存失败，请检查名称或刷新后重试" = "Lưu thất bại. Kiểm tra tên hoặc làm mới rồi thử lại.";
 "保存失败，请检查后端状态" = "Lưu thất bại, hãy kiểm tra trạng thái máy chủ";
-"保存失败，请检查服务端状态" = "Lưu thất bại, hãy kiểm tra trạng thái máy chủ";
 "保存失败，请检查登录状态和用户资料" = "Lưu thất bại, vui lòng kiểm tra trạng thái đăng nhập và hồ sơ người dùng";
 "保存失败，请检查配置" = "Lưu thất bại, hãy kiểm tra cấu hình";
 "保存失败，请检查配置或刷新后重试" = "Lưu thất bại, hãy kiểm tra cấu hình hoặc làm mới và thử lại";
@@ -1059,7 +1026,6 @@
 "保存排序失败" = "Lưu thứ tự thất bại";
 "保存排序失败（HTTP %@）" = "Lưu thứ tự thất bại (HTTP %@)";
 "保存插件配置" = "Lưu cấu hình plugin";
-"保存插件顺序失败，请重试。" = "Lưu thứ tự plugin thất bại, vui lòng thử lại.";
 "保存文件" = "Lưu tệp";
 "保存新增存储失败，请检查名称与类型后重试。" = "Lưu cấu hình lưu trữ mới thất bại. Hãy kiểm tra tên và loại rồi thử lại.";
 "保存未确认，草稿已保留，请核对后重试。" = "Chưa xác nhận đã lưu; bản nháp đã được giữ. Kiểm tra rồi thử lại.";
@@ -1153,9 +1119,7 @@
 "停用不是删除：业务参数与展示信息原样保留，重新启用即可恢复。默认调用目标置位与日志等级覆盖会清除，重新启用也不会自动恢复。" = "Vô hiệu hóa không phải xóa: tham số nghiệp vụ và thông tin hiển thị giữ nguyên, bật lại là khôi phục. Đích gọi mặc định và ghi đè cấp độ nhật ký sẽ bị xóa, bật lại cũng không tự khôi phục.";
 "停用分身" = "Vô hiệu hóa bản sao";
 "停用后它会离开在册清单；本次面板内保留一行便于撤销。" = "Sau khi vô hiệu hóa, nó sẽ rời danh sách đăng ký; trong bảng lần này giữ một dòng để tiện hoàn tác.";
-"停用小组件时遇到本机存储错误，请稍后重试。" = "Đã xảy ra lỗi lưu trữ cục bộ khi tắt widget. Vui lòng thử lại sau.";
 "停用工作流" = "Tắt quy trình";
-"停用并撤销本机小组件" = "Vô hiệu hóa và thu hồi widget trên máy này";
 "停留时长" = "Thời gian hiển thị";
 "健康检查" = "Kiểm tra sức khỏe";
 "像素格式" = "Định dạng điểm ảnh";
@@ -1174,15 +1138,11 @@
 "光盘图" = "Ảnh đĩa";
 "免审 / 准入规则（%@ 条）" = "Quy tắc tự duyệt / tiếp nhận (%@)";
 "免费" = "Miễn phí";
-"免费 Apple 个人签名没有 APNs 能力。主屏幕通知使用相同的私有 Server，无需开发者账号。" = "Ký cá nhân Apple miễn phí không có quyền APNs. Thông báo màn hình chính dùng cùng Server riêng và không cần tài khoản nhà phát triển.";
-"免费自签也可接收通知" = "Ký miễn phí vẫn nhận được thông báo";
 "入口路径无效" = "Đường dẫn lối vào không hợp lệ";
-"入库与重整理" = "Đưa vào thư viện và sắp xếp lại";
 "入库处理选项" = "Tùy chọn xử lý khi đưa vào thư viện";
 "入库完成后发送通知" = "Gửi thông báo sau khi đưa vào thư viện";
 "入库影视" = "Phim và truyền hình trong thư viện";
 "入库状态同步" = "Đồng bộ trạng thái vào thư viện";
-"入库记录与手动重整理" = "Lịch sử đưa vào thư viện và sắp xếp lại thủ công";
 "入站令牌" = "Token vào";
 "全体" = "Tất cả";
 "全体成员" = "Tất cả thành viên";
@@ -1266,7 +1226,6 @@
 "共享名称" = "Tên thư mục chia sẻ";
 "共享名称「%@」包含非法路径字符" = "Tên chia sẻ “%@” chứa ký tự đường dẫn không hợp lệ";
 "共享名称「%@」重复，请去重后保存" = "Tên chia sẻ “%@” bị trùng, vui lòng loại bỏ trùng lặp rồi lưu";
-"共享名称不能为 . / .. 或包含 / \\ : 等非法字符" = "Tên chia sẻ không được là . / .. hoặc chứa ký tự không hợp lệ như / \\ :";
 "共享名称存在重复（不区分大小写）" = "Tên chia sẻ bị trùng (không phân biệt hoa thường)";
 "共享名称或目录不存在。" = "Tên thư mục chia sẻ hoặc thư mục không tồn tại.";
 "共享名（多个用逗号分隔）" = "Tên thư mục chia sẻ (nhiều tên cách nhau bằng dấu phẩy)";
@@ -1438,7 +1397,6 @@
 "切换画质需要 HarmonyOS API 18 或更高版本" = "Chuyển chất lượng hình ảnh cần HarmonyOS API 18 trở lên";
 "切换界面语言" = "Đổi ngôn ngữ giao diện";
 "切换自动下载模式" = "Chuyển chế độ tải xuống tự động";
-"切换至「插件市场」即可一键安装官方与社区插件。" = "Chuyển sang Chợ plugin để cài plugin chính thức và cộng đồng bằng một chạm.";
 "切换至专辑封面视图" = "Chuyển sang chế độ bìa album";
 "切换至同步歌词视图" = "Chuyển sang chế độ lời đồng bộ";
 "切换至蓝牙耳机、华为音箱或播控中心音频设备" = "Chuyển sang tai nghe Bluetooth, loa Huawei hoặc thiết bị âm thanh trong trung tâm điều khiển";
@@ -1506,7 +1464,6 @@
 "删除工作流失败" = "Xóa quy trình thất bại";
 "删除工作流失败。" = "Xóa quy trình tự động thất bại.";
 "删除已保存服务" = "Xóa máy chủ đã lưu";
-"删除已保存的服务？" = "Xóa máy chủ đã lưu?";
 "删除已授权渠道成员" = "Xóa thành viên kênh đã ủy quyền";
 "删除授权记录" = "Xóa bản ghi ủy quyền";
 "删除授权记录失败，请稍后重试。" = "Xóa bản ghi ủy quyền thất bại. Vui lòng thử lại sau.";
@@ -1545,9 +1502,6 @@
 "删除节点" = "Xóa nút";
 "删除规则" = "Xóa quy tắc";
 "删除订阅「%@」？" = "Xóa đăng ký theo dõi “%@”?";
-"删除订阅历史" = "Xóa lịch sử đăng ký theo dõi";
-"删除订阅历史失败，请稍后重试" = "Xóa lịch sử đăng ký theo dõi thất bại, hãy thử lại sau";
-"删除订阅历史失败，请稍后重试。" = "Xóa lịch sử đăng ký theo dõi thất bại. Hãy thử lại sau.";
 "删除记录" = "Xóa bản ghi";
 "删除记录…" = "Xóa bản ghi…";
 "删除记录、源文件和媒体库文件" = "Xóa bản ghi, file nguồn và file thư viện media";
@@ -1586,7 +1540,6 @@
 "刮削路径无效" = "Đường dẫn thu thập metadata không hợp lệ";
 "刮削配置格式无效" = "Định dạng cấu hình thu thập metadata không hợp lệ";
 "制作/发行" = "Hãng sản xuất / phát hành";
-"制作中" = "Đang sản xuất";
 "制作组" = "Nhóm phát hành";
 "制作组/字幕组" = "Nhóm phát hành / nhóm phụ đề";
 "刷新" = "Làm mới";
@@ -1607,13 +1560,11 @@
 "刷新失败，显示上次有效数据" = "Làm mới thất bại, hiển thị dữ liệu hợp lệ gần nhất";
 "刷新失败，重试" = "Làm mới thất bại, thử lại";
 "刷新媒体服务器绑定状态" = "Làm mới trạng thái liên kết máy chủ media";
-"刷新小组件快照失败。" = "Làm mới ảnh chụp widget thất bại.";
 "刷新工作流" = "Làm mới quy trình";
 "刷新微信登录二维码失败。" = "Làm mới mã QR đăng nhập WeChat thất bại.";
 "刷新微信登录二维码失败，请稍后重试。" = "Làm mới mã QR đăng nhập WeChat thất bại. Vui lòng thử lại sau.";
 "刷新授权列表" = "Làm mới danh sách cấp quyền";
 "刷新插件列表" = "Làm mới danh sách plugin";
-"刷新插件数据" = "Làm mới dữ liệu plugin";
 "刷新数据" = "Làm mới dữ liệu";
 "刷新文件状态" = "Làm mới trạng thái file";
 "刷新文件详情" = "Làm mới chi tiết file";
@@ -1623,10 +1574,8 @@
 "刷新本季信息" = "Làm mới thông tin mùa này";
 "刷新登录二维码" = "Làm mới mã QR đăng nhập";
 "刷新站点数据失败" = "Làm mới dữ liệu trang nguồn thất bại";
-"刷新订阅历史" = "Làm mới lịch sử đăng ký theo dõi";
 "刷新设置失败" = "Làm mới cài đặt thất bại";
 "刷新详情" = "Làm mới chi tiết";
-"刷新账号状态" = "Làm mới trạng thái tài khoản";
 "刷新链接" = "Làm mới liên kết";
 "前定位词 <> 后定位词 >> 集偏移量（EP）" = "Từ định vị trước <> Từ định vị sau >> Độ lệch tập (EP)";
 "前往 115 授权登录" = "Đến đăng nhập cấp quyền 115";
@@ -1661,7 +1610,6 @@
 "副标题 / 描述" = "Phụ đề / Mô tả";
 "加入时间" = "Thời gian tham gia";
 "加密密码" = "Mật khẩu mã hóa";
-"加拿大" = "Canada";
 "加签密钥" = "Khóa ký";
 "加签密钥 / AppSecret" = "Khóa ký / AppSecret";
 "加载上一页" = "Tải trang trước";
@@ -1745,7 +1693,6 @@
 "卡片隐私状态未能持久化，请重试退出或清除应用数据" = "Không thể lưu trạng thái riêng tư của thẻ, vui lòng thử đăng xuất lại hoặc xóa dữ liệu ứng dụng";
 "卡片隐私状态清理失败" = "Dọn trạng thái riêng tư thẻ thất bại";
 "卡片隐私状态清理未全部确认。请重试退出；持续失败时请移除桌面卡片并清除应用数据。" = "Dọn trạng thái riêng tư thẻ chưa được xác nhận toàn bộ. Hãy thử thoát lại; nếu vẫn thất bại, hãy gỡ thẻ màn hình chính và xóa dữ liệu ứng dụng.";
-"印度" = "Ấn Độ";
 "危险" = "Nguy hiểm";
 "即将播放「%@」，在线音视频流可能消耗较多移动数据流量，是否继续？" = "Sắp phát “%@”, luồng âm thanh/hình ảnh trực tuyến có thể tiêu tốn nhiều dữ liệu di động, tiếp tục?";
 "即将播放下一集" = "Sắp phát tập tiếp theo";
@@ -1755,9 +1702,7 @@
 "卸载失败" = "Gỡ cài đặt thất bại";
 "卸载失败，请先卸载关联分身。" = "Gỡ cài đặt thất bại, hãy gỡ bản sao liên quan trước.";
 "卸载插件" = "Gỡ cài đặt plugin";
-"卸载插件失败，请检查后端状态" = "Gỡ plugin thất bại, hãy kiểm tra trạng thái máy chủ";
 "卸载插件失败，请稍后重试。" = "Gỡ cài đặt plugin thất bại, hãy thử lại sau.";
-"卸载此插件" = "Gỡ plugin này";
 "历史" = "Lịch sử";
 "历史会话" = "Cuộc trò chuyện trước đây";
 "历史准入回执无效" = "Biên nhận chấp nhận lịch sử không hợp lệ";
@@ -1787,8 +1732,6 @@
 "原生矢量绘制，支持贴边探头、呼吸眨眼与 16 种动作，零额外内存" = "Vẽ vector gốc, hỗ trợ nấp ở cạnh màn hình, thở và chớp mắt cùng 16 động tác, không tốn thêm bộ nhớ";
 "原生矢量绘制，支持贴边探头、呼吸眨眼与 16 种动作，零额外内存占用" = "Vẽ vector gốc, hỗ trợ nấp ở cạnh màn hình, thở và chớp mắt cùng 16 động tác, không tốn thêm bộ nhớ";
 "原生绘制，支持贴边探头、呼吸眨眼与 16 种动作，零额外内存" = "Vẽ gốc, hỗ trợ ló đầu sát cạnh, chớp mắt thở và 16 động tác, không tốn thêm bộ nhớ";
-"原生视图" = "Chế độ xem gốc";
-"原生通知需要系统授权" = "Thông báo gốc cần quyền của hệ thống";
 "原生音频播放异常" = "Lỗi phát âm thanh gốc";
 "原画" = "Chất lượng gốc";
 "原盘路径不可访问，将直接播放正片。" = "Không truy cập được đường dẫn bản Blu-ray gốc, sẽ phát trực tiếp nội dung chính.";
@@ -1799,7 +1742,6 @@
 "原设备会话已失效" = "Phiên thiết bị gốc đã hết hạn";
 "原选择已变化，请重新读取会话记录。" = "Lựa chọn gốc đã thay đổi, hãy đọc lại lịch sử trò chuyện.";
 "去授权" = "Cấp quyền";
-"去订阅广场发现热门榜单与社区规则，或直接搜索想看的电影与剧集。" = "Vào cộng đồng đăng ký theo dõi để xem bảng xếp hạng và quy tắc cộng đồng, hoặc tìm trực tiếp phim muốn xem.";
 "去重" = "Khử trùng lặp";
 "参数与展示信息仍保留；默认目标和日志覆盖已清除。" = "Tham số và thông tin hiển thị vẫn giữ; đích mặc định và ghi đè nhật ký đã xóa.";
 "参数值" = "Giá trị tham số";
@@ -1857,7 +1799,6 @@
 "取消默认调用目标" = "Hủy mục tiêu gọi mặc định";
 "受保护结果" = "Kết quả được bảo vệ";
 "受信图片域名（逗号分隔）" = "Tên miền ảnh tin cậy (cách nhau bằng dấu phẩy)";
-"变更请求已结束，但刷新失败，当前默认目标及日志状态尚未确认，已隐藏旧置位。\n" = "Yêu cầu thay đổi đã kết thúc nhưng làm mới thất bại, mục tiêu mặc định và trạng thái nhật ký hiện tại chưa được xác nhận, đã ẩn dấu cũ.\n";
 "变更请求已结束，但刷新失败，当前默认目标及日志状态尚未确认，已隐藏旧置位。\\n" = "Yêu cầu thay đổi đã kết thúc nhưng làm mới thất bại, mục tiêu mặc định hiện tại và trạng thái nhật ký chưa được xác nhận, vị trí cũ đã bị ẩn.\\n";
 "只在点击“保存”后提交" = "Chỉ gửi sau khi nhấn “Lưu”";
 "只有支持话题的会话目标才可填写话题 ID" = "Chỉ đích hội thoại hỗ trợ chủ đề mới điền được ID chủ đề";
@@ -1869,14 +1810,11 @@
 "可切换到「插件直达」页签，将任意已安装插件添加为点击即达的桌面快捷小部件。" = "Bạn có thể chuyển sang thẻ “Truy cập nhanh plugin” để thêm bất kỳ plugin đã cài nào thành widget lối tắt màn hình chính chạm là mở.";
 "可在此修改本地存储的显示名称，目录映射与整理均直接使用服务端本地路径。" = "Có thể sửa tên hiển thị lưu trữ cục bộ tại đây; ánh xạ thư mục và sắp xếp đều dùng trực tiếp đường dẫn cục bộ phía máy chủ.";
 "可填 0–100，0 为特别篇" = "Điền 0–100, 0 là tập đặc biệt";
-"可尝试其他插件名称、作者或标签关键词。" = "Có thể thử tên plugin, tác giả hoặc từ khóa thẻ khác.";
 "可恢复分身列表响应格式异常" = "Định dạng phản hồi danh sách bản sao có thể khôi phục bất thường";
 "可恢复实例" = "Instance có thể khôi phục";
 "可恢复实例读取失败" = "Đọc phiên có thể khôi phục thất bại";
 "可恢复的已停用分身" = "Bản sao đã tắt có thể khôi phục";
 "可更新" = "Có thể cập nhật";
-"可查看当前订阅关联的下载任务与媒体库文件详情，或取消该订阅。" = "Có thể xem tác vụ tải xuống và chi tiết tệp thư viện liên quan đến đăng ký này, hoặc hủy đăng ký.";
-"可点击底栏「搜索」添加影视剧，或点击左上角「订阅广场」发现热门分享。" = "Nhấn Tìm kiếm ở thanh dưới để thêm phim, hoặc Cộng đồng đăng ký theo dõi ở góc trái để xem chia sẻ nổi bật.";
 "可点击路径栏右侧的排序下拉切换筛选条件。" = "Có thể nhấn menu sắp thứ tự bên phải thanh đường dẫn để đổi điều kiện lọc.";
 "可用" = "Khả dụng";
 "可用 %@" = "Khả dụng %@";
@@ -1884,7 +1822,6 @@
 "可留空；特殊值由下载器解释" = "Có thể để trống; giá trị đặc biệt do trình tải xuống diễn giải";
 "可直接从 %@%% 继续播放正片，也可以进入完整蓝光菜单。" = "Có thể tiếp tục xem phim chính từ %@%%, hoặc vào menu Blu-ray đầy đủ.";
 "可直接输入自定义值" = "Có thể nhập trực tiếp giá trị tùy chỉnh";
-"可调整作者、标签或仓库条件后重试。" = "Có thể điều chỉnh điều kiện tác giả, thẻ hoặc kho rồi thử lại.";
 "可输入关键词搜索，或选择具体站点后点击「浏览」查看最新种子。" = "Có thể nhập từ khóa tìm kiếm, hoặc chọn trang nguồn cụ thể rồi nhấn “Duyệt” để xem torrent mới nhất.";
 "可选" = "Không bắt buộc";
 "可选图标名或链接" = "Tên biểu tượng hoặc liên kết (tùy chọn)";
@@ -1943,13 +1880,11 @@
 "名称已存在" = "Tên đã tồn tại";
 "名称排序" = "Sắp thứ tự theo tên";
 "名称识别" = "Nhận diện tên";
-"名称识别与规则验证" = "Nhận diện tên và kiểm tra quy tắc";
 "名称识别请求失败，请检查标题与服务连接状态" = "Yêu cầu nhận diện tên thất bại, hãy kiểm tra tiêu đề và trạng thái kết nối dịch vụ";
 "名称（A → Z）" = "Tên (A → Z)";
 "名称（Z → A）" = "Tên (Z → A)";
 "后台中转" = "Chuyển tiếp nền";
 "后台任务仍在运行。" = "Tác vụ nền vẫn đang chạy.";
-"后台任务查看与触发" = "Xem và kích hoạt tác vụ nền";
 "后台任务状态待确认。" = "Trạng thái tác vụ nền đang chờ xác nhận.";
 "后台任务状态确认失败，将自动重试。" = "Xác nhận trạng thái tác vụ nền thất bại, sẽ tự thử lại.";
 "后台任务状态确认失败，正在重试。" = "Xác nhận trạng thái tác vụ nền thất bại; đang thử lại.";
@@ -1975,7 +1910,6 @@
 "向 MoviePilot 官方仓库提交并合入核心代码 PR，按累计合并贡献晋升 Tier 1–4。" = "Gửi và hợp nhất PR mã cốt lõi vào kho chính thức của MoviePilot, thăng Tier 1–4 theo tổng đóng góp đã hợp nhất.";
 "向 MoviePilot 官方仓库提交并被采纳的贡献累计满 1、10、50、200 次，依次获得初光、共建、卓越、核心。" = "Đóng góp được chấp nhận vào các kho chính thức của MoviePilot đạt tổng cộng 1, 10, 50, 200 lần sẽ lần lượt nhận Ánh sáng đầu tiên, Cùng xây dựng, Xuất sắc, Cốt lõi.";
 "否" = "Không";
-"含海报" = "Có poster";
 "启动下载失败（HTTP %@）" = "Bắt đầu tải xuống thất bại (HTTP %@)";
 "启动与后台定期检查新版提醒，不自动下载" = "Kiểm tra bản mới khi khởi động và định kỳ ở nền để nhắc; không tự tải xuống";
 "启动存储媒体播放失败" = "Không khởi động được phát media từ bộ lưu trữ";
@@ -1990,7 +1924,6 @@
 "启用下载器" = "Bật trình tải xuống";
 "启用主动通知" = "Bật thông báo chủ động";
 "启用事件通知投递" = "Bật gửi thông báo sự kiện";
-"启用后可在系统小组件中选择此服务。" = "Sau khi bật, có thể chọn máy chủ này trong widget hệ thống.";
 "启用多共享目录模式" = "Bật chế độ thư mục đa chia sẻ";
 "启用失败（HTTP %@）" = "Bật thất bại (HTTP %@)";
 "启用失败，请确认管理员权限并更新服务端后重试。" = "Bật thất bại, hãy xác nhận quyền quản trị viên và cập nhật máy chủ rồi thử lại.";
@@ -2001,14 +1934,11 @@
 "启用弹幕代理服务" = "Bật dịch vụ proxy bình luận chạy";
 "启用弹幕服务" = "Bật dịch vụ bình luận chạy";
 "启用当前地址" = "Bật địa chỉ hiện tại";
-"启用当前账号" = "Bật tài khoản hiện tại";
 "启用文件系统代理" = "Bật proxy hệ thống file";
 "启用智能助手" = "Bật trợ lý AI";
 "启用服务器" = "Bật máy chủ";
 "启用本地服务" = "Bật dịch vụ cục bộ";
 "启用机器人交互" = "Bật tương tác bot";
-"启用桌面小组件" = "Bật widget màn hình chính";
-"启用桌面小组件失败，请检查账号权限或存储访问状态。" = "Bật widget màn hình chính thất bại. Kiểm tra quyền tài khoản hoặc quyền truy cập lưu trữ.";
 "启用此下载器" = "Bật trình tải xuống này";
 "启用此共享连接" = "Bật kết nối chia sẻ này";
 "启用此服务器" = "Bật máy chủ này";
@@ -2060,7 +1990,6 @@
 "固定文本直接匹配，集数必须使用命名分组 (?<ep>...) 标记；其余不固定但需保留位置的内容可用 (?<a>...)、(?<b>...) 承接。" = "Văn bản cố định khớp trực tiếp, số tập phải dùng nhóm đặt tên (?<ep>...) để đánh dấu; phần còn lại không cố định nhưng cần giữ vị trí có thể dùng (?<a>...), (?<b>...) để hứng.";
 "图形标" = "Huy hiệu đồ họa";
 "图标" = "Biểu tượng";
-"图标加载中" = "Đang tải biểu tượng";
 "图片" = "Ảnh";
 "图片代理私网范围（逗号分隔）" = "Dải mạng riêng của proxy ảnh (cách nhau bằng dấu phẩy)";
 "图片别名" = "Tên thay thế của ảnh";
@@ -2077,7 +2006,6 @@
 "在 App 中启用小组件，再长按选择服务和内容" = "Bật widget trong ứng dụng, rồi nhấn giữ để chọn máy chủ và nội dung";
 "在 App 中检查小组件" = "Kiểm tra widget trong ứng dụng";
 "在 GitHub Issues / Discussions 积极协助社区用户排查问题与解答疑问。" = "Tích cực hỗ trợ người dùng cộng đồng khắc phục sự cố và giải đáp thắc mắc trên GitHub Issues / Discussions.";
-"在 Safari 打开通知网页，添加到主屏幕，再从主屏幕打开并输入绑定码。通知由主屏幕网页接收，点击后可返回 App。" = "Mở trang thông báo trong Safari, thêm vào màn hình chính, rồi mở từ màn hình chính và nhập mã ghép nối. Trang trên màn hình chính sẽ nhận thông báo; nhấn vào thông báo để quay lại ứng dụng.";
 "在 Telegram、企业微信等机器人私聊中发送完整绑定指令，将渠道身份与当前 MoviePilot 账号安全关联（请勿发至群聊，5 分钟内有效）。" = "Gửi lệnh liên kết đầy đủ trong cuộc trò chuyện riêng với bot (Telegram, WeCom…) để liên kết an toàn danh tính kênh với tài khoản MoviePilot hiện tại. Đừng gửi vào nhóm; có hiệu lực 5 phút.";
 "在主界面展示可自由拖拽的智能助手悬浮入口" = "Hiện mục trợ lý AI nổi kéo thả tự do trên màn hình chính";
 "在发现与探索卡片上实时展示媒体库已入库标记" = "Hiển thị trực tiếp dấu đã có trong thư viện media trên thẻ Khám phá";
@@ -2089,13 +2017,10 @@
 "在播放器更多菜单显示入口" = "Hiện mục trong menu Thêm của trình phát";
 "在机器人私聊中发送「绑定账号 授权码」即可关联当前 MoviePilot 账号" = "Gửi “绑定账号 授权码” trong chat riêng với bot để liên kết tài khoản MoviePilot hiện tại";
 "在桌面实时展示当前实例的电影/剧集入库总量与下载速率，点击进入主界面。" = "Hiển thị trực tiếp trên màn hình chính tổng số phim điện ảnh/phim bộ đã vào thư viện và tốc độ tải của máy chủ hiện tại; chạm để mở ứng dụng.";
-"在浏览器打开播放页" = "Mở trang phát trong trình duyệt";
 "在线媒体" = "Media trực tuyến";
 "在线搜片指定" = "Chỉ định khớp khi tìm phim trực tuyến";
-"在锁屏查看下载、上传速度及只读状态。" = "Xem tốc độ tải xuống, tải lên và trạng thái chỉ đọc trên màn hình khóa.";
 "地区" = "Khu vực";
 "地址" = "Địa chỉ";
-"地址中不要包含账号或密码。连接后再安全登录。" = "Không đưa tài khoản hoặc mật khẩu vào địa chỉ. Hãy đăng nhập an toàn sau khi kết nối.";
 "地球脉动" = "Planet Earth";
 "均衡光感" = "Ánh sáng cân bằng";
 "域" = "Miền";
@@ -2112,7 +2037,6 @@
 "基础配置" = "Cấu hình cơ bản";
 "基色" = "Màu nền";
 "填 ID" = "Nhập ID";
-"填写便于区分服务的名称。" = "Nhập tên dễ phân biệt máy chủ.";
 "增强人声对白清晰度，夜间观影更均衡" = "Tăng độ rõ giọng nói và đối thoại, xem ban đêm cân bằng hơn";
 "壁纸" = "Hình nền";
 "壁纸图片地址" = "Địa chỉ ảnh hình nền";
@@ -2182,8 +2106,6 @@
 "外观与本机" = "Giao diện và thiết bị này";
 "外观主题" = "Chủ đề giao diện";
 "外部" = "Bên ngoài";
-"外部媒体已接管当前页面" = "Phương tiện bên ngoài đã tiếp quản trang này";
-"外部导航已接管当前页面" = "Điều hướng bên ngoài đã tiếp quản trang này";
 "外部播放器" = "Trình phát ngoài";
 "外部播放器 URL Scheme 格式非法" = "Định dạng scheme URL của trình phát bên ngoài không hợp lệ";
 "外部播放器 URL 模板" = "Mẫu URL trình phát ngoài";
@@ -2203,9 +2125,6 @@
 "多共享目录名称（每行一个）" = "Tên thư mục đa chia sẻ (mỗi dòng một)";
 "多共享目录模式" = "Chế độ thư mục đa chia sẻ";
 "多名称搜索" = "Tìm kiếm nhiều tên";
-"多存储浏览与整理播放" = "Duyệt nhiều bộ lưu trữ, sắp xếp và phát";
-"多站搜索与精细筛选" = "Tìm kiếm nhiều trang nguồn và lọc tinh";
-"多站检索" = "Tìm kiếm nhiều trang nguồn";
 "多选" = "Chọn nhiều";
 "多选值必须是数组" = "Giá trị chọn nhiều phải là mảng";
 "夜间模式 / 人声增强" = "Chế độ ban đêm / tăng giọng nói";
@@ -2222,22 +2141,17 @@
 "失败" = "Thất bại";
 "失败后忽略时长" = "Thời gian bỏ qua sau thất bại";
 "失败重试上限" = "Giới hạn thử lại khi thất bại";
-"头像已加载" = "Đã tải ảnh đại diện";
 "奇幻" = "Kỳ ảo";
 "好" = "Được";
 "如 1" = "Ví dụ: 1";
 "如 1 或 1-12" = "Ví dụ: 1 hoặc 1-12";
 "如 1-12" = "Ví dụ: 1-12";
 "如 2160p|1080p" = "Ví dụ 2160p|1080p";
-"如 4K、1080p 或正则" = "Ví dụ 4K, 1080p hoặc biểu thức chính quy";
 "如 Blu-?Ray|REMUX" = "Ví dụ Blu-?Ray|REMUX";
-"如 DV|HDR10\\+" = "Ví dụ DV|HDR10\\+";
 "如 Dune.Part.Two.2024.2160p" = "Ví dụ Dune.Part.Two.2024.2160p";
 "如 EP+12" = "Ví dụ: EP+12";
 "如 EP-12" = "Ví dụ: EP-12";
-"如 HDR、杜比视界或正则" = "Ví dụ HDR, Dolby Vision hoặc biểu thức chính quy";
 "如 The.Matrix.1999.2160p" = "Ví dụ The.Matrix.1999.2160p";
-"如 WEB-DL、Remux 或正则" = "Ví dụ WEB-DL, Remux hoặc biểu thức chính quy";
 "如 max_count" = "Ví dụ max_count";
 "如 part1" = "Ví dụ: part1";
 "如 part1（可选）" = "Ví dụ: part1 (không bắt buộc)";
@@ -2379,7 +2293,6 @@
 "安全存储已升级，请重新登录；如需记住账号密码，请确认该实例的记忆选项。" = "Lưu trữ an toàn đã nâng cấp, hãy đăng nhập lại; nếu muốn ghi nhớ tài khoản mật khẩu, hãy xác nhận tùy chọn ghi nhớ của phiên này.";
 "安全守护" = "Bảo vệ an toàn";
 "安装" = "Cài đặt";
-"安装中…" = "Đang cài đặt…";
 "安装包 SHA256 校验失败，已删除下载文件" = "Xác minh SHA256 gói cài đặt thất bại, đã xóa tệp tải xuống";
 "安装包已校验，等待前台交接系统安装器…" = "Gói cài đặt đã xác minh, đang chờ chuyển cho trình cài đặt hệ thống ở tiền cảnh…";
 "安装包校验未通过，已停止安装并清理文件；请确认安装包来源和当前客户端签名一致" = "Xác minh gói cài đặt không đạt, đã dừng cài đặt và dọn tệp; hãy xác nhận nguồn gói cài đặt khớp chữ ký ứng dụng hiện tại";
@@ -2397,7 +2310,6 @@
 "安装量最高" = "Lượt cài cao nhất";
 "完成" = "Hoàn tất";
 "完成上传" = "Hoàn tất tải lên";
-"完成的订阅会显示在这里" = "Đăng ký theo dõi đã hoàn tất sẽ hiển thị tại đây";
 "完成自动或手动识别刮削整理后，历史记录将汇总于此。" = "Sau khi nhận diện, thu thập metadata và sắp xếp tự động hoặc thủ công hoàn tất, lịch sử sẽ được tổng hợp tại đây.";
 "完成进度" = "Mức hoàn thành";
 "完整工作流详情读取失败，请重试" = "Đọc chi tiết quy trình đầy đủ thất bại, vui lòng thử lại";
@@ -2421,12 +2333,10 @@
 "实例与刷新" = "Máy chủ và làm mới";
 "实例媒体库与下载速览" = "Tổng quan thư viện media và tốc độ tải của máy chủ";
 "实例概览" = "Tổng quan phiên";
-"实例清单读取失败，旧置位已隐藏。\n" = "Đọc danh sách phiên thất bại, dấu cũ đã ẩn.\n";
 "实例清单读取失败，旧置位已隐藏。\\n" = "Đọc danh sách máy chủ thất bại, vị trí cũ đã bị ẩn.\\n";
 "实例状态已被其他操作修改，请刷新后重试。" = "Trạng thái phiên đã bị thao tác khác thay đổi, hãy làm mới và thử lại.";
 "实例管理" = "Quản lý máy chủ";
 "实例认证选项无效，请检查实例入口配置。" = "Tùy chọn xác thực máy chủ không hợp lệ. Hãy kiểm tra cấu hình địa chỉ máy chủ.";
-"实例连接已变更" = "Kết nối phiên đã thay đổi";
 "实时上传" = "Tải lên thời gian thực";
 "实时下载" = "Tải xuống thời gian thực";
 "实时下载 %@" = "Tải xuống theo thời gian thực %@";
@@ -2457,7 +2367,6 @@
 "密码为 6–50 位，至少包含字母、数字、符号中的两类。API Key 仅提交到此服务。" = "Mật khẩu dài 6–50 ký tự, gồm ít nhất hai loại trong chữ, số và ký hiệu. API Key chỉ được gửi tới máy chủ này.";
 "密码仅在本机加密安全保存，验证码不会保存。" = "Mật khẩu chỉ được mã hóa và lưu an toàn trên thiết bị này; mã xác thực không được lưu.";
 "密码仅在本机安全保存，验证码不会保存。" = "Mật khẩu chỉ được lưu an toàn trên thiết bị này; mã xác thực không được lưu.";
-"密码仅用于一次性换取访问令牌，不会保存明文密码。" = "Mật khẩu chỉ dùng một lần để đổi lấy token truy cập; mật khẩu dạng rõ không được lưu.";
 "密钥" = "Khóa bí mật";
 "密钥名称" = "Tên passkey";
 "对象" = "Đối tượng";
@@ -2470,7 +2379,6 @@
 "将二维码或条形码放入框内扫描" = "Đưa mã QR hoặc mã vạch vào khung để quét";
 "将删除「%@」的地址、凭据和本机缓存；NAS 上的文件不会被删除。" = "Địa chỉ, thông tin xác thực và bộ nhớ đệm trên thiết bị của “%@” sẽ bị xóa; file trên NAS không bị xóa.";
 "将在同一事务中对已选中的 %@ 条渠道记录执行「%@」操作。" = "Sẽ thực hiện trong cùng một giao dịch trên %@ bản ghi kênh đã chọn thao tác “%@”.";
-"将已启用插件的实时指标、列表或自定义交互卡片固定到桌面。" = "Ghim chỉ số thời gian thực, danh sách hoặc thẻ tương tác tùy chỉnh của plugin đã bật lên màn hình chính.";
 "将恢复：%@" = "Sẽ khôi phục: %@";
 "将条码放入取景框" = "Đặt mã vạch vào khung ngắm";
 "将清空本机已缓存的海报图片与页面快照，不会影响服务器数据。" = "Poster và ảnh chụp trang đã lưu đệm trên thiết bị này sẽ bị xóa; dữ liệu máy chủ không bị ảnh hưởng.";
@@ -2489,19 +2397,13 @@
 "小组件 title 不能为空" = "title của widget không được để trống";
 "小组件会话已切换" = "Phiên widget đã chuyển";
 "小组件会话已失效" = "Phiên tiện ích đã hết hạn";
-"小组件使用独立 30 天只读凭据，不接触主登录令牌，退出登录时自动撤销。" = "Widget dùng thông tin xác thực chỉ đọc riêng 30 ngày, không chạm vào token đăng nhập chính và tự động bị thu hồi khi đăng xuất.";
-"小组件只读授权" = "Ủy quyền chỉ đọc cho widget";
-"小组件名称" = "Tên widget";
-"小组件名称已更新。" = "Đã cập nhật tên widget.";
 "小组件后台刷新暂不可用" = "Làm mới nền cho widget tạm thời không khả dụng";
 "小组件安全存储不可用" = "Lưu trữ an toàn của widget không khả dụng";
 "小组件布局校验失败" = "Xác thực bố cục tiện ích thất bại";
 "小组件序列化数据超过 32 KiB 上限" = "Dữ liệu tuần tự hóa của widget vượt giới hạn 32 KiB";
-"小组件快照已刷新。" = "Đã làm mới ảnh chụp widget.";
 "小组件数据不是有效 JSON" = "Dữ liệu widget không phải JSON hợp lệ";
 "小组件数据请求失败（HTTP %@）" = "Yêu cầu dữ liệu tiện ích thất bại (HTTP %@)";
 "小组件文件写入不完整" = "Ghi file widget không đầy đủ";
-"小组件资料不可用" = "Hồ sơ widget không khả dụng";
 "小组件键" = "Mã widget";
 "尚无数据" = "Chưa có dữ liệu";
 "尚未入库媒体库" = "Chưa vào thư viện media";
@@ -2516,14 +2418,12 @@
 "尝试写时复制" = "Thử sao chép khi ghi (copy-on-write)";
 "尝试切换上方分类、状态过滤或清空搜索关键词。" = "Thử đổi danh mục, bộ lọc trạng thái ở trên hoặc xóa từ khóa tìm kiếm.";
 "局域网 NAS 自签证书无法通过系统校验时开启" = "Bật khi chứng chỉ tự ký của NAS trong mạng nội bộ không qua được kiểm tra của hệ thống";
-"局域网 NAS 自签证书的兼容选项" = "Tùy chọn tương thích cho chứng chỉ tự ký của NAS trong mạng nội bộ";
 "局域网直连" = "Kết nối trực tiếp mạng nội bộ";
 "屏幕 HDR" = "HDR màn hình";
 "屏幕已解锁" = "Màn hình đã mở khóa";
 "屏幕已锁定" = "Màn hình đã khóa";
 "屏幕已锁定，请点击左下角锁图标解锁" = "Màn hình đã khóa, hãy chạm biểu tượng khóa ở góc dưới bên trái để mở";
 "屏蔽词" = "Từ chặn";
-"屏蔽词\n被替换词 => 替换词\n前定位词 <> 后定位词 >> 集偏移量（EP）\n被替换词 => 替换词 && 前定位词 <> 后定位词 >> 集偏移量（EP）" = "Từ bị chặn\nTừ bị thay => Từ thay thế\nTừ định vị trước <> Từ định vị sau >> Độ lệch tập (EP)\nTừ bị thay => Từ thay thế && Từ định vị trước <> Từ định vị sau >> Độ lệch tập (EP)";
 "展开" = "Mở rộng";
 "展开 ▾" = "Mở rộng ▾";
 "展开全部" = "Hiện tất cả";
@@ -2640,7 +2540,6 @@
 "已停止后台任务。" = "Đã dừng tác vụ nền.";
 "已停用" = "Đã tắt";
 "已停用工作流。" = "Đã tắt quy trình.";
-"已停用并清理当前实例的小组件资料。" = "Đã tắt và xóa dữ liệu widget của máy chủ hiện tại.";
 "已允许" = "Đã cho phép";
 "已入库" = "Đã vào thư viện";
 "已入库 %@ / 共 %@ 集" = "Đã vào thư viện %@ / tổng %@ tập";
@@ -2724,16 +2623,12 @@
 "已取消订阅「%@」。" = "Đã hủy đăng ký theo dõi \"%@\".";
 "已取消通行密钥验证" = "Đã hủy xác minh khóa truy cập";
 "已同步操作记录。" = "Đã đồng bộ bản ghi thao tác.";
-"已同步最新社区勋章数据" = "Đã đồng bộ dữ liệu huy chương cộng đồng mới nhất";
-"已同步最新社区勋章解锁状态" = "Đã đồng bộ trạng thái mở khóa huy chương cộng đồng mới nhất";
-"已向系统申请推送令牌，稍后刷新查看绑定状态。" = "Đã yêu cầu hệ thống cấp token đẩy; hãy làm mới sau ít phút để xem trạng thái ghép nối.";
 "已启用" = "Đã bật";
 "已启用 %@ 个搜索与刮削来源" = "Đã bật %@ nguồn tìm kiếm và cào dữ liệu";
 "已启用 · %@ · 缓存 %@ 集" = "Đã bật · %@ · Đệm %@ tập";
 "已启用 · v%@" = "Đã bật · v%@";
 "已启用工作流。" = "Đã bật quy trình.";
 "已启用（尚未填写上游地址）" = "Đã bật (chưa điền địa chỉ nguồn)";
-"已启用，只读显示当前账号允许的内容。" = "Đã bật, chỉ hiển thị dạng chỉ đọc nội dung tài khoản hiện tại được phép xem.";
 "已命中识别词（%@）" = "Đã khớp từ nhận diện (%@)";
 "已喜欢" = "Đã thích";
 "已回到本曲开头" = "Đã về đầu bài này";
@@ -2760,17 +2655,14 @@
 "已复用订阅《%@》" = "Đã tái sử dụng đăng ký “%@”";
 "已复用订阅「%@」" = "Đã thêm đăng ký theo dõi “%@”";
 "已安装" = "Đã cài đặt";
-"已安装 · 市场" = "Đã cài đặt · Chợ plugin";
 "已安装插件" = "Plugin đã cài đặt";
 "已安装插件信息读取失败：展示名与默认调用目标尚未确认，已隐藏默认置位并禁用默认目标操作；日志清单仍可查看。" = "Đọc thông tin plugin đã cài thất bại: tên hiển thị và mục tiêu gọi mặc định chưa được xác nhận, đã ẩn dấu mặc định và tắt thao tác mục tiêu mặc định; danh sách nhật ký vẫn xem được.";
-"已安装管理与插件商店" = "Quản lý plugin đã cài và cửa hàng plugin";
 "已完成" = "Đã hoàn tất";
 "已完成 %@ 个核心模块检测" = "Đã hoàn tất kiểm tra %@ mô-đun cốt lõi";
 "已完成 %@/%@ 集 · 待更 %@ 集" = "Đã hoàn thành %@/%@ tập · Chờ cập nhật %@ tập";
 "已完成%@" = "Đã hoàn thành %@";
 "已完成对 %@ 条授权记录的批量操作。" = "Đã hoàn tất thao tác hàng loạt trên %@ bản ghi ủy quyền.";
 "已完成整理入库（共 %@ 个媒体库文件，可切换至「媒体库文件」查看）" = "Đã hoàn tất sắp xếp vào thư viện (tổng %@ tệp thư viện, có thể chuyển sang Tệp thư viện để xem)";
-"已完结" = "Đã kết thúc";
 "已导入 %@ 个字体，下次播放生效" = "Đã nhập %@ phông, có hiệu lực ở lần phát tiếp theo";
 "已导入字体" = "Phông chữ đã nhập";
 "已导入字体（未启用）" = "Đã nhập phông (chưa bật)";
@@ -2826,7 +2718,6 @@
 "已是最后一章" = "Đã là chương cuối";
 "已是最新" = "Đã là bản mới nhất";
 "已是第一章" = "Đã là chương đầu";
-"已显示全部内容" = "Đã hiển thị toàn bộ nội dung";
 "已暂停" = "Đã tạm dừng";
 "已暂停 %@" = "Đã tạm dừng: %@";
 "已暂停 · %@" = "Đã tạm dừng · %@";
@@ -2881,7 +2772,6 @@
 "已清理" = "Đã dọn dẹp";
 "已清理 %@ 个缓存文件（释放 %@）" = "Đã xóa %@ file bộ nhớ đệm (giải phóng %@)";
 "已清理 %@ 集缓存文件" = "Đã dọn %@ tệp bộ nhớ đệm tập";
-"已清理 Vue 插件本地缓存" = "Đã dọn bộ nhớ đệm cục bộ của plugin Vue";
 "已清除 Cloudflare Access 授权" = "Đã xóa ủy quyền Cloudflare Access";
 "已清除「%@」的保存密码" = "Đã xóa mật khẩu đã lưu của “%@”";
 "已清除当前服务的 Cloudflare Access 授权" = "Đã xóa ủy quyền Cloudflare Access của dịch vụ hiện tại";
@@ -2932,8 +2822,6 @@
 "已订阅「%@」" = "Đã đăng ký “%@”";
 "已订阅「%@」第 %@ 季" = "Đã đăng ký “%@” mùa %@";
 "已订阅专辑" = "Album đã đăng ký theo dõi";
-"已订阅全部季" = "Đã đăng ký theo dõi tất cả các mùa";
-"已订阅，规则读取失败，请到我的订阅中编辑" = "Đã đăng ký theo dõi nhưng không đọc được quy tắc. Hãy vào Đăng ký theo dõi của tôi để sửa";
 "已认证" = "Đã xác thực";
 "已记住的外部播放器" = "Trình phát ngoài đã ghi nhớ";
 "已记住的播放器无法打开，请重新选择" = "Trình phát đã ghi nhớ không mở được, vui lòng chọn lại";
@@ -2949,7 +2837,6 @@
 "已连接%@" = "Đã kết nối %@";
 "已连接实例" = "Instance đã kết nối";
 "已连接微信客服账号" = "Đã kết nối tài khoản chăm sóc khách hàng WeChat";
-"已连接插件仪表盘 · 点击直达详情" = "Đã kết nối bảng điều khiển plugin · Chạm để xem chi tiết";
 "已退出微信客服登录" = "Đã đăng xuất khỏi chăm sóc khách hàng WeChat";
 "已退出微信客服登录。" = "Đã đăng xuất khỏi chăm sóc khách hàng WeChat.";
 "已退出微信登录" = "Đã đăng xuất WeChat";
@@ -3032,7 +2919,6 @@
 "应用并搜索" = "Áp dụng và tìm kiếm";
 "应用并浏览" = "Áp dụng và duyệt";
 "应用规则" = "Áp dụng quy tắc";
-"底层代理、并发与高级系统参数请在 Web 管理台配置。" = "Hãy cấu hình proxy tầng dưới, mức đồng thời và thông số hệ thống nâng cao trong trang quản trị web.";
 "底部" = "Phía dưới";
 "底部导航栏形态" = "Kiểu thanh điều hướng dưới";
 "底部弹幕" = "Bình luận chạy cố định ở dưới";
@@ -3110,7 +2996,6 @@
 "归类路径无效" = "Đường dẫn phân loại không hợp lệ";
 "归零" = "Về 0";
 "当前" = "Hiện tại";
-"当前 App 尚不支持此实例要求的验证方式，请检查账户验证设置。" = "Ứng dụng hiện tại chưa hỗ trợ cách xác thực máy chủ này yêu cầu. Hãy kiểm tra cài đặt xác thực tài khoản.";
 "当前「%@」分类下暂无模块" = "Chưa có mô-đun trong danh mục “%@” hiện tại";
 "当前下载器类型尚未支持安全编辑；所有字段均为只读。请更新应用或服务器后重试。" = "Loại trình tải xuống hiện tại chưa hỗ trợ sửa an toàn; mọi trường đều chỉ đọc. Hãy cập nhật ứng dụng hoặc máy chủ rồi thử lại.";
 "当前专辑未关联歌手标识" = "Album hiện tại chưa liên kết mã nghệ sĩ";
@@ -3152,11 +3037,8 @@
 "当前存储暂不支持在线流式播放，请检查存储配置或升级后端" = "Lưu trữ hiện tại tạm thời không hỗ trợ phát trực tuyến, vui lòng kiểm tra cấu hình lưu trữ hoặc nâng cấp backend";
 "当前季集" = "Mùa/tập hiện tại";
 "当前安装" = "Bản cài đặt hiện tại";
-"当前安装使用主屏幕通知。" = "Bản cài đặt hiện tại dùng thông báo màn hình chính.";
 "当前安装包签名未启用 APNs 推送能力，请使用支持推送能力的证书签名后开启。" = "Bản cài hiện tại chưa ký với khả năng đẩy APNs. Hãy ký bằng chứng chỉ hỗ trợ đẩy rồi bật.";
 "当前安装包签名未启用 APNs 推送能力，请使用支持推送能力的证书重新签名后开启。" = "Chữ ký gói cài đặt hiện tại chưa bật khả năng đẩy APNs. Hãy ký lại bằng chứng chỉ hỗ trợ đẩy rồi bật.";
-"当前安装已解除绑定。" = "Bản cài đặt hiện tại đã hủy ghép nối.";
-"当前安装的共享区域不可用，请检查安装或续签后重试。" = "Vùng chia sẻ của bản cài đặt hiện tại không khả dụng. Hãy kiểm tra bản cài đặt hoặc ký lại rồi thử lại.";
 "当前实例尚未启用原生通行密钥。" = "Máy chủ hiện tại chưa bật passkey hệ thống.";
 "当前宿主存在系统弹窗" = "Máy chủ hiện tại có hộp thoại hệ thống đang hiện";
 "当前宿主存在系统弹窗或无法呈现扫码器" = "Máy chủ hiện tại có hộp thoại hệ thống hoặc không trình bày được trình quét mã";
@@ -3170,8 +3052,6 @@
 "当前已是最新版本（v%@）" = "Hiện đã là phiên bản mới nhất (v%@)";
 "当前打开的实例" = "Phiên đang mở";
 "当前接入或自动下载模式将清空 %@ 条已配置规则，确定继续保存吗？" = "Chế độ tiếp nhận hoặc tải tự động hiện tại sẽ xóa %@ quy tắc đã cấu hình, xác nhận tiếp tục lưu?";
-"当前插件暂无输出日志记录" = "Plugin hiện tại chưa có nhật ký đầu ra";
-"当前插件暂无输出日志记录。" = "Plugin hiện tại chưa có nhật ký đầu ra.";
 "当前播放" = "Đang phát";
 "当前整理队列为空" = "Hàng đợi sắp xếp hiện đang trống";
 "当前整理队列空闲，新下载完成将自动入队识别刮削。" = "Hàng đợi sắp xếp hiện đang rảnh; nội dung tải xong mới sẽ tự vào hàng đợi để nhận diện và thu thập metadata.";
@@ -3204,7 +3084,6 @@
 "当前未检测到多源配置，将使用默认市场源安装。" = "Chưa phát hiện cấu hình nhiều nguồn, sẽ cài đặt bằng nguồn chợ mặc định.";
 "当前未配置或未启用此模块" = "Module này hiện chưa được cấu hình hoặc chưa bật";
 "当前条目暂无法获取直连媒体流地址" = "Mục hiện tại tạm không lấy được địa chỉ luồng phương tiện trực tiếp";
-"当前构建未启用小组件扩展" = "Bản dựng hiện tại chưa bật tiện ích mở rộng widget";
 "当前标题未通过所选优先级规则组" = "Tiêu đề hiện tại không qua nhóm quy tắc ưu tiên đã chọn";
 "当前格式不兼容，已自动切换全能内核" = "Định dạng hiện tại không tương thích; đã tự chuyển sang engine phát toàn năng";
 "当前格式不兼容，已自动切换至 %@" = "Định dạng hiện tại không tương thích; đã tự chuyển sang %@";
@@ -3255,10 +3134,8 @@
 "当前筛选条件下暂无片目" = "Không có phim nào khớp với bộ lọc hiện tại";
 "当前筛选条件下没有匹配内容" = "Không có nội dung khớp với bộ lọc hiện tại";
 "当前筛选条件下没有匹配的授权记录。" = "Không có bản ghi ủy quyền khớp điều kiện lọc hiện tại.";
-"当前筛选条件下没有匹配的插件" = "Không có plugin phù hợp với bộ lọc hiện tại";
 "当前筛选条件下没有资源" = "Không có torrent với bộ lọc hiện tại";
 "当前筛选状态下暂无模块" = "Không có mô-đun với bộ lọc hiện tại";
-"当前签名使用主屏幕通知" = "Chữ ký hiện tại dùng thông báo màn hình chính";
 "当前系统不支持原生通行密钥，请升级系统并检查密码管理器支持情况。" = "Hệ thống hiện tại không hỗ trợ khóa truy cập gốc, hãy nâng cấp hệ thống và kiểm tra hỗ trợ trình quản lý mật khẩu.";
 "当前系统无法完成注册，请检查系统版本、签名和域名关联。" = "Hệ thống hiện tại không hoàn tất được đăng ký. Hãy kiểm tra phiên bản hệ thống, chữ ký và liên kết miền.";
 "当前系统没有提醒代理能力，请使用立即通知" = "Hệ thống hiện tại không có khả năng proxy nhắc nhở, hãy dùng thông báo ngay";
@@ -3297,34 +3174,23 @@
 "当前账号暂无快照 · 打开 App 刷新" = "Tài khoản hiện tại chưa có ảnh chụp · Mở ứng dụng để làm mới";
 "当前账号暂无插件快照 · 打开 App 刷新" = "Tài khoản hiện tại chưa có ảnh chụp plugin · Mở ứng dụng để làm mới";
 "当前账号暂无播放快照 · 打开 App 刷新" = "Tài khoản hiện tại chưa có ảnh chụp phát · Mở ứng dụng để làm mới";
-"当前账号没有可用的小组件内容。" = "Tài khoản hiện tại không có nội dung widget khả dụng.";
-"当前账号没有搜索站点资源的权限。" = "Tài khoản hiện tại không có quyền tìm kiếm torrent trên trang nguồn.";
 "当前账号没有播放媒体库条目的权限。" = "Tài khoản hiện tại không có quyền phát mục trong thư viện media.";
 "当前账号没有播放存储文件的权限。" = "Tài khoản hiện tại không có quyền phát file trong lưu trữ.";
 "当前账号没有此操作权限。" = "Tài khoản hiện tại không có quyền thực hiện thao tác này.";
 "当前账号没有此操作权限，请使用管理员账号。" = "Tài khoản hiện tại không có quyền thao tác này, hãy dùng tài khoản quản trị viên.";
-"当前账号没有访问下载管理的权限。" = "Tài khoản hiện tại không có quyền truy cập quản lý tải xuống.";
 "当前账号没有访问发现页的权限。" = "Tài khoản hiện tại không có quyền truy cập trang Khám phá.";
-"当前账号没有访问工作流的权限。" = "Tài khoản hiện tại không có quyền truy cập quy trình tự động.";
 "当前账号没有访问影视详情的权限。" = "Tài khoản hiện tại không có quyền truy cập chi tiết phim.";
 "当前账号没有访问探索页的权限。" = "Tài khoản hiện tại không có quyền truy cập trang Khám phá.";
 "当前账号没有访问搜索页的权限。" = "Tài khoản hiện tại không có quyền truy cập trang tìm kiếm.";
-"当前账号没有访问整理历史的权限。" = "Tài khoản hiện tại không có quyền truy cập lịch sử sắp xếp.";
-"当前账号没有访问文件管理的权限。" = "Tài khoản hiện tại không có quyền truy cập quản lý file.";
-"当前账号没有访问站点管理的权限。" = "Tài khoản hiện tại không có quyền truy cập quản lý trang nguồn.";
 "当前账号没有访问订阅中心的权限。" = "Tài khoản hiện tại không có quyền truy cập trung tâm đăng ký theo dõi.";
-"当前账号没有访问订阅分享的权限。" = "Tài khoản hiện tại không có quyền truy cập chia sẻ đăng ký theo dõi.";
 "当前账号没有访问订阅日历的权限。" = "Tài khoản hiện tại không có quyền truy cập lịch đăng ký theo dõi.";
 "当前账号没有访问音乐中心的权限。" = "Tài khoản hiện tại không có quyền truy cập trung tâm nhạc.";
-"当前账号还没有绑定通知设备。" = "Tài khoản hiện tại chưa liên kết thiết bị thông báo nào.";
 "当前进度：%@" = "Tiến độ hiện tại: %@";
 "当前连接关联了 %@ 条授权成员记录和 %@ 条历史任务。删除后将立即停止收发，历史记录保留。" = "Kết nối hiện tại liên quan %@ bản ghi thành viên đã ủy quyền và %@ tác vụ lịch sử. Xóa sẽ dừng gửi nhận ngay, lịch sử được giữ lại.";
 "当前连接凭据身份待核验，收发已暂停。请在下方输入最新凭据完成核验轮换。" = "Danh tính thông tin xác thực kết nối hiện tại chờ kiểm chứng, gửi/nhận đã tạm dừng. Hãy nhập thông tin xác thực mới nhất bên dưới để hoàn tất kiểm chứng luân chuyển.";
-"当前连接地址不在服务端配置的访问域名（APP_DOMAIN）或允许列表中，请使用已配置的域名连接，或在 PASSKEY_NATIVE_INSTANCE_URLS 中补充当前地址。" = "Địa chỉ kết nối hiện tại không nằm trong miền truy cập máy chủ đã cấu hình (APP_DOMAIN) hoặc danh sách cho phép. Hãy kết nối bằng miền đã cấu hình, hoặc bổ sung địa chỉ hiện tại vào PASSKEY_NATIVE_INSTANCE_URLS.";
 "当前连接或系统不支持通行密钥，请使用 HTTPS 地址和支持的系统。" = "Kết nối hoặc hệ thống hiện tại không hỗ trợ passkey. Hãy dùng địa chỉ HTTPS và hệ thống được hỗ trợ.";
 "当前页面" = "Trang hiện tại";
 "当前页面无法打开选择器" = "Trang hiện tại không thể mở bộ chọn";
-"当前页面暂不支持，请更新 MoviePilot 后重试。" = "Trang hiện tại tạm thời chưa được hỗ trợ. Hãy cập nhật MoviePilot rồi thử lại.";
 "当前：%@" = "Hiện tại: %@";
 "当前：%@ · 背景 %@%% · " = "Hiện tại: %@ · Nền %@%% · ";
 "当前：全部站点（覆盖系统默认搜索范围）" = "Hiện tại: Tất cả trang nguồn (ghi đè phạm vi tìm kiếm mặc định hệ thống)";
@@ -3375,7 +3241,6 @@
 "微信扫码登录状态" = "Trạng thái đăng nhập quét mã WeChat";
 "微信扫码登录管理" = "Quản lý đăng nhập WeChat bằng QR";
 "微信登录二维码" = "Mã QR đăng nhập WeChat";
-"德国" = "Đức";
 "徽章样式" = "Kiểu huy hiệu";
 "必填" = "Bắt buộc";
 "必应" = "Bing";
@@ -3399,7 +3264,6 @@
 "忽略时长 (ignore_duration)" = "Thời lượng bỏ qua (ignore_duration)";
 "思考中" = "Đang suy nghĩ";
 "思考强度" = "Mức suy luận";
-"性能与订阅" = "Hiệu năng & đăng ký theo dõi";
 "性能模式" = "Chế độ hiệu năng";
 "总入库" = "Tổng số đã vào thư viện";
 "总内存" = "Tổng bộ nhớ";
@@ -3425,9 +3289,6 @@
 "恢复默认" = "Khôi phục mặc định";
 "恢复默认外观" = "Khôi phục giao diện mặc định";
 "悬浮入口" = "Mục nổi";
-"悬浮助手已关闭" = "Đã tắt trợ lý nổi";
-"悬浮助手已开启" = "Đã bật trợ lý nổi";
-"悬浮开关、模型与音频" = "Công tắc nổi, mô hình và âm thanh";
 "悬浮形象" = "Hình đại diện nổi";
 "悬浮智能助手" = "Trợ lý AI nổi";
 "悬疑" = "Bí ẩn";
@@ -3491,14 +3352,10 @@
 "打开应用市场" = "Mở chợ ứng dụng";
 "打开影视详情" = "Mở chi tiết phim";
 "打开授权链接" = "Mở liên kết cấp quyền";
-"打开插件数据页 / 配置" = "Mở trang dữ liệu / cấu hình plugin";
 "打开插件设置" = "Mở cài đặt plugin";
-"打开插件配置" = "Mở cấu hình plugin";
-"打开数据页" = "Mở trang dữ liệu";
 "打开智能助手" = "Mở trợ lý AI";
 "打开站点网格面板…" = "Đang mở bảng lưới trang nguồn…";
 "打开选择器失败" = "Mở bộ chọn thất bại";
-"打开通知网页" = "Mở trang thông báo";
 "打开链接" = "Mở liên kết";
 "打开项目主页" = "Mở trang chủ dự án";
 "执行" = "Thực thi";
@@ -3709,8 +3566,6 @@
 "提高优先级" = "Tăng ưu tiên";
 "插件" = "Plugin";
 "插件 ID：%@" = "ID plugin: %@";
-"插件与工作流" = "Plugin và quy trình tự động";
-"插件与系统消息自动推送到手机通知栏" = "Tin nhắn plugin và hệ thống tự động đẩy tới thanh thông báo điện thoại";
 "插件与系统通知" = "Thông báo plugin và hệ thống";
 "插件中心" = "Trung tâm plugin";
 "插件仪表盘" = "Bảng điều khiển plugin";
@@ -3725,12 +3580,7 @@
 "插件动作已执行。" = "Đã thực thi hành động plugin.";
 "插件动作执行失败。" = "Thực thi hành động plugin thất bại.";
 "插件卡片" = "Thẻ plugin";
-"插件卡片响应格式无效" = "Định dạng phản hồi thẻ plugin không hợp lệ";
-"插件卡片目录响应格式无效" = "Định dạng phản hồi danh mục thẻ plugin không hợp lệ";
-"插件卡片目录读取失败（HTTP %@）" = "Đọc danh mục thẻ plugin thất bại (HTTP %@)";
-"插件卡片读取失败（HTTP %@）" = "Đọc thẻ plugin thất bại (HTTP %@)";
 "插件发送的本地提醒" = "Nhắc nhở cục bộ do plugin gửi";
-"插件图标已加载" = "Đã tải biểu tượng plugin";
 "插件安装失败" = "Cài plugin thất bại";
 "插件安装成功" = "Cài plugin thành công";
 "插件宿主已释放" = "Máy chủ plugin đã được giải phóng";
@@ -3750,7 +3600,6 @@
 "插件数据已过期 · 打开 App 重新连接" = "Dữ liệu plugin đã hết hạn · Mở ứng dụng để kết nối lại";
 "插件数据无法解析，请重试或检查插件版本" = "Dữ liệu plugin không phân tích được, hãy thử lại hoặc kiểm tra phiên bản plugin";
 "插件日志" = "Nhật ký plugin";
-"插件更多操作" = "Thêm thao tác plugin";
 "插件更新成功" = "Cập nhật plugin thành công";
 "插件本地通知" = "Thông báo cục bộ plugin";
 "插件标识" = "Mã định danh plugin";
@@ -3772,7 +3621,6 @@
 "插件详情" = "Chi tiết plugin";
 "插件详情读取失败" = "Đọc chi tiết plugin thất bại";
 "插件请求失败（HTTP %@）" = "Yêu cầu plugin thất bại (HTTP %@)";
-"插件运行、配置与数据页" = "Chạy, cấu hình và trang dữ liệu plugin";
 "插件运行异常" = "Lỗi chạy plugin";
 "插件返回的数据格式无效" = "Định dạng dữ liệu plugin trả về không hợp lệ";
 "插件通知" = "Thông báo plugin";
@@ -3781,7 +3629,6 @@
 "插件通知标识存储格式错误" = "Định dạng lưu trữ định danh thông báo plugin không hợp lệ";
 "插件通知标识空间已满" = "Không gian định danh thông báo plugin đã đầy";
 "插件配置已保存。" = "Đã lưu cấu hình plugin.";
-"插件配置已保存至 MoviePilot" = "Đã lưu cấu hình plugin vào MoviePilot";
 "插件面板" = "Bảng plugin";
 "插件面板会话已结束" = "Phiên bảng plugin đã kết thúc";
 "插件音频播放控制" = "Điều khiển phát âm thanh plugin";
@@ -3795,7 +3642,6 @@
 "搜索「%@」" = "Tìm kiếm “%@”";
 "搜索「%@」…" = "Tìm kiếm “%@”…";
 "搜索与下载" = "Tìm kiếm và tải xuống";
-"搜索与元数据来源" = "Nguồn tìm kiếm và metadata";
 "搜索与订阅站点范围已保存。" = "Đã lưu phạm vi trang cho tìm kiếm và đăng ký theo dõi.";
 "搜索与集数范围" = "Tìm kiếm và phạm vi tập";
 "搜索优先级" = "Ưu tiên tìm kiếm";
@@ -3820,7 +3666,6 @@
 "搜索影视、媒体库、人物或音乐" = "Tìm phim, thư viện media, nhân vật hoặc nhạc";
 "搜索或输入自定义值" = "Tìm hoặc nhập giá trị tùy chỉnh";
 "搜索插件名称、作者或标签" = "Tìm tên plugin, tác giả hoặc nhãn";
-"搜索插件名称、作者或标签…" = "Tìm tên plugin, tác giả hoặc thẻ…";
 "搜索昵称、发送者 ID、关联账号或渠道…" = "Tìm biệt danh, ID người gửi, tài khoản liên kết hoặc kênh…";
 "搜索最近热门的高分科幻电影" = "Tìm phim khoa học viễn tưởng nổi tiếng, điểm cao gần đây";
 "搜索本季" = "Tìm mùa này";
@@ -3836,7 +3681,6 @@
 "搜索站点名称或域名" = "Tìm tên trang nguồn hoặc tên miền";
 "搜索站点范围" = "Phạm vi trang nguồn tìm kiếm";
 "搜索站点范围（%@）" = "Phạm vi trang nguồn tìm kiếm (%@)";
-"搜索站点资源" = "Tìm tài nguyên trên các trang nguồn";
 "搜索结果" = "Kết quả tìm kiếm";
 "搜索自动择优下载" = "Tìm kiếm tự động chọn bản tốt nhất để tải";
 "搜索规则组" = "Nhóm quy tắc tìm kiếm";
@@ -3920,7 +3764,6 @@
 "支持" = "Được hỗ trợ";
 "支持 /正则/" = "Hỗ trợ /biểu thức chính quy/";
 "支持 @global 替换规则" = "Hỗ trợ quy tắc thay thế @global";
-"支持 HTTP 和 HTTPS。登录信息按服务分别保存。" = "Hỗ trợ HTTP và HTTPS. Thông tin đăng nhập được lưu riêng theo từng máy chủ.";
 "支持 HTTPS、局域网地址和部署子路径。" = "Hỗ trợ HTTPS, địa chỉ mạng nội bộ và đường dẫn con khi triển khai.";
 "支持使用 & 连接多个子模式（同时匹配时按顺序拼接），未匹配时 {customization} 自动留空。" = "Hỗ trợ dùng & nối nhiều mẫu con (khi cùng khớp sẽ nối theo thứ tự), khi không khớp {customization} tự để trống.";
 "支持多条或 @global" = "Hỗ trợ nhiều mục hoặc @global";
@@ -3929,11 +3772,6 @@
 "支持插件专属卡片、声明式自定义布局、运行态实时组件与快捷入口" = "Hỗ trợ thẻ riêng của plugin, bố cục tùy chỉnh khai báo, thành phần thời gian chạy trực tiếp và lối tắt";
 "支持正则表达式，可通过分组捕获季数与集数编号" = "Hỗ trợ biểu thức chính quy, có thể dùng nhóm bắt số mùa và số tập";
 "支持正则表达式，命中路径或文件名任意片段即跳过整理" = "Hỗ trợ biểu thức chính quy, khớp bất kỳ đoạn đường dẫn hoặc tên tệp nào sẽ bỏ qua sắp xếp";
-"支持正则表达式，特殊字符需要 \\ 转义，一行为一组" = "Hỗ trợ biểu thức chính quy; thoát ký tự đặc biệt bằng \\, mỗi dòng một nhóm";
-"支持正则表达式，特殊字符需要 \\ 转义，一行为一组（如：屏蔽词、被替换词 => 替换词、前定位词 <> 后定位词 >> 集偏移量）。" = "Hỗ trợ biểu thức chính quy; ký tự đặc biệt cần escape bằng \\, mỗi dòng một nhóm (ví dụ: từ bị chặn, từ bị thay thế => từ thay thế, từ định vị trước <> từ định vị sau >> độ lệch tập).";
-"支持正则表达式，特殊字符需要 \\ 转义，一行代表一个制作组/字幕组" = "Hỗ trợ biểu thức chính quy; thoát ký tự đặc biệt bằng \\, mỗi dòng một nhóm phát hành/phụ đề";
-"支持正则表达式，特殊字符需要 \\ 转义，一行代表一个屏蔽词" = "Hỗ trợ biểu thức chính quy; thoát ký tự đặc biệt bằng \\, mỗi dòng một từ chặn";
-"支持正则表达式，特殊字符需要 \\ 转义，多个匹配对象请换行分隔" = "Hỗ trợ biểu thức chính quy; thoát ký tự đặc biệt bằng \\, nhiều mục khớp cách nhau bằng dòng mới";
 "支持正则，如 中字|HDR" = "Hỗ trợ biểu thức chính quy, ví dụ 中字|HDR";
 "支持正则，如 国语|CAM" = "Hỗ trợ biểu thức chính quy, ví dụ 国语|CAM";
 "支持的配置格式（注意空格）：" = "Định dạng cấu hình được hỗ trợ (chú ý khoảng trắng):";
@@ -3956,7 +3794,6 @@
 "放弃修改" = "Bỏ thay đổi";
 "放弃当前修改？" = "Từ bỏ các thay đổi hiện tại?";
 "放弃未保存的修改？" = "Bỏ các thay đổi chưa lưu?";
-"放弃未保存的配置？" = "Bỏ cấu hình chưa lưu?";
 "放弃未确认内容，仅看服务器记录" = "Bỏ nội dung chưa xác nhận, chỉ xem bản ghi máy chủ";
 "放送日期" = "Ngày phát sóng";
 "数值变化高亮" = "Làm nổi bật khi giá trị thay đổi";
@@ -4166,7 +4003,6 @@
 "无法加载当前媒体流，请在右上角菜单切换内核重试" = "Không thể tải luồng phương tiện hiện tại, hãy chuyển nhân trong menu góc trên bên phải và thử lại";
 "无法加载当前媒体流，请检查网络或在右上角菜单切换内核重试" = "Không thể tải luồng phương tiện hiện tại, hãy kiểm tra mạng hoặc chuyển nhân trong menu góc trên bên phải và thử lại";
 "无法加载当前媒体流，请检查网络连接后重试。" = "Không thể tải luồng media hiện tại. Kiểm tra kết nối mạng rồi thử lại.";
-"无法加载当前媒体流，请检查网络连接或在右上角菜单中切换播放内核重试。" = "Không tải được luồng media hiện tại. Hãy kiểm tra kết nối mạng hoặc chuyển engine phát trong menu góc trên bên phải rồi thử lại.";
 "无法加载插件，请重试。" = "Không tải được plugin. Hãy thử lại.";
 "无法发布相册记录" = "Không thể xuất bản bản ghi thư viện ảnh";
 "无法启动原生录音" = "Không thể bắt đầu ghi âm gốc";
@@ -4188,7 +4024,6 @@
 "无法建立安全的 HTTPS 连接，请检查服务器的 TLS 配置。" = "Không thiết lập được kết nối HTTPS an toàn. Hãy kiểm tra cấu hình TLS của máy chủ.";
 "无法建立桌面会话目录" = "Không thể tạo thư mục cuộc trò chuyện máy tính";
 "无法开启系统通知，请检查后端 AppPush 渠道与系统设置。" = "Không bật được thông báo hệ thống. Kiểm tra kênh AppPush phía máy chủ và cài đặt hệ thống.";
-"无法开启系统通知，请检查通知服务与系统设置。" = "Không bật được thông báo hệ thống. Hãy kiểm tra dịch vụ thông báo và cài đặt hệ thống.";
 "无法忘记服务，本机登录状态未能安全保存，请重试" = "Không thể quên máy chủ, trạng thái đăng nhập trên máy chưa lưu an toàn được, hãy thử lại";
 "无法恢复播放位置，请重试" = "Không thể khôi phục vị trí phát, vui lòng thử lại";
 "无法恢复系统音频会话，请手动继续播放。" = "Không khôi phục được phiên âm thanh hệ thống. Hãy tự tiếp tục phát.";
@@ -4230,7 +4065,6 @@
 "无法继续播放" = "Không thể tiếp tục phát";
 "无法编码拍摄照片" = "Không mã hóa được ảnh đã chụp";
 "无法获取准确的文件大小" = "Không thể lấy kích thước file chính xác";
-"无法获取媒体标识或默认订阅规则，请重试" = "Không thể lấy mã phương tiện hoặc quy tắc đăng ký mặc định, vui lòng thử lại";
 "无法获取应用缓存目录" = "Không lấy được thư mục bộ nhớ đệm của ứng dụng";
 "无法获取录音上下文" = "Không thể lấy ngữ cảnh ghi âm";
 "无法获取待保存的媒体内容" = "Không thể lấy nội dung phương tiện cần lưu";
@@ -4309,8 +4143,6 @@
 "无法连接服务器" = "Không kết nối được máy chủ";
 "无法连接服务，请检查地址、端口和服务状态后重试。" = "Không kết nối được máy chủ. Hãy kiểm tra địa chỉ, cổng và trạng thái máy chủ rồi thử lại.";
 "无法连接服务，请重试或更改地址。" = "Không kết nối được máy chủ. Hãy thử lại hoặc đổi địa chỉ.";
-"无法连接此实例，请检查地址、网络和服务状态。" = "Không kết nối được máy chủ này. Hãy kiểm tra địa chỉ, mạng và trạng thái máy chủ.";
-"无法连接通知服务，请检查网络与登录状态。" = "Không kết nối được dịch vụ thông báo. Hãy kiểm tra mạng và trạng thái đăng nhập.";
 "无法选择拍摄方式" = "Không thể chọn cách chụp";
 "无法配置扫码相机" = "Không thể cấu hình máy ảnh quét mã";
 "无法配置扫码相机输入" = "Không cấu hình được đầu vào camera quét mã";
@@ -4336,8 +4168,6 @@
 "日期" = "Ngày";
 "日本" = "Nhật Bản";
 "日语" = "Tiếng Nhật";
-"旧版插件仪表盘响应格式无效" = "Định dạng phản hồi bảng điều khiển plugin cũ không hợp lệ";
-"旧版插件仪表盘读取失败（HTTP %@）" = "Đọc bảng điều khiển plugin phiên bản cũ thất bại (HTTP %@)";
 "旧转码清理未确认" = "Chưa xác nhận dọn bản chuyển mã cũ";
 "旧转码清理未确认 · %@" = "Dọn chuyển mã cũ chưa xác nhận · %@";
 "早期参与生态共建、文档完善或重要里程碑探索的社区先驱。" = "Người tiên phong cộng đồng tham gia từ sớm vào việc cùng xây dựng hệ sinh thái, hoàn thiện tài liệu hoặc khám phá các cột mốc quan trọng.";
@@ -4377,25 +4207,21 @@
 "显示密码" = "Hiển thị mật khẩu";
 "显示弹幕" = "Hiển thị bình luận chạy";
 "显示悬浮智能助手" = "Hiện trợ lý AI nổi";
-"显示操作菜单" = "Hiển thị menu thao tác";
 "显示昵称" = "Tên hiển thị";
 "显示模式" = "Chế độ hiển thị";
 "显示菜单遥控" = "Hiển thị điều khiển menu";
 "显示详细过程" = "Hiển thị quá trình chi tiết";
-"晋升里程碑" = "Cột mốc thăng hạng";
 "普通" = "Thông thường";
 "普通成员" = "Thành viên thường";
 "普通成员 (%@)" = "Thành viên thường (%@)";
 "普通订阅" = "Đăng ký theo dõi thông thường";
 "智能" = "Thông minh";
-"智能、插件与自动化" = "AI, plugin và tự động hóa";
 "智能体" = "Tác nhân";
 "智能助手" = "Trợ lý AI";
 "智能助手历史版本确认无效" = "Xác nhận phiên bản lịch sử trợ lý thông minh không hợp lệ";
 "智能助手历史版本确认无效，请重新打开会话记录。" = "Xác nhận phiên bản lịch sử trợ lý AI không hợp lệ, vui lòng mở lại lịch sử phiên.";
 "智能助手响应格式无效，已停止接收本次回复。" = "Định dạng phản hồi trợ lý AI không hợp lệ, đã dừng nhận trả lời này.";
 "智能助手响应超时，请稍后重试。" = "Phản hồi của Trợ lý AI quá thời gian. Vui lòng thử lại sau.";
-"智能助手已停用" = "Trợ lý AI đã vô hiệu hóa";
 "智能助手已接收你的实时补充指令。" = "Trợ lý AI đã nhận chỉ thị bổ sung theo thời gian thực của bạn.";
 "智能助手执行出错。" = "Trợ lý AI gặp lỗi khi thực thi.";
 "智能助手指令格式无效" = "Định dạng lệnh trợ lý thông minh không hợp lệ";
@@ -4445,15 +4271,11 @@
 "暂无准入规则，点击「新增规则」按用户、群组或私聊授予权限。" = "Chưa có quy tắc cho phép; nhấn “Thêm quy tắc” để cấp quyền theo người dùng, nhóm hoặc chat riêng.";
 "暂无分轨曲目明细，可直接点击上方播放或订阅" = "Chưa có chi tiết từng bài, bạn có thể chạm Phát hoặc Đăng ký theo dõi ở trên";
 "暂无剧情简介" = "Chưa có tóm tắt cốt truyện";
-"暂无剧情简介，可添加自动追剧订阅或检索 4K 高清片源。" = "Chưa có tóm tắt cốt truyện, có thể thêm đăng ký theo dõi tự động hoặc tìm nguồn 4K chất lượng cao.";
 "暂无剧情简介，可点击上方按钮保存到稍后观看。" = "Chưa có tóm tắt cốt truyện, có thể chạm nút phía trên để lưu xem sau.";
-"暂无剧情简介，可点击上方按钮加入自动追剧订阅。" = "Chưa có tóm tắt cốt truyện, có thể chạm nút phía trên để thêm đăng ký theo dõi tự động.";
-"暂无剧情简介，可点击上方按钮快速检索站点高清片源或加入自动追剧订阅。" = "Chưa có tóm tắt cốt truyện, có thể chạm nút phía trên để tìm nhanh nguồn chất lượng cao trên trang nguồn hoặc thêm đăng ký theo dõi tự động.";
 "暂无匹配的动作节点" = "Chưa có nút hành động khớp";
 "暂无匹配的实时日志输出" = "Chưa có đầu ra nhật ký thời gian thực khớp";
 "暂无匹配的已安装插件" = "Không có plugin đã cài phù hợp";
 "暂无匹配的市场插件" = "Không có plugin chợ phù hợp";
-"暂无匹配的插件条目" = "Không có mục plugin phù hợp";
 "暂无匹配的整理记录" = "Chưa có bản ghi sắp xếp khớp";
 "暂无匹配的日志记录" = "Không có bản ghi nhật ký khớp";
 "暂无匹配的用户" = "Chưa có người dùng phù hợp";
@@ -4470,13 +4292,11 @@
 "暂无可展示的小组件数据" = "Chưa có dữ liệu tiện ích để hiển thị";
 "暂无可显示的信息" = "Chưa có thông tin để hiển thị";
 "暂无可检测的系统模块" = "Chưa có mô-đun hệ thống có thể kiểm tra";
-"暂无可用市场插件" = "Chưa có plugin chợ khả dụng";
 "暂无可用来源" = "Chưa có nguồn khả dụng";
 "暂无可用的插件助手形象" = "Chưa có avatar trợ lý plugin khả dụng";
 "暂无可用网络测试目标" = "Không có mục tiêu kiểm tra mạng khả dụng";
 "暂无可选动作节点" = "Chưa có nút hành động nào để chọn";
 "暂无可选项" = "Chưa có lựa chọn";
-"暂无同名 LRC 歌词" = "Chưa có lời LRC cùng tên";
 "暂无同步歌词" = "Chưa có lời đồng bộ";
 "暂无后台定时服务记录" = "Chưa có bản ghi dịch vụ định thời nền";
 "暂无图表数据" = "Chưa có dữ liệu biểu đồ";
@@ -4540,7 +4360,6 @@
 "暂时无法加载订阅关联文件" = "Hiện chưa tải được file liên quan đến đăng ký theo dõi";
 "暂时无法开启画中画，请等待视频开始播放后重试。" = "Tạm thời không bật được hình trong hình. Hãy chờ video bắt đầu phát rồi thử lại.";
 "暂时无法恢复，请核对会话记录。" = "Tạm thời không thể khôi phục, hãy kiểm tra lịch sử trò chuyện.";
-"暂时无法打开 MoviePilot" = "Tạm thời không mở được MoviePilot";
 "暂时无法搜索媒体，请检查连接后重试。" = "Hiện không thể tìm kiếm media. Kiểm tra kết nối rồi thử lại.";
 "暂时无法检查客户端更新" = "Tạm thời không kiểm tra được cập nhật ứng dụng";
 "暂时无法检索站点资源" = "Tạm thời không truy xuất được tài nguyên trang nguồn";
@@ -4550,7 +4369,6 @@
 "暂时无法读取" = "Tạm thời không đọc được";
 "暂时无法读取下载任务" = "Tạm thời không đọc được tác vụ tải xuống";
 "暂时无法读取小组件资料，请在 App 中检查" = "Tạm thời không đọc được hồ sơ widget. Hãy kiểm tra trong ứng dụng";
-"暂时无法读取小组件配置" = "Tạm thời không đọc được cấu hình widget";
 "暂时无法读取当前账号的小组件数据，请打开应用刷新" = "Tạm thời không thể đọc dữ liệu widget của tài khoản hiện tại, vui lòng mở ứng dụng để làm mới";
 "暂时无法读取插件小组件" = "Hiện chưa đọc được tiện ích plugin";
 "暂时无法读取整理队列" = "Tạm thời không đọc được hàng đợi sắp xếp";
@@ -4558,7 +4376,6 @@
 "暂时无法读取系统设置" = "Hiện chưa đọc được cài đặt hệ thống";
 "暂时无法读取订阅文件详情" = "Hiện chưa đọc được chi tiết file đăng ký theo dõi";
 "暂时无法读取订阅规则" = "Hiện chưa đọc được quy tắc đăng ký theo dõi";
-"暂时无法读取，请解锁设备、检查连接后重试。" = "Tạm thời không đọc được. Hãy mở khóa thiết bị, kiểm tra kết nối rồi thử lại.";
 "暂时无法载入人物资料" = "Hiện chưa tải được thông tin nhân vật";
 "暂时无法载入作品详情" = "Hiện chưa tải được chi tiết tác phẩm";
 "暂时无法载入发现内容" = "Tạm thời không tải được nội dung Khám phá";
@@ -4581,20 +4398,16 @@
 "暂时无法载入网络测试目标。" = "Hiện không thể tải mục tiêu kiểm tra mạng.";
 "暂时无法载入订阅分享" = "Tạm thời không tải được chia sẻ đăng ký theo dõi";
 "暂时无法载入订阅列表" = "Hiện chưa tải được danh sách đăng ký theo dõi";
-"暂时无法载入订阅历史" = "Hiện chưa tải được lịch sử đăng ký theo dõi";
 "暂时无法载入订阅广场" = "Tạm thời không tải được cộng đồng đăng ký theo dõi";
 "暂时无法载入追剧日历" = "Tạm thời không tải được lịch theo dõi phim";
 "暂时无法载入音乐榜单" = "Hiện chưa tải được bảng xếp hạng nhạc";
 "暂时无法连接" = "Tạm thời không kết nối được";
 "暂时没有后台服务" = "Tạm thời không có dịch vụ nền";
 "暂未入库媒体文件" = "Chưa có tệp phương tiện vào thư viện";
-"暂未安装插件" = "Chưa cài plugin";
 "暂未接入媒体服务器" = "Chưa kết nối máy chủ media";
 "暂未添加存储实例，点击「新增存储」可挂载本地、阿里云盘、115网盘、RClone、OpenList、AList 或 SMB 共享。" = "Chưa thêm cấu hình lưu trữ. Nhấn \"Thêm lưu trữ\" để gắn bộ nhớ cục bộ, Aliyun Drive, 115 Drive, RClone, OpenList, AList hoặc chia sẻ SMB.";
 "暂未自动匹配到弹幕分集" = "Chưa tự động khớp được tập cho bình luận chạy";
 "暂未获取到媒体服务器直连播放地址" = "Chưa lấy được địa chỉ phát trực tiếp máy chủ media";
-"暂未获取到插件配置表单" = "Chưa lấy được biểu mẫu cấu hình plugin";
-"暂未获取到更新的小组件快照。" = "Chưa nhận được ảnh chụp widget mới hơn.";
 "暂未读取到插件数据摘要" = "Chưa đọc được tóm tắt dữ liệu plugin";
 "暂未读取到插件运行能力" = "Chưa đọc được khả năng vận hành plugin";
 "暂未配置下载器" = "Chưa cấu hình trình tải xuống";
@@ -4626,17 +4439,12 @@
 "更换匹配" = "Đổi kết quả khớp";
 "更换弹幕匹配" = "Đổi khớp bình luận chạy";
 "更改地址" = "Đổi địa chỉ";
-"更改服务地址" = "Đổi địa chỉ máy chủ";
 "更新" = "Cập nhật";
-"更新与日志" = "Cập nhật & nhật ký";
 "更新专用代理" = "Proxy chuyên cho cập nhật";
-"更新中…" = "Đang cập nhật…";
 "更新于 %@" = "Cập nhật lúc %@";
 "更新代理不支持用户名或密码，请移除认证信息" = "Proxy cập nhật không hỗ trợ tên đăng nhập hoặc mật khẩu, hãy loại bỏ thông tin xác thực";
 "更新代理仅支持 HTTP 或 SOCKS5" = "Proxy cập nhật chỉ hỗ trợ HTTP hoặc SOCKS5";
 "更新任务状态失败，请稍后重试。" = "Cập nhật trạng thái tác vụ thất bại. Hãy thử lại sau.";
-"更新佩戴状态失败，请确认已关联 GitHub 账号" = "Cập nhật trạng thái đeo thất bại, vui lòng xác nhận đã liên kết tài khoản GitHub";
-"更新佩戴状态失败，请确认已绑定 GitHub 社区账号" = "Cập nhật trạng thái đeo thất bại, hãy xác nhận đã liên kết tài khoản cộng đồng GitHub";
 "更新内容" = "Nội dung cập nhật";
 "更新准备中…" = "Đang chuẩn bị cập nhật…";
 "更新包已就绪 · 待安装" = "Gói cập nhật đã sẵn sàng · chờ cài đặt";
@@ -4654,7 +4462,6 @@
 "更新插件" = "Cập nhật plugin";
 "更新插件失败。" = "Cập nhật plugin thất bại.";
 "更新插件失败，请检查仓库连通性后重试。" = "Cập nhật plugin thất bại, hãy kiểm tra kết nối kho lưu trữ rồi thử lại.";
-"更新插件版本" = "Cập nhật phiên bản plugin";
 "更新操作已超时，请检查更新代理或网络后重试" = "Thao tác cập nhật đã quá thời gian, hãy kiểm tra proxy cập nhật hoặc mạng và thử lại";
 "更新操作超时，请检查网络或更新代理后重试" = "Thao tác cập nhật quá thời gian, hãy kiểm tra mạng hoặc proxy cập nhật và thử lại";
 "更新渠道授权失败" = "Cập nhật cấp quyền kênh thất bại";
@@ -4662,7 +4469,6 @@
 "更新状态为空" = "Trạng thái cập nhật trống";
 "更新缓存不属于当前操作" = "Bộ nhớ đệm cập nhật không thuộc thao tác hiện tại";
 "更新网络连接失败，请检查网络或更新代理后重试" = "Kết nối mạng cập nhật thất bại, hãy kiểm tra mạng hoặc proxy cập nhật và thử lại";
-"更新至最新版本" = "Cập nhật lên phiên bản mới nhất";
 "更新订阅状态失败，请稍后重试。" = "Cập nhật trạng thái đăng ký theo dõi thất bại. Hãy thử lại sau.";
 "更新记录" = "Lịch sử cập nhật";
 "更新连接返回数据为空" = "Cập nhật kết nối trả về dữ liệu trống";
@@ -4690,7 +4496,6 @@
 "有可用更新" = "Có bản cập nhật";
 "有损" = "Có mất dữ liệu";
 "有效期剩余 %02d:%02d" = "Thời hạn còn lại %02d:%02d";
-"有效期至" = "Có hiệu lực đến";
 "有更新" = "Có cập nhật";
 "服务" = "Máy chủ";
 "服务与账号" = "Máy chủ và tài khoản";
@@ -4730,21 +4535,17 @@
 "服务地址格式无效：%@" = "Định dạng địa chỉ máy chủ không hợp lệ: %@";
 "服务地址缺少合法主机名" = "Địa chỉ máy chủ thiếu tên máy hợp lệ";
 "服务基础地址" = "Địa chỉ cơ sở máy chủ";
-"服务就绪后会自动继续；连接超时后将返回地址列表。" = "Khi máy chủ sẵn sàng sẽ tự tiếp tục; nếu kết nối hết thời gian chờ sẽ quay về danh sách địa chỉ.";
 "服务已初始化，请登录。" = "Máy chủ đã được khởi tạo. Hãy đăng nhập.";
 "服务快照损坏" = "Ảnh chụp máy chủ bị hỏng";
-"服务暂时不可用，正在自动重试…" = "Máy chủ tạm thời không khả dụng, đang tự thử lại…";
 "服务未确认会话版本" = "Máy chủ chưa xác nhận phiên bản phiên";
 "服务状态" = "Trạng thái máy chủ";
 "服务状态已改变，请重试以重新检查。" = "Trạng thái máy chủ đã thay đổi. Hãy thử lại để kiểm tra lại.";
 "服务端内存" = "Bộ nhớ máy chủ";
 "服务端尚未确认本轮输入，请重新读取会话记录。" = "Máy chủ chưa xác nhận đầu vào vòng này, hãy đọc lại lịch sử trò chuyện.";
-"服务端尚未配置访问域名（APP_DOMAIN），请先在后端「系统设置 → 基础设置」中配置访问域名，或通过 PASSKEY_NATIVE_INSTANCE_URLS 添加允许地址。" = "Máy chủ chưa cấu hình miền truy cập (APP_DOMAIN). Hãy cấu hình miền truy cập trong “Cài đặt hệ thống → Cài đặt cơ bản” ở máy chủ trước, hoặc thêm địa chỉ được phép qua PASSKEY_NATIVE_INSTANCE_URLS.";
 "服务端已加密保存 AppSecret" = "Máy chủ đã lưu mã hóa AppSecret";
 "服务端已加密保存 Token" = "Máy chủ đã lưu mã hóa Token";
 "服务端弹幕缓存" = "Bộ đệm bình luận chạy phía máy chủ";
 "服务端当前未开启悬浮智能助手入口。" = "Mục trợ lý AI nổi chưa được bật trên máy chủ.";
-"服务端未启用智能助手。" = "Máy chủ chưa bật trợ lý AI.";
 "服务端未启用智能助手接口，请检查 MoviePilot 版本与配置。" = "Máy chủ chưa bật API Trợ lý AI. Kiểm tra phiên bản và cấu hình MoviePilot.";
 "服务端未返回有效二维码地址。" = "Máy chủ không trả về địa chỉ mã QR hợp lệ.";
 "服务端未返回有效访问令牌" = "Máy chủ không trả token truy cập hợp lệ";
@@ -4755,7 +4556,6 @@
 "朗读" = "Đọc to";
 "朗读回复" = "Đọc trả lời";
 "朗读失败，请检查系统语音服务。" = "Đọc thất bại, hãy kiểm tra dịch vụ giọng nói hệ thống.";
-"未上映" = "Chưa ra mắt";
 "未保存" = "Chưa lưu";
 "未保存的通知设置将丢失。" = "Cài đặt thông báo chưa lưu sẽ bị mất.";
 "未允许安装应用，授权后可再次点击下载并安装" = "Chưa cho phép cài ứng dụng, sau khi ủy quyền có thể chạm lại Tải xuống và cài đặt";
@@ -4787,7 +4587,6 @@
 "未找到与「%@」匹配的内容" = "Không tìm thấy nội dung khớp “%@”";
 "未找到与「%@」相关的内容" = "Không tìm thấy nội dung liên quan “%@”";
 "未找到匹配的媒体结果，请简化关键词重试。" = "Không tìm thấy kết quả media khớp. Hãy rút gọn từ khóa rồi thử lại.";
-"未找到匹配的插件" = "Không tìm thấy plugin khớp";
 "未找到匹配的站点" = "Không tìm thấy trang nguồn phù hợp";
 "未找到匹配的站点资源" = "Không tìm thấy torrent khớp trên trang nguồn";
 "未找到匹配的订阅记录" = "Không tìm thấy bản ghi đăng ký khớp";
@@ -4834,8 +4633,6 @@
 "未能发现 Cloudflare Access OAuth 元数据，请确认服务已开启 Cloudflare Access OAuth 认证。" = "Không tìm thấy metadata OAuth của Cloudflare Access. Hãy xác nhận máy chủ đã bật xác thực OAuth của Cloudflare Access.";
 "未能完成通行密钥验证，请重新尝试。" = "Không hoàn tất được xác thực passkey. Hãy thử lại.";
 "未能换取 Cloudflare Access 访问令牌，请重试。" = "Không đổi được token truy cập Cloudflare Access. Hãy thử lại.";
-"未能更新已保存的服务，请重试。" = "Không cập nhật được máy chủ đã lưu. Hãy thử lại.";
-"未能清除已保存的账号密码，请重试。" = "Không xóa được tài khoản và mật khẩu đã lưu. Hãy thử lại.";
 "未能确认会话版本，消息未发送。" = "Chưa xác nhận được phiên bản phiên, tin nhắn chưa gửi.";
 "未能确认保存结果，请检查任务后重试" = "Không xác nhận được kết quả lưu. Hãy kiểm tra tác vụ rồi thử lại.";
 "未能确认刮削策略，请重试。" = "Không thể xác nhận chính sách cào metadata. Vui lòng thử lại.";
@@ -4966,14 +4763,10 @@
 "查看今日整理记录与媒体库状态" = "Xem bản ghi sắp xếp hôm nay và trạng thái thư viện";
 "查看全部%@" = "Xem tất cả %@";
 "查看全部分类探索" = "Xem toàn bộ khám phá theo danh mục";
-"查看关联下载与媒体库文件" = "Xem bản tải và file thư viện media liên quan";
-"查看关联文件" = "Xem file liên quan";
-"查看刮削元数据详情" = "Xem chi tiết metadata đã lấy";
 "查看历史流量趋势" = "Xem xu hướng lưu lượng lịch sử";
 "查看各集已下载种子文件、媒体库入库路径与一键播放" = "Xem torrent đã tải của từng tập, đường dẫn thư viện media và phát một chạm";
 "查看媒体详情" = "Xem chi tiết media";
 "查看官方发布" = "Xem bản phát hành chính thức";
-"查看影视元数据页" = "Xem trang metadata phim";
 "查看影视详情" = "Xem chi tiết phim";
 "查看插件日志" = "Xem nhật ký plugin";
 "查看数据" = "Xem dữ liệu";
@@ -4982,14 +4775,11 @@
 "查看更早会话" = "Xem cuộc trò chuyện cũ hơn";
 "查看更早消息" = "Xem tin nhắn cũ hơn";
 "查看最新记录" = "Xem bản ghi mới nhất";
-"查看服务概览、下载、近期入库与订阅。" = "Xem tổng quan máy chủ, tải xuống, nội dung mới vào thư viện và đăng ký theo dõi.";
-"查看正在播放的插件音频、专辑封面与歌词，并快捷控制播放。" = "Xem âm thanh plugin đang phát, ảnh bìa album và lời bài hát, kèm điều khiển phát nhanh.";
 "查看站点数据" = "Xem dữ liệu trang nguồn";
 "查看筛选结果" = "Xem kết quả lọc";
 "查看艺人详情" = "Xem chi tiết nghệ sĩ";
 "查看订阅文件详情" = "Xem chi tiết file đăng ký theo dõi";
 "查看详情" = "Xem chi tiết";
-"查看项目主页" = "Xem trang chủ dự án";
 "查询弹幕状态失败" = "Truy vấn trạng thái bình luận chạy thất bại";
 "查询微信客服登录状态失败" = "Kiểm tra trạng thái đăng nhập chăm sóc khách hàng WeChat thất bại";
 "标准" = "Tiêu chuẩn";
@@ -4999,7 +4789,6 @@
 "标准分层质感（API %@ 自动回退）" = "Chất liệu phân lớp tiêu chuẩn (API %@ tự động dự phòng)";
 "标准动态范围" = "Dải động tiêu chuẩn";
 "标准缓冲" = "Bộ đệm tiêu chuẩn";
-"标准视图查看" = "Xem chế độ tiêu chuẩn";
 "标准请求" = "Yêu cầu tiêu chuẩn";
 "标签" = "Thẻ";
 "标签与 Tracker" = "Thẻ và tracker";
@@ -5019,12 +4808,10 @@
 "核验并轮换密钥" = "Kiểm chứng và thay mới khóa bí mật";
 "核验轮换中…" = "Đang xác minh luân chuyển…";
 "根目录" = "Thư mục gốc";
-"桌面、锁屏与今天视图" = "Màn hình chính, màn hình khóa và chế độ xem Hôm nay";
 "桌面会话读闸尚未完成提交" = "Cổng đọc phiên màn hình chính chưa hoàn tất gửi";
 "桌面会话读闸损坏" = "Cổng đọc cuộc trò chuyện máy tính bị hỏng";
 "桌面会话读闸记录无效" = "Bản ghi cổng đọc cuộc trò chuyện máy tính không hợp lệ";
 "桌面小组件" = "Widget màn hình chính";
-"桌面小组件已启用并完成首次快照同步。" = "Đã bật widget màn hình chính và đồng bộ ảnh chụp đầu tiên.";
 "桌面私有数据未能安全撤销，请重试" = "Dữ liệu riêng tư máy tính chưa thể thu hồi an toàn, vui lòng thử lại";
 "档位进度" = "Tiến độ hạng";
 "检查 115 授权状态失败" = "Kiểm tra trạng thái ủy quyền 115 thất bại";
@@ -5062,7 +4849,6 @@
 "检索站点资源失败，请稍后重试。" = "Truy xuất tài nguyên trang nguồn thất bại. Hãy thử lại sau.";
 "检索资源、创建订阅、管理站点、识别文件与排查下载任务" = "Tìm tài nguyên, tạo đăng ký, quản lý trang nguồn, nhận diện tệp và xử lý sự cố tác vụ tải xuống";
 "榜单与专辑" = "Bảng xếp hạng & album";
-"榜单探索与曲目播放" = "Khám phá bảng xếp hạng và phát bản nhạc";
 "模块检测响应解析失败" = "Phân tích phản hồi kiểm tra mô-đun thất bại";
 "模块检测请求失败" = "Yêu cầu kiểm tra module thất bại";
 "模块检测请求失败 (HTTP %@)" = "Yêu cầu kiểm tra mô-đun thất bại (HTTP %@)";
@@ -5078,7 +4864,6 @@
 "横屏" = "Ngang";
 "横幅图" = "Ảnh biểu ngữ";
 "横版缩略图" = "Ảnh thu nhỏ ngang";
-"欢迎回来" = "Chào mừng bạn trở lại";
 "欧美" = "Âu Mỹ";
 "歌手详情加载失败" = "Tải chi tiết nghệ sĩ thất bại";
 "歌词" = "Lời bài hát";
@@ -5142,7 +4927,6 @@
 "正在加载词表规则内容" = "Đang tải nội dung quy tắc từ vựng";
 "正在加载音乐专辑" = "Đang tải album nhạc";
 "正在匹配媒体库音轨…" = "Đang khớp rãnh âm thanh thư viện…";
-"正在匹配弹幕…" = "Đang khớp bình luận chạy…";
 "正在匹配目标目录配置…" = "Đang khớp cấu hình thư mục đích…";
 "正在匹配音轨…" = "Đang khớp rãnh âm thanh…";
 "正在取消并清理临时文件…" = "Đang hủy và dọn file tạm…";
@@ -5154,13 +4938,10 @@
 "正在处理…" = "Đang xử lý…";
 "正在安装" = "Đang cài đặt";
 "正在安装…" = "Đang cài đặt…";
-"正在安装插件…" = "Đang cài plugin…";
 "正在安装更新…" = "Đang cài bản cập nhật…";
 "正在思考..." = "Đang suy nghĩ...";
 "正在思考…" = "Đang suy nghĩ…";
 "正在恢复 MoviePilot 会话" = "Đang khôi phục phiên MoviePilot";
-"正在恢复页面" = "Đang khôi phục trang";
-"正在打开 MoviePilot" = "Đang mở MoviePilot";
 "正在执行在线识别与解析" = "Đang nhận diện và phân tích trực tuyến";
 "正在提交下载…" = "Đang gửi tải xuống…";
 "正在提交选择..." = "Đang gửi lựa chọn...";
@@ -5172,7 +4953,6 @@
 "正在智能识别…" = "Đang nhận diện thông minh…";
 "正在智能识别命名…" = "Đang nhận diện thông minh để đặt tên…";
 "正在更新 · 显示上次内容" = "Đang cập nhật · Hiển thị nội dung lần trước";
-"正在更新…" = "Đang cập nhật…";
 "正在更新仪表盘…" = "Đang cập nhật bảng điều khiển…";
 "正在查找蓝光主文件…" = "Đang tìm file chính Blu-ray…";
 "正在查询可用插件源…" = "Đang tra nguồn plugin khả dụng…";
@@ -5182,7 +4962,6 @@
 "正在检查更新…" = "Đang kiểm tra cập nhật…";
 "正在检查连接引用…" = "Đang kiểm tra tham chiếu kết nối…";
 "正在检测…" = "Đang kiểm tra…";
-"正在检测服务连接…" = "Đang kiểm tra kết nối máy chủ…";
 "正在检索匹配媒体" = "Đang tra cứu media khớp";
 "正在检索匹配站点资源…" = "Đang tìm torrent khớp trên trang nguồn…";
 "正在注册 APNs…" = "Đang đăng ký APNs…";
@@ -5194,7 +4973,6 @@
 "正在生成阿里云盘授权二维码…" = "Đang tạo mã QR ủy quyền Aliyun Drive…";
 "正在登录..." = "Đang đăng nhập...";
 "正在确认后台任务状态。" = "Đang xác nhận trạng thái tác vụ nền.";
-"正在等待 MoviePilot" = "Đang chờ MoviePilot";
 "正在统计媒体库条目数" = "Đang thống kê số mục thư viện";
 "正在缓冲存储文件：%@…" = "Đang đệm file lưu trữ: %@…";
 "正在获取" = "Đang lấy";
@@ -5219,7 +4997,6 @@
 "正在读取平台配置…" = "Đang đọc cấu hình nền tảng…";
 "正在读取当前任务设置…" = "Đang đọc cài đặt tác vụ hiện tại…";
 "正在读取快捷命令…" = "Đang đọc lệnh nhanh…";
-"正在读取插件日志…" = "Đang đọc nhật ký plugin…";
 "正在读取整理方式" = "Đang đọc cách sắp xếp";
 "正在读取智能助手配置…" = "Đang đọc cấu hình trợ lý AI…";
 "正在读取服务端更新状态…" = "Đang đọc trạng thái cập nhật phía máy chủ…";
@@ -5229,7 +5006,6 @@
 "正在读取蓝光标题…" = "Đang đọc tiêu đề Blu-ray…";
 "正在读取词表条数" = "Đang đọc số mục từ vựng";
 "正在读取该连接关联的授权成员与任务数…" = "Đang đọc thành viên cấp quyền và số tác vụ liên kết với kết nối này…";
-"正在读取通知绑定…" = "Đang đọc ghép nối thông báo…";
 "正在读取默认订阅规则…" = "Đang đọc quy tắc đăng ký theo dõi mặc định…";
 "正在载入上次搜索结果…" = "Đang tải kết quả tìm kiếm lần trước…";
 "正在载入发现内容…" = "Đang tải nội dung Khám phá…";
@@ -5238,7 +5014,6 @@
 "正在进行 Cloudflare Access 认证..." = "Đang xác thực Cloudflare Access...";
 "正在进行 Cloudflare Access 认证…" = "Đang xác thực Cloudflare Access…";
 "正在连接…" = "Đang kết nối…";
-"正在连接你的实例…" = "Đang kết nối tới máy chủ của bạn…";
 "正在逐项检测模块 (%@%%)…" = "Đang kiểm tra từng mô-đun (%@%%)…";
 "正在重试…" = "Đang thử lại…";
 "正常" = "Bình thường";
@@ -5254,10 +5029,8 @@
 "此光盘没有可播放的列表。" = "Đĩa này không có danh sách phát được.";
 "此分身是默认调用目标；停用仍保留分身登记，重新设置默认目标前，未指定实例的调用会失败。" = "Bản sao này là đích gọi mặc định; vô hiệu hóa vẫn giữ đăng ký bản sao, trước khi đặt lại đích mặc định, các lần gọi không chỉ định instance sẽ thất bại.";
 "此处只编辑一个字段；完整自定义值可在上一页输入。" = "Tại đây chỉ sửa một trường; giá trị tùy chỉnh đầy đủ có thể nhập ở trang trước.";
-"此实例尚未初始化，请先在浏览器中创建管理员，再返回 App 重新检查。" = "Máy chủ này chưa được khởi tạo. Hãy tạo quản trị viên trong trình duyệt trước, rồi quay lại ứng dụng kiểm tra lại.";
 "此实例要求客户端证书，请使用网页登录。" = "Máy chủ này yêu cầu chứng chỉ máy khách. Hãy đăng nhập bằng trang nguồn.";
 "此快捷操作需在 Web 端使用" = "Thao tác nhanh này cần dùng trên Web";
-"此插件使用 Web 界面，兼容入口正在迁移。" = "Plugin này dùng giao diện web; giao diện tương thích đang được chuyển đổi.";
 "此插件没有详情页面" = "Plugin này không có trang chi tiết";
 "此插件没有配置项" = "Plugin này không có mục cấu hình";
 "此操作无法撤销。" = "Thao tác này không thể hoàn tác.";
@@ -5279,7 +5052,6 @@
 "每 5 秒刷新" = "Làm mới mỗi 5 giây";
 "每 6 小时" = "Mỗi 6 giờ";
 "每15分" = "Mỗi 15 phút";
-"每个服务使用当前账号的只读资料。有效期为 30 天，届时需在 App 内续期；退出账号会移除资料。更新频率由 iOS 决定。" = "Mỗi máy chủ dùng hồ sơ chỉ đọc của tài khoản hiện tại. Hồ sơ có hiệu lực 30 ngày, đến hạn cần gia hạn trong ứng dụng; đăng xuất tài khoản sẽ xóa hồ sơ. Tần suất cập nhật do iOS quyết định.";
 "每周" = "Hàng tuần";
 "每天" = "Hàng ngày";
 "每天 %@:%@ 执行" = "Chạy hằng ngày lúc %@:%@";
@@ -5318,22 +5090,18 @@
 "没有可播放的标题" = "Không có tiêu đề phát được";
 "没有可用来源" = "Không có nguồn khả dụng";
 "没有在册分身时，未指定实例的调用直接使用本体。" = "Khi không có bản sao đã đăng ký, lệnh gọi không chỉ định phiên trực tiếp dùng bản chính.";
-"没有已完成的订阅" = "Không có đăng ký theo dõi đã hoàn tất";
 "没有找到相关结果" = "Không tìm thấy kết quả liên quan";
 "没有符合所选筛选条件的插件" = "Không có plugin phù hợp với bộ lọc đã chọn";
 "没有需要保存的修改" = "Không có thay đổi cần lưu";
 "沿用全局范围" = "Dùng phạm vi toàn cục";
 "沿用全局通知范围" = "Dùng phạm vi thông báo toàn cục";
 "沿用该实例留存的业务配置；取消勾选将使用源插件重新建立配置。" = "Dùng lại cấu hình nghiệp vụ đã lưu của instance đó; bỏ chọn sẽ dùng plugin nguồn để tạo lại cấu hình.";
-"法国" = "Pháp";
 "注册命令" = "Đăng ký lệnh";
 "注册新密钥" = "Đăng ký khóa mới";
-"泰国" = "Thái Lan";
 "洗版" = "Nâng cấp chất lượng";
 "洗版 %@ / %@ 集" = "Nâng cấp chất lượng %@ / %@ tập";
 "洗版 %@ 部" = "Nâng cấp chất lượng: %@";
 "洗版优先级规则" = "Quy tắc ưu tiên nâng cấp chất lượng";
-"洗版会重新寻找更高优先级资源；全集洗版只接受完整季合集。" = "Nâng cấp chất lượng sẽ tìm lại torrent ưu tiên cao hơn; nâng cấp chất lượng trọn mùa chỉ nhận gói trọn mùa hoàn chỉnh.";
 "洗版完成 %@ / %@ 集" = "Đã nâng cấp xong %@ / %@ tập";
 "洗版规则组" = "Nhóm quy tắc nâng cấp chất lượng";
 "洗版订阅" = "Đăng ký nâng cấp chất lượng";
@@ -5368,7 +5136,6 @@
 "测速" = "Kiểm tra tốc độ";
 "测速中…" = "Đang đo tốc độ…";
 "浏览" = "Duyệt";
-"浏览与安装社区扩展" = "Duyệt và cài tiện ích mở rộng cộng đồng";
 "浏览器" = "Trình duyệt";
 "浏览器仿真" = "Mô phỏng trình duyệt";
 "浏览器仿真渲染" = "Kết xuất mô phỏng trình duyệt";
@@ -5379,12 +5146,9 @@
 "浮动智能助手" = "Trợ lý AI nổi";
 "海报" = "Poster";
 "海报保存失败，请稍后重试" = "Lưu poster thất bại, hãy thử lại sau";
-"海报加载中" = "Đang tải poster";
-"海报暂不可用" = "Poster tạm thời không khả dụng";
 "海报横幅" = "Banner áp phích";
 "消息中心" = "Trung tâm tin nhắn";
 "消息保留天数（0停用）" = "Số ngày giữ tin nhắn (0 = tắt)";
-"消息推送配置" = "Cấu hình đẩy tin nhắn";
 "消息映射无效" = "Ánh xạ tin nhắn không hợp lệ";
 "消息渠道连接" = "Kết nối kênh tin nhắn";
 "消息类型" = "Loại tin nhắn";
@@ -5421,7 +5185,6 @@
 "添加文件夹" = "Thêm thư mục";
 "添加无法识别的制作组/字幕组。" = "Thêm nhóm phát hành/nhóm phụ đề không nhận diện được.";
 "添加时段" = "Thêm khung giờ";
-"添加服务" = "Thêm máy chủ";
 "添加渠道授权失败" = "Thêm ủy quyền kênh thất bại";
 "添加渠道授权失败，请检查发送者 ID。" = "Thêm ủy quyền kênh thất bại. Kiểm tra ID người gửi.";
 "添加系统无法自动识别的制作组或字幕组名称，方便过滤与重命名。" = "Thêm tên nhóm sản xuất hoặc nhóm phụ đề hệ thống không tự nhận diện được, tiện lọc và đổi tên.";
@@ -5445,13 +5208,11 @@
 "添加音乐订阅失败，请稍后重试。" = "Thêm đăng ký theo dõi nhạc thất bại. Hãy thử lại sau.";
 "清单不可用" = "Danh sách phát không khả dụng";
 "清理" = "Dọn dẹp";
-"清理 Vue 插件本地缓存" = "Dọn bộ nhớ đệm cục bộ của plugin Vue";
 "清理旧目标并重新整理" = "Dọn đích cũ và sắp xếp lại";
 "清理本地缓存" = "Dọn bộ nhớ đệm cục bộ";
 "清空" = "Xóa sạch";
 "清空不适用规则并保存？" = "Xóa quy tắc không áp dụng và lưu?";
 "清空全部" = "Xóa toàn bộ";
-"清空全部筛选" = "Xóa mọi bộ lọc";
 "清空关键词" = "Xóa từ khóa";
 "清空并保存" = "Xóa và lưu";
 "清空弹幕缓存" = "Xóa sạch bộ nhớ đệm bình luận chạy";
@@ -5459,7 +5220,6 @@
 "清空弹幕缓存失败" = "Xóa bộ nhớ đệm bình luận chạy thất bại";
 "清空搜索" = "Xóa tìm kiếm";
 "清空服务端弹幕缓存失败" = "Xóa bộ nhớ đệm bình luận chạy phía máy chủ thất bại";
-"清空本维度" = "Xóa chiều này";
 "清空筛选条件" = "Xóa điều kiện lọc";
 "清空缓存" = "Xóa bộ nhớ đệm";
 "清空缓存失败" = "Xóa bộ nhớ đệm thất bại";
@@ -5521,7 +5281,6 @@
 "演" = "Diễn";
 "演职员" = "Diễn viên và đoàn làm phim";
 "演职员详情" = "Chi tiết diễn viên và đoàn phim";
-"澳大利亚" = "Úc";
 "点击下方按钮打开 115 官方授权页面完成登录，返回后将自动检测授权状态。" = "Chạm nút bên dưới để mở trang ủy quyền chính thức 115 hoàn tất đăng nhập, quay lại sẽ tự kiểm tra trạng thái ủy quyền.";
 "点击下方按钮跳转浏览器完成 115 账号授权，返回 App 后将自动同步授权结果。" = "Nhấn nút bên dưới để chuyển sang trình duyệt hoàn tất cấp quyền tài khoản 115; quay lại ứng dụng sẽ tự động đồng bộ kết quả cấp quyền.";
 "点击刷新按钮" = "nhấn nút làm mới";
@@ -5553,7 +5312,6 @@
 "点击重试" = "Nhấn để thử lại";
 "点击项目切换选中" = "Nhấn vào mục để chuyển chọn/bỏ chọn";
 "点击项目或长按可切换选中" = "Nhấn vào mục hoặc nhấn giữ để chuyển chọn/bỏ chọn";
-"点按切换 · 左滑删除" = "Chạm để chuyển · vuốt trái để xóa";
 "点播影片时优先使用外部播放器；鉴权由本机转发，外部观看进度不回传" = "Khi phát phim theo yêu cầu ưu tiên dùng trình phát ngoài; xác thực do thiết bị chuyển tiếp, tiến độ xem bên ngoài không gửi về";
 "点数过多，已停止绘图；请展开查看完整数据明细。" = "Quá nhiều điểm, đã dừng vẽ; hãy mở rộng để xem chi tiết dữ liệu đầy đủ.";
 "点选已有记录可快速填入对应后缀与名称。" = "Chọn bản ghi có sẵn để điền nhanh hậu tố và tên tương ứng.";
@@ -5567,7 +5325,6 @@
 "热门剧集" = "Phim bộ phổ biến";
 "热门推荐" = "Gợi ý phổ biến";
 "热门搜索" = "Tìm kiếm phổ biến";
-"热门榜单与社区分享" = "Bảng phổ biến và chia sẻ cộng đồng";
 "热门电影" = "Phim điện ảnh phổ biến";
 "热门订阅响应格式错误" = "Định dạng phản hồi đăng ký thịnh hành sai";
 "热门订阅读取失败（HTTP %@）" = "Đọc đăng ký thịnh hành thất bại (HTTP %@)";
@@ -5603,8 +5360,6 @@
 "生态共建者" = "Người đồng kiến tạo hệ sinh thái";
 "生态创作者" = "Người sáng tạo hệ sinh thái";
 "生成 5 分钟一次性关联码后，在本人渠道私聊中发送「绑定账号 关联码」即可完成身份关联。" = "Sau khi tạo mã liên kết một lần 5 phút, gửi “绑定账号 关联码” trong chat riêng kênh của bạn để hoàn tất liên kết danh tính.";
-"生成 5 分钟机器人绑定码" = "Tạo mã ghép nối bot 5 phút";
-"生成 5 分钟渠道关联绑定码" = "Tạo mã ghép nối liên kết kênh 5 phút";
 "生成 5 分钟绑定码" = "Tạo mã liên kết 5 phút";
 "生成关联码失败" = "Tạo mã liên kết thất bại";
 "生成关联码失败（HTTP %@）" = "Tạo mã liên kết thất bại (HTTP %@)";
@@ -5711,7 +5466,6 @@
 "留空自动识别" = "Để trống để tự nhận diện";
 "留空自动，如 1" = "Để trống là tự động, ví dụ: 1";
 "留空跟随系统下载目录" = "Để trống để theo thư mục tải xuống của hệ thống";
-"留空跟随默认规则" = "Để trống theo quy tắc mặc định";
 "留空遵循目录配置" = "Để trống để theo cấu hình thư mục";
 "留空默认全部用户" = "Để trống mặc định tất cả người dùng";
 "番剧" = "Anime";
@@ -5719,7 +5473,6 @@
 "番剧动画" = "Anime";
 "登录" = "Đăng nhập";
 "登录会话已过期，请重新登录。" = "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.";
-"登录你的服务，继续管理订阅与媒体。" = "Đăng nhập máy chủ của bạn để tiếp tục quản lý đăng ký theo dõi và media.";
 "登录信息清理失败" = "Dọn thông tin đăng nhập thất bại";
 "登录信息清理失败，已停止自动恢复；请重试清理，持续失败请清除应用数据" = "Dọn dẹp thông tin đăng nhập thất bại, đã dừng khôi phục tự động; vui lòng thử dọn dẹp lại, nếu tiếp tục thất bại hãy xóa dữ liệu ứng dụng";
 "登录后即可将任意已安装插件的数据卡片、自定义组件或快捷入口固定到桌面。" = "Sau khi đăng nhập, bạn có thể ghim thẻ dữ liệu, thành phần tùy chỉnh hoặc lối tắt của bất kỳ plugin đã cài nào lên màn hình chính.";
@@ -5735,7 +5488,6 @@
 "登录或服务器已切换。为防止修改其他实例，请关闭并重新打开设置。" = "Đăng nhập hoặc máy chủ đã chuyển. Để tránh sửa máy chủ khác, hãy đóng rồi mở lại cài đặt.";
 "登录或服务器已切换，请重新打开下载任务设置" = "Đăng nhập hoặc máy chủ đã chuyển, hãy mở lại cài đặt tác vụ tải xuống";
 "登录方式" = "Cách đăng nhập";
-"登录状态已变化，请重新打开设置。" = "Trạng thái đăng nhập đã thay đổi. Hãy mở lại cài đặt.";
 "登录状态已失效，请重新登录 App 后再打开插件。" = "Phiên đăng nhập đã hết hạn. Đăng nhập lại ứng dụng rồi mở plugin.";
 "登录状态已失效，请重新登录后打开此面板。" = "Trạng thái đăng nhập đã hết hạn, hãy đăng nhập lại rồi mở bảng này.";
 "登录状态已改变，请重新打开通知设置。" = "Trạng thái đăng nhập đã thay đổi. Hãy mở lại cài đặt thông báo.";
@@ -5751,7 +5503,6 @@
 "监控模式" = "Chế độ giám sát";
 "目录" = "Thư mục";
 "目录 %@" = "Thư mục %@";
-"目录、存储与刮削" = "Thư mục, lưu trữ và thu thập metadata";
 "目录与存储" = "Thư mục & lưu trữ";
 "目录为空" = "Thư mục đang trống";
 "目录分类尚未执行，已保留预览，请重试" = "Phân loại thư mục chưa thực thi, đã giữ xem trước, vui lòng thử lại";
@@ -5759,13 +5510,11 @@
 "目录分类缺少当前保存路径" = "Phân loại thư mục thiếu đường dẫn lưu hiện tại";
 "目录分类缺少执行状态" = "Phân loại thư mục thiếu trạng thái thực thi";
 "目录分类缺少目标保存路径" = "Phân loại thư mục thiếu đường dẫn lưu đích";
-"目录名不能包含路径分隔符" = "Tên thư mục không được chứa ký tự phân tách đường dẫn";
 "目录名或文件名中包含屏蔽词时不进行整理。" = "Khi tên thư mục hoặc tên file chứa từ bị chặn sẽ không sắp xếp vào thư viện.";
 "目录名或文件名中包含屏蔽词时跳过整理，避免样片、花絮或广告文件入库。" = "Khi tên thư mục hoặc tên file chứa từ chặn sẽ bỏ qua sắp xếp, tránh file mẫu, hậu trường hoặc quảng cáo vào thư viện.";
 "目录名称" = "Tên thư mục";
 "目录名称为空或重复" = "Tên thư mục trống hoặc bị trùng";
 "目录无需调整" = "Thư mục không cần điều chỉnh";
-"目录映射与刮削" = "Ánh xạ thư mục và thu thập metadata";
 "目录映射与多网盘挂载" = "Ánh xạ thư mục và gắn nhiều ổ đĩa đám mây";
 "目录标识与适用范围" = "Định danh thư mục và phạm vi áp dụng";
 "目录监控" = "Giám sát thư mục";
@@ -5847,8 +5596,6 @@
 "确认保存" = "Xác nhận lưu";
 "确认停用" = "Xác nhận vô hiệu hóa";
 "确认停用“%@”？" = "Xác nhận tắt “%@”?";
-"确认允许通过以下地址使用通行密钥登录当前实例：\n" = "Xác nhận cho phép dùng passkey qua địa chỉ sau để đăng nhập máy chủ hiện tại:\n";
-"确认允许通过以下地址使用通行密钥登录当前实例：\n%@" = "Xác nhận cho phép dùng passkey để đăng nhập máy chủ hiện tại qua địa chỉ sau:\n%@";
 "确认切换" = "Xác nhận chuyển";
 "确认删除" = "Xác nhận xóa";
 "确认删除「%@」吗？此操作无法撤销。" = "Xác nhận xóa “%@”? Thao tác này không thể hoàn tác.";
@@ -5870,7 +5617,6 @@
 "确认删除选中的 %d 个项目吗？此操作无法撤销。" = "Xác nhận xóa %d mục đã chọn? Thao tác này không thể hoàn tác.";
 "确认删除通行密钥" = "Xác nhận xóa passkey";
 "确认卸载" = "Xác nhận gỡ cài đặt";
-"确认卸载插件？" = "Gỡ cài đặt plugin này?";
 "确认取消《%@》%@ 的订阅吗？" = "Xác nhận hủy đăng ký theo dõi 《%@》%@?";
 "确认取消《%@》%@的订阅吗？" = "Xác nhận hủy đăng ký theo dõi 《%@》%@?";
 "确认取消《%@》的订阅吗？" = "Xác nhận hủy đăng ký theo dõi “%@”?";
@@ -5911,7 +5657,6 @@
 "确认解绑" = "Xác nhận hủy liên kết";
 "确认重命名 (%d)" = "Xác nhận đổi tên (%d)";
 "确认重置" = "Xác nhận đặt lại";
-"确认重置插件数据？" = "Đặt lại dữ liệu plugin?";
 "磁盘缓存统计" = "Thống kê bộ nhớ đệm đĩa";
 "示例影片.mkv" = "Phim.Mau.mkv";
 "社区先驱" = "Người tiên phong cộng đồng";
@@ -5948,7 +5693,6 @@
 "移除时段" = "Xóa khung giờ";
 "移除映射" = "Xóa ánh xạ";
 "移除本机资料" = "Loại bỏ hồ sơ trên thiết bị này";
-"移除本机资料？" = "Loại bỏ hồ sơ trên thiết bị này?";
 "移除渠道连接失败。" = "Gỡ kết nối kênh thất bại.";
 "移除渠道连接失败，请稍后重试。" = "Gỡ kết nối kênh thất bại. Vui lòng thử lại sau.";
 "移除该共享连接" = "Gỡ kết nối dùng chung này";
@@ -5963,10 +5707,7 @@
 "稍后观看" = "Xem sau";
 "空值" = "Giá trị trống";
 "空闲" = "Nhàn rỗi";
-"穿过静谧星海，听见光年的回响\n在夜色尽头点亮下一段航程\n每一帧旋律都与光影同行" = "Xuyên qua biển sao tĩnh lặng, nghe tiếng vọng của năm ánh sáng\nỞ cuối màn đêm, thắp sáng chặng hành trình tiếp theo\nMỗi khung hình giai điệu đều đồng hành cùng ánh sáng và bóng tối";
-"立即刷新快照" = "Làm mới ảnh chụp ngay";
 "立即同步 CookieCloud" = "Đồng bộ CookieCloud ngay";
-"立即安装插件" = "Cài plugin ngay";
 "立即搜索" = "Tìm ngay";
 "立即播放" = "Phát ngay";
 "立即播放 · %@" = "Phát ngay · %@";
@@ -6007,7 +5748,6 @@
 "站点统计格式异常" = "Định dạng thống kê trang nguồn bất thường";
 "站点统计记录异常" = "Bản ghi thống kê trang nguồn bất thường";
 "站点范围" = "Phạm vi trang nguồn";
-"站点范围 · 规则组" = "Phạm vi trang nguồn · nhóm quy tắc";
 "站点范围、优先级规则组与刷新策略" = "Phạm vi trang nguồn, nhóm quy tắc ưu tiên và chính sách làm mới";
 "站点设置" = "Cài đặt trang nguồn";
 "站点设置已保存" = "Cài đặt trang nguồn đã lưu";
@@ -6017,10 +5757,8 @@
 "站点详情不完整" = "Chi tiết trang nguồn không đầy đủ";
 "站点账号" = "Tài khoản trang nguồn";
 "站点资源" = "Tài nguyên trang nguồn";
-"站点资源，多站检索" = "Tài nguyên trang nguồn, tìm kiếm nhiều trang";
 "站点输入无效" = "Đầu vào trang nguồn không hợp lệ";
 "站点选项" = "Tùy chọn trang nguồn";
-"站点配置与流量监控" = "Cấu hình trang nguồn và theo dõi lưu lượng";
 "站点配置已变化，请重新打开" = "Cấu hình trang nguồn đã thay đổi, vui lòng mở lại";
 "站点配置已变化，请重新打开。" = "Cấu hình trang nguồn đã thay đổi. Vui lòng mở lại.";
 "站点配置缺失" = "Thiếu cấu hình trang nguồn";
@@ -6039,7 +5777,6 @@
 "第 0 季（特别篇）" = "Mùa 0 (Tập đặc biệt)";
 "第 1 季" = "Phần 1";
 "第%@集，" = "Tập %@, ";
-"第(?P<ep>\\d{1,3})话\n\\[(?P<ep>\\d{2,3})\\]\nVol\\.(?P<season>\\d+)\\s*#(?P<ep>\\d+)" = "Tập (?P<ep>\\d{1,3})\n\\[(?P<ep>\\d{2,3})\\]\nVol\\.(?P<season>\\d+)\\s*#(?P<ep>\\d+)";
 "第三方源" = "Nguồn bên thứ ba";
 "等待" = "Chờ";
 "等待 115 授权完成…" = "Đang chờ ủy quyền 115 hoàn tất…";
@@ -6065,7 +5802,6 @@
 "简介" = "Giới thiệu";
 "简体" = "Giản thể";
 "简体中文" = "简体中文";
-"简繁内封\n杜比视界\n60fps\n高码版" = "Nhúng giản/phồn\nDolby Vision\n60fps\nBản tốc độ cao";
 "简繁转换" = "Chuyển đổi giản thể/phồn thể";
 "管理" = "Quản lý";
 "管理 SMB" = "Quản lý SMB";
@@ -6076,7 +5812,6 @@
 "管理员已创建，请登录。" = "Đã tạo quản trị viên. Hãy đăng nhập.";
 "管理员通知" = "Thông báo quản trị viên";
 "管理员配置自定义弹弹play 兼容 API、鉴权与服务端弹幕缓存" = "Quản trị viên cấu hình API tương thích dandanplay tùy chỉnh, xác thực và bộ nhớ đệm bình luận chạy phía máy chủ";
-"管理当前账号的登录密钥" = "Quản lý khóa đăng nhập của tài khoản hiện tại";
 "类似作品" = "Tác phẩm tương tự";
 "类别" = "Danh mục";
 "类型" = "Loại";
@@ -6106,7 +5841,6 @@
 "系统无线投屏（Miracast）" = "Chiếu không dây hệ thống (Miracast)";
 "系统更新接口不可用" = "Giao diện cập nhật hệ thống không khả dụng";
 "系统未能注册 APNs 推送，请检查签名推送能力或网络后重试。" = "Hệ thống không đăng ký được đẩy APNs. Kiểm tra khả năng đẩy của bản ký hoặc mạng, rồi thử lại.";
-"系统未能注册 APNs。请检查签名能力，或使用主屏幕通知。" = "Hệ thống không đăng ký được APNs. Hãy kiểm tra quyền ký, hoặc dùng thông báo màn hình chính.";
 "系统未返回选择资源" = "Hệ thống không trả tài nguyên đã chọn";
 "系统检查" = "Kiểm tra hệ thống";
 "系统概览" = "Tổng quan hệ thống";
@@ -6122,7 +5856,6 @@
 "系统硬解省电秒开，支持原生画中画与 SurfaceView/TextureView" = "Giải mã phần cứng hệ thống tiết kiệm điện mở ngay, hỗ trợ cửa sổ nhỏ gốc và SurfaceView/TextureView";
 "系统设置" = "Cài đặt hệ thống";
 "系统设置已保存" = "Đã lưu cài đặt hệ thống";
-"系统诊断入口无效" = "Lối vào chẩn đoán hệ thống không hợp lệ";
 "系统返回无效读取长度" = "Hệ thống trả về độ dài đọc không hợp lệ";
 "系统选择器处理失败" = "Xử lý bộ chọn hệ thống thất bại";
 "系统选择器已结束，无法确认是否由用户取消" = "Bộ chọn hệ thống đã kết thúc, không thể xác nhận có phải người dùng hủy không";
@@ -6131,7 +5864,6 @@
 "系统通知授权" = "Quyền thông báo hệ thống";
 "系统通知提交失败" = "Gửi thông báo hệ thống thất bại";
 "系统通知未开启，可前往系统设置允许通知。" = "Thông báo hệ thống đang tắt. Hãy cho phép thông báo trong cài đặt hệ thống.";
-"系统通知未开启，可前往设置允许通知。" = "Thông báo hệ thống chưa bật; có thể vào Cài đặt để cho phép thông báo.";
 "系统通知权限已关闭" = "Quyền thông báo hệ thống đã tắt";
 "系统通知权限未开启，可在系统设置中允许通知" = "Quyền thông báo hệ thống chưa bật; có thể cho phép thông báo trong cài đặt hệ thống";
 "系统通行密钥验证失败，请检查 App 域名关联和系统密码管理器后重试。" = "Xác minh passkey hệ thống thất bại, vui lòng kiểm tra liên kết miền ứng dụng và trình quản lý mật khẩu hệ thống rồi thử lại.";
@@ -6139,7 +5871,6 @@
 "系统阻止了此连接，请检查服务地址及设备的网络访问限制。" = "Hệ thống đã chặn kết nối này. Hãy kiểm tra địa chỉ máy chủ và giới hạn truy cập mạng của thiết bị.";
 "系统限制了相机访问" = "Hệ thống đã hạn chế truy cập máy ảnh";
 "系统默认" = "Mặc định hệ thống";
-"索引与流量" = "Chỉ mục và lưu lượng";
 "索引资源" = "Tài nguyên chỉ mục";
 "紧凑" = "Nhỏ gọn";
 "紧凑 60%" = "Gọn 60%";
@@ -6158,14 +5889,12 @@
 "纪录" = "Tài liệu";
 "纪录片" = "Phim tài liệu";
 "纯黑" = "Đen thuần";
-"组件健康与运行状态" = "Trạng thái hoạt động và vận hành thành phần";
 "经系统代理访问上游" = "Truy cập nguồn qua proxy hệ thống";
 "绑定" = "Liên kết";
 "绑定 %@" = "Liên kết %@";
 "绑定 Emby、Jellyfin 或 Plex 个人账号后，播放进度将实时同步到媒体服务器「正在播放」仪表盘；密码仅用于一次性换取令牌，绝不保存在设备或服务端。" = "Sau khi liên kết tài khoản cá nhân Emby, Jellyfin hoặc Plex, tiến độ phát sẽ đồng bộ trực tiếp lên bảng điều khiển \"Đang phát\" của máy chủ media; mật khẩu chỉ dùng một lần để đổi token, tuyệt đối không lưu trên thiết bị hay máy chủ.";
 "绑定 Emby、Jellyfin 或 Plex 个人账号后，播放进度将实时显示在媒体服务器「正在播放」仪表盘中；密码仅用于一次性换取令牌，绝不保存在本地。" = "Sau khi liên kết tài khoản Emby, Jellyfin hoặc Plex, tiến độ phát sẽ hiển thị trực tiếp trên bảng điều khiển “Đang phát” của máy chủ media. Mật khẩu chỉ dùng một lần để lấy token và không bao giờ lưu trên máy.";
 "绑定 Emby、Jellyfin 或 Plex 个人账号后，播放进度将实时显示在媒体服务器「正在播放」仪表盘中；密码仅用于一次性换取加密令牌，绝不保存在本地。" = "Sau khi liên kết tài khoản Emby, Jellyfin hoặc Plex, tiến độ phát sẽ hiển thị trực tiếp trên bảng điều khiển “Đang phát” của máy chủ media. Mật khẩu chỉ dùng một lần để lấy token mã hóa và không bao giờ lưu trên máy.";
-"绑定个人媒体服务器账号后，在播放时可向 Emby / Jellyfin / Plex 仪表盘实时同步正在播放状态与精确进度。" = "Sau khi liên kết tài khoản máy chủ media cá nhân, khi phát có thể đồng bộ theo thời gian thực trạng thái đang phát và tiến độ chính xác lên bảng điều khiển Emby / Jellyfin / Plex.";
 "绑定个人消息渠道" = "Liên kết kênh nhắn tin cá nhân";
 "绑定响应格式异常" = "Định dạng phản hồi liên kết bất thường";
 "绑定响应缺少服务器标识" = "Phản hồi liên kết thiếu mã máy chủ";
@@ -6175,8 +5904,6 @@
 "绑定并从所选在线源安装" = "Liên kết và cài đặt từ nguồn trực tuyến đã chọn";
 "绑定成功" = "Liên kết thành công";
 "绑定插件源失败。" = "Liên kết nguồn plugin thất bại.";
-"绑定码已复制。请在主屏幕通知网页中粘贴。" = "Đã sao chép mã ghép nối. Hãy dán vào trang thông báo trên màn hình chính.";
-"绑定码已生成，完成主屏幕网页绑定后可发送测试通知。" = "Đã tạo mã ghép nối; sau khi hoàn tất ghép nối trang nguồn màn hình chính có thể gửi thông báo thử.";
 "绑定码已过期，请重新生成" = "Mã liên kết đã hết hạn. Tạo mã mới";
 "绑定至 %@" = "Liên kết tới %@";
 "绑定账号 %@" = "Liên kết tài khoản %@";
@@ -6184,7 +5911,6 @@
 "结束时间" = "Thời gian kết thúc";
 "结束时间 (HH:MM)" = "Thời gian kết thúc (HH:MM)";
 "结束过渡色" = "Màu chuyển tiếp cuối";
-"结构化查看与级别过滤" = "Xem có cấu trúc và lọc theo cấp độ";
 "结果站点" = "Trang nguồn kết quả";
 "绝对路径" = "Đường dẫn tuyệt đối";
 "统计日期" = "Ngày thống kê";
@@ -6274,7 +6000,6 @@
 "缺少配置" = "Thiếu cấu hình";
 "缺少音频来源" = "Thiếu nguồn âm thanh";
 "缺测" = "Thiếu dữ liệu đo";
-"网络、更新与系统参数" = "Mạng, cập nhật và thông số hệ thống";
 "网络与代理" = "Mạng và proxy";
 "网络发送" = "Tải lên mạng";
 "网络异常" = "Lỗi mạng";
@@ -6297,7 +6022,6 @@
 "网页密钥继续保留。添加原生密钥后，即可在 App 内直接登录当前实例。" = "Khóa trang nguồn vẫn được giữ. Sau khi thêm khóa gốc, có thể đăng nhập trực tiếp máy chủ hiện tại trong ứng dụng.";
 "网页样式查看" = "Xem dạng trang nguồn";
 "网页视图" = "Chế độ xem web";
-"网页视图查看" = "Xem dạng chế độ xem web";
 "美国" = "Hoa Kỳ";
 "群或好友 ID" = "ID nhóm hoặc bạn bè";
 "群晖" = "Synology";
@@ -6334,7 +6058,6 @@
 "自动分类管理" = "Quản lý danh mục tự động";
 "自动刮削" = "Tự động thu thập metadata";
 "自动刮削元数据" = "Tự động thu thập metadata";
-"自动化流程与节点画布" = "Quy trình tự động và khung vẽ nút";
 "自动匹配" = "Tự khớp";
 "自动匹配 · 共 %@ 条弹幕" = "Khớp tự động · %@ bình luận chạy";
 "自动匹配候选" = "Ứng viên khớp tự động";
@@ -6348,10 +6071,8 @@
 "自动检测并启用简体/繁体中文内嵌与外挂字幕轨道" = "Tự động phát hiện và bật track phụ đề tiếng Trung giản thể/phồn thể nhúng và rời";
 "自动洗版" = "Tự động nâng cấp chất lượng";
 "自动洗版（升级更高音质）" = "Tự động nâng cấp chất lượng (âm thanh cao hơn)";
-"自动测速与连通检测" = "Tự đo tốc độ và kiểm tra kết nối";
 "自动清理数据" = "Tự động dọn dữ liệu";
 "自动源" = "Nguồn tự động";
-"自动爬虫" = "Trình thu thập tự động";
 "自动获取" = "Tự động lấy";
 "自动认定" = "Tự động công nhận";
 "自动识别" = "Nhận diện tự động";
@@ -6390,9 +6111,7 @@
 "自定义弹弹play 兼容 API 地址" = "Địa chỉ API tương thích DandanPlay tùy chỉnh";
 "自定义强调前景色" = "Màu tiền cảnh nhấn tùy chỉnh";
 "自定义我的模块" = "Tùy chỉnh mô-đun của tôi";
-"自定义探索" = "Khám phá tùy chỉnh";
 "自定义接口" = "API tùy chỉnh";
-"自定义推荐" = "Gợi ý tùy chỉnh";
 "自定义搜索间隔" = "Khoảng tìm kiếm tùy chỉnh";
 "自定义文字前景色" = "Màu chữ tùy chỉnh";
 "自定义方言" = "Phương ngữ tùy chỉnh";
@@ -6413,7 +6132,6 @@
 "自定义质量正则" = "Regex chất lượng tùy chỉnh";
 "自定义路径" = "Đường dẫn tùy chỉnh";
 "自定义集数格式" = "Định dạng số tập tùy chỉnh";
-"自定义顺序（长按拖动）" = "Thứ tự tùy chỉnh (nhấn giữ kéo)";
 "自建应用" = "Ứng dụng tự tạo";
 "自建应用 (App)" = "Ứng dụng tự tạo";
 "自建推送中继时填写" = "Điền khi tự dựng chuyển tiếp thông báo đẩy";
@@ -6441,13 +6159,11 @@
 "节点名称" = "Tên nút";
 "节点描述" = "Mô tả nút";
 "节点类型" = "Loại nút";
-"节点自动化" = "Tự động hóa nút";
 "节点说明" = "Mô tả nút";
 "若服务位于 Cloudflare Access 网关后可先完成 OAuth 授权" = "Nếu dịch vụ nằm sau cổng Cloudflare Access, có thể hoàn tất ủy quyền OAuth trước";
 "若服务部署在 Cloudflare Access 后可先完成 OAuth 授权" = "Nếu máy chủ triển khai sau Cloudflare Access, có thể hoàn tất cấp quyền OAuth trước";
 "若服务部署在 Cloudflare Access 网关后，可先完成 OAuth 授权；不影响 MoviePilot 账号令牌。" = "Nếu máy chủ nằm sau cổng Cloudflare Access, hãy hoàn tất ủy quyền OAuth trước; việc này không ảnh hưởng token tài khoản MoviePilot.";
 "若该后缀留有已停用的历史配置，创建分身时自动恢复原配置。" = "Nếu hậu tố này còn cấu hình cũ đã tắt, khi tạo bản sao sẽ tự khôi phục cấu hình gốc.";
-"英国" = "Vương quốc Anh";
 "英文名" = "Tên tiếng Anh";
 "英语" = "Tiếng Anh";
 "范围" = "Phạm vi";
@@ -6545,14 +6261,11 @@
 "解绑并恢复自动匹配" = "Hủy liên kết và khôi phục khớp tự động";
 "解绑恢复自动" = "Hủy liên kết, khôi phục tự động";
 "解绑恢复自动匹配" = "Hủy liên kết và khôi phục tự khớp";
-"解绑账号" = "Hủy liên kết tài khoản";
 "解锁屏幕" = "Mở khóa màn hình";
 "解锁屏幕控制" = "Mở khóa điều khiển màn hình";
 "解锁时间：%@" = "Thời gian mở khóa: %@";
-"解锁条件与贡献记录" = "Điều kiện mở khóa và bản ghi đóng góp";
 "解除 %@ 绑定？" = "Hủy liên kết %@?";
 "解除弹幕绑定失败" = "Hủy liên kết bình luận chạy thất bại";
-"解除本机及配对网页绑定" = "Hủy ghép nối thiết bị này và trang nguồn đã ghép";
 "解除账号绑定？" = "Hủy liên kết tài khoản?";
 "触发" = "Kích hoạt";
 "触发事件名" = "Tên sự kiện kích hoạt";
@@ -6561,11 +6274,9 @@
 "触发定时服务失败，请稍后重试。" = "Kích hoạt dịch vụ hẹn giờ thất bại. Vui lòng thử lại sau.";
 "触发方式" = "Cách kích hoạt";
 "触发订阅搜索失败，请稍后重试" = "Kích hoạt tìm kiếm đăng ký theo dõi thất bại, hãy thử lại sau";
-"触发订阅搜索失败，请稍后重试。" = "Kích hoạt tìm kiếm đăng ký theo dõi thất bại. Hãy thử lại sau.";
 "触发运行失败，请稍后重试。" = "Kích hoạt chạy thất bại. Hãy thử lại sau.";
 "警告" = "Cảnh báo";
 "警告：平台凭据身份待核验，该连接已暂停实际收发。请使用下方「凭据核验与轮换」重新提交有效凭据。" = "Cảnh báo: danh tính thông tin xác thực nền tảng chờ kiểm chứng, kết nối này đã tạm dừng gửi/nhận thực tế. Hãy dùng “Kiểm chứng và thay mới thông tin xác thực” bên dưới để gửi lại thông tin xác thực hợp lệ.";
-"计划中" = "Đang lên kế hoạch";
 "计划任务统计" = "Thống kê tác vụ theo lịch";
 "订阅" = "Đăng ký theo dõi";
 "订阅 #%@" = "Đăng ký #%@";
@@ -6594,7 +6305,6 @@
 "订阅操作失败（HTTP %@）" = "Thao tác đăng ký thất bại (HTTP %@)";
 "订阅操作异常" = "Thao tác đăng ký bất thường";
 "订阅文件" = "File đăng ký theo dõi";
-"订阅文件播放" = "Phát file đăng ký theo dõi";
 "订阅文件详情" = "Chi tiết file đăng ký theo dõi";
 "订阅日历" = "Lịch đăng ký theo dõi";
 "订阅时弹出更多规则编辑框" = "Hiện thêm tùy chọn quy tắc khi tạo đăng ký theo dõi";
@@ -6621,7 +6331,6 @@
 "认定 %@" = "Công nhận %@";
 "认证" = "Xác thực";
 "认证事务标记写入不完整" = "Ghi dấu giao dịch xác thực không đầy đủ";
-"认证会话已结束" = "Phiên xác thực đã kết thúc";
 "认证凭据" = "Thông tin xác thực";
 "认证凭据与 RSS" = "Thông tin xác thực & RSS";
 "认证凭据（可选）" = "Thông tin xác thực (tùy chọn)";
@@ -6631,7 +6340,6 @@
 "认证存储标记无效，请清除应用数据" = "Dấu lưu trữ xác thực không hợp lệ, vui lòng xóa dữ liệu ứng dụng";
 "认证尝试已撤销" = "Lần xác thực đã bị thu hồi";
 "认证恢复日志键无效" = "Khóa nhật ký khôi phục xác thực không hợp lệ";
-"认证接口返回了不支持的数据，请更新实例或检查服务后重试。" = "Giao diện xác thực trả về dữ liệu không được hỗ trợ. Hãy cập nhật máy chủ hoặc kiểm tra máy chủ rồi thử lại.";
 "认证提交状态需重启后恢复" = "Trạng thái gửi xác thực cần khởi động lại để khôi phục";
 "认证方式" = "Phương thức xác thực";
 "认证状态已变化，请重新打开会话。" = "Trạng thái xác thực đã thay đổi, hãy mở lại cuộc trò chuyện.";
@@ -6647,8 +6355,6 @@
 "设备" = "Thiết bị";
 "设备 HDR" = "HDR thiết bị";
 "设备 SMB" = "SMB thiết bị";
-"设备共享安全存储不可用" = "Lưu trữ an toàn chia sẻ thiết bị không khả dụng";
-"设备共享记录无效" = "Bản ghi chia sẻ thiết bị không hợp lệ";
 "设备授权码" = "Mã cấp quyền thiết bị";
 "设备授权码已过期" = "Mã cấp quyền thiết bị đã hết hạn";
 "设备状态" = "Trạng thái thiết bị";
@@ -6660,7 +6366,6 @@
 "设置快照不属于当前任务" = "Ảnh chụp cài đặt không thuộc tác vụ hiện tại";
 "设置所属会话已切换" = "Cuộc trò chuyện của cài đặt đã chuyển";
 "设置格式错误，请重试" = "Định dạng cài đặt sai, vui lòng thử lại";
-"设置概览状态" = "Trạng thái tổng quan cài đặt";
 "设置缺少 value，请重试" = "Cài đặt thiếu value, vui lòng thử lại";
 "访客模式" = "Chế độ khách";
 "访客模式不携带账号或令牌，将仅访问 %@ 公开目录。" = "Chế độ khách không mang tài khoản hoặc token, sẽ chỉ truy cập thư mục công khai %@.";
@@ -6704,7 +6409,6 @@
 "识别模型" = "Mô hình nhận diện";
 "识别规则" = "Quy tắc nhận diện";
 "识别词" = "Từ nhận diện";
-"识别词、屏蔽词与规则" = "Từ nhận diện, từ bị chặn và quy tắc";
 "识别语言" = "Ngôn ngữ nhận diện";
 "识别选项" = "Tùy chọn nhận diện";
 "词表" = "Bảng từ";
@@ -6725,7 +6429,6 @@
 "该成员当前已授权，删除后将立即撤销渠道交互权限，确认永久删除吗？" = "Thành viên này hiện đã được ủy quyền; xóa sẽ lập tức thu hồi quyền tương tác kênh. Xóa vĩnh viễn?";
 "该成员授权状态已变化，已刷新最新列表。" = "Trạng thái ủy quyền của thành viên này đã thay đổi; đã làm mới danh sách mới nhất.";
 "该成员授权状态已在别处更新，请关闭刷新后重试。" = "Ủy quyền của thành viên này đã được cập nhật ở nơi khác. Đóng, làm mới rồi thử lại.";
-"该插件暂未返回数据页内容" = "Plugin này chưa trả nội dung trang dữ liệu";
 "该文件夹" = "Thư mục này";
 "该条目已入库媒体库，可切换至「媒体库文件」查看或播放" = "Mục này đã vào thư viện media, có thể chuyển sang \"File thư viện media\" để xem hoặc phát";
 "该片源暂无法外部播放，已回落 App 内播放" = "Nguồn này tạm không phát bên ngoài được, đã quay về phát trong ứng dụng";
@@ -6738,7 +6441,6 @@
 "详情链接前缀" = "Tiền tố liên kết chi tiết";
 "详情页" = "Trang chi tiết";
 "语言" = "Ngôn ngữ";
-"语言切换后会重新加载当前页面，并与网页共享设置。" = "Sau khi đổi ngôn ngữ sẽ tải lại trang hiện tại và chia sẻ cài đặt với trang nguồn.";
 "语音上传失败，请稍后重试" = "Tải giọng nói lên thất bại, vui lòng thử lại sau";
 "语音上传失败，请稍后重试。" = "Tải giọng nói lên thất bại, vui lòng thử lại sau.";
 "语音合成提供方" = "Nhà cung cấp tổng hợp giọng nói";
@@ -6777,7 +6479,6 @@
 "请在 App 中刷新小组件资料" = "Hãy làm mới hồ sơ widget trong ứng dụng";
 "请在 App 中重新启用" = "Hãy bật lại trong ứng dụng";
 "请在 MoviePilot「设定 → 通知」中添加、启用并保存 AppPush 渠道；若已启用，请更新后端后重试。" = "Hãy thêm, bật và lưu kênh AppPush trong MoviePilot “Cài đặt → Thông báo”; nếu đã bật, hãy cập nhật máy chủ rồi thử lại.";
-"请在对应服务登录后，重新启用小组件资料。" = "Hãy đăng nhập máy chủ tương ứng rồi bật lại hồ sơ widget.";
 "请在本人渠道私聊中发送：绑定账号 " = "Vui lòng gửi trong trò chuyện riêng của kênh của bạn: 绑定账号 ";
 "请在系统设置中允许 MoviePilot 发送通知" = "Hãy cho phép MoviePilot gửi thông báo trong cài đặt hệ thống";
 "请在系统设置中允许安装应用；返回后继续。" = "Hãy cho phép cài đặt ứng dụng trong cài đặt hệ thống; quay lại để tiếp tục.";
@@ -6803,7 +6504,6 @@
 "请提供 url、storage+path 或 itemId 媒体参数" = "Hãy cung cấp tham số media url, storage+path hoặc itemId";
 "请更新 MoviePilot 并刷新小组件" = "Hãy cập nhật MoviePilot và làm mới widget";
 "请更新 MoviePilot 服务并启用 AppPush 渠道" = "Hãy cập nhật dịch vụ MoviePilot và bật kênh AppPush";
-"请更新兼容前端后，在通知中心查看这条消息。" = "Hãy cập nhật giao diện web tương thích rồi xem tin nhắn này trong trung tâm thông báo.";
 "请更新实例的前端资源后，再使用 App 通行密钥登录。" = "Hãy cập nhật giao diện web của máy chủ rồi dùng passkey trong ứng dụng để đăng nhập.";
 "请检查主机、端口、共享名和目录。" = "Hãy kiểm tra máy chủ lưu trữ, cổng, tên thư mục chia sẻ và thư mục.";
 "请检查当前账号是否具备管理员权限，或点击下方重新拉取。" = "Vui lòng kiểm tra tài khoản hiện tại có quyền quản trị viên hay không, hoặc chạm bên dưới để lấy lại.";
@@ -6814,7 +6514,6 @@
 "请检查此项的值" = "Hãy kiểm tra giá trị của mục này";
 "请检查用户名、密码和 API Key。" = "Hãy kiểm tra tên đăng nhập, mật khẩu và API Key.";
 "请检查站点设置" = "Hãy kiểm tra cài đặt trang nguồn";
-"请检查网络后，在原页面重新选择下载。" = "Hãy kiểm tra mạng rồi chọn lại nội dung tải ở trang gốc.";
 "请检查网络连接或点击重试" = "Kiểm tra kết nối mạng hoặc nhấn Thử lại";
 "请检查网络连接或稍后重试。" = "Vui lòng kiểm tra kết nối mạng hoặc thử lại sau.";
 "请求与下载选项" = "Tùy chọn yêu cầu & tải xuống";
@@ -6837,11 +6536,9 @@
 "请点击下方按钮打开 115 授权页面完成登录" = "Hãy chạm nút bên dưới mở trang ủy quyền 115 hoàn tất đăng nhập";
 "请确认" = "Vui lòng xác nhận";
 "请确认媒体服务器在线并检查连接设置。" = "Hãy chắc chắn máy chủ media đang trực tuyến và kiểm tra cài đặt kết nối.";
-"请确认影片仍在媒体库中，并检查 MoviePilot 与网盘连接。" = "Hãy xác nhận phim vẫn còn trong thư viện media và kiểm tra kết nối MoviePilot với ổ đĩa đám mây.";
 "请确认是否继续此操作？" = "Hãy xác nhận có tiếp tục thao tác này không?";
 "请稍候" = "Vui lòng chờ";
 "请稍后重试。" = "Vui lòng thử lại sau.";
-"请等待页面登录并完成加载。" = "Hãy chờ trang đăng nhập và tải xong.";
 "请管理员在此确认当前地址，启用本实例的原生通行密钥。" = "Nhờ quản trị viên xác nhận địa chỉ hiện tại ở đây để bật passkey hệ thống cho máy chủ này.";
 "请粘贴您的 Plex 访问令牌（X-Plex-Token）" = "Hãy dán token truy cập Plex của bạn (X-Plex-Token)";
 "请联系实例管理员调整账号权限。" = "Hãy liên hệ quản trị viên instance để điều chỉnh quyền tài khoản.";
@@ -6854,13 +6551,10 @@
 "请至少选择一个共享，或手动填写共享名" = "Hãy chọn ít nhất một thư mục chia sẻ, hoặc tự điền tên thư mục chia sẻ";
 "请至少选择一项成员能力范围" = "Hãy chọn ít nhất một phạm vi khả năng thành viên";
 "请至少选择一项授权能力范围" = "Hãy chọn ít nhất một phạm vi khả năng ủy quyền";
-"请调整作者、标签或仓库；搜索关键词会继续叠加筛选。" = "Điều chỉnh bộ lọc tác giả, nhãn hoặc kho; từ khóa tìm kiếm vẫn áp dụng chồng lên.";
 "请输入" = "Hãy nhập";
-"请输入 1 至 80 个有效字符作为名称。" = "Nhập 1 đến 80 ký tự hợp lệ làm tên.";
 "请输入 1–8760 的整数小时" = "Nhập số giờ nguyên từ 1–8760";
 "请输入 6 位动态验证码 (OTP)" = "Hãy nhập mã động 6 chữ số (OTP)";
 "请输入 6 位数字动态验证码" = "Hãy nhập mã động 6 chữ số";
-"请输入 HTTPS 服务地址，并与实例的 AppPush 消息中心保持一致。" = "Hãy nhập địa chỉ máy chủ HTTPS và giữ nhất quán với trung tâm tin nhắn AppPush của máy chủ.";
 "请输入主机、有效端口和共享名称。" = "Hãy nhập máy chủ lưu trữ, cổng hợp lệ và tên thư mục chia sẻ.";
 "请输入包含 http:// 或 https:// 的完整服务地址。" = "Hãy nhập địa chỉ máy chủ đầy đủ gồm http:// hoặc https://.";
 "请输入当前账号密码" = "Nhập mật khẩu tài khoản hiện tại";
@@ -6871,12 +6565,8 @@
 "请输入有效的 HTTP 或 SOCKS5 主机及端口，不含账号、密码、路径或参数" = "Hãy nhập máy chủ lưu trữ và cổng HTTP hoặc SOCKS5 hợp lệ, không gồm tài khoản, mật khẩu, đường dẫn hoặc tham số";
 "请输入有效的本地时间，如 2026-12-31 23:59；夏令时跳变中不存在或重复的时间请换一个时间。" = "Hãy nhập thời gian cục bộ hợp lệ, ví dụ 2026-12-31 23:59; thời gian không tồn tại hoặc lặp lại khi chuyển giờ mùa hè hãy đổi thời gian khác.";
 "请输入有限数字" = "Hãy nhập số hữu hạn";
-"请输入服务根地址，不要包含查询参数或 # 后的页面路径。" = "Hãy nhập địa chỉ gốc máy chủ, không gồm tham số truy vấn hoặc đường dẫn trang sau #.";
 "请输入用户名和密码" = "Hãy nhập tên đăng nhập và mật khẩu";
-"请输入用户名和密码。" = "Hãy nhập tên đăng nhập và mật khẩu.";
-"请输入身份验证器中的 6 位验证码。" = "Hãy nhập mã xác thực 6 số trong ứng dụng xác thực.";
 "请输入身份验证器验证码。" = "Hãy nhập mã xác thực của ứng dụng xác thực.";
-"请输入较短的显示名称，并移除特殊控制字符。" = "Hãy nhập tên hiển thị ngắn hơn và loại bỏ ký tự điều khiển đặc biệt.";
 "请输入验证器当前显示的 6 位验证码，即将过期时请等待刷新。" = "Hãy nhập mã xác thực 6 số ứng dụng xác thực đang hiển thị; nếu sắp hết hạn hãy chờ mã mới.";
 "请选择" = "Vui lòng chọn";
 "请选择单个站点后即可浏览站点资源" = "Hãy chọn một trang nguồn để duyệt tài nguyên của trang đó";
@@ -6884,7 +6574,6 @@
 "请选择范围内的值，至少选择一项。" = "Hãy chọn giá trị trong phạm vi, chọn ít nhất một mục.";
 "请选择账号" = "Chọn tài khoản";
 "请选择通知实例并填写平台发送者 ID" = "Hãy chọn phiên thông báo và điền ID người gửi nền tảng";
-"请重新加载页面后再试。" = "Hãy tải lại trang rồi thử lại.";
 "请重新读取用户资料" = "Vui lòng đọc lại hồ sơ người dùng";
 "请重新连接服务后使用智能助手。" = "Hãy kết nối lại máy chủ rồi dùng trợ lý AI.";
 "读取 %@ 配置失败" = "Đọc cấu hình %@ thất bại";
@@ -6912,7 +6601,6 @@
 "读取媒体服务器失败，请重试" = "Đọc máy chủ media thất bại, hãy thử lại";
 "读取存储列表失败" = "Đọc danh sách lưu trữ thất bại";
 "读取完整工作流" = "Đọc quy trình tự động đầy đủ";
-"读取小组件授权状态失败，请确认后端已支持小组件接口。" = "Đọc trạng thái ủy quyền widget thất bại. Hãy chắc chắn máy chủ hỗ trợ API widget.";
 "读取并发送站点消息" = "Đọc và gửi tin nhắn trang nguồn";
 "读取弹幕服务配置失败" = "Đọc cấu hình dịch vụ bình luận chạy thất bại";
 "读取所选文件失败" = "Đọc file đã chọn thất bại";
@@ -6971,9 +6659,6 @@
 "负责任地报告安全漏洞或加固认证、网络与沙盒边界。" = "Báo cáo lỗ hổng bảo mật một cách có trách nhiệm hoặc tăng cường ranh giới xác thực, mạng và hộp cát.";
 "账号 ID：%@" = "ID tài khoản: %@";
 "账号 Identity" = "Identity tài khoản";
-"账号与服务" = "Tài khoản và máy chủ";
-"账号与绑定" = "Tài khoản và liên kết";
-"账号信息仅发送到当前服务。记住的账号密码仅保存在本机，验证码不会保存。" = "Thông tin tài khoản chỉ được gửi tới máy chủ hiện tại. Tài khoản và mật khẩu đã ghi nhớ chỉ lưu trên thiết bị này; mã xác thực không được lưu.";
 "账号凭据" = "Thông tin xác thực tài khoản";
 "账号密码" = "Tên đăng nhập và mật khẩu";
 "账号密码仅提交给 MoviePilot 后台向 %@ 一次性换取加密个人令牌，不会在设备或服务端保留明文密码。" = "Tên đăng nhập mật khẩu chỉ gửi cho hậu trường MoviePilot đổi một lần lấy token cá nhân mã hóa từ %@, không giữ mật khẩu rõ trên thiết bị hoặc máy chủ.";
@@ -6990,7 +6675,6 @@
 "质量版本" = "Phiên bản chất lượng";
 "资源" = "Torrent";
 "资源下载" = "Tải torrent";
-"资源与媒体流转" = "Tài nguyên và luồng media";
 "资源共建者" = "Người đóng góp tài nguyên";
 "资源搜索" = "Tìm kiếm torrent";
 "资源搜索响应格式错误" = "Định dạng phản hồi tìm tài nguyên sai";
@@ -7059,7 +6743,6 @@
 "轮换实例凭据响应格式无效" = "Định dạng phản hồi thay mới thông tin xác thực instance không hợp lệ";
 "轮换实例凭据失败" = "Luân chuyển thông tin xác thực phiên thất bại";
 "轮换实例凭据失败（HTTP %@）" = "Thay mới thông tin xác thực instance thất bại (HTTP %@)";
-"轮换并续期只读凭据" = "Xoay vòng và gia hạn thông tin xác thực chỉ đọc";
 "轮换连接凭据失败" = "Luân chuyển thông tin xác thực kết nối thất bại";
 "轮换间隔" = "Khoảng luân phiên";
 "轮次归属无效" = "Quyền sở hữu lượt không hợp lệ";
@@ -7138,7 +6821,6 @@
 "过滤规则" = "Quy tắc lọc";
 "过滤规则测试" = "Kiểm tra quy tắc lọc";
 "过滤规则测试请求失败，请检查规则组与服务连接状态" = "Yêu cầu kiểm tra quy tắc lọc thất bại, hãy kiểm tra nhóm quy tắc và trạng thái kết nối dịch vụ";
-"过滤规则（可选）" = "Quy tắc lọc (tùy chọn)";
 "过热" = "Quá nóng";
 "运行" = "Chạy";
 "运行中" = "Đang chạy";
@@ -7149,19 +6831,15 @@
 "近 %@ 天共 %@ 项" = "%@ ngày qua tổng %@ mục";
 "近期入库" = "Mới vào thư viện gần đây";
 "近期共 %@ 集待播/更新" = "Gần đây tổng %@ tập chờ phát/cập nhật";
-"近期剧集播出排期" = "Lịch phát sóng tập phim sắp tới";
 "近期新发" = "Phát hành gần đây";
 "近期暂无整理入库记录" = "Gần đây chưa có bản ghi sắp xếp vào thư viện";
 "近期热门" = "Thịnh hành gần đây";
 "返回" = "Quay lại";
 "返回上一级" = "Quay lại cấp trên";
-"返回上一级菜单" = "Quay lại menu cấp trên";
 "返回上一页" = "Quay lại trang trước";
 "返回上级目录" = "Quay lại thư mục cấp trên";
 "返回专辑封面" = "Quay lại bìa album";
-"返回中的当前页面" = "Trang hiện tại đang quay lại";
 "返回作品列表" = "Quay lại danh sách tác phẩm";
-"返回全屏" = "Quay lại toàn màn hình";
 "返回剧集" = "Quay lại tập phim";
 "返回字幕列表" = "Quay lại danh sách phụ đề";
 "返回封面视图" = "Quay lại chế độ xem bìa";
@@ -7201,7 +6879,6 @@
 "连接失败" = "Kết nối thất bại";
 "连接失败或超时" = "Kết nối thất bại hoặc hết thời gian chờ";
 "连接失败（HTTP %@）" = "Kết nối thất bại (HTTP %@)";
-"连接已保存的服务" = "Kết nối máy chủ đã lưu";
 "连接已发生变化，请重新打开。" = "Kết nối đã thay đổi. Vui lòng mở lại.";
 "连接已变化，请返回后重试" = "Kết nối đã thay đổi, hãy quay lại rồi thử lại";
 "连接已变化，请重新打开" = "Kết nối đã thay đổi, hãy mở lại";
@@ -7223,7 +6900,6 @@
 "连接表单为空" = "Biểu mẫu kết nối trống";
 "连接超时或不可达" = "Kết nối quá thời gian hoặc không tới được";
 "连接超时，请检查网络及服务状态后重试。" = "Kết nối hết thời gian chờ. Hãy kiểm tra mạng và trạng thái máy chủ rồi thử lại.";
-"连接超时，请选择当前网络可用的服务地址，或稍后重试。" = "Kết nối hết thời gian chờ. Hãy chọn địa chỉ máy chủ mạng hiện tại dùng được, hoặc thử lại sau.";
 "连接超时，请重试或更改地址。" = "Kết nối hết thời gian chờ. Hãy thử lại hoặc đổi địa chỉ.";
 "连接身份已变化" = "Danh tính kết nối đã thay đổi";
 "连接身份已变化，请核对后重试" = "Danh tính kết nối đã thay đổi, hãy kiểm tra rồi thử lại";
@@ -7233,12 +6909,9 @@
 "连接配置已被修改，请刷新后重试" = "Cấu hình kết nối đã bị sửa, vui lòng làm mới rồi thử lại";
 "连线" = "Đường nối";
 "连线管理" = "Quản lý đường nối";
-"连载中" = "Đang phát sóng";
 "连通正常" = "Kết nối tốt";
 "连通正常 · %@" = "Kết nối tốt · %@";
 "连通正常 · %@ ms" = "Kết nối bình thường · %@ ms";
-"追剧与社区" = "Theo dõi phim và cộng đồng";
-"追剧排期" = "Lịch phát sóng phim đang theo dõi";
 "追剧日历" = "Lịch theo dõi phim";
 "追剧日历 · %@年%@月" = "Lịch theo dõi phim · %@-%@";
 "追剧日历 · %@月" = "Lịch theo dõi phim · Tháng %@";
@@ -7337,7 +7010,6 @@
 "选集" = "Chọn tập";
 "选集播放" = "Chọn tập phát";
 "选项" = "Tùy chọn";
-"选项来自完整插件市场快照，刷新后会自动同步。" = "Lựa chọn lấy từ ảnh chụp toàn bộ chợ plugin và tự đồng bộ sau khi làm mới.";
 "透明标志" = "Logo trong suốt";
 "透明艺术图" = "Ảnh nghệ thuật trong suốt";
 "逐项执行结果" = "Kết quả thực thi từng mục";
@@ -7348,9 +7020,7 @@
 "通知" = "Thông báo";
 "通知 ID 必须是非空文本" = "ID thông báo phải là văn bản không trống";
 "通知与个性化" = "Thông báo và cá nhân hóa";
-"通知与智能" = "Thông báo và AI";
 "通知中心" = "Trung tâm thông báo";
-"通知令牌尚未绑定，请检查后台渠道并重新开启。" = "Token thông báo chưa được ghép nối. Hãy kiểm tra kênh phía máy chủ rồi bật lại.";
 "通知关闭" = "Tắt thông báo";
 "通知内容必须是字符串" = "Nội dung thông báo phải là chuỗi";
 "通知包含不支持的参数" = "Thông báo chứa tham số không được hỗ trợ";
@@ -7363,9 +7033,6 @@
 "通知开 · %@ 条规则" = "Thông báo bật · %@ quy tắc";
 "通知开 · %@ 类" = "Thông báo bật · %@ loại";
 "通知服务中心" = "Máy chủ thông báo";
-"通知服务中心与实例 AppPush 配置不一致，请先统一服务地址后重新生成绑定码。" = "Máy chủ thông báo không nhất quán với cấu hình AppPush của máy chủ. Hãy thống nhất địa chỉ dịch vụ trước rồi tạo lại mã ghép nối.";
-"通知服务中心已更新，请重新生成绑定码。" = "Máy chủ thông báo đã cập nhật. Hãy tạo lại mã ghép nối.";
-"通知服务响应无效。" = "Phản hồi dịch vụ thông báo không hợp lệ.";
 "通知服务未返回账号身份，请更新 MoviePilot 后端后重试。" = "Dịch vụ thông báo không trả về danh tính tài khoản. Hãy cập nhật máy chủ MoviePilot rồi thử lại.";
 "通知权限" = "Quyền thông báo";
 "通知标识不能为空" = "Mã định danh thông báo không được để trống";
@@ -7399,7 +7066,6 @@
 "通过 Apple APNs 接收推送通知。开启时会自动申请系统权限，并将本机 APNs 设备令牌注册到后端 AppPush 渠道。" = "Nhận thông báo đẩy qua Apple APNs. Khi bật, ứng dụng sẽ tự động xin quyền hệ thống và đăng ký token thiết bị APNs của máy này vào kênh AppPush phía máy chủ.";
 "通过 Cloudflare Access 认证" = "Xác thực qua Cloudflare Access";
 "通过鸿蒙无线投屏（Cast+）或播控中心流转，可将音视频输出至智慧屏、电视或无线音箱。" = "Qua chiếu không dây HarmonyOS (Cast+) hoặc trung tâm điều khiển phát, có thể đưa âm thanh/hình ảnh ra màn hình thông minh, TV hoặc loa không dây.";
-"逛逛订阅广场" = "Xem cộng đồng đăng ký theo dõi";
 "速度与做种" = "Tốc độ và seed";
 "遇到异常片源花屏或黑屏时可切换强制软件解码，自动模式下将优先交由 MPV 软解。" = "Khi nguồn phim bất thường bị vỡ hình hoặc đen màn hình, có thể chuyển sang ép giải mã phần mềm; ở chế độ tự động sẽ ưu tiên giao cho MPV giải mã phần mềm.";
 "避免重复整理已经成功入库的文件" = "Tránh sắp xếp lại file đã vào thư viện thành công";
@@ -7415,7 +7081,6 @@
 "部分设置尚未成功读取，仅可保存已读取并修改的字段" = "Một số cài đặt chưa đọc được; chỉ lưu được các trường đã đọc và đã sửa";
 "部分设置未保存；成功项已保留，仅重试未成功的修改" = "Một phần cài đặt chưa lưu; mục thành công đã giữ, chỉ thử lại thay đổi chưa thành công";
 "部分配置含自定义组件，可使用兼容弹窗完整编辑保存。" = "Một số cấu hình chứa thành phần tùy chỉnh; có thể dùng cửa sổ bật lên tương thích để chỉnh sửa và lưu đầy đủ.";
-"部分配置暂不支持原生编辑，保存已停用。" = "Một số cấu hình tạm thời không hỗ trợ sửa gốc; lưu đã bị tắt.";
 "部分配置未生效" = "Một phần cấu hình chưa có hiệu lực";
 "部在追" = "phim đang theo dõi";
 "配套前端" = "Frontend đi kèm";
@@ -7437,13 +7102,11 @@
 "配置文件路径" = "Đường dẫn file cấu hình";
 "配置格式暂时无效，请检查数字或多选内容；草稿仍保留。" = "Định dạng cấu hình tạm thời không hợp lệ. Hãy kiểm tra số hoặc nội dung chọn nhiều; bản nháp vẫn được giữ.";
 "配置正在保存" = "Đang lưu cấu hình";
-"配置正在保存，请稍候。" = "Cấu hình đang lưu, vui lòng đợi.";
 "配置示例：" = "Ví dụ cấu hình:";
 "配置类型不正确" = "Loại cấu hình không đúng";
 "配置编码或保存失败，草稿已保留，请检查输入后重试。" = "Mã hóa hoặc lưu cấu hình thất bại, bản nháp đã được giữ, hãy kiểm tra đầu vào và thử lại.";
 "配置路径" = "Đường dẫn cấu hình";
 "采样率" = "Tần số lấy mẫu";
-"释放联邦分片缓存" = "Giải phóng bộ nhớ đệm phân mảnh liên kết plugin";
 "重启并安装" = "Khởi động lại và cài đặt";
 "重启期间服务会短暂中断，完成后自动恢复新版本。" = "Máy chủ tạm dừng ngắn khi khởi động lại, sau đó tự trở lại với phiên bản mới.";
 "重命名" = "Đổi tên";
@@ -7478,7 +7141,6 @@
 "重新订阅中…" = "Đang đăng ký theo dõi lại…";
 "重新订阅失败（HTTP %@）" = "Đăng ký lại thất bại (HTTP %@)";
 "重新订阅失败，请稍后重试" = "Đăng ký lại thất bại, vui lòng thử lại sau";
-"重新订阅失败，请稍后重试。" = "Đăng ký theo dõi lại thất bại. Hãy thử lại sau.";
 "重新识别" = "Nhận diện lại";
 "重新读取" = "Đọc lại";
 "重新读取会丢弃当前未保存的节点和连线修改。" = "Đọc lại sẽ loại bỏ các sửa đổi nút và đường nối chưa lưu hiện tại.";
@@ -7509,7 +7171,6 @@
 "重置插件" = "Đặt lại plugin";
 "重置插件失败" = "Đặt lại plugin thất bại";
 "重置插件失败，请稍后重试。" = "Đặt lại plugin thất bại, hãy thử lại sau.";
-"重置插件数据" = "Đặt lại dữ liệu plugin";
 "重置状态" = "Đặt lại trạng thái";
 "重置画布视角" = "Đặt lại góc nhìn khung vẽ";
 "重置站点" = "Đặt lại trang nguồn";
@@ -7523,7 +7184,6 @@
 "重试" = "Thử lại";
 "重试下载" = "Thử tải lại";
 "重试分类预览" = "Thử lại xem trước phân loại";
-"重试加载插件卡片" = "Thử lại tải thẻ plugin";
 "重试加载来源" = "Thử tải lại nguồn";
 "重试执行分类" = "Thử lại thực thi phân loại";
 "重试搜索" = "Tìm kiếm lại";
@@ -7559,16 +7219,13 @@
 "锁屏或退后台时以常驻通知持续同步消息，尽力维持后台 30 秒轮询，仍受系统限制" = "Khi khóa màn hình hoặc chuyển xuống nền, dùng thông báo thường trực để liên tục đồng bộ tin nhắn, cố duy trì thăm dò nền 30 giây, vẫn chịu giới hạn hệ thống";
 "键清单已截断，当前仅显示 %@ 项；以上统计为服务端返回的总计。" = "Danh sách khóa đã cắt ngắn, hiện chỉ hiển thị %@ mục; thống kê trên là tổng máy chủ trả về.";
 "长宽比" = "Tỷ lệ khung hình";
-"长按主屏幕空白处，选择“编辑”→“添加小组件”，搜索 MoviePilot。锁屏可在自定中添加；向右滑到今天视图，也可添加。编辑小组件可选择服务和内容。" = "Nhấn giữ chỗ trống trên màn hình chính, chọn “Sửa” → “Thêm widget”, tìm MoviePilot. Màn hình khóa có thể thêm trong tùy chỉnh; vuốt phải tới chế độ xem Hôm nay cũng có thể thêm. Sửa widget để chọn máy chủ và nội dung.";
 "长按主屏幕，添加 MoviePilot 小组件即可使用，无需读取服务器配置。" = "Nhấn giữ Màn hình chính rồi thêm widget MoviePilot. Không cần đọc cấu hình máy chủ.";
-"长按可查看操作" = "Nhấn giữ để xem thao tác";
 "长按编辑小组件，选择要固定的已启用插件卡片" = "Nhấn giữ để sửa tiện ích, chọn thẻ plugin đã bật để ghim";
 "长期参与代码评审、版本发布与仓库治理的核心维护成员。" = "Thành viên bảo trì cốt lõi lâu dài tham gia đánh giá mã, phát hành phiên bản và quản trị kho.";
 "间隔" = "Khoảng cách";
 "间隔（小时）" = "Khoảng cách (giờ)";
 "队列中" = "Trong hàng đợi";
 "队列中后续曲目暂未在媒体服务器中找到音频流" = "Các bài tiếp theo trong hàng đợi tạm thời chưa tìm thấy luồng âm thanh trên máy chủ media";
-"队列监控与限速控制" = "Theo dõi hàng đợi và điều khiển giới hạn tốc độ";
 "阿里" = "Aliyun";
 "阿里云盘" = "Ổ đĩa đám mây Alibaba";
 "阿里云盘「%@」授权成功。" = "Ủy quyền Aliyun Drive \"%@\" thành công.";
@@ -7617,7 +7274,6 @@
 "集数偏移" = "Độ lệch số tập";
 "集数范围" = "Phạm vi tập";
 "集数进度" = "Tiến độ tập";
-"需在 iOS 17+ 且开启 App Group 共享容器的构建中使用桌面小组件。" = "Cần dùng widget màn hình chính trong bản dựng iOS 17+ có bật vùng chứa chia sẻ App Group.";
 "需在服务端启用 AppPush 渠道。" = "Cần bật kênh AppPush ở phía máy chủ.";
 "需授予系统通知权限以在手机通知栏接收消息" = "Cần cấp quyền thông báo hệ thống để nhận tin nhắn trên thanh thông báo điện thoại";
 "需要对象" = "Cần đối tượng";
@@ -7661,7 +7317,6 @@
 "音乐订阅" = "Đăng ký theo dõi nhạc";
 "音乐订阅站点" = "Trang nguồn đăng ký theo dõi nhạc";
 "音乐记录" = "Ghi nhận nghe nhạc";
-"音乐资源" = "Torrent nhạc";
 "音乐返回保留迷你播控条" = "Quay lại từ nhạc giữ thanh điều khiển mini";
 "音乐连播" = "Phát nhạc liên tục";
 "音乐音质与洗版" = "Âm nhạc và nâng cấp chất lượng";
@@ -7692,14 +7347,8 @@
 "音频编码" = "Mã hóa âm thanh";
 "音频输入" = "Đầu vào âm thanh";
 "音频输出" = "Đầu ra âm thanh";
-"页面仍在加载，正在等待连接和页面资源就绪。" = "Trang vẫn đang tải, đang chờ kết nối và tài nguyên trang sẵn sàng.";
 "页面会话已失效，请重新打开插件" = "Phiên trang đã hết hạn, hãy mở lại plugin";
-"页面准备完成后会自动进入，也可以立即重试或切换服务地址。" = "Sau khi trang chuẩn bị xong sẽ tự vào; cũng có thể thử lại ngay hoặc chuyển địa chỉ máy chủ.";
-"页面尚未恢复绘制，请重新打开。未确认的操作不会自动重试。" = "Trang chưa khôi phục hiển thị xong. Hãy mở lại. Thao tác chưa xác nhận sẽ không tự thử lại.";
-"页面暂时无法恢复，请检查连接后重新打开。未确认的操作不会自动重试。" = "Trang tạm thời không khôi phục được. Hãy kiểm tra kết nối rồi mở lại. Thao tác chưa xác nhận sẽ không tự thử lại.";
 "页面状态" = "Trạng thái trang";
-"页面资源或 App 导航未能就绪。请检查网络，并确认实例前端已更新后重试。" = "Tài nguyên trang hoặc điều hướng ứng dụng chưa sẵn sàng. Hãy kiểm tra mạng và xác nhận giao diện web máy chủ đã cập nhật rồi thử lại.";
-"页面资源未能完成加载，请检查连接后重试。" = "Tài nguyên trang không tải xong. Hãy kiểm tra kết nối rồi thử lại.";
 "顶部" = "Phía trên";
 "顶部光感微光" = "Ánh sáng dịu phía trên";
 "顶部弹幕" = "Bình luận chạy cố định ở trên";
@@ -7740,14 +7389,11 @@
 "验证 SSL 证书" = "Xác minh chứng chỉ SSL";
 "验证中" = "Đang xác thực";
 "验证你的身份以继续插件操作" = "Xác minh danh tính để tiếp tục thao tác plugin";
-"验证并绑定" = "Xác thực và liên kết";
 "验证设备身份以继续插件操作" = "Xác minh danh tính thiết bị để tiếp tục thao tác plugin";
 "验证身份以继续插件操作" = "Xác minh danh tính để tiếp tục thao tác plugin";
 "高亮时长" = "Thời gian làm nổi bật";
 "高分" = "Điểm cao";
 "高清影院 B" = "Rạp HD B";
-"高级操作 · 展开" = "Thao tác nâng cao · Mở rộng";
-"高级操作 · 收起" = "Thao tác nâng cao · Thu gọn";
 "高级系统设置" = "Cài đặt hệ thống nâng cao";
 "高级编辑" = "Chỉnh sửa nâng cao";
 "高级设置" = "Cài đặt nâng cao";
@@ -7770,10 +7416,7 @@
 "默认下载器" = "Trình tải xuống mặc định";
 "默认不限制（秒）" = "Mặc định không giới hạn (giây)";
 "默认优先级" = "Độ ưu tiên mặc định";
-"默认使用 https://movie-pilot.org。更换服务中心时，实例的 AppPush 渠道也须使用相同地址。" = "Mặc định dùng https://movie-pilot.org. Khi đổi trung tâm máy chủ, kênh AppPush của máy chủ cũng phải dùng cùng địa chỉ.";
-"默认使用本地预热运行时，原生背景融合、秒开且无需前端端口；若个别插件不兼容可开启此项回退完整网页前端。" = "Mặc định dùng môi trường chạy cục bộ đã làm ấm trước, hòa trộn nền gốc, mở ngay và không cần cổng giao diện web; nếu một số plugin không tương thích có thể bật mục này để quay về giao diện web đầy đủ.";
 "默认使用片名" = "Mặc định dùng tên phim";
-"默认图标" = "Biểu tượng mặc định";
 "默认头像" = "Ảnh đại diện mặc định";
 "默认字体" = "Phông chữ mặc định";
 "默认字幕" = "Phụ đề mặc định";
