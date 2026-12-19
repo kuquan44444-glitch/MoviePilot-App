@@ -257,9 +257,30 @@ private struct NativeDiscoverScrollClipping: ViewModifier {
   }
 }
 
+/// 滚动偏移独立模型：仅背景/柔焦子视图观察，滚动时不重算整页发现内容。
+@MainActor
+final class NativeDiscoverScrollModel: ObservableObject {
+  @Published private(set) var offset: CGFloat = 0
+  func update(_ value: CGFloat) {
+    if abs(offset - value) >= 12 { offset = value }
+  }
+}
+
+/// 仅背景层观察滚动模型，隔离整页重算。
+private struct NativeDiscoverScrollLayer<Content: View>: View {
+  @ObservedObject var model: NativeDiscoverScrollModel
+  let heroHeight: CGFloat
+  @ViewBuilder let content: (CGFloat, CGFloat) -> Content
+  var body: some View {
+    let progress = min(max(-model.offset / max(heroHeight * 0.62, 1), 0), 1)
+    let eased = progress * progress * (3 - 2 * progress)
+    content(progress, eased)
+  }
+}
+
 /// 优先从系统滚动几何取得偏移，避免标签容器中的偏好传播让背景停在首屏。
 private struct NativeDiscoverScrollObservation: ViewModifier {
-  @Binding var offset: CGFloat
+  let model: NativeDiscoverScrollModel
 
   /// 以 2pt 步进量化偏移，减少滚动期间的状态更新与整页重算；旧系统继续使用命名坐标空间。
   @ViewBuilder
@@ -271,12 +292,12 @@ private struct NativeDiscoverScrollObservation: ViewModifier {
         let clamped = max(min(raw, 240), -720)
         return (clamped / 12).rounded() * 12
       } action: { _, value in
-        if abs(offset - value) >= 12 { offset = value }
+        model.update(value)
       }
     } else {
       content.onPreferenceChange(NativeDiscoverScrollOffsetKey.self) { raw in
         let clamped = (max(min(raw, 240), -720) / 12).rounded() * 12
-        if abs(offset - clamped) >= 12 { offset = clamped }
+        model.update(clamped)
       }
     }
   }
@@ -415,7 +436,7 @@ struct NativeDiscoverPage: View {
   @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
   @Environment(\.colorScheme) private var colorScheme
   @ObservedObject private var appearance = NativeAppearanceStore.shared
-  @State private var scrollOffset: CGFloat = 0
+  @StateObject private var scrollModel = NativeDiscoverScrollModel()
   @State private var selectedFeatureIndex = 0
   @State private var containerWidth: CGFloat = 0
   @State private var heroPager = NativeDiscoverHeroPager()
@@ -484,8 +505,6 @@ struct NativeDiscoverPage: View {
         height: viewport.size.height,
         isAccessibilitySize: dynamicTypeSize.isAccessibilitySize
       )
-      let progress = transitionProgress(height: heroHeight)
-      let eased = smoothstep(progress)
       let populatedRails = content.rails.filter { !$0.items.isEmpty }
       let hasLibrary = !content.providers.isEmpty || !content.categories.isEmpty
       let hasContent =
@@ -493,6 +512,8 @@ struct NativeDiscoverPage: View {
         || !content.continueWatching.isEmpty || hasLibrary
       let carouselOriginX = viewport.frame(in: .global).minX
       ZStack(alignment: .top) {
+        NativeDiscoverScrollLayer(model: scrollModel, heroHeight: heroHeight) { progress, eased in
+          ZStack(alignment: .top) {
         ambientSurface(progress: eased).ignoresSafeArea()
         if !content.featuredItems.isEmpty {
           if hasHorizontalInset {
@@ -527,6 +548,8 @@ struct NativeDiscoverPage: View {
           } else {
             NativeHeroBackdropSkeletonView(width: viewportWidth, height: heroHeight * 1.08)
               .ignoresSafeArea(edges: .top)
+          }
+        }
           }
         }
         ScrollView {
@@ -596,14 +619,16 @@ struct NativeDiscoverPage: View {
         .scrollIndicators(.hidden)
         .refreshable { await onRefresh?() }
         .modifier(NativeDiscoverScrollClipping())
-        .modifier(NativeSoftTopScrollEdge(isActive: eased > 0.01))
+        .modifier(NativeSoftTopScrollEdge(isActive: true))
         .ignoresSafeArea(edges: .top)
-        .modifier(NativeDiscoverScrollObservation(offset: $scrollOffset))
-        if eased > 0.005 {
-          topSafeAreaVeil(
-            progress: eased,
-            height: viewport.safeAreaInsets.top > 0 ? viewport.safeAreaInsets.top + 42 : 44
-          )
+        .modifier(NativeDiscoverScrollObservation(model: scrollModel))
+        NativeDiscoverScrollLayer(model: scrollModel, heroHeight: heroHeight) { _, eased in
+          if eased > 0.005 {
+            topSafeAreaVeil(
+              progress: eased,
+              height: viewport.safeAreaInsets.top > 0 ? viewport.safeAreaInsets.top + 42 : 44
+            )
+          }
         }
       }
     }
@@ -705,7 +730,7 @@ struct NativeDiscoverPage: View {
 
   /// 以主视觉退场距离计算连续进度，向下回滚时自然恢复首屏背景。
   private func transitionProgress(height: CGFloat) -> CGFloat {
-    min(max(-scrollOffset / max(height * 0.62, 1), 0), 1)
+    min(max(-scrollModel.offset / max(height * 0.62, 1), 0), 1)
   }
 
   /// 主视觉固定于滚动层后方，上滚时轻视差 + 轻微放大 + 渐进柔焦 + 多段软边溶解，下拉时自然延展；横滑轮播时背景图随页同步平移。
@@ -713,12 +738,12 @@ struct NativeDiscoverPage: View {
     width: CGFloat, height: CGFloat,
     progress: CGFloat, eased: CGFloat
   ) -> some View {
-    let scrollUp = max(-scrollOffset, 0)
-    let pullDown = max(scrollOffset, 0)
+    let scrollUp = max(-scrollModel.offset, 0)
+    let pullDown = max(scrollModel.offset, 0)
     let backdropHeight = height * 1.08 + pullDown
     let parallax = reduceMotion ? 0 : -min(scrollUp, height) * 0.07
     let heroScale = MediaDetailHeroMotion.scrollUpScale(
-      scrollOffset: scrollOffset, heroHeight: height, reduceMotion: reduceMotion)
+      scrollOffset: scrollModel.offset, heroHeight: height, reduceMotion: reduceMotion)
     let blurRadius: CGFloat = (reduceMotion || reduceTransparency) ? 0 : (eased * 2).rounded() * 3
     let visibility = max(0, 1 - Double(eased) * 0.94)
     let isLight = colorScheme == .light
@@ -769,7 +794,7 @@ struct NativeDiscoverPage: View {
         ], startPoint: .top, endPoint: .bottom
       )
       .frame(height: backdropHeight)
-      .offset(y: min(scrollOffset, 0) * 0.88)
+      .offset(y: min(scrollModel.offset, 0) * 0.88)
     }
     .opacity(progress >= 0.99 ? 0 : visibility)
     .allowsHitTesting(false)
