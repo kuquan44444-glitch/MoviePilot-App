@@ -269,6 +269,7 @@ fun DashboardScreen(
     onOpenPlaybackSettings: (() -> Unit)? = null,
     onOpenMediaServers: (() -> Unit)? = null,
     onOpenSettingsHub: (() -> Unit)? = null,
+    settingsContent: (@Composable () -> Unit)? = null,
 ) {
     val strings = rememberMoviePilotStrings()
     val musicFeatureEnabled by repository.musicEnabled.collectAsState()
@@ -318,7 +319,7 @@ fun DashboardScreen(
         }.toMap()
     }
     var showModulesSheet by remember(repository, resourceSession, dashboardScopeKey) { mutableStateOf(false) }
-    var isInitialLoading by remember(repository, resourceSession, dashboardScopeKey) { mutableStateOf(initialCache == null) }
+    var isInitialLoading by remember(repository, resourceSession, dashboardScopeKey) { mutableStateOf(settingsContent == null && initialCache == null) }
     var isRefreshing by remember(repository, resourceSession, dashboardScopeKey) { mutableStateOf(false) }
     var dashboardRefreshRevision by remember(repository, resourceSession, dashboardScopeKey) { mutableIntStateOf(0) }
     var lastLoadedRevision by remember(repository, resourceSession, dashboardScopeKey) {
@@ -609,6 +610,7 @@ fun DashboardScreen(
     }
 
     LaunchedEffect(repository, resourceSession, dashboardScopeKey, dashboardRefreshRevision, resourceSearchEnabled) {
+        if (settingsContent != null) return@LaunchedEffect
         val expected = resourceSession ?: return@LaunchedEffect
         if (auth == null || !isCurrentSessionScope()) return@LaunchedEffect
         val needsRevisionLoad = dashboardRefreshRevision > lastLoadedRevision
@@ -914,6 +916,9 @@ fun DashboardScreen(
                     }
                 }
 
+                if (settingsContent != null) {
+                    item(key = "dash_embedded_settings") { settingsContent() }
+                } else {
                 // 「我的媒体库」分组：继续观看、稍后观看、历史记录与音乐（原「更多」Tab 入口收进此处）
                 item(key = "dash_mine_library") {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -1179,6 +1184,7 @@ fun DashboardScreen(
                             }
                         }
                     }
+                }
                 }
                 }
             }

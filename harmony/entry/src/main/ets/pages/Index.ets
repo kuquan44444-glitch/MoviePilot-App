@@ -1126,7 +1126,20 @@ struct Index {
             }
             this.pushRoute('settings');
           }
-        })
+        }) {
+          HarmonySettingsHubPage({
+            serverUrl: this.serverUrl,
+            userName: this.userName,
+            isSuperuser: this.isSuperuser,
+            embedded: true,
+            onBack: () => {},
+            onSwitchServer: () => { this.serverSwitchReturnStage = 'main'; },
+            onWidgetBackgroundChange: (context: common.Context) => {
+              HarmonyWidgetSyncService.shared().refreshAllActiveForms(context).catch(() => {});
+            },
+            onLogout: () => this.handleLogout(false)
+          })
+        }
       }
     }
     .barHeight(0)
@@ -1261,7 +1274,7 @@ struct Index {
       } else if (this.currentRoute() === 'subscribe_history') {
         HarmonySubscriptionsPage({
           showBack: true,
-          initialTitle: moviePilotCoreText('订阅历史'),
+          initialTitle: moviePilotCoreText('历史记录'),
           initialMode: 'history',
           initialHistoryType: this.subscribeHistoryType,
           onBack: () => this.popRoute(),

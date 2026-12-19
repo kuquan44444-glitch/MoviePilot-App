@@ -4,3 +4,6 @@
 "NSPhotoLibraryUsageDescription" = "在 MoviePilot 網頁與外掛中選擇要上傳的照片或影片。";
 "NSPhotoLibraryAddUsageDescription" = "將你選擇儲存的智慧助理或外掛圖片存入照片圖庫。";
 "NSFaceIDUsageDescription" = "用於驗證你的身分，以授權敏感操作或外掛安全能力。";
+
+"搜索" = "搜尋";
+"通知中心" = "通知中心";

@@ -1543,6 +1543,7 @@
     <string name="mp_33999247" formatted="false">Hàng ánh xạ đường dẫn không hợp lệ</string>
     <string name="mp_33a51c57" formatted="false">Sau khi xác nhận chỉ xóa bản ghi trong máy chủ hiện tại; khóa trong trình quản lý mật khẩu hệ thống có thể xóa riêng.</string>
     <string name="mp_33b6a458" formatted="false">Máy chủ tạm thời không khả dụng, đang tự thử lại…</string>
+    <string name="mp_33c67217" formatted="false">Không tải được lịch sử xem. Vui lòng thử lại.</string>
     <string name="mp_33d0ab8e" formatted="false">Lỗi trường trạng thái %1$s</string>
     <string name="mp_33ea1c1f" formatted="false">Chỉ quản trị viên</string>
     <string name="mp_33f87257" formatted="false">Xác nhận thao tác hàng loạt</string>
@@ -3540,6 +3541,7 @@
     <string name="mp_7ca10d8a" formatted="false">Tổng tải lên</string>
     <string name="mp_7cabe771" formatted="false">Mức ưu tiên</string>
     <string name="mp_7cabf2e2" formatted="false">Tiêu đề yêu cầu</string>
+    <string name="mp_7cbae0af" formatted="false">Chưa có lịch sử xem</string>
     <string name="mp_7cc6bcdf" formatted="false">Đã xóa bản ghi sắp xếp và file thư viện media.</string>
     <string name="mp_7cc76a87" formatted="false">Phát %1$s</string>
     <string name="mp_7cc8d6a5" formatted="false">Gia đình</string>
@@ -5907,6 +5909,7 @@
     <string name="mp_ce9fd54c" formatted="false">Đang xử lý…</string>
     <string name="mp_ceb46720" formatted="false">Đọc thư mục trang nguồn thất bại, vui lòng thử lại</string>
     <string name="mp_ceb9efc8" formatted="false">Lần tiếp theo: %1$s</string>
+    <string name="mp_cebd7bfb" formatted="false">Xóa mục lịch sử xem này?</string>
     <string name="mp_cecaa619" formatted="false">Đóng góp · %1$s</string>
     <string name="mp_ced437a4" formatted="false"> · Mùa %1$s</string>
     <string name="mp_cede3c34" formatted="false">Danh mục hiện tại không có bản ghi cấp quyền kênh</string>
@@ -7782,6 +7785,7 @@
     <string name="mp_moviepilot_9a152648" formatted="false">Bộ lưu trữ hoặc phiên bản máy chủ hiện tại tạm thời không hỗ trợ phát trực tuyến. Hãy nâng cấp máy chủ MoviePilot hoặc kiểm tra cấu hình lưu trữ</string>
     <string name="mp_moviepilot_9a6d09e0" formatted="false">Chuyển máy chủ MoviePilot</string>
     <string name="mp_moviepilot_a0cfe3e6" formatted="false">Trạng thái MoviePilot</string>
+    <string name="mp_moviepilot_a2123ba4" formatted="false">Nhấn giữ Màn hình chính rồi thêm widget MoviePilot. Không cần đọc cấu hình máy chủ.</string>
     <string name="mp_moviepilot_a31d4ee2" formatted="false">Thông báo phiên bản mới của ứng dụng MoviePilot</string>
     <string name="mp_moviepilot_a77d197d" formatted="false">Đang chờ MoviePilot</string>
     <string name="mp_moviepilot_app_84b9c41d" formatted="false">Hãy đăng nhập vào một máy chủ trong ứng dụng MoviePilot trước</string>
@@ -8128,11 +8132,13 @@
     <string name="mp_western_78b150d5" formatted="false">Miền Tây</string>
     <string name="mp_widget_08b226b6" formatted="false">Gửi hành động nút tùy chỉnh của widget tới plugin đích.</string>
     <string name="mp_widget_163aec91" formatted="false">Nội dung</string>
+    <string name="mp_widget_19e0e3f3" formatted="false">Lịch sử</string>
     <string name="mp_widget_273926ce" formatted="false">Hiển thị tên media</string>
     <string name="mp_widget_30a71d31" formatted="false">Xem tốc độ tải xuống, tải lên và trạng thái chỉ đọc trên màn hình khóa.</string>
     <string name="mp_widget_322ca384" formatted="false">Điều khiển phát âm thanh plugin</string>
     <string name="mp_widget_3d20ab8c" formatted="false">Xem tổng quan máy chủ, tải xuống, nội dung mới vào thư viện và đăng ký theo dõi.</string>
     <string name="mp_widget_4b81846f" formatted="false">Máy chủ</string>
+    <string name="mp_widget_523e40a0" formatted="false">Khám phá</string>
     <string name="mp_widget_5319af76" formatted="false">Đăng ký theo dõi</string>
     <string name="mp_widget_55ab70bb" formatted="false">Thẻ plugin</string>
     <string name="mp_widget_5fc9c548" formatted="false">Chưa có âm thanh đang phát</string>
@@ -8152,10 +8158,12 @@
     <string name="mp_widget_99854c7c" formatted="false">Đang phát</string>
     <string name="mp_widget_app_5adc650b" formatted="false">Chọn máy chủ và widget plugin đã bật trong ứng dụng.</string>
     <string name="mp_widget_app_667ee75e" formatted="false">Chọn máy chủ đã bật trong ứng dụng và nội dung chỉ đọc.</string>
+    <string name="mp_widget_bd54d569" formatted="false">Xem sau</string>
     <string name="mp_widget_c007cc5a" formatted="false">Hiển thị thẻ dữ liệu tùy chỉnh, bảng điều khiển hoặc lối tắt của plugin đã bật.</string>
     <string name="mp_widget_ce52b3cf" formatted="false">Mới vào thư viện gần đây</string>
     <string name="mp_widget_d63b3ab2" formatted="false">Mã định danh plugin</string>
     <string name="mp_widget_efd9aa2e" formatted="false">Trạng thái tải xuống</string>
+    <string name="mp_widget_f0409080" formatted="false">Tìm kiếm</string>
     <string name="mp_widget_moviepilot_00c24418" formatted="false">Widget MoviePilot</string>
     <string name="mp_widget_moviepilot_51eb4e44" formatted="false">MoviePilot đang phát</string>
     <string name="mp_widget_moviepilot_a0cfe3e6" formatted="false">Trạng thái MoviePilot</string>

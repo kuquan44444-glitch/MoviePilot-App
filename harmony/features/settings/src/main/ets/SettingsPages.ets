@@ -2470,6 +2470,7 @@ export struct HarmonySettingsHubPage {
   @Prop serverUrl: string = '';
   @Prop userName: string = 'admin';
   @Prop isSuperuser: boolean = true;
+  @Prop embedded: boolean = false;
   @State private showPasskeySettingsSheet: boolean = false;
   @State private stats: MpDashboardStats = {
     movieCount: 0, tvCount: 0, episodeCount: 0, userCount: 0,
@@ -8578,21 +8579,8 @@ export struct HarmonySettingsHubPage {
     return harmonyText(this.locale, this.getUIContext(), key, ...args);
   }
 
-  /** 展示原生设置首页和各设置入口。 */
-  build() {
-    Column() {
-      NativeBackHeader({
-        title: this.settingsText(harmonyText(this.locale, this.getUIContext(), '设置')),
-        subtitle: this.serverUrl.replace(/^https?:\/\//, ''),
-        onBack: () => this.onBack()
-      })
-
-      if (this.notice.length > 0) {
-        Text(harmonyText(this.locale, this.getUIContext(), this.notice)).fontSize(12).fontColor('#34C759').padding({ left: 16, right: 16, bottom: 4 }).width('100%')
-      }
-
-      Scroll() {
-        Column() {
+  @Builder
+  private settingsSections() {
           Column({ space: 16 }) {
             // 基础配置分组（全部配备品牌图标或系统符号）
             Text(this.settingsText(this.isSuperuser ? harmonyText(this.locale, this.getUIContext(), '基础配置') : harmonyText(this.locale, this.getUIContext(), '播放'))).fontSize(13).fontColor(mpSecondaryText(this.isDark)).width('100%')
@@ -8726,16 +8714,12 @@ export struct HarmonySettingsHubPage {
           }
           .width('100%')
           .constraintSize({ maxWidth: 820 })
-          .padding({ left: 16, right: 16, top: 6, bottom: 44 })
-        }
-        .width('100%')
-        .alignItems(HorizontalAlign.Center)
-      }
-      .align(Alignment.Top)
-      .scrollBar(BarState.Off)
-      .layoutWeight(1)
-      .width('100%')
+          .padding({ top: 6, bottom: 44 })
+  }
 
+  @Builder
+  private settingsSheets() {
+    Column() {
       Blank().width(0).height(0).bindSheet($$this.showBusinessNotificationSheet, this.businessNotificationSheetBuilder(), {
         onDisappear: () => { this.businessNotificationGeneration++; },
         detents: [SheetSize.MEDIUM, SheetSize.LARGE],
@@ -8970,7 +8954,31 @@ export struct HarmonySettingsHubPage {
         backgroundColor: HarmonyThemeColors.overlayFallback(this.isDark)
       })
     }
+  }
+
+  /** 展示原生设置首页和各设置入口。 */
+  build() {
+    Column() {
+      if (!this.embedded) {
+        NativeBackHeader({
+          title: this.settingsText(harmonyText(this.locale, this.getUIContext(), '设置')),
+          subtitle: this.serverUrl.replace(/^https?:\/\//, ''),
+          onBack: () => this.onBack()
+        })
+        if (this.notice.length > 0) {
+          Text(harmonyText(this.locale, this.getUIContext(), this.notice)).fontSize(12).fontColor('#34C759').padding({ left: 16, right: 16, bottom: 4 }).width('100%')
+        }
+        Scroll() {
+          Column() {
+            this.settingsSections()
+          }.width('100%').alignItems(HorizontalAlign.Center)
+        }.align(Alignment.Top).scrollBar(BarState.Off).layoutWeight(1).width('100%')
+      } else {
+        this.settingsSections()
+      }
+      this.settingsSheets()
+    }
     .width('100%')
-    .height('100%')
+    .height(this.embedded ? 'auto' : '100%')
   }
 }

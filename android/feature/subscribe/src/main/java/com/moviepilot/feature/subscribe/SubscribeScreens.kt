@@ -396,7 +396,7 @@ fun SubscriptionsScreen(
         actions = {
             ExpressiveHeaderActionButton(
                 icon = Icons.Rounded.History,
-                contentDescription = moviePilotText("订阅历史"),
+                contentDescription = moviePilotText("历史记录"),
                 onClick = {
                     val mtype = when (selectedCategory) {
                         "tv" -> "电视剧"
@@ -3459,12 +3459,12 @@ fun SubscribeHistoryScreen(
     }
 
     ExpressiveTintedScaffold(
-        title = strings.text("订阅历史"),
+        title = strings.text("历史记录"),
         onBack = onBack,
         actions = {
             ExpressiveHeaderActionButton(
                 icon = Icons.Rounded.Refresh,
-                contentDescription = moviePilotText("刷新订阅历史"),
+                contentDescription = moviePilotText("历史记录"),
                 onClick = { reloadTrigger += 1 },
             )
         },
@@ -3504,7 +3504,7 @@ fun SubscribeHistoryScreen(
                     SubscribeHistoryStatusList(
                         margin = margin,
                         bottomPadding = bottomOverlayInset + 20.dp,
-                        headline = strings.text("暂时无法载入订阅历史"),
+                        headline = strings.text("读取观看历史失败，请重试。"),
                         description = strings.text("请检查网络连接或稍后重试。"),
                         retryLabel = moviePilotCoreText("重试"),
                         onRetry = { reloadTrigger += 1 },
@@ -3515,8 +3515,8 @@ fun SubscribeHistoryScreen(
                     SubscribeHistoryStatusList(
                         margin = margin,
                         bottomPadding = bottomOverlayInset + 20.dp,
-                        headline = strings.text("没有已完成的订阅"),
-                        description = strings.text("完成的订阅会显示在这里"),
+                        headline = strings.text("暂无观看历史"),
+                        description = strings.text("暂无观看历史"),
                     )
                 }
 
@@ -3580,8 +3580,8 @@ fun SubscribeHistoryScreen(
     confirmDeleteItem?.let { target ->
         AlertDialog(
             onDismissRequest = { confirmDeleteItem = null },
-            title = { Text(moviePilotText("删除订阅历史")) },
-            text = { Text(strings.text("确认删除「%@」的订阅历史记录吗？", "${target.historyDisplayTitle()}")) },
+            title = { Text(moviePilotText("删除")) },
+            text = { Text(strings.text("删除这条观看历史？")) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -3592,9 +3592,9 @@ fun SubscribeHistoryScreen(
                                 items = items.filterNot { it.id == target.id }
                                 generation += 1
                                 currentPage = (items.size / SUBSCRIBE_HISTORY_PAGE_SIZE) + 1
-                                snackbar?.showSnackbar(strings.text("已删除「%@」的订阅历史记录", "${target.historyDisplayTitle()}"))
+                                snackbar?.showSnackbar(strings.text("已删除「%@」。", "${target.historyDisplayTitle()}"))
                             } else {
-                                snackbar?.showSnackbar(strings.text("删除订阅历史失败，请稍后重试"))
+                                snackbar?.showSnackbar(strings.text("读取观看历史失败，请重试。"))
                             }
                         }
                     },
@@ -3792,7 +3792,7 @@ private fun SubscribeHistoryItemCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     NativeAdaptivePill(
-                        title = if (isReSubscribing) moviePilotCoreText("重新订阅中…") else moviePilotCoreText("重新订阅"),
+                        title = if (isReSubscribing) moviePilotCoreText("重新订阅中…") else moviePilotCoreText("保存到稍后观看"),
                         selected = false,
                         icon = Icons.Rounded.Replay,
                         tint = colors.accent,
@@ -3810,7 +3810,7 @@ private fun SubscribeHistoryItemCard(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Delete,
-                            contentDescription = moviePilotText("删除订阅历史"),
+                            contentDescription = moviePilotText("删除"),
                             tint = colors.danger,
                             modifier = Modifier.size(17.dp),
                         )

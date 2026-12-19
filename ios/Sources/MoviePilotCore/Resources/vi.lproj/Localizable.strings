@@ -1653,6 +1653,7 @@
 "删除该规则" = "Xóa quy tắc này";
 "删除请求失败" = "Yêu cầu xóa thất bại";
 "删除请求失败，请检查网络连接" = "Yêu cầu xóa thất bại, hãy kiểm tra kết nối mạng";
+"删除这条观看历史？" = "Xóa mục lịch sử xem này?";
 "删除连接" = "Xóa kết nối";
 "删除连接「%@」后将立即停止该渠道的推送与机器人交互，历史记录会保留。" = "Xóa kết nối “%@” sẽ dừng ngay thông báo đẩy và tương tác bot của kênh này, lịch sử được giữ lại.";
 "删除连接失败" = "Xóa kết nối thất bại";
@@ -4758,6 +4759,7 @@
 "暂无自定义识别词" = "Chưa có từ nhận diện tùy chỉnh";
 "暂无自定义过滤规则组" = "Chưa có nhóm quy tắc lọc tùy chỉnh";
 "暂无表格数据" = "Không có dữ liệu bảng";
+"暂无观看历史" = "Chưa có lịch sử xem";
 "暂无记录" = "Chưa có bản ghi";
 "暂无该站点的流量统计记录，可点击上方「刷新数据」实时抓取。" = "Chưa có bản ghi thống kê lưu lượng của trang nguồn này; có thể nhấn “Làm mới dữ liệu” ở trên để lấy theo thời gian thực.";
 "暂无通知消息" = "Không có thông báo";
@@ -7239,6 +7241,7 @@
 "读取站点设置失败" = "Đọc cài đặt trang nguồn thất bại";
 "读取站点详情失败" = "Đọc chi tiết trang nguồn thất bại";
 "读取系统环境配置失败" = "Đọc cấu hình môi trường hệ thống thất bại";
+"读取观看历史失败，请重试。" = "Không tải được lịch sử xem. Vui lòng thử lại.";
 "读取订阅与搜索设置失败，当前修改已保留，请重试。" = "Không tải được cài đặt đăng ký theo dõi và tìm kiếm. Thay đổi của bạn vẫn được giữ; hãy thử lại.";
 "读取订阅分享失败" = "Đọc chia sẻ đăng ký theo dõi thất bại";
 "读取订阅环境配置失败" = "Đọc cấu hình môi trường đăng ký thất bại";
@@ -7873,6 +7876,7 @@
 "键清单已截断，当前仅显示 %@ 项；以上统计为服务端返回的总计。" = "Danh sách khóa đã cắt ngắn, hiện chỉ hiển thị %@ mục; thống kê trên là tổng máy chủ trả về.";
 "长宽比" = "Tỷ lệ khung hình";
 "长按主屏幕空白处，选择“编辑”→“添加小组件”，搜索 MoviePilot。锁屏可在自定中添加；向右滑到今天视图，也可添加。编辑小组件可选择服务和内容。" = "Nhấn giữ chỗ trống trên màn hình chính, chọn “Sửa” → “Thêm widget”, tìm MoviePilot. Màn hình khóa có thể thêm trong tùy chỉnh; vuốt phải tới chế độ xem Hôm nay cũng có thể thêm. Sửa widget để chọn máy chủ và nội dung.";
+"长按主屏幕，添加 MoviePilot 小组件即可使用，无需读取服务器配置。" = "Nhấn giữ Màn hình chính rồi thêm widget MoviePilot. Không cần đọc cấu hình máy chủ.";
 "长按可查看操作" = "Nhấn giữ để xem thao tác";
 "长按编辑小组件，选择要固定的已启用插件卡片" = "Nhấn giữ để sửa tiện ích, chọn thẻ plugin đã bật để ghim";
 "长期参与代码评审、版本发布与仓库治理的核心维护成员。" = "Thành viên bảo trì cốt lõi lâu dài tham gia đánh giá mã, phát hành phiên bản và quản trị kho.";

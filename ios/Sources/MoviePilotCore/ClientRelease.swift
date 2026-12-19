@@ -9,6 +9,11 @@ public struct ClientRelease: Sendable {
   public let version: String
   public let page: URL
 
+  public init(version: String, page: URL) {
+    self.version = version
+    self.page = page
+  }
+
   public static let releasesPage = URL(string: "https://github.com/jxxghp/MoviePilot-App/releases")!
   private static let releaseAPI = URL(
     string: "https://api.github.com/repos/jxxghp/MoviePilot-App/releases/latest")!
