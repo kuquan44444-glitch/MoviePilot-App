@@ -3459,56 +3459,6 @@ private struct NativeFileFeedback {
   let message: String
 }
 
-/// 存储选项优先使用不可变 ID，兼容旧 type/name 与 value/title，品牌类型独立保留。
-struct NativeStorageOption: Decodable, Sendable, Identifiable {
-  let value: String
-  let title: String
-  let type: String
-
-  var id: String { value }
-
-  /// 保留旧调用方两个参数的初始化方式，品牌类型与实例身份独立。
-  init(value: String, title: String, type: String? = nil) {
-    self.value = value
-    self.title = title
-    self.type = type ?? value
-  }
-
-  /// 新响应优先使用 ID，旧响应继续接受 type/name 与 value/title。
-  init(from decoder: Decoder) throws {
-    let container = try decoder.container(keyedBy: CodingKeys.self)
-    let provider =
-      try container.decodeIfPresent(String.self, forKey: .type)
-      ?? container.decodeIfPresent(String.self, forKey: .value)
-      ?? ""
-    let instance = try container.decodeIfPresent(String.self, forKey: .id)
-    let resolvedValue = instance?.isEmpty == false ? instance! : provider
-    let resolvedTitle =
-      try container.decodeIfPresent(String.self, forKey: .name)
-      ?? container.decodeIfPresent(String.self, forKey: .title)
-      ?? resolvedValue
-    guard !resolvedValue.isEmpty else {
-      throw DecodingError.dataCorruptedError(
-        forKey: .type, in: container, debugDescription: "存储选项缺少有效类型标识")
-    }
-    value = resolvedValue
-    title = resolvedTitle
-    type = provider.isEmpty ? resolvedValue : provider
-  }
-
-  /// 精确实例优先；旧类型按配置顺序取首项；未知身份禁止回退到另一账号。
-  static func resolve(_ reference: String, in options: [NativeStorageOption]) -> String {
-    options.first(where: { $0.value == reference })?.value
-      ?? options.first(where: { $0.type == reference })?.value
-      ?? reference
-  }
-
-  /// 兼容的新旧响应字段名。
-  private enum CodingKeys: String, CodingKey {
-    case id, type, name, value, title
-  }
-}
-
 /// `POST /api/v1/storage/list`、`/mkdir`、`/rename`、`/delete` 与 `/transfer/manual` 共用的文件项模型。
 struct NativeFileItem: Codable, Sendable, Identifiable {
   let storage: String

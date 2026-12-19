@@ -5,9 +5,6 @@ import MoviePilotCore
 import MoviePilotSession
 import SwiftUI
 
-/// 站点接口要求管理权限及站点功能，普通管理成员无需系统管理员权限。
-let siteManagement = PermissionRequirement(category: .manage, feature: "manage.site")
-
 /// 站点管理页提供搜索、配置编辑、连通检测与历史流量，管理员可进入站点设置。
 @MainActor
 struct NativeSitesPage: View {

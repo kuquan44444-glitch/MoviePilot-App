@@ -6,6 +6,9 @@ import MoviePilotSession
 import SwiftUI
 import UIKit
 
+/// 站点接口要求管理权限及站点功能，普通管理成员无需系统管理员权限。
+let siteManagement = PermissionRequirement(category: .manage, feature: "manage.site")
+
 /// 为 iPad 标签提供固定大小的类型边界，避免 TabSection 在真机约 1 MB 的主线程栈上同时展开全部业务导航树。
 @MainActor
 private struct NativeIPadTabRoot: View {
