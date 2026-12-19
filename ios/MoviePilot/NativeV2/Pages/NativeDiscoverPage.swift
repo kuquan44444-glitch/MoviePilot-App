@@ -1693,10 +1693,7 @@ struct NativeDiscoverRailGrid<Destination: View>: View {
       }
       .modifier(NativeSoftTopScrollEdge())
     }
-    .navigationTitle(
-      rail.id.hasPrefix(NativeDiscoverModuleID.pluginPrefix)
-        ? rail.title : L10n.text(rail.title, language: currentLanguage)
-    )
+    .navigationTitle(L10n.text(rail.title, language: currentLanguage))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
     .accessibilityIdentifier("native-discover-grid")
