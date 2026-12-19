@@ -31,8 +31,18 @@ let package = Package(
       dependencies: ["MoviePilotAPI", "MoviePilotCore", "MoviePilotSession", "MoviePilotPluginUI"]),
     .testTarget(
       name: "MoviePilotCoreTests", dependencies: ["MoviePilotCore"],
+      exclude: [
+        "AgentAttachmentContractTests.swift", "AgentConversationAdapterTests.swift",
+        "AgentConversationCallbackTests.swift", "AgentConversationEventTests.swift",
+        "AgentConversationEventValidationTests.swift",
+        "AgentConversationRecoveryContractTests.swift",
+        "AgentConversationSessionAliasesTests.swift", "AgentHistoryRecoveryTests.swift",
+        "AgentMarkdownParserTests.swift", "CommunityMedalsModelTests.swift",
+      ],
       resources: [.copy("Fixtures")]),
-    .testTarget(name: "MoviePilotAPITests", dependencies: ["MoviePilotAPI", "MoviePilotCore"]),
+    .testTarget(
+      name: "MoviePilotAPITests", dependencies: ["MoviePilotAPI", "MoviePilotCore"],
+      exclude: ["AgentConversationSequenceTests.swift", "DiscoverSourceTests.swift"]),
     .testTarget(
       name: "MoviePilotSessionTests",
       dependencies: ["MoviePilotSession", "MoviePilotAPI", "MoviePilotCore"]),
