@@ -69,13 +69,26 @@ public enum L10n {
   }
 
   /// 使用同一目录读取翻译和校验资源，避免依赖宿主的系统语言。
+  private nonisolated(unsafe) static var bundleCache: [String: Bundle] = [:]
+  private static let bundleCacheLock = NSLock()
+
   static func bundle(for language: AppLanguage) -> Bundle? {
+    bundleCacheLock.lock()
+    if let cached = bundleCache[language.resourceName] {
+      bundleCacheLock.unlock()
+      return cached
+    }
+    bundleCacheLock.unlock()
     guard
       let url = Bundle.module.resourceURL?.appendingPathComponent(
         "\(language.resourceName).lproj", isDirectory: true),
-      FileManager.default.fileExists(atPath: url.path)
+      FileManager.default.fileExists(atPath: url.path),
+      let bundle = Bundle(url: url)
     else { return nil }
-    return Bundle(url: url)
+    bundleCacheLock.lock()
+    bundleCache[language.resourceName] = bundle
+    bundleCacheLock.unlock()
+    return bundle
   }
 
   /// 变量通过占位符传入，允许英语和中文调整语序，不把用户内容当翻译键。

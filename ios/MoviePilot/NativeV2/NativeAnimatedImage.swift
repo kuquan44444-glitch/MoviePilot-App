@@ -62,13 +62,13 @@ struct NativeImageView: View {
           {
             _ in foreground = false
           }
+          .onGeometryChange(for: Bool.self) { proxy in
+            let rect = proxy.frame(in: .global)
+            return !rect.isEmpty && rect.intersects(UIScreen.main.bounds)
+          } action: {
+            visible = $0
+          }
         }
-      }
-      .onGeometryChange(for: Bool.self) { proxy in
-        let rect = proxy.frame(in: .global)
-        return !rect.isEmpty && rect.intersects(UIScreen.main.bounds)
-      } action: {
-        visible = $0
       }
       .onAppear {
         foreground = UIApplication.shared.applicationState == .active

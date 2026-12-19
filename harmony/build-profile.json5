@@ -34,7 +34,6 @@
     { "name": "discover", "srcPath": "./features/discover" },
     { "name": "media", "srcPath": "./features/media" },
     { "name": "subscribe", "srcPath": "./features/subscribe" },
-    { "name": "library", "srcPath": "./features/library" },
     { "name": "dashboard", "srcPath": "./features/dashboard" },
     { "name": "settings", "srcPath": "./features/settings" }
   ]

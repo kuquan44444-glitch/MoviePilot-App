@@ -3381,7 +3381,9 @@ struct NativeMediaArtwork: View {
       .frame(width: bounds.size.width, height: bounds.size.height, alignment: alignment)
       .clipped()
     }
-    .petCardEdge(role == .poster || role == .continueWatching)
+    .petCardEdge(
+      (role == .poster || role == .continueWatching)
+        && NativeAgentPetStore.shared(for: session).canShowFloatingAssistant)
     .task(id: key) { await load(for: key) }
     .accessibilityHidden(true)
   }
