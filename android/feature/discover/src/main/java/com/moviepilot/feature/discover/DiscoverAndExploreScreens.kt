@@ -253,51 +253,10 @@ private fun mergeDiscoverModules(
     val defaults = defaultDiscoverModules()
     val defaultById = defaults.associateBy { it.id }
     // 精简版：不合并插件推荐榜单模块。
-    val extraById = emptyMap<String, RecommendSourceDto>()
-    val persisted = if (forceResetDefaults) emptyList() else readRawDiscoverModulePrefs(context)
-
-    val seen = LinkedHashSet<String>()
-    val result = mutableListOf<DiscoverModuleToggle>()
-    for ((id, enabled) in persisted) {
-        val def = defaultById[id]
-        if (def != null && seen.add(id)) {
-            result += def.copy(enabled = enabled)
-            continue
-        }
-        val extra = extraById[id]
-        // 旧偏好只保存 ID 与开关；关闭期间无法判定已隐藏插件的类型，等重新开启后再清理失效项。
-        if (extra == null && !musicEnabled && id.startsWith(PLUGIN_RECOMMEND_PREFIX) && seen.add(id)) {
-            result += DiscoverModuleToggle(id, "推荐榜单", enabled, subtitle = moviePilotCoreText("音乐"), apiPath = id.removePrefix(PLUGIN_RECOMMEND_PREFIX))
-        }
-        if (extra != null && seen.add(id)) {
-            result += DiscoverModuleToggle(
-                id = id,
-                title = extra.name,
-                enabled = enabled,
-                subtitle = extra.type,
-                apiPath = extra.apiPath,
-            )
-        }
-    }
-
     defaults.forEach { def ->
         if (seen.add(def.id)) result += def
     }
 
-    emptyList<RecommendSourceDto>().forEach { src ->
-        val modId = "$PLUGIN_RECOMMEND_PREFIX${src.apiPath}"
-        if (seen.add(modId)) {
-            val newItem = DiscoverModuleToggle(
-                id = modId,
-                title = src.name,
-                enabled = true,
-                subtitle = src.type,
-                apiPath = src.apiPath,
-            )
-            val insertIdx = result.indexOfFirst { it.id == "libraries" || it.id == "categories" }
-            if (insertIdx >= 0) result.add(insertIdx, newItem) else result += newItem
-        }
-    }
     return result
 }
 

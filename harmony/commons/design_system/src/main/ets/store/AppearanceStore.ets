@@ -550,16 +550,6 @@ export class HarmonyAppearanceStore {
         } else if (dashboard && id.startsWith('plugin_dashboard:') && !seen.has(id)) {
           seen.add(id);
           out.push({ id: id, title: '', enabled: Boolean(rec['enabled']) });
-        } else if (!dashboard && id.startsWith('plugin_recommend:') && !seen.has(id)) {
-          seen.add(id);
-          const apiPath = id.substring('plugin_recommend:'.length);
-          out.push({
-            id: id,
-            title: String(rec['title'] ?? apiPath),
-            enabled: Boolean(rec['enabled']),
-            apiPath: apiPath,
-            subtitle: typeof rec['subtitle'] === 'string' ? (rec['subtitle'] as string) : ''
-          });
         }
       }
       for (let i = 0; i < fallback.length; i++) {
@@ -583,56 +573,7 @@ export class HarmonyAppearanceStore {
     const base = resetDefaults
       ? DEFAULT_DISCOVER_MODULES.map((m: CustomModulePref): CustomModulePref => ({ id: m.id, title: m.title, enabled: m.enabled }))
       : HarmonyAppearanceStore.parseModules(rawJson, DEFAULT_DISCOVER_MODULES);
-    const extraById = new Map<string, ExtraDiscoverRecommendMeta>();
-    for (let i = 0; i < extraSources.length; i++) {
-      extraById.set(`plugin_recommend:${extraSources[i].apiPath}`, extraSources[i]);
-    }
-    const seen = new Set<string>();
-    const out: CustomModulePref[] = [];
-    for (let i = 0; i < base.length; i++) {
-      const item = base[i];
-      if (item.id.startsWith('plugin_recommend:')) {
-        const matched = extraById.get(item.id);
-        if (!matched) {
-          if (!musicEnabled && ['音乐', 'music', '音频', 'audio'].includes((item.subtitle ?? '').toLowerCase())) {
-            out.push(item);
-          }
-          continue;
-        }
-        seen.add(item.id);
-        out.push({
-          id: item.id,
-          title: matched.name,
-          enabled: item.enabled,
-          apiPath: matched.apiPath,
-          subtitle: matched.type
-        });
-      } else if (!seen.has(item.id)) {
-        seen.add(item.id);
-        out.push({ id: item.id, title: item.title, enabled: item.enabled });
-      }
-    }
-    for (let i = 0; i < extraSources.length; i++) {
-      const src = extraSources[i];
-      const modId = `plugin_recommend:${src.apiPath}`;
-      if (!seen.has(modId)) {
-        seen.add(modId);
-        const created: CustomModulePref = {
-          id: modId,
-          title: src.name,
-          enabled: true,
-          apiPath: src.apiPath,
-          subtitle: src.type
-        };
-        const anchorIdx = out.findIndex((m: CustomModulePref) => m.id === 'libraries' || m.id === 'categories');
-        if (anchorIdx >= 0) {
-          out.splice(anchorIdx, 0, created);
-        } else {
-          out.push(created);
-        }
-      }
-    }
-    return out;
+    return base.filter((m: CustomModulePref) => !m.id.startsWith('plugin_recommend:'));
   }
 
   static getStops(presetId: string, isDark: boolean): string[] {

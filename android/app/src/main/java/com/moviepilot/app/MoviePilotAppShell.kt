@@ -1407,6 +1407,7 @@ fun MoviePilotRootShell(
                             pushRoute(AppRoute.Subscriptions(cat), MainTab.Subscribe)
                         }
                     }
+                    "history" -> pushRoute(AppRoute.SubscribeHistory(), MainTab.Subscribe)
                     "music" -> pushRoute(AppRoute.Music, MainTab.Discover)
                     "appearance" -> pushRoute(AppRoute.Appearance, MainTab.Dashboard)
                     "mediaDetail" -> pushRoute(

@@ -451,6 +451,9 @@ struct Index {
           this.exploreSource = src;
         }
         this.pushRoute('explore');
+      } else if (kind === 'history') {
+        this.switchTab('subscribe', true);
+        this.pushRoute('subscribe_history');
       } else if (kind === 'subscriptions') {
         this.switchTab('subscribe', true);
       } else if (kind === 'dashboard') {
