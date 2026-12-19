@@ -4,10 +4,10 @@ members = [
   "crates/mp-core-model",
   "crates/mp-core-api",
   "crates/mp-core-session",
-  "crates/mp-device-smb",
   "crates/mp-ffi-uniffi",
   "crates/mp-ffi-ohos",
 ]
+exclude = ["crates/mp-device-smb", "crates/mp-core-plugin"]
 
 [workspace.package]
 version = "2.1.4"

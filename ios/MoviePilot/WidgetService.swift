@@ -166,9 +166,7 @@ final class WidgetService {
         if let profile = state.profile {
           try self.checkNative(session, epoch: epoch)
           let result = await repository.refresh(profileId: profile.id, using: self.client)
-          let pluginResult = await repository.refreshPluginCatalog(
-            profileId: profile.id, using: self.client)
-          if result == .updated || result == .removed || pluginResult == .updated {
+          if result == .updated || result == .removed {
             WidgetCenter.shared.reloadAllTimelines()
           }
         }
@@ -206,7 +204,6 @@ final class WidgetService {
       received = nil
       try checkNative(session, epoch: epoch)
       _ = await repository.refresh(profileId: profile.id, using: client, force: true)
-      _ = await repository.refreshPluginCatalog(profileId: profile.id, using: client, force: true)
       WidgetCenter.shared.reloadAllTimelines()
     } catch {
       try? await repository.cancelRegistration(ticket)
@@ -236,7 +233,6 @@ final class WidgetService {
     let repository = try await prepareNative(session, epoch: epoch)
     guard profile.instanceId == session.instance.id else { throw WidgetBridgeError.invalidRequest }
     let outcome = await repository.refresh(profileId: profile.id, using: client, force: true)
-    _ = await repository.refreshPluginCatalog(profileId: profile.id, using: client, force: true)
     WidgetCenter.shared.reloadAllTimelines()
     return outcome
   }

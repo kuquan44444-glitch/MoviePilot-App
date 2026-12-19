@@ -71,6 +71,9 @@ targets:
           - PluginWeb/PluginScanViewController.swift
           - PluginWeb/PluginShellSchemeHandler.swift
           - PluginWeb/PluginWebViewPool.swift
+          - NativeV2/Pages/NativeChannelSettingsViews.swift
+          - NativeV2/Pages/NativeGitHubAuthorizationSheet.swift
+          - Playback/ExternalPlayerLauncher.swift
       - path: NativeDesignSystem
     dependencies:
       - package: MoviePilotCore
@@ -100,7 +103,7 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: MoviePilotWidgets
-        excludes: [Info.plist, Widgets.entitlements]
+        excludes: [Info.plist, Widgets.entitlements, Provider.swift, Views.swift, Configuration.swift]
     dependencies:
       - package: MoviePilotCore
     scheme: {}

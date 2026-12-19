@@ -31,7 +31,6 @@ dependencies {
     api(libs.androidx.compose.ui.tooling.preview)
     api(libs.androidx.compose.material3)
     api(libs.androidx.compose.material.icons)
-    api(libs.androidx.window)
     api(libs.coil.compose)
     api(libs.haze)
     api(libs.androidx.activity.compose)

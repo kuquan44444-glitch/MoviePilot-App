@@ -378,8 +378,10 @@ pub fn apply_plugin_form_patch(
         .map_err(|e| CoreFfiError::InvalidJson { msg: e.to_string() })?;
     let patch: serde_json::Value = serde_json::from_str(&patch_json)
         .map_err(|e| CoreFfiError::InvalidJson { msg: e.to_string() })?;
-    let _ = patch;
-    let merged = orig;
+    let mut merged = orig;
+    if let (serde_json::Value::Object(base), serde_json::Value::Object(patch)) = (&mut merged, patch) {
+        for (k, v) in patch { base.insert(k, v); }
+    }
     serde_json::to_string(&merged).map_err(|e| CoreFfiError::InvalidJson { msg: e.to_string() })
 }
 
@@ -392,6 +394,17 @@ pub fn evaluate_plugin_expression(expr: String, model_json: String) -> bool {
 
 /// 分析 5 字段 Cron 表达式并返回中文说明。
 #[uniffi::export]
+fn cron_description_zh(fields: &[String]) -> String {
+    if fields.len() == 5 {
+        if let Some(n) = fields[0].strip_prefix("*/") {
+            if fields[1..].iter().all(|f| f == "*") {
+                return format!("每 {n} 分钟执行一次");
+            }
+        }
+    }
+    String::new()
+}
+
 pub fn analyze_cron_expression(expr: String) -> CronSummaryFfi {
     let fields: Vec<String> = expr.split_whitespace().map(|f| f.to_string()).collect();
     let valid = fields.len() == 5;
@@ -400,7 +413,7 @@ pub fn analyze_cron_expression(expr: String) -> CronSummaryFfi {
         format: if expr.trim().is_empty() { "empty" } else if valid { "fiveFields" } else { "custom" }.to_string(),
         fields,
         has_ambiguous_weekday: false,
-        description_zh: String::new(),
+        description_zh: cron_description_zh(&fields),
         is_valid_five_field: valid,
     }
 }

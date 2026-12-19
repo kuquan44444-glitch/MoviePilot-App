@@ -570,7 +570,7 @@ export class HarmonyWidgetSyncService {
     return fullSnap;
   }
 
-  /** 合并当前账号未过期运行态与后端卡片，拒绝旧格式及错会话缓存。 */
+  /** 插件小组件已下线：不再请求后端插件目录，只写空信封清掉旧快照。 */
   private async syncPluginSnapshots(
     repo: MoviePilotRepository,
     pref: preferences.Preferences,
@@ -580,129 +580,14 @@ export class HarmonyWidgetSyncService {
     server: string,
     user: string
   ): Promise<Record<string, Object>> {
-    const nowTime = currentHhMm();
     const syncEnvelope = nativeWidgetSessionEnvelope(scope, generation, Date.now(), token);
-    const runtimeRaw = String(await pref.get(KEY_PLUGIN_RUNTIME_MAP, '') ?? '');
-    const runtimeEnvelope = asRec(parseJson(runtimeRaw));
-    const runtimeScope = runtimeEnvelope ? strVal(runtimeEnvelope, 'scope', '') : '';
-    const runtimeGeneration = runtimeEnvelope ? numVal(runtimeEnvelope, 'generation', -1) : -1;
-    const runtimeExpires = runtimeEnvelope ? numVal(runtimeEnvelope, 'expiresAt', 0) : 0;
-    const rawRuntimeEntries = runtimeEnvelope && runtimeScope === scope && runtimeGeneration === generation &&
-      runtimeExpires > Date.now() && (strVal(runtimeEnvelope, 'state', '') === 'ready' || strVal(runtimeEnvelope, 'state', '') === 'stale')
-      ? asRec(runtimeEnvelope['entries']) : null;
-    const runtimeMap: Record<string, Object> = {};
-    if (rawRuntimeEntries) {
-      const runtimeKeys = Object.keys(rawRuntimeEntries);
-      for (let i = 0; i < runtimeKeys.length; i++) {
-        const item = asRec(rawRuntimeEntries[runtimeKeys[i]]);
-        if (item && strVal(item, 'scope', '') === scope && numVal(item, 'generation', -1) === generation &&
-          numVal(item, 'expiresAt', 0) > Date.now() && strVal(item, 'state', '') === 'ready') {
-          runtimeMap[runtimeKeys[i]] = item;
-        }
-      }
-    }
-
-    let metaList: Object[] = [];
-    let metaResp = await repo.get(['plugin', 'widgets', 'meta']);
-    if (metaResp.status === 404) {
-      metaResp = await repo.get(['plugin', 'dashboard', 'meta']);
-    }
-    if (metaResp.status < 200 || metaResp.status >= 300) {
-      throw new Error(moviePilotCoreText('插件卡片目录读取失败（HTTP %@）', metaResp.status));
-    }
-    const parsedMeta = parseJson(metaResp.body);
-    if (!hasArrayPayload(parsedMeta)) {
-      throw new Error(moviePilotCoreText('插件卡片目录响应格式无效'));
-    }
-    metaList = unwrapArray(parsedMeta);
-
-    const entries: Record<string, Object>[] = [];
-    const seenKeys = new Set<string>();
-
-    // 先合并运行态推送的小组件快照
-    if (Object.keys(runtimeMap).length > 0) {
-      const rtKeys = Object.keys(runtimeMap);
-      for (let i = 0; i < rtKeys.length; i++) {
-        const compKey = rtKeys[i];
-        const snapRec = asRec(runtimeMap[compKey]);
-        if (!snapRec) { continue; }
-        const normalized = this.normalizePluginSnapshotEntry(compKey, snapRec, nowTime, scope, generation, runtimeExpires);
-        if (normalized) {
-          seenKeys.add(compKey);
-          entries.push(normalized);
-        }
-      }
-    }
-
-    // 拉取后端前 8 个已启用插件小组件快照
-    const cap = Math.min(8, metaList.length);
-    for (let i = 0; i < cap; i++) {
-      const meta = asRec(metaList[i]);
-      if (!meta) { continue; }
-      const pid = strVal(meta, 'plugin_id', strVal(meta, 'pluginId', strVal(meta, 'id', '')));
-      if (pid.length === 0) { continue; }
-      const pname = strVal(meta, 'plugin_name', strVal(meta, 'pluginName', pid));
-      const wkey = strVal(meta, 'key', strVal(meta, 'widgetKey', ''));
-      const compKey = `${pid}::${wkey}`;
-      if (seenKeys.has(compKey)) { continue; }
-
-      const q: Record<string, string> = {};
-      if (wkey.length > 0) { q['key'] = wkey; }
-      let snapObj: Record<string, Object> | null = null;
-      const widgetResp = await repo.get(['plugin', 'widgets', pid], q);
-      if (widgetResp.status >= 200 && widgetResp.status < 300) {
-        snapObj = unwrapObject(parseJson(widgetResp.body));
-        if (!snapObj) { throw new Error(moviePilotCoreText('插件卡片响应格式无效')); }
-      } else if (widgetResp.status !== 404) {
-        throw new Error(moviePilotCoreText('插件卡片读取失败（HTTP %@）', widgetResp.status));
-      }
-      if (!snapObj) {
-        const dashSegs = wkey.length > 0 ? ['plugin', 'dashboard', pid, wkey] : ['plugin', 'dashboard', pid];
-        const dashResp = await repo.get(dashSegs);
-        if (dashResp && dashResp.status >= 200 && dashResp.status < 300) {
-          const dashObj = unwrapObject(parseJson(dashResp.body));
-          if (!dashObj) { throw new Error(moviePilotCoreText('旧版插件仪表盘响应格式无效')); }
-          if (dashObj) {
-            const dashMetrics: Record<string, Object>[] = [
-              makePluginMetric('status', moviePilotCoreText('插件状态'), moviePilotCoreText('运行中'), 'success')
-            ];
-            const fallbackSnap: Record<string, Object> = {};
-            fallbackSnap['pluginId'] = pid;
-            fallbackSnap['pluginName'] = pname;
-            fallbackSnap['widgetKey'] = wkey;
-            fallbackSnap['title'] = strVal(meta, 'name', pname);
-            fallbackSnap['subtitle'] = moviePilotCoreText('已连接插件仪表盘 · 点击直达详情');
-            fallbackSnap['kind'] = 'metrics';
-            fallbackSnap['metrics'] = dashMetrics;
-            snapObj = fallbackSnap;
-          }
-        } else if (dashResp.status !== 404) {
-          throw new Error(moviePilotCoreText('旧版插件仪表盘读取失败（HTTP %@）', dashResp.status));
-        }
-      }
-      if (snapObj) {
-        snapObj['pluginId'] = pid;
-        snapObj['pluginName'] = strVal(snapObj, 'pluginName', strVal(snapObj, 'plugin_name', pname));
-        snapObj['widgetKey'] = wkey;
-        if (strVal(snapObj, 'title', '').length === 0) {
-          snapObj['title'] = strVal(meta, 'name', pname);
-        }
-        const normalized = this.normalizePluginSnapshotEntry(compKey, snapObj, nowTime, scope, generation, syncEnvelope.expiresAt);
-        if (normalized) {
-          seenKeys.add(compKey);
-          entries.push(normalized);
-        }
-      }
-    }
-
-    if (!this.isCurrentWidgetSession(repo, generation, token, server, user)) { throw new Error(moviePilotCoreText('小组件会话已切换')); }
     const envelope: Record<string, Object> = {};
     envelope['scope'] = scope;
     envelope['state'] = 'ready';
     envelope['generation'] = syncEnvelope.generation;
     envelope['generatedAt'] = syncEnvelope.generatedAt;
     envelope['expiresAt'] = syncEnvelope.expiresAt;
-    envelope['entries'] = entries;
+    envelope['entries'] = [];
     return envelope;
   }
 
