@@ -28,8 +28,6 @@
     { "name": "core_rust_bridge", "srcPath": "./commons/core_rust_bridge" },
     { "name": "design_system", "srcPath": "./commons/design_system" },
     { "name": "media_player", "srcPath": "./commons/media_player" },
-    { "name": "medal_3d", "srcPath": "./commons/medal_3d" },
-    { "name": "plugin_host", "srcPath": "./commons/plugin_host" },
     { "name": "auth", "srcPath": "./features/auth" },
     { "name": "discover", "srcPath": "./features/discover" },
     { "name": "media", "srcPath": "./features/media" },

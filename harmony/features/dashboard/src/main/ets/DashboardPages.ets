@@ -55,18 +55,7 @@ import {
   mpSecondaryText,
   mpMutedText
 } from '@moviepilot/design_system';
-import {
-  NativeCommunityMedalsWidget,
-  CommunityMedal3DComponent,
-  MedalRawfileImage,
-  HarmonyMedalTierNameplate
-} from '@moviepilot/medal_3d';
 
-import {
-  NativePluginDataBlocksView,
-  PluginDataBlock,
-  pluginDashboardBlocks
-} from '@moviepilot/plugin_host';
 
 /** 当前管理员会话中实际能展示的插件卡片。 */
 interface DashboardPluginCard {
@@ -75,7 +64,7 @@ interface DashboardPluginCard {
   title: string;
   subtitle: string;
   showBorder: boolean;
-  blocks: PluginDataBlock[];
+  blocks: Object[];
 }
 
 /** 未取得本次会话的汇总时使用无数据初值。 */
@@ -511,7 +500,7 @@ export struct HarmonyDashboardPage {
     try {
       const data = await repo.fetchPluginDashboardCard(owner, meta);
       if (!data) { return null; }
-      const blocks = pluginDashboardBlocks(data.elements, repo.baseUrl);
+      const blocks: Object[] = [];
       if (blocks.length === 0) { return null; }
       return { id: id, name: data.name, title: data.title, subtitle: data.subtitle, showBorder: data.showBorder, blocks: blocks };
     } catch {
@@ -758,7 +747,7 @@ export struct HarmonyDashboardPage {
               text: this.userLevel >= 2 ? harmonyText(this.locale, this.getUIContext(), '已认证') : harmonyText(this.locale, this.getUIContext(), '未认证'),
               tintHex: this.userLevel >= 2 ? '#34C759' : '#F29B38'
             })
-            if (this.community.earnedCount > 0) {
+            if (false) {
               Row({ space: 4 }) {
                 SymbolGlyph($r('sys.symbol.star_circle'))
                   .fontSize(12)
@@ -962,223 +951,9 @@ export struct HarmonyDashboardPage {
     }.padding(20).width('100%').height('100%')
   }
 
-  @Builder
-  medalDetailActionBodyBuilder(medal: MpCommunityMedal) {
-    Column({ space: 12 }) {
-      Row({ space: 8 }) {
-        HarmonyMedalTierNameplate({
-          tier: medal.tier,
-          isTiered: medal.id === 'code' || medal.id === 'plugin',
-          compact: false
-        })
-        NativeAdaptiveBadge({ text: medal.category, tintHex: this.accentHex })
-        NativeAdaptiveBadge({
-          text: harmonyText(this.locale, this.getUIContext(), medal.earned ? '已解锁' : '未解锁'),
-          tintHex: medal.earned ? '#34C759' : '#9AA4B2'
-        })
-        if (medal.worn || this.community.wornMedalId === medal.id) {
-          NativeAdaptiveBadge({ text: harmonyText(this.locale, this.getUIContext(), '当前佩戴'), tintHex: this.accentHex, filled: true })
-        }
-      }.width('100%')
 
-      if (medal.id === 'code' || medal.id === 'plugin') {
-        CinematicPanel({ panelPadding: 14, cornerRadius: 16 }) {
-          Column({ space: 10 }) {
-            Row() {
-              Text(harmonyText(this.locale, this.getUIContext(), '晋升里程碑')).fontSize(13.5).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark))
-              Blank()
-              Text(medal.earned ? harmonyText(this.locale, this.getUIContext(), '已达 Tier %@', medal.tier) : harmonyText(this.locale, this.getUIContext(), '待解锁')).fontSize(12).fontColor('#F5C451').fontWeight(FontWeight.Medium)
-            }.width('100%')
 
-            Row({ space: 6 }) {
-              ForEach([1, 2, 3, 4], (step: number) => {
-                Column({ space: 4 }) {
-                  Row()
-                    .width('100%')
-                    .height(6)
-                    .borderRadius(3)
-                    .backgroundColor((medal.earned && step <= medal.tier) ? '#F5C451' : HarmonyThemeColors.chipFill(this.isDark))
-                  Text(`T${step}`)
-                    .fontSize(10.5)
-                    .fontWeight((medal.earned && step === medal.tier) ? FontWeight.Bold : FontWeight.Normal)
-                    .fontColor((medal.earned && step <= medal.tier) ? '#F5C451' : mpSecondaryText(this.isDark))
-                }
-                .layoutWeight(1)
-                .alignItems(HorizontalAlign.Center)
-              }, (step: number) => `tier_step_${step}`)
-            }.width('100%')
-          }.width('100%')
-        }
-      }
 
-      CinematicPanel({ panelPadding: 14, cornerRadius: 16 }) {
-        Column({ space: 6 }) {
-          Text(harmonyText(this.locale, this.getUIContext(), '解锁条件与贡献记录'))
-            .fontSize(13.5).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).width('100%')
-          Text(medal.criteria || medal.subtitle)
-            .fontSize(12.5).fontColor(mpSecondaryText(this.isDark)).lineHeight(18).width('100%')
-          if ((medal.facts ?? []).length > 0) {
-            ForEach(medal.facts ?? [], (fact: string, fIdx: number) => {
-              Text(`• ${fact}`).fontSize(12).fontColor(this.accentHex).width('100%')
-            }, (fact: string, fIdx: number) => `dmf_${fIdx}_${fact}`)
-          }
-        }.alignItems(HorizontalAlign.Start)
-      }
-
-      Button(harmonyText(this.locale, this.getUIContext(), (medal.worn || this.community.wornMedalId === medal.id) ? '取消佩戴' : '佩戴勋章'))
-        .width('100%').height(44).borderRadius(22)
-        .backgroundColor((medal.worn || this.community.wornMedalId === medal.id) ? HarmonyThemeColors.chipFill(this.isDark) : this.accentHex)
-        .fontColor((medal.worn || this.community.wornMedalId === medal.id) ? mpPrimaryText(this.isDark) : Color.White)
-        .fontWeight(FontWeight.Bold)
-        .enabled(!this.medalBusy && medal.earned)
-        .opacity(medal.earned ? 1 : 0.45)
-        .onClick(async () => {
-          if (!this.selectedMedal) { return; }
-          const cur = this.selectedMedal;
-          const isCurrentlyWorn = cur.worn || this.community.wornMedalId === cur.id;
-          const nextWearId = isCurrentlyWorn ? '' : cur.id;
-          this.medalBusy = true;
-          const ok = await MoviePilotRepository.shared().wearCommunityMedal(nextWearId);
-          if (ok) {
-            const nextState = await MoviePilotRepository.shared().fetchCommunityMedals();
-            this.community = nextState;
-            const updated = nextState.medals.find((x: MpCommunityMedal) => x.id === cur.id);
-            if (updated) { this.selectedMedal = updated; }
-            this.medalFeedback = harmonyText(this.locale, this.getUIContext(), isCurrentlyWorn ? '已取消佩戴「%@」' : '已佩戴「%@」', cur.title);
-          } else {
-            this.medalFeedback = harmonyText(this.locale, this.getUIContext(), '更新佩戴状态失败，请确认已关联 GitHub 账号');
-          }
-          this.medalBusy = false;
-        })
-    }
-    .width('100%')
-    .alignItems(HorizontalAlign.Start)
-  }
-
-  @Builder
-  medalShowcaseSheetBuilder() {
-    Column({ space: 12 }) {
-      if (this.selectedMedal) {
-        HarmonySheetHeader({
-          title: this.selectedMedal.title,
-          cancelText: harmonyText(this.locale, this.getUIContext(), '关闭'),
-          actionText: harmonyText(this.locale, this.getUIContext(), this.medalBusy ? '刷新中' : '刷新勋章'),
-          actionEnabled: !this.medalBusy,
-          onCancel: () => { this.showMedalSheet = false; },
-          onAction: async () => {
-            this.medalBusy = true;
-            const nextState = await MoviePilotRepository.shared().refreshCommunityMedals();
-            this.community = nextState;
-            const curId = this.selectedMedal ? this.selectedMedal.id : '';
-            const refreshed = nextState.medals.find((x: MpCommunityMedal) => x.id === curId);
-            if (refreshed) { this.selectedMedal = refreshed; }
-            this.medalFeedback = harmonyText(this.locale, this.getUIContext(), '已同步最新社区勋章数据');
-            this.medalBusy = false;
-          }
-        })
-
-        if (this.community.medals.length > 1) {
-          Scroll() {
-            Row({ space: 8 }) {
-              ForEach(this.community.medals, (m: MpCommunityMedal) => {
-                Row({ space: 6 }) {
-                  MedalRawfileImage({
-                    assetName: m.badgeAsset,
-                    imgSize: 22,
-                    imgOpacity: m.earned ? 1.0 : 0.35,
-                    showSoftDropShadow: false
-                  })
-                  Text(m.title)
-                    .fontSize(12)
-                    .fontWeight(this.selectedMedal?.id === m.id ? FontWeight.Bold : FontWeight.Medium)
-                    .fontColor(this.selectedMedal?.id === m.id ? Color.White : mpPrimaryText(this.isDark))
-                }
-                .padding({ left: 8, right: 12, top: 5, bottom: 5 })
-                .borderRadius(16)
-                .backgroundColor(this.selectedMedal?.id === m.id ? this.accentHex : HarmonyThemeColors.chipFill(this.isDark))
-                .onClick(() => {
-                  this.selectedMedal = m;
-                  this.medalFeedback = '';
-                })
-              }, (m: MpCommunityMedal) => `sw_${m.id}_${m.tier}`)
-            }
-          }
-          .scrollable(ScrollDirection.Horizontal)
-          .scrollBar(BarState.Off)
-          .width('100%')
-        }
-
-        if (this.medalFeedback.length > 0) {
-          Text(harmonyText(this.locale, this.getUIContext(), this.medalFeedback)).fontSize(12).fontColor('#34C759').width('100%')
-        }
-
-        if (this.isMedalShortLandscape()) {
-          Row({ space: 18 }) {
-            Scroll() {
-              Column() {
-                CommunityMedal3DComponent({
-                  medalId: this.selectedMedal.id,
-                  frontAsset: this.selectedMedal.frontAsset,
-                  backAsset: this.selectedMedal.backAsset,
-                  title: this.selectedMedal.title,
-                  subtitle: this.selectedMedal.subtitle,
-                  ownerName: this.community.githubLogin,
-                  earnedDate: this.selectedMedal.earnedDate,
-                  medalSize: 164
-                })
-              }
-              .padding({ bottom: 12 })
-            }
-            .align(Alignment.Top)
-            .scrollBar(BarState.Off)
-            .width(204)
-            .height('100%')
-
-            Scroll() {
-              Column({ space: 12 }) {
-                this.medalDetailActionBodyBuilder(this.selectedMedal)
-              }
-              .width('100%')
-              .padding({ bottom: 20 })
-            }
-            .align(Alignment.Top)
-            .scrollBar(BarState.Off)
-            .layoutWeight(1)
-            .height('100%')
-          }
-          .width('100%')
-          .layoutWeight(1)
-        } else {
-          Scroll() {
-            Column({ space: 14 }) {
-              CommunityMedal3DComponent({
-                medalId: this.selectedMedal.id,
-                frontAsset: this.selectedMedal.frontAsset,
-                backAsset: this.selectedMedal.backAsset,
-                title: this.selectedMedal.title,
-                subtitle: this.selectedMedal.subtitle,
-                ownerName: this.community.githubLogin,
-                earnedDate: this.selectedMedal.earnedDate,
-                medalSize: 240
-              })
-
-              this.medalDetailActionBodyBuilder(this.selectedMedal)
-            }
-            .alignItems(HorizontalAlign.Center)
-            .padding({ bottom: 24 })
-          }
-          .align(Alignment.Top)
-          .scrollBar(BarState.Off)
-          .layoutWeight(1)
-          .width('100%')
-        }
-      }
-    }
-    .padding(20)
-    .width('100%')
-    .height('100%')
-    .alignItems(HorizontalAlign.Center)
-  }
 
   /** 单方向保留最近有效值，只有失败或陈旧时才显示说明。 */
   @Builder
@@ -1314,19 +1089,6 @@ export struct HarmonyDashboardPage {
           }
         }
       }
-    } else if (modId === 'medals' && this.community.medals.length > 0) {
-      NativeCommunityMedalsWidget({
-        githubLogin: this.community.githubLogin,
-        earnedCount: this.community.earnedCount,
-        totalCount: this.community.totalCount,
-        wornMedalId: this.community.wornMedalId ?? '',
-        medals: this.community.medals,
-        onSelectMedal: (m: MpCommunityMedal) => {
-          this.selectedMedal = m;
-          this.medalFeedback = '';
-          this.showMedalSheet = true;
-        }
-      })
     } else if (modId === 'memory') {
       Column({ space: 10 }) {
         Text(harmonyText(this.locale, this.getUIContext(), '内存占用')).fontSize(18).fontWeight(FontWeight.Bold).fontColor(mpPrimaryText(this.isDark)).width('100%')
@@ -1590,11 +1352,11 @@ export struct HarmonyDashboardPage {
           if (card.subtitle.length > 0) {
             Text(card.subtitle).fontSize(12).fontColor(mpSecondaryText(this.isDark)).width('100%')
           }
-          NativePluginDataBlocksView({ blocks: card.blocks })
+          Column() {}
         }.width('100%')
       }
     } else {
-      NativePluginDataBlocksView({ blocks: card.blocks })
+      Column() {}
     }
   }
 
@@ -1702,14 +1464,6 @@ export struct HarmonyDashboardPage {
         backgroundColor: HarmonyThemeColors.overlayFallback(this.isDark)
       })
       Blank().width(0).height(0).bindSheet($$this.showModulesSheet, this.modulesSheetBuilder(), {
-        detents: [SheetSize.LARGE],
-        preferType: HarmonyAdaptiveLayout.sheetPreferType(this.windowWidthVp),
-        blurStyle: BlurStyle.COMPONENT_REGULAR,
-        dragBar: true,
-        showClose: false,
-        backgroundColor: HarmonyThemeColors.overlayFallback(this.isDark)
-      })
-      Blank().width(0).height(0).bindSheet($$this.showMedalSheet, this.medalShowcaseSheetBuilder(), {
         detents: [SheetSize.LARGE],
         preferType: HarmonyAdaptiveLayout.sheetPreferType(this.windowWidthVp),
         blurStyle: BlurStyle.COMPONENT_REGULAR,

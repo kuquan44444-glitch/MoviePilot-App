@@ -1,4 +1,3 @@
 export {
-  HarmonySettingsHubPage,
-  HarmonyPluginsPage
+  HarmonySettingsHubPage
 } from './src/main/ets/SettingsPages';
