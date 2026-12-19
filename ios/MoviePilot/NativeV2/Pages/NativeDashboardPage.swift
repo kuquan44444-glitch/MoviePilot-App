@@ -112,8 +112,7 @@ final class NativeDashboardScheduleRefreshCoordinator: ObservableObject {
         statistics: cached.statistics, storage: cached.storage, recentImports: cached.recentImports,
         downloader: cached.downloader, activeDownloads: cached.activeDownloads,
         cpuSamples: cached.cpuSamples, memory: cached.memory, networkSamples: cached.networkSamples,
-        transferTrend: cached.transferTrend, schedules: latest, systemInfo: cached.systemInfo,
-        communityProfile: cached.communityProfile),
+        transferTrend: cached.transferTrend, schedules: latest, systemInfo: cached.systemInfo),
       for: "dashboard|overview.v3", session: session)
   }
 }
@@ -149,8 +148,6 @@ struct NativeDashboardPage: View {
   @State private var showsAllSchedules = false
   @State private var transferTrend: [Int] = []
   @State private var systemInfo: NativeDashboardSystemInfo?
-  @State private var communityProfile: CommunityProfile?
-  @State private var presentedMedalKey: PresentedCommunityMedalKey?
   @State private var widgetItems: [NativeDashboardWidgetConfig] =
     NativeDashboardWidgetConfig.defaults
   @State private var loading = false
@@ -200,7 +197,6 @@ struct NativeDashboardPage: View {
       _realtimePresence = State(initialValue: realtimeModel.presence)
       _transferTrend = State(initialValue: cached.transferTrend)
       _systemInfo = State(initialValue: cached.systemInfo)
-      _communityProfile = State(initialValue: cached.communityProfile)
       _hasLoadedOnce = State(initialValue: true)
     } else {
       _hasLoadedOnce = State(initialValue: true)
@@ -226,7 +222,6 @@ struct NativeDashboardPage: View {
       || realtimePresence.hasNetwork || !transferTrend.isEmpty
       || scheduleCoordinator.schedules != nil
       || systemInfo != nil
-      || (communityProfile?.hasEarnedMedals == true)
   }
 
   /// 「我的媒体库」分组：继续观看、稍后观看、观看历史。
@@ -306,12 +301,6 @@ struct NativeDashboardPage: View {
     !hasLoadedOnce && !hasAnyContent
   }
 
-  /// 当前已获得的已知社区勋章枚数。
-  private var earnedMedalCount: Int {
-    guard let profile = communityProfile, profile.hasEarnedMedals else { return 0 }
-    return profile.orderedKnownMedals.count
-  }
-
   /// 主体使用连续渐变底色，首项固定为用户身份卡片，下方流式呈现所有已启用仪表盘组件，底部提供「编辑仪表盘组件」胶囊入口。
   var body: some View {
     let resolvedWidth = NativeDeviceLayout.resolvedContainerWidth(containerWidth)
@@ -324,7 +313,6 @@ struct NativeDashboardPage: View {
           NativeDashboardUserProfileCard(
             session: session,
             user: snapshot.user,
-            earnedMedalCount: earnedMedalCount,
             currentLanguage: currentLanguage
           )
 
@@ -375,7 +363,7 @@ struct NativeDashboardPage: View {
   private func hasRenderableWidgetContent(for item: NativeDashboardWidgetConfig) -> Bool {
     switch item.id {
     case "communityMedals":
-      return communityProfile?.hasEarnedMedals == true
+      return false
     case "statistics":
       return statistics != nil
     case "storage":
@@ -2135,11 +2123,6 @@ private struct NativeDashboardWidgetsSheet: View {
   }
 }
 
-private struct PresentedCommunityMedalKey: Identifiable {
-  let key: String
-  var id: String { key }
-}
-
 private struct NativeDashboardCacheSnapshot {
   let statistics: NativeDashboardStatistics?
   let storage: NativeDashboardStorage?
@@ -2152,7 +2135,6 @@ private struct NativeDashboardCacheSnapshot {
   let transferTrend: [Int]
   let schedules: [NativeDashboardSchedule]?
   let systemInfo: NativeDashboardSystemInfo?
-  let communityProfile: CommunityProfile?
 }
 
 /// 「我的」页顶部用户身份概览卡片：统一供管理员仪表盘与普通成员个人页置顶展示真实头像、在线状态、角色与认证徽章、社区勋章统计及当前实例地址。
@@ -2160,7 +2142,6 @@ private struct NativeDashboardCacheSnapshot {
 struct NativeDashboardUserProfileCard: View {
   let session: NativeSession
   let user: SessionUser
-  var earnedMedalCount: Int = 0
   var currentLanguage: AppLanguage = .current
 
   @ObservedObject private var appearance = NativeAppearanceStore.shared

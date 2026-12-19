@@ -378,9 +378,6 @@ public final class APIClient: Sendable {
           for (key, value) in extraHeaders {
             request.setValue(value, forHTTPHeaderField: key)
           }
-          if endpoint.agentHistoryV2 {
-            request.setValue("2", forHTTPHeaderField: "X-MoviePilot-Agent-History")
-          }
           CloudflareAccessCredentialRegistry.shared.applyHeaders(to: &request, for: address)
 
           let (bytes, raw) = try await session.bytes(for: request)
@@ -389,11 +386,6 @@ public final class APIClient: Sendable {
             throw APIError.invalidResponse
           }
           try await Self.checkStatus(http, bytes: bytes)
-          if endpoint.agentHistoryV2 {
-            guard http.value(forHTTPHeaderField: "X-MoviePilot-Agent-History") == "2",
-              http.mimeType?.lowercased() == "text/event-stream"
-            else { throw APIError.invalidResponse }
-          }
           let controlHeader = http.value(forHTTPHeaderField: "X-MoviePilot-Agent-Control")
           if token != nil, let cookie = APIResourceCookie(response: http) {
             resourceCookies.capture(cookie)
@@ -482,7 +474,7 @@ public final class APIClient: Sendable {
     as type: Value.Type = Value.self
   ) async throws -> APIResult<Value> {
     try Task.checkCancellation()
-    guard fileData.count <= AgentAttachmentContract.maximumBytes else {
+    guard fileData.count <= 32 * 1024 * 1024 else {
       throw APIError.invalidEndpoint
     }
     let url = try endpoint.url(for: address)
@@ -783,9 +775,6 @@ public final class APIClient: Sendable {
       request.setValue("application/json; charset=utf-8", forHTTPHeaderField: "Content-Type")
     }
     if let token { request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
-    if endpoint.agentHistoryV2 {
-      request.setValue("2", forHTTPHeaderField: "X-MoviePilot-Agent-History")
-    }
     CloudflareAccessCredentialRegistry.shared.applyHeaders(to: &request, for: address)
     do {
       let (bytes, raw) = try await session.bytes(for: request)
@@ -794,11 +783,6 @@ public final class APIClient: Sendable {
         throw APIError.invalidResponse
       }
       try await Self.checkStatus(http, bytes: bytes)
-      if endpoint.agentHistoryV2 {
-        guard http.value(forHTTPHeaderField: "X-MoviePilot-Agent-History") == "2" else {
-          throw APIError.invalidResponse
-        }
-      }
       let hasBody = http.statusCode != 204 && endpoint.method != .head
       if hasBody {
         guard let mime = http.mimeType?.lowercased() else { throw APIError.invalidResponse }

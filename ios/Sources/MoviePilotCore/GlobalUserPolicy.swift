@@ -9,12 +9,6 @@ public struct GlobalUserPolicy: Equatable, Sendable {
   /// 默认策略：智能助手关闭，资源搜索与音乐默认开启，兼容未下发开关的旧版后端。
   public static let `default` = GlobalUserPolicy()
 
-  /// 服务端是否启用了智能助手（`AI_AGENT_ENABLE`）。
-  public let isAgentEnabled: Bool
-  /// 服务端是否隐藏了全局悬浮助手入口（`AI_AGENT_HIDE_ENTRY`）。
-  public let isAgentEntryHidden: Bool
-  /// 管理员配置的默认助手形象标识（`AI_AGENT_PET`）。
-  public let defaultPetID: String
   /// 服务端是否开启 APP 资源搜索与站点入口（`APP_RESOURCE_SEARCH_ENABLE`）。
   public let isResourceSearchEnabled: Bool
   /// 服务端音乐全局开关，旧后端缺省时保持开启。
@@ -22,22 +16,11 @@ public struct GlobalUserPolicy: Equatable, Sendable {
 
   /// 创建全局用户功能策略快照。
   public init(
-    isAgentEnabled: Bool = false,
-    isAgentEntryHidden: Bool = false,
-    defaultPetID: String = "",
     isResourceSearchEnabled: Bool = true,
     isMusicEnabled: Bool = true
   ) {
-    self.isAgentEnabled = isAgentEnabled
-    self.isAgentEntryHidden = isAgentEntryHidden
-    self.defaultPetID = defaultPetID
     self.isResourceSearchEnabled = isResourceSearchEnabled
     self.isMusicEnabled = isMusicEnabled
-  }
-
-  /// 仅当后端启用了智能助手且未隐藏全局悬浮入口时，才允许展示悬浮智能助手与形象开关。
-  public var canShowFloatingAssistant: Bool {
-    isAgentEnabled && !isAgentEntryHidden
   }
 
   /// 关闭音乐时屏蔽音乐与音频类型，影视及未指定类型继续沿用原有行为。
@@ -65,19 +48,11 @@ public struct GlobalUserPolicy: Equatable, Sendable {
   /// 从 `/api/v1/system/global/user` 的字典响应解析全局用户策略，同时兼容 `{"data": {...}}` 外层封装与扁平字典。
   public static func parse(from json: [String: Any]) -> GlobalUserPolicy {
     let data = (json["data"] as? [String: Any]) ?? json
-    let isAgentEnabled = parseBool(data["AI_AGENT_ENABLE"], defaultValue: false)
-    let isAgentEntryHidden = parseBool(data["AI_AGENT_HIDE_ENTRY"], defaultValue: false)
-    let defaultPetID =
-      ((data["AI_AGENT_PET"] as? String) ?? "")
-      .trimmingCharacters(in: .whitespacesAndNewlines)
     let isResourceSearchEnabled = parseBool(
       data["APP_RESOURCE_SEARCH_ENABLE"],
       defaultValue: true
     )
     return GlobalUserPolicy(
-      isAgentEnabled: isAgentEnabled,
-      isAgentEntryHidden: isAgentEntryHidden,
-      defaultPetID: defaultPetID,
       isResourceSearchEnabled: isResourceSearchEnabled,
       isMusicEnabled: parseBool(data["MUSIC_ENABLE"], defaultValue: true)
     )

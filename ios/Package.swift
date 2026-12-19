@@ -13,7 +13,16 @@ let package = Package(
     .library(name: "MoviePilotPluginForms", targets: ["MoviePilotPluginForms"]),
   ],
   targets: [
-    .target(name: "MoviePilotCore", resources: [.process("Resources")]),
+    .target(
+      name: "MoviePilotCore",
+      exclude: [
+        "AgentAttachmentContract.swift", "AgentConversationAdapter.swift",
+        "AgentConversationCallback.swift", "AgentConversationEventValidation.swift",
+        "AgentConversationSessionAliases.swift", "AgentConversationStopResult.swift",
+        "AgentHistoryProtocol.swift", "AgentHistoryRecovery.swift",
+        "AgentMarkdownParser.swift", "CommunityMedalsModel.swift",
+      ],
+      resources: [.process("Resources")]),
     .target(name: "MoviePilotAPI", dependencies: ["MoviePilotCore"]),
     .target(name: "MoviePilotSession", dependencies: ["MoviePilotAPI", "MoviePilotCore"]),
     .target(name: "MoviePilotPluginUI"),
