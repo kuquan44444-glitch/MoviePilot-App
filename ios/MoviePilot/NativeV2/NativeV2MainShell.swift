@@ -334,7 +334,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
       }
     ) {
       NavigationStack {
-        NativeAgentChatPage(session: session, initialPrompt: pendingAgentPrompt)
+        EmptyView()
           .toolbar {
             ToolbarItem(placement: .topBarLeading) {
               Button {
@@ -1424,35 +1424,31 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         onOpenGlobalSearch: canDiscover ? { selectedTab = .search } : nil
       )
     case .subscribeCommunity:
-      NativeSubscribeCommunityPage(session: session)
+      EmptyView()
     case .downloads:
-      NativeDownloadsPage(session: session, currentLanguage: currentLanguage)
+      EmptyView()
     case .calendar:
       NativeCalendarPage(session: session)
     case .resources:
-      NativeResourceSearchPage(session: session, target: .lastResults)
-    case .resourcesQuery(let keyword, let browseHome):
-      NativeResourceSearchPage(
-        session: session, target: .lastResults, initialKeyword: keyword, browseHome: browseHome)
+      EmptyView()
+    case .resourcesQuery:
+      EmptyView()
     case .history:
-      NativeTransferHistoryPage(session: session, currentLanguage: currentLanguage)
-    case .historyQuery(let search):
-      NativeTransferHistoryPage(
-        session: session, currentLanguage: currentLanguage, initialSearch: search)
+      EmptyView()
+    case .historyQuery:
+      EmptyView()
     case .sites:
-      NativeSitesPage(session: session)
+      EmptyView()
     case .messages:
       NativeMessagesPage(session: session)
     case .agent:
-      NativeAgentChatPage(session: session)
+      EmptyView()
     case .files:
-      NativeFileManagerPage(session: session, currentLanguage: currentLanguage)
-    case .filesTarget(let storage, let path):
-      NativeFileManagerPage(
-        session: session, currentLanguage: currentLanguage, initialStorage: storage,
-        initialPath: path)
+      EmptyView()
+    case .filesTarget:
+      EmptyView()
     case .workflows:
-      NativeWorkflowsPage(session: session)
+      EmptyView()
     case .settingsHub:
       NativeSettingsHubPage(
         session: session,
@@ -1480,13 +1476,13 @@ struct NativeV2MainShell<PluginDestination: View>: View {
     case .settings:
       NativeSystemSettingsPage(session: session)
     case .systemModule(let domain):
-      NativeSystemModulesPage(session: session, initialDomain: domain)
+      EmptyView()
     case .diagnostics(let tool):
-      NativeDiagnosticsToolsPage(session: session, initialTool: tool)
+      EmptyView()
     case .users:
       NativeUsersPage(session: session)
     case .pluginMarket:
-      NativePluginMarketPage(session: session)
+      EmptyView()
     case .appearance:
       NativeAppearanceSettingsPage()
     case .channelAuth:
@@ -1650,7 +1646,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
   private static func isResourceSearchGated(_ destination: NativeWorkspaceDestination) -> Bool {
     switch destination {
     case .resources, .resourcesQuery, .sites, .downloads, .subscribeSearchSettings,
-      .mediaSourceSettings, .downloadersManage, .systemModule(.siteScope):
+      .mediaSourceSettings, .downloadersManage, .systemModule("site_scope"):
       true
     default:
       false
@@ -1905,7 +1901,7 @@ struct NativeV2MainShell<PluginDestination: View>: View {
         return
       }
       guard let domain = Self.systemModuleDomain(for: rawDomain) else { return }
-      if domain == .siteScope, !policyStore.isResourceSearchEnabled {
+      if domain == "site_scope", !policyStore.isResourceSearchEnabled {
         routeHub.postBanner(t("当前服务器已关闭 APP 资源搜索功能。"))
         return
       }
@@ -2007,28 +2003,28 @@ struct NativeV2MainShell<PluginDestination: View>: View {
   }
 
   /// 将深度链接系统模块标识映射为原生设置模块枚举。
-  private static func systemModuleDomain(for raw: String) -> NativeSystemModulesPage.Domain? {
+  private static func systemModuleDomain(for raw: String) -> String? {
     switch raw {
-    case "site_scope": .siteScope
-    case "directories": .directories
-    case "services": .services
-    case "notifications": .notifications
-    case "rules": .rules
-    case "scraping": .scraping
-    case "nettest": .nettest
+    case "site_scope": "site_scope"
+    case "directories": "directories"
+    case "services": "services"
+    case "notifications": "notifications"
+    case "rules": "rules"
+    case "scraping": "scraping"
+    case "nettest": "nettest"
     default: nil
     }
   }
 
   /// 将深度链接诊断工具标识映射为原生工具枚举。
-  private static func diagnosticsTool(for raw: String) -> NativeDiagnosticsToolsPage.Tool? {
+  private static func diagnosticsTool(for raw: String) -> String? {
     switch raw {
-    case "health": .health
-    case "nettest": .nettest
-    case "rule_test": .ruleTest
-    case "words": .words
-    case "live_log": .liveLog
-    case "scheduler": .scheduler
+    case "health": "health"
+    case "nettest": "nettest"
+    case "rule_test": "rule_test"
+    case "words": "words"
+    case "live_log": "live_log"
+    case "scheduler": "scheduler"
     default: nil
     }
   }
@@ -3159,8 +3155,8 @@ enum NativeWorkspaceDestination: Hashable {
   case workflows
   case settingsHub
   case settings
-  case systemModule(NativeSystemModulesPage.Domain)
-  case diagnostics(NativeDiagnosticsToolsPage.Tool)
+  case systemModule(String)
+  case diagnostics(String)
   case users
   case pluginMarket
   case appearance

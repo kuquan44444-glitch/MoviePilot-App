@@ -169,9 +169,7 @@ struct NativeExplorePage: View {
         set: { if !$0 { contextResourceItem = nil } })
     ) {
       if let item = contextResourceItem {
-        NativeResourceSearchPage(
-          session: session,
-          target: .media(identity: item.identity, title: item.title, season: nil))
+        EmptyView()
       }
     }
     .task { await loadExtraSources() }

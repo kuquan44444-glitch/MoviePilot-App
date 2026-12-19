@@ -900,21 +900,9 @@ struct NativeMediaServerDetailPage: View {
   private func resourceSearchDestination(_ detail: MediaServerItemDetailDTO) -> some View {
     let searchTitle = detail.seriesName ?? detail.title
     if let ext = effectiveExternalIdentity {
-      NativeResourceSearchPage(
-        session: session,
-        target: .media(
-          identity: NativeMediaIdentity(source: ext.source, mediaID: ext.mediaID, type: ext.type),
-          title: searchTitle,
-          season: detail.seasonNumber
-        )
-      )
+      EmptyView()
     } else {
-      NativeResourceSearchPage(
-        session: session,
-        target: .lastResults,
-        initialKeyword: searchTitle,
-        browseHome: false
-      )
+      EmptyView()
     }
   }
 

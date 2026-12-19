@@ -27,7 +27,22 @@ targets:
     platform: iOS
     sources:
       - path: MoviePilot
-        excludes: [Resources/Info.plist]
+        excludes:
+          - Resources/Info.plist
+          - NativeV2/Pages/NativeWorkflowsPage.swift
+          - NativeV2/Pages/NativeWorkflowCanvasPage.swift
+          - NativeV2/Pages/NativeDownloadsPage.swift
+          - NativeV2/Pages/NativeDiagnosticsToolsPage.swift
+          - NativeV2/Pages/NativeSystemModulesPage.swift
+          - NativeV2/Pages/NativeResourceSearchPage.swift
+          - NativeV2/Pages/NativeBluRaySheet.swift
+          - NativeV2/Pages/NativeSubscribeCommunityPage.swift
+          - NativeV2/Pages/NativeTransferHistoryPage.swift
+          - NativeV2/Pages/NativeSitesPage.swift
+          - NativeV2/Pages/NativeDeviceSmbPage.swift
+          - NativeV2/Pages/NativeFileManagerPage.swift
+          - NativeV2/Pages/NativePluginMarketPage.swift
+          - NativeV2/Pages/NativeAgentChatPage.swift
       - path: NativeDesignSystem
     preBuildScripts:
       - name: Build Device SMB

@@ -282,7 +282,6 @@ final class NativeAppModel: ObservableObject {
       NativeSystemRouteHub.shared.clearPending()
     }
     manager.disconnect()
-    NativeAgentChatStore.resetAll()
     NativeAgentPetStore.resetAll()
     NativeGlobalUserPolicyStore.resetAll()
     NativeMediaPlaybackLauncher.shared.dismissSessionBoundPlayer(animated: false)
@@ -424,7 +423,6 @@ final class NativeAppModel: ObservableObject {
       try manager.logout()
       isSwitchingServer = false
       previousAuthenticatedInstance = nil
-      NativeAgentChatStore.resetAll()
       NativeAgentPetStore.resetAll()
       NativeGlobalUserPolicyStore.resetAll()
       PluginWebViewPool.shared.resetForSessionChange()
@@ -467,7 +465,6 @@ final class NativeAppModel: ObservableObject {
       previousAuthenticatedInstance = nil
       let target = selected ?? saved.first(where: { $0.id == instance.id })
       if let target { selected = target }
-      NativeAgentChatStore.resetAll()
       NativeAgentPetStore.resetAll()
       NativeGlobalUserPolicyStore.resetAll()
       PluginWebViewPool.shared.resetForSessionChange()

@@ -195,7 +195,7 @@ struct NativeV2RootView: View {
     }
     .environment(\.locale, Locale(identifier: model.language.rawValue))
     .nativeAppearanceRoot()
-    .sheet(isPresented: $showsDeviceSmb) { NativeDeviceSmbPage() }
+    .sheet(isPresented: $showsDeviceSmb) { EmptyView() }
     .onChange(of: manager.state) { state in
       if case .authenticated(let snapshot) = state, snapshot.user.isSuperuser {
         return

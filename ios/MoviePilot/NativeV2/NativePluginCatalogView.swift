@@ -70,7 +70,7 @@ struct NativePluginCatalogView: View {
     .toolbar {
       ToolbarItem(placement: .topBarTrailing) {
         NavigationLink {
-          NativePluginMarketPage(session: session)
+          EmptyView()
         } label: {
           Label(L10n.text("插件市场"), systemImage: "bag.fill")
         }

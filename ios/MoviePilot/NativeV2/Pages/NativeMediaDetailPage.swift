@@ -1171,25 +1171,9 @@ struct NativeMediaDetailPage: View {
       ? detail.mediaID! : identity.mediaID)
       .trimmingCharacters(in: .whitespacesAndNewlines)
     if !resolvedSource.isEmpty, !resolvedID.isEmpty, resolvedID != "0" {
-      NativeResourceSearchPage(
-        session: session,
-        target: .media(
-          identity: NativeMediaIdentity(
-            source: resolvedSource,
-            mediaID: resolvedID,
-            type: MediaSummaryItem.normalizeMediaType(detail.type) ?? identity.type
-          ),
-          title: resolvedTitle,
-          season: nil
-        )
-      )
+      EmptyView()
     } else {
-      NativeResourceSearchPage(
-        session: session,
-        target: .lastResults,
-        initialKeyword: detail.title ?? "",
-        browseHome: false
-      )
+      EmptyView()
     }
   }
 
@@ -3247,32 +3231,11 @@ struct NativeMediaSeasonDetailPage: View {
 
     if let episode {
       let keyword = "\(baseTitle) \(String(format: "S%02dE%02d", seasonNumber, episode))"
-      NativeResourceSearchPage(
-        session: session,
-        target: .lastResults,
-        initialKeyword: keyword,
-        browseHome: false
-      )
+      EmptyView()
     } else if !resolvedSource.isEmpty, !resolvedID.isEmpty, resolvedID != "0" {
-      NativeResourceSearchPage(
-        session: session,
-        target: .media(
-          identity: NativeMediaIdentity(
-            source: resolvedSource,
-            mediaID: resolvedID,
-            type: "电视剧"
-          ),
-          title: "\(baseTitle) \(seasonInfo.displayTitle)",
-          season: seasonNumber
-        )
-      )
+      EmptyView()
     } else {
-      NativeResourceSearchPage(
-        session: session,
-        target: .lastResults,
-        initialKeyword: "\(baseTitle) S\(String(format: "%02d", seasonNumber))",
-        browseHome: false
-      )
+      EmptyView()
     }
   }
 
