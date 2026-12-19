@@ -236,12 +236,14 @@ export struct HarmonyDashboardPage {
   onOpenContinueWatching: () => void = () => {};
   onOpenWatchLater: () => void = () => {};
   onNavigate: (routeId: string) => void = () => {};
+  @BuilderParam settingsContent: () => void = this.emptySettingsContent;
+  @Builder private emptySettingsContent() { Column() {} }
 
   /** 恢复模块及首次汇总，实时速率等待页面可见。 */
   aboutToAppear(): void {
     this.dashboardMounted = true;
-    this.onModulesRawChanged();
-    this.refreshDashboard();
+    this.loading = false;
+    this.hasLoadedOnce = true;
     if (this.openMessagesRevision > HarmonyDashboardPage.lastConsumedMessagesRevision) {
       HarmonyDashboardPage.lastConsumedMessagesRevision = this.openMessagesRevision;
       setTimeout(() => {
@@ -1680,46 +1682,7 @@ export struct HarmonyDashboardPage {
             } else {
               this.userProfileCardBuilder()
 
-              this.mineLibrarySection()
-              this.mineSettingsSection()
-
-              ForEach(this.visibleDashboardModules(), (mod: CustomModulePref) => {
-                if (mod.enabled) {
-                  if (mod.id.startsWith('plugin_dashboard:')) {
-                    ForEach(this.pluginCards.filter((card: DashboardPluginCard): boolean => card.id === mod.id),
-                      (card: DashboardPluginCard) => { this.pluginCardView(card) },
-                      (card: DashboardPluginCard) => card.id)
-                  } else {
-                    this.renderDashboardModule(mod.id)
-                  }
-                }
-              }, (mod: CustomModulePref) => {
-                // 保留排序身份，同时让 ArkUI 在插件内容刷新后重新挂载该卡片。
-                const revision = mod.id.startsWith('plugin_dashboard:') ? this.pluginContentRevision : 0;
-                return `dm_${mod.id}_${mod.enabled}_${this.resourceSearchEnable}_${revision}`;
-              })
-
-              if (this.pluginRefreshFailed) {
-                Button(harmonyText(this.locale, this.getUIContext(), '重试加载插件卡片'))
-                  .buttonStyle(ButtonStyleMode.TEXTUAL)
-                  .onClick(() => { this.refreshPluginCards(); })
-              }
-
-              Row({ space: 8 }) {
-                SymbolGlyph($r('sys.symbol.slider_horizontal_2'))
-                  .fontSize(16)
-                  .fontColor([mpPrimaryText(this.isDark)])
-                Text(harmonyText(this.locale, this.getUIContext(), '自定义我的模块'))
-                  .fontSize(13.5)
-                  .fontWeight(FontWeight.Medium)
-                  .fontColor(mpPrimaryText(this.isDark))
-              }
-              .height(42)
-              .padding({ left: 20, right: 20 })
-              .borderRadius(21)
-              .backgroundColor(HarmonyThemeColors.chipFill(this.isDark))
-              .border({ width: 0.6, color: HarmonyThemeColors.borderSubtle(this.isDark), radius: 21 })
-              .onClick(() => { this.showModulesSheet = true; })
+              this.settingsContent()
             }
           }
           .padding({ left: 16, right: 16, top: 6, bottom: 128 })
@@ -1727,7 +1690,7 @@ export struct HarmonyDashboardPage {
         .align(Alignment.Top)
         .scrollBar(BarState.Off)
       }
-      .onRefreshing(() => { this.refreshDashboard(); })
+      .onRefreshing(() => { this.refreshing = false; })
       .layoutWeight(1)
 
       Blank().width(0).height(0).bindSheet($$this.showMessagesSheet, this.messagesSheetBuilder(), {

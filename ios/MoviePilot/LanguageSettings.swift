@@ -19,9 +19,9 @@ enum LanguageSettings {
 
   /// 更新快捷动作标题并刷新依赖共享语言的系统小组件，不更改动作标识或权限路径。
   static func refreshShortcuts() {
-    let titles = [L10n.text("搜索"), L10n.text("通知中心"), L10n.text("插件面板")]
-    let symbols = ["magnifyingglass", "bell", "puzzlepiece.extension"]
-    UIApplication.shared.shortcutItems = HomeShortcut.allCases.enumerated().map { index, shortcut in
+    let titles = ["搜索", "通知中心"]
+    let symbols = ["magnifyingglass", "bell"]
+    UIApplication.shared.shortcutItems = [HomeShortcut.search, .notifications].enumerated().map { index, shortcut in
       UIApplicationShortcutItem(
         type: shortcut.type, localizedTitle: L10n.text(titles[index]),
         localizedSubtitle: nil, icon: UIApplicationShortcutIcon(systemImageName: symbols[index]),

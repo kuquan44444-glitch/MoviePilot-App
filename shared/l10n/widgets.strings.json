@@ -210,6 +210,30 @@
       "zh-Hant": "將已啟用外掛的即時指標、清單或自訂互動卡片固定到桌面。",
       "en": "Pin live metrics, lists, or custom interactive cards from enabled plugins to your Home Screen.",
       "vi": "Ghim chỉ số thời gian thực, danh sách hoặc thẻ tương tác tùy chỉnh của plugin đã bật lên màn hình chính."
+    },
+    "发现": {
+      "zh-Hans": "发现",
+      "zh-Hant": "發現",
+      "en": "Discover",
+      "vi": "Khám phá"
+    },
+    "搜索": {
+      "zh-Hans": "搜索",
+      "zh-Hant": "搜尋",
+      "en": "Search",
+      "vi": "Tìm kiếm"
+    },
+    "稍后观看": {
+      "zh-Hans": "稍后观看",
+      "zh-Hant": "稍後觀看",
+      "en": "Watch Later",
+      "vi": "Xem sau"
+    },
+    "历史记录": {
+      "zh-Hans": "历史记录",
+      "zh-Hant": "歷史記錄",
+      "en": "History",
+      "vi": "Lịch sử"
     }
   }
 }

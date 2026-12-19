@@ -1543,6 +1543,7 @@
     <string name="mp_33999247" formatted="false">路径映射行无效</string>
     <string name="mp_33a51c57" formatted="false">确认后仅删除当前实例中的记录，系统密码管理器中的密钥可另行移除。</string>
     <string name="mp_33b6a458" formatted="false">服务暂时不可用，正在自动重试…</string>
+    <string name="mp_33c67217" formatted="false">读取观看历史失败，请重试。</string>
     <string name="mp_33d0ab8e" formatted="false">状态字段错误 %1$s</string>
     <string name="mp_33ea1c1f" formatted="false">仅管理员</string>
     <string name="mp_33f87257" formatted="false">确认批量操作</string>
@@ -3540,6 +3541,7 @@
     <string name="mp_7ca10d8a" formatted="false">累计上传</string>
     <string name="mp_7cabe771" formatted="false">优先级</string>
     <string name="mp_7cabf2e2" formatted="false">请求头</string>
+    <string name="mp_7cbae0af" formatted="false">暂无观看历史</string>
     <string name="mp_7cc6bcdf" formatted="false">已删除整理记录及媒体库文件。</string>
     <string name="mp_7cc76a87" formatted="false">播放%1$s</string>
     <string name="mp_7cc8d6a5" formatted="false">家庭</string>
@@ -5907,6 +5909,7 @@
     <string name="mp_ce9fd54c" formatted="false">正在处理…</string>
     <string name="mp_ceb46720" formatted="false">站点目录读取失败，请重试</string>
     <string name="mp_ceb9efc8" formatted="false">下次：%1$s</string>
+    <string name="mp_cebd7bfb" formatted="false">删除这条观看历史？</string>
     <string name="mp_cecaa619" formatted="false">贡献 · %1$s</string>
     <string name="mp_ced437a4" formatted="false"> · 第 %1$s 季</string>
     <string name="mp_cede3c34" formatted="false">当前分类下没有渠道授权记录</string>
@@ -7782,6 +7785,7 @@
     <string name="mp_moviepilot_9a152648" formatted="false">当前存储或后端版本暂不支持在线流式播放，请升级 MoviePilot 后端或检查存储配置</string>
     <string name="mp_moviepilot_9a6d09e0" formatted="false">切换 MoviePilot 服务实例</string>
     <string name="mp_moviepilot_a0cfe3e6" formatted="false">MoviePilot 状态</string>
+    <string name="mp_moviepilot_a2123ba4" formatted="false">长按主屏幕，添加 MoviePilot 小组件即可使用，无需读取服务器配置。</string>
     <string name="mp_moviepilot_a31d4ee2" formatted="false">MoviePilot 客户端新版本发布提醒</string>
     <string name="mp_moviepilot_a77d197d" formatted="false">正在等待 MoviePilot</string>
     <string name="mp_moviepilot_app_84b9c41d" formatted="false">请先在 MoviePilot App 中登录实例</string>
@@ -8128,11 +8132,13 @@
     <string name="mp_western_78b150d5" formatted="false">Western</string>
     <string name="mp_widget_08b226b6" formatted="false">向目标插件派发桌面小组件自定义按钮动作。</string>
     <string name="mp_widget_163aec91" formatted="false">内容</string>
+    <string name="mp_widget_19e0e3f3" formatted="false">历史记录</string>
     <string name="mp_widget_273926ce" formatted="false">显示媒体名称</string>
     <string name="mp_widget_30a71d31" formatted="false">在锁屏查看下载、上传速度及只读状态。</string>
     <string name="mp_widget_322ca384" formatted="false">控制插件音频播放</string>
     <string name="mp_widget_3d20ab8c" formatted="false">查看服务概览、下载、近期入库与订阅。</string>
     <string name="mp_widget_4b81846f" formatted="false">服务</string>
+    <string name="mp_widget_523e40a0" formatted="false">发现</string>
     <string name="mp_widget_5319af76" formatted="false">订阅</string>
     <string name="mp_widget_55ab70bb" formatted="false">插件卡片</string>
     <string name="mp_widget_5fc9c548" formatted="false">暂无正在播放的音频</string>
@@ -8152,10 +8158,12 @@
     <string name="mp_widget_99854c7c" formatted="false">正在播放</string>
     <string name="mp_widget_app_5adc650b" formatted="false">选择已在 App 中启用的服务与插件桌面小组件。</string>
     <string name="mp_widget_app_667ee75e" formatted="false">选择已在 App 中启用的服务与只读内容。</string>
+    <string name="mp_widget_bd54d569" formatted="false">稍后观看</string>
     <string name="mp_widget_c007cc5a" formatted="false">展示已启用插件的自定义数据卡片、仪表盘或快捷入口。</string>
     <string name="mp_widget_ce52b3cf" formatted="false">近期入库</string>
     <string name="mp_widget_d63b3ab2" formatted="false">插件标识</string>
     <string name="mp_widget_efd9aa2e" formatted="false">下载状态</string>
+    <string name="mp_widget_f0409080" formatted="false">搜索</string>
     <string name="mp_widget_moviepilot_00c24418" formatted="false">MoviePilot 小组件</string>
     <string name="mp_widget_moviepilot_51eb4e44" formatted="false">MoviePilot 正在播放</string>
     <string name="mp_widget_moviepilot_a0cfe3e6" formatted="false">MoviePilot 状态</string>

@@ -6,6 +6,14 @@ import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
 
+private struct SettingsNavigationTitle: ViewModifier {
+  let enabled: Bool
+  let title: String
+  @ViewBuilder func body(content: Content) -> some View {
+    if enabled { content.navigationTitle(title) } else { content }
+  }
+}
+
 /// 原生设置主中心（底部「设置」标签）：围绕主链路与移动端高频需求精简重组，全部采用 ScrollView + iOS 原生分组列表卡片，彻底消除阴影裁切，右上角无任何多余按钮。
 @MainActor
 struct NativeSettingsHubPage: View {
@@ -18,6 +26,7 @@ struct NativeSettingsHubPage: View {
   let onSelectLanguage: (AppLanguage) -> Void
   let onSwitchServer: () -> Void
   let onLogout: () -> Void
+  var embedded = false
 
   @State private var mediaServerCount: Int?
   @State private var cacheBytes: Int64 = 0
@@ -62,37 +71,46 @@ struct NativeSettingsHubPage: View {
       format: text, locale: Locale(identifier: currentLanguage.rawValue), arguments: arguments)
   }
 
-  var body: some View {
-    ZStack {
-      CinematicBackground()
-      ScrollView {
-        VStack(alignment: .leading, spacing: 24) {
-          if snapshot.user.isSuperuser {
-            coreWorkflowSection
-          } else {
-            memberPlaybackSection
-          }
-
-          notificationSection
-          appearanceAndDeviceSection
-          accountAndServerSection
-          appVersionFooter
-        }
-        .frame(maxWidth: NativeDeviceLayout.isIPad ? 840 : 740, alignment: .leading)
-        .padding(.horizontal, NativeDeviceLayout.isIPad ? 24 : CinematicStyle.margin)
-        .padding(.top, 14)
-        .padding(.bottom, 44)
-        .frame(maxWidth: .infinity)
+  private var settingsSections: some View {
+    VStack(alignment: .leading, spacing: 24) {
+      if snapshot.user.isSuperuser {
+        coreWorkflowSection
+      } else {
+        memberPlaybackSection
       }
-      .scrollIndicators(.hidden)
-      .refreshable {
-        _ = await policyStore.fetchLatestPolicy()
-        await loadOverview(forceRefresh: true)
-      }
-      .modifier(NativeSoftTopScrollEdge())
-      .accessibilityIdentifier("native-settings-scroll")
+      notificationSection
+      appearanceAndDeviceSection
+      accountAndServerSection
+      appVersionFooter
     }
-    .navigationTitle(t("设置"))
+  }
+
+  var body: some View {
+    Group {
+      if embedded {
+        settingsSections
+      } else {
+        ZStack {
+          CinematicBackground()
+          ScrollView {
+            settingsSections
+              .frame(maxWidth: NativeDeviceLayout.isIPad ? 840 : 740, alignment: .leading)
+              .padding(.horizontal, NativeDeviceLayout.isIPad ? 24 : CinematicStyle.margin)
+              .padding(.top, 14)
+              .padding(.bottom, 44)
+              .frame(maxWidth: .infinity)
+          }
+          .scrollIndicators(.hidden)
+          .refreshable {
+            _ = await policyStore.fetchLatestPolicy()
+            await loadOverview(forceRefresh: true)
+          }
+          .modifier(NativeSoftTopScrollEdge())
+          .accessibilityIdentifier("native-settings-scroll")
+        }
+      }
+    }
+    .modifier(SettingsNavigationTitle(enabled: !embedded, title: t("设置")))
     .navigationBarTitleDisplayMode(.inline)
     .nativeTopNavigationBar()
     .sheet(isPresented: $showsNotificationSettings) {
@@ -104,7 +122,7 @@ struct NativeSettingsHubPage: View {
         .nativeAdaptiveSheetSizing()
     }
     .sheet(isPresented: $showsClientUpdate) {
-      NativeClientUpdateSheet(currentLanguage: currentLanguage)
+      NativeClientUpdateSheet(session: session, currentLanguage: currentLanguage)
     }
     .alert(t("清理本地缓存"), isPresented: $showsClearCacheConfirm) {
       Button(t("清理"), role: .destructive) {
@@ -402,7 +420,10 @@ struct NativeSettingsHubPage: View {
 /// 原生客户端更新弹窗，检查公开 iOS 发行版并打开浏览器中的发行页。
 @MainActor
 private struct NativeClientUpdateSheet: View {
+  let session: NativeSession
   let currentLanguage: AppLanguage
+  @State private var serverIPAURL: URL?
+  @State private var serverNotes: String?
   @Environment(\.dismiss) private var dismiss
   @State private var release: ClientRelease?
   @State private var isChecking = true
@@ -445,7 +466,7 @@ private struct NativeClientUpdateSheet: View {
           }
           CinematicFormSection(footer: t("GitHub 提供未签名 IPA，安装前需使用适用的证书与描述文件签名。")) {
             CinematicFormRow(symbol: "arrow.up.right.square") {
-              Link(t("查看官方发布"), destination: release?.page ?? ClientRelease.releasesPage)
+              Link(t("查看官方发布"), destination: serverIPAURL ?? release?.page ?? ClientRelease.releasesPage)
                 .accessibilityIdentifier("native-client-update-release-link")
             }
           }
@@ -485,6 +506,21 @@ private struct NativeClientUpdateSheet: View {
     release = nil
     defer { isChecking = false }
     do {
+      // Server-driven update config (remote config + IPA link) is the lawful
+      // OTA path on iOS: native code cannot be hot-patched, so fixes ship as
+      // a new IPA the user signs/installs, while config changes apply live.
+      if let endpoint = try? APIEndpoint(path: ["app", "update-config"]),
+        let config = try? await session.request(endpoint, as: ServerUpdateConfig.self).value
+      {
+        serverNotes = config.notes
+        if let raw = config.ipaUrl, let url = URL(string: raw), url.scheme == "https" {
+          serverIPAURL = url
+        }
+        if let version = config.version, !version.isEmpty {
+          release = ClientRelease(version: version, page: serverIPAURL ?? ClientRelease.releasesPage)
+          return
+        }
+      }
       let latest = try await ClientRelease.latest()
       try Task.checkCancellation()
       release = latest
@@ -4742,5 +4778,20 @@ private struct NativeBindingCodeData: Decodable, Sendable {
   private enum CodingKeys: String, CodingKey {
     case code
     case expiresAt = "expires_at"
+  }
+}
+
+
+/// Server update configuration served by the bridge (`/app/update-config`).
+private struct ServerUpdateConfig: Decodable {
+  let version: String?
+  let build: String?
+  let ipaUrl: String?
+  let notes: String?
+  let minVersion: String?
+  enum CodingKeys: String, CodingKey {
+    case version, build, notes
+    case ipaUrl = "ipa_url"
+    case minVersion = "min_version"
   }
 }

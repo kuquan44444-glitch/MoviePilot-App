@@ -4,3 +4,6 @@
 "NSPhotoLibraryUsageDescription" = "Chọn ảnh hoặc video để tải lên trong trang web và plugin của MoviePilot.";
 "NSPhotoLibraryAddUsageDescription" = "Lưu ảnh trợ lý hoặc plugin bạn chọn vào thư viện ảnh.";
 "NSFaceIDUsageDescription" = "Xác minh danh tính của bạn để cho phép các thao tác nhạy cảm hoặc tính năng bảo mật của plugin.";
+
+"搜索" = "Tìm kiếm";
+"通知中心" = "Thông báo";
