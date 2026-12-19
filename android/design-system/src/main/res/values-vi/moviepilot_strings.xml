@@ -25,7 +25,6 @@
     <string name="mp_01072e75" formatted="false">Tải xuống mạng</string>
     <string name="mp_011c7e01" formatted="false">Bài hát đơn</string>
     <string name="mp_012ad54f" formatted="false">Mã yêu cầu thông báo không khớp siêu dữ liệu cầu nối</string>
-    <string name="mp_012f2c14" formatted="false">Gọi công cụ hoàn tất (%1$s mục, %2$s lỗi)</string>
     <string name="mp_013f0151" formatted="false">Cùng một plugin tối đa có một đích gọi mặc định; bản chính không thể vô hiệu hóa tại đây. Bản sao đã vô hiệu hóa có thể bật lại trong bảng này; máy chủ cũ nếu không liệt kê instance đã vô hiệu hóa cũng có thể khôi phục từ mục “Bản sao”.</string>
     <string name="mp_013f0e47" formatted="false">Tải lại chi tiết</string>
     <string name="mp_014394dd" formatted="false">Yêu cầu kiểm tra thất bại hoặc quá thời gian, hãy kiểm tra tiêu đề và trạng thái kết nối dịch vụ</string>
@@ -66,13 +65,11 @@
     <string name="mp_029d24ba" formatted="false">Vai trò tài khoản, phân quyền và quản lý bảo mật</string>
     <string name="mp_02c329cb" formatted="false">Nhập từ bị chặn (hỗ trợ /regex/)</string>
     <string name="mp_02d217d5" formatted="false">Ủy quyền máy ảnh đã hết hạn</string>
-    <string name="mp_02d5eedc" formatted="false">Xóa (%1$s)</string>
     <string name="mp_02d7c640" formatted="false">Đặt lại tất cả trang nguồn?</string>
     <string name="mp_02d_02d_2ddfcc8c" formatted="false">Thời hạn còn lại %02d:%02d</string>
     <string name="mp_02dacf40" formatted="false">Thao tác thất bại. Hãy làm mới rồi thử lại</string>
     <string name="mp_02db3f9f" formatted="false">Tên lưu trữ</string>
     <string name="mp_02e01a57" formatted="false">Xác minh và xoay vòng thông tin xác thực</string>
-    <string name="mp_02e0e708" formatted="false">Đã chấp nhận đóng góp %1$s lần</string>
     <string name="mp_02e2a713" formatted="false">Máy chủ proxy</string>
     <string name="mp_02e6ffb1" formatted="false">Ưu tiên giải mã phần cứng</string>
     <string name="mp_02ea47a6" formatted="false">Lọc theo tên đăng nhập hoặc email</string>
@@ -181,7 +178,6 @@
     <string name="mp_072e45c8" formatted="false">Thoát chọn hàng loạt</string>
     <string name="mp_072efaae" formatted="false">Hai mật khẩu không khớp</string>
     <string name="mp_07329217" formatted="false">Tổng %1$s tác phẩm</string>
-    <string name="mp_073a8abf" formatted="false">Đang tìm \"%1$s\"…</string>
     <string name="mp_0749028a" formatted="false">Đã làm mới thống kê lưu lượng và seed mới nhất của trang nguồn.</string>
     <string name="mp_076065f6" formatted="false">Xem chi tiết media</string>
     <string name="mp_07751062" formatted="false">Để trống để dùng relay chính thức</string>
@@ -206,7 +202,6 @@
     <string name="mp_082aac12" formatted="false">Tên miền (tùy chọn)</string>
     <string name="mp_082dd865" formatted="false">Token tiêu đề yêu cầu tùy chỉnh</string>
     <string name="mp_0836bd42" formatted="false">Trường danh tính đã khóa</string>
-    <string name="mp_0837e56b" formatted="false">Đã xóa ghi đè mức nhật ký riêng của %1$s.</string>
     <string name="mp_083cf2f6" formatted="false">Tốc độ bình thường</string>
     <string name="mp_0844f230" formatted="false">Bìa nhạc</string>
     <string name="mp_0845a41e" formatted="false">Người đóng góp dịch vụ</string>
@@ -226,17 +221,14 @@
     <string name="mp_08a9055d" formatted="false">Trạng thái chạy: %1$s</string>
     <string name="mp_08a9a491" formatted="false">Đặt làm mục tiêu mặc định</string>
     <string name="mp_08a9cd7d" formatted="false">Số nguyên không hợp lệ</string>
-    <string name="mp_08aea787" formatted="false">Tạm thời không thể đọc %1$s</string>
     <string name="mp_08c1782b" formatted="false">Lưu lượng máy chủ</string>
     <string name="mp_08c17f83" formatted="false">Chạm huy chương lật mặt sau · Kéo để xem chất kim loại</string>
-    <string name="mp_08cbcc5e" formatted="false">Chợ plugin (%1$s)</string>
     <string name="mp_08dce40f" formatted="false">Hãy nhập số phút nguyên</string>
     <string name="mp_08dddc03" formatted="false">Chưa có tên</string>
     <string name="mp_08eb3ce5" formatted="false">Để trống để tự cấp</string>
     <string name="mp_08f059ce" formatted="false">Thứ tự sắp xếp</string>
     <string name="mp_09013eea" formatted="false">Đang tải danh mục thư viện</string>
     <string name="mp_09034417" formatted="false">Đã cập nhật %1$s</string>
-    <string name="mp_0916caca" formatted="false">Đã xóa “%1$s” khỏi hàng đợi sắp xếp.</string>
     <string name="mp_091ca521" formatted="false">Lưu trữ</string>
     <string name="mp_092214ce" formatted="false">Regex tùy chỉnh…</string>
     <string name="mp_092e517c" formatted="false">HarmonyOS tạm chưa hỗ trợ chia sẻ nhị phân</string>
@@ -370,7 +362,6 @@
     <string name="mp_0db13b58" formatted="false">Tìm kiếm / đổi tập</string>
     <string name="mp_0db46fd8" formatted="false">%1$s%2$s đã phát sóng</string>
     <string name="mp_0db71cb1" formatted="false">Đang tạo</string>
-    <string name="mp_0dbd060e" formatted="false">Hiển thị chi tiết dữ liệu (%1$s)</string>
     <string name="mp_0dbeaca9" formatted="false">Chưa có quy tắc định vị tập. Chạm Thêm quy tắc ở trên để tạo và lưu.</string>
     <string name="mp_0dc4dfce" formatted="false">Khôi phục lưu trữ xác thực thất bại, đã dừng khôi phục tự động; vui lòng thử dọn dẹp lại, nếu tiếp tục thất bại hãy xóa dữ liệu ứng dụng</string>
     <string name="mp_0dca1edf" formatted="false">Một số thành viên đã bị thao tác khác sửa, đã làm mới danh sách</string>
@@ -383,10 +374,8 @@
     <string name="mp_0e35ae4a" formatted="false">Phát hành gần đây</string>
     <string name="mp_0e4cd337" formatted="false">Đang lên kế hoạch</string>
     <string name="mp_0e4d447d" formatted="false">Gợi ý: loại lưu trữ chỉ chỉnh sửa được khi tạo, về sau chỉ sửa được tên hiển thị.</string>
-    <string name="mp_0e4d9972" formatted="false">Đã đăng ký “%1$s”</string>
     <string name="mp_0e571f71" formatted="false">Thao tác cập nhật đã quá thời gian, hãy kiểm tra proxy cập nhật hoặc mạng và thử lại</string>
     <string name="mp_0e5fc4fb" formatted="false">Phát nhạc liên tục</string>
-    <string name="mp_0e667ded" formatted="false">Đã tiếp tục quy trình “%1$s”</string>
     <string name="mp_0e8b96b7" formatted="false">Danh mục hiện tại chưa có đăng ký theo dõi</string>
     <string name="mp_0ea262ca" formatted="false">Độ bo góc thẻ</string>
     <string name="mp_0eaa71c7" formatted="false">Đã tải bìa album</string>
@@ -394,7 +383,6 @@
     <string name="mp_0eb7a887" formatted="false">Giữ file nguồn và file đã sắp xếp trong thư viện media</string>
     <string name="mp_0ec8cb19" formatted="false">Danh mục media thủ công (không bắt buộc)</string>
     <string name="mp_0ed198c0" formatted="false">Thông báo này thuộc máy chủ hoặc tài khoản khác, vui lòng chuyển máy chủ rồi xem trung tâm tin nhắn</string>
-    <string name="mp_0ed2e2da" formatted="false">Không tìm thấy %1$s trong danh sách plugin liên kết đang chạy.</string>
     <string name="mp_0ed63abf" formatted="false">Đang kéo dữ liệu…</string>
     <string name="mp_0eda5436" formatted="false">Đang kiểm tra…</string>
     <string name="mp_0edbc806" formatted="false">Bỏ mục tiêu mặc định</string>
@@ -456,7 +444,6 @@
     <string name="mp_10b7d8ec" formatted="false">Kiểm tra kết nối</string>
     <string name="mp_10c28aa7" formatted="false">Xung đột quyền sở hữu vòng lịch sử</string>
     <string name="mp_10cd2665" formatted="false">Kết quả từng mục của phản hồi lưu không hợp lệ</string>
-    <string name="mp_10d2a636" formatted="false">Quy trình của tôi (%1$s)</string>
     <string name="mp_10d95f2c" formatted="false">Cốt lõi</string>
     <string name="mp_10dde157" formatted="false">Cấu hình %1$s chứa thành viên không hợp lệ</string>
     <string name="mp_10e0c136" formatted="false">Tốc độ · %1$s</string>
@@ -502,7 +489,6 @@
     <string name="mp_115_oauth_af635a1f" formatted="false">Ủy quyền OAuth 115 Drive</string>
     <string name="mp_115_rclone_openlist_alis_73cc53f6" formatted="false">Chưa thêm cấu hình lưu trữ. Nhấn \"Thêm lưu trữ\" để gắn bộ nhớ cục bộ, Aliyun Drive, 115 Drive, RClone, OpenList, AList hoặc chia sẻ SMB.</string>
     <string name="mp_115d5386" formatted="false">Mô phỏng trình duyệt</string>
-    <string name="mp_11895a88" formatted="false">• Đã dùng %1$s</string>
     <string name="mp_11a5bd46" formatted="false">Giao diện và chủ đề</string>
     <string name="mp_11b015ba" formatted="false">Cấu hình %1$s không phải mảng</string>
     <string name="mp_11ba3c98" formatted="false">Quét mã kết thúc do hệ thống gián đoạn</string>
@@ -547,7 +533,6 @@
     <string name="mp_130576ad" formatted="false">Đã bật · %1$s · Đệm %2$s tập</string>
     <string name="mp_13143e50" formatted="false">Khóa màn hình</string>
     <string name="mp_131738ae" formatted="false">Đã gỡ plugin</string>
-    <string name="mp_131ebe33" formatted="false">Đang lấy torrent từ %1$s…</string>
     <string name="mp_131f94cc" formatted="false">Đã xóa người dùng “%1$s”</string>
     <string name="mp_1343a41b" formatted="false">Ưu tiên ngôn ngữ ảnh</string>
     <string name="mp_1350781c" formatted="false">Hổ phách nắng ấm</string>
@@ -598,7 +583,6 @@
     <string name="mp_14fba234" formatted="false">Phồn</string>
     <string name="mp_14fe9730" formatted="false">Đang tải nội dung quy tắc từ vựng</string>
     <string name="mp_15009e65" formatted="false">Định dạng phản hồi liên kết máy chủ media bất thường</string>
-    <string name="mp_1506e82a" formatted="false">Tải hàng loạt (%1$s nguồn)</string>
     <string name="mp_150953e6" formatted="false">Tạm thời không lấy được dữ liệu mới nhất; đang hiển thị kết quả lần trước.</string>
     <string name="mp_1515460b" formatted="false">Thiếu %1$s bài</string>
     <string name="mp_151556d5" formatted="false">Trạng thái ủy quyền của thành viên này đã thay đổi; đã làm mới danh sách mới nhất.</string>
@@ -613,7 +597,6 @@
     <string name="mp_157c855c" formatted="false">Hiện chưa tải được danh sách đăng ký theo dõi</string>
     <string name="mp_158275cd" formatted="false">Định dạng phản hồi hàng đợi sắp xếp không hợp lệ</string>
     <string name="mp_15917f3b" formatted="false">CN</string>
-    <string name="mp_1596b4dc" formatted="false">Đã gửi %1$s nguồn vào hàng đợi tải xuống.</string>
     <string name="mp_15983b7e" formatted="false">Chưa cài plugin nào</string>
     <string name="mp_15_2af8d33a" formatted="false">Mỗi 15 phút</string>
     <string name="mp_15_3e0c2a0a" formatted="false">Mỗi 15 phút</string>
@@ -628,7 +611,6 @@
     <string name="mp_15af8908" formatted="false">Thu thập metadata thất bại</string>
     <string name="mp_15b51f2f" formatted="false">Đang suy nghĩ...</string>
     <string name="mp_15b59a9c" formatted="false">Làm nổi bật khi giá trị thay đổi</string>
-    <string name="mp_15b698ff" formatted="false">Đang gọi công cụ (%1$s) · %2$s</string>
     <string name="mp_15b817e4" formatted="false">Bảng từ</string>
     <string name="mp_15c0b51c" formatted="false">Không thể đọc cài đặt trang nguồn</string>
     <string name="mp_15cad6ef" formatted="false">Mùa/tập mặc định</string>
@@ -694,7 +676,6 @@
     <string name="mp_17e83cc2" formatted="false">Hôm nay</string>
     <string name="mp_17eb8caf" formatted="false">Gỡ kết nối kênh thông báo</string>
     <string name="mp_17f73df7" formatted="false">Tại đây chỉ sửa một trường; giá trị tùy chỉnh đầy đủ có thể nhập ở trang trước.</string>
-    <string name="mp_17f922ca" formatted="false">Chia sẻ bảng tạm HarmonyOS không hỗ trợ tham số %1$s</string>
     <string name="mp_18104edf" formatted="false">Chọn hình ảnh</string>
     <string name="mp_1810ffe7" formatted="false">Máy chủ hiện tại đã tắt tính năng nhạc.</string>
     <string name="mp_18181737" formatted="false">Đồng bộ thư viện media</string>
@@ -705,7 +686,6 @@
     <string name="mp_185a38ae" formatted="false">Đã có máy ảnh hoặc bộ chọn đang mở hoặc đang đóng</string>
     <string name="mp_18755acb" formatted="false">Thư mục gốc</string>
     <string name="mp_187f0d63" formatted="false">Chưa có lựa chọn</string>
-    <string name="mp_1883b092" formatted="false">%1$s, danh mục trong trang</string>
     <string name="mp_18888577" formatted="false">Đã xóa ghi đè cấp độ nhật ký, nay theo cấp độ toàn cục.</string>
     <string name="mp_188d0207" formatted="false">Media trực tuyến</string>
     <string name="mp_18906f14" formatted="false">Biên nhận không khớp kết nối hiện tại; bản nháp đã được giữ.</string>
@@ -721,7 +701,6 @@
     <string name="mp_18eddcec" formatted="false">Không mất dữ liệu trở lên</string>
     <string name="mp_18f1fd9e" formatted="false">Thứ Năm</string>
     <string name="mp_18f9661a" formatted="false">Tiến trình %1$s</string>
-    <string name="mp_18fdc240" formatted="false">Sắp thứ tự · %1$s</string>
     <string name="mp_19013412" formatted="false">Kiểm tra kết nối mạng</string>
     <string name="mp_190854f6" formatted="false">Nhận diện tên</string>
     <string name="mp_1911c530" formatted="false">Nguồn dữ liệu media</string>
@@ -795,7 +774,6 @@
     <string name="mp_1_emby_mpv_v2_1_3_57233a81" formatted="false">Máy chủ 1 · EMBY · Nhân MPV · v2.1.3</string>
     <string name="mp_1_f27006d7" formatted="false">Phạm vi thao tác cho phép (chọn ít nhất 1 mục)</string>
     <string name="mp_1_hdr_0c2ebda2" formatted="false">Sau khi bắt đầu phát 1 giây, hiện huy hiệu codec/HDR ở vị trí chỉ định, vài giây sau mờ dần</string>
-    <string name="mp_1a037e06" formatted="false">Đã tải lại plugin “%1$s”</string>
     <string name="mp_1a04fd43" formatted="false">Tiến độ tải từ torrent trên trang nguồn hoặc đăng ký theo dõi khớp sẽ hiển thị tại đây theo thời gian thực.</string>
     <string name="mp_1a0860a7" formatted="false">Đọc quy tắc đăng ký theo dõi thất bại, hãy thử lại sau</string>
     <string name="mp_1a12077b" formatted="false">Đang thêm vào trình tải xuống…</string>
@@ -817,7 +795,6 @@
     <string name="mp_1ab8c848" formatted="false">Thực hiện thao tác</string>
     <string name="mp_1ac2cef0" formatted="false">Máy ảnh hoặc giao diện quét chưa xác nhận đã đóng</string>
     <string name="mp_1ac7a893" formatted="false">Tình cảm</string>
-    <string name="mp_1ad296df" formatted="false">Đã đẩy %1$s/%2$s nguồn, một phần thất bại</string>
     <string name="mp_1ad61a9d" formatted="false">Công tắc nổi, mô hình và âm thanh</string>
     <string name="mp_1ad8497c" formatted="false">Nhận diện tên và kiểm tra quy tắc</string>
     <string name="mp_1af322e2" formatted="false">Album tiêu biểu</string>
@@ -836,7 +813,6 @@
     <string name="mp_1b314113" formatted="false">Chỉ mục đang bật</string>
     <string name="mp_1b4f7eb5" formatted="false">Quy tắc %1$s</string>
     <string name="mp_1b6f41a7" formatted="false">Bài %1$s</string>
-    <string name="mp_1b79dda5" formatted="false">Đã gửi %1$s/%2$s nguồn; một số nguồn trang thất bại.</string>
     <string name="mp_1b7abf96" formatted="false">Hội thoại mới</string>
     <string name="mp_1b7b00f5" formatted="false">Nhận diện</string>
     <string name="mp_1b8242e5" formatted="false">Đã đổi tên lưu trữ thành “%1$s”</string>
@@ -932,9 +908,7 @@
     <string name="mp_1e97f7d4" formatted="false">Nhận diện và quy tắc</string>
     <string name="mp_1e9ce2c0" formatted="false">Rãnh âm thanh %1$s</string>
     <string name="mp_1ea07eec" formatted="false">Thông tin phiên bản không hợp lệ</string>
-    <string name="mp_1ea226c7" formatted="false">Đã thực thi “%1$s”</string>
     <string name="mp_1ea87549" formatted="false">Xác nhận xóa thông tin xác thực đã lưu của “%1$s”?</string>
-    <string name="mp_1eac69e7" formatted="false">Đang kiểm tra mô-đun hệ thống (%1$s/%2$s)</string>
     <string name="mp_1eac70f2" formatted="false">Xếp hạng điểm</string>
     <string name="mp_1ead6e5d" formatted="false">Đổi địa chỉ máy chủ</string>
     <string name="mp_1eb970c7" formatted="false">Bo tròn nổi</string>
@@ -942,7 +916,6 @@
     <string name="mp_1ec79a32" formatted="false">Thông tin đăng nhập và bộ nhớ đệm của máy chủ này trên thiết bị sẽ bị xóa.</string>
     <string name="mp_1ed1c29a" formatted="false">Đĩa Blu-ray gốc</string>
     <string name="mp_1ed8c078" formatted="false">Tác vụ tải xuống</string>
-    <string name="mp_1eda934d" formatted="false">Lấy mẫu %1$s / %2$s điểm</string>
     <string name="mp_1ee423c8" formatted="false">Dữ liệu đã hết hạn, vui lòng mở ứng dụng để làm mới</string>
     <string name="mp_1ee4fe04" formatted="false">Hồ sơ trên thiết bị này</string>
     <string name="mp_1eeca736" formatted="false">Nhập tên file mới</string>
@@ -968,7 +941,6 @@
     <string name="mp_1fb368c3" formatted="false">Phiên bản kết nối đã thay đổi, đã làm mới, vui lòng xác nhận lại việc xóa</string>
     <string name="mp_1fc1afc5" formatted="false">Tiếp tục</string>
     <string name="mp_1fc853a3" formatted="false">Instance đã kết nối</string>
-    <string name="mp_1fe0afad" formatted="false">Xác nhận cập nhật “%1$s” lên phiên bản mới nhất?</string>
     <string name="mp_1fe151a9" formatted="false">Tự kiểm tra sức khỏe module hệ thống</string>
     <string name="mp_1ffa8fe5" formatted="false">Ví dụ: Tải phim</string>
     <string name="mp_1fs_2d068695" formatted="false">Chậm %.1f giây</string>
@@ -980,7 +952,6 @@
     <string name="mp_201f3cf3" formatted="false">Hỗ trợ biểu thức chính quy; thoát ký tự đặc biệt bằng \, nhiều mục khớp cách nhau bằng dòng mới</string>
     <string name="mp_2025_s02_e07_09_30_a49e7354" formatted="false">2025 · Phim bộ · S02 · E07 · Hôm nay 09:30</string>
     <string name="mp_2026_12_31_23_59_3a6a2553" formatted="false">Hãy nhập thời gian cục bộ hợp lệ, ví dụ 2026-12-31 23:59; thời gian không tồn tại hoặc lặp lại khi chuyển giờ mùa hè hãy đổi thời gian khác.</string>
-    <string name="mp_2027de2c" formatted="false">Torrent trang nguồn (%1$s)</string>
     <string name="mp_202fcc30" formatted="false">Trạng thái gửi xác thực cần khởi động lại để khôi phục</string>
     <string name="mp_202fe2dc" formatted="false">Tính năng nhạc đã tắt</string>
     <string name="mp_2039428c" formatted="false">Regex hiệu ứng tùy chỉnh</string>
@@ -1051,13 +1022,10 @@
     <string name="mp_226ba66c" formatted="false">Bắt buộc</string>
     <string name="mp_22713227" formatted="false">Thống kê trình tải xuống</string>
     <string name="mp_2273355b" formatted="false">Hiển thị tên file nguồn hiện tại ở giữa cuối bảng</string>
-    <string name="mp_2286007a" formatted="false">Kết quả gần nhất: %1$s</string>
     <string name="mp_2293c189" formatted="false">Tổng %1$s %2$s</string>
     <string name="mp_22c3ccb8" formatted="false">Quét mã hoặc bộ chọn đang được sử dụng, hãy thử lại sau</string>
-    <string name="mp_22c4645a" formatted="false">Đã kích hoạt dịch vụ hẹn giờ \"%1$s\".</string>
     <string name="mp_22c8c0c5" formatted="false">Phiên tìm kiếm torrent đã thay đổi</string>
     <string name="mp_22ca70d3" formatted="false">Điều chỉnh thứ tự plugin</string>
-    <string name="mp_22cb8215" formatted="false">Xem tất cả %1$s</string>
     <string name="mp_22d386b6" formatted="false">Proxy · hiệu năng và nhật ký</string>
     <string name="mp_22d9186f" formatted="false">Mọi bộ lọc</string>
     <string name="mp_22ef5dde" formatted="false">Bảng plugin</string>
@@ -1073,7 +1041,6 @@
     <string name="mp_2345d22d" formatted="false">Thông báo bật · %1$s loại</string>
     <string name="mp_234f8ce8" formatted="false">Xóa lịch sử và file nguồn</string>
     <string name="mp_235e3308" formatted="false">%1$s tập</string>
-    <string name="mp_2363860f" formatted="false">%1$s người seed</string>
     <string name="mp_2372d802" formatted="false">Không thể xác nhận trạng thái lưu vòng này, hãy đọc lại lịch sử trò chuyện.</string>
     <string name="mp_2385f065" formatted="false">Mô hình tổng hợp giọng nói</string>
     <string name="mp_239fc439" formatted="false">Đang kiểm tra từng mô-đun (%1$s%%)…</string>
@@ -1121,7 +1088,6 @@
     <string name="mp_256783b7" formatted="false">Bật</string>
     <string name="mp_2578baa6" formatted="false">Lưu trạng thái đăng nhập thất bại, vui lòng thử lại</string>
     <string name="mp_258af7cc" formatted="false">Không thể đọc toàn bộ quy trình; chưa thể lưu. Vui lòng thử lại.</string>
-    <string name="mp_2592e523" formatted="false">Đã lưu thư mục sắp xếp \"%1$s\".</string>
     <string name="mp_25a3bf36" formatted="false">Lỗi yêu cầu hủy đăng ký</string>
     <string name="mp_25a52f10" formatted="false">Đang kiểm tra tham chiếu kết nối…</string>
     <string name="mp_25b8c54c" formatted="false">Tìm phim bộ cho bình luận chạy thất bại</string>
@@ -1159,7 +1125,6 @@
     <string name="mp_270f8595" formatted="false">Liên kết kênh nhắn tin cá nhân</string>
     <string name="mp_27107b00" formatted="false">Đang kiểm tra ủy quyền (có thể mở lại)</string>
     <string name="mp_27115337" formatted="false">Tải bình luận chạy thất bại</string>
-    <string name="mp_27330573" formatted="false">Xóa bộ lọc %1$s</string>
     <string name="mp_2734d825" formatted="false">Chụp ảnh hoặc quay video</string>
     <string name="mp_2738aee6" formatted="false">Xóa cấu hình máy chủ media này?</string>
     <string name="mp_273926ce" formatted="false">Hiển thị tên media</string>
@@ -1167,7 +1132,6 @@
     <string name="mp_2747969e" formatted="false">Đồng bộ sang cài đặt toàn cục của trình tải xuống</string>
     <string name="mp_2765af1b" formatted="false">Tải trang trước</string>
     <string name="mp_276cacc7" formatted="false">Đã tạm dừng · Hiển thị nội dung lần trước</string>
-    <string name="mp_277707d7" formatted="false">Đang tìm \"%1$s\" trong %2$s…</string>
     <string name="mp_2778c440" formatted="false">Phạm vi trang nguồn đăng ký theo dõi</string>
     <string name="mp_279dd70f" formatted="false">Đang tải tuyển tập của ca sĩ…</string>
     <string name="mp_27a14feb" formatted="false">Có thể sửa hoặc xóa nội dung tìm kiếm.</string>
@@ -1182,7 +1146,6 @@
     <string name="mp_27f783b5" formatted="false">Gỡ kết nối dùng chung này</string>
     <string name="mp_27fefa37" formatted="false">Album chọn lọc</string>
     <string name="mp_28169d1e" formatted="false">Đang kiểm tra kết nối trang nguồn…</string>
-    <string name="mp_2839fb41" formatted="false">Đã cài đặt (%1$s)</string>
     <string name="mp_28499d5f" formatted="false">Tiến độ từ cao đến thấp</string>
     <string name="mp_284cc0ba" formatted="false">Đã cấp quyền</string>
     <string name="mp_284e67d9" formatted="false">Không đọc được chia sẻ thiết bị</string>
@@ -1223,7 +1186,6 @@
     <string name="mp_296cd214" formatted="false">Địa chỉ máy chủ thiếu tên máy hợp lệ</string>
     <string name="mp_2984c512" formatted="false">Định danh và tên loại tùy chỉnh, tương thích plugin lưu trữ bên thứ ba</string>
     <string name="mp_298e152f" formatted="false">Đặt lại bộ lọc</string>
-    <string name="mp_299b6650" formatted="false">Đã tắt “%1$s”</string>
     <string name="mp_29a4b1df" formatted="false">Ví dụ: %1$s của tôi</string>
     <string name="mp_29b71a2f" formatted="false">Tên thư mục không được chứa ký tự phân tách đường dẫn</string>
     <string name="mp_29bbce3e" formatted="false">Cực quang biển sâu</string>
@@ -1243,7 +1205,6 @@
     <string name="mp_2_alt_838130ab" formatted="false">Để trống để tự cấp, ví dụ 2 hoặc alt</string>
     <string name="mp_2_c6701bd8" formatted="false">Điểm ≥ 2</string>
     <string name="mp_2a0a1cd7" formatted="false">Xác nhận đặt lại cấu hình kết nối và trạng thái đăng nhập của “%1$s”?</string>
-    <string name="mp_2a0b54e0" formatted="false">Đặt lại plugin “%1$s” thất bại</string>
     <string name="mp_2a0eb835" formatted="false">Tạm thời không tải được quy trình tự động cộng đồng</string>
     <string name="mp_2a12fa23" formatted="false">Trình tải xuống không trả về loại, không thể chỉnh sửa cài đặt an toàn</string>
     <string name="mp_2a1641f4" formatted="false">Trợ lý AI đã vô hiệu hóa</string>
@@ -1257,11 +1218,8 @@
     <string name="mp_2a73ffdf" formatted="false">Xóa tìm kiếm</string>
     <string name="mp_2a7b3a4d" formatted="false">Quản lý thông báo</string>
     <string name="mp_2a80f540" formatted="false">Kiểm tra cập nhật thất bại. Hãy kiểm tra proxy cập nhật hoặc mạng rồi thử lại</string>
-    <string name="mp_2a80f6f7" formatted="false">Chia sẻ quy trình tự động #%1$s</string>
     <string name="mp_2a8943d2" formatted="false">Để trống sẽ đăng ký lệnh gạch chéo toàn cục; điền vào chỉ có hiệu lực ngay trong máy chủ chỉ định</string>
-    <string name="mp_2a957d98" formatted="false">Quản lý trang nguồn (%1$s)</string>
     <string name="mp_2a9fe80e" formatted="false">, đã chọn</string>
-    <string name="mp_2aaf8af8" formatted="false">Hội thoại %1$s</string>
     <string name="mp_2ab9438f" formatted="false">Ưu tiên, thời gian chờ và giới hạn tốc độ phải là số nguyên không âm</string>
     <string name="mp_2ac0affd" formatted="false">Xóa từ khóa lọc</string>
     <string name="mp_2ac5edea" formatted="false">Không tải được tùy chọn lưu trữ</string>
@@ -1335,7 +1293,6 @@
     <string name="mp_2d109355" formatted="false">Hoa Kỳ</string>
     <string name="mp_2d1ba093" formatted="false">Đọc phiên có thể khôi phục thất bại</string>
     <string name="mp_2d29b228" formatted="false">Tổng %1$s mục · Hiện tại mục %2$s</string>
-    <string name="mp_2d2a4c22" formatted="false">%1$s tin nhắn</string>
     <string name="mp_2d4d5953" formatted="false">Hệ thống trả về độ dài đọc không hợp lệ</string>
     <string name="mp_2d526151" formatted="false">Tải xuống chưa hoàn tất</string>
     <string name="mp_2d65e699" formatted="false"> · Dữ liệu đã hết hạn</string>
@@ -1353,7 +1310,6 @@
     <string name="mp_2e57b338" formatted="false">%1$s mục · %2$s</string>
     <string name="mp_2e58a0e9" formatted="false">Sửa quy tắc đăng ký theo dõi</string>
     <string name="mp_2e5f0bf2" formatted="false"> tập</string>
-    <string name="mp_2e6e1938" formatted="false">Đã bỏ mục tiêu gọi mặc định của %1$s.</string>
     <string name="mp_2e728a38" formatted="false">Cỡ chữ phụ đề</string>
     <string name="mp_2e7827d8" formatted="false">Phiên bảng plugin đã kết thúc</string>
     <string name="mp_2e8274d4" formatted="false">Đổi tên thông minh thư mục gốc</string>
@@ -1379,12 +1335,10 @@
     <string name="mp_2f752c00" formatted="false">Loại bỏ</string>
     <string name="mp_2f7be3eb" formatted="false">Thứ tự plugin</string>
     <string name="mp_2f8a4f20" formatted="false">Tổng tải xuống</string>
-    <string name="mp_2f8f0373" formatted="false">Đặt mức nhật ký thất bại: %1$s</string>
     <string name="mp_2f8f270e" formatted="false">Đọc %1$s thất bại</string>
     <string name="mp_2f_d8948db3" formatted="false">Tỷ lệ chia sẻ %.2f</string>
     <string name="mp_2fa_plex_x_plex_token_79b56703" formatted="false">Tài khoản Plex bật xác thực hai bước (2FA) hãy dán trực tiếp X-Plex-Token để hoàn tất liên kết.</string>
     <string name="mp_2fa_plex_x_plex_token_8caff674" formatted="false">Với tài khoản Plex bật xác thực hai bước (2FA), dán X-Plex-Token cá nhân để hoàn tất liên kết.</string>
-    <string name="mp_2fb28563" formatted="false">Yêu cầu sắp xếp thất bại: %1$s</string>
     <string name="mp_2fb41a3f" formatted="false">Đọc cấu hình kết nối chi tiết thất bại. Vui lòng thử lại.</string>
     <string name="mp_2fb9fa8c" formatted="false">%1$s thất bại</string>
     <string name="mp_2fbbc354" formatted="false">Xác nhận phiên bản lịch sử trợ lý thông minh không hợp lệ</string>
@@ -1411,7 +1365,6 @@
     <string name="mp_3079f231" formatted="false">%1$s: %2$s</string>
     <string name="mp_307ac59f" formatted="false">Cấp nhật ký</string>
     <string name="mp_3088756e" formatted="false">Phát cục bộ</string>
-    <string name="mp_3098703b" formatted="false">Đã xóa quy trình tự động “%1$s”.</string>
     <string name="mp_30988195" formatted="false">Tập %1$s, </string>
     <string name="mp_309c0a9e" formatted="false">Thao tác nhanh</string>
     <string name="mp_309d4f17" formatted="false">Tài khoản đã đăng nhập: %1$s</string>
@@ -1474,18 +1427,15 @@
     <string name="mp_31ef9e4d" formatted="false">Hãy cấp quyền micro rồi dùng nhập giọng nói</string>
     <string name="mp_31f6e680" formatted="false">Lưu chính sách tương tác</string>
     <string name="mp_32026b8d" formatted="false">Ghi chú quy tắc</string>
-    <string name="mp_3204762d" formatted="false"> · %1$s đang seed</string>
     <string name="mp_320d5c52" formatted="false">Toàn bộ quyền quản trị</string>
     <string name="mp_32154403" formatted="false">Tự động công nhận</string>
     <string name="mp_3224019b" formatted="false">Chạm để mở plugin xem bảng trực tiếp đầy đủ</string>
     <string name="mp_32249c71" formatted="false">Tài khoản và liên kết</string>
-    <string name="mp_323822da" formatted="false">Bắt đầu · %1$s</string>
     <string name="mp_323f7246" formatted="false">Tin nhắn hội thoại đã thay đổi. Hãy mở lại bản ghi hội thoại.</string>
     <string name="mp_324a6a96" formatted="false">Đĩa Blu-ray</string>
     <string name="mp_3258138d" formatted="false">Truyền hình</string>
     <string name="mp_325fbb84" formatted="false">Bản sao</string>
     <string name="mp_326427c1" formatted="false">Hủy đăng ký theo dõi thất bại, hãy thử lại sau</string>
-    <string name="mp_3266b675" formatted="false">@%1$s · Tổng %2$s huy chương</string>
     <string name="mp_3269e5e2" formatted="false">Lưu cấu hình lưu trữ thất bại</string>
     <string name="mp_326db370" formatted="false">Thân phản hồi phụ đề ngoài trống</string>
     <string name="mp_32783619" formatted="false">Nhập tên hiển thị của bản sao</string>
@@ -1521,14 +1471,12 @@
     <string name="mp_3314ee2d" formatted="false">%1$s ngày nữa</string>
     <string name="mp_3315b152" formatted="false">Nhập tên nút</string>
     <string name="mp_33208bc4" formatted="false">Định dạng địa chỉ máy chủ không hợp lệ: %1$s</string>
-    <string name="mp_33214531" formatted="false">%1$s hành động</string>
     <string name="mp_33236a45" formatted="false">Để trống nếu không sửa</string>
     <string name="mp_33246f6a" formatted="false">Hoàn tất</string>
     <string name="mp_332652b1" formatted="false">Chỉ định trình tải xuống</string>
     <string name="mp_332771c6" formatted="false">Ảnh bìa cục bộ</string>
     <string name="mp_33292ab3" formatted="false">Khởi động lại và cài đặt</string>
     <string name="mp_332d4e54" formatted="false">Lọc mục</string>
-    <string name="mp_334998bf" formatted="false">Đã xóa trang nguồn \"%1$s\".</string>
     <string name="mp_3349c50d" formatted="false">Chạm để tới trang plugin</string>
     <string name="mp_335165fd" formatted="false">Lưu cấu hình kết nối thất bại. Kiểm tra tên hoặc tham số rồi thử lại.</string>
     <string name="mp_335a0e1d" formatted="false">Thứ tự tùy chỉnh (nhấn giữ kéo)</string>
@@ -1579,7 +1527,6 @@
     <string name="mp_355030e2" formatted="false">Lưu thất bại, hãy kiểm tra cấu hình hoặc đọc lại danh sách</string>
     <string name="mp_3557b490" formatted="false">Thêm lưu trữ</string>
     <string name="mp_3558f7ea" formatted="false">Chỉ kiểm soát đẩy sự kiện, không ảnh hưởng phản hồi lệnh bot</string>
-    <string name="mp_3566d48c" formatted="false">Xác nhận xóa quy trình tự động “%1$s”? Sau khi xóa không thể khôi phục.</string>
     <string name="mp_3576f639" formatted="false">Lưu thất bại, hãy kiểm tra thay đổi phía máy chủ rồi thử lại</string>
     <string name="mp_35879f65" formatted="false">Nguồn dữ liệu chưa cung cấp danh sách tập của mùa này.</string>
     <string name="mp_35882469" formatted="false">Hãy tải thư mục và tùy chọn lưu trữ trước</string>
@@ -1592,7 +1539,6 @@
     <string name="mp_35cbe7ff" formatted="false">Giám sát thư mục</string>
     <string name="mp_35dd041e" formatted="false">Thao tác chính</string>
     <string name="mp_35dea8c6" formatted="false">Lỗi %1$s</string>
-    <string name="mp_35df2d2a" formatted="false">Từ “%1$s” trỏ tới nút hạ nguồn</string>
     <string name="mp_35dfdf3c" formatted="false">Chi tiết quy trình chưa đầy đủ, vui lòng thử lại</string>
     <string name="mp_35e3f510" formatted="false">Bật thất bại, hãy xác nhận quyền quản trị viên và cập nhật máy chủ rồi thử lại.</string>
     <string name="mp_35e8d87a" formatted="false">Tên trích xuất</string>
@@ -1609,11 +1555,9 @@
     <string name="mp_36487031" formatted="false">Hủy liên kết và khôi phục khớp tự động</string>
     <string name="mp_364cfa24" formatted="false">%1$s (giải mã)</string>
     <string name="mp_3658f60f" formatted="false">Kiểm tra kết nối trang nguồn</string>
-    <string name="mp_365b0a07" formatted="false">Bộ lọc hiện tại: %1$s</string>
     <string name="mp_366688fe" formatted="false">Biểu thức tùy chỉnh: %1$s</string>
     <string name="mp_3667cb10" formatted="false">Đang tải</string>
     <string name="mp_3679e201" formatted="false">Làm mới trạng thái file</string>
-    <string name="mp_368aa955" formatted="false">Đã tạo kết nối kênh \"%1$s\".</string>
     <string name="mp_368edb50" formatted="false">Hành động &amp; phiêu lưu</string>
     <string name="mp_36949b0e" formatted="false">Khi tên thư mục hoặc tên file chứa từ bị chặn sẽ không sắp xếp vào thư viện.</string>
     <string name="mp_369dafde" formatted="false">Nhóm quy tắc: %1$s</string>
@@ -1649,7 +1593,6 @@
     <string name="mp_378a5408" formatted="false">Tùy chọn nâng cao</string>
     <string name="mp_379f9336" formatted="false">Thực thi hành động plugin thất bại.</string>
     <string name="mp_37b22808" formatted="false">Đã bật quy trình</string>
-    <string name="mp_37c973d8" formatted="false">Thông báo: %1$s loại tin nhắn</string>
     <string name="mp_37ca951f" formatted="false">Bộ nhớ tiến trình</string>
     <string name="mp_37dea08b" formatted="false">Giá trị tùy chỉnh sẽ được giao nguyên trạng cho plugin xử lý.</string>
     <string name="mp_37e462b8" formatted="false">Xu hướng tuần này</string>
@@ -1657,11 +1600,8 @@
     <string name="mp_37eb4700" formatted="false">Có hiệu lực đến</string>
     <string name="mp_37ec8be8" formatted="false">Không thể xuất bản bản ghi thư viện ảnh</string>
     <string name="mp_37eff59b" formatted="false">Nóng</string>
-    <string name="mp_37f6c6af" formatted="false">Cài đặt/cập nhật \"%1$s\" %2$s đã hoàn tất.</string>
-    <string name="mp_37f7f64f" formatted="false">Tìm kiếm thất bại: %1$s</string>
     <string name="mp_37f86ac4" formatted="false">Gộp bình luận chạy trùng lặp</string>
     <string name="mp_38108eaa" formatted="false">Làm mới</string>
-    <string name="mp_38175011" formatted="false">%1$s\nCó hiệu lực trong mười phút và chỉ dùng được một lần. Chỉ dán vào trang thông báo của riêng bạn.</string>
     <string name="mp_381cf593" formatted="false">Kết nối hết thời gian chờ. Hãy chọn địa chỉ máy chủ mạng hiện tại dùng được, hoặc thử lại sau.</string>
     <string name="mp_381dc213" formatted="false">Không tìm thấy nội dung khớp “%1$s”</string>
     <string name="mp_382f4b55" formatted="false">Vui lòng chọn</string>
@@ -1684,13 +1624,11 @@
     <string name="mp_38e0525a" formatted="false">Tím sao</string>
     <string name="mp_38ee074b" formatted="false">Hệ thống quét mã không trả về kết quả hợp lệ</string>
     <string name="mp_3902cc6a" formatted="false">Đường dẫn cấu hình</string>
-    <string name="mp_390606b0" formatted="false">Hậu tố: %1$s · %2$s</string>
     <string name="mp_390825c2" formatted="false">Đã điều chỉnh thứ tự lưu trữ</string>
     <string name="mp_390c0747" formatted="false">Sắp thứ tự theo tên</string>
     <string name="mp_3910437f" formatted="false">Không thể mở trình chọn media từ màn hình hiện tại</string>
     <string name="mp_391bbb79" formatted="false">Mất khung hình</string>
     <string name="mp_3926697f" formatted="false">Tải lịch thất bại, vui lòng thử lại</string>
-    <string name="mp_392a48e0" formatted="false">Sự kiện · %1$s</string>
     <string name="mp_3937a65e" formatted="false">Tài khoản hiện tại không có quyền phát mục trong thư viện media.</string>
     <string name="mp_393cc85c" formatted="false">Đọc quy tắc đăng ký mặc định %1$s thất bại, vui lòng thử lại</string>
     <string name="mp_393d29a5" formatted="false">Tổng số khóa lưu trữ bền vững</string>
@@ -1716,7 +1654,6 @@
     <string name="mp_3_4_baf20cf8" formatted="false">3/4 màn hình</string>
     <string name="mp_3_8bdfc495" formatted="false">3 giờ</string>
     <string name="mp_3_9927d8ca" formatted="false">Điểm ≥ 3</string>
-    <string name="mp_3a01b589" formatted="false">Xác nhận xóa hội thoại “%1$s”?</string>
     <string name="mp_3a0fab49" formatted="false">Tải thêm</string>
     <string name="mp_3a105015" formatted="false">Đã cấp quyền</string>
     <string name="mp_3a19bca7" formatted="false">Trình tải xuống (%1$s)</string>
@@ -1746,7 +1683,6 @@
     <string name="mp_3ab93ccd" formatted="false">Xóa trình tải xuống</string>
     <string name="mp_3abc2248" formatted="false">Kênh tùy chỉnh</string>
     <string name="mp_3ac2a777" formatted="false">Sao chép lệnh</string>
-    <string name="mp_3ac4649d" formatted="false">Xác nhận xóa “%1$s”? Hãy chọn phạm vi file cần dọn đồng bộ:</string>
     <string name="mp_3adfdbe7" formatted="false">Trò chuyện riêng</string>
     <string name="mp_3aee967c" formatted="false">Quy tắc loại trừ</string>
     <string name="mp_3af1ac5b" formatted="false">Tổng cộng</string>
@@ -1760,7 +1696,6 @@
     <string name="mp_3b2ffbde" formatted="false">Đang đọc đĩa Blu-ray gốc…</string>
     <string name="mp_3b40ec51" formatted="false">Hệ thống không trả về file đã chọn</string>
     <string name="mp_3b423bc9" formatted="false">Tên lưu trữ đã tồn tại</string>
-    <string name="mp_3b483717" formatted="false">%1$s tham số</string>
     <string name="mp_3b61d746" formatted="false">Thử cập nhật lại dịch vụ nền</string>
     <string name="mp_3b811588" formatted="false">Token</string>
     <string name="mp_3b84ede1" formatted="false">Chờ mở khóa</string>
@@ -1805,22 +1740,17 @@
     <string name="mp_3d5498cd" formatted="false">Thu gọn lịch sử</string>
     <string name="mp_3d57eaf6" formatted="false">Lưu chính sách tương tác thất bại</string>
     <string name="mp_3d5d596d" formatted="false">Canvas quy trình</string>
-    <string name="mp_3d6244a1" formatted="false">Dữ liệu trang nguồn · %1$s</string>
     <string name="mp_3d63bc3c" formatted="false">Sửa quy tắc gửi</string>
     <string name="mp_3d72c724" formatted="false">T7</string>
     <string name="mp_3d813453" formatted="false">Đặt lại</string>
     <string name="mp_3d833755" formatted="false">Chưa ra mắt</string>
-    <string name="mp_3d8b7d14" formatted="false">Hỗ trợ chọn nhiều trang nguồn · Hiện đã chọn %1$s trang</string>
     <string name="mp_3d8c2b58" formatted="false">%1$s bài hát</string>
     <string name="mp_3d8d2b5f" formatted="false">Không tự động</string>
     <string name="mp_3d930009" formatted="false">FNOS</string>
-    <string name="mp_3d_79bdb8d9" formatted="false">Huy chương 3D động %1$s, chạm để lật, kéo để xoay</string>
-    <string name="mp_3d_a8e735fd" formatted="false">Huy chương %1$s, chạm để xem huy chương 3D động</string>
     <string name="mp_3db7be7c" formatted="false">Chuyển nguồn plugin thất bại.</string>
     <string name="mp_3dd5429e" formatted="false">Hình ảnh đã vừa khung</string>
     <string name="mp_3dda4372" formatted="false">Chạy vào ngày cuối mỗi tháng lúc %1$s:%2$s</string>
     <string name="mp_3ddc1b1c" formatted="false">Không thể xác nhận thư mục sắp xếp. Làm mới rồi kiểm tra.</string>
-    <string name="mp_3ddccf25" formatted="false">Đã đổi tên lưu trữ thành \"%1$s\".</string>
     <string name="mp_3de90b42" formatted="false">Tên nút</string>
     <string name="mp_3dec7f67" formatted="false">Đã cho phép</string>
     <string name="mp_3deec524" formatted="false">Cài đặt kênh thông báo trống</string>
@@ -1845,7 +1775,6 @@
     <string name="mp_3e7300bb" formatted="false">Dọn đích cũ và sắp xếp lại</string>
     <string name="mp_3e8b76c8" formatted="false">Xóa đăng ký theo dõi này</string>
     <string name="mp_3ebcf7f3" formatted="false">Đặt lại cấu hình lưu trữ thất bại.</string>
-    <string name="mp_3ec95a91" formatted="false">Giới hạn dưới %1$s</string>
     <string name="mp_3ed0f3c8" formatted="false">Cập nhật thất bại · %1$s</string>
     <string name="mp_3ed4150b" formatted="false">Đã ngắt kết nối</string>
     <string name="mp_3ef484d9" formatted="false">%1$s mùa</string>
@@ -1859,7 +1788,6 @@
     <string name="mp_3f33bc49" formatted="false">Thời lượng bỏ qua</string>
     <string name="mp_3f404689" formatted="false">Dưới trái</string>
     <string name="mp_3f4ab41a" formatted="false">Định dạng danh sách thư viện media không hợp lệ</string>
-    <string name="mp_3f5a1516" formatted="false">Đã chọn: %1$s</string>
     <string name="mp_3f6f812d" formatted="false">Đã xem</string>
     <string name="mp_3f8d8bf6" formatted="false">Thành viên thường</string>
     <string name="mp_3f923efb" formatted="false">Mỗi dòng nhập một quy tắc regex nhận diện phim bộ</string>
@@ -1939,14 +1867,12 @@
     <string name="mp_422cc01a" formatted="false">Hãy nhập tên hiển thị ngắn hơn và loại bỏ ký tự điều khiển đặc biệt.</string>
     <string name="mp_422fd497" formatted="false">Tìm tài nguyên chưa hoàn tất, vui lòng thử lại</string>
     <string name="mp_42326696" formatted="false">Đã tắt quy trình.</string>
-    <string name="mp_42349f10" formatted="false">Tổng lượt cài đặt %1$s</string>
     <string name="mp_4234e1c4" formatted="false">Quy tắc nhận diện phim bộ tùy chỉnh</string>
     <string name="mp_423b26dd" formatted="false">%1$s năm trước</string>
     <string name="mp_42402e59" formatted="false">Không đọc được chia sẻ thiết bị. Hãy kiểm tra kết nối mạng rồi thử lại.</string>
     <string name="mp_4242c2bd" formatted="false">Tạo kết nối trả về dữ liệu trống</string>
     <string name="mp_4260caf1" formatted="false">Nhóm</string>
     <string name="mp_426a7097" formatted="false">Khuyến mãi</string>
-    <string name="mp_4271aadb" formatted="false">Giới hạn trên %1$s</string>
     <string name="mp_4291c88f" formatted="false">Khung vẽ điều phối</string>
     <string name="mp_42945c2b" formatted="false">Đang có hộp thoại hệ thống hoặc không thể hiển thị máy ảnh</string>
     <string name="mp_42945c6d" formatted="false">Xác nhận phiên bản lịch sử trợ lý AI không hợp lệ, vui lòng mở lại lịch sử phiên.</string>
@@ -1996,7 +1922,6 @@
     <string name="mp_440e5514" formatted="false">Quản trị viên dự phòng</string>
     <string name="mp_443338e1" formatted="false">Tạo kết nối kênh thông báo thất bại</string>
     <string name="mp_445_776765bd" formatted="false">Mặc định 445</string>
-    <string name="mp_445e166d" formatted="false">Cài đặt thất bại: %1$s</string>
     <string name="mp_44665836" formatted="false">Giải mã thực tế · %1$s</string>
     <string name="mp_446e9d64" formatted="false">Đã thêm người dùng</string>
     <string name="mp_44940e95" formatted="false">Hủy đăng ký theo dõi nhạc thất bại. Hãy thử lại sau.</string>
@@ -2013,7 +1938,6 @@
     <string name="mp_4500709e" formatted="false">Tài khoản đăng nhập</string>
     <string name="mp_450e3f18" formatted="false">Chọn nguồn tìm kiếm</string>
     <string name="mp_4517bbe5" formatted="false">Không tìm thấy tác phẩm khớp, hãy thử rút gọn từ khóa</string>
-    <string name="mp_4518b810" formatted="false">Đã chạy lại quy trình “%1$s” từ đầu</string>
     <string name="mp_45289c96" formatted="false">Hãy chuyển sang bảng xếp hạng nhạc khác hoặc kéo xuống để làm mới.</string>
     <string name="mp_4528cb66" formatted="false">(Đã bảo vệ / không hiển thị lại)</string>
     <string name="mp_454a2984" formatted="false">Quy tắc chấp nhận %1$s</string>
@@ -2050,7 +1974,6 @@
     <string name="mp_465d0b49" formatted="false">Chưa được cấp quyền máy ảnh hoặc micrô</string>
     <string name="mp_465efd12" formatted="false">Chỉ định mùa</string>
     <string name="mp_465fa015" formatted="false">Kiểm tra trạng thái quét mã thất bại</string>
-    <string name="mp_46602a26" formatted="false">Bạn có chắc muốn xóa tác vụ “%1$s” cùng file nguồn của nó khỏi trình tải xuống “%2$s”? Thao tác này không thể hoàn tác.</string>
     <string name="mp_46932f86" formatted="false">Đã vào thư viện tại %1$s</string>
     <string name="mp_469ad733" formatted="false">Random Access Memories</string>
     <string name="mp_469eb3e1" formatted="false">Chưa có avatar trợ lý plugin khả dụng</string>
@@ -2067,7 +1990,6 @@
     <string name="mp_46fb4a2a" formatted="false">Tài nguyên trang nguồn</string>
     <string name="mp_46fbe12e" formatted="false">Đang thử lại…</string>
     <string name="mp_4716cfda" formatted="false">Cấu hình mô-đun không hợp lệ</string>
-    <string name="mp_471e928a" formatted="false">Đã xóa lịch sử đăng ký theo dõi của “%1$s”</string>
     <string name="mp_4729cfd3" formatted="false">Không sao chép được mã cấp quyền</string>
     <string name="mp_47305605" formatted="false">Đạt %1$s</string>
     <string name="mp_4730d7a6" formatted="false">Lưu poster thất bại, hãy thử lại sau</string>
@@ -2095,7 +2017,6 @@
     <string name="mp_483f2e6e" formatted="false">Mẫu lịch trình thường dùng</string>
     <string name="mp_4841ed28" formatted="false">Mục hiện tại tạm không lấy được địa chỉ luồng phương tiện trực tiếp</string>
     <string name="mp_484c56d2" formatted="false">Kết quả lựa chọn chưa xác nhận, hãy đọc lại lịch sử trò chuyện.</string>
-    <string name="mp_484f7a62" formatted="false">Đã gửi thành công %1$s/%2$s nguồn, một phần gửi thất bại</string>
     <string name="mp_4866e189" formatted="false">Ấn Độ</string>
     <string name="mp_48843921" formatted="false">Chưa có quy tắc cho phép; nhấn “Thêm quy tắc” để cấp quyền theo người dùng, nhóm hoặc chat riêng.</string>
     <string name="mp_488a19c4" formatted="false">Quy tắc tự duyệt / tiếp nhận (%1$s)</string>
@@ -2111,14 +2032,11 @@
     <string name="mp_490166ba" formatted="false">Định dạng phản hồi liên kết bất thường</string>
     <string name="mp_49052c00" formatted="false">Thiết bị hiện tại không có máy ảnh quét mã khả dụng</string>
     <string name="mp_49149f53" formatted="false">Chương trước · %1$s</string>
-    <string name="mp_491aea3f" formatted="false">Xác nhận đặt lại cấu hình và dữ liệu đệm của plugin “%1$s”? Thao tác này không thể hoàn tác.</string>
     <string name="mp_491ec5e0" formatted="false">Danh mục media tùy chỉnh</string>
     <string name="mp_492b7c52" formatted="false">Quả mọng say nhẹ</string>
     <string name="mp_49562bf1" formatted="false">Đang kiểm tra…</string>
     <string name="mp_49671421" formatted="false">Đồng thời xóa file nguồn và file thư viện media</string>
     <string name="mp_4969d677" formatted="false">Tác vụ chờ sắp xếp mới sẽ tự hiển thị tại đây.</string>
-    <string name="mp_496cfec6" formatted="false">Xóa mức nhật ký thất bại: %1$s</string>
-    <string name="mp_496edf12" formatted="false">Tìm kiếm một trang “%1$s” · %2$s</string>
     <string name="mp_497a0334" formatted="false">Đã đăng xuất · Đăng nhập để xem thẻ plugin</string>
     <string name="mp_497ecf5e" formatted="false">Điền khi tự dựng chuyển tiếp thông báo đẩy</string>
     <string name="mp_4980b74b" formatted="false">Đã vào thư viện %1$s / tổng %2$s tập</string>
@@ -2148,7 +2066,6 @@
     <string name="mp_4a2ddf54" formatted="false">Lưu định tuyến thông báo trả về dữ liệu trống</string>
     <string name="mp_4a488486" formatted="false">Xem dạng trang nguồn</string>
     <string name="mp_4a5f9cc7" formatted="false">Không thể tạo thư mục bộ nhớ đệm phụ đề ngoài</string>
-    <string name="mp_4a701bf0" formatted="false">Cài đặt/cập nhật thất bại: %1$s</string>
     <string name="mp_4a761802" formatted="false">Dự phòng bí danh nghệ sĩ</string>
     <string name="mp_4a7c47fe" formatted="false">Tự động thu thập metadata</string>
     <string name="mp_4a8195c3" formatted="false">Bảng xếp hạng &amp; album</string>
@@ -2169,7 +2086,6 @@
     <string name="mp_4ae7f129" formatted="false">Đăng nhập đã hết hạn. Hãy đăng nhập lại.</string>
     <string name="mp_4aef1a5d" formatted="false">Chế độ hiệu năng phát hiện mã hóa</string>
     <string name="mp_4afad877" formatted="false">Tự động</string>
-    <string name="mp_4b013d89" formatted="false">%1$s · Nhật ký chạy</string>
     <string name="mp_4b04dbaa" formatted="false">Mới thêm gần đây</string>
     <string name="mp_4b1f5c68" formatted="false">Chỉ bổ sung phần thiếu</string>
     <string name="mp_4b267d91" formatted="false">Xác nhận xóa %1$s “%2$s”? Thao tác này không thể hoàn tác.</string>
@@ -2229,11 +2145,9 @@
     <string name="mp_4c8ffc72" formatted="false">Cần quyền quản trị viên</string>
     <string name="mp_4c9426f3" formatted="false">Đã dùng</string>
     <string name="mp_4c97c6f9" formatted="false">Không phát được</string>
-    <string name="mp_4c9b74dc" formatted="false">Cập nhật mục tiêu gọi mặc định thất bại: %1$s</string>
     <string name="mp_4caf3160" formatted="false">Kết nối hết thời gian chờ. Hãy thử lại hoặc đổi địa chỉ.</string>
     <string name="mp_4cb5971f" formatted="false">Phát cửa sổ nhỏ</string>
     <string name="mp_4cbc221c" formatted="false">Xóa bản ghi ủy quyền kênh thất bại</string>
-    <string name="mp_4cc22362" formatted="false">Đã chạy %1$s lần</string>
     <string name="mp_4cc57deb" formatted="false">Đang suy nghĩ…</string>
     <string name="mp_4cd75e2d" formatted="false">Ghi đè theo kích thước</string>
     <string name="mp_4ce90d3f" formatted="false">Phông chữ đã nhập</string>
@@ -2254,7 +2168,6 @@
     <string name="mp_4d87e771" formatted="false">Đổi ngôn ngữ giao diện</string>
     <string name="mp_4d89f19a" formatted="false">Gỡ kết nối dùng chung</string>
     <string name="mp_4d9753a2" formatted="false">Hiện không có tác vụ nền nào để dừng; đang xác nhận bản ghi hội thoại mới nhất.</string>
-    <string name="mp_4da9b9b2" formatted="false">Đã gửi đánh giá %1$s sao.</string>
     <string name="mp_4daa0245" formatted="false">Không tìm thấy khóa truy cập của phiên hiện tại, hãy đăng nhập bằng mật khẩu trước, rồi thêm trong Cài đặt.</string>
     <string name="mp_4daf025c" formatted="false">Lượng tải lên</string>
     <string name="mp_4db1316a" formatted="false">Tiến độ hạng</string>
@@ -2281,7 +2194,6 @@
     <string name="mp_4e6d5a28" formatted="false">Đọc chính sách cào dữ liệu thất bại, vui lòng thử lại</string>
     <string name="mp_4e6e4328" formatted="false">Dịch vụ ngoại vi</string>
     <string name="mp_4e7300ca" formatted="false">Chính sách không hợp lệ</string>
-    <string name="mp_4e734186" formatted="false">Thêm hàng loạt vào tải xuống (%1$s nguồn)</string>
     <string name="mp_4e74bc10" formatted="false">Hãy nhập tên đăng nhập và mật khẩu</string>
     <string name="mp_4e7d6220" formatted="false">Phiên đã chuyển, hãy đăng nhập lại rồi làm mới tiện ích</string>
     <string name="mp_4e86f51f" formatted="false">Khóa chuyển tiếp</string>
@@ -2297,7 +2209,6 @@
     <string name="mp_4ecbd3ad" formatted="false">Xác nhận xóa thông tin xác thực và tham số kết nối của “%1$s”?</string>
     <string name="mp_4edd1d00" formatted="false">Sao chép</string>
     <string name="mp_4eec681d" formatted="false">Đang sắp xếp</string>
-    <string name="mp_4eee9e07" formatted="false">%1$s (chọn nhiều)</string>
     <string name="mp_4eef697b" formatted="false">Thêm thao tác đăng ký</string>
     <string name="mp_4ef7fe52" formatted="false">Loại nút</string>
     <string name="mp_4f030050" formatted="false">Đang tải dữ liệu lịch sử trang nguồn…</string>
@@ -2362,7 +2273,6 @@
     <string name="mp_50789daf" formatted="false">Không tải được nguồn dữ liệu media. Thay đổi của bạn vẫn được giữ; hãy thử lại.</string>
     <string name="mp_507ec270" formatted="false">Nhận diện thất bại: %1$s</string>
     <string name="mp_5083abba" formatted="false">Tắt hình trong hình</string>
-    <string name="mp_50894b66" formatted="false">Đã đeo “%1$s”</string>
     <string name="mp_50950093" formatted="false">Cấu hình cơ bản</string>
     <string name="mp_509a71c6" formatted="false">Đầu ra âm thanh</string>
     <string name="mp_509d44e1" formatted="false">Chia sẻ chưa đặt tên</string>
@@ -2464,7 +2374,6 @@
     <string name="mp_54627841" formatted="false">%1$s giờ trước</string>
     <string name="mp_5472d77f" formatted="false">Thao tác nâng cao · Mở rộng</string>
     <string name="mp_5489ec50" formatted="false">Tiếng Trung giản thể</string>
-    <string name="mp_54a45c1f" formatted="false">Trình tải xuống “%1$s” hiện không có torrent đang hoạt động; có thể chuyển sang tất cả trình tải xuống ở góc trên bên phải.</string>
     <string name="mp_54aa2654" formatted="false">Gửi lệnh</string>
     <string name="mp_54d80689" formatted="false">Kênh thông báo (%1$s)</string>
     <string name="mp_54e29ddc" formatted="false">Chưa khớp được siêu dữ liệu phim truyền hình rõ ràng, hãy kiểm tra tiêu đề hoặc từ nhận diện tùy chỉnh</string>
@@ -2546,7 +2455,6 @@
     <string name="mp_57f528a7" formatted="false">Ánh sáng đầu tiên</string>
     <string name="mp_57f7a933" formatted="false">Thêm tải xuống thất bại</string>
     <string name="mp_57fce0c4" formatted="false">Chờ duyệt</string>
-    <string name="mp_58012c3a" formatted="false">Đã cập nhật trang nguồn \"%1$s\".</string>
     <string name="mp_580c2de1" formatted="false">Mục nổi</string>
     <string name="mp_5815c2ca" formatted="false">Phim điện ảnh Douban</string>
     <string name="mp_581821c9" formatted="false">Màu chữ tùy chỉnh</string>
@@ -2568,16 +2476,13 @@
     <string name="mp_58cbfaf5" formatted="false">Thông tin xác thực đã qua kiểm chứng và hoàn tất luân chuyển.</string>
     <string name="mp_58ce18ea" formatted="false">Sắp xếp và thư mục</string>
     <string name="mp_58d5873b" formatted="false">Engine phát</string>
-    <string name="mp_58e18123" formatted="false">Đã xóa quy trình “%1$s”</string>
     <string name="mp_58ebb497" formatted="false">Đã sao chép lệnh: %1$s</string>
-    <string name="mp_58f02a67" formatted="false">Số người seed %1$s</string>
     <string name="mp_58f70206" formatted="false">Chỉ quản trị viên mới truy cập được cài đặt module hệ thống.</string>
     <string name="mp_58f79346" formatted="false">Hiện chưa đọc được quy tắc đăng ký theo dõi</string>
     <string name="mp_58f812d8" formatted="false">Tài khoản đã tắt</string>
     <string name="mp_58fcffc2" formatted="false">Không có bản ghi ủy quyền khớp điều kiện lọc hiện tại.</string>
     <string name="mp_591f3aa5" formatted="false">Di chuyển</string>
     <string name="mp_5924113b" formatted="false">Tất cả ngôn ngữ</string>
-    <string name="mp_592bfdb1" formatted="false">%1$s huy chương mới mở khóa</string>
     <string name="mp_592ea605" formatted="false">Thư mục cuộc trò chuyện</string>
     <string name="mp_5939b702" formatted="false">Tùy chỉnh mô-đun của tôi</string>
     <string name="mp_5939e886" formatted="false">Tài khoản hiện tại không có quyền truy cập chi tiết phim.</string>
@@ -2688,7 +2593,6 @@
     <string name="mp_5cf9e17c" formatted="false">Phản hồi phụ đề rời bất thường (%1$s)</string>
     <string name="mp_5cfdb91b" formatted="false">Để trống để giữ thông tin xác thực hiện tại; sau khi gửi, máy chủ sẽ kiểm chứng thông tin mới có thuộc cùng tài khoản nền tảng hay không, không làm mất bản ghi cấp quyền gốc.</string>
     <string name="mp_5cfdfc7e" formatted="false">Mở cài đặt plugin</string>
-    <string name="mp_5d0c4e37" formatted="false">Tác giả %1$s</string>
     <string name="mp_5d135cf6" formatted="false">Thiết lập sẵn chất lượng, nâng cấp chất lượng trọn mùa và hộp chỉnh sửa khi tạo đăng ký theo dõi</string>
     <string name="mp_5d1bb2ea" formatted="false">Kết nối mạng thất bại: %1$s</string>
     <string name="mp_5d2680fc" formatted="false">Xóa quy trình thất bại</string>
@@ -2707,7 +2611,6 @@
     <string name="mp_5deac1fc" formatted="false">Danh tính chỉ thị bổ sung không khớp</string>
     <string name="mp_5df40e08" formatted="false">Tổng %1$s thành phần hệ thống</string>
     <string name="mp_5dfb7092" formatted="false">Lưu trữ tùy chỉnh</string>
-    <string name="mp_5e0613a2" formatted="false">Đã hoàn tất %1$s lần gọi công cụ</string>
     <string name="mp_5e0b3acc" formatted="false">Mã định danh sự kiện</string>
     <string name="mp_5e308f6f" formatted="false">Media trên thiết bị này</string>
     <string name="mp_5e34f652" formatted="false">Tất cả (%1$s)</string>
@@ -2718,7 +2621,6 @@
     <string name="mp_5e5103e0" formatted="false">Không mở được bộ chọn file. Hãy thử lại</string>
     <string name="mp_5e5a4470" formatted="false">Kỳ ảo</string>
     <string name="mp_5e84832f" formatted="false">Đã lưu trình tải xuống “%1$s”</string>
-    <string name="mp_5e8c6fba" formatted="false">%1$s\nThông tin đăng nhập, trạng thái đăng nhập và dữ liệu web đã lưu của máy chủ này sẽ bị xóa.</string>
     <string name="mp_5e8df909" formatted="false">Một phần cài đặt lưu thất bại, vui lòng thử lại</string>
     <string name="mp_5e927fb5" formatted="false">Chưa có tập phù hợp với bộ lọc hiện tại</string>
     <string name="mp_5e9a70ab" formatted="false">Không thể tạo bản ghi phương tiện thư viện ảnh</string>
@@ -2742,7 +2644,6 @@
     <string name="mp_5f83e7f6" formatted="false">Cơ bản</string>
     <string name="mp_5f8550a6" formatted="false">Tìm quy trình tự động cộng đồng</string>
     <string name="mp_5f951d94" formatted="false">Thư mục bắt đầu</string>
-    <string name="mp_5f9f57d6" formatted="false">Tham số lựa chọn không xác định: %1$s</string>
     <string name="mp_5fa8aebc" formatted="false">Hệ thống quét mã khởi động hoặc chạy thất bại</string>
     <string name="mp_5fb682fc" formatted="false">Xóa kênh thông báo</string>
     <string name="mp_5fc0ca7e" formatted="false">Đăng ký theo dõi đã hoàn tất sẽ hiển thị tại đây</string>
@@ -2764,7 +2665,6 @@
     <string name="mp_60_81ede71d" formatted="false">Gọn 60%</string>
     <string name="mp_60b4ae90" formatted="false">Lưu thay đổi</string>
     <string name="mp_60b60cc9" formatted="false">Lưu thất bại, hãy kiểm tra trạng thái máy chủ</string>
-    <string name="mp_60b68ccd" formatted="false">Cập nhật dữ liệu: %1$s %2$s</string>
     <string name="mp_60bd66dd" formatted="false">Số bản giữ tối đa</string>
     <string name="mp_60c4e01f" formatted="false">Đã cập nhật ủy quyền thành viên kênh.</string>
     <string name="mp_60c9a00d" formatted="false">%1$s-%2$s</string>
@@ -2818,7 +2718,6 @@
     <string name="mp_62813f5a" formatted="false">Bỏ hiệu ứng chữ và định vị, hiển thị bằng một phông gọn gàng thống nhất</string>
     <string name="mp_62869815" formatted="false">Biên nhận đầu vào bổ sung không hợp lệ</string>
     <string name="mp_629ab19c" formatted="false">Làm mới thất bại · Chưa có bộ nhớ đệm phát</string>
-    <string name="mp_62a746f3" formatted="false">Xác nhận gỡ cài đặt plugin “%1$s”? Sau khi gỡ sẽ dừng các tác vụ nền liên quan.</string>
     <string name="mp_62b0a90a" formatted="false">Phân loại thư mục chưa thực thi, đã giữ xem trước, vui lòng thử lại</string>
     <string name="mp_62b46f24" formatted="false">Đề xuất</string>
     <string name="mp_62bb65b1" formatted="false">Đăng xuất thất bại, trạng thái đăng nhập trên thiết bị không lưu an toàn được; hãy thử lại</string>
@@ -2851,7 +2750,6 @@
     <string name="mp_63856c02" formatted="false">Nhấn để thử lại</string>
     <string name="mp_63bda37a" formatted="false">Không thể mở file đã chọn</string>
     <string name="mp_63c31edd" formatted="false">Nhấn “+” ở góc trên bên phải để thêm nút hành động và tự động bố trí đường nối; kéo nút để chỉnh bố cục.</string>
-    <string name="mp_63c3800d" formatted="false">Quy tắc đăng ký theo dõi mặc định %1$s đã cập nhật.</string>
     <string name="mp_63ccbf20" formatted="false">Xóa bản ghi sắp xếp: %1$s</string>
     <string name="mp_63d98859" formatted="false">Mở trang dữ liệu / cấu hình plugin</string>
     <string name="mp_63e2d156" formatted="false">Hôm đó chưa có lịch đăng ký theo dõi</string>
@@ -2883,7 +2781,6 @@
     <string name="mp_64cd68ab" formatted="false">Đang xác nhận trạng thái tác vụ nền.</string>
     <string name="mp_64ce57fb" formatted="false">Không thể tải luồng media hiện tại. Kiểm tra kết nối mạng rồi thử lại.</string>
     <string name="mp_64d323d2" formatted="false">Thích hợp lọc trailer, bản mẫu, phim quảng bá và tệp đặc điển kèm theo không cần cào vào thư viện.</string>
-    <string name="mp_64ddae31" formatted="false">Tự động · %1$s</string>
     <string name="mp_64edd632" formatted="false">Hiện tất cả</string>
     <string name="mp_64f2b4a7" formatted="false">Không đọc được phụ đề. Hãy chọn phụ đề khác hoặc kiểm tra kết nối máy chủ.</string>
     <string name="mp_64f6b155" formatted="false">Nhận diện thất bại</string>
@@ -2919,7 +2816,6 @@
     <string name="mp_65e307f5" formatted="false">Hủy đăng ký theo dõi thất bại, hãy thử lại sau.</string>
     <string name="mp_65e9efb3" formatted="false"> · Tổng %1$s bài</string>
     <string name="mp_65f9148f" formatted="false">Phiên đã thay đổi hoặc không thể truy cập</string>
-    <string name="mp_65fdf534" formatted="false">Đang ghi âm %1$s</string>
     <string name="mp_65fe35c4" formatted="false">Đã kết nối</string>
     <string name="mp_660522d7" formatted="false">Tất cả điều kiện lọc</string>
     <string name="mp_66178ea8" formatted="false">Kết xuất mô phỏng</string>
@@ -2968,7 +2864,6 @@
     <string name="mp_67c5f3a4" formatted="false">Định dạng phản hồi thẻ plugin không hợp lệ</string>
     <string name="mp_67cae5fe" formatted="false">Phát sóng %1$s</string>
     <string name="mp_67d2d797" formatted="false">Địa chỉ</string>
-    <string name="mp_67f4289a" formatted="false">Đã cập nhật \"%1$s\".</string>
     <string name="mp_680682b2" formatted="false">Mỗi dòng nhập một từ bị chặn</string>
     <string name="mp_680_kb_s_26_818dc585" formatted="false">680 KB/s · còn 26 phút</string>
     <string name="mp_680cdaee" formatted="false">Quy tắc ưu tiên tìm kiếm</string>
@@ -2976,7 +2871,6 @@
     <string name="mp_6814a958" formatted="false">Lỗi chạy plugin</string>
     <string name="mp_6826859a" formatted="false">Sắp xếp thủ công</string>
     <string name="mp_682ce268" formatted="false">Khi người dùng không thao tác</string>
-    <string name="mp_682ea016" formatted="false">Đã kiểm tra %1$s mô-đun hệ thống</string>
     <string name="mp_68406df3" formatted="false">WeChat</string>
     <string name="mp_6857a0b3" formatted="false">Đã lưu mã hóa, để trống để giữ nguyên</string>
     <string name="mp_685b9d74" formatted="false">Không khởi động được camera quét mã</string>
@@ -3000,9 +2894,6 @@
     <string name="mp_68ff8b85" formatted="false">Thu gọn thành thanh nhạc mini</string>
     <string name="mp_690c65ec" formatted="false">Phê duyệt và quyền</string>
     <string name="mp_690dc083" formatted="false">Kết quả xác thực passkey không hợp lệ. Hãy thử lại.</string>
-    <string name="mp_6912d28d" formatted="false">Đẩy tới %1$s</string>
-    <string name="mp_6926cfc3" formatted="false">Đã đặt lại plugin “%1$s”</string>
-    <string name="mp_692ea13e" formatted="false">Tham số thông báo không được hỗ trợ: %1$s</string>
     <string name="mp_6938208f" formatted="false">Khớp bài hát</string>
     <string name="mp_693bba53" formatted="false">Đang tải nội dung đề xuất khám phá</string>
     <string name="mp_69482c29" formatted="false">Sửa đăng ký theo dõi · %1$s</string>
@@ -3096,7 +2987,6 @@
     <string name="mp_6bc2ca7a" formatted="false">Đã hủy xác minh khóa truy cập</string>
     <string name="mp_6bc9a995" formatted="false">Mảng</string>
     <string name="mp_6bd268c8" formatted="false">Đặt lại trạng thái</string>
-    <string name="mp_6bd429a3" formatted="false">Đã lưu nhóm phát hành tùy chỉnh (%1$s).</string>
     <string name="mp_6be61b76" formatted="false">Không thể tạo thư mục bộ nhớ đệm cập nhật</string>
     <string name="mp_6bf04b11" formatted="false">Tên người dùng và mật khẩu</string>
     <string name="mp_6bf155a4" formatted="false">Mật khẩu máy chủ media</string>
@@ -3128,12 +3018,10 @@
     <string name="mp_6d2ea42a" formatted="false">Hủy đăng ký theo dõi nhạc</string>
     <string name="mp_6d32820e" formatted="false">Phê duyệt hàng loạt</string>
     <string name="mp_6d331ae9" formatted="false">Tỷ lệ cỡ chữ</string>
-    <string name="mp_6d4347b1" formatted="false">Xác nhận xóa vĩnh viễn quy trình tự động “%1$s”?</string>
     <string name="mp_6d43583b" formatted="false">Tải cả hai bản cập nhật</string>
     <string name="mp_6d4b1e09" formatted="false">Nội dung quét mã trống</string>
     <string name="mp_6d58eeeb" formatted="false">Xác nhận hủy đăng ký theo dõi “%1$s”?</string>
     <string name="mp_6d7a63b7" formatted="false">Chưa có lời đồng bộ</string>
-    <string name="mp_6d941b90" formatted="false">Để trống để dùng %1$s</string>
     <string name="mp_6d9432ab" formatted="false">Đọc file không tiến triển</string>
     <string name="mp_6d97e334" formatted="false">Chưa phát</string>
     <string name="mp_6d9e8964" formatted="false">Phát bài này</string>
@@ -3157,7 +3045,6 @@
     <string name="mp_6e809a57" formatted="false">Tài khoản hiện tại không có quyền tìm kiếm torrent trên trang nguồn.</string>
     <string name="mp_6e829d52" formatted="false">Mỗi dòng nhập một tên nhóm sản xuất hoặc nhóm phụ đề</string>
     <string name="mp_6eb857b2" formatted="false">Ảnh thu nhỏ ngang</string>
-    <string name="mp_6ec17515" formatted="false">Đã thêm quy trình \"%1$s\".</string>
     <string name="mp_6ecb2078" formatted="false">Đọc cài đặt thông báo toàn cục thất bại</string>
     <string name="mp_6ed2d0f9" formatted="false">Hủy liên kết tài khoản</string>
     <string name="mp_6ed44eb1" formatted="false">Danh dự</string>
@@ -3170,7 +3057,6 @@
     <string name="mp_6f2477ec" formatted="false">Định dạng danh sách người dùng sai</string>
     <string name="mp_6f2723f5" formatted="false">Để trống tự động lấy</string>
     <string name="mp_6f3642a0" formatted="false">Đang đeo · Hủy</string>
-    <string name="mp_6f4cdb6e" formatted="false">Tạm thời không có tùy chọn %1$s khả dụng</string>
     <string name="mp_6f59bea2" formatted="false">Thử đổi danh mục, bộ lọc trạng thái ở trên hoặc xóa từ khóa tìm kiếm.</string>
     <string name="mp_6f61fe23" formatted="false">Chế độ đăng ký theo dõi</string>
     <string name="mp_6f6527e5" formatted="false">Bật/tắt bản chính hãy quản lý ở bản web.</string>
@@ -3194,14 +3080,11 @@
     <string name="mp_703c7fdd" formatted="false">Đang kết nối…</string>
     <string name="mp_703d92ef" formatted="false">Hình ảnh đã cắt lấp đầy</string>
     <string name="mp_7043bd5f" formatted="false">Đọc danh sách quy trình tự động thất bại</string>
-    <string name="mp_70459b0d" formatted="false">Nguồn: %1$s</string>
     <string name="mp_704d9924" formatted="false">Đọc quy trình tự động cộng đồng thất bại</string>
     <string name="mp_706983ce" formatted="false">Đang chuẩn bị phát…</string>
     <string name="mp_706df271" formatted="false">Xác nhận lưu</string>
-    <string name="mp_70747125" formatted="false">Tải file đính kèm “%1$s” thất bại.</string>
     <string name="mp_707d28b0" formatted="false">Đăng nhập đã chuyển</string>
     <string name="mp_70824562" formatted="false">Menu</string>
-    <string name="mp_7091390b" formatted="false">Đã hủy đeo “%1$s”</string>
     <string name="mp_709ba614" formatted="false">Tóm tắt dữ liệu</string>
     <string name="mp_709c418a" formatted="false">Khung giờ gửi toàn cục (múi giờ hệ thống)</string>
     <string name="mp_70a6a18c" formatted="false">Cài đặt plugin</string>
@@ -3269,7 +3152,6 @@
     <string name="mp_72d2bbe1" formatted="false">Nhập tên sự kiện kích hoạt.</string>
     <string name="mp_72d2ec56" formatted="false">Tự giữ tiến trình hiện tại khi chuyển engine phát, không làm gián đoạn trạng thái đang phát trên máy chủ media</string>
     <string name="mp_72eb73e5" formatted="false">Trang nguồn #%1$s</string>
-    <string name="mp_72ebb59c" formatted="false">Engine phát: %1$s</string>
     <string name="mp_72f5ddc3" formatted="false">Quản trị viên (%1$s)</string>
     <string name="mp_730836de" formatted="false">Trạng thái phiên đã bị thao tác khác thay đổi, hãy làm mới và thử lại.</string>
     <string name="mp_7311e10a" formatted="false">Đã đăng xuất · Đăng nhập để xem thông tin phát</string>
@@ -3279,7 +3161,6 @@
     <string name="mp_733b4ed1" formatted="false">Tìm trang nguồn</string>
     <string name="mp_7346c035" formatted="false">Đóng cài đặt</string>
     <string name="mp_734cc2ec" formatted="false">Trên trái</string>
-    <string name="mp_734eaa83" formatted="false">%1$s nút</string>
     <string name="mp_73660940" formatted="false">Tiểu sử nhân vật</string>
     <string name="mp_73660eda" formatted="false">Thu gọn tìm kiếm</string>
     <string name="mp_737ed2d1" formatted="false">Nguồn dữ liệu mở rộng</string>
@@ -3353,8 +3234,6 @@
     <string name="mp_7624ac7a" formatted="false">Mã QR đăng nhập Aliyun Drive</string>
     <string name="mp_762637a7" formatted="false">Nhập theo múi giờ thiết bị %1$s; để trống nghĩa là không hết hạn. Khi gửi sẽ tự kèm múi giờ, thời gian trùng hoặc không tồn tại do giờ mùa hè sẽ không được chấp nhận.</string>
     <string name="mp_762ec4b3" formatted="false">Cấp quyền</string>
-    <string name="mp_762f4bbe" formatted="false">Xác nhận xóa trang nguồn “%1$s”? Sau khi xóa sẽ không thể khôi phục.</string>
-    <string name="mp_7630a430" formatted="false">%1$s %2$s: %3$s</string>
     <string name="mp_7633dd88" formatted="false">Tạm thời không thể đối chiếu lịch sử trò chuyện, chưa gửi lại.</string>
     <string name="mp_76349aa6" formatted="false">Dừng tạo</string>
     <string name="mp_7640f049" formatted="false">Không thể tải danh sách trang nguồn, nhấn để thử lại</string>
@@ -3362,7 +3241,6 @@
     <string name="mp_76594e5b" formatted="false">Xu hướng sắp xếp</string>
     <string name="mp_76718f14" formatted="false">Nguồn hoặc loại media không hợp lệ</string>
     <string name="mp_76852d8d" formatted="false">Chọn bản ghi có sẵn để điền nhanh hậu tố và tên tương ứng.</string>
-    <string name="mp_7685b2ad" formatted="false">%1$s · %2$s người seed</string>
     <string name="mp_768d60e4" formatted="false">Nhạc và lời bài hát</string>
     <string name="mp_769ff6f5" formatted="false">Đang kiểm tra</string>
     <string name="mp_76a02058" formatted="false">Chỉnh sửa quy trình tự động</string>
@@ -3392,7 +3270,6 @@
     <string name="mp_7742b14c" formatted="false">Máy chủ không trả về quyền người dùng có thể xác minh, hãy thử lại.</string>
     <string name="mp_77457968" formatted="false">Cấu hình cửa sổ bật lên tương thích</string>
     <string name="mp_7757a0dc" formatted="false">Tốc độ khung hình</string>
-    <string name="mp_77585747" formatted="false">Nối dây từ “%1$s”</string>
     <string name="mp_775f8cca" formatted="false">Không tìm thấy tập có thể phát của phim này, hãy vào trang chi tiết để xem.</string>
     <string name="mp_7782eed1" formatted="false">Đen thuần</string>
     <string name="mp_77836d3a" formatted="false">Thêm thao tác</string>
@@ -3408,7 +3285,6 @@
     <string name="mp_77b86f95" formatted="false">Chỉ thủ công</string>
     <string name="mp_77bdcf0f" formatted="false">Sắp xếp trang nguồn</string>
     <string name="mp_77c7c9c7" formatted="false">Giao thức phụ đề ngoài không được hỗ trợ</string>
-    <string name="mp_77d30939" formatted="false">Danh mục: %1$s</string>
     <string name="mp_77d78db0" formatted="false">Nhà cung cấp mô hình</string>
     <string name="mp_77d7b12e" formatted="false">Đã chuyển phần bổ sung câu hỏi tiếp theo tới trợ lý AI đang thực thi.</string>
     <string name="mp_781d5ebd" formatted="false">Tìm kiếm torrent</string>
@@ -3452,7 +3328,6 @@
     <string name="mp_79481ddf" formatted="false">Phim bộ Douban</string>
     <string name="mp_7957835e" formatted="false">Kết nối máy chủ đã lưu</string>
     <string name="mp_7962ec50" formatted="false">Quyền thông báo hệ thống đã tắt</string>
-    <string name="mp_79725dd7" formatted="false">Chuyển bộ lưu trữ %1$s</string>
     <string name="mp_79748ca1" formatted="false">Tiếp tục</string>
     <string name="mp_79818544" formatted="false">Định danh kênh bị trùng hoặc không khớp kết nối</string>
     <string name="mp_79987e16" formatted="false">Cập nhật trạng thái quy trình tự động thất bại.</string>
@@ -3471,7 +3346,6 @@
     <string name="mp_7a4a8f8c" formatted="false">Ghi nhớ trình phát này</string>
     <string name="mp_7a4dc825" formatted="false">Số</string>
     <string name="mp_7a53b0bd" formatted="false">Bản ghi thống kê trang nguồn bất thường</string>
-    <string name="mp_7a556af2" formatted="false">Đã đặt lại “%1$s”.</string>
     <string name="mp_7a5c0fd3" formatted="false">Tiến độ phát</string>
     <string name="mp_7a5c6069" formatted="false">Cực lớn</string>
     <string name="mp_7a5dcd6d" formatted="false">Khoảng cách tìm kiếm</string>
@@ -3494,7 +3368,6 @@
     <string name="mp_7ae436fc" formatted="false">Đã điền tên theo nhận diện thông minh.</string>
     <string name="mp_7afc76f4" formatted="false">Thông tin xác thực an toàn không ghi được vào bộ nhớ cục bộ</string>
     <string name="mp_7afede0a" formatted="false">Trang khác đã cập nhật định tuyến thông báo; bản nháp đã được giữ lại. Hãy quay lại rồi mở lại để kiểm tra.</string>
-    <string name="mp_7b0ad9a9" formatted="false">Đã xóa thư mục sắp xếp \"%1$s\".</string>
     <string name="mp_7b15e5e8" formatted="false">Xóa</string>
     <string name="mp_7b189487" formatted="false">Tạm dừng tác vụ tải xuống</string>
     <string name="mp_7b1a92f8" formatted="false">Chưa hỗ trợ mở thư mục. Hãy chọn file âm thanh/video cụ thể.</string>
@@ -3510,7 +3383,6 @@
     <string name="mp_7b4d6f8e" formatted="false">Không thể lấy dữ liệu byte phương tiện cần lưu</string>
     <string name="mp_7b4f9b27" formatted="false">Đã dùng %1$s / Tổng %2$s</string>
     <string name="mp_7b5c6c04" formatted="false">Ghim chỉ số thời gian thực, danh sách hoặc thẻ tương tác tùy chỉnh của plugin đã bật lên màn hình chính.</string>
-    <string name="mp_7b702ec8" formatted="false">Đăng ký theo dõi mùa %1$s</string>
     <string name="mp_7b724892" formatted="false">Đã sao chép đường dẫn file.</string>
     <string name="mp_7b8b9a0d" formatted="false">Nhờ quản trị viên xác nhận địa chỉ hiện tại ở đây để bật passkey hệ thống cho máy chủ này.</string>
     <string name="mp_7b93d914" formatted="false">Người tiên phong cộng đồng</string>
@@ -3565,10 +3437,8 @@
     <string name="mp_7d58be05" formatted="false">Dung lượng thư viện phông chữ</string>
     <string name="mp_7d5e0552" formatted="false">Cửa hàng ứng dụng trả về kết quả không xác định</string>
     <string name="mp_7d740430" formatted="false">Đưa vào thư viện tháng này</string>
-    <string name="mp_7d83ff09" formatted="false">Đã kích hoạt \"%1$s\" chạy từ đầu.</string>
     <string name="mp_7d93e883" formatted="false">Trạng thái do máy chủ kiểm tra</string>
     <string name="mp_7d94fe79" formatted="false">Điểm cộng đồng</string>
-    <string name="mp_7d97435f" formatted="false">Phát hiện %1$s mô-đun bất thường</string>
     <string name="mp_7da2f1cc" formatted="false">Chỉnh sửa thư mục</string>
     <string name="mp_7db3aea1" formatted="false">Loại sự kiện không khớp</string>
     <string name="mp_7db3bc0d" formatted="false">Hãy nhập số hợp lệ</string>
@@ -3576,7 +3446,6 @@
     <string name="mp_7dc19377" formatted="false">Định dạng giới hạn tác vụ không hợp lệ</string>
     <string name="mp_7dd5f6b9" formatted="false">Thử lại danh mục</string>
     <string name="mp_7ddbbfc9" formatted="false">Cho phép tất cả</string>
-    <string name="mp_7ddcbe76" formatted="false">Theo mặc định (%1$s)</string>
     <string name="mp_7de03c25" formatted="false">Dùng để kết nối với loại lưu trữ tùy chỉnh do plugin cung cấp; mã loại chỉ sửa được khi tạo, sau khi tạo sẽ cố định thành mã không đổi.</string>
     <string name="mp_7de693e0" formatted="false">Chọn tài khoản cục bộ</string>
     <string name="mp_7debf9cb" formatted="false">Cài đặt</string>
@@ -3594,7 +3463,6 @@
     <string name="mp_7e805a12" formatted="false">Mới nhất</string>
     <string name="mp_7e84c4dc" formatted="false">Tiếng Trung phồn thể</string>
     <string name="mp_7ea6ff3e" formatted="false">Không đọc được thông tin phát. Hãy xác nhận phim vẫn còn trong thư viện media và kiểm tra kết nối máy chủ.</string>
-    <string name="mp_7eb5b9d4" formatted="false">Nhật ký: %1$s</string>
     <string name="mp_7ecf97b1" formatted="false">Không lấy được dung lượng file đã chọn</string>
     <string name="mp_7ed4de49" formatted="false">Tác vụ plugin</string>
     <string name="mp_7edb8cf7" formatted="false">Chỉ quản trị viên mới truy cập được cài đặt hệ thống.</string>
@@ -3611,9 +3479,7 @@
     <string name="mp_7f0efac7" formatted="false">Chưa đọc được tóm tắt dữ liệu plugin</string>
     <string name="mp_7f16a3c2" formatted="false">Media và metadata</string>
     <string name="mp_7f2334aa" formatted="false">Đường dẫn điểm cuối chứa đoạn không hợp lệ: %1$s</string>
-    <string name="mp_7f29fb35" formatted="false">Đã tạo bản sao của \"%1$s\".</string>
     <string name="mp_7f41c181" formatted="false">Đã tạm dừng tác vụ tải xuống</string>
-    <string name="mp_7f546fa5" formatted="false">Xác nhận xóa trang nguồn “%1$s”?</string>
     <string name="mp_7f5812a4" formatted="false">Hôm nay chưa có tập mới của đăng ký theo dõi</string>
     <string name="mp_7f5b9149" formatted="false">Phát tiếp %1$s</string>
     <string name="mp_7f5dfd20" formatted="false">Loại đối tượng nhận</string>
@@ -3623,7 +3489,6 @@
     <string name="mp_7f80b790" formatted="false">Chưa nhận được ảnh chụp widget mới hơn.</string>
     <string name="mp_7f8e999e" formatted="false">Chạm widget để mở:</string>
     <string name="mp_7f9701de" formatted="false">Liên tục tìm bản nâng cấp chất lượng tốt hơn</string>
-    <string name="mp_7faf415a" formatted="false">Xác nhận đặt lại trạng thái chạy và tiến độ ngữ cảnh của quy trình tự động “%1$s”?</string>
     <string name="mp_7fbc10de" formatted="false">Bí kíp quá giang vào ngân hà</string>
     <string name="mp_7fbe3e2b" formatted="false">Phiên xác thực đã kết thúc</string>
     <string name="mp_7fc61fd4" formatted="false">Dọn trạng thái xác thực vẫn đang thử lại, hãy đăng nhập lại sau</string>
@@ -3652,7 +3517,6 @@
     <string name="mp_80d59b59" formatted="false">Hủy liên kết</string>
     <string name="mp_80dc3d1e" formatted="false">Tạm dừng đăng ký theo dõi</string>
     <string name="mp_80ec9e2b" formatted="false">Sáng</string>
-    <string name="mp_8103cb0c" formatted="false">%1$s (chọn nhiều)</string>
     <string name="mp_8105e9eb" formatted="false">Tiếp tục chạy</string>
     <string name="mp_811b28ee" formatted="false">Quy tắc khớp tải tự động (%1$s)</string>
     <string name="mp_81366d15" formatted="false">Xem torrent đã tải của từng tập, đường dẫn thư viện media và phát một chạm</string>
@@ -3668,12 +3532,10 @@
     <string name="mp_81a60dce" formatted="false">Đã hoàn thành %1$s/%2$s tập · Chờ cập nhật %3$s tập</string>
     <string name="mp_81a7b03c" formatted="false">Trường bị khóa được bảo vệ bởi danh tính kết nối; nếu cần thay đổi, hãy tạo kết nối mới.</string>
     <string name="mp_81aaf531" formatted="false">Chọn tập phát</string>
-    <string name="mp_81ae2964" formatted="false">Xác nhận xóa vĩnh viễn quy trình tự động “%1$s”? Thao tác này không thể hoàn tác.</string>
     <string name="mp_81b98fd3" formatted="false">Xóa phông</string>
     <string name="mp_81bf126c" formatted="false">Đã đạt giới hạn thời lượng ghi âm tối đa</string>
     <string name="mp_81c80048" formatted="false">Engine phát và giải mã</string>
     <string name="mp_81c8baff" formatted="false">Kéo giãn lấp đầy</string>
-    <string name="mp_81ca203a" formatted="false">Thông báo HarmonyOS không hỗ trợ tham số %1$s</string>
     <string name="mp_81d56e3e" formatted="false">Bộ đệm mạng</string>
     <string name="mp_81de5d9f" formatted="false">Đã chọn %1$s / %2$s mục</string>
     <string name="mp_81dedef9" formatted="false">Tìm kiếm plugin đã cài…</string>
@@ -3699,13 +3561,11 @@
     <string name="mp_82c50c3c" formatted="false">Engine hiệu ứng ánh sáng động</string>
     <string name="mp_82d483ec" formatted="false">Xóa thư mục</string>
     <string name="mp_82d9f64c" formatted="false">Đóng plugin thu nhỏ</string>
-    <string name="mp_82defacc" formatted="false">%1$s · %2$s (%3$s)</string>
     <string name="mp_82eb8897" formatted="false">Nhập tên lưu trữ</string>
     <string name="mp_82f01669" formatted="false">Mở khóa điều khiển màn hình</string>
     <string name="mp_82f51682" formatted="false">Chất lượng</string>
     <string name="mp_82f5c41d" formatted="false">Lưu quy trình thất bại</string>
     <string name="mp_82fe14f8" formatted="false">Hãy điền loại lưu trữ và tên hiển thị</string>
-    <string name="mp_8300a4ca" formatted="false">Loạt %1$s</string>
     <string name="mp_8302eb39" formatted="false">Bộ nhớ đệm cập nhật không thuộc thao tác hiện tại</string>
     <string name="mp_8303cd40" formatted="false">Trạng thái cập nhật trống</string>
     <string name="mp_830a6047" formatted="false">Định dạng tham số cấu hình %1$s không hợp lệ</string>
@@ -3760,7 +3620,6 @@
     <string name="mp_84_d859694b" formatted="false">Chuẩn 84%</string>
     <string name="mp_84c000bc" formatted="false">Đang cài plugin…</string>
     <string name="mp_84c5f125" formatted="false">Đăng ký theo dõi nhạc</string>
-    <string name="mp_84d33181" formatted="false">Bộ lọc (%1$s)</string>
     <string name="mp_84e22d30" formatted="false">Lưu cài đặt trang nguồn</string>
     <string name="mp_84e3d9ec" formatted="false">Máy chủ %1$s</string>
     <string name="mp_84e431b3" formatted="false">Làm mới huy chương</string>
@@ -3831,7 +3690,6 @@
     <string name="mp_86e11829" formatted="false">Địa chỉ máy chủ</string>
     <string name="mp_86e7de84" formatted="false">Hệ thống không trả tài nguyên đã chọn</string>
     <string name="mp_86ea3e53" formatted="false">Định dạng tên cấu hình %1$s không hợp lệ</string>
-    <string name="mp_86fd8475" formatted="false">Đã tải lại “%1$s”.</string>
     <string name="mp_8703a420" formatted="false">Đã thêm và ủy quyền thành viên kênh này</string>
     <string name="mp_87053fc4" formatted="false">Tin nhắn thoại</string>
     <string name="mp_8707de1a" formatted="false">Bật proxy hệ thống file</string>
@@ -3855,7 +3713,6 @@
     <string name="mp_87cdee66" formatted="false">Chưa bật (%1$s)</string>
     <string name="mp_87d0554f" formatted="false">Album và bài hát nhạc</string>
     <string name="mp_87e1a11b" formatted="false">Thêm đăng ký thất bại</string>
-    <string name="mp_87f1d513" formatted="false">%1$s  Ưu tiên %2$s</string>
     <string name="mp_88173e68" formatted="false">Hình nền</string>
     <string name="mp_8821fa3d" formatted="false">Phát file đăng ký theo dõi</string>
     <string name="mp_8835508d" formatted="false">Tạo bản sao plugin thất bại.</string>
@@ -3888,7 +3745,6 @@
     <string name="mp_89664f24" formatted="false">Định dạng loại cấu hình %1$s không hợp lệ</string>
     <string name="mp_89752c1f" formatted="false">Kiểm tra mạng</string>
     <string name="mp_898df181" formatted="false">Sau khi nhận diện, thu thập metadata và sắp xếp tự động hoặc thủ công hoàn tất, lịch sử sẽ được tổng hợp tại đây.</string>
-    <string name="mp_89a13d65" formatted="false">Đã thêm “%1$s” vào đăng ký theo dõi của tôi.</string>
     <string name="mp_89a1c93f" formatted="false">Tiếng Tây Ban Nha</string>
     <string name="mp_89a70ee2" formatted="false">Định dạng phản hồi cấu hình bình luận chạy bất thường</string>
     <string name="mp_89ac752c" formatted="false">Đã lưu cài đặt gửi thông báo</string>
@@ -3908,7 +3764,6 @@
     <string name="mp_8a191018" formatted="false">Thành công lần cuối %1$s</string>
     <string name="mp_8a1b5b81" formatted="false">Cài bản cập nhật này?</string>
     <string name="mp_8a201e94" formatted="false">Bài hát hiện tại chưa có lời</string>
-    <string name="mp_8a366976" formatted="false">Thứ tự #%1$s</string>
     <string name="mp_8a391350" formatted="false">Phân lớp tiêu chuẩn</string>
     <string name="mp_8a3c698d" formatted="false">Xử lý bộ chọn hệ thống thất bại</string>
     <string name="mp_8a3d3a98" formatted="false">Đã lưu trình tải xuống.</string>
@@ -3925,7 +3780,6 @@
     <string name="mp_8a895958" formatted="false">Hãy thử đổi từ khóa tìm kiếm hoặc kéo xuống để làm mới.</string>
     <string name="mp_8a94f9a3" formatted="false">Đã hoàn tất kiểm tra %1$s mô-đun cốt lõi</string>
     <string name="mp_8a98d1b1" formatted="false">Đã lưu cài đặt đăng ký theo dõi và tìm kiếm.</string>
-    <string name="mp_8aa01ee6" formatted="false">Tổng số điểm biểu đồ vượt quá %1$s, đã dừng vẽ để tránh giật; vẫn có thể mở rộng xem đầy đủ giá trị.</string>
     <string name="mp_8aa511a7" formatted="false">Phạm vi gốc </string>
     <string name="mp_8aa8476a" formatted="false">Giữ tên gốc</string>
     <string name="mp_8ab7ed87" formatted="false">Nguồn phát trực tuyến</string>
@@ -3941,7 +3795,6 @@
     <string name="mp_8b288b09" formatted="false">Đã giữ lại tin nhắn mới của cuộc trò chuyện hiện tại.</string>
     <string name="mp_8b3c0d99" formatted="false">Giải mã phần cứng hệ thống tiết kiệm điện mở ngay, hỗ trợ cửa sổ nhỏ gốc</string>
     <string name="mp_8b4e764f" formatted="false">Làm mới dữ liệu trang nguồn thất bại</string>
-    <string name="mp_8b524374" formatted="false">Đã chạy %1$s lần</string>
     <string name="mp_8b554c08" formatted="false">Lần trước xem đến %1$s, tiếp tục phát?</string>
     <string name="mp_8b826b8b" formatted="false">Cài đặt lần đầu</string>
     <string name="mp_8b867a6b" formatted="false">Trình tải xuống này tạm thời không hỗ trợ cài đặt nâng cao</string>
@@ -3995,7 +3848,6 @@
     <string name="mp_8d9f6a8c" formatted="false">Trình phát đã ghi nhớ không mở được, vui lòng chọn lại</string>
     <string name="mp_8da81c0e" formatted="false">Xác nhận tắt quyền tương tác kênh của %1$s thành viên đã chọn?</string>
     <string name="mp_8db14fa6" formatted="false">Bing</string>
-    <string name="mp_8db5ce17" formatted="false">Mở lại %1$s</string>
     <string name="mp_8dcdace9" formatted="false">Đã tải phụ đề ngoài: %1$s</string>
     <string name="mp_8dd153b4" formatted="false">Xóa mục</string>
     <string name="mp_8ddb231a" formatted="false">Ngữ cảnh ủy quyền máy ảnh đã hết hiệu lực</string>
@@ -4037,7 +3889,6 @@
     <string name="mp_8f3ea228" formatted="false">Gỡ file đính kèm</string>
     <string name="mp_8f468b9f" formatted="false">Sao chép tên tác vụ</string>
     <string name="mp_8f46da7d" formatted="false">%1$s thao tác khác</string>
-    <string name="mp_8f4c0d75" formatted="false">Xác nhận xóa các tham số kết nối hoặc thông tin ủy quyền đã lưu của lưu trữ “%1$s”?</string>
     <string name="mp_8f4f29db" formatted="false">Đọc chiến lược thu thập metadata thất bại</string>
     <string name="mp_8f534407" formatted="false">Widget plugin</string>
     <string name="mp_8f5df8b4" formatted="false">Quản trị viên kênh có thể thực hiện mọi thao tác tìm kiếm, đăng ký theo dõi, tải xuống và tác vụ định kỳ</string>
@@ -4047,7 +3898,6 @@
     <string name="mp_8f8818f0" formatted="false">Cập nhật thất bại</string>
     <string name="mp_8f8c2c22" formatted="false">Cập nhật máy chủ</string>
     <string name="mp_8f8eeff3" formatted="false">Kết quả lần trước</string>
-    <string name="mp_8f92a6f7" formatted="false">Đã đặt lại cấu hình lưu trữ \"%1$s\".</string>
     <string name="mp_8f9614dc" formatted="false">Tài khoản trang nguồn</string>
     <string name="mp_8fad33ae" formatted="false">Thêm tác vụ tải xuống</string>
     <string name="mp_8fb84063" formatted="false">Xóa người dùng thất bại, hãy thử lại sau</string>
@@ -4081,7 +3931,6 @@
     <string name="mp_90bcd480" formatted="false">Yêu cầu trợ lý thông minh không thành công, vui lòng thử lại</string>
     <string name="mp_90c6b995" formatted="false">Khám phá bảng xếp hạng và phát bản nhạc</string>
     <string name="mp_90d002d2" formatted="false">Đang theo dõi</string>
-    <string name="mp_90e1e17c" formatted="false">%1$s tin nhắn%2$s</string>
     <string name="mp_90e4d69c" formatted="false">Để trống để dùng mọi trang nhạc</string>
     <string name="mp_90f9250e" formatted="false">Chuyển tiếp nền</string>
     <string name="mp_9105e7bc" formatted="false">Đã đặt lại plugin</string>
@@ -4099,7 +3948,6 @@
     <string name="mp_919ce0e4" formatted="false">Chạy lại từ đầu</string>
     <string name="mp_91b6edd0" formatted="false">Đánh giá plugin này</string>
     <string name="mp_91b82db8" formatted="false">Xác nhận cập nhật</string>
-    <string name="mp_91c43f71" formatted="false">Tìm kiếm “%1$s” · %2$s</string>
     <string name="mp_91c8fea8" formatted="false">Phiên bản kết nối đã thay đổi; bản nháp đã được giữ lại. Hãy quay lại rồi mở lại để kiểm tra.</string>
     <string name="mp_91c9b2b1" formatted="false">Dừng phát</string>
     <string name="mp_91cb1808" formatted="false">Giao diện thiết bị khác đang được sử dụng</string>
@@ -4146,8 +3994,6 @@
     <string name="mp_9368e38d" formatted="false">Không thể khởi động máy ảnh</string>
     <string name="mp_936c555f" formatted="false">Mô hình nhận diện</string>
     <string name="mp_93782433" formatted="false">Khôi phục đăng ký theo dõi</string>
-    <string name="mp_93799cd2" formatted="false">%1$s, đang phát…</string>
-    <string name="mp_9387a2d6" formatted="false">Đã đổi nguồn plugin cho \"%1$s\".</string>
     <string name="mp_9394eb96" formatted="false">Mã QR đăng nhập WeChat</string>
     <string name="mp_93970724" formatted="false">Chưa có quy trình tự động nào được cấu hình</string>
     <string name="mp_93a127ce" formatted="false">Thông báo nền chưa bật (không ảnh hưởng cửa sổ bật ở tiền cảnh); nhấn để mở cài đặt hệ thống</string>
@@ -4159,8 +4005,6 @@
     <string name="mp_93dc9c70" formatted="false">Rãnh phụ đề</string>
     <string name="mp_93e0356a" formatted="false">Tài khoản hiện tại không có quyền truy cập trung tâm nhạc.</string>
     <string name="mp_93e4284e" formatted="false">Mở bằng trình phát ngoài</string>
-    <string name="mp_93ed4bd8" formatted="false">Xác nhận xóa lưu trữ “%1$s”? Thư mục sắp xếp liên quan đến lưu trữ này cần được kiểm tra lại.</string>
-    <string name="mp_93f4be21" formatted="false">Đã gỡ plugin “%1$s”</string>
     <string name="mp_93fcf091" formatted="false">Mật khẩu máy chủ</string>
     <string name="mp_940c8865" formatted="false">Khoảng cách</string>
     <string name="mp_9416a0b4" formatted="false">Nhập tin nhắn hoặc lệnh / …</string>
@@ -4176,11 +4020,9 @@
     <string name="mp_94802b18" formatted="false">Vai trò được ủy quyền</string>
     <string name="mp_9483698c" formatted="false">Đã lưu cài đặt hệ thống nâng cao</string>
     <string name="mp_949c237d" formatted="false">Tự động ẩn</string>
-    <string name="mp_94aee386" formatted="false">%1$s seed</string>
     <string name="mp_94c5c89f" formatted="false">Trong %1$s bản ghi đã chọn có %2$s thành viên đã được cấp quyền, sau khi xóa quyền của họ sẽ bị thu hồi ngay, xác nhận tiếp tục?</string>
     <string name="mp_94cbe355" formatted="false">Không thể đọc dấu giao dịch xác thực, vui lòng thử dọn dẹp lại</string>
     <string name="mp_94d1041d" formatted="false">Chọn trang nguồn</string>
-    <string name="mp_94e6aebd" formatted="false">Đã liên kết nguồn plugin trực tuyến cho \"%1$s\".</string>
     <string name="mp_94ea5f02" formatted="false">Chuyển sang “%1$s” sẽ xóa %2$s quy tắc tải tự động hiện tại, tiếp tục?</string>
     <string name="mp_94f8728c" formatted="false">Không thể lấy lối vào plugin liên kết từ máy chủ.</string>
     <string name="mp_950feec3" formatted="false">Độ dài file thay đổi khi đọc</string>
@@ -4202,7 +4044,6 @@
     <string name="mp_95cf3cd4" formatted="false">Thư mục mới</string>
     <string name="mp_95e31fb7" formatted="false">Đã đăng ký</string>
     <string name="mp_95e89e7b" formatted="false">Huy chương danh dự</string>
-    <string name="mp_95e94231" formatted="false">Thứ tự sắp xếp file %1$s</string>
     <string name="mp_95ebd769" formatted="false">Tôn vinh những người nhiệt tình giải đáp thắc mắc cho người khác trong cộng đồng.</string>
     <string name="mp_95ece9a2" formatted="false">Lấy màu động từ bìa đang phát</string>
     <string name="mp_95f0be6f" formatted="false">Thiếu instance phiên đã chọn</string>
@@ -4227,7 +4068,6 @@
     <string name="mp_96c95bac" formatted="false">Để trống đăng ký lệnh toàn cục, điền vào chỉ máy chủ chỉ định có hiệu lực ngay</string>
     <string name="mp_96e646e3" formatted="false">Cấu hình dịch vụ bình luận chạy</string>
     <string name="mp_9722fc03" formatted="false">Lưu phạm vi trang nguồn thất bại. Vui lòng thử lại sau.</string>
-    <string name="mp_97355260" formatted="false">Xác nhận xóa kết nối kênh thông báo “%1$s”?</string>
     <string name="mp_9741bc8c" formatted="false">Tự chọn</string>
     <string name="mp_9745b10e" formatted="false">Hiện chưa có quy trình tự động</string>
     <string name="mp_97504bf2" formatted="false">Đã lưu kết nối “%1$s”</string>
@@ -4236,7 +4076,6 @@
     <string name="mp_97688fb0" formatted="false">Kiểm tra kết nối trang nguồn và bản ghi sắp xếp hôm nay</string>
     <string name="mp_978242e2" formatted="false">Xóa bộ nhớ đệm bình luận chạy thất bại</string>
     <string name="mp_978896c4" formatted="false">Nhập bằng giọng nói</string>
-    <string name="mp_97a8b18d" formatted="false">Đổi hình tượng · %1$s</string>
     <string name="mp_97a9aca0" formatted="false">Tham số kết nối của lưu trữ tùy chỉnh do plugin tương ứng duy trì; tại đây có thể sửa tên hiển thị lưu trữ.</string>
     <string name="mp_97b7563b" formatted="false">Liên kết lại</string>
     <string name="mp_97b93e72" formatted="false">Tải lại plugin thất bại, hãy xem nhật ký plugin</string>
@@ -4261,18 +4100,15 @@
     <string name="mp_98853ab5" formatted="false">Tải phụ đề ngoài thất bại, có thể chạm thử lại trong menu phụ đề</string>
     <string name="mp_98895c98" formatted="false">Màn hình đã khóa</string>
     <string name="mp_98939191" formatted="false">Xem có cấu trúc và lọc theo cấp độ</string>
-    <string name="mp_98961a2f" formatted="false">%1$s · Torrent</string>
     <string name="mp_989d1aff" formatted="false">Phiên bản</string>
     <string name="mp_989d92f2" formatted="false">Chưa chọn</string>
     <string name="mp_98a68423" formatted="false">Sắp xếp và tính năng thử nghiệm</string>
-    <string name="mp_98ab3b3c" formatted="false">%1$s ▾</string>
     <string name="mp_98b3f70e" formatted="false">Sau khi thêm lưu trữ từ xa, cấu hình lưu trữ sẽ được lưu ngay và giao diện cấu hình hoặc cấp quyền sẽ mở.</string>
     <string name="mp_98c0ac17" formatted="false">Giới hạn thử lại khi thất bại</string>
     <string name="mp_98c9a401" formatted="false">Đã đăng ký lại “%1$s”</string>
     <string name="mp_98cdaf5d" formatted="false">Chi tiết quy trình chưa đọc đầy đủ, hãy thử lại trước khi lưu</string>
     <string name="mp_98d24d56" formatted="false">Anime</string>
     <string name="mp_98d8c194" formatted="false">Tham số gửi không được máy chủ chấp nhận, hãy kiểm tra cấp độ nhật ký và thời gian hết hạn có múi giờ.</string>
-    <string name="mp_98d920ef" formatted="false">Nhật ký %1$s</string>
     <string name="mp_98f89f63" formatted="false">Loại điều kiện khớp</string>
     <string name="mp_9908c922" formatted="false">Đang kiểm tra</string>
     <string name="mp_9912a8c4" formatted="false">%1$s giây »</string>
@@ -4321,7 +4157,6 @@
     <string name="mp_9a85aead" formatted="false">phát sóng</string>
     <string name="mp_9a86cf2b" formatted="false">Ghi dấu giao dịch xác thực không đầy đủ</string>
     <string name="mp_9a882d9c" formatted="false">Cửa sổ hiện tại không thể mở phát cửa sổ nhỏ</string>
-    <string name="mp_9a8ec8bb" formatted="false">Xem %1$s kết quả</string>
     <string name="mp_9aba7b5e" formatted="false">File không rõ</string>
     <string name="mp_9ac6fc69" formatted="false">Đường dẫn tuyệt đối</string>
     <string name="mp_9acac3de" formatted="false">Chọn mỗi lần phát</string>
@@ -4338,11 +4173,9 @@
     <string name="mp_9b07e254" formatted="false">Dữ liệu riêng tư máy tính chưa thể thu hồi an toàn, vui lòng thử lại</string>
     <string name="mp_9b0c6c78" formatted="false">Thêm</string>
     <string name="mp_9b0d17c6" formatted="false">Lưu ghi đè</string>
-    <string name="mp_9b288eeb" formatted="false">%1$s · %2$s · %3$s người seed</string>
     <string name="mp_9b33879a" formatted="false">Máy chủ và chia sẻ</string>
     <string name="mp_9b34b949" formatted="false">Chi tiết diễn viên và đoàn phim</string>
     <string name="mp_9b3abb65" formatted="false">Thêm lưu trữ tùy chỉnh thất bại</string>
-    <string name="mp_9b48385e" formatted="false">%1$s · Nhật ký</string>
     <string name="mp_9b5693dd" formatted="false">Yêu cầu mạng thất bại, hãy kiểm tra kết nối</string>
     <string name="mp_9b58b045" formatted="false">Giới hạn tỷ lệ chia sẻ</string>
     <string name="mp_9b5d7644" formatted="false">Thế giới media của bạn, luôn sẵn sàng kết nối.</string>
@@ -4352,7 +4185,6 @@
     <string name="mp_9b9abcbf" formatted="false">Trình tải xuống không hỗ trợ chỉnh sửa</string>
     <string name="mp_9ba763ea" formatted="false">Người dùng</string>
     <string name="mp_9bb1a0fc" formatted="false">Đã có yêu cầu quyền hệ thống đang sử dụng</string>
-    <string name="mp_9bc7d84c" formatted="false">Đến: %1$s</string>
     <string name="mp_9bcf436e" formatted="false">Chủ đề giao diện</string>
     <string name="mp_9bd44b79" formatted="false">Lớp phụ đề Blu-ray</string>
     <string name="mp_9bd719d7" formatted="false">Khi tắt, trình phát không hiện nút bình luận chạy và không gửi bất kỳ yêu cầu nào lên nguồn</string>
@@ -4363,7 +4195,6 @@
     <string name="mp_9c3601aa" formatted="false">Màu tiền cảnh nhấn</string>
     <string name="mp_9c38b02b" formatted="false">Tên kênh</string>
     <string name="mp_9c4744a8" formatted="false">Ở chế độ đa chia sẻ, thư mục gốc sẽ được truy cập theo /&lt;tên chia sẻ&gt;/...</string>
-    <string name="mp_9c4db3f4" formatted="false">Đã đăng ký %1$s mùa</string>
     <string name="mp_9c50df2a" formatted="false">Thêm cấp quyền kênh trực tiếp</string>
     <string name="mp_9c5cad66" formatted="false">Kiểm chứng và thay mới thông tin xác thực</string>
     <string name="mp_9c619be3" formatted="false">Máy chủ và làm mới</string>
@@ -4379,7 +4210,6 @@
     <string name="mp_9ca5898d" formatted="false">Cấu hình trang nguồn và theo dõi lưu lượng</string>
     <string name="mp_9ca6163c" formatted="false">Dịch vụ nguồn</string>
     <string name="mp_9cb8beb3" formatted="false">Nhập biểu thức lịch hẹn.</string>
-    <string name="mp_9cbf1656" formatted="false">Tỷ lệ chia sẻ %1$s</string>
     <string name="mp_9cc00f8d" formatted="false">Máy chủ phương tiện (%1$s)</string>
     <string name="mp_9cdaff92" formatted="false">Cách nhau bằng dấu phẩy hoặc xuống dòng; chỉ thêm bổ sung, không ghi đè thẻ hiện có</string>
     <string name="mp_9cdf6340" formatted="false">Danh tính thao tác gốc không hợp lệ</string>
@@ -4387,7 +4217,6 @@
     <string name="mp_9ce69dc3" formatted="false">Đọc thư mục thất bại</string>
     <string name="mp_9cf78f31" formatted="false">Số giờ tùy chỉnh…</string>
     <string name="mp_9d02d121" formatted="false">Đang kết nối…</string>
-    <string name="mp_9d0767c7" formatted="false">Đã đăng ký theo dõi %1$s mùa</string>
     <string name="mp_9d141a18" formatted="false">Tự động thông minh</string>
     <string name="mp_9d2ab598" formatted="false">Xây dựng hệ sinh thái plugin</string>
     <string name="mp_9d2c5080" formatted="false">Hãy thêm ít nhất một quy tắc cho phép hợp lệ.</string>
@@ -4396,7 +4225,6 @@
     <string name="mp_9d3dbd9a" formatted="false">Tạm thời không thể khôi phục, hãy kiểm tra lịch sử trò chuyện.</string>
     <string name="mp_9d3ee153" formatted="false">Máy chủ chưa xác nhận đầu vào vòng này, hãy đọc lại lịch sử trò chuyện.</string>
     <string name="mp_9d4a0e54" formatted="false">Nâng cấp chất lượng sẽ tìm lại torrent ưu tiên cao hơn; nâng cấp chất lượng trọn mùa chỉ nhận gói trọn mùa hoàn chỉnh.</string>
-    <string name="mp_9d6444b2" formatted="false">Chưa xác nhận: %1$s. Hãy kiểm tra rồi thử lại</string>
     <string name="mp_9d745525" formatted="false">Trang tạm thời không khôi phục được. Hãy kiểm tra kết nối rồi mở lại. Thao tác chưa xác nhận sẽ không tự thử lại.</string>
     <string name="mp_9d98af78" formatted="false">Yêu cầu mạng thất bại, bản nháp đã được giữ</string>
     <string name="mp_9d9ec9f0" formatted="false">API tùy chỉnh</string>
@@ -4498,7 +4326,6 @@
     <string name="mp_a1e496a3" formatted="false">Chạm để lật · Kéo để xoay</string>
     <string name="mp_a1e812e3" formatted="false">Chỉ quản trị viên mới truy cập được quản lý máy chủ media.</string>
     <string name="mp_a20f6c3a" formatted="false">Chưa có mục đăng ký theo dõi phù hợp</string>
-    <string name="mp_a210a9b6" formatted="false">Không lưu được %1$s. Hãy thử lại.</string>
     <string name="mp_a21e109e" formatted="false">Chưa nhập phông chữ tùy chỉnh</string>
     <string name="mp_a22b7f18" formatted="false">Làm mới cài đặt thất bại</string>
     <string name="mp_a2381f8d" formatted="false">Đặt lại về mặc định</string>
@@ -4595,7 +4422,6 @@
     <string name="mp_a5753a87" formatted="false">Lỗi (%1$s)</string>
     <string name="mp_a58de4dd" formatted="false">Giới hạn truy cập phải là số nguyên không âm</string>
     <string name="mp_a5949498" formatted="false">Tài nguyên torrent</string>
-    <string name="mp_a5a2af2c" formatted="false">Nâng cấp mùa %1$s</string>
     <string name="mp_a5d4d0c2" formatted="false">Tên miền phân giải</string>
     <string name="mp_a5d73f06" formatted="false">Thao tác thất bại. Kiểm tra tên hoặc làm mới rồi thử lại.</string>
     <string name="mp_a5d9fdec" formatted="false">Chào mừng bạn trở lại</string>
@@ -4606,7 +4432,6 @@
     <string name="mp_a5ed50dd" formatted="false">Chỉ định media</string>
     <string name="mp_a5ef1d50" formatted="false">Tạm thời không có kênh thông báo nào bật tương tác bot, vui lòng bật ít nhất một kết nối hỗ trợ tương tác trong “Kênh thông báo” trước.</string>
     <string name="mp_a5f6855a" formatted="false">Sửa quy tắc tập phim</string>
-    <string name="mp_a5f8c930" formatted="false">Thời gian còn lại %1$s</string>
     <string name="mp_a5fdd5e2" formatted="false">Trạng thái một số thành viên đã thay đổi ở nơi khác; thao tác hàng loạt đã dừng và danh sách đã làm mới.</string>
     <string name="mp_a5ffdc95" formatted="false">Đã hủy</string>
     <string name="mp_a60a55e4" formatted="false">Máy ảnh quét mã đã ngắt kết nối</string>
@@ -4639,7 +4464,6 @@
     <string name="mp_a6f8e6bd" formatted="false">Chỉ áp dụng khi tin nhắn không có địa chỉ đã liên kết</string>
     <string name="mp_a6fe4df0" formatted="false">Đã lưu cấu hình \"%1$s\".</string>
     <string name="mp_a708baea" formatted="false">Cần cấp quyền lại</string>
-    <string name="mp_a7150bcd" formatted="false">Xác nhận xóa “%1$s” cùng file đã tải của nó? Thao tác này không thể hoàn tác.</string>
     <string name="mp_a717a870" formatted="false">Yêu cầu phát đã bị thay thế</string>
     <string name="mp_a721506c" formatted="false">Thông tin xác thực đã hết hiệu lực</string>
     <string name="mp_a72388b7" formatted="false">Đang chuẩn bị đổi tên hàng loạt…</string>
@@ -4784,11 +4608,9 @@
     <string name="mp_ac79c7e6" formatted="false">Lưu tên thất bại</string>
     <string name="mp_ac8b38d0" formatted="false">Nghệ sĩ</string>
     <string name="mp_ac8f6226" formatted="false">Thư mục trang nguồn thiếu tên, vui lòng thử lại</string>
-    <string name="mp_acbb804f" formatted="false">Thực thi hành động plugin thất bại: %1$s</string>
     <string name="mp_acc0a41b" formatted="false">Rừng thông tĩnh lặng</string>
     <string name="mp_acc16a53" formatted="false">Làm mới nội dung</string>
     <string name="mp_acc35bb4" formatted="false">Tài nguyên trang không tải xong. Hãy kiểm tra kết nối rồi thử lại.</string>
-    <string name="mp_acc67a1d" formatted="false">Đã tạo bản sao: %1$s.</string>
     <string name="mp_accept_13b3e9ec" formatted="false">accept chỉ có thể chứa chuỗi</string>
     <string name="mp_accept_2e832df8" formatted="false">File đã chọn không khớp loại accept</string>
     <string name="mp_accept_8336b7fd" formatted="false">Mục accept phải là chuỗi</string>
@@ -4824,7 +4646,6 @@
     <string name="mp_adb03f27" formatted="false">Chưa rõ ngày ra mắt</string>
     <string name="mp_adcdf02a" formatted="false">Ưu tiên chữ Latinh</string>
     <string name="mp_add4548c" formatted="false">Phạm vi trang nguồn tìm kiếm (%1$s)</string>
-    <string name="mp_ade145cc" formatted="false">Tải %1$s thất bại (%2$s); đã quay lại robot tích hợp.</string>
     <string name="mp_ade21dc6" formatted="false">Dải mạng riêng của proxy ảnh (cách nhau bằng dấu phẩy)</string>
     <string name="mp_ade735bc" formatted="false">Đường dẫn lối vào liên kết không hợp lệ</string>
     <string name="mp_adeba347" formatted="false">Chưa đọc được khả năng vận hành plugin</string>
@@ -4840,7 +4661,6 @@
     <string name="mp_ae22bb73" formatted="false">Định dạng quy tắc đăng ký mặc định sai</string>
     <string name="mp_ae376fa9" formatted="false">Mặc định không giới hạn (giây)</string>
     <string name="mp_ae384797" formatted="false">Đã làm mới lưu trữ “%1$s”</string>
-    <string name="mp_ae3d026a" formatted="false">Poster %1$s</string>
     <string name="mp_ae3f2bca" formatted="false">Tham số nút</string>
     <string name="mp_ae424f22" formatted="false">Chưa lấy được biểu mẫu cấu hình plugin</string>
     <string name="mp_ae47ad9d" formatted="false">Đã xóa kết nối “%1$s”</string>
@@ -4882,7 +4702,6 @@
     <string name="mp_af6a4cdf" formatted="false">Yêu cầu tải lại thất bại</string>
     <string name="mp_af6e64c1" formatted="false">Hiện không có cuộc trò chuyện đang hoạt động</string>
     <string name="mp_af77b98a" formatted="false">%1$s điểm</string>
-    <string name="mp_af7be3a0" formatted="false">Đã xóa lịch sử đăng ký theo dõi của “%1$s”.</string>
     <string name="mp_af7efba7" formatted="false">Mục %1$s</string>
     <string name="mp_af8096e1" formatted="false">Đọc danh sách trang nguồn thất bại</string>
     <string name="mp_af8a0871" formatted="false">Chỉ giữ bản mới nhất</string>
@@ -4900,7 +4719,6 @@
     <string name="mp_afb3c40c" formatted="false">Nhạc</string>
     <string name="mp_afc26b34" formatted="false">Xanh ngọc mực thông</string>
     <string name="mp_afddb5c5" formatted="false">Chẩn đoán mạng</string>
-    <string name="mp_afdeef39" formatted="false">Thao tác khác %1$s</string>
     <string name="mp_afe6993d" formatted="false">Tải mô-đun hệ thống thất bại</string>
     <string name="mp_afebfeda" formatted="false">Bật chế độ thư mục đa chia sẻ</string>
     <string name="mp_afee55cd" formatted="false">Mở rộng viên nang đã thu nhỏ</string>
@@ -5038,7 +4856,6 @@
     <string name="mp_apppush_94d358c1" formatted="false">Cần bật kênh AppPush ở phía máy chủ.</string>
     <string name="mp_apppush_bf69b251" formatted="false">Máy chủ chuyển tiếp AppPush</string>
     <string name="mp_apppush_c2f6b265" formatted="false">Máy chủ thông báo không nhất quán với cấu hình AppPush của máy chủ. Hãy thống nhất địa chỉ dịch vụ trước rồi tạo lại mã ghép nối.</string>
-    <string name="mp_apppush_e1861f52" formatted="false">AppPush của máy chủ hiện dùng %1$s. Hãy cấu hình cùng địa chỉ ở máy chủ, hoặc chọn “Dùng cấu hình máy chủ” rồi ghép nối.</string>
     <string name="mp_apppush_ec08c742" formatted="false">Đã luân chuyển thông tin xác thực AppPush</string>
     <string name="mp_apppush_f316753e" formatted="false">Dịch vụ thông báo phía máy chủ trả lỗi. Kiểm tra cấu hình kênh AppPush.</string>
     <string name="mp_appsecret_3b386732" formatted="false">Lưu sẽ xóa AppSecret đã lưu</string>
@@ -5061,14 +4878,12 @@
     <string name="mp_b02712f1" formatted="false">%1$s · Token đã lưu hết hạn, vui lòng liên kết lại để khôi phục phiên phát thời gian thực</string>
     <string name="mp_b02c40bd" formatted="false">Người dùng nền tảng chỉ định</string>
     <string name="mp_b03887f2" formatted="false">Hàng đợi sắp xếp</string>
-    <string name="mp_b03ee455" formatted="false">Đóng góp của tác giả %1$s</string>
     <string name="mp_b0596a3c" formatted="false">Bảng xếp hạng này chưa có album nhạc</string>
     <string name="mp_b0624019" formatted="false">Bỏ cấu hình chưa lưu?</string>
     <string name="mp_b068f026" formatted="false">Tên gợi ý theo nhận diện thông minh</string>
     <string name="mp_b06d08cc" formatted="false">Khóa mô hình</string>
     <string name="mp_b0722dbd" formatted="false">Âm thanh và nâng cấp chất lượng</string>
     <string name="mp_b078710c" formatted="false">Xác nhận xóa thông tin kết nối đã lưu của “%1$s”?</string>
-    <string name="mp_b0816d9b" formatted="false">Gửi đánh giá thất bại: %1$s</string>
     <string name="mp_b08c0c9f" formatted="false">Đã lưu chiến lược thu thập metadata</string>
     <string name="mp_b0906ca3" formatted="false">Tiền tố liên kết chi tiết</string>
     <string name="mp_b0961e17" formatted="false">Bố cục</string>
@@ -5083,7 +4898,6 @@
     <string name="mp_b1061370" formatted="false">Đã đăng xuất · Đăng nhập để xem</string>
     <string name="mp_b109d834" formatted="false">Hủy đăng ký theo dõi</string>
     <string name="mp_b10aa223" formatted="false">Xác nhận thực thi phân loại theo nguồn?</string>
-    <string name="mp_b10b0633" formatted="false">Tổng %1$s lượt đánh giá</string>
     <string name="mp_b1148459" formatted="false">Chưa có quy tắc gửi sự kiện; nhấn “Thêm quy tắc” để thêm đối tượng nhận và loại tin nhắn.</string>
     <string name="mp_b114b915" formatted="false">Lệnh</string>
     <string name="mp_b118db21" formatted="false">Vai trò thành viên</string>
@@ -5106,7 +4920,6 @@
     <string name="mp_b16a14fd" formatted="false">Lưu nguồn dữ liệu phương tiện thất bại, vui lòng thử lại sau</string>
     <string name="mp_b1865712" formatted="false">Lưu trình tải xuống thất bại. Kiểm tra tên hoặc làm mới rồi thử lại.</string>
     <string name="mp_b19330cb" formatted="false">Tắt xong trong trình phát sẽ không còn “Thông tin phát”</string>
-    <string name="mp_b199a6ff" formatted="false">Đã dừng gọi công cụ (%1$s mục)</string>
     <string name="mp_b19bf748" formatted="false">Hình ảnh đã khôi phục tự thích ứng</string>
     <string name="mp_b1a00397" formatted="false">Bản ghi chia sẻ thiết bị không hợp lệ</string>
     <string name="mp_b1a2f8cc" formatted="false">Nguồn dữ liệu tìm kiếm media đã bật; nguồn xếp trước trả kết quả trước:</string>
@@ -5135,8 +4948,6 @@
     <string name="mp_b2a096d2" formatted="false">Đẩy tải xuống ›</string>
     <string name="mp_b2a8a0f6" formatted="false">Thư viện chưa có nội dung</string>
     <string name="mp_b2b04ad2" formatted="false">Hãy điền tên đăng nhập máy chủ media</string>
-    <string name="mp_b2b6cbc4" formatted="false">Tạo bản sao plugin thất bại: %1$s</string>
-    <string name="mp_b2bcaa51" formatted="false">Xóa %1$s</string>
     <string name="mp_b2c69136" formatted="false">Đang cài đặt…</string>
     <string name="mp_b2d4bcee" formatted="false">Tạm thời không phát được</string>
     <string name="mp_b2d95d28" formatted="false">Định dạng tên máy chủ media không hợp lệ</string>
@@ -5153,11 +4964,9 @@
     <string name="mp_b36a738e" formatted="false">Tạm thời không tải được chia sẻ đăng ký theo dõi</string>
     <string name="mp_b3710af1" formatted="false">Đọc danh sách ủy quyền kênh thất bại.</string>
     <string name="mp_b3719068" formatted="false">Lưu cài đặt thông báo thất bại. Kiểm tra quy tắc rồi thử lại.</string>
-    <string name="mp_b395aa25" formatted="false">Đã kích hoạt \"%1$s\" chạy tiếp.</string>
     <string name="mp_b395b96b" formatted="false">Thêm tập trong mùa này</string>
     <string name="mp_b3994932" formatted="false">Đến cài đặt hệ thống để bật thông báo</string>
     <string name="mp_b3a2cc97" formatted="false">Tài khoản nhận chỉ định</string>
-    <string name="mp_b3a9a877" formatted="false">Đổi tên thất bại: %1$s</string>
     <string name="mp_b3addb5e" formatted="false">Đã liên kết</string>
     <string name="mp_b3b2e727" formatted="false">Lấy tập thất bại</string>
     <string name="mp_b3bbf288" formatted="false">Kiểm chứng và thay mới khóa bí mật</string>
@@ -5186,7 +4995,6 @@
     <string name="mp_b4882ad8" formatted="false">Thông tin trang nguồn</string>
     <string name="mp_b4897aa0" formatted="false">tác phẩm này</string>
     <string name="mp_b48d5bd3" formatted="false">Đánh dấu chưa phát</string>
-    <string name="mp_b49a4f45" formatted="false">Thao tác plugin thất bại: %1$s</string>
     <string name="mp_b49eee3a" formatted="false">Người dùng và quản trị viên</string>
     <string name="mp_b4a74a0e" formatted="false">Chuyển engine phát</string>
     <string name="mp_b4c04189" formatted="false">Tên thư mục</string>
@@ -5246,7 +5054,6 @@
     <string name="mp_b6f4afaf" formatted="false">Tìm kiếm gần đây</string>
     <string name="mp_b6fed9af" formatted="false">Ngày</string>
     <string name="mp_b70a4cf5" formatted="false">Lưu ủy quyền kênh thất bại</string>
-    <string name="mp_b7121816" formatted="false">Thư mục gốc: %1$s</string>
     <string name="mp_b714da94" formatted="false">Chưa phát hiện cấu hình nhiều nguồn, sẽ cài đặt bằng nguồn chợ mặc định.</string>
     <string name="mp_b73a2f31" formatted="false">Tải torrent</string>
     <string name="mp_b742b6b4" formatted="false">Điều hướng bên ngoài đã tiếp quản trang này</string>
@@ -5302,7 +5109,6 @@
     <string name="mp_b8f0e2c5" formatted="false">Thêm thư mục</string>
     <string name="mp_b8f2f81a" formatted="false">Lưu quy trình thất bại, bản nháp đã được giữ</string>
     <string name="mp_b8f44133" formatted="false">Cấu hình / Ủy quyền</string>
-    <string name="mp_b8f68fa6" formatted="false">%1$s phải là giá trị boolean</string>
     <string name="mp_b9004e6f" formatted="false">Chưa bật</string>
     <string name="mp_b90bc89c" formatted="false">Kiểm tra loại dịch vụ, địa chỉ, khoảng đồng bộ và thời gian chờ</string>
     <string name="mp_b90faeb2" formatted="false">Yêu cầu kiểm tra thất bại hoặc quá thời gian. Kiểm tra tiêu đề và kết nối máy chủ.</string>
@@ -5326,7 +5132,6 @@
     <string name="mp_b9d1a421" formatted="false">Thêm đăng ký theo dõi</string>
     <string name="mp_b9d2bf7a" formatted="false">Đánh giá phim tiếng Trung, phim rạp ăn khách và bảng điểm cao</string>
     <string name="mp_b9e0213f" formatted="false">Cài đặt xong có thể tham gia đánh giá cộng đồng</string>
-    <string name="mp_b9e19426" formatted="false"> · Điểm thưởng %1$s</string>
     <string name="mp_b9e8f6fc" formatted="false">Giá trị tham số</string>
     <string name="mp_b9ebbc86" formatted="false">Đang đọc cài đặt tác vụ hiện tại…</string>
     <string name="mp_b9efdd4c" formatted="false">Tài khoản hiện tại chưa liên kết thiết bị thông báo nào.</string>
@@ -5386,7 +5191,6 @@
     <string name="mp_bbd5c01e" formatted="false">Xác minh thông tin xác thực thất bại. Kiểm tra khóa có đúng không.</string>
     <string name="mp_bbdf1047" formatted="false">Tài nguyên đã chọn không phải file thường</string>
     <string name="mp_bbe0eff7" formatted="false">Xem trước phân loại theo nguồn</string>
-    <string name="mp_bbe53d8e" formatted="false">%1$s trang</string>
     <string name="mp_bbfbba8b" formatted="false">Huy hiệu đồ họa</string>
     <string name="mp_bc0cd89b" formatted="false">Không có nhật ký khớp điều kiện lọc hiện tại</string>
     <string name="mp_bc1decaa" formatted="false">Đang xem trước…</string>
@@ -5412,7 +5216,6 @@
     <string name="mp_bcc58a86" formatted="false">Tạm thời không có dữ liệu thống kê lịch sử trang nguồn</string>
     <string name="mp_bcd3702f" formatted="false">Gốc</string>
     <string name="mp_bce23e8a" formatted="false">Thông tin xác thực tài khoản</string>
-    <string name="mp_bce67174" formatted="false">Lọc %1$s, đã chọn %2$s mục</string>
     <string name="mp_bcee9cc0" formatted="false">Trạng thái: %1$s</string>
     <string name="mp_bcfca951" formatted="false">Xóa người dùng</string>
     <string name="mp_bd02980b" formatted="false">Token vào</string>
@@ -5487,18 +5290,15 @@
     <string name="mp_befec7c8" formatted="false">Độ trễ thông báo phải là số giây không âm hợp lệ</string>
     <string name="mp_bf02ec25" formatted="false">Thu gọn giới thiệu</string>
     <string name="mp_bf03cc95" formatted="false">Đồng thời dọn file nguồn trong thư mục tải xuống</string>
-    <string name="mp_bf05034e" formatted="false">Đã chọn %1$s trang nguồn</string>
     <string name="mp_bf08966c" formatted="false">Đã xóa người dùng \"%1$s\".</string>
     <string name="mp_bf173df1" formatted="false">Đọc hoặc phát đính kèm thất bại, vui lòng thử lại.</string>
     <string name="mp_bf21c26a" formatted="false">Tải xuống hôm nay</string>
     <string name="mp_bf33ef75" formatted="false">Đã lưu cấu hình kết nối “%1$s”</string>
-    <string name="mp_bf474ba5" formatted="false">Chọn nguồn trang cùng thông số (đã chọn %1$s/%2$s)</string>
     <string name="mp_bf5cbb28" formatted="false">Đánh dấu đã phát</string>
     <string name="mp_bf5faf0b" formatted="false">Định dạng nhận diện tập phim tùy chỉnh</string>
     <string name="mp_bf68f25b" formatted="false">%1$s chứa số trang nguồn không hợp lệ</string>
     <string name="mp_bf744779" formatted="false">Chờ vào thư viện</string>
     <string name="mp_bf82c4e4" formatted="false">Đã dùng %1$s</string>
-    <string name="mp_bf947882" formatted="false">Thao tác nguồn thất bại: %1$s</string>
     <string name="mp_bf9da781" formatted="false">Thông tin tác phẩm</string>
     <string name="mp_bfb30cb1" formatted="false">Đồng bộ tin nhắn liên tục khi khóa màn hình hoặc chạy nền, có thể tắt trong cài đặt</string>
     <string name="mp_bfc04721" formatted="false">Mật khẩu chỉ dùng một lần để đổi lấy token truy cập; mật khẩu dạng rõ không được lưu.</string>
@@ -5508,7 +5308,6 @@
     <string name="mp_bfebabcd" formatted="false">Chuyển sang chế độ lời đồng bộ</string>
     <string name="mp_bff1a407" formatted="false">Tìm kiếm nhiều tên</string>
     <string name="mp_bff3cac8" formatted="false">Định dạng phản hồi thay mới thông tin xác thực không hợp lệ</string>
-    <string name="mp_bffaf31d" formatted="false">Avatar plugin (%1$s)</string>
     <string name="mp_blu_ray_remux_91c73fe6" formatted="false">Ví dụ Blu-?Ray|REMUX</string>
     <string name="mp_bot_7dd639d0" formatted="false">Bot thông minh</string>
     <string name="mp_bot_api_key_206f637a" formatted="false">Nhập Bot API Key</string>
@@ -5533,7 +5332,6 @@
     <string name="mp_c0939594" formatted="false">Hành vi</string>
     <string name="mp_c0b4e1a0" formatted="false">Kiểm tra kết nối thất bại</string>
     <string name="mp_c0da38a3" formatted="false">Đăng ký nâng cấp chất lượng</string>
-    <string name="mp_c0db5bc2" formatted="false">Chưa hỗ trợ loại biểu đồ “%1$s”, chưa vẽ biểu đồ gần đúng.</string>
     <string name="mp_c0ec0da9" formatted="false">Bộ chọn hệ thống đã kết thúc, không thể xác nhận có phải người dùng hủy không</string>
     <string name="mp_c0eeb4b4" formatted="false">Lịch tùy chỉnh (%1$s trường)</string>
     <string name="mp_c0f1bd7a" formatted="false">Torrent mới thêm hoặc nội dung tải theo đăng ký theo dõi sẽ hiển thị tại đây theo thời gian thực.</string>
@@ -5587,7 +5385,6 @@
     <string name="mp_c32979a5" formatted="false">API hình nền</string>
     <string name="mp_c3329cf5" formatted="false">Xác nhận liên kết</string>
     <string name="mp_c3405710" formatted="false">Chủ nhật</string>
-    <string name="mp_c344d70c" formatted="false">Đã lưu từ nhận diện tùy chỉnh (%1$s).</string>
     <string name="mp_c352e4df" formatted="false">Tất cả mục</string>
     <string name="mp_c35bc41a" formatted="false">Đăng ký theo dõi album</string>
     <string name="mp_c365cb4e" formatted="false">Định dạng mục quy trình tự động cộng đồng không hợp lệ</string>
@@ -5638,7 +5435,6 @@
     <string name="mp_c528efbf" formatted="false">Điều khiển ảo</string>
     <string name="mp_c53799e0" formatted="false">Hệ thống không thể ánh xạ loại file này</string>
     <string name="mp_c5472a20" formatted="false">Phiên đã chuyển, hãy đăng nhập lại trước khi thao tác tiện ích</string>
-    <string name="mp_c54b4a55" formatted="false">Đã đeo huy chương “%1$s”</string>
     <string name="mp_c558b973" formatted="false">Album thiếu định danh media hợp lệ</string>
     <string name="mp_c55d54fe" formatted="false">Bình luận chạy cuộn</string>
     <string name="mp_c560bc11" formatted="false">Tiếng Việt</string>
@@ -5669,7 +5465,6 @@
     <string name="mp_c63c4585" formatted="false">Giao diện quét mã đã rời đi</string>
     <string name="mp_c63f79e6" formatted="false">Nguồn</string>
     <string name="mp_c63fa9df" formatted="false">Chưa có bản ghi hội thoại lịch sử</string>
-    <string name="mp_c641bab3" formatted="false">Kết thúc · %1$s</string>
     <string name="mp_c64e8d94" formatted="false">Danh tính tin nhắn lịch sử không hợp lệ</string>
     <string name="mp_c65efbc1" formatted="false">Cách nhau bằng dấu phẩy hoặc xuống dòng</string>
     <string name="mp_c668c7a2" formatted="false">Năm</string>
@@ -5681,8 +5476,6 @@
     <string name="mp_c6b214f4" formatted="false">Hãy giữ trang mở; hoàn tất sẽ tự đóng</string>
     <string name="mp_c6c4880a" formatted="false">Tiếp tục tác vụ</string>
     <string name="mp_c6e3d9bb" formatted="false">Giao diện hiện tại không mở được chia sẻ hệ thống</string>
-    <string name="mp_c6f7dcc8" formatted="false">Tỷ lệ chia sẻ %1$s%2$s%3$s</string>
-    <string name="mp_c6faf48d" formatted="false">Xác nhận xóa “%1$s”?</string>
     <string name="mp_c70348c5" formatted="false">Tìm kiếm torrent thất bại</string>
     <string name="mp_c7066411" formatted="false">Mô-đun chạy bình thường</string>
     <string name="mp_c70c23bf" formatted="false">Nguồn đĩa không hỗ trợ phát bên ngoài</string>
@@ -5694,7 +5487,6 @@
     <string name="mp_c72e1632" formatted="false">Khóa nhận diện</string>
     <string name="mp_c7370e03" formatted="false">Xóa ánh xạ</string>
     <string name="mp_c73cefa2" formatted="false">Đội ngũ sáng tạo chính</string>
-    <string name="mp_c74741f7" formatted="false">Đã bật “%1$s”</string>
     <string name="mp_c753c38b" formatted="false">Mở lại</string>
     <string name="mp_c755eac9" formatted="false">Thao tác người dùng thất bại, hãy kiểm tra và thử lại</string>
     <string name="mp_c757176e" formatted="false">Nhập mật khẩu</string>
@@ -5707,7 +5499,6 @@
     <string name="mp_c7ab1a23" formatted="false">Số sửa đổi kênh không hợp lệ</string>
     <string name="mp_c7ab4da3" formatted="false">Thiếu cài đặt trang nguồn</string>
     <string name="mp_c7b38512" formatted="false">Không thể tải trạng thái cập nhật máy chủ</string>
-    <string name="mp_c7bc491e" formatted="false">Đã đặt mức nhật ký của %1$s thành %2$s.</string>
     <string name="mp_c7be3aac" formatted="false">Đang tải thông tin diễn viên</string>
     <string name="mp_c7beb4ef" formatted="false">Dịch vụ thông báo HarmonyOS tạm thời không khả dụng</string>
     <string name="mp_c7c3e48e" formatted="false">Nguồn dữ liệu ưu tiên phân tích tên phim và mùa/tập khi tải và sắp xếp:</string>
@@ -5730,7 +5521,6 @@
     <string name="mp_c871a5c6" formatted="false">Cập nhật trạng thái tác vụ thất bại. Hãy thử lại sau.</string>
     <string name="mp_c87d8376" formatted="false">Tài khoản hiện tại không có quyền truy cập quản lý file.</string>
     <string name="mp_c8878ecd" formatted="false">Thông tin lưu trữ tùy chỉnh</string>
-    <string name="mp_c8a1058f" formatted="false">%1$s · %2$s\nFile nguồn cũng sẽ bị xóa. Không thể hoàn tác thao tác này.</string>
     <string name="mp_c8a69b6f" formatted="false">Tệp cục bộ</string>
     <string name="mp_c8a6c933" formatted="false">Để trống mặc định tất cả người dùng</string>
     <string name="mp_c8ac0d35" formatted="false">Hoàn tất tải lên</string>
@@ -5745,7 +5535,6 @@
     <string name="mp_c9043d87" formatted="false">Nhận diện ưu tiên plugin</string>
     <string name="mp_c9104150" formatted="false">Tên thư mục chia sẻ hoặc thư mục không tồn tại.</string>
     <string name="mp_c9160ff0" formatted="false">Chế độ khách không mang tài khoản hoặc token, sẽ chỉ truy cập thư mục công khai %1$s.</string>
-    <string name="mp_c9365c4d" formatted="false">Lệnh đăng ký (%1$s)</string>
     <string name="mp_c938fbfe" formatted="false">Xanh chanh cực quang</string>
     <string name="mp_c93a049d" formatted="false">Quá trình kết xuất bị gián đoạn</string>
     <string name="mp_c94a5b0b" formatted="false">Đã tạm dừng quy trình</string>
@@ -5755,7 +5544,6 @@
     <string name="mp_c9704212" formatted="false">Ẩn mật khẩu</string>
     <string name="mp_c977ff5d" formatted="false">Chia sẻ quy trình tự động thất bại. Hãy thử lại sau.</string>
     <string name="mp_c97ffbda" formatted="false">Tác vụ định kỳ</string>
-    <string name="mp_c9878214" formatted="false">Khoảng · %1$s</string>
     <string name="mp_c98861ea" formatted="false">Danh sách thư mục chia sẻ (mỗi dòng một)</string>
     <string name="mp_c9950e01" formatted="false">Đã xem · Hủy</string>
     <string name="mp_c9988c72" formatted="false">Đọc cấu hình %1$s thất bại</string>
@@ -5772,7 +5560,6 @@
     <string name="mp_c9f6c016" formatted="false">Hủy liên kết tài khoản máy chủ media thất bại</string>
     <string name="mp_c9f6e2a5" formatted="false">Tên hoặc loại máy chủ media bị trùng</string>
     <string name="mp_c9f8cc79" formatted="false">Đã lưu cấu hình quản lý tương tác.</string>
-    <string name="mp_c9fe2bbf" formatted="false">Xu hướng lịch sử (%1$s bản ghi gần nhất)</string>
     <string name="mp_ca00c78d" formatted="false">Sau khi đổi ngôn ngữ sẽ tải lại trang hiện tại và chia sẻ cài đặt với trang nguồn.</string>
     <string name="mp_ca0474c2" formatted="false">Tải plugin thất bại</string>
     <string name="mp_ca087cfd" formatted="false">Đang nhận diện thông minh để đặt tên…</string>
@@ -5790,10 +5577,8 @@
     <string name="mp_ca8a6342" formatted="false">Chọn media nhận diện</string>
     <string name="mp_ca8fd426" formatted="false">Thêm ánh xạ đường dẫn</string>
     <string name="mp_ca92546e" formatted="false">Khám phá ngẫu nhiên</string>
-    <string name="mp_ca95c58e" formatted="false">Đã đặt %1$s làm mục tiêu gọi mặc định.</string>
     <string name="mp_ca9c8cea" formatted="false">Trao tặng @%1$s</string>
     <string name="mp_ca9da187" formatted="false">Nội dung tham số</string>
-    <string name="mp_ca9f3e41" formatted="false">Đã thêm thư mục sắp xếp \"%1$s\".</string>
     <string name="mp_cab09f64" formatted="false">Chỉ quản trị viên mới truy cập được Trung tâm plugin.</string>
     <string name="mp_cab7ecd2" formatted="false">Tạo ảnh thất bại. Vui lòng thử lại sau.</string>
     <string name="mp_caba25ae" formatted="false">Hiện chưa có bản ghi gần đây</string>
@@ -5830,7 +5615,6 @@
     <string name="mp_cb9412b2" formatted="false">Làm mới dữ liệu plugin</string>
     <string name="mp_cb9825fd" formatted="false">Hệ thống hiện tại không có khả năng proxy nhắc nhở, hãy dùng thông báo ngay</string>
     <string name="mp_cb988c09" formatted="false">Thiết bị hiện tại không thể cung cấp xem trước quét</string>
-    <string name="mp_cb9e190f" formatted="false">%1$s nút · Đã chạy %2$s lần · %3$s</string>
     <string name="mp_cbaa3cdf" formatted="false">Ngắt cấp quyền</string>
     <string name="mp_cbc0196e" formatted="false">Bộ lưu trữ đích</string>
     <string name="mp_cbc29229" formatted="false">Nâng cấp chất lượng cả mùa (chỉ gói trọn mùa)</string>
@@ -5844,7 +5628,6 @@
     <string name="mp_cbeffbe8" formatted="false">Chính kịch</string>
     <string name="mp_cbf5989a" formatted="false">Thu gọn đường dẫn đầy đủ</string>
     <string name="mp_cbfaa262" formatted="false">Kiểm tra cập nhật dữ liệu trang nguồn</string>
-    <string name="mp_cc02acbd" formatted="false">Xác nhận sao chép “%1$s” vào quy trình tự động của tôi?</string>
     <string name="mp_cc108b95" formatted="false">Chưa chọn media cục bộ hoặc không có quyền đọc</string>
     <string name="mp_cc19798b" formatted="false">Quy trình tự động</string>
     <string name="mp_cc2fb19d" formatted="false">Tùy chọn, địa chỉ mở khi nhấn tin nhắn</string>
@@ -5857,7 +5640,6 @@
     <string name="mp_cc4e4223" formatted="false">Tác phẩm đã tham gia</string>
     <string name="mp_cc68c5ab" formatted="false">Truy cập nguồn qua proxy hệ thống</string>
     <string name="mp_cc6cfb5e" formatted="false">Sắp phát tập tiếp theo · %1$s</string>
-    <string name="mp_cc857632" formatted="false">Xem trước thất bại: %1$s</string>
     <string name="mp_cc8748fe" formatted="false">Đã lưu đăng ký</string>
     <string name="mp_cc8f4a84" formatted="false">Chưa cấu hình thư mục sắp xếp. Nhấn \"+\" ở góc trên bên phải để thêm thư mục ánh xạ tải xuống và thư viện media.</string>
     <string name="mp_cc91836a" formatted="false">Regex hoặc mẫu (không bắt buộc)</string>
@@ -5896,28 +5678,24 @@
     <string name="mp_ce16e223" formatted="false">Torrent nhạc</string>
     <string name="mp_ce20a22a" formatted="false">Đang đọc ghép nối thông báo…</string>
     <string name="mp_ce2aef85" formatted="false">Đặt token gọi lại</string>
-    <string name="mp_ce3051dc" formatted="false">Đã %1$s plugin “%2$s”</string>
     <string name="mp_ce3e81ee" formatted="false">Xóa toàn bộ lọc chợ plugin</string>
     <string name="mp_ce52b3cf" formatted="false">Mới vào thư viện gần đây</string>
     <string name="mp_ce56f617" formatted="false">Đang tải</string>
     <string name="mp_ce615c54" formatted="false">Tạm không kéo được luồng phát tập này</string>
     <string name="mp_ce6c63dc" formatted="false">Bản sao %1$s</string>
     <string name="mp_ce7e950b" formatted="false">Xanh thông minh HarmonyOS</string>
-    <string name="mp_ce882093" formatted="false">Đã lưu placeholder tùy chỉnh (%1$s).</string>
     <string name="mp_ce8d7edc" formatted="false">Lưu trữ đích của thư viện media</string>
     <string name="mp_ce9c5061" formatted="false">Kết quả đã chọn không phải hình ảnh hoặc video nhận diện được</string>
     <string name="mp_ce9fd54c" formatted="false">Đang xử lý…</string>
     <string name="mp_ceb46720" formatted="false">Đọc thư mục trang nguồn thất bại, vui lòng thử lại</string>
     <string name="mp_ceb9efc8" formatted="false">Lần tiếp theo: %1$s</string>
     <string name="mp_cebd7bfb" formatted="false">Xóa mục lịch sử xem này?</string>
-    <string name="mp_cecaa619" formatted="false">Đóng góp · %1$s</string>
     <string name="mp_ced437a4" formatted="false"> · Mùa %1$s</string>
     <string name="mp_cede3c34" formatted="false">Danh mục hiện tại không có bản ghi cấp quyền kênh</string>
     <string name="mp_cee02c53" formatted="false">%1$s Mùa %2$s</string>
     <string name="mp_cee325be" formatted="false">Tiếp tục phát từ %1$s</string>
     <string name="mp_cef57ce4" formatted="false">Không thể khôi phục thao tác nút này</string>
     <string name="mp_cf0f5ebb" formatted="false">＋ Thêm phụ đề</string>
-    <string name="mp_cf206ed8" formatted="false">Hành động quy trình tự động (%1$s)</string>
     <string name="mp_cf27f6f1" formatted="false">Hiện không có tác vụ nền cần dừng, đang xác nhận bản ghi mới nhất.</string>
     <string name="mp_cf3fa276" formatted="false">Thêm nhóm phát hành/nhóm phụ đề không nhận diện được.</string>
     <string name="mp_cf4bed71" formatted="false">Thử đọc lại trang nguồn</string>
@@ -6046,7 +5824,6 @@
     <string name="mp_d0e89e9f" formatted="false">Thêm đăng ký thất bại, vui lòng thử lại sau</string>
     <string name="mp_d0f18830" formatted="false">Nhập đường dẫn tuyệt đối ở cả hai phía</string>
     <string name="mp_d0ff6b41" formatted="false">Đang tải biểu tượng</string>
-    <string name="mp_d10205dd" formatted="false">Điểm bắt đầu · %1$s</string>
     <string name="mp_d1038ca1" formatted="false">Đọc danh sách phiên bản thất bại</string>
     <string name="mp_d1043f72" formatted="false">Âm thanh và kênh</string>
     <string name="mp_d1047498" formatted="false">Từ nhận diện tùy chỉnh tạm thời (chỉ có hiệu lực lần kiểm tra này)</string>
@@ -6063,7 +5840,6 @@
     <string name="mp_d179a348" formatted="false">Hộp chứa</string>
     <string name="mp_d17e62ed" formatted="false">Không thể truy cập ngữ cảnh lưu trữ tiện ích</string>
     <string name="mp_d188c3cc" formatted="false">Hiển thị tổng số đã nhập, thống kê phim/truyền hình/nhạc và chi tiết nhập sắp xếp gần đây</string>
-    <string name="mp_d18c9155" formatted="false">Chọn phạm vi xóa cho “%1$s”:</string>
     <string name="mp_d18fdd6b" formatted="false">Không thể chuyển máy chủ, trạng thái đăng nhập trên máy đang khôi phục, hãy thử lại sau</string>
     <string name="mp_d19e8611" formatted="false">Rãnh âm thanh</string>
     <string name="mp_d1a6b96b" formatted="false">Tìm tên trang nguồn hoặc tên miền</string>
@@ -6077,7 +5853,6 @@
     <string name="mp_d1f84c1e" formatted="false">Tập phim bộ và metadata</string>
     <string name="mp_d2052a57" formatted="false">Tài khoản hiện tại không có quyền thực hiện thao tác này.</string>
     <string name="mp_d212f2e4" formatted="false">Tác giả: %1$s</string>
-    <string name="mp_d21ed803" formatted="false">Xác nhận đặt lại cấu hình và dữ liệu đệm của “%1$s”? Thao tác này không thể hoàn tác.</string>
     <string name="mp_d222797b" formatted="false">Đầu vào truy vấn lịch sử không hợp lệ</string>
     <string name="mp_d22b96b2" formatted="false">Tìm tài nguyên thất bại, vui lòng thử lại</string>
     <string name="mp_d26509c6" formatted="false">Giới thiệu và quản lý nguồn</string>
@@ -6086,7 +5861,6 @@
     <string name="mp_d284473c" formatted="false">Đăng ký theo dõi lại %1$s</string>
     <string name="mp_d285886c" formatted="false">Xem trước thất bại</string>
     <string name="mp_d28be491" formatted="false">Tải hình ảnh thất bại</string>
-    <string name="mp_d2a1ea7f" formatted="false">Đã chọn %1$s / %2$s trang nguồn đã bật</string>
     <string name="mp_d2b538fb" formatted="false">Danh sách bài (%1$s)</string>
     <string name="mp_d2b7deb0" formatted="false">Thứ tự kênh thông báo đã được thay đổi ở nơi khác và đã tự động làm mới.</string>
     <string name="mp_d2d022b5" formatted="false">Xem tin nhắn cũ hơn</string>
@@ -6128,7 +5902,6 @@
     <string name="mp_d41bbfa1" formatted="false">Đã thực thi thao tác plugin.</string>
     <string name="mp_d4271db4" formatted="false">Cách sắp xếp không hợp lệ</string>
     <string name="mp_d427d453" formatted="false">Người tiên phong cộng đồng tham gia từ sớm vào việc cùng xây dựng hệ sinh thái, hoàn thiện tài liệu hoặc khám phá các cột mốc quan trọng.</string>
-    <string name="mp_d42b3808" formatted="false">Đã chia sẻ quy trình tự động “%1$s” lên cộng đồng.</string>
     <string name="mp_d42d4519" formatted="false">Lưu khung giờ chưa xác nhận, bản nháp đã được giữ, hãy kiểm tra cài đặt từ xa</string>
     <string name="mp_d42da9e2" formatted="false">Trạng thái máy chủ</string>
     <string name="mp_d4358259" formatted="false">Tên đã tồn tại</string>
@@ -6172,7 +5945,6 @@
     <string name="mp_d5840e7a" formatted="false">Đọc danh sách phiên thất bại, dấu cũ đã ẩn.\n</string>
     <string name="mp_d592d971" formatted="false">Trước khi bật quy tắc, hãy chọn ít nhất một loại tin nhắn</string>
     <string name="mp_d59f45e8" formatted="false">Trạng thái hoạt động và vận hành thành phần</string>
-    <string name="mp_d5a777f4" formatted="false">Đã đăng ký %1$s</string>
     <string name="mp_d5b019f2" formatted="false">Kiểm tra trạng thái ủy quyền thất bại</string>
     <string name="mp_d5b2d5c1" formatted="false">Kết quả tìm kiếm lần trước</string>
     <string name="mp_d5bb6069" formatted="false">Trang vẫn đang tải, đang chờ kết nối và tài nguyên trang sẵn sàng.</string>
@@ -6188,10 +5960,8 @@
     <string name="mp_d60537c0" formatted="false">Đã đăng ký theo dõi</string>
     <string name="mp_d60c96a0" formatted="false">Lưu trang nguồn thất bại. Kiểm tra cấu hình rồi thử lại.</string>
     <string name="mp_d61b43ff" formatted="false">Chưa có nhóm quy tắc lọc tùy chỉnh</string>
-    <string name="mp_d6227bf2" formatted="false">Xác nhận đặt lại trạng thái chạy và tiến độ ngữ cảnh của quy trình tự động “%1$s”?</string>
     <string name="mp_d626470d" formatted="false">Độ mờ nền</string>
     <string name="mp_d62baf64" formatted="false">Gói cập nhật đã sẵn sàng · chờ cài đặt</string>
-    <string name="mp_d635ce0d" formatted="false">Thư mục mới sẽ được tạo trong %1$s.</string>
     <string name="mp_d63b3ab2" formatted="false">Mã định danh plugin</string>
     <string name="mp_d657c7b9" formatted="false">Cập nhật ủy quyền thất bại. Vui lòng thử lại sau.</string>
     <string name="mp_d6586af1" formatted="false">Đã chuyển bình luận chạy: %1$s</string>
@@ -6216,11 +5986,9 @@
     <string name="mp_d6f42c53" formatted="false">Đăng xuất thất bại</string>
     <string name="mp_d7014f27" formatted="false">Tìm tên hoặc loại hành động</string>
     <string name="mp_d7039230" formatted="false">Chế độ khách</string>
-    <string name="mp_d706295e" formatted="false">%1$s trang ▾</string>
     <string name="mp_d7094a5a" formatted="false">Xóa các mục đã chọn</string>
     <string name="mp_d70d4250" formatted="false">Đang lưu...</string>
     <string name="mp_d716056d" formatted="false">Bật proxy</string>
-    <string name="mp_d727de11" formatted="false">Đã cài đặt \"%1$s\" (%2$s).</string>
     <string name="mp_d729683d" formatted="false">Vào thư viện một phần %1$s/%2$s tập%3$s</string>
     <string name="mp_d7485244" formatted="false">Ổ đĩa đám mây Alibaba</string>
     <string name="mp_d749e15b" formatted="false">Đường dẫn lưu trữ</string>
@@ -6247,7 +6015,6 @@
     <string name="mp_d806ebc1" formatted="false">Xác thực và liên kết</string>
     <string name="mp_d80747fe" formatted="false">Đã phát, phát lại</string>
     <string name="mp_d821a9aa" formatted="false">Ủy quyền chỉ đọc cho widget</string>
-    <string name="mp_d82a2510" formatted="false">%1$s nút · %2$s kết nối</string>
     <string name="mp_d8414b30" formatted="false">Đang tạo ảnh…</string>
     <string name="mp_d84b7c84" formatted="false">Ngày cuối cùng hằng tháng</string>
     <string name="mp_d84ca499" formatted="false">Tìm kiếm định kỳ</string>
@@ -6255,14 +6022,12 @@
     <string name="mp_d85fae56" formatted="false">Bình luận chạy</string>
     <string name="mp_d8752ba8" formatted="false">Kích thước file thay đổi khi đọc</string>
     <string name="mp_d87ffc36" formatted="false">Xác nhận cho phép dùng passkey qua địa chỉ sau để đăng nhập máy chủ hiện tại:\n</string>
-    <string name="mp_d8958a37" formatted="false">Phạm vi %1$s</string>
     <string name="mp_d8a2b457" formatted="false">Canada</string>
     <string name="mp_d8a9203f" formatted="false">Định dạng danh sách trình tải xuống sai</string>
     <string name="mp_d8adf909" formatted="false">Phiên hiện tại không thể thao tác trang nguồn</string>
     <string name="mp_d8ba653c" formatted="false">Đã lưu công tắc tin nhắn toàn cục</string>
     <string name="mp_d8be3d37" formatted="false">Đã xóa bản ghi sắp xếp, file nguồn và file thư viện media.</string>
     <string name="mp_d8c140ed" formatted="false">Làm mới bắt buộc bình luận chạy</string>
-    <string name="mp_d8c67b53" formatted="false">Tổng %1$s huy chương</string>
     <string name="mp_d8c8ed15" formatted="false">Tài khoản hiện tại không có quyền truy cập quản lý trang nguồn.</string>
     <string name="mp_d8e542e9" formatted="false">Chưa có quy trình tự động cộng đồng nào phù hợp</string>
     <string name="mp_d905d2d1" formatted="false">Chọn mô-đun cốt lõi hiển thị trên thẻ màn hình chính và tùy chọn riêng tư tên media</string>
@@ -6292,11 +6057,8 @@
     <string name="mp_d98766f7" formatted="false">Đang dùng phông hệ thống · %1$s phông đã nhập chưa bật</string>
     <string name="mp_d989e551" formatted="false">Tắt</string>
     <string name="mp_d996d7ab" formatted="false">Mật khẩu chỉ được mã hóa và lưu an toàn trên thiết bị này; mã xác thực không được lưu.</string>
-    <string name="mp_d9989f32" formatted="false">Phát âm thanh bất thường (%1$s/%2$s)</string>
     <string name="mp_d99bd6e7" formatted="false">Phát %1$s</string>
-    <string name="mp_d9be9971" formatted="false">%1$s plugin “%2$s” thất bại</string>
     <string name="mp_d9c32a4c" formatted="false">Không rõ</string>
-    <string name="mp_d9c45704" formatted="false">Đã dùng lại quy trình cộng đồng \"%1$s\".</string>
     <string name="mp_d9d00418" formatted="false">Một phần nguồn dữ liệu phương tiện lưu thất bại, vui lòng thử lại</string>
     <string name="mp_d9d98278" formatted="false">Hành động</string>
     <string name="mp_d9db02d0" formatted="false">Cập nhật</string>
@@ -6311,61 +6073,38 @@
     <string name="mp_d_07d3b2f7" formatted="false">Điểm ≥ %1$d</string>
     <string name="mp_d_0e402c63" formatted="false">Đã đổi tên %1$d mục.</string>
     <string name="mp_d_1183dbfa" formatted="false">Mục (%1$d)</string>
-    <string name="mp_d_1a05ef15" formatted="false">Tài khoản hiện tại đã liên kết %1$d thiết bị thông báo.</string>
-    <string name="mp_d_1aa1694f" formatted="false">Đã cấp quyền %1$d</string>
     <string name="mp_d_1aa64498" formatted="false">Đã bỏ qua %1$d mục không được hỗ trợ.</string>
     <string name="mp_d_1def36ee" formatted="false">Xác nhận đổi tên (%1$d)</string>
-    <string name="mp_d_2a78aaaf" formatted="false">Đã liên kết %1$d</string>
     <string name="mp_d_2bae8cc3" formatted="false">Chương %1$d</string>
-    <string name="mp_d_2c79c8ba" formatted="false">Thử đăng nhập quá thường xuyên. Hãy thử lại sau %1$d giây.</string>
     <string name="mp_d_2c824aa5" formatted="false">Xác nhận xóa %1$d mục đã chọn? Thao tác này không thể hoàn tác.</string>
     <string name="mp_d_3038d0a3" formatted="false">Mục %1$d</string>
     <string name="mp_d_353e3e16" formatted="false">Đã xóa %1$d mục.</string>
     <string name="mp_d_4169c17a" formatted="false">Thu thập metadata (%1$d)</string>
-    <string name="mp_d_47257e7b" formatted="false">Quản lý tải xuống (%1$d)</string>
     <string name="mp_d_4ddd3f8e" formatted="false">Tổng %1$d mục</string>
-    <string name="mp_d_4f31e75c" formatted="false">%1$d chờ duyệt</string>
-    <string name="mp_d_5b04e324" formatted="false">%1$d mục đã bật</string>
     <string name="mp_d_669f95c4" formatted="false">%1$s · Thư mục chia sẻ (%2$d)</string>
     <string name="mp_d_6d6fc3d0" formatted="false">%1$d mục</string>
-    <string name="mp_d_6db668e0" formatted="false">Kênh: %1$d</string>
-    <string name="mp_d_713bb2e8" formatted="false">%1$d đang hoạt động</string>
     <string name="mp_d_76097f4e" formatted="false">Xem trước sắp xếp (%1$d mục)</string>
-    <string name="mp_d_77f22305" formatted="false">● Thành viên: %1$d</string>
-    <string name="mp_d_7bb88a17" formatted="false">Ánh xạ: %1$d</string>
-    <string name="mp_d_7cdf3dbe" formatted="false">Thành viên: %1$d</string>
     <string name="mp_d_820929d4" formatted="false">%1$d mục đã cấu hình</string>
-    <string name="mp_d_906f7546" formatted="false">Bản ghi lịch sử #%1$d</string>
     <string name="mp_d_a16898b7" formatted="false">Sắp xếp (%1$d)</string>
-    <string name="mp_d_a3464802" formatted="false">Tác vụ sắp xếp #%1$d</string>
-    <string name="mp_d_a7e6e077" formatted="false">Xác nhận xóa %1$d mục</string>
-    <string name="mp_d_af82eaf6" formatted="false">● Đã cấp quyền %1$d</string>
     <string name="mp_d_b2354d9c" formatted="false">Đã chọn %1$d mục</string>
-    <string name="mp_d_b4562694" formatted="false">Đang tải xuống (%1$d)</string>
     <string name="mp_d_b9a40087" formatted="false">Đã xem %1$d%%</string>
     <string name="mp_d_c2ba6cbd" formatted="false">Tự động phát sau %1$d giây</string>
     <string name="mp_d_c5b2d28f" formatted="false">Mục %1$d hiện tại</string>
     <string name="mp_d_c7fdff6e" formatted="false">%1$d tựa phim</string>
-    <string name="mp_d_ca2bd1f4" formatted="false">● %1$d đang hoạt động</string>
     <string name="mp_d_d6077599" formatted="false">Xóa (%1$d)</string>
     <string name="mp_d_d_2de37994" formatted="false">Đã gửi %1$d mục, thất bại %2$d mục</string>
-    <string name="mp_d_d_2eb69fde" formatted="false">Đã mở khóa %1$d/%2$d</string>
     <string name="mp_d_d_3a8d6426" formatted="false">Đã đổi tên %1$d mục, thất bại %2$d mục</string>
     <string name="mp_d_d_73fc22ad" formatted="false">Đã xóa %1$d mục, thất bại %2$d mục</string>
-    <string name="mp_d_d_88b091f2" formatted="false">Đã gửi tới %1$d/%2$d thiết bị. Hãy kiểm tra thông báo hệ thống.</string>
     <string name="mp_d_dda4af80" formatted="false">Đổi tên thông minh (%1$d)</string>
     <string name="mp_d_e646f1c9" formatted="false">Còn %1$d tập chưa xem</string>
     <string name="mp_d_e7394890" formatted="false">Nhận diện thông minh lại (chỉ %1$d mục thất bại)</string>
     <string name="mp_d_e855d3a4" formatted="false">Phát hiện %1$d lịch sử sắp xếp đã thành công</string>
     <string name="mp_d_ee8eb624" formatted="false">Sắp xếp thủ công hàng loạt (%1$d mục)</string>
-    <string name="mp_d_f22bb5e2" formatted="false">● %1$d chờ duyệt</string>
     <string name="mp_d_f7e5946d" formatted="false">Hàng đợi sắp xếp (%1$d)</string>
     <string name="mp_d_f82a1101" formatted="false">Lịch sử sắp xếp (%1$d)</string>
-    <string name="mp_d_fa87ebfd" formatted="false">Quản lý file (%1$d)</string>
     <string name="mp_da065648" formatted="false">Bắt đầu lại từ đầu</string>
     <string name="mp_da1319cd" formatted="false">Tài khoản hiện tại không thể tìm kiếm media.</string>
     <string name="mp_da153504" formatted="false">Không có bản ghi tập nào khớp với điều kiện lọc hiện tại</string>
-    <string name="mp_da2cd39a" formatted="false">Đã lưu từ chặn sắp xếp (%1$s).</string>
     <string name="mp_da391d37" formatted="false">Địa chỉ trang nguồn</string>
     <string name="mp_da425555" formatted="false">Hãy bật quyền thông báo trong cài đặt hệ thống trước</string>
     <string name="mp_da4882c3" formatted="false">Tổng hợp bình luận chạy liên quan từ bên thứ ba</string>
@@ -6416,7 +6155,6 @@
     <string name="mp_dbb69929" formatted="false">Đang nhận diện thông minh…</string>
     <string name="mp_dbbcd2ca" formatted="false">Gọi dịch vụ ủy quyền máy ảnh thất bại</string>
     <string name="mp_dbe7952d" formatted="false">Tài khoản cục bộ chỉ định</string>
-    <string name="mp_dbf074ef" formatted="false">Xác nhận gỡ cài đặt plugin “%1$s”? Sau khi gỡ, cấu hình plugin và tác vụ đang chạy sẽ bị xóa.</string>
     <string name="mp_dbf1d1be" formatted="false">Không tải được tùy chọn lưu trữ. Hãy kéo xuống làm mới để thử lại</string>
     <string name="mp_dbfe36b9" formatted="false">Xuyên qua biển sao tĩnh lặng, nghe tiếng vọng của năm ánh sáng\nỞ cuối màn đêm, thắp sáng chặng hành trình tiếp theo\nMỗi khung hình giai điệu đều đồng hành cùng ánh sáng và bóng tối</string>
     <string name="mp_dc09ab8b" formatted="false">Tải thất bại · Nhấn để thử lại</string>
@@ -6424,7 +6162,6 @@
     <string name="mp_dc0df1ee" formatted="false">Bản sao đã tắt, tham số vẫn được giữ và có thể bật lại tại bảng này.</string>
     <string name="mp_dc35af8d" formatted="false">Sắp thứ tự</string>
     <string name="mp_dc366956" formatted="false">Không thành công</string>
-    <string name="mp_dc37de9d" formatted="false">%1$s nguồn cùng thông số</string>
     <string name="mp_dc3c024c" formatted="false">Tạm thời không tải được quy trình tự động</string>
     <string name="mp_dc40bcbc" formatted="false">Đặt lại trang nguồn</string>
     <string name="mp_dc64f27a" formatted="false">Chưa có quy tắc khớp tải xuống tự động.</string>
@@ -6438,10 +6175,8 @@
     <string name="mp_dcc20da0" formatted="false">Ký miễn phí vẫn nhận được thông báo</string>
     <string name="mp_dcc9b76d" formatted="false">Chỉnh sửa cấu hình trang nguồn</string>
     <string name="mp_dcce9a14" formatted="false">Lọc</string>
-    <string name="mp_dccf755c" formatted="false">Tải file đính kèm “%1$s” thất bại</string>
     <string name="mp_dcd59a33" formatted="false">Dùng phạm vi toàn cục</string>
     <string name="mp_dcda24eb" formatted="false">Nguồn đang liên kết</string>
-    <string name="mp_dcfc08f5" formatted="false">Xóa lịch sử đăng ký theo dõi %1$s</string>
     <string name="mp_dd07e641" formatted="false">Cài đặt nâng cao</string>
     <string name="mp_dd09460f" formatted="false">Ảnh chụp cài đặt không thuộc tác vụ hiện tại</string>
     <string name="mp_dd1a761e" formatted="false">Có thể cập nhật</string>
@@ -6469,7 +6204,6 @@
     <string name="mp_de0ce7ec" formatted="false">Loại trình tải xuống hiện tại chưa hỗ trợ sửa an toàn; mọi trường đều chỉ đọc. Hãy cập nhật ứng dụng hoặc máy chủ rồi thử lại.</string>
     <string name="mp_de1cbc56" formatted="false">Chờ đo</string>
     <string name="mp_de1daed6" formatted="false">Ký tự thoát đường dẫn không hợp lệ</string>
-    <string name="mp_de2aa4fe" formatted="false">Quy trình (%1$s)</string>
     <string name="mp_de2bf645" formatted="false">Chi tiết quy trình chưa tải</string>
     <string name="mp_de3d12a8" formatted="false">Một số cấu hình chứa thành phần tùy chỉnh; có thể dùng cửa sổ bật lên tương thích để chỉnh sửa và lưu đầy đủ.</string>
     <string name="mp_de43e1ff" formatted="false">Ghép thủ công · %1$s bình luận chạy</string>
@@ -6533,13 +6267,11 @@
     <string name="mp_e050dc31" formatted="false">Đã xác nhận vị trí lưu</string>
     <string name="mp_e063bc80" formatted="false">Hiện không có tác vụ nền cần dừng, đang đồng bộ lịch sử trò chuyện.</string>
     <string name="mp_e06b562a" formatted="false">Danh sách đăng ký</string>
-    <string name="mp_e0755664" formatted="false">Xác nhận xóa lịch sử đăng ký theo dõi của “%1$s”?</string>
     <string name="mp_e07b59ee" formatted="false">Không thể lấy lối vào plugin liên kết từ máy chủ</string>
     <string name="mp_e07d0a41" formatted="false">Không lưu được chia sẻ thiết bị</string>
     <string name="mp_e08c9066" formatted="false">Bắt đầu kiểm tra quy tắc</string>
     <string name="mp_e08ff1b3" formatted="false">Kết nối đã thay đổi, hãy mở lại đối chiếu</string>
     <string name="mp_e09af564" formatted="false">Hủy cấp quyền</string>
-    <string name="mp_e0a7b002" formatted="false">Đã lưu quy tắc nhận diện tập phim (%1$s).</string>
     <string name="mp_e0b9d11d" formatted="false">Chọn loại lưu trữ sẽ tự động tạo cấu hình lưu trữ; ổ đĩa đám mây từ xa và lưu trữ gắn kết sau khi tạo có thể vào cấu hình và cấp quyền ngay.</string>
     <string name="mp_e0c1581f" formatted="false">Mã QR đã hết hạn, hãy chạm để làm mới</string>
     <string name="mp_e0c29eae" formatted="false">Sao chép đường dẫn</string>
@@ -6604,7 +6336,6 @@
     <string name="mp_e2ba72cb" formatted="false">Tìm kiếm: %1$s</string>
     <string name="mp_e2c5e629" formatted="false">Thông tin lưu trữ</string>
     <string name="mp_e2c72f15" formatted="false">Tiếng Anh</string>
-    <string name="mp_e2c73d8f" formatted="false">Tất cả bộ lọc (%1$s)</string>
     <string name="mp_e2d29849" formatted="false">Plugin của bộ chọn đã đóng</string>
     <string name="mp_e2d53a6d" formatted="false">Thử lại</string>
     <string name="mp_e2e442df" formatted="false">Chưa lấy được thư viện media, giữ nguyên lựa chọn cũ</string>
@@ -6617,7 +6348,6 @@
     <string name="mp_e31ef097" formatted="false">Chọn tập</string>
     <string name="mp_e32ad59b" formatted="false">Kết nối đã thay đổi. Vui lòng mở lại.</string>
     <string name="mp_e3346fab" formatted="false">Người cầm đèn</string>
-    <string name="mp_e3432191" formatted="false">Hội thoại chưa xác nhận %1$s</string>
     <string name="mp_e3452529" formatted="false">Thời gian chờ tối đa (giây)</string>
     <string name="mp_e348dfdc" formatted="false">Mã hóa video</string>
     <string name="mp_e34926fd" formatted="false">Số nguyên dương</string>
@@ -6642,8 +6372,6 @@
     <string name="mp_e3b81957" formatted="false">Vô hiệu hóa không phải xóa: tham số nghiệp vụ và thông tin hiển thị giữ nguyên, bật lại là khôi phục. Đích gọi mặc định và ghi đè cấp độ nhật ký sẽ bị xóa, bật lại cũng không tự khôi phục.</string>
     <string name="mp_e3d18d12" formatted="false">Đọc thất bại, nhấn để thử lại</string>
     <string name="mp_e3de29a4" formatted="false">Máy chủ không trả kết quả thay đổi, hãy đọc lại cài đặt để xác nhận trạng thái</string>
-    <string name="mp_e3fcbc06" formatted="false">Đã lưu quy trình \"%1$s\".</string>
-    <string name="mp_e4003486" formatted="false">Đã xóa lưu trữ \"%1$s\".</string>
     <string name="mp_e40e9f5e" formatted="false">Plugin hiện tại chưa có nhật ký đầu ra.</string>
     <string name="mp_e4159479" formatted="false">Không thể chuẩn bị luồng âm thanh</string>
     <string name="mp_e41ce24c" formatted="false">Thời gian chờ yêu cầu</string>
@@ -6670,7 +6398,6 @@
     <string name="mp_e4dc4817" formatted="false">Đội ngũ bảo trì trao tặng cho những người bảo trì và thành viên cốt lõi của dự án.</string>
     <string name="mp_e4e35d8f" formatted="false">Thịnh hành gần đây</string>
     <string name="mp_e4e46c72" formatted="false">Loại</string>
-    <string name="mp_e4eef9db" formatted="false">%1$s dùng lại</string>
     <string name="mp_e4f1cfe6" formatted="false">Chưa có nguồn khả dụng</string>
     <string name="mp_e4f2d7a1" formatted="false">Đặt lại cấu hình %1$s</string>
     <string name="mp_e4f7a23f" formatted="false">Đã xóa người dùng này</string>
@@ -6707,7 +6434,6 @@
     <string name="mp_e66bc102" formatted="false">Cài plugin thành công</string>
     <string name="mp_e66c2ea9" formatted="false">Đã lưu quy tắc đăng ký mặc định %1$s</string>
     <string name="mp_e674403f" formatted="false">Thiết bị hiện tại không có máy ảnh khả dụng</string>
-    <string name="mp_e67ac2ac" formatted="false">@%1$s · Đã mở khóa %2$s/%3$s</string>
     <string name="mp_e67b8e5d" formatted="false">Không thể lấy mã phương tiện hoặc quy tắc đăng ký mặc định, vui lòng thử lại</string>
     <string name="mp_e68bb762" formatted="false">Bản sao không thể là plugin nguồn, hãy mở tính năng này từ plugin nguồn</string>
     <string name="mp_e6920d35" formatted="false">Đề xuất phù hợp</string>
@@ -6718,7 +6444,6 @@
     <string name="mp_e6c08b10" formatted="false">Xóa vĩnh viễn bản ghi và file ở cả hai phía; thao tác không thể khôi phục</string>
     <string name="mp_e6c2d589" formatted="false">Lặp danh sách</string>
     <string name="mp_e6c54057" formatted="false">Chưa có tóm tắt cốt truyện, có thể chạm nút phía trên để thêm đăng ký theo dõi tự động.</string>
-    <string name="mp_e6c70ee0" formatted="false">%1$s, chạm để phát tin nhắn thoại</string>
     <string name="mp_e6dc2df4" formatted="false">Tiêu đề chính</string>
     <string name="mp_e6e04ba5" formatted="false">Bộ nhớ đệm ảnh toàn cục</string>
     <string name="mp_e700d5fe" formatted="false">Máy chủ và tài khoản</string>
@@ -6753,7 +6478,6 @@
     <string name="mp_e8666c37" formatted="false">Cục bộ</string>
     <string name="mp_e86bbc37" formatted="false">Máy chủ hiện tại không cung cấp liên kết hướng dẫn sử dụng khả dụng.</string>
     <string name="mp_e86c7cc3" formatted="false">Nội dung cập nhật</string>
-    <string name="mp_e873f69e" formatted="false">%1$s, giá trị biểu đồ:</string>
     <string name="mp_e87a7015" formatted="false">Đọc danh sách trình tải xuống thất bại.</string>
     <string name="mp_e87af301" formatted="false">Khu vực</string>
     <string name="mp_e8868af6" formatted="false">Thời gian bắt đầu</string>
@@ -6762,7 +6486,6 @@
     <string name="mp_e89bf9aa" formatted="false">Cập nhật lúc %1$s</string>
     <string name="mp_e8aaff6d" formatted="false">Tải nguồn dữ liệu phương tiện thất bại, vui lòng thử lại</string>
     <string name="mp_e8bd079b" formatted="false">Đã tạm dừng: %1$s</string>
-    <string name="mp_e8c7745c" formatted="false">Bản chụp gần nhất: %1$s</string>
     <string name="mp_e8c7918e" formatted="false">Bổ sung phần thiếu</string>
     <string name="mp_e8dc6746" formatted="false">Sẽ thực hiện trong cùng một giao dịch trên %1$s bản ghi kênh đã chọn thao tác “%2$s”.</string>
     <string name="mp_e8e272ef" formatted="false">Địa chỉ proxy không được chứa đường dẫn, tham số truy vấn hoặc đoạn fragment</string>
@@ -6806,7 +6529,6 @@
     <string name="mp_ea02c5ba" formatted="false">Phê duyệt hàng loạt</string>
     <string name="mp_ea09a58c" formatted="false">Loại bỏ hồ sơ trên thiết bị này</string>
     <string name="mp_ea0ab149" formatted="false">Đang làm mới…</string>
-    <string name="mp_ea0afcfe" formatted="false">Chưa tìm thấy %1$s trong danh sách plugin liên kết đang chạy</string>
     <string name="mp_ea0d5394" formatted="false">Kết quả chưa đặt tên</string>
     <string name="mp_ea15327f" formatted="false">Xanh cực quang</string>
     <string name="mp_ea246af2" formatted="false">Cấu hình tải xuống</string>
@@ -6844,13 +6566,11 @@
     <string name="mp_eb44e130" formatted="false">Đã xem %1$s%%</string>
     <string name="mp_eb4bc41c" formatted="false">Chế độ bộ nhớ lớn</string>
     <string name="mp_eb562977" formatted="false">Engine phát tự động</string>
-    <string name="mp_eb57d232" formatted="false">Đã điền %1$s dòng</string>
     <string name="mp_eb6b9551" formatted="false">Bộ chọn khác đang được sử dụng</string>
     <string name="mp_eb6dc2d1" formatted="false">Khóa chuyển tiếp thủ công (tùy chọn)</string>
     <string name="mp_eb734d6f" formatted="false">%1$s-%2$s-%3$s</string>
     <string name="mp_eb78d6b5" formatted="false">Báo cáo lỗ hổng bảo mật một cách có trách nhiệm hoặc tăng cường ranh giới xác thực, mạng và hộp cát.</string>
     <string name="mp_eb7a59d5" formatted="false">Tạo bản sao</string>
-    <string name="mp_eb7de693" formatted="false">Đã gửi hàng loạt %1$s nguồn vào hàng đợi tải xuống</string>
     <string name="mp_eb88ff57" formatted="false">Đã cài đặt</string>
     <string name="mp_eb910601" formatted="false">Tự tạo màu giao diện Expressive theo hình nền hệ thống</string>
     <string name="mp_eba95b39" formatted="false">Không thể đọc định dạng hình ảnh media</string>
@@ -6880,7 +6600,6 @@
     <string name="mp_ecb3860a" formatted="false">Đã vào thư viện %1$s/%2$s tập%3$s</string>
     <string name="mp_ecb3bb33" formatted="false">Chỉnh sửa thư mục sắp xếp</string>
     <string name="mp_ecb7f55e" formatted="false">Chỉ quản trị viên mới truy cập được công cụ chẩn đoán hệ thống.</string>
-    <string name="mp_ecc1e2d3" formatted="false">%1$s · %2$s tham số</string>
     <string name="mp_ecc91b10" formatted="false">Lưu thất bại, vui lòng kiểm tra trạng thái đăng nhập và hồ sơ người dùng</string>
     <string name="mp_ecc9c7bb" formatted="false">Hổ phách nắng ấm</string>
     <string name="mp_ecca3929" formatted="false">Không phân tích được danh sách phát Blu-ray</string>
@@ -6899,8 +6618,6 @@
     <string name="mp_ed42f97f" formatted="false">Lọc trạng thái</string>
     <string name="mp_ed4b7014" formatted="false">Độ trễ dương của nhắc nhở hệ thống HarmonyOS chỉ hỗ trợ giây nguyên trong phạm vi an toàn</string>
     <string name="mp_ed50a6df" formatted="false">Hội thoại chưa xác nhận</string>
-    <string name="mp_ed533b25" formatted="false">%1$s · %2$s tham số · %3$s cạnh ra</string>
-    <string name="mp_ed5e4c3e" formatted="false">Tìm “%1$s”</string>
     <string name="mp_ed5ea6fe" formatted="false">Tiếng Hàn</string>
     <string name="mp_ed6bb151" formatted="false">Không được truyền liên kết chứa thông tin đăng nhập cho trình phát bên ngoài</string>
     <string name="mp_ed7ef4d3" formatted="false">Phát giọng nói</string>
@@ -6916,7 +6633,6 @@
     <string name="mp_edc19511" formatted="false">Để trống để dùng nhóm mặc định</string>
     <string name="mp_edc4a5d8" formatted="false">Không thể lấy địa chỉ luồng phương tiện của tập này</string>
     <string name="mp_edc6c347" formatted="false">Không thể lấy ngữ cảnh ghi âm</string>
-    <string name="mp_edd20171" formatted="false">Đã thêm nút “%1$s”, chạm lưu ở góc trên bên phải để áp dụng.</string>
     <string name="mp_eddba291" formatted="false">Xóa thất bại. Hãy thử lại sau.</string>
     <string name="mp_ede7ece4" formatted="false">Môi trường chạy cục bộ tải plugin thất bại</string>
     <string name="mp_edeb40ac" formatted="false">Thêm hình ảnh hoặc file</string>
@@ -6944,7 +6660,6 @@
     <string name="mp_eebe98ab" formatted="false">Lỗi tải · Lưu để thử lại</string>
     <string name="mp_eec705e5" formatted="false">Phân loại thư mục thiếu đường dẫn lưu đích</string>
     <string name="mp_eec9072d" formatted="false">Không thể tiếp tục phát</string>
-    <string name="mp_eecd16ee" formatted="false">Danh sách phát %1$s</string>
     <string name="mp_eed5cb4b" formatted="false">Dấu lưu trữ xác thực không hợp lệ, vui lòng xóa dữ liệu ứng dụng</string>
     <string name="mp_eede9042" formatted="false">Hủy liên kết %1$s?</string>
     <string name="mp_eee607e7" formatted="false">Biểu thức tùy chỉnh:</string>
@@ -6969,14 +6684,12 @@
     <string name="mp_ef965149" formatted="false">Tài khoản đích</string>
     <string name="mp_ef9a8c2d" formatted="false">Mã thông báo phải là chuỗi không trống</string>
     <string name="mp_efa570f8" formatted="false">Xem nhật ký plugin</string>
-    <string name="mp_efa9af27" formatted="false">Đã đăng ký theo dõi lại “%1$s”.</string>
     <string name="mp_efbcbf95" formatted="false">Mô tả bản sao</string>
     <string name="mp_efd4d978" formatted="false">Thêm đăng ký theo dõi thất bại; có thể đã tồn tại đăng ký theo dõi giống vậy hoặc mạng bất thường.</string>
     <string name="mp_efd9aa2e" formatted="false">Trạng thái tải xuống</string>
     <string name="mp_efdb7cf3" formatted="false">Tổng %1$s bài</string>
     <string name="mp_efe05283" formatted="false">Thư viện ảnh nghệ sĩ nhạc, bìa album chất lượng cao</string>
     <string name="mp_effb22c7" formatted="false">Kiểm tra kết nối</string>
-    <string name="mp_efffd05d" formatted="false">Xóa “%1$s” sẽ xóa kết nối, thông báo và cài đặt tương tác. Kết nối này liên quan %2$s bản ghi thành viên được cấp quyền và %3$s tác vụ định kỳ (bản ghi lịch sử sẽ giữ nhưng ngừng hiệu lực).</string>
     <string name="mp_emby_3454164f" formatted="false">Chất lượng Emby · %1$s</string>
     <string name="mp_emby_5d8762a6" formatted="false">Đường dẫn Emby</string>
     <string name="mp_emby_6632c2ce" formatted="false">Ví dụ: Emby</string>
@@ -7031,7 +6744,6 @@
     <string name="mp_f1147858" formatted="false">Chưa cấu hình trình tải xuống, nhấn Thêm ở góc phải trên</string>
     <string name="mp_f1163bae" formatted="false">Phạm vi trang nguồn</string>
     <string name="mp_f12849f1" formatted="false">Chuyển máy chủ</string>
-    <string name="mp_f134a6e6" formatted="false">Đã gỡ cài đặt “%1$s”.</string>
     <string name="mp_f13799fe" formatted="false">Làm mới thất bại, hiển thị dữ liệu hợp lệ gần nhất</string>
     <string name="mp_f138e67f" formatted="false">Tên hoặc loại trình tải xuống bị trùng</string>
     <string name="mp_f148b62e" formatted="false">Hiện tại: %1$s · Nền %2$s%% · </string>
@@ -7061,7 +6773,6 @@
     <string name="mp_f24bc68f" formatted="false">Tên thư mục chia sẻ</string>
     <string name="mp_f24d1e50" formatted="false">Đường dẫn thư mục nguồn (thư mục tải xuống)</string>
     <string name="mp_f24ddc2b" formatted="false">Đã chọn</string>
-    <string name="mp_f253b6bf" formatted="false">Đã thêm lưu trữ \"%1$s\".</string>
     <string name="mp_f259e195" formatted="false">Hãy liên hệ quản trị viên instance để điều chỉnh quyền tài khoản.</string>
     <string name="mp_f275d35f" formatted="false">Tạm thời không tải được chợ plugin</string>
     <string name="mp_f27a1530" formatted="false">Nhập lại mật khẩu</string>
@@ -7090,7 +6801,6 @@
     <string name="mp_f32ef10f" formatted="false">Danh mục không còn hợp lệ hoặc không duy nhất, vui lòng chọn lại</string>
     <string name="mp_f3341667" formatted="false">Đội ngũ bảo trì trao tặng cho những người dùng lâu dài giúp đỡ người khác trong cộng đồng.</string>
     <string name="mp_f33be3f7" formatted="false">Loại trình tải xuống</string>
-    <string name="mp_f3455f72" formatted="false">Thẻ %1$s</string>
     <string name="mp_f34d136a" formatted="false">Định dạng phản hồi thống kê bảng điều khiển không hợp lệ</string>
     <string name="mp_f3543ee2" formatted="false">Theo thứ tự đường dẫn</string>
     <string name="mp_f368b4f2" formatted="false">Đang chờ hình ảnh</string>
@@ -7149,7 +6859,6 @@
     <string name="mp_f56443eb" formatted="false">Chưa lưu được cài đặt</string>
     <string name="mp_f566e342" formatted="false">Ra mắt hôm nay</string>
     <string name="mp_f567539b" formatted="false">Nghệ sĩ không rõ</string>
-    <string name="mp_f57bc7e0" formatted="false">Xác nhận cài đặt “%1$s” phiên bản %2$s?</string>
     <string name="mp_f581d83f" formatted="false">Tin nhắn hệ thống</string>
     <string name="mp_f5970b35" formatted="false">Đăng ký theo dõi mùa này</string>
     <string name="mp_f598157f" formatted="false">Chuyển ngang/dọc</string>
@@ -7187,8 +6896,6 @@
     <string name="mp_f6f9561a" formatted="false">Cài đặt trang nguồn đã thay đổi, vui lòng mở lại</string>
     <string name="mp_f7030f8a" formatted="false">Cấu hình lưu trữ</string>
     <string name="mp_f70b8f9f" formatted="false">Thời gian chờ phải là số nguyên không âm</string>
-    <string name="mp_f715d0dd" formatted="false">Xác nhận đặt lại trạng thái chạy và ngữ cảnh của “%1$s”?</string>
-    <string name="mp_f71e8e3b" formatted="false">Kho %1$s</string>
     <string name="mp_f7230f3c" formatted="false">Đã cấu hình %1$s kết nối kênh dùng chung</string>
     <string name="mp_f735ad65" formatted="false">Ví dụ: Ổ đĩa của tôi</string>
     <string name="mp_f7431369" formatted="false">Đã chuyển: %1$s</string>
@@ -7199,7 +6906,6 @@
     <string name="mp_f770a5b6" formatted="false">Xác nhận tải xuống</string>
     <string name="mp_f7714b42" formatted="false">Làm mới mã QR đăng nhập WeChat thất bại. Vui lòng thử lại sau.</string>
     <string name="mp_f7794dbe" formatted="false">Biên nhận chấp nhận lịch sử không hợp lệ</string>
-    <string name="mp_f78b4d76" formatted="false">Đã đăng ký mùa %1$s</string>
     <string name="mp_f78d037a" formatted="false">Bình thường</string>
     <string name="mp_f79b3cea" formatted="false">Phạm vi trang nguồn · nhóm quy tắc</string>
     <string name="mp_f7a2bb4e" formatted="false">Liên kết bot bên ngoài / hội thoại kênh</string>
@@ -7216,14 +6922,12 @@
     <string name="mp_f804b484" formatted="false">Để trống dùng chuyển tiếp mặc định chính thức</string>
     <string name="mp_f80b979f" formatted="false">Tin nhắn plugin và hệ thống tự động đẩy tới thanh thông báo điện thoại</string>
     <string name="mp_f817b52c" formatted="false">Dọn chuyển mã cũ chưa xác nhận · %1$s</string>
-    <string name="mp_f81c7f75" formatted="false">Ưu tiên %1$s</string>
     <string name="mp_f81f24e0" formatted="false">Loại media</string>
     <string name="mp_f82076cd" formatted="false">Chỉnh sửa ủy quyền thành viên</string>
     <string name="mp_f824b46c" formatted="false">Phiên bản năng lực lịch sử không hợp lệ</string>
     <string name="mp_f833f551" formatted="false">Chưa có tài nguyên trang nguồn phù hợp điều kiện lọc</string>
     <string name="mp_f836388a" formatted="false">Lọc tên phim đã đăng ký theo dõi…</string>
     <string name="mp_f839662c" formatted="false">Tạm dừng theo dõi trực tiếp</string>
-    <string name="mp_f83c5028" formatted="false">Đã đẩy hàng loạt %1$s nguồn tới trình tải xuống</string>
     <string name="mp_f84589c8" formatted="false">Thiết bị này không lưu an toàn được một phần thông tin đăng nhập; lần sau có thể cần nhập lại.</string>
     <string name="mp_f85641b1" formatted="false">Hãy lưu hoặc hoàn lại đường dẫn đã sửa thủ công trước</string>
     <string name="mp_f85e0eca" formatted="false">Số lần dùng lại</string>
@@ -7255,8 +6959,6 @@
     <string name="mp_f958b202" formatted="false">Chi tiết tài khoản</string>
     <string name="mp_f95aacf3" formatted="false">Xem trước trực tiếp</string>
     <string name="mp_f95decbe" formatted="false">Mở rộng điều khiển Blu-ray</string>
-    <string name="mp_f968d7ac" formatted="false">Mùa %1$s đã đăng ký theo dõi</string>
-    <string name="mp_f9733288" formatted="false">Tương tác: %1$s</string>
     <string name="mp_f976f502" formatted="false">Kênh chỉ định</string>
     <string name="mp_f97a58a0" formatted="false">Trạng thái biên nhận lịch sử không hợp lệ</string>
     <string name="mp_f98bd068" formatted="false">Chuyển lời bài hát sang tiếng Trung giản thể</string>
@@ -7265,12 +6967,10 @@
     <string name="mp_f99b01ef" formatted="false">Tùy chọn thực thi</string>
     <string name="mp_f9a5e476" formatted="false">Đã làm mới ảnh chụp widget.</string>
     <string name="mp_f9ad34b9" formatted="false">Xóa quy tắc</string>
-    <string name="mp_f9b01efe" formatted="false">Thay đổi tham số bạn thực hiện cho “%1$s” chưa được lưu, rời trang sẽ mất các thay đổi này.</string>
     <string name="mp_f9b8dfc6" formatted="false">Độ lệch thời gian phụ đề</string>
     <string name="mp_f9c565b3" formatted="false">Chưa hỗ trợ</string>
     <string name="mp_f9d8a027" formatted="false">Ghi đè theo dung lượng file</string>
     <string name="mp_f9df61e4" formatted="false">Bản chính</string>
-    <string name="mp_f9e28a4f" formatted="false">Đích: %1$s</string>
     <string name="mp_f9e6afb1" formatted="false">Máy chủ thông báo</string>
     <string name="mp_f9ffa343" formatted="false">Hãy vuốt xuống trung tâm điều khiển phát ở góc trên bên phải để chuyển thiết bị đầu ra âm thanh</string>
     <string name="mp_fa06107c" formatted="false">Thư viện media tạo thư mục con theo loại</string>
@@ -7305,7 +7005,6 @@
     <string name="mp_fad4b4b9" formatted="false">Không thể đối chiếu cài đặt trang nguồn hiện tại</string>
     <string name="mp_fadc57ba" formatted="false">Biểu thức lịch tùy chỉnh</string>
     <string name="mp_fadf24db" formatted="false">Lưu</string>
-    <string name="mp_fae04ed6" formatted="false">Đẩy hàng loạt %1$s nguồn tới %2$s</string>
     <string name="mp_fae3b97e" formatted="false">Lượt phát trực tiếp không hợp lệ</string>
     <string name="mp_faea8c1d" formatted="false">Xem chi tiết</string>
     <string name="mp_faf3401b" formatted="false">Duyệt theo danh mục</string>
@@ -7313,15 +7012,12 @@
     <string name="mp_fanart_2cff9237" formatted="false">Bật Fanart</string>
     <string name="mp_fantasy_b5f1592a" formatted="false">Kỳ ảo</string>
     <string name="mp_fb018d95" formatted="false">Đang truy vấn chi tiết tệp đăng ký</string>
-    <string name="mp_fb031bc6" formatted="false">Dung lượng %1$s</string>
     <string name="mp_fb03e06f" formatted="false">Cập nhật plugin thành công</string>
     <string name="mp_fb1a96a7" formatted="false">• Để khớp nguyên văn các ký tự đặc biệt như []()., hãy thoát (escape) chúng;</string>
     <string name="mp_fb1c7dc7" formatted="false">Điều hướng chính</string>
-    <string name="mp_fb1f9161" formatted="false">Đã đặt lại dữ liệu và cấu hình plugin “%1$s”</string>
     <string name="mp_fb2492ef" formatted="false">Kích hoạt chạy thất bại. Hãy thử lại sau.</string>
     <string name="mp_fb283ada" formatted="false">Phát từ đầu</string>
     <string name="mp_fb290084" formatted="false">Máy chủ plugin đã giải phóng yêu cầu trình chọn</string>
-    <string name="mp_fb2ed056" formatted="false">Huy chương cộng đồng (%1$s/%2$s)</string>
     <string name="mp_fb32895c" formatted="false">Định dạng mục danh sách quy trình tự động không hợp lệ</string>
     <string name="mp_fb4d179d" formatted="false">Sân khấu toàn màn hình</string>
     <string name="mp_fb540492" formatted="false">Xóa toàn bộ</string>
@@ -7330,7 +7026,6 @@
     <string name="mp_fb7d3283" formatted="false">Loại máy chủ media</string>
     <string name="mp_fb83cd53" formatted="false">Bật dịch vụ bình luận chạy</string>
     <string name="mp_fb970295" formatted="false">Không đọc được file media đã chọn. Hãy kiểm tra quyền hoặc định dạng file</string>
-    <string name="mp_fbb8acf1" formatted="false">%1$s · Tham số %2$s · Cạnh ra %3$s</string>
     <string name="mp_fbbd5350" formatted="false">Định dạng biên nhận dừng tác vụ phiên không hợp lệ</string>
     <string name="mp_fbc6c8ab" formatted="false">Không kéo được “%1$s” từ bộ lưu trữ đích. Hãy kiểm tra file có tồn tại không</string>
     <string name="mp_fbc9e2d0" formatted="false">Tác vụ không rõ</string>
@@ -7352,9 +7047,7 @@
     <string name="mp_fc6fba0c" formatted="false">Đọc chia sẻ cộng đồng thất bại, vui lòng thử lại</string>
     <string name="mp_fc733bc1" formatted="false">Không thể kéo file media từ lưu trữ (%1$s)</string>
     <string name="mp_fc77675a" formatted="false">Hãy đóng cửa sổ máy ảnh hoặc chọn file đang dùng trước</string>
-    <string name="mp_fc8040c5" formatted="false">Đặt lại sẽ xóa cấu hình và dữ liệu cục bộ của “%1$s”, xác nhận tiếp tục?</string>
     <string name="mp_fc83d448" formatted="false">Nguồn ngẫu nhiên mã hóa hệ thống không khả dụng</string>
-    <string name="mp_fc892c62" formatted="false">Thông báo: %1$s quy tắc</string>
     <string name="mp_fca15a94" formatted="false">Thiếu instance phiên</string>
     <string name="mp_fca61dcf" formatted="false">Đã đeo</string>
     <string name="mp_fca84496" formatted="false">Trang nguồn đăng ký theo dõi nhạc</string>
@@ -7439,7 +7132,6 @@
     <string name="mp_ff8cad73" formatted="false">Tên đăng nhập, mật khẩu hoặc mã xác thực không đúng.</string>
     <string name="mp_ff9435a1" formatted="false">Giữ ít nhất một nguồn khám phá đang bật. Thay đổi sẽ đồng bộ ngay vào mục Khám phá sau khi lưu.</string>
     <string name="mp_ff99ac94" formatted="false">Kết quả lưu chứa thao tác trùng lặp, hãy đọc lại cài đặt để xác nhận trạng thái</string>
-    <string name="mp_ffa5d401" formatted="false">Đã xóa trang nguồn “%1$s”</string>
     <string name="mp_ffae0595" formatted="false">Lưu hình đại diện trợ lý thất bại. Vui lòng thử lại sau.</string>
     <string name="mp_ffbc3e9f" formatted="false">Tạo quản trị viên</string>
     <string name="mp_ffbfb810" formatted="false">Thêm đăng ký thất bại, hãy kiểm tra mã phương tiện hoặc trạng thái máy chủ</string>
@@ -7456,8 +7148,6 @@
     <string name="mp_fff984cd" formatted="false">Nội dung hoặc định dạng quét không hợp lệ</string>
     <string name="mp_flaresolverr_56a2967b" formatted="false">Địa chỉ FlareSolverr</string>
     <string name="mp_france_e3772ac4" formatted="false">Pháp</string>
-    <string name="mp_gb_79aa7034" formatted="false">%1$s bản ghi gần nhất · GB</string>
-    <string name="mp_gb_cf956f74" formatted="false">%1$s ngày gần nhất · GB</string>
     <string name="mp_germany_17d53e0e" formatted="false">Đức</string>
     <string name="mp_github_0591e903" formatted="false">Đã đạt giới hạn tần suất GitHub, thử lại sau %1$s giây</string>
     <string name="mp_github_09419830" formatted="false">Ngắt cấp quyền GitHub hiện tại?</string>
@@ -7546,7 +7236,6 @@
     <string name="mp_http_453e4861" formatted="false">Yêu cầu dữ liệu tiện ích thất bại (HTTP %1$s)</string>
     <string name="mp_http_4a15e11b" formatted="false">Đăng ký lại thất bại (HTTP %1$s)</string>
     <string name="mp_http_50aff934" formatted="false">Tạo mã liên kết kênh thất bại (HTTP %1$s)</string>
-    <string name="mp_http_517a3353" formatted="false">Lấy lối vào plugin liên kết thất bại (HTTP %1$s)</string>
     <string name="mp_http_59364e8c" formatted="false">Bật thất bại (HTTP %1$s)</string>
     <string name="mp_http_69778c27" formatted="false">Yêu cầu kiểm tra mô-đun thất bại (HTTP %1$s)</string>
     <string name="mp_http_6a9027ee" formatted="false">Yêu cầu cài đặt tải xuống thất bại (HTTP %1$s), vui lòng thử lại</string>
@@ -7706,10 +7395,8 @@
     <string name="mp_key_c4a932fe" formatted="false">Key người dùng</string>
     <string name="mp_kids_5b108801" formatted="false">Trẻ em</string>
     <string name="mp_korea_4e8bd047" formatted="false">Hàn Quốc</string>
-    <string name="mp_layout_28ca4623" formatted="false">Tổng số nút layout của widget không được vượt quá %1$s</string>
     <string name="mp_layout_6184df4a" formatted="false">Nút con layout widget phải là đối tượng</string>
     <string name="mp_layout_8f188b16" formatted="false">Nút con trong layout widget phải là đối tượng dictionary</string>
-    <string name="mp_layout_f18c3a11" formatted="false">Độ sâu lồng nhau của layout widget không được vượt quá %1$s lớp</string>
     <string name="mp_libmpv_ass_pgs_9160d8c4" formatted="false">Nhân libmpv toàn định dạng, hỗ trợ giải mã video bằng phần mềm, hiệu ứng ASS anime đầy đủ và phụ đề PGS Blu-ray</string>
     <string name="mp_libmpv_ass_pgs_c956f996" formatted="false">libmpv toàn định dạng, hỗ trợ phụ đề hiệu ứng ASS/PGS</string>
     <string name="mp_listenbrainz_079ac853" formatted="false">Bảng xếp hạng ListenBrainz</string>
@@ -7811,10 +7498,8 @@
     <string name="mp_moviepilot_e852673a" formatted="false">Trợ lý AI MoviePilot</string>
     <string name="mp_moviepilot_ea7d158d" formatted="false">Mở MoviePilot tự động đồng bộ thẻ plugin đã bật</string>
     <string name="mp_moviepilot_edf933be" formatted="false">Người dùng MoviePilot</string>
-    <string name="mp_moviepilot_efd2bce1" formatted="false">Sau khi gỡ cài đặt, “%1$s” sẽ bị xóa khỏi máy chủ MoviePilot.</string>
     <string name="mp_moviepilot_f121360e" formatted="false">Giữ kết nối tin nhắn MoviePilot đang chạy</string>
     <string name="mp_moviepilot_f316a1fc" formatted="false">Thao tác sẽ đồng bộ tới máy chủ MoviePilot. Hãy cân nhắc kỹ có dọn kèm file trên đĩa/ổ đám mây hay không.</string>
-    <string name="mp_moviepilot_f33cad6c" formatted="false">Tôi đã nhận huy chương cộng đồng “%1$s” trong MoviePilot!</string>
     <string name="mp_moviepilot_f5a7ce49" formatted="false">Nhấn giữ chỗ trống trên màn hình chính, chọn “Sửa” → “Thêm widget”, tìm MoviePilot. Màn hình khóa có thể thêm trong tùy chỉnh; vuốt phải tới chế độ xem Hôm nay cũng có thể thêm. Sửa widget để chọn máy chủ và nội dung.</string>
     <string name="mp_moviepilot_pr_tier_1_4_d74145b5" formatted="false">Gửi và hợp nhất PR mã cốt lõi vào kho chính thức của MoviePilot, thăng Tier 1–4 theo tổng đóng góp đã hợp nhất.</string>
     <string name="mp_moviepilot_tier_1_4_d43ea2d8" formatted="false">Phát triển và bảo trì plugin chất lượng cao chính thức hoặc cộng đồng của MoviePilot, thăng Tier 1–4 theo ảnh hưởng hệ sinh thái.</string>
@@ -7900,8 +7585,6 @@
     <string name="mp_plex_x_plex_token_4678f466" formatted="false">Token truy cập Plex (X-Plex-Token)</string>
     <string name="mp_plex_x_plex_token_a39a499a" formatted="false">Hãy dán token truy cập Plex của bạn (X-Plex-Token)</string>
     <string name="mp_post_production_e542527b" formatted="false">Đang hậu kỳ</string>
-    <string name="mp_pr_4290197e" formatted="false">PR %1$s · Đóng góp %2$s</string>
-    <string name="mp_pr_4eeb7e63" formatted="false">Đã hợp nhất PR %1$s</string>
     <string name="mp_pr_8b1378e2" formatted="false">Chỉ liệt kê kho lưu trữ có đóng góp. Với cùng một kho, PR và commit chỉ tính mục có số lượng nhiều hơn.</string>
     <string name="mp_pt_bt_037025ca" formatted="false">Nhấn “Thêm trang nguồn” ở góc dưới bên phải để thêm cấu hình trang nguồn PT/BT và theo dõi lưu lượng tải lên/xuống.</string>
     <string name="mp_push_notifications_serve_8bf6a5ef" formatted="false">Bật sau khi ký bằng chứng chỉ có quyền Push Notifications và đã cấu hình Server.</string>
@@ -7953,7 +7636,6 @@
     <string name="mp_s01e01_769b8128" formatted="false">Chỉ khớp bổ sung theo thứ tự khi phân tích tích hợp không trích xuất được số tập, không ảnh hưởng cách đặt tên S01E01 thông thường.</string>
     <string name="mp_s02_7_10_web_dl_2160p_0b759921" formatted="false">Phim bộ · S02 · 7/10 tập · WEB-DL · 2160p</string>
     <string name="mp_s02e07_1_2_mb_s_14_19e11022" formatted="false">S02E07 · 1.2 MB/s · còn 14 phút</string>
-    <string name="mp_s_09329117" formatted="false">🎙 Đang ghi âm %1$ss (chạm micro để dừng tải lên)</string>
     <string name="mp_s_42b79744" formatted="false">Sắp phát tập tiếp theo (%1$ss)</string>
     <string name="mp_s_e02755dc" formatted="false">%1$s S%2$s</string>
     <string name="mp_s_ffec19d6" formatted="false">Độ lệch thời gian: %1$s%2$ss</string>
@@ -8041,7 +7723,6 @@
     <string name="mp_themoviedb_57342832" formatted="false">Phim bộ TheMovieDB</string>
     <string name="mp_themoviedb_95d6828b" formatted="false">Phim điện ảnh TheMovieDB</string>
     <string name="mp_thriller_4edf2d91" formatted="false">Giật gân</string>
-    <string name="mp_tier_34769bbd" formatted="false">Đã đạt Tier %1$s</string>
     <string name="mp_tier_cfc61e49" formatted="false">Cấp hiện tại: Tier %1$s</string>
     <string name="mp_timeout_b67e6d87" formatted="false">Ví dụ: timeout</string>
     <string name="mp_title_18548708" formatted="false">title của widget không được để trống</string>
@@ -8098,10 +7779,7 @@
     <string name="mp_v_3a608c47" formatted="false">Đã bật · v%1$s</string>
     <string name="mp_v_45e12ecf" formatted="false">Chưa bật · v%1$s</string>
     <string name="mp_v_53aab0be" formatted="false">Phiên bản hiện tại: v%1$s</string>
-    <string name="mp_v_5b38dadf" formatted="false">v%1$s · Tác giả %2$s</string>
-    <string name="mp_v_8615c649" formatted="false">Mới nhất v%1$s</string>
     <string name="mp_v_8bf03728" formatted="false">Hiện đã là phiên bản mới nhất (v%1$s)</string>
-    <string name="mp_v_aee42ed5" formatted="false">Hiện tại v%1$s</string>
     <string name="mp_v_bdcae82d" formatted="false">Phát hiện phiên bản mới v%1$s</string>
     <string name="mp_value_074bb18f" formatted="false">Cài đặt thiếu value, vui lòng thử lại</string>
     <string name="mp_vietnam_681101d8" formatted="false">Việt Nam</string>
